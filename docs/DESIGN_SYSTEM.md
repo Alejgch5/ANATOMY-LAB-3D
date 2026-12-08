@@ -83,6 +83,8 @@ mínimo y lo nombra.
 | Tema e idioma      | `components/ThemeToggle.tsx`, `LanguageSwitcher.tsx`            | Etiquetas accesibles; el idioma actualiza `<html lang>`                            |
 | Estructura         | `layouts/MainLayout.tsx`                                        | Enlace «Saltar al contenido», cabecera adaptable y pie                             |
 | Tarjeta de acceso  | `features/authentication/AuthCard.tsx`                          | Contenedor de registro e inicio de sesión                                          |
+| Pestañas           | `features/viewer/ViewerTabs.tsx`                                | Patrón WAI-ARIA: flechas, Inicio y Fin; un solo panel montado a la vez             |
+| Controles de panel | `features/viewer/panels/controls.tsx`                           | Deslizadores y casillas con etiqueta visible; botones compactos                    |
 
 ## Accesibilidad
 
@@ -91,6 +93,9 @@ mínimo y lo nombra.
 - Todos los campos tienen etiqueta; los errores se anuncian y se asocian al campo.
 - Con `prefers-reduced-motion` se anulan animaciones y transiciones.
 - Enlace para saltar al contenido y `lang` del documento sincronizado con el idioma.
+- Visor 3D: lienzo enfocable con instrucciones, teclado completo, anuncios `aria-live` de la
+  selección y de los cambios de calidad, y la lista de estructuras como alternativa al 3D
+  ([3D_ENGINE](3D_ENGINE.md#accesibilidad)).
 - Pendiente: auditoría automática (p. ej., axe en las pruebas E2E) y revisión con lector de
   pantalla antes de la Fase 4 ([TESTING](TESTING.md)).
 
@@ -98,25 +103,41 @@ mínimo y lo nombra.
 
 Pantallas principales de la sección 15 del documento maestro:
 
-| Pantalla                                                                    | Estado                                                                      |
-| --------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Landing page, registro, inicio de sesión                                    | Hechas (Fase 1)                                                             |
-| Dashboard                                                                   | Versión inicial: datos de la cuenta y aviso de próximas fases               |
-| Estado del sistema                                                          | Hecha (ampliación de la Fase 1, sin contenido anatómico)                    |
-| Atlas 3D, exploradores por sistemas y regiones, ficha anatómica, relaciones | Fases 3-4                                                                   |
-| Disección, biblioteca, neuroanatomía                                        | Fase 5 (neuroanatomía: **propuesta**)                                       |
-| Radiología, anatomía clínica, evaluaciones, Spotter, resultados             | Fase 6 (radiología: **propuesta**)                                          |
-| Perfil, seguimiento                                                         | Fases 5-6                                                                   |
-| Cursos, panel docente, administración                                       | Fase 8                                                                      |
-| Suscripciones                                                               | Fase 9                                                                      |
-| Configuración                                                               | Tema e idioma ya disponibles en la cabecera; pantalla completa en la Fase 5 |
+| Pantalla                                                                        | Estado                                                                      |
+| ------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Landing page, registro, inicio de sesión                                        | Hechas (Fase 1)                                                             |
+| Dashboard                                                                       | Versión inicial: datos de la cuenta y aviso de próximas fases               |
+| Estado del sistema                                                              | Hecha (ampliación de la Fase 1, sin contenido anatómico)                    |
+| Visor 3D con exploración por sistemas y regiones, capas, disección y relaciones | Hecho (Fase 3), con el modelo ficticio                                      |
+| Atlas conectado al contenido real, ficha anatómica completa                     | Fase 4                                                                      |
+| Disección, biblioteca, neuroanatomía                                            | Fase 5 (neuroanatomía: **propuesta**)                                       |
+| Radiología, anatomía clínica, evaluaciones, Spotter, resultados                 | Fase 6 (radiología: **propuesta**)                                          |
+| Perfil, seguimiento                                                             | Fases 5-6                                                                   |
+| Cursos, panel docente, administración                                           | Fase 8                                                                      |
+| Suscripciones                                                                   | Fase 9                                                                      |
+| Configuración                                                                   | Tema e idioma ya disponibles en la cabecera; pantalla completa en la Fase 5 |
 
-## Distribución prevista del visor
+## Distribución del visor (Fase 3)
 
-Según la sección 15 del documento maestro: **barra superior** (logo, buscador, región
-actual, perfil); **panel izquierdo** (sistemas, regiones, árbol anatómico, capas); **zona
-central** (modelo 3D, controles, cámara, herramientas de disección); **panel derecho**
-(nombre, descripción, origen, inserción, inervación, irrigación, función, relaciones,
-bibliografía, aplicación clínica); **panel inferior** (navegación, vistas, herramientas
-rápidas). Los paneles serán plegables para no restar espacio al modelo; en móvil, hojas
-deslizantes.
+Según la sección 15 del documento maestro, con lo implementado:
+
+| Zona del documento maestro | Implementación                                                                                                                                                                                                                                         |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Barra superior             | Cabecera de la aplicación; en el lienzo, tarjeta con el título, el aviso de contenido ficticio y el nivel de detalle                                                                                                                                   |
+| Panel izquierdo            | Pestañas: Estructuras (búsqueda, sistemas, regiones), Capas (con disección), Herramientas y Rendimiento                                                                                                                                                |
+| Zona central               | Lienzo a pantalla completa con gizmo de orientación, etiquetas y la licencia del modelo                                                                                                                                                                |
+| Panel derecho              | Selección: nombres en tres idiomas, tipo, capa, lateralidad, sistemas, regiones, descripción, acciones, relaciones y comparación. Origen, inserción, inervación, irrigación, bibliografía y aplicación clínica llegarán con la ficha completa (Fase 4) |
+| Panel inferior             | Vistas y herramientas rápidas dentro de la pestaña Herramientas                                                                                                                                                                                        |
+
+En móvil el lienzo ocupa la parte superior, la selección aparece debajo y las pestañas al
+final, con desplazamiento de la página.
+
+**Colores del visor.** El fondo es `#0b1220` en ambos temas. Ninguno de estos colores es la
+única pista: siempre van con texto.
+
+| Uso                                                  | Colores                          |
+| ---------------------------------------------------- | -------------------------------- |
+| Selección principal y paso del ratón                 | `#2dd4bf` y `#5eead4`            |
+| Comparación (2.ª, 3.ª y 4.ª estructura)              | `#f59e0b`, `#a78bfa` y `#fb7185` |
+| Relaciones funcionales, estructurales y topográficas | `#38bdf8`, `#a3e635` y `#f472b6` |
+| Ejes del gizmo (Izq, Sup, Ant)                       | `#f87171`, `#4ade80` y `#60a5fa` |

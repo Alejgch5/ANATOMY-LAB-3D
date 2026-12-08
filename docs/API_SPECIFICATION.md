@@ -1,7 +1,8 @@
 # Especificación de la API
 
-> API REST de ANATOMY LAB 3D, versión del contrato **1.1.0** (1.0.0 en la Fase 1; la Fase 2
-> añade el módulo anatómico sin cambios incompatibles). La fuente de verdad es el
+> API REST de ANATOMY LAB 3D, versión del contrato **1.2.0** (1.0.0 en la Fase 1; la Fase 2
+> añade el módulo anatómico y la Fase 3 el nombre de la estructura en cada nodo del
+> manifiesto, sin cambios incompatibles). La fuente de verdad es el
 > esquema OpenAPI que genera el backend: `packages/api-client/openapi/schema.yaml`. Este
 > documento explica las convenciones y resume los endpoints. Los ejemplos son respuestas
 > reales del entorno de desarrollo con datos ficticios.
@@ -154,20 +155,20 @@ los borradores y las revisiones en curso nunca aparecen (ADR 0012). Los textos s
 devuelven en todos los idiomas (`{"es": ..., "en": ...}`; los nombres, también `la`). Los
 datos de desarrollo llevan `"is_fictitious": true`.
 
-| Método y ruta                                    | Contenido                                                                               | Paginado |
-| ------------------------------------------------ | --------------------------------------------------------------------------------------- | -------- |
-| `GET /api/v1/anatomy/systems/`                   | Sistemas con `structure_count` (estructuras publicadas)                                 | No       |
-| `GET /api/v1/anatomy/regions/`                   | Regiones con `parent` y `structure_count`                                               | No       |
-| `GET /api/v1/anatomy/disciplines/`               | Disciplinas                                                                             | No       |
-| `GET /api/v1/anatomy/relationship-types/`        | Tipos de relación con inverso, categoría y `allowed_modalities`                         | No       |
-| `GET /api/v1/anatomy/structures/`                | Listado de estructuras publicadas                                                       | Sí       |
-| `GET /api/v1/anatomy/structures/{id}/`           | Ficha completa (nombres, textos, detalle, accidentes, variantes, citas, padres e hijos) | —        |
-| `GET /api/v1/anatomy/structures/{id}/relations/` | Relaciones vistas desde la estructura                                                   | Sí       |
-| `GET /api/v1/anatomy/structures/{id}/assets/`    | Activos 3D aprobados con sus nodos verificados y su lateralidad                         | No       |
-| `GET /api/v1/anatomy/assets/`                    | Activos 3D aprobados (`?region=`, `?layer=`)                                            | Sí       |
-| `GET /api/v1/anatomy/assets/{id}/manifest/`      | Manifiesto del visor ([3D_ENGINE](3D_ENGINE.md#manifiestos))                            | —        |
-| `GET /api/v1/anatomy/variants/`                  | Variantes publicadas (`?structure=`) con sus citas                                      | Sí       |
-| `POST /api/v1/anatomy/reports/`                  | Reporte de un error (requiere sesión; 20 por hora)                                      | —        |
+| Método y ruta                                    | Contenido                                                                                                              | Paginado |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- | -------- |
+| `GET /api/v1/anatomy/systems/`                   | Sistemas con `structure_count` (estructuras publicadas)                                                                | No       |
+| `GET /api/v1/anatomy/regions/`                   | Regiones con `parent` y `structure_count`                                                                              | No       |
+| `GET /api/v1/anatomy/disciplines/`               | Disciplinas                                                                                                            | No       |
+| `GET /api/v1/anatomy/relationship-types/`        | Tipos de relación con inverso, categoría y `allowed_modalities`                                                        | No       |
+| `GET /api/v1/anatomy/structures/`                | Listado de estructuras publicadas                                                                                      | Sí       |
+| `GET /api/v1/anatomy/structures/{id}/`           | Ficha completa (nombres, textos, detalle, accidentes, variantes, citas, padres e hijos)                                | —        |
+| `GET /api/v1/anatomy/structures/{id}/relations/` | Relaciones vistas desde la estructura                                                                                  | Sí       |
+| `GET /api/v1/anatomy/structures/{id}/assets/`    | Activos 3D aprobados con sus nodos verificados y su lateralidad                                                        | No       |
+| `GET /api/v1/anatomy/assets/`                    | Activos 3D aprobados (`?region=`, `?layer=`)                                                                           | Sí       |
+| `GET /api/v1/anatomy/assets/{id}/manifest/`      | Manifiesto del visor ([3D_ENGINE](3D_ENGINE.md#manifiestos)). Desde 1.2.0, cada nodo incluye `name` (`es`, `en`, `la`) | —        |
+| `GET /api/v1/anatomy/variants/`                  | Variantes publicadas (`?structure=`) con sus citas                                                                     | Sí       |
+| `POST /api/v1/anatomy/reports/`                  | Reporte de un error (requiere sesión; 20 por hora)                                                                     | —        |
 
 ### Filtros del listado de estructuras
 

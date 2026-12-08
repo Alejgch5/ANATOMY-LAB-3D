@@ -2,7 +2,7 @@
 
 > Resumen operativo del documento maestro de desarrollo (v1.0, diciembre de 2026) y estado
 > actual del proyecto. Es el punto de entrada a la documentación; el detalle vive en los
-> documentos enlazados. Última actualización: cierre de la Fase 2 (diciembre de 2026).
+> documentos enlazados. Última actualización: cierre de la Fase 3 (diciembre de 2026).
 
 ## Visión
 
@@ -48,11 +48,12 @@ producción. Detalle en [ARCHITECTURE](ARCHITECTURE.md).
 
 ## Estado actual
 
-| Fase | Nombre                | Estado                                                                 |
-| ---- | --------------------- | ---------------------------------------------------------------------- |
-| 1    | Fundamentos           | **Completada** (pendiente de verificación en Windows 11 por el equipo) |
-| 2    | Modelo anatómico      | **Completada** ([informe](reports/PHASE_2_REPORT.md))                  |
-| 3-10 | Motor 3D → Producción | No iniciadas; requieren autorización                                   |
+| Fase | Nombre                   | Estado                                                                 |
+| ---- | ------------------------ | ---------------------------------------------------------------------- |
+| 1    | Fundamentos              | **Completada** (pendiente de verificación en Windows 11 por el equipo) |
+| 2    | Modelo anatómico         | **Completada** ([informe](reports/PHASE_2_REPORT.md))                  |
+| 3    | Motor 3D                 | **Completada** ([informe](reports/PHASE_3_REPORT.md))                  |
+| 4-10 | Integración → Producción | No iniciadas; requieren autorización                                   |
 
 Lo que existe hoy:
 
@@ -67,13 +68,20 @@ Lo que existe hoy:
   ([guía](anatomy/EDITORIAL_GUIDE.md)).
 - **API pública** de lectura del contenido publicado, reportes de errores, registro de
   procedencia en base de datos, activos 3D con mapeo de nodos y manifiestos para el visor.
-- Contrato OpenAPI 1.1.0 con cliente tipado, auditoría, pruebas (unitarias, integración, E2E
-  y concurrencia), integración continua y documentación.
+- **Visor 3D** público (`/viewer`) con las 20 funciones de la sección 8.2: rotación, zoom,
+  selección, ocultar, aislar, transparencia, 13 capas, disección, planos, etiquetas,
+  relaciones, búsqueda, comparación y exploración por sistemas y regiones. El núcleo
+  (`packages/viewer-core`) no depende de React. Carga progresiva con LOD y Draco, perfiles
+  gráficos, calidad adaptativa y métricas exportables ([3D_ENGINE](3D_ENGINE.md)).
+- Contrato OpenAPI 1.2.0 con cliente tipado, auditoría, pruebas (unitarias, integración, E2E
+  con WebGL y concurrencia), integración continua y documentación.
 
-**No existe todavía contenido anatómico real.** Solo están los catálogos de navegación del
-documento maestro (sistemas, regiones, disciplinas y tipos de relación). En desarrollo se
-puede crear una red de datos **ficticios**, que producción no permite publicar. El contenido
-real necesita un revisor anatómico, fuentes verificables y la licencia de la terminología.
+**No existe todavía contenido anatómico real ni modelos 3D anatómicos.** Solo están los
+catálogos de navegación del documento maestro (sistemas, regiones, disciplinas y tipos de
+relación). En desarrollo se puede crear una red de datos **ficticios** con un modelo
+geométrico de prueba, que producción no permite publicar. El contenido real necesita un
+revisor anatómico, fuentes verificables, la licencia de la terminología y modelos con
+procedencia aprobada.
 
 ## Módulos funcionales
 
@@ -114,7 +122,8 @@ Ver [ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md) y [LICENSING](LICENSING.md).
 | Decisión                                                                                                                                                                | Necesaria antes de                                                           |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | Revisor o revisores anatómicos humanos, y confirmación de las propuestas del modelo ([ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md#cuestiones-abiertas-revisor-anatómico)) | Publicar contenido real                                                      |
-| Fuentes de modelos 3D y su revisión legal (licencias CC BY-SA, partes NC)                                                                                               | Incorporar modelos (Fases 2-3)                                               |
+| Fuentes de modelos 3D y su revisión legal (licencias CC BY-SA, partes NC)                                                                                               | Sustituir el modelo ficticio por modelos reales (Fase 4)                     |
+| Dispositivos de referencia para medir el rendimiento ([protocolo](performance/MEASUREMENT_PROTOCOL.md))                                                                 | Calibrar perfiles y calidad adaptativa (Fase 4)                              |
 | Licencia de la terminología en español                                                                                                                                  | Cargar terminología (Fase 2)                                                 |
 | Jurisdicción de privacidad y política de datos de estudiantes                                                                                                           | Datos reales de usuarios (Fase 8)                                            |
 | Proveedor de IA del tutor                                                                                                                                               | Módulo 11                                                                    |
@@ -126,24 +135,26 @@ Ver [ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md) y [LICENSING](LICENSING.md).
 
 ## Mapa de la documentación
 
-| Documento                                                         | Contenido                                                  |
-| ----------------------------------------------------------------- | ---------------------------------------------------------- |
-| [ARCHITECTURE](ARCHITECTURE.md)                                   | Componentes, flujos, estructura del monorepositorio        |
-| [DATABASE](DATABASE.md)                                           | Esquema actual, convenciones y tablas previstas            |
-| [ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md)                       | Modelo de conocimiento anatómico (borrador para la Fase 2) |
-| [3D_ENGINE](3D_ENGINE.md)                                         | Diseño del motor 3D (borrador para la Fase 3)              |
-| [API_SPECIFICATION](API_SPECIFICATION.md)                         | Convenciones, endpoints y contrato OpenAPI                 |
-| [DESIGN_SYSTEM](DESIGN_SYSTEM.md)                                 | Tokens, componentes, accesibilidad                         |
-| [LICENSING](LICENSING.md)                                         | Licencias, fuentes y registro de procedencia               |
-| [SECURITY](SECURITY.md)                                           | Controles implementados y pendientes                       |
-| [ROADMAP](ROADMAP.md)                                             | Fases, criterios y asignación propuesta de módulos         |
-| [CONTRIBUTING](CONTRIBUTING.md)                                   | Flujo de trabajo, estilo, dependencias, traducciones       |
-| [DEPLOYMENT](DEPLOYMENT.md)                                       | Plan de despliegue (Fase 10)                               |
-| [TESTING](TESTING.md)                                             | Estrategia y ejecución de pruebas                          |
-| [CHANGELOG](CHANGELOG.md)                                         | Historial de cambios                                       |
-| [decisions/](decisions/README.md)                                 | Registro de decisiones de arquitectura (ADR)               |
-| [setup/LOCAL_DEVELOPMENT](setup/LOCAL_DEVELOPMENT.md)             | Instalación en Windows 11                                  |
-| [architecture/PHASE_0_ANALYSIS](architecture/PHASE_0_ANALYSIS.md) | Análisis inicial del documento maestro                     |
-| [reports/PHASE_1_REPORT](reports/PHASE_1_REPORT.md)               | Informe de cierre de la Fase 1                             |
-| [reports/PHASE_2_REPORT](reports/PHASE_2_REPORT.md)               | Informe de cierre de la Fase 2                             |
-| [anatomy/EDITORIAL_GUIDE](anatomy/EDITORIAL_GUIDE.md)             | Guía para editores y revisores                             |
+| Documento                                                               | Contenido                                                   |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------- |
+| [ARCHITECTURE](ARCHITECTURE.md)                                         | Componentes, flujos, estructura del monorepositorio         |
+| [DATABASE](DATABASE.md)                                                 | Esquema actual, convenciones y tablas previstas             |
+| [ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md)                             | Modelo de conocimiento anatómico (borrador para la Fase 2)  |
+| [3D_ENGINE](3D_ENGINE.md)                                               | Motor 3D implementado: arquitectura, funciones, rendimiento |
+| [performance/MEASUREMENT_PROTOCOL](performance/MEASUREMENT_PROTOCOL.md) | Protocolo de medición del rendimiento del visor             |
+| [API_SPECIFICATION](API_SPECIFICATION.md)                               | Convenciones, endpoints y contrato OpenAPI                  |
+| [DESIGN_SYSTEM](DESIGN_SYSTEM.md)                                       | Tokens, componentes, accesibilidad                          |
+| [LICENSING](LICENSING.md)                                               | Licencias, fuentes y registro de procedencia                |
+| [SECURITY](SECURITY.md)                                                 | Controles implementados y pendientes                        |
+| [ROADMAP](ROADMAP.md)                                                   | Fases, criterios y asignación propuesta de módulos          |
+| [CONTRIBUTING](CONTRIBUTING.md)                                         | Flujo de trabajo, estilo, dependencias, traducciones        |
+| [DEPLOYMENT](DEPLOYMENT.md)                                             | Plan de despliegue (Fase 10)                                |
+| [TESTING](TESTING.md)                                                   | Estrategia y ejecución de pruebas                           |
+| [CHANGELOG](CHANGELOG.md)                                               | Historial de cambios                                        |
+| [decisions/](decisions/README.md)                                       | Registro de decisiones de arquitectura (ADR)                |
+| [setup/LOCAL_DEVELOPMENT](setup/LOCAL_DEVELOPMENT.md)                   | Instalación en Windows 11                                   |
+| [architecture/PHASE_0_ANALYSIS](architecture/PHASE_0_ANALYSIS.md)       | Análisis inicial del documento maestro                      |
+| [reports/PHASE_1_REPORT](reports/PHASE_1_REPORT.md)                     | Informe de cierre de la Fase 1                              |
+| [reports/PHASE_2_REPORT](reports/PHASE_2_REPORT.md)                     | Informe de cierre de la Fase 2                              |
+| [reports/PHASE_3_REPORT](reports/PHASE_3_REPORT.md)                     | Informe de cierre de la Fase 3                              |
+| [anatomy/EDITORIAL_GUIDE](anatomy/EDITORIAL_GUIDE.md)                   | Guía para editores y revisores                              |

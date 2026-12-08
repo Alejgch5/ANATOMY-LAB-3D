@@ -4,11 +4,12 @@ Plataforma universitaria integral para estudiar anatomía humana con modelos
 tridimensionales interactivos y académicamente fundamentados. Web, Android e iOS.
 _Explora. Comprende. Relaciona. Aprende._
 
-> **Estado: Fase 2 (Modelo anatómico) completada.** Ya están la infraestructura local, la
-> autenticación y la base de conocimiento anatómico preparada para todos los sistemas, con
-> flujo editorial, herramienta editorial, API pública, activos 3D y manifiestos. **Todavía
-> no hay contenido anatómico real ni visor 3D** (Fases 3-4). Ver la
-> [hoja de ruta](docs/ROADMAP.md) y el [informe de la Fase 2](docs/reports/PHASE_2_REPORT.md).
+> **Estado: Fase 3 (Motor 3D) completada.** Ya están la infraestructura local, la
+> autenticación, la base de conocimiento anatómico con flujo editorial y API pública, y el
+> **visor 3D** con las 20 funciones del documento maestro (capas, disección, planos,
+> etiquetas, relaciones, comparación...). **Todavía no hay contenido anatómico real:** el
+> visor muestra un modelo geométrico FICTICIO de prueba. Ver la
+> [hoja de ruta](docs/ROADMAP.md) y el [informe de la Fase 3](docs/reports/PHASE_3_REPORT.md).
 
 ## Inicio rápido
 
@@ -24,7 +25,8 @@ docker compose up --build -d --wait
 
 Abre <http://localhost:5173>. La API está en <http://localhost:8000/api/v1/>, su
 documentación interactiva en <http://localhost:8000/api/v1/docs/> y la administración
-editorial en <http://localhost:8000/admin/>.
+editorial en <http://localhost:8000/admin/>. Con los datos ficticios creados (comando
+siguiente), el visor 3D está en <http://localhost:5173/viewer>.
 
 ```bash
 docker compose exec backend python manage.py createsuperuser   # administrador
@@ -36,13 +38,14 @@ docker compose down                                            # detener
 
 ## Tecnología
 
-| Capa            | Tecnología                                                                                                                                                   |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Web             | React 19, TypeScript 6 (estricto), Vite 8, Tailwind CSS 4, Zustand, TanStack Query, React Router 8. Three.js, React Three Fiber y Drei llegarán en la Fase 3 |
-| Móvil (Fase 7)  | React Native + Expo                                                                                                                                          |
-| Backend         | Python 3.13, Django 5.2 LTS, Django REST Framework, JWT, Celery, OpenAPI                                                                                     |
-| Datos           | PostgreSQL 17, Redis 7                                                                                                                                       |
-| Infraestructura | Docker Compose, GitHub Actions; Cloudflare y almacenamiento S3 compatible en producción                                                                      |
+| Capa            | Tecnología                                                                                                                                         |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Web             | React 19, TypeScript 6 (estricto), Vite 8, Tailwind CSS 4, Zustand, TanStack Query, React Router 8                                                 |
+| Visor 3D        | Three.js r187, React Three Fiber 9, Drei 10, camera-controls; GLB/glTF con Draco, KTX2 y Meshopt; núcleo propio sin React (`packages/viewer-core`) |
+| Móvil (Fase 7)  | React Native + Expo                                                                                                                                |
+| Backend         | Python 3.13, Django 5.2 LTS, Django REST Framework, JWT, Celery, OpenAPI                                                                           |
+| Datos           | PostgreSQL 17, Redis 7                                                                                                                             |
+| Infraestructura | Docker Compose, GitHub Actions; Cloudflare y almacenamiento S3 compatible en producción                                                            |
 
 ## Estructura
 
@@ -51,6 +54,8 @@ apps/backend         API Django (monolito modular)
 apps/web             Aplicación web React
 apps/mobile          Aplicación móvil (Fase 7; hoy, su plan)
 packages/api-client  Contrato OpenAPI y cliente TypeScript tipado
+packages/viewer-core Núcleo del visor 3D (Three.js, sin React)
+tools/asset-pipeline Modelo 3D ficticio de desarrollo e inspección de GLB
 infrastructure       Dockerfiles (y, en la Fase 10, despliegue y monitorización)
 scripts              Verificación del entorno (Windows y Linux/macOS)
 tests/e2e            Pruebas de extremo a extremo con Playwright
@@ -65,7 +70,7 @@ docs                 Documentación del proyecto
 | [ARCHITECTURE](docs/ARCHITECTURE.md)              | Componentes, flujos y estructura del monorepositorio |
 | [DATABASE](docs/DATABASE.md)                      | Esquema y convenciones                               |
 | [ANATOMY_DATA_MODEL](docs/ANATOMY_DATA_MODEL.md)  | Modelo de conocimiento anatómico (borrador, Fase 2)  |
-| [3D_ENGINE](docs/3D_ENGINE.md)                    | Motor 3D (borrador, Fase 3)                          |
+| [3D_ENGINE](docs/3D_ENGINE.md)                    | Motor 3D y visor (Fase 3)                            |
 | [API_SPECIFICATION](docs/API_SPECIFICATION.md)    | Convenciones y endpoints de la API                   |
 | [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md)            | Tokens, componentes y accesibilidad                  |
 | [LICENSING](docs/LICENSING.md)                    | Licencias y registro de procedencia                  |

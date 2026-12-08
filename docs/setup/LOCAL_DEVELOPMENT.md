@@ -161,13 +161,34 @@ Crea un administrador (pide correo, nombre, apellidos y contraseña; recibe el r
 docker compose exec backend python manage.py createsuperuser
 ```
 
-Para trabajar con contenido de ejemplo, crea la red **ficticia** de desarrollo (7
-estructuras, 6 relaciones y un activo 3D). El comando también crea tres cuentas de prueba
-—dos editores y un administrador del sistema— y muestra sus contraseñas:
+Para trabajar con contenido de ejemplo, crea la red **ficticia** de desarrollo: 10
+estructuras, 9 relaciones y un activo 3D con el modelo geométrico ficticio en dos niveles de
+detalle y 18 nodos mapeados. El comando también crea tres cuentas de prueba —dos editores y
+un administrador del sistema— y muestra sus contraseñas:
 
 ```powershell
 docker compose exec backend python manage.py seed_fictitious_content
 ```
+
+### Visor 3D
+
+Con los datos ficticios creados, abre <http://localhost:5173/viewer> y elige el modelo. La
+web sirve el modelo ficticio en `/dev-assets/` (solo en desarrollo) y los decodificadores en
+`/decoders/`. En desarrollo, `ANATOMY_ASSETS_BASE_URL` vale `/dev-assets` por defecto.
+
+- **Si tu `.env` es anterior a la Fase 3** y tiene `ANATOMY_ASSETS_BASE_URL=` vacío, se usa
+  igualmente `/dev-assets`. Si pusiste otro valor, cámbialo a `/dev-assets` o los archivos del
+  modelo no se encontrarán.
+- Para fijar la calidad gráfica, añade `?calidad=baja`, `?calidad=media` o `?calidad=alta` a la
+  dirección del visor.
+- Para regenerar el modelo ficticio (solo si cambias el generador):
+
+  ```powershell
+  pnpm --filter @anatomy-lab/asset-tools generate:fictitious
+  ```
+
+  Después, recrea los datos con `seed_fictitious_content --reset`: el comando lee el tamaño
+  y la suma SHA-256 nuevos.
 
 La administración editorial está en <http://localhost:8000/admin/>: entran las cuentas con
 el rol ANATOMY_EDITOR o SYSTEM_ADMIN ([guía editorial](../anatomy/EDITORIAL_GUIDE.md)).
@@ -235,6 +256,8 @@ El servidor de Vite reenvía `/api` a `API_PROXY_TARGET` (por defecto
 | Consola de PostgreSQL                 | `docker compose exec db psql -U anatomy_lab -d anatomy_lab`                                        |
 | Comprobar Celery                      | `docker compose exec worker celery -A config inspect ping`                                         |
 | Datos ficticios de desarrollo         | `docker compose exec backend python manage.py seed_fictitious_content` (`--reset` para recrearlos) |
+| Pruebas del núcleo del visor 3D       | `pnpm --filter @anatomy-lab/viewer-core test` (`test:coverage` con umbral)                         |
+| Modelo ficticio y herramientas 3D     | `pnpm --filter @anatomy-lab/asset-tools test` / `generate:fictitious` / `inspect <archivo.glb>`    |
 | Registros del planificador            | `docker compose logs -f beat`                                                                      |
 
 ## 8. Direcciones y servicios
@@ -248,6 +271,7 @@ El servidor de Vite reenvía `/api` a `API_PROXY_TARGET` (por defecto
 | Esquema OpenAPI          | <http://localhost:8000/api/v1/schema/>             | Ídem                                                                               |
 | Administración editorial | <http://localhost:8000/admin/>                     | Por roles (ANATOMY_EDITOR, SYSTEM_ADMIN); ruta configurable con `DJANGO_ADMIN_URL` |
 | API anatómica            | <http://localhost:5173/api/v1/anatomy/structures/> | Lectura pública del contenido publicado                                            |
+| Visor 3D                 | <http://localhost:5173/viewer>                     | Requiere `seed_fictitious_content`; modelo ficticio en `/dev-assets/`              |
 | PostgreSQL               | `localhost:5432`                                   | Usuario y base `anatomy_lab` (solo desarrollo)                                     |
 | Redis                    | `localhost:6379`                                   | DB 0 caché, DB 1 Celery, DB 15 pruebas                                             |
 
@@ -256,17 +280,21 @@ Los puertos publicados se cambian en `.env` (`POSTGRES_HOST_PORT`, `REDIS_HOST_P
 
 ## 9. Solución de problemas
 
-| Síntoma                                                      | Causa probable                                           | Solución                                                                                                                                                          |
-| ------------------------------------------------------------ | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `port is already allocated` al levantar Docker               | PostgreSQL, Redis u otro servicio local ya usa el puerto | Busca el proceso con `Get-NetTCPConnection -LocalPort 5432 -State Listen` y detenlo, o cambia `POSTGRES_HOST_PORT` (y `POSTGRES_PORT` en modo híbrido) en `.env`. |
-| `la ejecución de scripts está deshabilitada en este sistema` | Directiva de ejecución restrictiva                       | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`                                                                                                             |
-| La web no se recarga al guardar (Docker)                     | NTFS no propaga eventos de archivos a los contenedores   | `VITE_USE_POLLING=true` en `.env` y `docker compose up -d web`                                                                                                    |
-| El worker de Celery se cuelga en Windows                     | El pool por defecto (prefork) no funciona en Windows     | Arráncalo con `--pool=solo` (modo híbrido)                                                                                                                        |
-| `/bin/sh^M: bad interpreter`                                 | Archivos con CRLF dentro de un contenedor                | `.gitattributes` fuerza LF; si el clon es anterior: `git add --renormalize .` o vuelve a clonar                                                                   |
-| `Filename too long` al clonar o instalar                     | Rutas de más de 260 caracteres                           | Activa `LongPathsEnabled` y `git config --global core.longpaths true`                                                                                             |
-| `python` abre Microsoft Store                                | Alias de ejecución de aplicaciones                       | Usa `py -3.13` o desactiva los alias en _Configuración → Aplicaciones → Configuración avanzada de aplicaciones → Alias de ejecución de aplicaciones_              |
-| `error during connect ... dockerDesktopLinuxEngine`          | Docker Desktop no está en marcha                         | Abre Docker Desktop y espera a que indique _Engine running_                                                                                                       |
-| `corepack: command not found`                                | Node 25 o superior (sin Corepack)                        | Usa Node 24 con fnm (sección 2)                                                                                                                                   |
-| `corepack enable` falla con `EPERM`                          | Node instalado en `Program Files`                        | Usa fnm (sin administrador) o abre PowerShell como administrador una vez                                                                                          |
-| `web` no llega a _healthy_ en el primer arranque             | La instalación de dependencias tarda                     | Mira `docker compose logs -f web` y repite `docker compose up -d --wait`                                                                                          |
-| `could not connect to server` en modo híbrido                | `db` no está en marcha o el puerto no coincide           | `docker compose up -d --wait db redis` y revisa `POSTGRES_PORT` en `.env`                                                                                         |
+| Síntoma                                                        | Causa probable                                           | Solución                                                                                                                                                          |
+| -------------------------------------------------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `port is already allocated` al levantar Docker                 | PostgreSQL, Redis u otro servicio local ya usa el puerto | Busca el proceso con `Get-NetTCPConnection -LocalPort 5432 -State Listen` y detenlo, o cambia `POSTGRES_HOST_PORT` (y `POSTGRES_PORT` en modo híbrido) en `.env`. |
+| `la ejecución de scripts está deshabilitada en este sistema`   | Directiva de ejecución restrictiva                       | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`                                                                                                             |
+| La web no se recarga al guardar (Docker)                       | NTFS no propaga eventos de archivos a los contenedores   | `VITE_USE_POLLING=true` en `.env` y `docker compose up -d web`                                                                                                    |
+| El worker de Celery se cuelga en Windows                       | El pool por defecto (prefork) no funciona en Windows     | Arráncalo con `--pool=solo` (modo híbrido)                                                                                                                        |
+| `/bin/sh^M: bad interpreter`                                   | Archivos con CRLF dentro de un contenedor                | `.gitattributes` fuerza LF; si el clon es anterior: `git add --renormalize .` o vuelve a clonar                                                                   |
+| `Filename too long` al clonar o instalar                       | Rutas de más de 260 caracteres                           | Activa `LongPathsEnabled` y `git config --global core.longpaths true`                                                                                             |
+| `python` abre Microsoft Store                                  | Alias de ejecución de aplicaciones                       | Usa `py -3.13` o desactiva los alias en _Configuración → Aplicaciones → Configuración avanzada de aplicaciones → Alias de ejecución de aplicaciones_              |
+| `error during connect ... dockerDesktopLinuxEngine`            | Docker Desktop no está en marcha                         | Abre Docker Desktop y espera a que indique _Engine running_                                                                                                       |
+| `corepack: command not found`                                  | Node 25 o superior (sin Corepack)                        | Usa Node 24 con fnm (sección 2)                                                                                                                                   |
+| `corepack enable` falla con `EPERM`                            | Node instalado en `Program Files`                        | Usa fnm (sin administrador) o abre PowerShell como administrador una vez                                                                                          |
+| `web` no llega a _healthy_ en el primer arranque               | La instalación de dependencias tarda                     | Mira `docker compose logs -f web` y repite `docker compose up -d --wait`                                                                                          |
+| `could not connect to server` en modo híbrido                  | `db` no está en marcha o el puerto no coincide           | `docker compose up -d --wait db redis` y revisa `POSTGRES_PORT` en `.env`                                                                                         |
+| «Todavía no hay modelos 3D publicados» en `/viewer`            | Faltan los datos ficticios                               | `docker compose exec backend python manage.py seed_fictitious_content`                                                                                            |
+| El visor indica «El servidor no entregó el archivo del modelo» | `ANATOMY_ASSETS_BASE_URL` no apunta a `/dev-assets`      | Pon `ANATOMY_ASSETS_BASE_URL=/dev-assets` en `.env` (o déjalo vacío) y reinicia el backend                                                                        |
+| «Tu navegador o tu dispositivo no admite WebGL»                | WebGL desactivado o aceleración por hardware apagada     | Activa la aceleración por hardware del navegador o actualiza los controladores de la GPU                                                                          |
+| El visor no responde tras cambiar de pestaña mucho tiempo      | El navegador liberó el contexto WebGL                    | El visor lo indica y el navegador intenta restaurarlo; si no vuelve, recarga la página                                                                            |

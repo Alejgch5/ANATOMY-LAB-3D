@@ -1,38 +1,55 @@
 # Motor 3D anatómico
 
-> **Borrador para la Fase 3.** El visor no está implementado. Desde la Fase 2 existen los
-> datos que consumirá: capas, activos, mapeo de nodos con lateralidad y manifiestos
-> (sección [Manifiestos](#manifiestos)). Three.js, React Three Fiber y Drei se instalarán al
-> empezar la Fase 3 (hoy no hay dependencias 3D en el proyecto).
+> **Implementado en la Fase 3 (versión 0.3.0).** El visor funciona con WebGL real y cubre
+> las 20 funciones obligatorias de la sección 8.2. Hoy solo muestra un **modelo geométrico
+> FICTICIO** de prueba: no hay modelos anatómicos con licencia aprobada
+> ([LICENSING](LICENSING.md)). Decisiones: ADR [0018](decisions/0018-nucleo-del-visor-independiente-de-react.md),
+> [0019](decisions/0019-convencion-de-ejes-y-orden-de-diseccion.md),
+> [0020](decisions/0020-modelo-ficticio-herramientas-de-activos-y-decodificadores.md) y
+> [0021](decisions/0021-pintado-bajo-demanda-calidad-adaptativa-y-metricas.md).
 
-## Requisitos
+## Requisitos y dónde se cumplen
 
-**Formatos:** GLB/glTF con geometrías, materiales, texturas, animaciones, metadatos e
-identificadores de nodos; Draco o Meshopt y KTX2 cuando corresponda.
+| #   | Función (sección 8.2)          | Implementación                                                                                 |
+| --- | ------------------------------ | ---------------------------------------------------------------------------------------------- |
+| 1   | Rotación 360°                  | camera-controls: arrastrar, flechas del teclado                                                |
+| 2   | Zoom                           | Rueda o pellizco (hacia el cursor), `+` y `−`; límites según el tamaño del modelo              |
+| 3   | Desplazamiento de cámara       | Botón derecho o dos dedos                                                                      |
+| 4   | Selección individual           | Clic en el modelo (`RaycastManager`) o en la lista; teclado: `Esc` la quita                    |
+| 5   | Resaltado                      | `HighlightManager`: seleccionada, comparadas, bajo el puntero y relacionadas                   |
+| 6   | Ocultar estructuras            | Panel de selección; `VisibilityController.hide`                                                |
+| 7   | Mostrar estructuras            | «Mostrar en el modelo» (`reveal`) y «Mostrar todo»                                             |
+| 8   | Aislar estructuras             | Aislar (el resto se oculta) o aislar con el resto translúcido                                  |
+| 9   | Transparencia                  | Por estructura y por capa (`TransparencyController`)                                           |
+| 10  | Capas anatómicas               | Pestaña «Capas»: las 13 capas más la de contexto, con visibilidad y opacidad                   |
+| 11  | Disección virtual              | Control de disección: retira capas de superficial a profunda (`DissectionController`)          |
+| 12  | Etiquetas                      | Ninguna, solo la selección o todas (`AnnotationManager` + capa HTML)                           |
+| 13  | Relaciones anatómicas          | Relaciones publicadas de la API, resaltadas por categoría y con guías (`RelationshipRenderer`) |
+| 14  | Búsqueda                       | Por nombre en español, inglés o latín y por código, sin distinguir tildes                      |
+| 15  | Cámara configurable            | Campo de visión (20-75°) y animaciones de cámara activables                                    |
+| 16  | Vistas anatómicas predefinidas | Anterior, posterior, lateral izquierda y derecha, superior e inferior                          |
+| 17  | Planos anatómicos              | Sagital, coronal y transversal: posición y mitad conservada                                    |
+| 18  | Comparación de estructuras     | Hasta 4 estructuras (Ctrl o Mayús al hacer clic, o «+» en la lista): colores propios y tabla   |
+| 19  | Exploración por regiones       | Filtro de región (catálogo de la API) que se aplica también al modelo                          |
+| 20  | Exploración por sistemas       | Filtro de sistema, igual que el de región                                                      |
 
-**Funciones obligatorias (20):** rotación 360°, zoom, desplazamiento de cámara, selección
-individual, resaltado, ocultar, mostrar, aislar, transparencia, capas anatómicas,
-disección virtual, etiquetas, relaciones anatómicas, búsqueda, cámara configurable, vistas
-anatómicas predefinidas, planos anatómicos, comparación de estructuras, exploración por
-regiones y exploración por sistemas.
+**Capas (sección 8.3):** piel, tejido subcutáneo, fascia, músculos, tendones, ligamentos,
+huesos, articulaciones, nervios, arterias, venas, órganos y estructuras linfáticas. La geometría
+sin estructura asignada forma la capa «Sin capa (contexto)». **Ocultar no elimina tejido:**
+ninguna operación modifica la geometría (las capas cambian `visible` y los cortes se hacen en
+el shader).
 
-**Capas (13):** piel, tejido subcutáneo, fascia, músculos, tendones, ligamentos, huesos,
-articulaciones, nervios, arterias, venas, órganos y estructuras linfáticas.
-
-**Reglas:** el visor está separado de los componentes generales de React; cada componente
-es independiente y testeable; ocultar un objeto no es eliminar tejido de una geometría;
-nunca se carga el cuerpo entero de una vez; el fondo del visor es oscuro en ambos temas.
-
-## Arquitectura propuesta
+## Arquitectura
 
 ```mermaid
 flowchart TB
-  subgraph React[apps/web: features/viewer]
-    UI[Paneles: sistemas, regiones, árbol, capas,<br/>ficha, herramientas]
-    CV[Canvas de React Three Fiber + Drei]
+  subgraph Web[apps/web · features/viewer]
+    Page[ViewerPage: paneles, barra de estado, selección]
+    Canvas[ViewerCanvas: lienzo de React Three Fiber + gizmo de Drei]
+    Labels[LabelsOverlay: etiquetas HTML]
   end
-  subgraph Core[packages/viewer-core: TypeScript + Three.js, sin React]
-    AV[AnatomyViewer<br/>fachada y eventos]
+  subgraph Core[packages/viewer-core · TypeScript + Three.js, sin React]
+    AV[AnatomyViewer · fachada, comandos, estado observable y eventos]
     SM[SceneManager]
     CM[CameraManager]
     LM[LightingManager]
@@ -48,50 +65,88 @@ flowchart TB
     DC[DissectionController]
     RR[RelationshipRenderer]
     AM[AnnotationManager]
+    PI[PointerInput]
+    BR[BenchmarkRunner]
   end
   API[(API /api/v1/anatomy)]
-  CDN[(CDN: GLB y manifiestos)]
+  Files[(Archivos GLB: CDN · en desarrollo, /dev-assets)]
 
-  UI -- comandos --> AV
-  AV -- eventos: selección, carga, errores --> UI
-  CV -- escena, cámara, renderer --> AV
-  ML --> CDN
-  UI -- fichas y relaciones --> API
+  Page -- comandos --> AV
+  AV -- store y eventos --> Page
+  Canvas -- renderer, escena, cámara, lienzo --> AV
+  AV -- evento frame --> Labels
+  ML --> Files
+  Page -- manifiesto, catálogos, fichas y relaciones --> API
 ```
 
-- **`packages/viewer-core`** (propuesta): TypeScript puro sobre Three.js. Contiene el
-  estado y la lógica del visor y se prueba sin navegador.
-- **React Three Fiber** crea el lienzo, la escena y el bucle de render; **Drei** aporta
-  controles de cámara, etiquetas HTML y utilidades. Los componentes de React solo traducen
-  la interfaz a comandos de `AnatomyViewer` y muestran sus eventos.
-- El estado de la interfaz (estructura seleccionada, capas activas) vive en un store de
-  Zustand del visor; los datos anatómicos llegan con TanStack Query.
+- **`packages/viewer-core`** contiene todo el estado y la lógica del visor. No importa React y
+  se prueba en Node, sin navegador ni WebGL. Los 16 componentes de la sección 8.4 son clases
+  independientes con sus propias pruebas. Se añaden `PointerInput` (clic frente a arrastre,
+  gestos de varios dedos) y `BenchmarkRunner` (medición reproducible). Lo que depende del
+  navegador vive en `src/adapters/`: camera-controls y GLTFLoader con Draco, KTX2 y Meshopt.
+- **`AnatomyViewer`** es la fachada: conecta los componentes, expone comandos (`select`,
+  `hide`, `isolate`, `setPlane`, `setQuality`...) y publica un estado inmutable (`ViewerStore`,
+  compatible con `useSyncExternalStore`) y eventos (`pick`, `loaded`, `error`, `invalidate`,
+  `frame`, `qualitychange`).
+- **La web** solo traduce la interfaz a comandos y pinta el estado. `ViewerCanvas.tsx` es el
+  único archivo que importa React Three Fiber; el resto del visor web se prueba en jsdom con el
+  núcleo real y un lienzo simulado.
+- El visor es **público** (ADR 0016) y se descarga solo al abrirlo (`React.lazy`): Three.js no
+  entra en el paquete principal.
 
-| Componente               | Responsabilidad                                                                                               |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| `AnatomyViewer`          | Fachada: inicializa los gestores, expone comandos y emite eventos                                             |
-| `SceneManager`           | Grupos por región y capa, añadir y retirar modelos, liberar memoria                                           |
-| `CameraManager`          | Cámara configurable, vistas predefinidas (anterior, posterior, lateral, superior...), encuadre de estructuras |
-| `LightingManager`        | Iluminación según el perfil gráfico                                                                           |
-| `RendererManager`        | Parámetros del renderer según el perfil, planos de corte, métricas (`renderer.info`)                          |
-| `ModelLoader`            | GLTFLoader con Draco, Meshopt y KTX2; carga progresiva y bajo demanda                                         |
-| `ModelCache`             | Caché en memoria (LRU) y del navegador; preparada para el modo sin conexión                                   |
-| `ModelRegistry`          | Índice nodo ↔ estructura a partir del manifiesto                                                              |
-| `SelectionManager`       | Selección individual y múltiple (comparación); traduce nodo → estructura                                      |
-| `RaycastManager`         | Intersección puntero/rayo con la escena, respetando visibilidad y capas                                       |
-| `HighlightManager`       | Resaltado (contorno o emisivo) sin modificar los materiales originales                                        |
-| `VisibilityController`   | Ocultar, mostrar y aislar estructuras                                                                         |
-| `TransparencyController` | Transparencia por estructura o por capa                                                                       |
-| `DissectionController`   | Retirada progresiva de capas de superficial a profunda                                                        |
-| `RelationshipRenderer`   | Resalta estructuras relacionadas y dibuja recorridos (inervación, irrigación)                                 |
-| `AnnotationManager`      | Etiquetas y anotaciones ancladas a estructuras                                                                |
+| Componente               | Responsabilidad                                                                                                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `AnatomyViewer`          | Fachada; carga progresiva; conserva el estado al cambiar de nivel de detalle; teclado; métricas                                                                                |
+| `SceneManager`           | Raíz `anatomy-root` y sustitución del modelo visible                                                                                                                           |
+| `CameraManager`          | Vistas anatómicas, encuadre, campo de visión, planos de recorte y límites de zoom según el modelo, teclado, movimiento reducido; los controles se inyectan (`ControlsAdapter`) |
+| `LightingManager`        | Luz hemisférica, principal y de relleno ajustadas al modelo; sombras del perfil alto                                                                                           |
+| `RendererManager`        | Recorte local, tono ACES, sRGB, fondo oscuro, pérdida de contexto y errores de shader, estadísticas por fotograma                                                              |
+| `ModelLoader`            | Descarga con progreso, verificación SHA-256, cancelación y análisis glTF                                                                                                       |
+| `ModelCache`             | LRU por perfil; libera (`dispose`) lo expulsado salvo si está en escena; estima la memoria                                                                                     |
+| `ModelRegistry`          | Índice nodo ↔ estructura del manifiesto, instancias (izquierda/derecha), nodos ausentes y sin mapear                                                                           |
+| `SelectionManager`       | Selección individual y múltiple (comparación, máximo 4)                                                                                                                        |
+| `RaycastManager`         | Rayo puntero-escena que respeta visibilidad, modo fantasma, opacidad y planos de corte                                                                                         |
+| `HighlightManager`       | Resaltado sin tocar los materiales originales                                                                                                                                  |
+| `VisibilityController`   | Ocultar, mostrar, aislar, capas, disección y filtros; explica por qué no se ve una estructura                                                                                  |
+| `TransparencyController` | Opacidad por estructura, por capa y modo fantasma                                                                                                                              |
+| `DissectionController`   | Pasos de disección y planos sagital, coronal y transversal                                                                                                                     |
+| `RelationshipRenderer`   | Resalta las relacionadas presentes en el modelo y traza guías desde la de origen                                                                                               |
+| `AnnotationManager`      | Posición en pantalla de las etiquetas por instancia, sin solapes ni etiquetas de la parte cortada                                                                              |
+| `PointerInput`           | Clic sin arrastre (tolerancia de 5 px), clic aditivo, doble clic, paso del ratón                                                                                               |
+| `BenchmarkRunner`        | Giro de 360° pintando sin pausa y resumen de los tiempos de fotograma                                                                                                          |
+
+`MaterialStates` (no es un gestor, sino el estado compartido de apariencia) clona el material de
+cada malla una sola vez. Así una estructura nunca cambia el aspecto de otra que comparta material,
+y al descargar el modelo se devuelven los originales.
+
+## Convención de ejes
+
+Posición anatómica, en metros (unidades de glTF): **Y+ superior, Z+ anterior y X+ izquierda
+del sujeto**, que mira hacia +Z. En la vista anterior, la izquierda del sujeto aparece a la
+derecha de la pantalla, como en un atlas. El gizmo de orientación rotula los ejes positivos
+(Izq, Sup, Ant). Los modelos deben exportarse con esta orientación (ADR 0019).
+
+## Carga y caché
+
+1. La web pide el manifiesto (`GET /api/v1/anatomy/assets/{id}/manifest/`) y registra su
+   tiempo de respuesta (métrica de la API).
+2. Con el lienzo creado (KTX2 necesita el renderer), `loadManifest` elige el archivo según el
+   perfil (`chooseFile`: nivel preferido y, si falta, el siguiente). Con **carga progresiva**
+   muestra primero el nivel LOW y lo sustituye después por el preferido. Si es el mismo
+   activo, se conservan selección, capas, ocultas, cortes y relaciones.
+3. `ModelLoader` descarga en flujo, informa del progreso y **verifica la suma SHA-256** del
+   manifiesto antes de analizar el archivo. Si no coincide, el modelo no se muestra.
+4. `ModelCache` conserva los modelos descargados (2, 4 o 6 según el perfil). Volver a un nivel
+   ya visto no descarga nada y lo expulsado se libera de la GPU.
+5. Una carga nueva cancela la anterior (`AbortController`), y un fallo inesperado al preparar
+   el modelo lo retira de la escena en lugar de dejarlo a medias.
 
 ## Manifiestos
 
-**Implementado en la Fase 2.** `GET /api/v1/anatomy/assets/{id}/manifest/` genera el
-manifiesto desde la base de datos (`asset_structure_map`); nunca se escribe a mano. Solo
-incluye nodos **verificados** de estructuras **publicadas**. El nombre del nodo de Blender
-no es la identidad de la estructura (ADR 0015). Ejemplo con datos ficticios:
+El manifiesto se genera desde la base de datos y nunca se escribe a mano. Solo incluye nodos
+**verificados** de estructuras **publicadas**. Desde el contrato **1.2.0**, cada nodo trae el
+nombre trilingüe de la estructura, de modo que el visor no necesita otra petición para
+mostrarlo. Ejemplo con el activo ficticio:
 
 ```json
 {
@@ -101,21 +156,29 @@ no es la identidad de la estructura (ADR 0015). Ejemplo con datos ficticios:
     "title": "[FICTICIO] Modelo de ejemplo del brazo",
     "version": "1.0.0",
     "region": "arm",
-    "layer": "MUSCLES",
-    "lods": ["HIGH"],
+    "layer": null,
+    "lods": ["HIGH", "LOW"],
     "files": [
       {
         "lod": "HIGH",
         "format": "GLB",
-        "url": "<ANATOMY_ASSETS_BASE_URL>/ficticio/brazo/v1/modelo-high.glb",
-        "size_bytes": null,
-        "checksum_sha256": null,
+        "url": "/dev-assets/ficticio/brazo/v1/modelo-high.glb",
+        "size_bytes": 188764,
+        "checksum_sha256": "<sha-256>",
         "compression": null
+      },
+      {
+        "lod": "LOW",
+        "format": "GLB",
+        "url": "/dev-assets/ficticio/brazo/v1/modelo-low.glb",
+        "size_bytes": 19832,
+        "checksum_sha256": "<sha-256>",
+        "compression": "draco"
       }
     ]
   },
   "provenance": {
-    "code": "PRV-0005",
+    "code": "<código>",
     "license": "[FICTICIO] Licencia de prueba",
     "license_url": "https://example.com/licencia-ficticia",
     "attribution": "[FICTICIO] Modelo de prueba sin valor anatómico."
@@ -126,6 +189,11 @@ no es la identidad de la estructura (ADR 0015). Ejemplo con datos ficticios:
       "structure_id": "<uuid>",
       "structure_code": "AL-000005",
       "structure_version": 1,
+      "name": {
+        "es": "[FICTICIO] Músculo de ejemplo",
+        "en": "[FICTITIOUS] Example muscle",
+        "la": ""
+      },
       "type": "MUSCLE",
       "layer": "MUSCLES",
       "laterality": "LEFT",
@@ -137,73 +205,199 @@ no es la identidad de la estructura (ADR 0015). Ejemplo con datos ficticios:
 }
 ```
 
-Los nodos izquierdo y derecho de una estructura par apuntan a la misma estructura, con
-`laterality` distinta. La atribución de la licencia acompaña siempre al activo.
+**Correspondencia de nodos (ADR 0015).** Los nombres se normalizan como hace GLTFLoader
+(`PropertyBinding.sanitizeNodeName`: espacios a `_`, sin `[]\.:/`). Si dos nodos mapeados
+están anidados, cada malla pertenece al más profundo. Los nodos izquierdo y derecho de una
+estructura par son instancias de la misma estructura. Un nodo del manifiesto que no existe en
+el archivo se anota en `missingNodes`. Una malla sin estructura es **contexto**: se ve y tapa lo
+que hay detrás, pero no se puede seleccionar (`unmappedNodes`).
 
-Si un nodo del GLB no figura en el manifiesto, no es seleccionable y se registra como
-error de correspondencia.
+## Capas, disección y planos
 
-## Capas y disección
+- La capa de cada estructura viene del manifiesto (y este, del tipo de estructura o del valor
+  que fije la edición).
+- **Orden de disección por defecto** (propuesta **pendiente del revisor anatómico**): piel,
+  tejido subcutáneo, fascia, músculos, tendones, estructuras linfáticas, venas, arterias,
+  nervios, ligamentos, articulaciones, huesos y órganos. La profundidad real depende de la
+  región; cada activo podrá definir su propio orden (`dissectionOrder`). Solo cuentan las
+  capas presentes en el modelo.
+- **Planos:** el sagital corta en X, el coronal en Z y el transversal en Y. Su posición va de −1
+  a 1 dentro de la caja del modelo y por defecto conservan la mitad negativa del eje (derecha,
+  posterior e inferior); «Conservar la otra mitad» la invierte. Se aplican como
+  `clippingPlanes` de cada material (`renderer.localClippingEnabled`). El rayo descarta los
+  impactos en la parte recortada y las etiquetas de esa parte se ocultan.
+- **Por qué no se ve algo:** `hiddenReason` devuelve `hidden`, `layer`, `dissected`, `isolation`
+  o `filter`. «Mostrar en el modelo» (`reveal`) quita solo lo que oculta esa estructura.
 
-- Cada nodo pertenece a una de las 13 capas (según el tipo de la estructura y el manifiesto).
-- La disección retira capas de forma progresiva, de superficial a profunda, usando el orden
-  de capas y las relaciones `SUPERFICIAL_TO`/`DEEP_TO` cuando existan.
-- Ocultar es un estado de visibilidad; cortar usa planos de recorte del renderer (planos
-  sagital, coronal y transversal). Ninguna operación modifica la geometría original.
+## Selección, resaltado y etiquetas
 
-## Rendimiento
+- **Prioridad del resaltado:** seleccionada > comparadas > bajo el puntero > relacionadas. Los
+  colores no son la única pista: la selección se nombra en el panel y se anuncia en una región
+  `aria-live`.
+- **Rayo:** solo mallas visibles en todo su árbol, no fantasma, con opacidad mayor de 0,05 y en la
+  parte conservada por los planos. La geometría de contexto visible tapa lo que hay detrás.
+- **Paso del ratón:** como mucho un raycast por fotograma y solo con ratón, nunca en pantallas
+  táctiles ni en el perfil bajo.
+- **Etiquetas:** HTML sobre el lienzo, una por instancia (una estructura par tiene dos). Se
+  recolocan en cada fotograma escribiendo directamente en el DOM. Con «Todas», se ocultan las
+  que se solaparían con otra más cercana a la cámara. Son `aria-hidden`: el panel de selección
+  ofrece el nombre accesible.
 
-Perfiles gráficos **LOW**, **MEDIUM** y **HIGH**. Parámetros previstos: límite de densidad
-de píxeles, antialiasing, sombras, resolución de texturas KTX2, nivel de LOD, número de
-cargas simultáneas y efectos de posprocesado. El perfil inicial se elige por capacidades
-del dispositivo y el usuario puede cambiarlo.
+## Relaciones
 
-- No se fijarán objetivos de FPS sin medirlos en dispositivos reales (sección 18).
-- Métricas que se registrarán: FPS, tiempo de carga, memoria, peso de archivos, tiempo de
-  respuesta de la API y errores de renderizado.
-- Carga por regiones y capas bajo demanda, LOD, compresión de geometría y texturas, caché
-  HTTP con rutas versionadas en la CDN y liberación explícita (`dispose`) de geometrías,
-  materiales y texturas al descargar una región.
+El panel de selección carga `GET /api/v1/anatomy/structures/{id}/relations/`. Muestra todas
+las relaciones publicadas e indica las que no están en el modelo. Al activar «Resaltar las
+relaciones», `RelationshipRenderer` colorea las presentes según su categoría (funcional,
+estructural o topográfica) y traza una guía desde el centro de la estructura de origen.
 
-## Cadena de producción de activos (propuesta)
+## Cámara y teclado
+
+camera-controls aporta rotación, zoom hacia el cursor y desplazamiento, con amortiguación. Al
+cargar un modelo se ajustan los planos de recorte de la cámara y los límites de zoom a su
+tamaño. Teclado en el lienzo (enfocable, `role="application"` con instrucciones):
+
+| Tecla           | Acción                                  |
+| --------------- | --------------------------------------- |
+| Flechas         | Girar 10°                               |
+| `+` / `=` / `−` | Acercar o alejar                        |
+| `F`             | Encuadrar la selección                  |
+| `Esc`           | Quitar la selección                     |
+| Doble clic      | Encuadrar la estructura pulsada (ratón) |
+
+Con `prefers-reduced-motion` (o si el usuario lo desactiva) no hay transiciones de cámara.
+
+## Renderizado y rendimiento
+
+- **Pintado bajo demanda** (`frameloop="demand"`): en reposo no se pinta, lo que ahorra
+  batería en móviles. El núcleo emite `invalidate` cuando cambia algo visible y los controles
+  avisan cuando se mueve la cámara.
+- **Perfiles** (sección 18). **No son objetivos de FPS:** son configuraciones que se
+  calibrarán con mediciones en dispositivos reales.
+
+| Parámetro                   | LOW                 | MEDIUM              | HIGH                |
+| --------------------------- | ------------------- | ------------------- | ------------------- |
+| Densidad de píxeles máxima  | 1                   | 1,5                 | 2                   |
+| Antialiasing                | No                  | Sí                  | Sí                  |
+| Sombras (PCF)               | No                  | No                  | Sí                  |
+| Nivel de detalle preferido  | LOW → MEDIUM → HIGH | MEDIUM → LOW → HIGH | HIGH → MEDIUM → LOW |
+| Modelos en caché            | 2                   | 4                   | 6                   |
+| Resaltado al pasar el ratón | No                  | Sí                  | Sí                  |
+
+- **Perfil inicial:** la preferencia guardada del usuario, `?calidad=baja|media|alta` en la URL o
+  lo que sugieren las pistas del dispositivo (memoria, núcleos, puntero táctil, ahorro de datos).
+- **Calidad adaptativa:** si durante la interacción hay 3 ventanas seguidas de un segundo por
+  debajo de 30 FPS, baja un nivel y lo anuncia. Nunca sube sola. Son **parámetros iniciales**
+  que se calibrarán con el [protocolo de medición](performance/MEASUREMENT_PROTOCOL.md). Los FPS
+  solo se miden en tramos continuos: con el pintado bajo demanda, el reposo no es lentitud.
+- **Cambios de perfil:** la densidad de píxeles, las sombras, la caché y el resaltado se aplican
+  al momento; el nivel de detalle, con «Cargar el nivel de detalle de esta calidad»; el
+  antialiasing exige recrear el contexto WebGL, así que solo cambia tras una elección del usuario.
+  El visor se vuelve a conectar al lienzo nuevo conservando el modelo, el estado y la vista.
+- **Métricas** (panel «Rendimiento»): FPS, tiempo de fotograma, triángulos, llamadas de dibujo,
+  geometría en memoria, memoria de JavaScript (Chromium), última carga, bytes descargados,
+  respuesta de la API y errores de render, de contexto y de carga. «Medir el rendimiento» gira el
+  modelo 360° durante 10 s y resume media, percentil 95 y peor fotograma. «Exportar las métricas»
+  descarga un JSON con los datos del dispositivo para el protocolo de medición.
+- **Optimización (sección 8.6):** carga progresiva y bajo demanda por activo, LOD, Draco
+  (geometría), KTX2/Basis y Meshopt preparados, caché LRU, `dispose` de geometrías, materiales y
+  texturas, perfiles y adaptación. Nunca se carga el cuerpo entero: cada activo es una región.
+
+## Decodificadores y archivos de desarrollo
+
+- **Decodificadores propios:** Draco y Basis se sirven desde `/decoders/` en el propio origen,
+  sin CDN externa. En desarrollo los sirve el plugin `vite-plugins/viewerAssets.ts`. En el build
+  se copian a `dist/decoders/` con su aviso de terceros y su licencia (Apache 2.0), y se eliminan
+  las copias duplicadas que Three.js referencia con `import.meta.url`. Esas rutas no funcionan en
+  desarrollo con pnpm: Vite devuelve la página de la aplicación.
+- **`/dev-assets/`:** el plugin sirve `apps/web/dev-assets/` (el modelo ficticio) solo en el
+  servidor de desarrollo y en `vite preview`. Nunca se copia al build y en producción
+  `ANATOMY_ASSETS_BASE_URL` apunta a la CDN.
+
+## Modelo geométrico ficticio
+
+`tools/asset-pipeline` genera con Three.js y glTF Transform dos «miembros» simétricos de
+primitivas: piel, fascia, músculo, dos huesos, articulación, nervio, arteria y vena por lado, más
+un anillo sin mapear que hace de contexto. **No representa anatomía real.**
+
+| Nivel | Tamaño   | Triángulos | Compresión |
+| ----- | -------- | ---------- | ---------- |
+| HIGH  | 184 KiB  | 19 360     | Ninguna    |
+| LOW   | 19,4 KiB | 3306       | Draco      |
+
+El generador es determinista: regenerar produce exactamente los mismos bytes, y una prueba lo
+comprueba. Escribe los GLB en `apps/web/dev-assets/` y sus metadatos (tamaño, SHA-256 y nodos
+mapeados) en `seed_fictitious_content`, que crea el activo, sus dos archivos y los 18 mapeos.
+
+```bash
+pnpm --filter @anatomy-lab/asset-tools generate:fictitious
+```
+
+```bash
+pnpm --filter @anatomy-lab/asset-tools inspect apps/web/dev-assets/ficticio/brazo/v1/modelo-low.glb
+```
+
+`inspect` lista nodos, triángulos, extensiones, caja, tamaño y SHA-256 de cualquier GLB (con
+Draco). Sirve para rellenar los metadatos de `AssetFile` y revisar los nombres de nodo antes de
+aprobar un activo real.
+
+## Cadena de producción de activos reales (pendiente de modelos con licencia)
 
 1. Registro de procedencia aprobado ([LICENSING](LICENSING.md)): sin él no se importa nada.
-2. Limpieza en Blender (escala, orientación en posición anatómica, nombres de nodos).
+2. Limpieza en Blender: escala en metros, posición anatómica con la convención de ejes y
+   nombres de nodo estables.
 3. Exportación a GLB por región y capa.
-4. Optimización con glTF Transform: deduplicación, simplificación por LOD, Meshopt o Draco
+4. Optimización con glTF Transform: `weld`, `dedup`, `prune`, LOD con `simplify`, Draco o Meshopt
    y texturas KTX2.
-5. Validación con glTF Validator y comprobación de que cada nodo tiene estructura.
-6. Generación del manifiesto, subida al almacenamiento S3 compatible con ruta versionada y
-   registro del activo.
+5. Validación (glTF Validator e `inspect`) y comprobación de que cada nodo tiene estructura.
+6. Subida al almacenamiento con ruta versionada, registro de `AssetFile` (tamaño y SHA-256) y
+   mapeos verificados.
 
-Los archivos fuente (`.blend`) no se guardan en git (`assets/anatomy/**/source/` está
-ignorado); los binarios publicados se sirven desde la CDN.
+## Accesibilidad
 
-## Accesibilidad del visor
+- Alternativa sin 3D: la lista de estructuras (búsqueda y filtros) permite seleccionar y
+  consultar todo con teclado y lector de pantalla.
+- Lienzo enfocable con instrucciones (`aria-describedby`), teclado completo y foco visible.
+- Anuncios `aria-live` de la selección, la comparación y los cambios automáticos de calidad.
+- Pestañas con el patrón WAI-ARIA (flechas, Inicio y Fin).
+- Movimiento reducido respetado. El color no es la única forma de transmitir información.
 
-- Alternativa sin 3D: árbol de estructuras y fichas navegables con teclado y lector de
-  pantalla.
-- Controles de teclado para rotar, acercar y recorrer estructuras; anuncio de la selección
-  en una región `aria-live`.
-- Con `prefers-reduced-motion`, sin animaciones de cámara.
+## Errores
+
+| Situación                                 | Comportamiento                                                      |
+| ----------------------------------------- | ------------------------------------------------------------------- |
+| Sin WebGL                                 | No se monta el lienzo y se explica el motivo                        |
+| Manifiesto inexistente o no publicado     | «Este modelo no existe o ya no está publicado»                      |
+| Archivo ausente, HTTP, red o análisis     | Mensaje traducido por código (`LoadErrorCode`) y «Reintentar»       |
+| Suma SHA-256 distinta                     | El modelo no se muestra (integridad)                                |
+| Falla el nivel siguiente tras mostrar LOW | Se conserva el nivel visible y se informa del error                 |
+| Pérdida del contexto WebGL                | Aviso; se cuenta en las métricas y el navegador intenta restaurarlo |
+| Error al compilar un shader               | Se registra en consola y en las métricas                            |
 
 ## Pruebas
 
-| Nivel       | Herramienta                             | Qué se prueba                                                                                                      |
-| ----------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Unitario    | Vitest                                  | Gestores de `viewer-core` sobre objetos de Three.js sin WebGL (registro, selección, visibilidad, capas, disección) |
-| Componente  | Vitest y el renderer de pruebas de R3F  | Integración de los paneles con el visor                                                                            |
-| Visual      | Playwright                              | Capturas de escenas de referencia con cámara fija                                                                  |
-| Rendimiento | Protocolo manual en dispositivos reales | Métricas de la sección anterior por perfil                                                                         |
+| Nivel       | Herramienta                        | Qué se prueba                                                                                                                          |
+| ----------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Unitario    | Vitest (Node)                      | Los 18 componentes y la fachada sobre objetos reales de Three.js, sin WebGL (93 pruebas, 99 % de sentencias)                           |
+| Componente  | Vitest + Testing Library (jsdom)   | Página del visor con el núcleo real y un lienzo simulado: paneles, selección, capas, cortes, calidad, exportación, teclado y errores   |
+| Activos     | Vitest (Node)                      | Modelo ficticio: nodos, convención de ejes, Draco, GLB versionados y metadatos coincidentes, regeneración idéntica                     |
+| E2E         | Playwright con WebGL (SwiftShader) | Carga progresiva con Draco, clic en el modelo, disección, relaciones, plano, etiquetas, búsqueda y métricas; calidad baja solo con LOW |
+| Rendimiento | Protocolo en dispositivos reales   | [MEASUREMENT_PROTOCOL](performance/MEASUREMENT_PROTOCOL.md)                                                                            |
 
-## Móvil
+## Limitaciones conocidas
 
-No se asume que React Three Fiber para navegador funcione en React Native. La tecnología
-del visor móvil se decidirá con un spike comparativo al inicio de la Fase 7
-([apps/mobile](../apps/mobile/README.md)).
+- **Cortes huecos:** los planos no dibujan tapas en la sección, así que se ve el interior.
+- **Etiquetas sin oclusión:** las de estructuras internas se muestran aunque las tape otra.
+- **KTX2 sin probar con un modelo real:** está configurado, pero el modelo ficticio no tiene
+  texturas.
+- **Aviso de dependencia:** React Three Fiber 9.8 usa `THREE.Clock`, que Three.js r187 marca como
+  obsoleto (aviso en consola, sin efecto). Desaparecerá cuando R3F lo actualice.
+- **Sin caché persistente:** no hay caché sin conexión (IndexedDB o service worker). Llegará con
+  la sincronización móvil (Fase 8).
+- **Móvil nativo:** no se asume que React Three Fiber funcione en React Native. El núcleo no
+  depende de React y podrá reutilizarse; la tecnología se decidirá con un spike en la Fase 7.
 
 ## Cuestiones abiertas
 
-1. Confirmar `packages/viewer-core` (propuesta A7 del [análisis inicial](architecture/PHASE_0_ANALYSIS.md)).
-2. Fuentes de modelos y su licencia (bloquea la cadena de activos).
-3. Dispositivos de referencia para las mediciones de rendimiento.
+1. **Revisor anatómico:** orden de disección por región y capas de cada tipo de estructura.
+2. **Modelos con licencia** para sustituir al ficticio (bloquea la cadena de activos reales).
+3. **Dispositivos de referencia** para calibrar los perfiles y la calidad adaptativa.

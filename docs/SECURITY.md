@@ -1,6 +1,6 @@
 # Seguridad
 
-> Controles implementados en las Fases 1 y 2 y pendientes por fase. Requisitos de la sección 16
+> Controles implementados en las Fases 1 a 3 y pendientes por fase. Requisitos de la sección 16
 > del documento maestro.
 
 ## Principios
@@ -44,6 +44,10 @@
 | Datos ficticios                              | Producción no permite publicar ni aprobar datos ficticios (`ANATOMY_ALLOW_FICTITIOUS_CONTENT = False`)                                                                                                                         | `config/settings/production.py`                                               |
 | Material de terceros                         | Sin procedencia aprobada que permita el uso comercial, un activo no se aprueba                                                                                                                                                 | `apps/assets/services.py`                                                     |
 | Reportes de errores                          | Solo con sesión y sobre contenido publicado; límite de 20 por hora                                                                                                                                                             | `apps/anatomy/api/views.py`                                                   |
+| Integridad de los modelos 3D                 | El visor verifica la suma SHA-256 del manifiesto antes de analizar un archivo; si no coincide, no lo muestra                                                                                                                   | `packages/viewer-core/src/managers/ModelLoader.ts`                            |
+| Sin dependencias externas en ejecución       | Los decodificadores Draco y Basis se sirven desde el propio origen (`/decoders/`), nunca desde una CDN de terceros                                                                                                             | `apps/web/vite-plugins/viewerAssets.ts`                                       |
+| Archivos de desarrollo fuera del build       | `/dev-assets/` solo existe en el servidor de desarrollo y en `vite preview`; el plugin no sale de su carpeta (`../` devuelve 403) y responde 404 a lo que no existe                                                            | `apps/web/vite-plugins/viewerAssets.ts`                                       |
+| Métricas del visor                           | Se calculan en el navegador y no se envían a ningún servidor. El informe JSON (con datos del dispositivo) solo se descarga si el usuario lo pide                                                                               | `apps/web/src/features/viewer/`                                               |
 
 Las protecciones de autenticación, cookies, CSRF, permisos, límites de peticiones, errores,
 redirección y ajustes de producción (`check --deploy`) tienen pruebas automáticas
@@ -63,17 +67,17 @@ de concurrencia real (dos hilos y transacciones verdaderas).
 
 ## Pendientes
 
-| Pendiente                                                                                                                                                                                                      | Fase                                             |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| Restablecer la contraseña y verificar el correo (**reprogramado** desde la Fase 2: requiere elegir el proveedor de correo, aún no hay usuarios reales y las cuentas de los editores las crea un administrador) | 5 (antes de abrir el registro a usuarios reales) |
-| Configurar `DJANGO_NUM_PROXIES` según el proxy real (IP del cliente para los límites)                                                                                                                          | 10                                               |
-| Content-Security-Policy y cabeceras en la CDN o el proxy                                                                                                                                                       | 10                                               |
-| Escaneo de dependencias (Dependabot o similar) y de secretos en la CI                                                                                                                                          | 10                                               |
-| Copias de seguridad cifradas, restauración probada y monitorización                                                                                                                                            | 10                                               |
-| Política de privacidad, retención y derechos de los usuarios (jurisdicción por decidir)                                                                                                                        | Antes de datos reales (8)                        |
-| Almacenamiento seguro en el móvil (`expo-secure-store`)                                                                                                                                                        | 7                                                |
-| Pagos solo mediante proveedor externo, sin datos de tarjetas                                                                                                                                                   | 9                                                |
-| Prueba de penetración externa                                                                                                                                                                                  | 10                                               |
+| Pendiente                                                                                                                                                                                                                                                               | Fase                                             |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| Restablecer la contraseña y verificar el correo (**reprogramado** desde la Fase 2: requiere elegir el proveedor de correo, aún no hay usuarios reales y las cuentas de los editores las crea un administrador)                                                          | 5 (antes de abrir el registro a usuarios reales) |
+| Configurar `DJANGO_NUM_PROXIES` según el proxy real (IP del cliente para los límites)                                                                                                                                                                                   | 10                                               |
+| Content-Security-Policy y cabeceras en la CDN o el proxy. El visor necesitará `script-src 'wasm-unsafe-eval'` (decodificadores WebAssembly), `worker-src 'self' blob:` (DRACOLoader y KTX2Loader crean workers desde blobs) y `connect-src` hacia la CDN de los modelos | 10                                               |
+| Escaneo de dependencias (Dependabot o similar) y de secretos en la CI                                                                                                                                                                                                   | 10                                               |
+| Copias de seguridad cifradas, restauración probada y monitorización                                                                                                                                                                                                     | 10                                               |
+| Política de privacidad, retención y derechos de los usuarios (jurisdicción por decidir)                                                                                                                                                                                 | Antes de datos reales (8)                        |
+| Almacenamiento seguro en el móvil (`expo-secure-store`)                                                                                                                                                                                                                 | 7                                                |
+| Pagos solo mediante proveedor externo, sin datos de tarjetas                                                                                                                                                                                                            | 9                                                |
+| Prueba de penetración externa                                                                                                                                                                                                                                           | 10                                               |
 
 ## Notificar una vulnerabilidad
 

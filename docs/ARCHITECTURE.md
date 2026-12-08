@@ -1,6 +1,6 @@
 # Arquitectura
 
-> Estado: Fases 1 y 2 implementadas. Las piezas de fases posteriores aparecen marcadas como
+> Estado: Fases 1 a 3 implementadas. Las piezas de fases posteriores aparecen marcadas como
 > **previstas** o **propuesta**. Las decisiones están registradas en [decisions/](decisions/README.md).
 
 ## Visión general
@@ -17,7 +17,7 @@ flowchart LR
   end
   PG[(PostgreSQL 17)]
   RD[(Redis 7<br/>caché, límites, broker)]
-  S3[(Almacenamiento S3 compatible<br/>+ CDN<br/><i>Fases 2-3 y 10</i>)]
+  S3[(Almacenamiento S3 compatible<br/>+ CDN<br/><i>Fase 10; en desarrollo, /dev-assets</i>)]
 
   W -- "/api (mismo origen)" --> API
   M -. "/api" .-> API
@@ -107,12 +107,19 @@ que nada sin revisar llega a los estudiantes (ADR 0011 y ADR 0012).
 | `src/hooks`, `src/utils`, `src/styles` | Utilidades, validaciones, tokens de diseño                                                        |
 | `src/test`                             | Utilidades de prueba (simulación de la API, renderizado con rutas)                                |
 
-Funcionalidades actuales: `landing`, `authentication`, `dashboard` y `system-status`.
-Las previstas en el documento maestro (`anatomy`, `viewer`, `dissection`, `library`,
-`learning`, `assessments`, `clinical`, `radiology`) se crearán en su fase.
+Funcionalidades actuales: `landing`, `authentication`, `dashboard`, `system-status` y
+`viewer` (visor 3D, Fase 3, cargado bajo demanda). Las demás previstas en el documento
+maestro (`anatomy`, `dissection`, `library`, `learning`, `assessments`, `clinical`,
+`radiology`) se crearán en su fase. La disección virtual forma parte del visor.
+
+`vite-plugins/viewerAssets.ts` sirve los decodificadores del visor (Draco y Basis) desde el
+propio origen y, solo en desarrollo, los modelos de `dev-assets/`
+([3D_ENGINE](3D_ENGINE.md#decodificadores-y-archivos-de-desarrollo)).
 
 **Estado:** TanStack Query para datos del servidor; Zustand solo para estado de cliente
-(sesión y preferencias). El access token vive únicamente en memoria.
+(sesión y preferencias, también las del visor). El estado del visor 3D vive en su núcleo
+(`ViewerStore` de `viewer-core`) y React lo lee con `useSyncExternalStore`. El access token
+vive únicamente en memoria.
 
 ### Flujo de sesión
 
@@ -135,14 +142,20 @@ Detalle y alternativas en [ADR 0004](decisions/0004-jwt-access-en-memoria-refres
 
 ## Paquetes compartidos (`packages/`)
 
-| Paquete          | Estado            | Contenido                                                                       |
-| ---------------- | ----------------- | ------------------------------------------------------------------------------- |
-| `api-client`     | Fase 1            | Tipos generados desde OpenAPI, cliente `openapi-fetch`, `ApiError` y utilidades |
-| `viewer-core`    | **Propuesta** (3) | Núcleo del visor 3D independiente de React ([3D_ENGINE](3D_ENGINE.md))          |
-| `anatomy-domain` | Previsto (2-4)    | Tipos y reglas del dominio anatómico compartidos por web y móvil                |
-| `design-system`  | Previsto (7)      | Tokens y componentes compartidos con la app móvil                               |
-| `validation`     | Previsto (7)      | Validaciones de formularios compartidas                                         |
-| `shared-types`   | Previsto          | Solo tipos que no procedan de la API (los de la API los genera `api-client`)    |
+| Paquete          | Estado         | Contenido                                                                                        |
+| ---------------- | -------------- | ------------------------------------------------------------------------------------------------ |
+| `api-client`     | Fase 1         | Tipos generados desde OpenAPI, cliente `openapi-fetch`, `ApiError` y utilidades                  |
+| `viewer-core`    | Fase 3         | Núcleo del visor 3D sobre Three.js, independiente de React ([3D_ENGINE](3D_ENGINE.md), ADR 0018) |
+| `anatomy-domain` | Previsto (2-4) | Tipos y reglas del dominio anatómico compartidos por web y móvil                                 |
+| `design-system`  | Previsto (7)   | Tokens y componentes compartidos con la app móvil                                                |
+| `validation`     | Previsto (7)   | Validaciones de formularios compartidas                                                          |
+| `shared-types`   | Previsto       | Solo tipos que no procedan de la API (los de la API los genera `api-client`)                     |
+
+Herramientas (`tools/`, fuera del código que se distribuye):
+
+| Paquete                | Estado | Contenido                                                                                  |
+| ---------------------- | ------ | ------------------------------------------------------------------------------------------ |
+| `tools/asset-pipeline` | Fase 3 | Modelo geométrico FICTICIO de desarrollo e inspección de GLB con glTF Transform (ADR 0020) |
 
 ## Estructura del monorepositorio
 
@@ -167,13 +180,16 @@ ANATOMY-LAB-3D/
 │   │   └── manage.py
 │   ├── web/                      React + TypeScript + Vite
 │   │   ├── public/
+│   │   ├── dev-assets/           [F3] modelo ficticio (solo desarrollo, fuera del build)
+│   │   ├── vite-plugins/         [F3] decodificadores y dev-assets del visor
 │   │   └── src/ app/ components/ features/ hooks/ i18n/ layouts/
 │   │            services/ stores/ styles/ test/ utils/
 │   └── mobile/                   [F7] React Native + Expo (hoy, solo el plan)
 ├── packages/
 │   ├── api-client/               [F1] contrato OpenAPI y cliente tipado
-│   └── viewer-core/ anatomy-domain/ design-system/ validation/
-│       shared-types/             [F2-F7]
+│   ├── viewer-core/              [F3] núcleo del visor 3D (Three.js, sin React)
+│   └── anatomy-domain/ design-system/ validation/
+│       shared-types/             [F4-F7]
 ├── assets/anatomy/               [F2-F3] manifiestos y activos optimizados por región
 ├── infrastructure/
 │   ├── docker/                   [F1] Dockerfiles de backend y web
@@ -183,6 +199,7 @@ ANATOMY-LAB-3D/
 │   └── database/ api/ anatomy/ licensing/ security/   (cuando tengan contenido)
 ├── scripts/                      verificación del entorno (Windows y Linux/macOS)
 ├── tests/e2e/                    [F1] Playwright sobre el stack completo
+├── tools/asset-pipeline/         [F3] herramientas de activos 3D (desarrollo)
 ├── .github/workflows/ci.yml      [F1] integración continua
 ├── docker-compose.yml
 ├── pnpm-workspace.yaml
@@ -190,35 +207,36 @@ ANATOMY-LAB-3D/
 └── README.md
 ```
 
-| Ampliación respecto al documento maestro         | Motivo                                                                               |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| `apps/backend/apps/core/`                        | Piezas transversales (salud, errores, paginación) que no pertenecen a ningún dominio |
-| `apps/backend/config/settings/` por entorno      | Separar desarrollo, pruebas y producción (sección 4.5)                               |
-| `apps/backend/locale/`                           | Mensajes de la API en español                                                        |
-| `apps/web/src/i18n/` y `src/test/`               | Textos bilingües tipados y utilidades de prueba                                      |
-| `packages/viewer-core/` (propuesta)              | Visor testeable y separado de React (sección 8.4)                                    |
-| `docs/setup/` y `docs/reports/`                  | Guía de instalación e informes de fase                                               |
-| `tests/e2e/` como paquete del espacio de trabajo | Playwright con sus propias dependencias                                              |
-| `.github/workflows/`                             | Integración continua (sección 4.5)                                                   |
+| Ampliación respecto al documento maestro          | Motivo                                                                               |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `apps/backend/apps/core/`                         | Piezas transversales (salud, errores, paginación) que no pertenecen a ningún dominio |
+| `apps/backend/config/settings/` por entorno       | Separar desarrollo, pruebas y producción (sección 4.5)                               |
+| `apps/backend/locale/`                            | Mensajes de la API en español                                                        |
+| `apps/web/src/i18n/` y `src/test/`                | Textos bilingües tipados y utilidades de prueba                                      |
+| `packages/viewer-core/`                           | Visor testeable y separado de React (sección 8.4, ADR 0018)                          |
+| `tools/asset-pipeline/`                           | Generar e inspeccionar activos 3D sin mezclarlo con el código distribuido (ADR 0020) |
+| `apps/web/dev-assets/` y `apps/web/vite-plugins/` | Modelo ficticio solo en desarrollo y decodificadores desde el propio origen          |
+| `docs/setup/` y `docs/reports/`                   | Guía de instalación e informes de fase                                               |
+| `tests/e2e/` como paquete del espacio de trabajo  | Playwright con sus propias dependencias                                              |
+| `.github/workflows/`                              | Integración continua (sección 4.5)                                                   |
 
 ## Versiones de referencia
 
-| Componente     | Versión | Componente                    | Versión |
-| -------------- | ------- | ----------------------------- | ------- |
-| Node.js        | 24 LTS  | Python                        | 3.13    |
-| pnpm           | 10.34   | Django                        | 5.2 LTS |
-| TypeScript     | 6.0     | Django REST Framework         | 3.18    |
-| React          | 19.3    | djangorestframework-simplejwt | 5.5     |
-| Vite           | 8.4     | drf-spectacular               | 0.30    |
-| Tailwind CSS   | 4.3     | Celery                        | 5.7     |
-| React Router   | 8.5     | psycopg                       | 3.3     |
-| TanStack Query | 5.108   | PostgreSQL                    | 17      |
-| Zustand        | 5.1     | Redis                         | 7       |
-| Vitest         | 5.1     | pytest                        | 9.2     |
-| Playwright     | 1.65    | Ruff                          | 0.17    |
-
-Three.js, React Three Fiber y Drei se añadirán en la Fase 3: no se instalan dependencias que
-todavía no se usan.
+| Componente      | Versión | Componente                    | Versión    |
+| --------------- | ------- | ----------------------------- | ---------- |
+| Node.js         | 24 LTS  | Python                        | 3.13       |
+| pnpm            | 10.34   | Django                        | 5.2 LTS    |
+| TypeScript      | 6.0     | Django REST Framework         | 3.18       |
+| React           | 19.3    | djangorestframework-simplejwt | 5.5        |
+| Vite            | 8.4     | drf-spectacular               | 0.30       |
+| Tailwind CSS    | 4.3     | Celery                        | 5.7        |
+| React Router    | 8.5     | psycopg                       | 3.3        |
+| TanStack Query  | 5.108   | PostgreSQL                    | 17         |
+| Zustand         | 5.1     | Redis                         | 7          |
+| Vitest          | 5.1     | pytest                        | 9.2        |
+| Playwright      | 1.65    | Ruff                          | 0.17       |
+| Three.js        | r187    | React Three Fiber / Drei      | 9.8 / 10.7 |
+| camera-controls | 3.1     | glTF Transform (herramientas) | 4.5        |
 
 ## Entornos
 

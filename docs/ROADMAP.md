@@ -10,8 +10,8 @@
 | ---- | ---------------- | ---------------------------------------------------------------- | ----------------------------------------------------- |
 | 1    | Fundamentos      | Infraestructura local funcional                                  | **Completada** ([informe](reports/PHASE_1_REPORT.md)) |
 | 2    | Modelo anatómico | Base de conocimiento preparada para todos los sistemas           | **Completada** ([informe](reports/PHASE_2_REPORT.md)) |
-| 3    | Motor 3D         | Visor 3D funcional                                               | Pendiente de autorización                             |
-| 4    | Integración      | Atlas 3D conectado a la base de datos (**primera demostración**) | Pendiente                                             |
+| 3    | Motor 3D         | Visor 3D funcional                                               | **Completada** ([informe](reports/PHASE_3_REPORT.md)) |
+| 4    | Integración      | Atlas 3D conectado a la base de datos (**primera demostración**) | Pendiente de autorización                             |
 | 5    | Aprendizaje      | Plataforma académica funcional                                   | Pendiente                                             |
 | 6    | Evaluaciones     | Laboratorio de evaluación                                        | Pendiente                                             |
 | 7    | Aplicación móvil | Aplicación móvil funcional                                       | Pendiente                                             |
@@ -51,9 +51,23 @@ publicar contenido real:
 ### Fase 3. Motor 3D
 
 Escena, cámara, iluminación, ModelLoader, selección, raycasting, capas, transparencia,
-resaltado y controles. Diseño: [3D_ENGINE](3D_ENGINE.md).
-Criterios propuestos: componentes del visor con pruebas unitarias; carga por regiones;
-perfiles LOW, MEDIUM y HIGH con mediciones reales registradas.
+resaltado y controles. **Completada**: visor público en `/viewer` con las 20 funciones de la
+sección 8.2, núcleo `packages/viewer-core` y modelo geométrico ficticio de prueba
+([3D_ENGINE](3D_ENGINE.md) e [informe](reports/PHASE_3_REPORT.md)).
+
+Criterios de aceptación:
+
+- componentes del visor con pruebas unitarias: **cumplido** (93 pruebas en Node, 99 % de
+  sentencias) y E2E con WebGL real;
+- carga por activo (cada activo es una región) y bajo demanda, con LOD y compresión:
+  **cumplido**;
+- perfiles LOW, MEDIUM y HIGH: **implementados**. Las **mediciones en dispositivos reales**
+  siguen pendientes: hay instrumentación y [protocolo](performance/MEASUREMENT_PROTOCOL.md),
+  pero faltan los dispositivos de referencia. Sin ellas, los perfiles y la calidad adaptativa
+  quedan como provisionales.
+
+Siguen abiertos, como en la Fase 2: el revisor anatómico (que validará, entre otras cosas, el
+orden de disección) y los modelos con licencia que sustituirán al ficticio.
 
 ### Fase 4. Integración
 

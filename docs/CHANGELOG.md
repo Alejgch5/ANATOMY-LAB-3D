@@ -2,11 +2,80 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 [versionado semántico](https://semver.org/lang/es/). La versión del contrato de la API
-(`1.0.0`) se versiona por separado ([API_SPECIFICATION](API_SPECIFICATION.md)).
+(hoy `1.2.0`) se versiona por separado ([API_SPECIFICATION](API_SPECIFICATION.md)).
 
 ## [Sin publicar]
 
-Nada todavía. La Fase 3 empezará cuando se autorice.
+Nada todavía. La Fase 4 empezará cuando se autorice.
+
+## [0.3.0] - 2026-12-08
+
+Fase 3 (Motor 3D): visor 3D funcional. Contrato de la API 1.2.0. **Solo incluye un modelo
+geométrico FICTICIO de prueba:** ningún modelo anatómico real.
+
+### Añadido
+
+- `packages/viewer-core`: núcleo del visor sobre Three.js, sin React (ADR 0018). Contiene:
+  - los 16 componentes de la sección 8.4, más `PointerInput` y `BenchmarkRunner`;
+  - la fachada `AnatomyViewer`, con comandos, estado observable y eventos;
+  - adaptadores para camera-controls y para GLTFLoader con Draco, KTX2 y Meshopt.
+- Visor web público en `/viewer` (lista de modelos) y `/viewer/:id`, con las 20 funciones
+  de la sección 8.2:
+  - rotación, zoom y desplazamiento;
+  - selección individual y comparación de hasta 4 estructuras, con resaltado;
+  - ocultar, mostrar, aislar (también con el resto translúcido) y transparencia por
+    estructura y por capa;
+  - 13 capas y disección virtual progresiva;
+  - planos sagital, coronal y transversal;
+  - etiquetas por instancia y sin solapes;
+  - relaciones publicadas resaltadas en el modelo;
+  - búsqueda en tres idiomas, filtros por sistema y región, vistas anatómicas y cámara
+    configurable.
+- Carga progresiva (LOW y después el nivel preferido), verificación SHA-256, caché LRU con
+  liberación de memoria, cancelación de cargas y conservación del estado al cambiar de nivel
+  de detalle.
+- Rendimiento:
+  - perfiles LOW, MEDIUM y HIGH y pintado bajo demanda;
+  - calidad adaptativa con parámetros provisionales (ADR 0021);
+  - métricas de la sección 18, medición reproducible de 10 s y exportación en JSON;
+  - [protocolo de medición](performance/MEASUREMENT_PROTOCOL.md).
+- Accesibilidad del visor: teclado completo en el lienzo, anuncios `aria-live`, pestañas
+  WAI-ARIA, lista de estructuras como alternativa al 3D y movimiento reducido.
+- `tools/asset-pipeline`: modelo geométrico ficticio determinista (HIGH de 184 KiB y LOW de
+  19 KiB con Draco) e inspección de GLB con glTF Transform (ADR 0020).
+- Plugin de Vite `viewerAssets`: decodificadores Draco y Basis desde el propio origen, con su
+  aviso de licencia en el build, y `/dev-assets/` solo en desarrollo.
+- `seed_fictitious_content`:
+  - 10 estructuras (nuevas: piel, fascia y vena) y 9 relaciones;
+  - activo con dos archivos (tamaño y SHA-256 incluidos) y 18 nodos mapeados.
+- Pruebas:
+  - 93 unitarias del núcleo (99,6 % de sentencias);
+  - 36 nuevas en la web, con el visor y el plugin;
+  - 7 de las herramientas de activos;
+  - 2 E2E del visor con WebGL real (SwiftShader).
+- CI:
+  - pruebas del núcleo con umbral de cobertura y de las herramientas de activos;
+  - datos ficticios antes de las E2E;
+  - WebGL por software en Playwright.
+- Documentación:
+  - [3D_ENGINE](3D_ENGINE.md) reescrito;
+  - ADR 0018-0021;
+  - [informe de la Fase 3](reports/PHASE_3_REPORT.md).
+
+### Cambiado
+
+- Contrato 1.2.0: cada nodo del manifiesto incluye `name` (español, inglés y latín) de su
+  estructura.
+- En desarrollo, `ANATOMY_ASSETS_BASE_URL` vale `/dev-assets` por defecto (también si el `.env`
+  lo deja vacío). Las pruebas lo fijan vacío.
+- La navegación principal enlaza el visor 3D, y el panel y la portada describen la fase actual.
+- Versión 0.3.0 (backend, web, cliente de la API, E2E y paquetes nuevos).
+
+### Corregido
+
+- **Cierre de sesión desde una ruta privada:** a veces llevaba a `/login?next=/app` en lugar de
+  a la portada. La navegación era una transición de baja prioridad y la sesión se borraba
+  antes. Ahora la navegación se confirma al momento (`flushSync`).
 
 ## [0.2.0] - 2026-12-08
 

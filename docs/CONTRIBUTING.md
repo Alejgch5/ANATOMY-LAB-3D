@@ -53,6 +53,21 @@ Reglas del documento maestro que se aplican en la revisión:
 - Sin pseudocódigo en lugar de la implementación pedida.
 - Textos de interfaz siempre en `apps/web/src/i18n/messages/`.
 
+### Visor 3D (`packages/viewer-core`)
+
+- El núcleo **no importa React** ni toca el DOM directamente: lo que depende del navegador
+  (controles de cámara, analizador glTF, `fetch`, reloj, renderer) se inyecta y vive en
+  `src/adapters/` (ADR 0018).
+- Cada componente nuevo lleva pruebas en Node (`test/`) y el umbral de cobertura es el mismo
+  que el de la web. Usa los dobles de `test/helpers.ts` (modelo, manifiesto, controles y
+  renderer ficticios).
+- En la web, `ViewerCanvas.tsx` es el único archivo que importa React Three Fiber. Las
+  pruebas de componentes usan el núcleo real con `FakeViewerCanvas` (`src/test/viewer.tsx`).
+- Ninguna operación modifica la geometría de un modelo: ocultar, disecar y cortar son estados
+  de visibilidad o de material.
+- No se fijan objetivos de FPS en el código ni en la documentación sin mediciones del
+  [protocolo](performance/MEASUREMENT_PROTOCOL.md).
+
 ## Dependencias de Python
 
 Las dependencias directas se declaran en `apps/backend/requirements/*.in` y se fijan en los
@@ -76,7 +91,9 @@ pnpm --filter @anatomy-lab/web add <paquete>       # dependencia de ejecución
 pnpm --filter @anatomy-lab/web add -D <paquete>    # herramienta de desarrollo
 ```
 
-`pnpm-lock.yaml` se sube siempre; la CI instala con `--frozen-lockfile`.
+`pnpm-lock.yaml` se sube siempre; la CI instala con `--frozen-lockfile`. Revisa la licencia de
+toda dependencia nueva que se distribuya (`pnpm licenses list --prod`) y anótala en
+[LICENSING](LICENSING.md).
 
 ## Contrato de la API
 
@@ -133,6 +150,10 @@ El contenido se crea, revisa y publica en la administración editorial, siguiend
   presentan como contenido validado.
 - Ningún material de terceros sin entrada aprobada en el
   [registro de procedencia](licensing/PROVENANCE_REGISTER.md).
+- **Modelos 3D:** no se suben modelos descargados. El único modelo versionado es el ficticio
+  de `apps/web/dev-assets/`, generado por `tools/asset-pipeline`. Si cambias el generador,
+  regenera los GLB y sus metadatos (`generate:fictitious`) y sube ambos: una prueba comprueba
+  que coinciden.
 
 ## Seguridad
 
@@ -149,5 +170,8 @@ docker compose exec backend ruff format --check .
 docker compose exec backend python manage.py check --fail-level WARNING
 docker compose exec backend python manage.py makemigrations --check --dry-run
 docker compose exec backend pytest --cov
+pnpm --filter @anatomy-lab/web test:coverage
+pnpm --filter @anatomy-lab/viewer-core test:coverage
+docker compose exec backend python manage.py seed_fictitious_content   # una vez, para el visor
 pnpm e2e                                      # con el stack levantado
 ```

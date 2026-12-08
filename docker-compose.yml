@@ -1,0 +1,134 @@
+# =============================================================================
+# ANATOMY LAB 3D: entorno de DESARROLLO local con Docker Compose.
+#
+#   docker compose up --build          # todo el stack
+#   docker compose up -d db redis      # solo infraestructura (modo híbrido)
+#
+# Funciona sin archivo .env (valores por defecto de desarrollo). Si existe un
+# .env en la raíz, sus valores se aplican. Ver docs/setup/LOCAL_DEVELOPMENT.md.
+# =============================================================================
+name: anatomy-lab-3d
+
+x-backend-common: &backend-common
+  build:
+    context: ./apps/backend
+    dockerfile: ../../infrastructure/docker/backend/Dockerfile
+    target: development
+  image: anatomy-lab-3d/backend:dev
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    DJANGO_SETTINGS_MODULE: config.settings.development
+    # Dentro de la red de Compose los servicios se localizan por su nombre.
+    POSTGRES_HOST: db
+    POSTGRES_PORT: '5432'
+    POSTGRES_DB: ${POSTGRES_DB:-anatomy_lab}
+    POSTGRES_USER: ${POSTGRES_USER:-anatomy_lab}
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-anatomy_lab_dev_password}
+    REDIS_URL: redis://redis:6379/0
+    CELERY_BROKER_URL: redis://redis:6379/1
+    TEST_REDIS_URL: redis://redis:6379/15
+  volumes:
+    - ./apps/backend:/app
+    # Permite exportar el esquema OpenAPI al paquete del cliente de API.
+    - ./packages/api-client/openapi:/openapi
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-anatomy_lab}
+      POSTGRES_USER: ${POSTGRES_USER:-anatomy_lab}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-anatomy_lab_dev_password}
+    ports:
+      - '${POSTGRES_HOST_PORT:-5432}:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  redis:
+    image: redis:7-alpine
+    command: ['redis-server', '--appendonly', 'yes']
+    ports:
+      - '${REDIS_HOST_PORT:-6379}:6379'
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  backend:
+    <<: *backend-common
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             python manage.py runserver 0.0.0.0:8000"
+    ports:
+      - '${BACKEND_HOST_PORT:-8000}:8000'
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'python',
+          '-c',
+          "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health/', timeout=4).status == 200 else 1)",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  worker:
+    <<: *backend-common
+    command: ['celery', '-A', 'config', 'worker', '--loglevel=INFO', '--concurrency=2']
+    healthcheck:
+      test: ['CMD-SHELL', 'celery -A config inspect ping -d celery@$$HOSTNAME --timeout 5']
+      interval: 30s
+      timeout: 15s
+      retries: 5
+      start_period: 20s
+
+  web:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/web/Dockerfile
+      target: development
+    image: anatomy-lab-3d/web:dev
+    environment:
+      API_PROXY_TARGET: http://backend:8000
+      VITE_USE_POLLING: ${VITE_USE_POLLING:-false}
+    command: >
+      sh -c "pnpm install --frozen-lockfile --filter @anatomy-lab/web... &&
+             pnpm --filter @anatomy-lab/web dev --host 0.0.0.0 --port 5173 --strictPort"
+    ports:
+      - '${WEB_HOST_PORT:-5173}:5173'
+    volumes:
+      - .:/workspace
+      # node_modules en volúmenes propios: no se mezclan con los del anfitrión
+      # (binarios nativos de Windows frente a los de Linux).
+      - web-root-node-modules:/workspace/node_modules
+      - web-app-node-modules:/workspace/apps/web/node_modules
+      - web-api-client-node-modules:/workspace/packages/api-client/node_modules
+      - pnpm-store:/pnpm/store
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
+  redis-data:
+  web-root-node-modules:
+  web-app-node-modules:
+  web-api-client-node-modules:
+  pnpm-store:

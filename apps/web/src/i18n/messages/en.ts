@@ -1,11 +1,12 @@
 import type { Messages } from './es';
+import { viewerEn } from './viewer.en';
 
 /** User interface texts in English (additional language). */
 export const en: Messages = {
   app: {
     name: 'ANATOMY LAB 3D',
     tagline: 'Explore. Understand. Relate. Learn.',
-    devBadge: 'Development build · Phase 1: foundations',
+    devBadge: 'Development build · Phase 3: 3D engine',
   },
   nav: {
     skipToContent: 'Skip to main content',
@@ -35,7 +36,7 @@ export const en: Messages = {
     ctaDashboard: 'Go to my dashboard',
     buildingTitle: 'What we are building',
     buildingNotice:
-      'These capabilities are part of the product plan and will be delivered in phases. Available today: the technical foundation, with accounts, secure sessions and system status.',
+      'These capabilities are part of the product plan and will be delivered in phases. Available today: the technical foundation (accounts, secure sessions and system status) and the 3D viewer, which for now only shows a fictitious geometric test model.',
     pillars: {
       atlasTitle: 'Interactive 3D atlas',
       atlasText:
@@ -92,9 +93,9 @@ export const en: Messages = {
     roles: 'Roles',
     memberSince: 'Member since',
     loadError: 'Your account details could not be loaded.',
-    nextTitle: 'Coming soon',
+    nextTitle: '3D viewer',
     nextText:
-      'The 3D atlas, the anatomy library and assessments will be added in the next phases of the project.',
+      'Explore the 3D viewer with the fictitious geometric test model. The atlas, the anatomy library and assessments will arrive in the next phases.',
   },
   roles: {
     STUDENT: 'Student',
@@ -133,4 +134,5 @@ export const en: Messages = {
     loading: 'Loading…',
     footer: '3D human anatomy platform for universities.',
   },
+  viewer: viewerEn,
 };

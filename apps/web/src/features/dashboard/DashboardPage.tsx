@@ -65,10 +65,10 @@ export function DashboardPage() {
             <h2 className="text-lg font-semibold">{t('dashboard.nextTitle')}</h2>
             <p className="mt-4 text-sm text-fg-muted">{t('dashboard.nextText')}</p>
             <Link
-              to="/status"
+              to="/viewer"
               className="mt-4 inline-block text-sm font-semibold text-brand hover:underline"
             >
-              {t('nav.status')}
+              {t('viewer.nav')}
             </Link>
           </article>
         </div>

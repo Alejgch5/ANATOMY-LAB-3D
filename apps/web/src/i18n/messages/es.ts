@@ -1,9 +1,11 @@
+import { viewerEs } from './viewer.es';
+
 /** Textos de la interfaz en español (idioma principal). */
 export const es = {
   app: {
     name: 'ANATOMY LAB 3D',
     tagline: 'Explora. Comprende. Relaciona. Aprende.',
-    devBadge: 'Versión de desarrollo · Fase 1: fundamentos',
+    devBadge: 'Versión de desarrollo · Fase 3: motor 3D',
   },
   nav: {
     skipToContent: 'Saltar al contenido principal',
@@ -33,7 +35,7 @@ export const es = {
     ctaDashboard: 'Ir a mi panel',
     buildingTitle: 'Lo que estamos construyendo',
     buildingNotice:
-      'Estas capacidades forman parte del plan del producto y se incorporarán por fases. Hoy está disponible la base técnica: cuentas, sesión segura y estado del sistema.',
+      'Estas capacidades forman parte del plan del producto y se incorporarán por fases. Hoy están disponibles la base técnica (cuentas, sesión segura y estado del sistema) y el visor 3D, que de momento solo muestra un modelo geométrico ficticio de prueba.',
     pillars: {
       atlasTitle: 'Atlas 3D interactivo',
       atlasText:
@@ -91,9 +93,9 @@ export const es = {
     roles: 'Roles',
     memberSince: 'Miembro desde',
     loadError: 'No se pudieron cargar los datos de tu cuenta.',
-    nextTitle: 'Próximamente',
+    nextTitle: 'Visor 3D',
     nextText:
-      'El atlas 3D, la biblioteca anatómica y las evaluaciones se incorporarán en las próximas fases del proyecto.',
+      'Explora el visor 3D con el modelo geométrico ficticio de prueba. El atlas, la biblioteca anatómica y las evaluaciones llegarán en las próximas fases.',
   },
   roles: {
     STUDENT: 'Estudiante',
@@ -132,6 +134,7 @@ export const es = {
     loading: 'Cargando…',
     footer: 'Plataforma universitaria de anatomía humana en 3D.',
   },
+  viewer: viewerEs,
 };
 
 /** Estructura que debe cumplir cada catálogo de idioma. */

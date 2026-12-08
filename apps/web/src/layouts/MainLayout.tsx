@@ -22,9 +22,11 @@ function SiteHeader() {
   const logout = useLogout();
 
   function handleLogout() {
-    // Primero se sale de las rutas privadas (evita el salto por la redirección al login)
-    // y después se cierra la sesión; la local se cierra aunque la petición falle.
-    void navigate('/', { replace: true });
+    // Primero se sale de las rutas privadas y después se cierra la sesión (la local se
+    // cierra aunque la petición falle). flushSync confirma la navegación al momento: como
+    // transición normal puede quedar pendiente y, si la sesión se borra antes, el guard de
+    // /app redirige al login en lugar de a la portada.
+    void navigate('/', { replace: true, flushSync: true });
     logout.mutate();
   }
 
@@ -44,6 +46,9 @@ function SiteHeader() {
           aria-label={t('nav.mainNavigation')}
           className="flex w-full flex-wrap items-center gap-1 sm:ml-auto sm:w-auto"
         >
+          <NavLink to="/viewer" className={navLinkClasses}>
+            {t('viewer.nav')}
+          </NavLink>
           {isAuthenticated ? (
             <>
               <NavLink to="/app" className={navLinkClasses}>
@@ -91,10 +96,15 @@ function SiteFooter() {
   );
 }
 
-export function MainLayout() {
+/**
+ * Estructura común. ``fullscreen`` (visor 3D): sin pie de página y con el contenido ocupando
+ * todo el alto disponible bajo la cabecera.
+ */
+export function MainLayout({ variant = 'default' }: { variant?: 'default' | 'fullscreen' }) {
   const t = useT();
+  const fullscreen = variant === 'fullscreen';
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className={fullscreen ? 'flex h-dvh flex-col' : 'flex min-h-dvh flex-col'}>
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-20 focus:rounded-lg focus:bg-brand focus:px-3 focus:py-2 focus:text-brand-fg"
@@ -102,10 +112,18 @@ export function MainLayout() {
         {t('nav.skipToContent')}
       </a>
       <SiteHeader />
-      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className={
+          fullscreen
+            ? 'flex min-h-0 flex-1 flex-col overflow-y-auto focus:outline-none lg:overflow-hidden'
+            : 'flex-1 focus:outline-none'
+        }
+      >
         <Outlet />
       </main>
-      <SiteFooter />
+      {fullscreen ? null : <SiteFooter />}
     </div>
   );
 }

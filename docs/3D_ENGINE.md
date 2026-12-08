@@ -387,6 +387,9 @@ aprobar un activo real.
 
 - **Cortes huecos:** los planos no dibujan tapas en la sección, así que se ve el interior.
 - **Etiquetas sin oclusión:** las de estructuras internas se muestran aunque las tape otra.
+- **Panel de selección sobre el lienzo (escritorio):** puede tapar parte del modelo porque el
+  encuadre no lo descuenta. Se puede desplazar la cámara o quitar la selección. Se revisará con
+  la ficha completa (Fase 4).
 - **KTX2 sin probar con un modelo real:** está configurado, pero el modelo ficticio no tiene
   texturas.
 - **Aviso de dependencia:** React Three Fiber 9.8 usa `THREE.Clock`, que Three.js r187 marca como

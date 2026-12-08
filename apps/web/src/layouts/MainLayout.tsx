@@ -30,11 +30,20 @@ function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-10 border-b border-border bg-surface/90 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      {/* Móvil: logo y preferencias en la primera fila, navegación en la segunda.
+          Desde sm: una sola fila (logo, navegación, preferencias). */}
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3">
         <Link to="/" aria-label={t('nav.home')} className="rounded-lg">
           <Logo />
         </Link>
-        <nav aria-label={t('nav.mainNavigation')} className="flex flex-wrap items-center gap-1">
+        <div className="flex items-center gap-1 sm:order-last sm:border-l sm:border-border sm:pl-2">
+          <LanguageSwitcher />
+          <ThemeToggle />
+        </div>
+        <nav
+          aria-label={t('nav.mainNavigation')}
+          className="flex w-full flex-wrap items-center gap-1 sm:ml-auto sm:w-auto"
+        >
           {isAuthenticated ? (
             <>
               <NavLink to="/app" className={navLinkClasses}>
@@ -62,9 +71,6 @@ function SiteHeader() {
               </Link>
             </>
           )}
-          <span className="mx-1 h-6 w-px bg-border" aria-hidden="true" />
-          <LanguageSwitcher />
-          <ThemeToggle />
         </nav>
       </div>
     </header>

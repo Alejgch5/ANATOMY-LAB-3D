@@ -1,7 +1,8 @@
 # Base de datos
 
-> PostgreSQL 17. Esquema actual: Fase 1 (cuentas y roles). Las tablas de fases posteriores
-> figuran como **previstas**; su diseño detallado se aprobará en la fase correspondiente.
+> PostgreSQL 17. Esquema actual: Fase 1 (cuentas y roles) y Fase 2 (conocimiento anatómico,
+> referencias, activos 3D y auditoría). Las tablas de fases posteriores figuran como
+> **previstas**.
 
 ## Convenciones
 
@@ -17,7 +18,7 @@
 | Datos de catálogo | Migraciones de datos idempotentes (p. ej., `0002_seed_roles`)                                                                                                       |
 | Datos de prueba   | Fixtures y factorías claramente ficticios (`example.com`, «Ana Ficticia»); nunca como contenido anatómico validado                                                  |
 
-## Esquema actual (Fase 1)
+## Esquema de la Fase 1: cuentas y roles
 
 ```mermaid
 erDiagram
@@ -99,30 +100,44 @@ foránea.
 | `auth_group`, `auth_permission`, `auth_group_permissions`, `users_groups`, `users_user_permissions` | Django                        | Permisos de la administración de Django (los roles de la plataforma no los usan) |
 | `django_admin_log`, `django_content_type`, `django_migrations`, `django_session`                    | Django                        | Administración, migraciones y sesiones del panel de administración               |
 
-Mantenimiento pendiente: programar `python manage.py flushexpiredtokens` (tarea periódica de
-Celery) para purgar tokens caducados ([SECURITY](SECURITY.md#pendientes)).
+Mantenimiento: la tarea diaria `accounts.flush_expired_tokens` (Celery beat, servicio
+`beat` de Docker Compose) purga los refresh tokens caducados.
+
+## Esquema de la Fase 2: conocimiento anatómico
+
+Detalle funcional en [ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md). Todas las tablas
+siguientes existen y tienen migraciones, restricciones y pruebas.
+
+| Grupo               | Tablas                                                                                                                                                   | Notas                                                                                                                                                                       |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Catálogos           | `anatomical_systems`, `anatomical_regions`, `anatomical_disciplines`, `relationship_types`                                                               | Clave primaria = código estable. Sembrados por `anatomy.0002_seed_catalogs` (15, 24, 13 y 16 filas)                                                                         |
+| Estructura          | `anatomical_structures`, `structure_names`, `structure_systems`, `structure_regions`, `structure_external_ids`, `structure_hierarchies`                  | Código `AL-000001` de la secuencia `anatomical_structure_code_seq`; un nombre preferido por idioma; un principal por sistema o región; jerarquía sin ciclos (CTE recursiva) |
+| Detalles por tipo   | `muscle_details`, `nerve_details`, `bone_details`, `joint_details` (+ `joint_articular_surfaces`), `vessel_details`, `organ_details`, `ligament_details` | Relación 1:1 con la estructura; solo atributos propios                                                                                                                      |
+| Partes              | `anatomical_landmarks`, `anatomical_variants`                                                                                                            | Prevalencia de 0 a 100 (`CHECK`)                                                                                                                                            |
+| Relaciones          | `structure_relationships`                                                                                                                                | `CHECK`: sin autorrelación, calificador según el tipo y orden canónico de las simétricas. `UNIQUE NULLS NOT DISTINCT` contra duplicados                                     |
+| Referencias         | `bibliographic_sources`, `citations`                                                                                                                     | DOI y PMID únicos; cada cita pertenece a una sola unidad (`CHECK`)                                                                                                          |
+| Versiones y lectura | `content_versions`, `published_structures`, `published_hierarchy`, `published_relationships`, `published_variants`                                       | Solo los escribe el servicio editorial (ADR 0012). Índices GIN en los códigos de sistema y región y trigramas (`pg_trgm`) para la búsqueda                                  |
+| Activos 3D          | `provenance_records`, `anatomical_assets`, `anatomical_asset_files`, `asset_structure_map`                                                               | Código `PRV-0001` de la secuencia `provenance_record_code_seq`; registro sembrado con las 4 fuentes en evaluación                                                           |
+| Calidad             | `content_reports`, `audit_logs`                                                                                                                          | Reportes de usuarios y auditoría inmutable                                                                                                                                  |
+
+Ampliaciones respecto a la sección 10 del documento maestro (permitidas: «las tablas pueden
+ampliarse cuando sea necesario»):
+
+- `anatomical_disciplines` y `relationship_types`;
+- las tablas intermedias (`structure_systems`, `structure_regions`,
+  `joint_articular_surfaces`);
+- `structure_external_ids`;
+- `anatomical_asset_files`;
+- `provenance_records` (registro central exigido por la sección 14);
+- `content_reports` (reporte de errores de la sección 17);
+- las tablas de lectura publicadas.
+
+Integridad: `on_delete` = `PROTECT` donde borrar rompería contenido (estructuras con
+relaciones o hijos, fuentes citadas, procedencias con activos); `CASCADE` en las partes de
+una unidad. La regla «solo se borra lo nunca publicado» la aplican los servicios y la
+administración.
 
 ## Tablas previstas
-
-Agrupación del documento maestro (sección 10) con la fase y el módulo **propuestos** para
-implementarlas.
-El diseño anatómico detallado está en [ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md).
-
-### Anatómicas (Fase 2, módulos `anatomy`, `assets`)
-
-`anatomical_systems`, `anatomical_regions`, `anatomical_structures`, `structure_names`,
-`structure_hierarchies`, `structure_relationships`, `muscle_details`, `nerve_details`,
-`bone_details`, `joint_details`, `vessel_details`, `organ_details`, `ligament_details`,
-`anatomical_landmarks`, `anatomical_variants`, `anatomical_assets`, `asset_structure_map`.
-
-**Propuestas** (pendientes de aprobación en la Fase 2):
-
-- `relationship_types`: catálogo de tipos con su inverso y su categoría (topográfica o
-  funcional), para guardar cada relación en un único sentido.
-- `structure_external_ids`: identificadores externos (FMA, Terminologia Anatomica) para
-  mapear modelos de BodyParts3D o Z-Anatomy.
-- Regiones jerárquicas (`anatomical_regions.parent_id`): «Hombro» dentro de «Miembro
-  superior».
 
 ### Educativas (Fases 5, 6 y 8)
 
@@ -135,22 +150,26 @@ El diseño anatómico detallado está en [ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL
 | `clinical_cases`, `clinical_questions`                                                                 | 6    | `clinical`             |
 | `institutions`, `memberships`, `courses`, `course_modules`, `enrollments`                              | 8    | `institutions`         |
 
-### Referencia y administración
+Fases y módulos **propuestos**.
 
-| Tablas                               | Fase                                                      | Módulo                                                                  |
-| ------------------------------------ | --------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `bibliographic_sources`, `citations` | 2                                                         | `references`                                                            |
-| `content_versions`                   | 2                                                         | `anatomy` (versiones del contenido editorial)                           |
-| `audit_logs`                         | 2 (**propuesta**: antes de abrir la edición de contenido) | `core`                                                                  |
-| `notifications`                      | **Propuesta**: 8                                          | `notifications`                                                         |
-| `subscriptions`, `payments`          | 9                                                         | `subscriptions` (sin datos de tarjetas: solo referencias del proveedor) |
+### Referencia y administración pendientes
+
+| Tablas                      | Fase             | Módulo                                                                  |
+| --------------------------- | ---------------- | ----------------------------------------------------------------------- |
+| `notifications`             | **Propuesta**: 8 | `notifications`                                                         |
+| `subscriptions`, `payments` | 9                | `subscriptions` (sin datos de tarjetas: solo referencias del proveedor) |
 
 ## Búsqueda
 
-**Propuesta** para la Fase 4: búsqueda de texto completo de PostgreSQL con las extensiones
-`unaccent` (ignorar tildes) y `pg_trgm` (tolerancia a erratas) sobre los nombres en español,
-inglés y latín y sus sinónimos. Solo se introducirá un motor externo si las mediciones lo
-justifican.
+Implementada en la Fase 2 sobre `published_structures.search_text`:
+
+- todos los nombres (los tres idiomas y todos los tipos) y el código, sin tildes ni
+  mayúsculas;
+- búsqueda por subcadena con un índice GIN de trigramas (`pg_trgm`);
+- cada palabra buscada debe aparecer.
+
+La Fase 4 («Buscador») añadirá ordenación por relevancia y tolerancia a erratas sobre la
+misma base. Solo se introducirá un motor externo si las mediciones lo justifican.
 
 ## Operación
 

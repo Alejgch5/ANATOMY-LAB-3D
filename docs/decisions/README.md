@@ -5,18 +5,25 @@ y Consecuencias** (sección 21 del documento maestro). Un ADR aceptado no se edi
 cambiar la decisión: se crea uno nuevo que lo sustituye y se actualiza el estado del
 anterior.
 
-| ADR                                                     | Decisión                                                              | Estado   |
-| ------------------------------------------------------- | --------------------------------------------------------------------- | -------- |
-| [0001](0001-monorepo-pnpm-node-24.md)                   | Monorepositorio con pnpm y Node.js 24 LTS                             | Aceptada |
-| [0002](0002-django-5-2-lts.md)                          | Django 5.2 LTS como versión del backend                               | Aceptada |
-| [0003](0003-typescript-6.md)                            | TypeScript 6.0 en todo el código TypeScript                           | Aceptada |
-| [0004](0004-jwt-access-en-memoria-refresh-en-cookie.md) | JWT: access token en memoria y refresh token en cookie `httpOnly`     | Aceptada |
-| [0005](0005-roles-en-tablas.md)                         | Roles de plataforma en tablas `roles` y `user_roles`                  | Aceptada |
-| [0006](0006-contrato-openapi-cliente-generado.md)       | Contrato OpenAPI y cliente TypeScript generado                        | Aceptada |
-| [0007](0007-i18n-tipado-minimo.md)                      | Internacionalización propia, mínima y tipada                          | Aceptada |
-| [0008](0008-entorno-windows-docker-wsl2.md)             | Desarrollo en Windows 11 con Docker y WSL2 (modos completo e híbrido) | Aceptada |
-| [0009](0009-formato-uniforme-de-errores.md)             | Formato uniforme de errores `{code, detail, errors?}`                 | Aceptada |
-| [0010](0010-postgresql-17-redis-7.md)                   | PostgreSQL 17 y Redis 7 como base de desarrollo y CI                  | Aceptada |
+| ADR                                                             | Decisión                                                              | Estado                                   |
+| --------------------------------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------- |
+| [0001](0001-monorepo-pnpm-node-24.md)                           | Monorepositorio con pnpm y Node.js 24 LTS                             | Aceptada                                 |
+| [0002](0002-django-5-2-lts.md)                                  | Django 5.2 LTS como versión del backend                               | Aceptada                                 |
+| [0003](0003-typescript-6.md)                                    | TypeScript 6.0 en todo el código TypeScript                           | Aceptada                                 |
+| [0004](0004-jwt-access-en-memoria-refresh-en-cookie.md)         | JWT: access token en memoria y refresh token en cookie `httpOnly`     | Aceptada                                 |
+| [0005](0005-roles-en-tablas.md)                                 | Roles de plataforma en tablas `roles` y `user_roles`                  | Aceptada                                 |
+| [0006](0006-contrato-openapi-cliente-generado.md)               | Contrato OpenAPI y cliente TypeScript generado                        | Aceptada                                 |
+| [0007](0007-i18n-tipado-minimo.md)                              | Internacionalización propia, mínima y tipada                          | Aceptada                                 |
+| [0008](0008-entorno-windows-docker-wsl2.md)                     | Desarrollo en Windows 11 con Docker y WSL2 (modos completo e híbrido) | Aceptada                                 |
+| [0009](0009-formato-uniforme-de-errores.md)                     | Formato uniforme de errores `{code, detail, errors?}`                 | Aceptada                                 |
+| [0010](0010-postgresql-17-redis-7.md)                           | PostgreSQL 17 y Redis 7 como base de desarrollo y CI                  | Aceptada                                 |
+| [0011](0011-herramienta-editorial-administracion-django.md)     | Herramienta editorial de la Fase 2 sobre la administración de Django  | Aceptada                                 |
+| [0012](0012-flujo-editorial-y-publicacion-por-instantaneas.md)  | Flujo editorial y publicación mediante instantáneas                   | Aceptada                                 |
+| [0013](0013-textos-multilingues-columnas-y-tabla-de-nombres.md) | Textos multilingües: columnas por idioma y tabla de nombres           | Aceptada                                 |
+| [0014](0014-relaciones-canonicas-calificadores-y-accidentes.md) | Relaciones con sentido canónico, calificadores y accidentes           | Aceptada (reglas pendientes del revisor) |
+| [0015](0015-estructuras-genericas-y-lateralidad-en-el-mapeo.md) | Estructuras genéricas y lateralidad en el mapeo 3D                    | Aceptada                                 |
+| [0016](0016-lectura-publica-del-contenido-anatomico.md)         | Lectura pública del contenido anatómico publicado                     | Aceptada                                 |
+| [0017](0017-deteccion-de-reutilizacion-de-refresh-tokens.md)    | Detección de reutilización de refresh tokens con margen               | Aceptada                                 |
 
 ## Plantilla
 

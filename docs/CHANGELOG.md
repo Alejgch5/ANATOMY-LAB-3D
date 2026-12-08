@@ -6,7 +6,58 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 
 ## [Sin publicar]
 
-Nada todavía. La Fase 2 empezará cuando se autorice.
+Nada todavía. La Fase 3 empezará cuando se autorice.
+
+## [0.2.0] - 2026-12-08
+
+Fase 2 (Modelo anatómico): base de conocimiento preparada para todos los sistemas.
+Contrato de la API 1.1.0. **No incluye contenido anatómico real.**
+
+### Añadido
+
+- Módulo `anatomy`:
+  - catálogos del documento maestro: 15 sistemas, 24 regiones jerárquicas, 13 disciplinas
+    y 16 tipos de relación con su inverso;
+  - estructuras con código `AL-000001`, nombres en español, inglés y latín, sistemas y
+    regiones, jerarquía sin ciclos, identificadores TA2/FMA, detalles por tipo, accidentes,
+    variantes y citas;
+  - relaciones tipadas con calificadores, accidentes y contexto;
+  - flujo editorial con cuatro ojos, versiones inmutables y modelo de lectura publicado;
+  - reportes de errores.
+- Módulo `references`: fuentes bibliográficas verificables (DOI, PMID, ISBN o URL).
+- Módulo `assets`:
+  - registro de procedencia en base de datos (las 4 fuentes de la Fase 1, en evaluación);
+  - activos 3D y sus archivos;
+  - mapeo nodo ↔ estructura con lateralidad;
+  - manifiesto del visor.
+- API pública `/api/v1/anatomy/`: 12 endpoints (catálogos, listado con búsqueda sin tildes
+  y filtros, ficha, relaciones desde ambos lados, activos, manifiesto, variantes, reportes).
+- Herramienta editorial sobre la administración de Django:
+  - acceso por roles;
+  - edición solo en borrador;
+  - botones de transición con confirmación;
+  - auditoría;
+  - traducción completa al español.
+- Auditoría (`audit_logs`) de cambios, transiciones, roles y eventos de seguridad.
+- Detección de reutilización de refresh tokens y purga diaria de tokens caducados (servicio
+  `beat` de Celery).
+- Comando `seed_fictitious_content` con datos ficticios de desarrollo; producción no permite
+  publicarlos.
+- Pruebas: 148 del backend (97,56 % de cobertura), incluida una prueba de concurrencia real,
+  y 5 de extremo a extremo.
+- Documentación:
+  - ADR 0011-0017;
+  - guía editorial;
+  - modelo anatómico implementado;
+  - informe de la Fase 2.
+
+### Cambiado
+
+- Los errores 404 que lanza Django dentro de la API usan el formato uniforme y el mensaje
+  traducido, sin nombres de modelos internos.
+- Los campos URL de la administración asumen `https` (comportamiento de Django 6).
+- El restablecimiento de la contraseña y la verificación del correo pasan de la Fase 2 a la
+  Fase 5 ([SECURITY](SECURITY.md#pendientes)).
 
 ## [0.1.0] - 2026-12-08
 

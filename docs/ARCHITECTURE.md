@@ -1,6 +1,6 @@
 # Arquitectura
 
-> Estado: Fase 1 implementada. Las piezas de fases posteriores aparecen marcadas como
+> Estado: Fases 1 y 2 implementadas. Las piezas de fases posteriores aparecen marcadas como
 > **previstas** o **propuesta**. Las decisiones están registradas en [decisions/](decisions/README.md).
 
 ## Visión general
@@ -13,7 +13,7 @@ flowchart LR
   end
   subgraph Backend[Backend: monolito modular Django + DRF]
     API[API REST /api/v1/<br/>JWT, permisos por rol,<br/>OpenAPI]
-    WK[Worker Celery]
+    WK[Worker y beat de Celery]
   end
   PG[(PostgreSQL 17)]
   RD[(Redis 7<br/>caché, límites, broker)]
@@ -61,20 +61,37 @@ Reglas de diseño de cada módulo:
 
 ### Módulos
 
-| Módulo          | Estado                      | Contenido                                                                             |
-| --------------- | --------------------------- | ------------------------------------------------------------------------------------- |
-| `core`          | Fase 1                      | Estado del servicio (`/health/`), formato de errores, paginación, tarea `core.ping`   |
-| `accounts`      | Fase 1                      | Usuarios (correo como identificador, UUID), roles, autenticación JWT con cookie       |
-| `anatomy`       | Prevista (2)                | Sistemas, regiones, estructuras, nombres, jerarquías, relaciones, detalles, variantes |
-| `references`    | Prevista (2)                | Fuentes bibliográficas y citas                                                        |
-| `assets`        | Prevista (2-3)              | Activos 3D, manifiestos y mapeo activo ↔ estructura                                   |
-| `learning`      | Prevista (5)                | Biblioteca, lecciones, recursos, recorridos guiados                                   |
-| `progress`      | Prevista (5-6)              | Progreso, dominio de estructuras, estadísticas                                        |
-| `assessments`   | Prevista (6)                | Cuestionarios, preguntas, Spotter, intentos y respuestas                              |
-| `clinical`      | Prevista (6)                | Casos y preguntas clínicas                                                            |
-| `institutions`  | Prevista (8)                | Instituciones, membresías, cursos, grupos                                             |
-| `notifications` | Prevista (**propuesta**: 8) | Notificaciones                                                                        |
-| `subscriptions` | Prevista (9)                | Planes, suscripciones, pagos mediante proveedor externo                               |
+| Módulo          | Estado                      | Contenido                                                                                                                                                            |
+| --------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `core`          | Fases 1-2                   | Estado del servicio, formato de errores, paginación, auditoría (`audit_logs`), estados editoriales comunes y piezas de la administración                             |
+| `accounts`      | Fases 1-2                   | Usuarios, roles y JWT con cookie; detección de reutilización de refresh tokens y purga diaria (Celery beat)                                                          |
+| `anatomy`       | Fase 2                      | Catálogos, estructuras, nombres, jerarquía, relaciones, detalles, accidentes, variantes, citas, flujo editorial, modelo de lectura publicado, reportes y API pública |
+| `references`    | Fase 2                      | Fuentes bibliográficas verificables                                                                                                                                  |
+| `assets`        | Fase 2                      | Registro de procedencia, activos 3D, archivos, mapeo nodo ↔ estructura con lateralidad y manifiestos                                                                 |
+| `learning`      | Prevista (5)                | Biblioteca, lecciones, recursos, recorridos guiados                                                                                                                  |
+| `progress`      | Prevista (5-6)              | Progreso, dominio de estructuras, estadísticas                                                                                                                       |
+| `assessments`   | Prevista (6)                | Cuestionarios, preguntas, Spotter, intentos y respuestas                                                                                                             |
+| `clinical`      | Prevista (6)                | Casos y preguntas clínicas                                                                                                                                           |
+| `institutions`  | Prevista (8)                | Instituciones, membresías, cursos, grupos                                                                                                                            |
+| `notifications` | Prevista (**propuesta**: 8) | Notificaciones                                                                                                                                                       |
+| `subscriptions` | Prevista (9)                | Planes, suscripciones, pagos mediante proveedor externo                                                                                                              |
+
+### Contenido anatómico: edición y publicación
+
+```mermaid
+flowchart LR
+  E[Editores y revisores] --> ADM[Administración de Django<br/>acceso por roles]
+  ADM --> SRV[Servicios editoriales<br/>validación, cuatro ojos, auditoría]
+  SRV --> LIVE[(Tablas vivas<br/>copia de trabajo)]
+  SRV -- publicar --> SNAP[(content_versions<br/>instantáneas)]
+  SRV -- publicar --> READ[(Tablas de lectura<br/>published_*)]
+  READ --> API[API pública /api/v1/anatomy/]
+  API --> W2[Web, visor y móvil]
+```
+
+Las tablas vivas solo las edita la administración, siempre a través de los servicios. Las
+tablas de lectura solo las escribe la publicación. La API pública solo lee estas últimas, así
+que nada sin revisar llega a los estudiantes (ADR 0011 y ADR 0012).
 
 ## Web (`apps/web`)
 

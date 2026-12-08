@@ -32,24 +32,27 @@ flowchart LR
 
 ## Variables de entorno de producción
 
-| Variable                                                                                            | Obligatoria    | Notas                                                                |
-| --------------------------------------------------------------------------------------------------- | -------------- | -------------------------------------------------------------------- |
-| `DJANGO_SETTINGS_MODULE=config.settings.production`                                                 | Sí             | `wsgi.py` y `asgi.py` ya la usan por defecto                         |
-| `DJANGO_SECRET_KEY`                                                                                 | Sí             | 50 caracteres aleatorios o más; se rechazan las claves de desarrollo |
-| `DJANGO_ALLOWED_HOSTS`                                                                              | Sí             | Dominios públicos                                                    |
-| `CSRF_TRUSTED_ORIGINS`                                                                              | Sí             | `https://<dominio>` (administración de Django)                       |
-| `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST`, `POSTGRES_PORT`               | Sí             | Base de datos administrada                                           |
-| `REDIS_URL`, `CELERY_BROKER_URL`                                                                    | Sí             | Bases de datos distintas de Redis o instancias separadas             |
-| `DJANGO_USE_X_FORWARDED_PROTO=true`                                                                 | Según el proxy | Si el proxy termina TLS                                              |
-| `DJANGO_NUM_PROXIES`                                                                                | Recomendable   | Número de proxies de confianza (IP real para los límites)            |
-| `DJANGO_ADMIN_URL`                                                                                  | Recomendable   | Ruta no predecible para la administración                            |
-| `JWT_SIGNING_KEY`                                                                                   | Opcional       | Clave de firma separada de `SECRET_KEY`                              |
-| `DJANGO_SECURE_HSTS_SECONDS`, `DJANGO_SECURE_HSTS_INCLUDE_SUBDOMAINS`, `DJANGO_SECURE_HSTS_PRELOAD` | Opcional       | Por defecto: 1 año, subdominios sí, precarga no                      |
-| `DJANGO_SECURE_SSL_REDIRECT`                                                                        | Opcional       | Por defecto `true`                                                   |
-| `AUTH_REFRESH_COOKIE_DOMAIN`, `AUTH_REFRESH_COOKIE_SAMESITE`                                        | Opcional       | Solo si cambia la topología                                          |
-| `API_DOCS_ENABLED`                                                                                  | Opcional       | Por defecto `false` en producción                                    |
-| `CELERY_RESULT_BACKEND`                                                                             | Opcional       | Solo si alguna tarea necesita resultados                             |
-| `DJANGO_LOG_LEVEL`, `DJANGO_DB_CONN_MAX_AGE`, `THROTTLE_RATE_*`, `JWT_*_LIFETIME_*`                 | Opcional       | Ajustes finos                                                        |
+| Variable                                                                                            | Obligatoria         | Notas                                                                  |
+| --------------------------------------------------------------------------------------------------- | ------------------- | ---------------------------------------------------------------------- |
+| `DJANGO_SETTINGS_MODULE=config.settings.production`                                                 | Sí                  | `wsgi.py` y `asgi.py` ya la usan por defecto                           |
+| `DJANGO_SECRET_KEY`                                                                                 | Sí                  | 50 caracteres aleatorios o más; se rechazan las claves de desarrollo   |
+| `DJANGO_ALLOWED_HOSTS`                                                                              | Sí                  | Dominios públicos                                                      |
+| `CSRF_TRUSTED_ORIGINS`                                                                              | Sí                  | `https://<dominio>` (administración de Django)                         |
+| `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST`, `POSTGRES_PORT`               | Sí                  | Base de datos administrada                                             |
+| `REDIS_URL`, `CELERY_BROKER_URL`                                                                    | Sí                  | Bases de datos distintas de Redis o instancias separadas               |
+| `DJANGO_USE_X_FORWARDED_PROTO=true`                                                                 | Según el proxy      | Si el proxy termina TLS                                                |
+| `DJANGO_NUM_PROXIES`                                                                                | Recomendable        | Número de proxies de confianza (IP real para los límites)              |
+| `DJANGO_ADMIN_URL`                                                                                  | Recomendable        | Ruta no predecible para la administración                              |
+| `JWT_SIGNING_KEY`                                                                                   | Opcional            | Clave de firma separada de `SECRET_KEY`                                |
+| `DJANGO_SECURE_HSTS_SECONDS`, `DJANGO_SECURE_HSTS_INCLUDE_SUBDOMAINS`, `DJANGO_SECURE_HSTS_PRELOAD` | Opcional            | Por defecto: 1 año, subdominios sí, precarga no                        |
+| `DJANGO_SECURE_SSL_REDIRECT`                                                                        | Opcional            | Por defecto `true`                                                     |
+| `AUTH_REFRESH_COOKIE_DOMAIN`, `AUTH_REFRESH_COOKIE_SAMESITE`                                        | Opcional            | Solo si cambia la topología                                            |
+| `API_DOCS_ENABLED`                                                                                  | Opcional            | Por defecto `false` en producción                                      |
+| `CELERY_RESULT_BACKEND`                                                                             | Opcional            | Solo si alguna tarea necesita resultados                               |
+| `ANATOMY_ASSETS_BASE_URL`                                                                           | Sí (con activos 3D) | Origen público (CDN) de los archivos de los activos 3D                 |
+| `AUTH_REFRESH_REUSE_LEEWAY_SECONDS`                                                                 | Opcional            | Margen de reutilización de refresh tokens (30 s por defecto; ADR 0017) |
+| `THROTTLE_RATE_REPORTS`                                                                             | Opcional            | Límite de reportes de errores por usuario (20/hora por defecto)        |
+| `DJANGO_LOG_LEVEL`, `DJANGO_DB_CONN_MAX_AGE`, `THROTTLE_RATE_*`, `JWT_*_LIFETIME_*`                 | Opcional            | Ajustes finos                                                          |
 
 Los secretos se guardan en el gestor del proveedor (o en los secretos de GitHub Actions
 para el despliegue), nunca en el repositorio.
@@ -62,7 +65,8 @@ para el despliegue), nunca en el repositorio.
    pendiente).
 3. Build de la web (`pnpm build`) publicado en el hosting estático con caché inmutable para
    los recursos con hash.
-4. Celery: workers y `beat` (tareas periódicas como `flushexpiredtokens`).
+4. Celery: workers y un único proceso `beat` (en desarrollo ya existe el servicio `beat`;
+   programa la purga diaria de refresh tokens).
 5. Pipeline de despliegue en GitHub Actions: pruebas → imágenes → _staging_ → producción,
    con aprobación manual y vuelta atrás.
 6. Migraciones compatibles hacia atrás (expandir y contraer) para desplegar sin cortes.
@@ -70,6 +74,8 @@ para el despliegue), nunca en el repositorio.
 8. Monitorización: métricas, registros centralizados, alertas y seguimiento de errores.
 9. Cabeceras de seguridad en la CDN (incluida CSP) y revisión de [SECURITY](SECURITY.md#pendientes).
 10. Revisión legal de licencias antes del lanzamiento ([LICENSING](LICENSING.md)).
+
+`ANATOMY_ALLOW_FICTITIOUS_CONTENT` no se configura: producción lo fuerza a `False`.
 
 ## Lista de comprobación antes del lanzamiento
 

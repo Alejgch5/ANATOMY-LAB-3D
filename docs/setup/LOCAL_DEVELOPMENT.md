@@ -141,7 +141,8 @@ En Linux, macOS o WSL: `bash scripts/verify-environment.sh`.
 
 ## 5. Modo A: todo en Docker (recomendado)
 
-Levanta PostgreSQL 17, Redis 7, la API Django, el worker de Celery y la web (Vite):
+Levanta PostgreSQL 17, Redis 7, la API Django, el worker y el planificador (beat) de Celery y
+la web (Vite):
 
 ```powershell
 docker compose up --build -d --wait
@@ -159,6 +160,17 @@ Crea un administrador (pide correo, nombre, apellidos y contraseña; recibe el r
 ```powershell
 docker compose exec backend python manage.py createsuperuser
 ```
+
+Para trabajar con contenido de ejemplo, crea la red **ficticia** de desarrollo (7
+estructuras, 6 relaciones y un activo 3D). El comando también crea tres cuentas de prueba
+—dos editores y un administrador del sistema— y muestra sus contraseñas:
+
+```powershell
+docker compose exec backend python manage.py seed_fictitious_content
+```
+
+La administración editorial está en <http://localhost:8000/admin/>: entran las cuentas con
+el rol ANATOMY_EDITOR o SYSTEM_ADMIN ([guía editorial](../anatomy/EDITORIAL_GUIDE.md)).
 
 Abre <http://localhost:5173>. Para detener el entorno:
 
@@ -189,6 +201,7 @@ python manage.py runserver
 
 ```powershell
 # 3) Worker de Celery (terminal 2). En Windows se usa el pool "solo".
+#    Las tareas periódicas necesitan además `celery -A config beat` en otra terminal.
 cd apps\backend
 .\.venv\Scripts\Activate.ps1
 celery -A config worker --loglevel=INFO --pool=solo
@@ -205,35 +218,38 @@ El servidor de Vite reenvía `/api` a `API_PROXY_TARGET` (por defecto
 
 ## 7. Comandos habituales
 
-| Tarea                                 | Comando                                                                  |
-| ------------------------------------- | ------------------------------------------------------------------------ |
-| Comprobación completa del frontend    | `pnpm verify` (formato, lint, tipos, pruebas y build)                    |
-| Pruebas de la web                     | `pnpm --filter @anatomy-lab/web test`                                    |
-| Cobertura de la web                   | `pnpm --filter @anatomy-lab/web test:coverage`                           |
-| Pruebas del backend (Docker)          | `docker compose exec backend pytest`                                     |
-| Pruebas del backend (nativo)          | `cd apps\backend; pytest` (con `db` y `redis` en marcha)                 |
-| Lint del backend                      | `ruff check .` y `ruff format --check .` en `apps/backend`               |
-| Comprobaciones de Django              | `python manage.py check --fail-level WARNING`                            |
-| Migraciones pendientes                | `python manage.py makemigrations --check --dry-run`                      |
-| Regenerar el contrato OpenAPI y tipos | Ver [API_SPECIFICATION](../API_SPECIFICATION.md#regenerar-el-contrato)   |
-| Pruebas E2E (con el stack levantado)  | `pnpm --filter @anatomy-lab/e2e browsers:install` (una vez) y `pnpm e2e` |
-| Registros de un servicio              | `docker compose logs -f backend` (o `web`, `worker`, `db`, `redis`)      |
-| Consola de Django                     | `docker compose exec backend python manage.py shell`                     |
-| Consola de PostgreSQL                 | `docker compose exec db psql -U anatomy_lab -d anatomy_lab`              |
-| Comprobar Celery                      | `docker compose exec worker celery -A config inspect ping`               |
+| Tarea                                 | Comando                                                                                            |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Comprobación completa del frontend    | `pnpm verify` (formato, lint, tipos, pruebas y build)                                              |
+| Pruebas de la web                     | `pnpm --filter @anatomy-lab/web test`                                                              |
+| Cobertura de la web                   | `pnpm --filter @anatomy-lab/web test:coverage`                                                     |
+| Pruebas del backend (Docker)          | `docker compose exec backend pytest`                                                               |
+| Pruebas del backend (nativo)          | `cd apps\backend; pytest` (con `db` y `redis` en marcha)                                           |
+| Lint del backend                      | `ruff check .` y `ruff format --check .` en `apps/backend`                                         |
+| Comprobaciones de Django              | `python manage.py check --fail-level WARNING`                                                      |
+| Migraciones pendientes                | `python manage.py makemigrations --check --dry-run`                                                |
+| Regenerar el contrato OpenAPI y tipos | Ver [API_SPECIFICATION](../API_SPECIFICATION.md#regenerar-el-contrato)                             |
+| Pruebas E2E (con el stack levantado)  | `pnpm --filter @anatomy-lab/e2e browsers:install` (una vez) y `pnpm e2e`                           |
+| Registros de un servicio              | `docker compose logs -f backend` (o `web`, `worker`, `db`, `redis`)                                |
+| Consola de Django                     | `docker compose exec backend python manage.py shell`                                               |
+| Consola de PostgreSQL                 | `docker compose exec db psql -U anatomy_lab -d anatomy_lab`                                        |
+| Comprobar Celery                      | `docker compose exec worker celery -A config inspect ping`                                         |
+| Datos ficticios de desarrollo         | `docker compose exec backend python manage.py seed_fictitious_content` (`--reset` para recrearlos) |
+| Registros del planificador            | `docker compose logs -f beat`                                                                      |
 
 ## 8. Direcciones y servicios
 
-| Servicio           | Dirección                              | Notas                                          |
-| ------------------ | -------------------------------------- | ---------------------------------------------- |
-| Web                | <http://localhost:5173>                | React + Vite con recarga en caliente           |
-| Estado del sistema | <http://localhost:5173/status>         | Consulta `/api/v1/health/`                     |
-| API                | <http://localhost:8000/api/v1/>        | También accesible a través de la web (`/api`)  |
-| Documentación API  | <http://localhost:8000/api/v1/docs/>   | Swagger UI (solo con `API_DOCS_ENABLED=true`)  |
-| Esquema OpenAPI    | <http://localhost:8000/api/v1/schema/> | Ídem                                           |
-| Administración     | <http://localhost:8000/admin/>         | Ruta configurable con `DJANGO_ADMIN_URL`       |
-| PostgreSQL         | `localhost:5432`                       | Usuario y base `anatomy_lab` (solo desarrollo) |
-| Redis              | `localhost:6379`                       | DB 0 caché, DB 1 Celery, DB 15 pruebas         |
+| Servicio                 | Dirección                                          | Notas                                                                              |
+| ------------------------ | -------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Web                      | <http://localhost:5173>                            | React + Vite con recarga en caliente                                               |
+| Estado del sistema       | <http://localhost:5173/status>                     | Consulta `/api/v1/health/`                                                         |
+| API                      | <http://localhost:8000/api/v1/>                    | También accesible a través de la web (`/api`)                                      |
+| Documentación API        | <http://localhost:8000/api/v1/docs/>               | Swagger UI (solo con `API_DOCS_ENABLED=true`)                                      |
+| Esquema OpenAPI          | <http://localhost:8000/api/v1/schema/>             | Ídem                                                                               |
+| Administración editorial | <http://localhost:8000/admin/>                     | Por roles (ANATOMY_EDITOR, SYSTEM_ADMIN); ruta configurable con `DJANGO_ADMIN_URL` |
+| API anatómica            | <http://localhost:5173/api/v1/anatomy/structures/> | Lectura pública del contenido publicado                                            |
+| PostgreSQL               | `localhost:5432`                                   | Usuario y base `anatomy_lab` (solo desarrollo)                                     |
+| Redis                    | `localhost:6379`                                   | DB 0 caché, DB 1 Celery, DB 15 pruebas                                             |
 
 Los puertos publicados se cambian en `.env` (`POSTGRES_HOST_PORT`, `REDIS_HOST_PORT`,
 `BACKEND_HOST_PORT`, `WEB_HOST_PORT`).

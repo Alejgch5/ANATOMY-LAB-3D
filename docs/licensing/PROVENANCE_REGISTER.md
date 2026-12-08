@@ -1,5 +1,9 @@
 # Registro de procedencia y licencias
 
+> Copia legible del registro central (sección 14 del documento maestro) al cierre de la
+> Fase 2. **La fuente de verdad es la tabla `provenance_records`** de la base de datos; este
+> documento se actualiza al cerrar cada fase.
+>
 > Registro central exigido por la sección 14 del documento maestro. Recoge **todo**
 > material de terceros (modelos 3D, imágenes, textos, terminología) antes de incorporarlo.
 > Las dependencias de software se controlan con los archivos de bloqueo y se resumen en

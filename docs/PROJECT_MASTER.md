@@ -2,7 +2,7 @@
 
 > Resumen operativo del documento maestro de desarrollo (v1.0, diciembre de 2026) y estado
 > actual del proyecto. Es el punto de entrada a la documentación; el detalle vive en los
-> documentos enlazados. Última actualización: cierre de la Fase 1 (diciembre de 2026).
+> documentos enlazados. Última actualización: cierre de la Fase 2 (diciembre de 2026).
 
 ## Visión
 
@@ -48,20 +48,32 @@ producción. Detalle en [ARCHITECTURE](ARCHITECTURE.md).
 
 ## Estado actual
 
-| Fase | Nombre                        | Estado                                                                 |
-| ---- | ----------------------------- | ---------------------------------------------------------------------- |
-| 1    | Fundamentos                   | **Completada** (pendiente de verificación en Windows 11 por el equipo) |
-| 2-10 | Modelo anatómico → Producción | No iniciadas; requieren autorización                                   |
+| Fase | Nombre                | Estado                                                                 |
+| ---- | --------------------- | ---------------------------------------------------------------------- |
+| 1    | Fundamentos           | **Completada** (pendiente de verificación en Windows 11 por el equipo) |
+| 2    | Modelo anatómico      | **Completada** ([informe](reports/PHASE_2_REPORT.md))                  |
+| 3-10 | Motor 3D → Producción | No iniciadas; requieren autorización                                   |
 
-Lo que existe hoy: infraestructura local (Docker Compose con PostgreSQL 17, Redis 7, API,
-worker y web), autenticación completa (registro, inicio y cierre de sesión, renovación de
-tokens), roles en base de datos, estado del sistema, interfaz bilingüe con modo oscuro y
-claro, contrato OpenAPI con cliente tipado, pruebas (unitarias, integración y E2E),
-integración continua y documentación.
+Lo que existe hoy:
 
-**No existe todavía contenido anatómico.** Ninguna pantalla muestra datos anatómicos; las
-categorías y tablas anatómicas llegarán en la Fase 2 y su contenido deberá pasar el flujo
-editorial con revisión humana especializada. Ver [informe de la Fase 1](reports/PHASE_1_REPORT.md).
+- Infraestructura local (Docker Compose con PostgreSQL 17, Redis 7, API, worker, beat y
+  web), autenticación completa, roles, estado del sistema e interfaz bilingüe con modo
+  oscuro y claro.
+- **Base de conocimiento anatómico preparada para todos los sistemas**: estructuras con
+  nombres en tres idiomas, jerarquía, relaciones tipadas con su inverso, detalles por tipo,
+  accidentes, variantes, citas verificables e identificadores externos.
+- **Flujo editorial** con cuatro ojos, versiones inmutables y publicación que no expone
+  borradores. La herramienta editorial es la administración de Django por roles
+  ([guía](anatomy/EDITORIAL_GUIDE.md)).
+- **API pública** de lectura del contenido publicado, reportes de errores, registro de
+  procedencia en base de datos, activos 3D con mapeo de nodos y manifiestos para el visor.
+- Contrato OpenAPI 1.1.0 con cliente tipado, auditoría, pruebas (unitarias, integración, E2E
+  y concurrencia), integración continua y documentación.
+
+**No existe todavía contenido anatómico real.** Solo están los catálogos de navegación del
+documento maestro (sistemas, regiones, disciplinas y tipos de relación). En desarrollo se
+puede crear una red de datos **ficticios**, que producción no permite publicar. El contenido
+real necesita un revisor anatómico, fuentes verificables y la licencia de la terminología.
 
 ## Módulos funcionales
 
@@ -99,18 +111,18 @@ Ver [ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md) y [LICENSING](LICENSING.md).
 
 ## Decisiones pendientes del responsable del proyecto
 
-| Decisión                                                                   | Necesaria antes de                                                           |
-| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Revisor o revisores anatómicos humanos                                     | Publicar contenido (Fase 2)                                                  |
-| Fuentes de modelos 3D y su revisión legal (licencias CC BY-SA, partes NC)  | Incorporar modelos (Fases 2-3)                                               |
-| Licencia de la terminología en español                                     | Cargar terminología (Fase 2)                                                 |
-| Jurisdicción de privacidad y política de datos de estudiantes              | Datos reales de usuarios (Fase 8)                                            |
-| Proveedor de IA del tutor                                                  | Módulo 11                                                                    |
-| Proveedor de pagos                                                         | Fase 9                                                                       |
-| Licencia del repositorio (hoy `UNLICENSED`, todos los derechos reservados) | Publicar código o aceptar contribuciones externas                            |
-| Proveedores de alojamiento, dominio y CDN                                  | Fase 10                                                                      |
-| Cuentas de desarrollador de Apple y Google                                 | Fase 7                                                                       |
-| Migración de Node 24 a Node 26 (sin Corepack)                              | Antes de abril de 2028 ([ADR 0001](decisions/0001-monorepo-pnpm-node-24.md)) |
+| Decisión                                                                                                                                                                | Necesaria antes de                                                           |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Revisor o revisores anatómicos humanos, y confirmación de las propuestas del modelo ([ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md#cuestiones-abiertas-revisor-anatómico)) | Publicar contenido real                                                      |
+| Fuentes de modelos 3D y su revisión legal (licencias CC BY-SA, partes NC)                                                                                               | Incorporar modelos (Fases 2-3)                                               |
+| Licencia de la terminología en español                                                                                                                                  | Cargar terminología (Fase 2)                                                 |
+| Jurisdicción de privacidad y política de datos de estudiantes                                                                                                           | Datos reales de usuarios (Fase 8)                                            |
+| Proveedor de IA del tutor                                                                                                                                               | Módulo 11                                                                    |
+| Proveedor de pagos                                                                                                                                                      | Fase 9                                                                       |
+| Licencia del repositorio (hoy `UNLICENSED`, todos los derechos reservados)                                                                                              | Publicar código o aceptar contribuciones externas                            |
+| Proveedores de alojamiento, dominio y CDN                                                                                                                               | Fase 10                                                                      |
+| Cuentas de desarrollador de Apple y Google                                                                                                                              | Fase 7                                                                       |
+| Migración de Node 24 a Node 26 (sin Corepack)                                                                                                                           | Antes de abril de 2028 ([ADR 0001](decisions/0001-monorepo-pnpm-node-24.md)) |
 
 ## Mapa de la documentación
 
@@ -133,3 +145,5 @@ Ver [ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md) y [LICENSING](LICENSING.md).
 | [setup/LOCAL_DEVELOPMENT](setup/LOCAL_DEVELOPMENT.md)             | Instalación en Windows 11                                  |
 | [architecture/PHASE_0_ANALYSIS](architecture/PHASE_0_ANALYSIS.md) | Análisis inicial del documento maestro                     |
 | [reports/PHASE_1_REPORT](reports/PHASE_1_REPORT.md)               | Informe de cierre de la Fase 1                             |
+| [reports/PHASE_2_REPORT](reports/PHASE_2_REPORT.md)               | Informe de cierre de la Fase 2                             |
+| [anatomy/EDITORIAL_GUIDE](anatomy/EDITORIAL_GUIDE.md)             | Guía para editores y revisores                             |

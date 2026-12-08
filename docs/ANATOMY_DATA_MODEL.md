@@ -1,209 +1,225 @@
 # Modelo de conocimiento anatómico
 
-> **Borrador para la Fase 2. No implementado.** Recoge los requisitos de las secciones 6, 7,
-> 10 y 17 del documento maestro y las **propuestas** de diseño que deberán aprobarse, junto
-> con un revisor anatómico, antes de crear las migraciones. Este documento no contiene datos
-> anatómicos: los ejemplos usan marcadores («Estructura A», «Nervio N»), no hechos reales.
+> **Implementado en la Fase 2.** Cubre las secciones 6, 7, 10, 14 y 17 del documento
+> maestro. La base está preparada para todos los sistemas, pero **no contiene contenido
+> anatómico real**: solo los catálogos de navegación del documento maestro y, en
+> desarrollo, datos marcados como ficticios. Los puntos señalados como **pendiente del
+> revisor** deben confirmarse con un revisor anatómico antes de publicar contenido real.
 
 ## Principios
 
-1. La anatomía se representa como una **red de estructuras relacionadas**, no como fichas
-   independientes.
-2. Toda estructura tiene **identidad única y estable**, independiente del modelo 3D y del
-   idioma.
-3. Toda relación tiene un **tipo con significado explícito** y una fuente.
-4. Los atributos están **normalizados**: nada de una tabla con cientos de columnas, y nada
-   de duplicar un hecho que ya expresa una relación.
-5. **No se inventan nombres anatómicos.** Terminologia Anatomica (TA2, FIPAT) es la
-   referencia de normalización cuando corresponda.
-6. Nada se publica sin **referencias verificables y revisión humana especializada**.
+1. La anatomía es una **red de estructuras relacionadas**, no un conjunto de fichas sueltas.
+2. Cada estructura tiene **identidad estable**: un UUID y un código legible (`AL-000001`),
+   independientes del idioma y del modelo 3D.
+3. Cada relación tiene un **tipo con significado explícito**, fuentes y su propia revisión.
+4. Todo está **normalizado**: un hecho que ya expresa una relación no se repite en otra
+   tabla (ADR 0014).
+5. **No se inventan nombres**: Terminologia Anatomica es la referencia de normalización y
+   los nombres latinos quedan vacíos hasta resolver su licencia ([LICENSING](LICENSING.md)).
+6. **Nada se publica sin referencias verificables y revisión de otra persona** (ADR 0012).
 
-## Alcance
+## Mapa del modelo
 
-| Catálogo         | Elementos (sección 6)                                                                                                                                                                                                         |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sistemas (15)    | Óseo, articular, muscular, nervioso central, nervioso periférico, cardiovascular, linfático, respiratorio, digestivo, urinario, endocrino, reproductor masculino, reproductor femenino, tegumentario, órganos de los sentidos |
-| Regiones (24)    | Cabeza, cráneo, cara, cuello, dorso, columna vertebral, tórax, abdomen, pelvis, periné, miembro superior, hombro, brazo, codo, antebrazo, muñeca, mano, miembro inferior, cadera, muslo, rodilla, pierna, tobillo, pie        |
-| Disciplinas (13) | General, descriptiva, sistemática, regional, topográfica, funcional, neuroanatomía, de superficie, seccional, radiológica, clínica, aplicada, variaciones anatómicas                                                          |
+```mermaid
+erDiagram
+  anatomical_structures ||--o{ structure_names : "nombres"
+  anatomical_structures ||--o{ structure_systems : "sistemas"
+  anatomical_structures ||--o{ structure_regions : "regiones"
+  anatomical_structures ||--o{ structure_hierarchies : "padres (unidad del hijo)"
+  anatomical_structures ||--o{ structure_external_ids : "TA2, FMA"
+  anatomical_structures ||--o| muscle_details : "detalle según el tipo"
+  anatomical_structures ||--o{ anatomical_landmarks : "accidentes"
+  anatomical_structures ||--o{ anatomical_variants : "variantes"
+  anatomical_structures ||--o{ citations : "citas"
+  anatomical_structures ||--o{ structure_relationships : "origen o destino"
+  structure_relationships }o--|| relationship_types : "tipo"
+  structure_relationships ||--o{ citations : "citas"
+  citations }o--|| bibliographic_sources : "fuente"
+  anatomical_structures ||--o{ asset_structure_map : "nodos 3D"
+  asset_structure_map }o--|| anatomical_assets : "activo"
+  anatomical_assets }o--|| provenance_records : "procedencia"
+```
 
-- **Propuesta:** las regiones forman una jerarquía (`parent_id`): «hombro» pertenece a
-  «miembro superior». Una estructura puede pertenecer a **varios** sistemas y regiones
-  (relaciones muchos a muchos), como pide la sección 6.2.
-- Crear los catálogos no equivale a tener cobertura anatómica: la cobertura se medirá por
-  estructuras publicadas y revisadas por sistema y región (sección 26).
+## Catálogos
 
-## Entidades
+| Catálogo                 | Contenido sembrado                   | Notas                                                                                                                                                  |
+| ------------------------ | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `anatomical_systems`     | Los 15 sistemas de la sección 6.1    | Código estable (`skeletal`, `muscular`...), nombres en español e inglés                                                                                |
+| `anatomical_regions`     | Las 24 regiones de la sección 6.2    | Jerárquica: «hombro» dentro de «miembro superior». La jerarquía sigue la agrupación del documento maestro y es **provisional (pendiente del revisor)** |
+| `anatomical_disciplines` | Las 13 disciplinas de la sección 6.3 | Las usarán el aprendizaje y la anatomía clínica (Fases 5-6)                                                                                            |
+| `relationship_types`     | 16 tipos con su inverso              | Ver [Relaciones](#relaciones)                                                                                                                          |
 
-| Entidad (tabla)                                                                                             | Responsabilidad                                                                     |
-| ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `AnatomicalSystem` (`anatomical_systems`)                                                                   | Catálogo de sistemas                                                                |
-| `AnatomicalRegion` (`anatomical_regions`)                                                                   | Catálogo jerárquico de regiones                                                     |
-| `AnatomicalStructure` (`anatomical_structures`)                                                             | Entidad central: identidad, tipo, estado editorial y versión                        |
-| `StructureName` (`structure_names`)                                                                         | Nombres por idioma y tipo (preferido, sinónimo, epónimo, abreviatura) con su fuente |
-| `StructureHierarchy` (`structure_hierarchies`)                                                              | Jerarquía padre-hijo entre estructuras                                              |
-| `StructureRelationship` (`structure_relationships`)                                                         | Relaciones tipadas entre estructuras                                                |
-| `MuscleDetail`, `NerveDetail`, `BoneDetail`, `JointDetail`, `VesselDetail`, `OrganDetail`, `LigamentDetail` | Atributos propios de cada tipo (relación 1:1 con la estructura)                     |
-| `AnatomicalLandmark` (`anatomical_landmarks`)                                                               | Accidentes y referencias (óseos, de superficie)                                     |
-| `AnatomicalVariant` (`anatomical_variants`)                                                                 | Variaciones de una estructura o de una relación                                     |
-| `AnatomicalAsset` (`anatomical_assets`)                                                                     | Activo 3D versionado con su procedencia y licencia                                  |
-| `AssetStructureMapping` (`asset_structure_map`)                                                             | Nodo de un activo ↔ estructura                                                      |
-| `BibliographicSource` (`bibliographic_sources`)                                                             | Fuentes (libros, artículos, estándares terminológicos)                              |
-| `AnatomicalCitation` (`citations`)                                                                          | Cita de una fuente que respalda un dato concreto                                    |
+Los catálogos se editan en la administración (no se borran: se desactivan). Crear los
+catálogos no equivale a cobertura anatómica: la cobertura se medirá por estructuras
+publicadas por sistema y región.
 
-## Estructura anatómica central
+## Estructura anatómica
 
-Campos exigidos (sección 7.2) y cómo se proponen:
+`anatomical_structures` es la entidad central y una unidad editorial.
 
-| Campo                            | Propuesta                                                                                                                                                                               |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| UUID                             | Clave primaria; identidad interna y de la API                                                                                                                                           |
-| Código único                     | `code` legible y estable (formato por decidir), además de identificadores externos (TA2, FMA) en `structure_external_ids`                                                               |
-| Nombre preferido                 | En `structure_names` (uno por idioma, con restricción de unicidad); no se duplica en la estructura                                                                                      |
-| Tipo                             | Enumeración: `MUSCLE`, `NERVE`, `BONE`, `JOINT`, `ARTERY`, `VEIN`, `ORGAN`, `LIGAMENT`, `CARTILAGE`, `TENDON`, `FASCIA`, `GLAND`, `LYMPH_NODE`, `VESSEL`, `TISSUE` y otros justificados |
-| Descripción                      | Texto por idioma (tabla de traducciones) con su fuente                                                                                                                                  |
-| Sistema y región                 | Relaciones muchos a muchos                                                                                                                                                              |
-| Jerarquía                        | `structure_hierarchies`                                                                                                                                                                 |
-| Estado editorial                 | `DRAFT`, `UNDER_REVIEW`, `VERIFIED`, `PUBLISHED`, `DEPRECATED`                                                                                                                          |
-| Nivel de precisión               | **Ambigüedad:** el documento maestro no lo define. Propuesta: nivel de detalle (estructura principal, parte, detalle fino) para filtrar por curso y por LOD. Requiere confirmación      |
-| Fuente                           | Citas (`citations`)                                                                                                                                                                     |
-| Fecha de actualización y versión | `updated_at` y `version`; cada publicación guarda una instantánea en `content_versions`                                                                                                 |
+| Campo                      | Implementación                                                                                                                                                                                                                      |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| UUID y código único        | `id` (UUID) y `code` (`AL-000001`, de una secuencia de PostgreSQL)                                                                                                                                                                  |
+| Nombre preferido           | En `structure_names` (uno por idioma)                                                                                                                                                                                               |
+| Tipo                       | Los 15 del documento maestro más 7 justificados: `PLEXUS`, `GANGLION`, `NUCLEUS`, `TRACT`, `MEMBRANE`, `SPACE` y `COMPARTMENT` (neuroanatomía, compartimentos musculares, cavidades y espacios por los que pasan otras estructuras) |
+| Descripción                | `description_es/en`, además de `function_es/en` y `clinical_notes_es/en` (función y aplicación clínica de la ficha, sección 15)                                                                                                     |
+| Sistema y región           | Muchos a muchos (`structure_systems`, `structure_regions`) con un principal como máximo                                                                                                                                             |
+| Jerarquía                  | `structure_hierarchies` (`PART_OF` o `IS_A`), sin ciclos                                                                                                                                                                            |
+| Estado editorial y versión | Flujo de la sección 17; `version`, `is_live`; historial en `content_versions`                                                                                                                                                       |
+| Nivel de precisión         | Estructura principal, parte o detalle fino. **Interpretación provisional (pendiente del revisor)**: el documento maestro no lo define                                                                                               |
+| Capa 3D                    | Una de las 13 capas del visor; se propone según el tipo (músculo → «músculos»)                                                                                                                                                      |
+| Fuente                     | Citas (`citations`)                                                                                                                                                                                                                 |
+| Identificadores externos   | `structure_external_ids` (TA2, TA98, FMA, otros), únicos por sistema                                                                                                                                                                |
+| Datos ficticios            | `is_fictitious`: solo publicable donde los ajustes lo permiten, nunca en producción                                                                                                                                                 |
 
-## Terminología
+### Nombres y terminología
 
-- Idiomas de los nombres: español, inglés y **latín** (TA). La interfaz solo tiene español
-  e inglés.
-- Tipos de nombre: preferido, sinónimo, epónimo y abreviatura. Exactamente un nombre
-  preferido por idioma y estructura.
-- Cada nombre registra su fuente terminológica. **Pendiente legal:** las traducciones al
-  español de la terminología pueden tener derechos de autor; ver [LICENSING](LICENSING.md).
+`structure_names`: idioma (`es`, `en`, `la`), tipo (preferido, sinónimo, epónimo,
+abreviatura, término en desuso), texto, fuente terminológica y localización en la fuente.
+Como mucho un nombre preferido por idioma; un mismo texto no se repite en el mismo idioma,
+aunque cambien las mayúsculas. La búsqueda pública ignora tildes y mayúsculas.
 
-## Jerarquía
+### Información específica por tipo
 
-**Propuesta:** distinguir el tipo de jerarquía, como hace la FMA: `PART_OF` (partonomía:
-una parte de un órgano) frente a `IS_A` (clasificación). Debe ser un grafo acíclico; la
-aplicación rechazará ciclos.
+Solo atributos propios; lo relacional sale de las relaciones (ADR 0014).
+
+| Tipo (tabla)                            | Atributos guardados                                                                                                | De relaciones u otras tablas                                                                                               |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| Músculo (`muscle_details`)              | Acción                                                                                                             | Origen (`ORIGINATES_FROM`), inserción (`INSERTS_INTO`), inervación, irrigación, compartimento (`LOCATED_IN`), variaciones  |
+| Nervio y plexo (`nerve_details`)        | Raíces, tipo de fibras, trayecto                                                                                   | Ramas (`BRANCH_OF`), plexo, territorios motor y sensitivo (`INNERVATES` con calificador)                                   |
+| Hueso (`bone_details`)                  | Forma                                                                                                              | Caras, bordes y accidentes (`anatomical_landmarks`), articulaciones (`ARTICULATES_WITH`), inserciones                      |
+| Articulación (`joint_details`)          | Clase estructural, subtipo sinovial, cápsula, ejes, movimientos, estabilidad, superficies articulares (accidentes) | Ligamentos (jerarquía `PART_OF`)                                                                                           |
+| Arteria, vena y vaso (`vessel_details`) | Trayecto                                                                                                           | Origen y ramas (`BRANCH_OF`), anastomosis (`ANASTOMOSES_WITH`), territorio (`SUPPLIES`), afluentes y drenaje (`DRAINS_TO`) |
+| Órgano y glándula (`organ_details`)     | Ubicación descriptiva                                                                                              | Ubicación precisa (`LOCATED_IN`), caras y bordes (accidentes), irrigación, drenaje venoso y linfático, inervación          |
+| Ligamento (`ligament_details`)          | Tipo (capsular, extracapsular, intracapsular, visceral)                                                            | Inserciones (`ATTACHED_TO`)                                                                                                |
+
+Las lesiones relacionadas con un nervio se tratarán en la anatomía clínica (Fase 6); hasta
+entonces caben en la aplicación clínica de la ficha.
+
+### Accidentes y variantes
+
+- `anatomical_landmarks`: accidentes y referencias de una estructura. Tipos: cara, borde,
+  apófisis, tuberosidad, cóndilo, fosa, agujero, carilla, referencia de superficie y otros.
+  Tienen nombre en tres idiomas e indican si son palpables (anatomía de superficie). Las
+  relaciones y las citas pueden apuntar a un accidente concreto.
+- `anatomical_variants`: variaciones documentadas, con prevalencia opcional (0-100 %) que
+  debe ir respaldada por una cita.
 
 ## Relaciones
 
-Cada relación incluye (sección 7.3): estructura de origen, estructura de destino, tipo,
-descripción, fuente bibliográfica, estado de verificación y fecha de revisión.
+`structure_relationships` es una unidad editorial propia: origen, destino, tipo,
+descripción, citas, estado de verificación y fecha de revisión (sección 7.3).
 
-### Sentido canónico (propuesta)
+| Tipo guardado      | Inverso (vista)          | Categoría   | Calificador                                |
+| ------------------ | ------------------------ | ----------- | ------------------------------------------ |
+| `INNERVATES`       | `INNERVATED_BY`          | Funcional   | Motor, sensitivo, simpático, parasimpático |
+| `SUPPLIES`         | `IRRIGATED_BY`           | Funcional   | —                                          |
+| `DRAINS_TO`        | `RECEIVES_DRAINAGE_FROM` | Funcional   | Venoso, linfático                          |
+| `ORIGINATES_FROM`  | `GIVES_ORIGIN_TO`        | Estructural | —                                          |
+| `INSERTS_INTO`     | `RECEIVES_INSERTION_OF`  | Estructural | —                                          |
+| `ATTACHED_TO`      | `HAS_ATTACHED`           | Estructural | —                                          |
+| `BRANCH_OF`        | `HAS_BRANCH`             | Estructural | —                                          |
+| `CONTINUES_AS`     | `CONTINUATION_OF`        | Estructural | —                                          |
+| `ARTICULATES_WITH` | Simétrica                | Estructural | —                                          |
+| `ANASTOMOSES_WITH` | Simétrica (ampliación)   | Estructural | —                                          |
+| `LOCATED_IN`       | `CONTAINS`               | Topográfica | —                                          |
+| `PASSES_THROUGH`   | `TRAVERSED_BY`           | Topográfica | —                                          |
+| `ADJACENT_TO`      | Simétrica                | Topográfica | —                                          |
+| `SUPERFICIAL_TO`   | `DEEP_TO`                | Topográfica | —                                          |
+| `MEDIAL_TO`        | `LATERAL_TO`             | Topográfica | —                                          |
+| `ANTERIOR_TO`      | `POSTERIOR_TO`           | Topográfica | —                                          |
 
-Los 20 tipos del documento maestro incluyen pares inversos. Guardar ambos sentidos
-duplicaría datos y permitiría incoherencias. **Propuesta:** un catálogo `relationship_types`
-con 15 tipos que se guardan y su etiqueta inversa; la API ofrece las dos vistas, de modo que
-los 20 nombres siguen disponibles para consultar y filtrar.
+Los 20 tipos del documento maestro están disponibles: 15 como tipos guardados y 5 como
+vistas inversas. Las relaciones pueden precisar el **accidente** de cada extremo, una
+**región de contexto** y una **nota de contexto** (las relaciones espaciales dependen del
+nivel). Las simétricas se guardan una sola vez.
 
-| Tipo guardado      | Inverso (solo vista)     | Categoría   |
-| ------------------ | ------------------------ | ----------- |
-| `INNERVATES`       | `INNERVATED_BY`          | Funcional   |
-| `SUPPLIES`         | `IRRIGATED_BY`           | Funcional   |
-| `DRAINS_TO`        | «recibe el drenaje de»   | Funcional   |
-| `ORIGINATES_FROM`  | «da origen a»            | Estructural |
-| `INSERTS_INTO`     | «recibe la inserción de» | Estructural |
-| `ATTACHED_TO`      | «tiene unido»            | Estructural |
-| `BRANCH_OF`        | «da la rama»             | Estructural |
-| `CONTINUES_AS`     | «continuación de»        | Estructural |
-| `ARTICULATES_WITH` | Simétrico                | Estructural |
-| `LOCATED_IN`       | «contiene»               | Topográfica |
-| `PASSES_THROUGH`   | «es atravesado por»      | Topográfica |
-| `ADJACENT_TO`      | Simétrico                | Topográfica |
-| `SUPERFICIAL_TO`   | `DEEP_TO`                | Topográfica |
-| `MEDIAL_TO`        | `LATERAL_TO`             | Topográfica |
-| `ANTERIOR_TO`      | `POSTERIOR_TO`           | Topográfica |
+**Pendiente del revisor:**
 
-Puntos que debe confirmar el revisor anatómico:
-
-- **Interpretación de `SUPPLIES`:** en inglés se usa tanto para arterias como para nervios.
-  Se propone reservarlo para la irrigación (inverso de `IRRIGATED_BY`) y usar `INNERVATES`
-  para los nervios.
-- **Calificadores:** `INNERVATES` necesita la modalidad (motora, sensitiva, autónoma) para
-  los territorios motor y sensitivo; `DRAINS_TO`, el tipo de drenaje (venoso o linfático).
-- **Contexto de las relaciones topográficas:** una relación espacial puede ser cierta a un
-  nivel y falsa a otro. Se proponen campos de contexto (región o nivel y nota), asumiendo
-  siempre la posición anatómica.
-- **Tipos adicionales justificados:** las anastomosis arteriales (sección 7.4) no tienen
-  tipo en la lista; se propone `ANASTOMOSES_WITH` (simétrico).
-
-La categoría del catálogo evita confundir relaciones topográficas con funcionales.
-
-## Información específica por tipo
-
-Regla (**propuesta**): lo que ya es una relación no se repite en la tabla de detalle. Las
-tablas de detalle guardan solo los atributos propios.
-
-| Tipo         | Atributos en la tabla de detalle              | Datos que salen de relaciones u otras tablas                                                                                               |
-| ------------ | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Músculo      | Acción, compartimento                         | Origen (`ORIGINATES_FROM`), inserción (`INSERTS_INTO`), inervación, irrigación, relaciones, variaciones (`anatomical_variants`)            |
-| Nervio       | Raíces, trayecto                              | Ramas (`BRANCH_OF`), plexo, territorios motor y sensitivo (`INNERVATES` con modalidad), relaciones; lesiones relacionadas (módulo clínico) |
-| Hueso        | Caras, bordes                                 | Accidentes (`anatomical_landmarks`), articulaciones (`ARTICULATES_WITH`), inserciones (inverso de `INSERTS_INTO`), relaciones              |
-| Articulación | Tipo, ejes, movimientos, estabilidad, cápsula | Superficies (estructuras o accidentes), ligamentos (`ATTACHED_TO` y jerarquía)                                                             |
-| Arteria      | Trayecto                                      | Origen y ramas (`BRANCH_OF`), anastomosis, territorio (`SUPPLIES`)                                                                         |
-| Vena         | Trayecto                                      | Afluentes (inverso de `DRAINS_TO`), drenaje (`DRAINS_TO`)                                                                                  |
-| Órgano       | Caras, bordes                                 | Ubicación (`LOCATED_IN`), relaciones, irrigación, drenaje venoso y linfático, inervación                                                   |
-| Ligamento    | Función                                       | Inserciones (`ATTACHED_TO`)                                                                                                                |
-
-Los textos (acción, trayecto...) son multilingües y cada uno lleva su cita.
-
-## Activos 3D e identificadores
-
-- El contenido referencia **estructuras**, nunca nombres de nodos de Blender, para que los
-  modelos puedan sustituirse sin romper el contenido (principio 5).
-- `asset_structure_map` relaciona cada nodo de cada versión de un activo con su estructura,
-  con estado de verificación de la correspondencia (paso 6 del flujo editorial).
-- Los manifiestos que consume el visor se generan a partir de esta tabla
-  ([3D_ENGINE](3D_ENGINE.md#manifiestos)).
-- Un activo solo se registra si tiene entrada aprobada en el registro de procedencia
-  ([LICENSING](LICENSING.md)).
+- la interpretación de `SUPPLIES` como irrigación;
+- los calificadores;
+- `ANASTOMOSES_WITH`;
+- las reglas de dominio de `apps/anatomy/rules.py` (qué tipos de estructura admite cada
+  relación).
 
 ## Referencias
 
-- `bibliographic_sources`: tipo (libro, artículo, atlas, estándar terminológico), autores,
-  título, edición, año, editorial e identificadores (DOI, PMID, ISBN, URL).
-- `citations`: une una fuente con el dato concreto que respalda (estructura, nombre,
-  relación, detalle o variante) y su localización (página, figura, sección).
-- PubMed se usa para localizar y citar artículos, no como fuente de contenido que se copia.
-- El tutor (módulo 11) solo podrá citar fuentes de esta tabla: no inventa referencias.
+- `bibliographic_sources`: tipo, autores, título, edición, año, editorial o revista,
+  identificadores (DOI, PMID, ISBN, URL). Normaliza el DOI y el ISBN. Una fuente es
+  **verificable** si tiene al menos un identificador.
+- `citations` (AnatomicalCitation): une una fuente con una unidad editorial (estructura o
+  relación) y, opcionalmente, con un accidente o una variante de esa estructura, el dato
+  que respalda y su localización (página, figura...).
+- PubMed se usa para localizar y citar; no se copia contenido de las obras.
 
 ## Flujo editorial
 
 ```mermaid
 stateDiagram-v2
   [*] --> DRAFT
-  DRAFT --> UNDER_REVIEW: el editor envía a revisión
-  UNDER_REVIEW --> DRAFT: el revisor pide cambios
-  UNDER_REVIEW --> VERIFIED: revisión humana especializada
-  VERIFIED --> PUBLISHED: aprobación y registro de versión
-  PUBLISHED --> UNDER_REVIEW: corrección
-  PUBLISHED --> DEPRECATED: retirada
-  DEPRECATED --> [*]
+  DRAFT --> UNDER_REVIEW: enviar a revisión
+  UNDER_REVIEW --> DRAFT: volver a borrador / solicitar cambios (con nota)
+  UNDER_REVIEW --> VERIFIED: verificar (otra persona)
+  VERIFIED --> DRAFT: volver a borrador
+  VERIFIED --> PUBLISHED: publicar (versión e instantánea)
+  PUBLISHED --> DRAFT: iniciar una revisión (lo publicado sigue visible)
+  DRAFT --> DEPRECATED: retirar (con nota, si se publicó antes)
+  PUBLISHED --> DEPRECATED: retirar (con nota)
+  DEPRECATED --> DRAFT: reactivar
 ```
 
-Proceso (sección 17): crear contenido → incorporar referencias → revisar terminología →
-validar la información anatómica → revisar relaciones → verificar la correspondencia con el
-modelo 3D → aprobar → publicar → registrar versión.
+Requisitos para enviar y para publicar (`apps/anatomy/services/validation.py`):
 
-**Propuestas:**
+- **Estructura:**
+  - nombre preferido en español y en inglés;
+  - al menos un sistema;
+  - descripción en español;
+  - nombre en inglés de cada accidente;
+  - solo el detalle que corresponde a su tipo;
+  - al menos una cita con fuente verificable;
+  - sin mezclar contenido real con fuentes o padres ficticios.
+- **Relación:**
+  - las reglas de su tipo;
+  - al menos una cita verificable;
+  - sin unir estructuras ficticias si la relación es real.
+- **Publicar** exige además que el entorno admita datos ficticios cuando la unidad lo es.
 
-- Principio de cuatro ojos: quien revisa no puede ser quien redactó.
-- Requisitos para `PUBLISHED`: al menos una referencia verificable por dato, terminología
-  revisada, relaciones revisadas y correspondencia 3D verificada (si tiene modelo).
-- Solo el contenido `PUBLISHED` se muestra a estudiantes; la IA nunca cambia un estado.
-- Mecanismo de reporte de errores (`content_reports`) accesible desde cada ficha.
-- `audit_logs` registra quién cambió qué y cuándo.
+Quien verifica no puede ser quien envió. Cada transición queda en `audit_logs`. Cada
+publicación y cada retirada guardan una instantánea en `content_versions`. Los estudiantes
+solo ven el modelo de lectura publicado (ADR 0012). Guía práctica:
+[EDITORIAL_GUIDE](anatomy/EDITORIAL_GUIDE.md).
+
+## Activos 3D e identificadores
+
+- `provenance_records`: registro central de procedencia (los 10 pasos de la sección 14).
+  Lo aprueba solo un administrador del sistema y únicamente con todos los pasos completos.
+- `anatomical_assets` y `anatomical_asset_files`: activos y sus archivos por nivel de
+  detalle, guardados en un almacenamiento S3 compatible (`ANATOMY_ASSETS_BASE_URL`). Un
+  activo solo se aprueba con procedencia aprobada que permita el uso comercial.
+- `asset_structure_map`: nodo ↔ estructura, con lateralidad y verificación propia
+  (ADR 0015). El manifiesto del visor se genera desde aquí
+  ([3D_ENGINE](3D_ENGINE.md#manifiestos)).
+
+## Reportes de errores
+
+`content_reports`: cualquier usuario autenticado puede reportar un error en contenido
+publicado (terminología, contenido, relación, referencia, modelo 3D u otro). Los editores
+los gestionan en la administración y queda registrado quién los resuelve y cuándo.
 
 ## Datos de prueba
 
-- Las fixtures y seeders de desarrollo usan nombres con el prefijo `[FICTICIO]`, nunca
-  pasan de `DRAFT` y no se cargan en producción.
-- Las pruebas automáticas validan la estructura de los datos, no la veracidad anatómica.
+- Los datos de desarrollo y pruebas llevan `is_fictitious` y el prefijo
+  `[FICTICIO]`/`[FICTITIOUS]`, y usan fuentes de `example.com`.
+- `python manage.py seed_fictitious_content` crea una red ficticia publicada (7 estructuras,
+  6 relaciones y un activo con 4 nodos). Solo funciona donde `ANATOMY_ALLOW_FICTITIOUS_CONTENT`
+  está activado; producción lo prohíbe siempre.
+- Las pruebas validan la estructura y las reglas de los datos, no su veracidad anatómica.
 
-## Cuestiones abiertas para la Fase 2
+## Cuestiones abiertas (revisor anatómico)
 
-1. Revisor anatómico humano y su rol en la plataforma.
-2. Formato del código único y política de identificadores externos (TA2, FMA).
-3. Definición del «nivel de precisión».
-4. Confirmación del sentido canónico, los calificadores y `ANASTOMOSES_WITH`.
-5. Licencia de la terminología en español.
-6. Modelo de traducciones (tablas por entidad frente a una tabla genérica).
+1. Jerarquía provisional de las regiones.
+2. Significado de «nivel de precisión».
+3. Interpretación de `SUPPLIES`, calificadores y `ANASTOMOSES_WITH`.
+4. Reglas de dominio de las relaciones.
+5. Formato definitivo del código único (hoy `AL-` y seis cifras).
+6. Licencia de la terminología en español (y, con ella, los nombres latinos).

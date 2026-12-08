@@ -9,8 +9,8 @@
 | Fase | Nombre           | Entregable                                                       | Estado                                                |
 | ---- | ---------------- | ---------------------------------------------------------------- | ----------------------------------------------------- |
 | 1    | Fundamentos      | Infraestructura local funcional                                  | **Completada** ([informe](reports/PHASE_1_REPORT.md)) |
-| 2    | Modelo anatómico | Base de conocimiento preparada para todos los sistemas           | Pendiente de autorización                             |
-| 3    | Motor 3D         | Visor 3D funcional                                               | Pendiente                                             |
+| 2    | Modelo anatómico | Base de conocimiento preparada para todos los sistemas           | **Completada** ([informe](reports/PHASE_2_REPORT.md)) |
+| 3    | Motor 3D         | Visor 3D funcional                                               | Pendiente de autorización                             |
 | 4    | Integración      | Atlas 3D conectado a la base de datos (**primera demostración**) | Pendiente                                             |
 | 5    | Aprendizaje      | Plataforma académica funcional                                   | Pendiente                                             |
 | 6    | Evaluaciones     | Laboratorio de evaluación                                        | Pendiente                                             |
@@ -29,13 +29,24 @@ entorno, autenticación, estructura de carpetas y documentación.
 ### Fase 2. Modelo anatómico
 
 Sistemas, regiones, estructuras, relaciones, terminología, fichas, referencias, modelos 3D
-e identificadores. Diseño de partida: [ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md).
+e identificadores. **Completada**: modelo en [ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md),
+herramienta editorial en la [guía editorial](anatomy/EDITORIAL_GUIDE.md) y detalle en el
+[informe](reports/PHASE_2_REPORT.md).
 
-Requisitos previos: revisor anatómico identificado; decisión sobre la terminología en
-español; primeras fuentes del registro de procedencia aprobadas.
-Criterios de aceptación propuestos: migraciones y API de lectura con pruebas; flujo
-editorial con permisos por rol; auditoría; datos de prueba marcados como ficticios;
-ninguna estructura publicada sin referencias y revisión humana.
+Criterios de aceptación cumplidos:
+
+- migraciones y API de lectura con pruebas;
+- flujo editorial con permisos por rol y cuatro ojos;
+- auditoría;
+- datos de prueba marcados como ficticios;
+- ninguna estructura publicable sin referencias verificables y revisión de otra persona.
+
+Siguen abiertos estos requisitos de contenido (no de software), necesarios antes de
+publicar contenido real:
+
+- revisor anatómico identificado;
+- licencia de la terminología en español;
+- primeras fuentes del registro de procedencia aprobadas.
 
 ### Fase 3. Motor 3D
 
@@ -68,7 +79,8 @@ si usa datos anatómicos no revisados presentados como válidos.
 
 ### Fase 5. Aprendizaje
 
-Biblioteca, lecciones, disección, recorridos y progreso.
+Biblioteca, lecciones, disección, recorridos y progreso. Incluye además el restablecimiento de la
+contraseña y la verificación del correo, **reprogramados** desde la Fase 2 ([SECURITY](SECURITY.md#pendientes)).
 
 ### Fase 6. Evaluaciones
 

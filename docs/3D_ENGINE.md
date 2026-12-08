@@ -1,7 +1,8 @@
 # Motor 3D anatómico
 
-> **Borrador para la Fase 3. No implementado.** Diseño propuesto a partir de las secciones
-> 4.2, 8 y 18 del documento maestro. Three.js, React Three Fiber y Drei se instalarán al
+> **Borrador para la Fase 3.** El visor no está implementado. Desde la Fase 2 existen los
+> datos que consumirá: capas, activos, mapeo de nodos con lateralidad y manifiestos
+> (sección [Manifiestos](#manifiestos)). Three.js, React Three Fiber y Drei se instalarán al
 > empezar la Fase 3 (hoy no hay dependencias 3D en el proyecto).
 
 ## Requisitos
@@ -87,33 +88,57 @@ flowchart TB
 
 ## Manifiestos
 
-Cada activo GLB se publica con un manifiesto generado desde la base de datos
-(`asset_structure_map`), nunca escrito a mano. El nombre del nodo de Blender no es la
-identidad de la estructura. Formato propuesto (se validará con un JSON Schema en la CI):
+**Implementado en la Fase 2.** `GET /api/v1/anatomy/assets/{id}/manifest/` genera el
+manifiesto desde la base de datos (`asset_structure_map`); nunca se escribe a mano. Solo
+incluye nodos **verificados** de estructuras **publicadas**. El nombre del nodo de Blender
+no es la identidad de la estructura (ADR 0015). Ejemplo con datos ficticios:
 
 ```json
 {
-  "manifestVersion": 1,
+  "manifest_version": 1,
   "asset": {
     "id": "<uuid>",
+    "title": "[FICTICIO] Modelo de ejemplo del brazo",
     "version": "1.0.0",
-    "region": "<código de región>",
-    "lods": ["high", "medium", "low"]
+    "region": "arm",
+    "layer": "MUSCLES",
+    "lods": ["HIGH"],
+    "files": [
+      {
+        "lod": "HIGH",
+        "format": "GLB",
+        "url": "<ANATOMY_ASSETS_BASE_URL>/ficticio/brazo/v1/modelo-high.glb",
+        "size_bytes": null,
+        "checksum_sha256": null,
+        "compression": null
+      }
+    ]
+  },
+  "provenance": {
+    "code": "PRV-0005",
+    "license": "[FICTICIO] Licencia de prueba",
+    "license_url": "https://example.com/licencia-ficticia",
+    "attribution": "[FICTICIO] Modelo de prueba sin valor anatómico."
   },
   "nodes": [
     {
-      "node": "<nombre del nodo en el GLB>",
-      "structureId": "<uuid de la estructura>",
-      "structureCode": "<código único>",
+      "node": "muscle_example_L",
+      "structure_id": "<uuid>",
+      "structure_code": "AL-000005",
+      "structure_version": 1,
       "type": "MUSCLE",
-      "layer": "muscles",
-      "systems": ["<código de sistema>"],
-      "regions": ["<código de región>"]
+      "layer": "MUSCLES",
+      "laterality": "LEFT",
+      "systems": ["muscular"],
+      "regions": ["arm"]
     }
   ],
-  "provenance": "<id del registro de procedencia>"
+  "is_fictitious": true
 }
 ```
+
+Los nodos izquierdo y derecho de una estructura par apuntan a la misma estructura, con
+`laterality` distinta. La atribución de la licencia acompaña siempre al activo.
 
 Si un nodo del GLB no figura en el manifiesto, no es seleccionable y se registra como
 error de correspondencia.

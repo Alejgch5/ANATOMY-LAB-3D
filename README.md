@@ -4,10 +4,11 @@ Plataforma universitaria integral para estudiar anatomía humana con modelos
 tridimensionales interactivos y académicamente fundamentados. Web, Android e iOS.
 _Explora. Comprende. Relaciona. Aprende._
 
-> **Estado: Fase 1 (Fundamentos) completada.** Existe la infraestructura local con
-> autenticación, roles, estado del sistema, interfaz bilingüe, pruebas e integración
-> continua. **Todavía no hay contenido anatómico ni visor 3D** (Fases 2-4). Ver la
-> [hoja de ruta](docs/ROADMAP.md) y el [informe de la Fase 1](docs/reports/PHASE_1_REPORT.md).
+> **Estado: Fase 2 (Modelo anatómico) completada.** Ya están la infraestructura local, la
+> autenticación y la base de conocimiento anatómico preparada para todos los sistemas, con
+> flujo editorial, herramienta editorial, API pública, activos 3D y manifiestos. **Todavía
+> no hay contenido anatómico real ni visor 3D** (Fases 3-4). Ver la
+> [hoja de ruta](docs/ROADMAP.md) y el [informe de la Fase 2](docs/reports/PHASE_2_REPORT.md).
 
 ## Inicio rápido
 
@@ -21,11 +22,13 @@ cp .env.example .env            # PowerShell: Copy-Item .env.example .env
 docker compose up --build -d --wait
 ```
 
-Abre <http://localhost:5173>. La API está en <http://localhost:8000/api/v1/> y su
-documentación interactiva en <http://localhost:8000/api/v1/docs/>.
+Abre <http://localhost:5173>. La API está en <http://localhost:8000/api/v1/>, su
+documentación interactiva en <http://localhost:8000/api/v1/docs/> y la administración
+editorial en <http://localhost:8000/admin/>.
 
 ```bash
 docker compose exec backend python manage.py createsuperuser   # administrador
+docker compose exec backend python manage.py seed_fictitious_content  # datos FICTICIOS de ejemplo
 docker compose exec backend pytest --cov                       # pruebas del backend
 pnpm install && pnpm verify                                    # comprobaciones de JavaScript
 docker compose down                                            # detener
@@ -56,23 +59,24 @@ docs                 Documentación del proyecto
 
 ## Documentación
 
-| Documento                                        | Contenido                                            |
-| ------------------------------------------------ | ---------------------------------------------------- |
-| [PROJECT_MASTER](docs/PROJECT_MASTER.md)         | Visión, principios, estado y decisiones pendientes   |
-| [ARCHITECTURE](docs/ARCHITECTURE.md)             | Componentes, flujos y estructura del monorepositorio |
-| [DATABASE](docs/DATABASE.md)                     | Esquema y convenciones                               |
-| [ANATOMY_DATA_MODEL](docs/ANATOMY_DATA_MODEL.md) | Modelo de conocimiento anatómico (borrador, Fase 2)  |
-| [3D_ENGINE](docs/3D_ENGINE.md)                   | Motor 3D (borrador, Fase 3)                          |
-| [API_SPECIFICATION](docs/API_SPECIFICATION.md)   | Convenciones y endpoints de la API                   |
-| [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md)           | Tokens, componentes y accesibilidad                  |
-| [LICENSING](docs/LICENSING.md)                   | Licencias y registro de procedencia                  |
-| [SECURITY](docs/SECURITY.md)                     | Controles de seguridad                               |
-| [ROADMAP](docs/ROADMAP.md)                       | Las 10 fases del proyecto                            |
-| [CONTRIBUTING](docs/CONTRIBUTING.md)             | Cómo contribuir                                      |
-| [DEPLOYMENT](docs/DEPLOYMENT.md)                 | Plan de despliegue                                   |
-| [TESTING](docs/TESTING.md)                       | Estrategia de pruebas                                |
-| [CHANGELOG](docs/CHANGELOG.md)                   | Historial de cambios                                 |
-| [Decisiones (ADR)](docs/decisions/README.md)     | Registro de decisiones de arquitectura               |
+| Documento                                         | Contenido                                            |
+| ------------------------------------------------- | ---------------------------------------------------- |
+| [PROJECT_MASTER](docs/PROJECT_MASTER.md)          | Visión, principios, estado y decisiones pendientes   |
+| [ARCHITECTURE](docs/ARCHITECTURE.md)              | Componentes, flujos y estructura del monorepositorio |
+| [DATABASE](docs/DATABASE.md)                      | Esquema y convenciones                               |
+| [ANATOMY_DATA_MODEL](docs/ANATOMY_DATA_MODEL.md)  | Modelo de conocimiento anatómico (borrador, Fase 2)  |
+| [3D_ENGINE](docs/3D_ENGINE.md)                    | Motor 3D (borrador, Fase 3)                          |
+| [API_SPECIFICATION](docs/API_SPECIFICATION.md)    | Convenciones y endpoints de la API                   |
+| [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md)            | Tokens, componentes y accesibilidad                  |
+| [LICENSING](docs/LICENSING.md)                    | Licencias y registro de procedencia                  |
+| [SECURITY](docs/SECURITY.md)                      | Controles de seguridad                               |
+| [ROADMAP](docs/ROADMAP.md)                        | Las 10 fases del proyecto                            |
+| [CONTRIBUTING](docs/CONTRIBUTING.md)              | Cómo contribuir                                      |
+| [DEPLOYMENT](docs/DEPLOYMENT.md)                  | Plan de despliegue                                   |
+| [TESTING](docs/TESTING.md)                        | Estrategia de pruebas                                |
+| [CHANGELOG](docs/CHANGELOG.md)                    | Historial de cambios                                 |
+| [Decisiones (ADR)](docs/decisions/README.md)      | Registro de decisiones de arquitectura               |
+| [Guía editorial](docs/anatomy/EDITORIAL_GUIDE.md) | Cómo crear, revisar y publicar contenido anatómico   |
 
 ## Licencia
 

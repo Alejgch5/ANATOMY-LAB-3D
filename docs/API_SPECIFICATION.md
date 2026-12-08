@@ -1,6 +1,7 @@
 # Especificación de la API
 
-> API REST de ANATOMY LAB 3D, versión del contrato **1.0.0**. La fuente de verdad es el
+> API REST de ANATOMY LAB 3D, versión del contrato **1.1.0** (1.0.0 en la Fase 1; la Fase 2
+> añade el módulo anatómico sin cambios incompatibles). La fuente de verdad es el
 > esquema OpenAPI que genera el backend: `packages/api-client/openapi/schema.yaml`. Este
 > documento explica las convenciones y resume los endpoints. Los ejemplos son respuestas
 > reales del entorno de desarrollo con datos ficticios.
@@ -146,26 +147,137 @@ sin sesión. Error: `403` sin la cabecera.
 Requiere `Authorization: Bearer`. Devuelve el usuario autenticado (mismo objeto `user` que
 el registro). Error: `401`.
 
-## Endpoints previstos
+## Módulo anatómico (Fase 2)
 
-Endpoints principales de la sección 11 del documento maestro. Se diseñarán en detalle en
-su fase y se añadirán al contrato OpenAPI.
+Lectura **pública** (también para visitantes, ADR 0016). Solo se sirve contenido publicado:
+los borradores y las revisiones en curso nunca aparecen (ADR 0012). Los textos se
+devuelven en todos los idiomas (`{"es": ..., "en": ...}`; los nombres, también `la`). Los
+datos de desarrollo llevan `"is_fictitious": true`.
+
+| Método y ruta                                    | Contenido                                                                               | Paginado |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------- | -------- |
+| `GET /api/v1/anatomy/systems/`                   | Sistemas con `structure_count` (estructuras publicadas)                                 | No       |
+| `GET /api/v1/anatomy/regions/`                   | Regiones con `parent` y `structure_count`                                               | No       |
+| `GET /api/v1/anatomy/disciplines/`               | Disciplinas                                                                             | No       |
+| `GET /api/v1/anatomy/relationship-types/`        | Tipos de relación con inverso, categoría y `allowed_modalities`                         | No       |
+| `GET /api/v1/anatomy/structures/`                | Listado de estructuras publicadas                                                       | Sí       |
+| `GET /api/v1/anatomy/structures/{id}/`           | Ficha completa (nombres, textos, detalle, accidentes, variantes, citas, padres e hijos) | —        |
+| `GET /api/v1/anatomy/structures/{id}/relations/` | Relaciones vistas desde la estructura                                                   | Sí       |
+| `GET /api/v1/anatomy/structures/{id}/assets/`    | Activos 3D aprobados con sus nodos verificados y su lateralidad                         | No       |
+| `GET /api/v1/anatomy/assets/`                    | Activos 3D aprobados (`?region=`, `?layer=`)                                            | Sí       |
+| `GET /api/v1/anatomy/assets/{id}/manifest/`      | Manifiesto del visor ([3D_ENGINE](3D_ENGINE.md#manifiestos))                            | —        |
+| `GET /api/v1/anatomy/variants/`                  | Variantes publicadas (`?structure=`) con sus citas                                      | Sí       |
+| `POST /api/v1/anatomy/reports/`                  | Reporte de un error (requiere sesión; 20 por hora)                                      | —        |
+
+### Filtros del listado de estructuras
+
+| Parámetro  | Efecto                                                                                                                          |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `search`   | Texto en cualquier nombre o sinónimo, en los tres idiomas; no distingue tildes ni mayúsculas; todas las palabras deben aparecer |
+| `type`     | Tipo de estructura; admite varios (`?type=NERVE&type=MUSCLE`)                                                                   |
+| `layer`    | Capa 3D                                                                                                                         |
+| `system`   | Código de sistema                                                                                                               |
+| `region`   | Código de región, **incluidas sus subregiones**                                                                                 |
+| `parent`   | Hijos directos (UUID) en la jerarquía publicada                                                                                 |
+| `code`     | Código exacto (`AL-000005`)                                                                                                     |
+| `ordering` | `name_es` (por defecto), `name_en` o `code` (con `-` delante para invertir)                                                     |
+
+Ejemplo (`GET /api/v1/anatomy/structures/?search=musculo`, datos ficticios):
+
+```json
+{
+  "count": 1,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": "…",
+      "code": "AL-000005",
+      "type": "MUSCLE",
+      "layer": "MUSCLES",
+      "precision_level": 1,
+      "name": {
+        "es": "[FICTICIO] Músculo de ejemplo",
+        "en": "[FICTITIOUS] Example muscle",
+        "la": ""
+      },
+      "systems": ["muscular"],
+      "regions": ["arm"],
+      "version": 1,
+      "is_fictitious": true
+    }
+  ]
+}
+```
+
+### Relaciones
+
+Cada relación se guarda en un solo sentido y la API la muestra desde la estructura
+consultada: `type` es el tipo canónico si sale de ella y el inverso si llega a ella
+(`INNERVATED_BY`); `direction` vale `outgoing`, `incoming` o `symmetric`. Filtros: `type`,
+`category` y `direction`. Solo aparecen relaciones con ambos extremos publicados.
+
+```json
+{
+  "id": "…",
+  "type": "INNERVATED_BY",
+  "canonical_type": "INNERVATES",
+  "direction": "incoming",
+  "category": "FUNCTIONAL",
+  "label": { "es": "inervado por", "en": "innervated by" },
+  "related_structure": {
+    "id": "…",
+    "code": "AL-000006",
+    "type": "NERVE",
+    "name": { "es": "[FICTICIO] Nervio de ejemplo", "en": "[FICTITIOUS] Example nerve", "la": "" }
+  },
+  "modality": "MOTOR",
+  "structure_landmark": null,
+  "related_landmark": null,
+  "context": { "region": null, "note": { "es": "", "en": "" } },
+  "description": { "es": "", "en": "" },
+  "citations": [
+    {
+      "source": {
+        "citation": "Autoría Ficticia. [FICTICIO] Manual de ejemplo para desarrollo (2026)"
+      },
+      "scope": "",
+      "locator": ""
+    }
+  ],
+  "version": 1,
+  "is_fictitious": true
+}
+```
+
+### Reportes de errores
+
+```json
+{
+  "target_type": "STRUCTURE",
+  "target_id": "<uuid>",
+  "category": "TERMINOLOGY",
+  "message": "El sinónimo parece incorrecto."
+}
+```
+
+Respuesta `201` con `id`, `category`, `message`, `status` (`OPEN`) y `created_at`. Solo se
+admite contenido publicado (`400` en otro caso). Las categorías son `TERMINOLOGY`,
+`CONTENT`, `RELATIONSHIP`, `REFERENCE`, `MODEL_3D` y `OTHER`.
+
+## Endpoints previstos
 
 | Endpoint                                                                                              | Fase                               |
 | ----------------------------------------------------------------------------------------------------- | ---------------------------------- |
-| `GET /anatomy/systems/`, `GET /anatomy/regions/`                                                      | 2                                  |
-| `GET /anatomy/structures/`, `GET /anatomy/structures/{id}/`                                           | 2                                  |
-| `GET /anatomy/structures/{id}/relations/`                                                             | 2                                  |
-| `GET /anatomy/structures/{id}/assets/`, `GET /anatomy/assets/`                                        | 2-3                                |
-| `GET /anatomy/variants/`                                                                              | 2                                  |
 | `GET /learning/courses/`, `GET /learning/lessons/`                                                    | 5 (cursos institucionales en la 8) |
 | `GET /progress/dashboard/`, `GET /progress/structures/`                                               | 5                                  |
 | `GET /assessments/quizzes/`, `POST /assessments/attempts/`, `POST /assessments/attempts/{id}/submit/` | 6                                  |
 | `GET /clinical/cases/`                                                                                | 6                                  |
 | `GET /institutions/`, `GET /institutions/{id}/members/`                                               | 8                                  |
 
-Los endpoints de escritura de contenido anatómico (para `ANATOMY_EDITOR`) y los de
-suscripciones se especificarán en las Fases 2 y 9.
+Todos los endpoints anatómicos de la sección 11 del documento maestro están implementados.
+La edición de contenido se hace en la herramienta editorial (ADR 0011). Una API de
+escritura para editores se especificará cuando exista un editor web.
 
 ## Cliente TypeScript
 

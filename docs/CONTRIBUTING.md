@@ -121,6 +121,10 @@ claves existentes.
 
 ## Contenido anatómico
 
+El contenido se crea, revisa y publica en la administración editorial, siguiendo la
+[guía editorial](anatomy/EDITORIAL_GUIDE.md). Para desarrollar con datos de ejemplo usa
+`seed_fictitious_content` (solo datos ficticios).
+
 - No se inventan datos ni nombres anatómicos. Toda afirmación lleva una referencia
   verificable.
 - El contenido pasa el flujo editorial con revisión humana especializada; la IA no lo

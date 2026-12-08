@@ -94,7 +94,15 @@ fundamental no se bloquea tras una suscripción.
 
 ## Registro central de procedencia
 
-- Fase 1: [docs/licensing/PROVENANCE_REGISTER.md](licensing/PROVENANCE_REGISTER.md).
-- Fase 2 (**propuesta**): el registro pasa a la base de datos (campos de licencia y
-  procedencia en `anatomical_assets` y `bibliographic_sources`) y el documento se genera
-  desde ella.
+- Desde la Fase 2, la **fuente de verdad es la base de datos** (`provenance_records`). Se
+  gestiona en la administración: _Activos 3D y procedencia → Registro de procedencia_.
+  [docs/licensing/PROVENANCE_REGISTER.md](licensing/PROVENANCE_REGISTER.md) es una copia
+  legible del estado al cierre de cada fase.
+- Las 4 fuentes de la Fase 1 están sembradas como `EN EVALUACIÓN`. Ninguna está aprobada.
+- La aplicación hace cumplir las reglas:
+  - solo un administrador del sistema aprueba;
+  - solo se aprueba con los 10 pasos completos;
+  - un activo solo se aprueba si su procedencia está aprobada y permite el uso comercial;
+  - retirar una procedencia retira sus activos;
+  - el material ficticio nunca se aprueba en producción.
+- La atribución exigida viaja con cada activo en la API y en el manifiesto del visor.

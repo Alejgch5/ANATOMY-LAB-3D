@@ -1,6 +1,6 @@
 {
   "name": "@anatomy-lab/web",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Aplicación web de ANATOMY LAB 3D (React + TypeScript + Vite).",
   "license": "UNLICENSED",

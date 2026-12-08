@@ -1,13 +1,19 @@
-"""Crea una pequeña red de contenido FICTICIO publicado para desarrollar la Fase 3.
+"""Crea una pequeña red de contenido FICTICIO publicado para desarrollar el visor 3D.
 
 Todo lleva el prefijo [FICTICIO]/[FICTITIOUS] y la marca ``is_fictitious``: no es
 contenido anatómico real ni puede publicarse en producción (el comando se niega a
 ejecutarse si ANATOMY_ALLOW_FICTITIOUS_CONTENT no está activado).
 
+El activo 3D es el modelo geométrico ficticio de tools/asset-pipeline: sus archivos
+(HIGH y LOW), tamaños, sumas SHA-256 y nodos mapeados se leen de fictitious_model.json,
+que escribe el propio generador.
+
     python manage.py seed_fictitious_content [--reset]
 """
 
+import json
 import secrets
+from pathlib import Path
 from typing import Any
 
 from django.conf import settings
@@ -46,11 +52,12 @@ ACCOUNTS = (
     ("sistemas.ficticio@example.com", "Sofía", RoleCode.SYSTEM_ADMIN),
 )
 
-# Cada fila: clave, etiqueta en español, etiqueta en inglés, tipo, sistema y región.
+# Cada fila: clave, etiqueta en español, etiqueta en inglés, tipo, sistema, región y capa 3D
+# ("" = la capa por defecto del tipo).
 STRUCTURES = (
-    ("bone_a", "Hueso de ejemplo A", "Example bone A", "BONE", "skeletal", "arm"),
-    ("bone_b", "Hueso de ejemplo B", "Example bone B", "BONE", "skeletal", "forearm"),
-    ("joint", "Articulación de ejemplo", "Example joint", "JOINT", "articular", "elbow"),
+    ("bone_a", "Hueso de ejemplo A", "Example bone A", "BONE", "skeletal", "arm", ""),
+    ("bone_b", "Hueso de ejemplo B", "Example bone B", "BONE", "skeletal", "forearm", ""),
+    ("joint", "Articulación de ejemplo", "Example joint", "JOINT", "articular", "elbow", ""),
     (
         "compartment",
         "Compartimento de ejemplo",
@@ -58,10 +65,14 @@ STRUCTURES = (
         "COMPARTMENT",
         "muscular",
         "arm",
+        "",
     ),
-    ("muscle", "Músculo de ejemplo", "Example muscle", "MUSCLE", "muscular", "arm"),
-    ("nerve", "Nervio de ejemplo", "Example nerve", "NERVE", "peripheral-nervous", "arm"),
-    ("artery", "Arteria de ejemplo", "Example artery", "ARTERY", "cardiovascular", "arm"),
+    ("muscle", "Músculo de ejemplo", "Example muscle", "MUSCLE", "muscular", "arm", ""),
+    ("nerve", "Nervio de ejemplo", "Example nerve", "NERVE", "peripheral-nervous", "arm", ""),
+    ("artery", "Arteria de ejemplo", "Example artery", "ARTERY", "cardiovascular", "arm", ""),
+    ("vein", "Vena de ejemplo", "Example vein", "VEIN", "cardiovascular", "arm", ""),
+    ("fascia", "Fascia de ejemplo", "Example fascia", "FASCIA", "muscular", "arm", ""),
+    ("skin", "Piel de ejemplo", "Example skin", "TISSUE", "integumentary", "arm", "SKIN"),
 )
 
 # Cada fila: origen, tipo de relación, destino y calificador.
@@ -72,7 +83,13 @@ RELATIONSHIPS = (
     ("muscle", "INSERTS_INTO", "bone_b", ""),
     ("bone_a", "ARTICULATES_WITH", "bone_b", ""),
     ("muscle", "LOCATED_IN", "compartment", ""),
+    ("muscle", "DRAINS_TO", "vein", "VENOUS"),
+    ("skin", "SUPERFICIAL_TO", "fascia", ""),
+    ("fascia", "SUPERFICIAL_TO", "muscle", ""),
 )
+
+# Archivos y nodos del modelo geométrico ficticio (lo escribe tools/asset-pipeline).
+MODEL_DATA = Path(__file__).with_name("fictitious_model.json")
 
 
 class Command(BaseCommand):
@@ -129,8 +146,8 @@ class Command(BaseCommand):
             created_by=editor,
         )
         structures = {
-            key: self._structure(label_es, label_en, kind, system, region, source, editor)
-            for key, label_es, label_en, kind, system, region in STRUCTURES
+            key: self._structure(label_es, label_en, kind, system, region, layer, source, editor)
+            for key, label_es, label_en, kind, system, region, layer in STRUCTURES
         }
         landmark = AnatomicalLandmark.objects.create(
             structure=structures["bone_a"],
@@ -174,10 +191,11 @@ class Command(BaseCommand):
         self._asset(structures, editor, admin)
 
     def _structure(
-        self, label_es, label_en, kind, system, region, source, editor
+        self, label_es, label_en, kind, system, region, layer, source, editor
     ) -> AnatomicalStructure:
         structure = AnatomicalStructure.objects.create(
             structure_type=kind,
+            layer=layer,
             description_es=f"[FICTICIO] {label_es}: estructura de prueba sin valor anatómico.",
             description_en=f"[FICTITIOUS] {label_en}: test structure with no anatomical value.",
             is_fictitious=True,
@@ -217,24 +235,31 @@ class Command(BaseCommand):
             created_by=editor,
         )
         approve_provenance(provenance, admin, note="Datos ficticios de desarrollo.")
+        model = json.loads(MODEL_DATA.read_text(encoding="utf-8"))
+        # Modelo de varias capas: sin capa única (layer vacío).
         asset = AnatomicalAsset.objects.create(
             title="[FICTICIO] Modelo de ejemplo del brazo",
             region_id="arm",
-            layer="MUSCLES",
             provenance=provenance,
             proposed_by=editor,
             is_fictitious=True,
         )
-        AssetFile.objects.create(asset=asset, storage_key="ficticio/brazo/v1/modelo-high.glb")
+        for item in model["files"]:
+            AssetFile.objects.create(
+                asset=asset,
+                lod=item["lod"],
+                storage_key=item["storage_key"],
+                size_bytes=item["size_bytes"],
+                checksum_sha256=item["checksum_sha256"],
+                compression=item["compression"],
+            )
         approve_asset(asset, editor)
-        for node, key, laterality in (
-            ("muscle_example_L", "muscle", Laterality.LEFT),
-            ("muscle_example_R", "muscle", Laterality.RIGHT),
-            ("bone_example_a_L", "bone_a", Laterality.LEFT),
-            ("bone_example_a_R", "bone_a", Laterality.RIGHT),
-        ):
+        for item in model["nodes"]:
             mapping = AssetStructureMapping.objects.create(
-                asset=asset, node_name=node, structure=structures[key], laterality=laterality
+                asset=asset,
+                node_name=item["node"],
+                structure=structures[item["structure"]],
+                laterality=Laterality(item["laterality"]),
             )
             set_mapping_status(mapping, editor, MappingStatus.VERIFIED)
 

@@ -42,3 +42,6 @@ EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
 # Permite publicar datos ficticios en local (comando seed_fictitious_content).
 ANATOMY_ALLOW_FICTITIOUS_CONTENT = env.bool("ANATOMY_ALLOW_FICTITIOUS_CONTENT", default=True)
+# La web sirve en /dev-assets/ el modelo geométrico ficticio (solo desarrollo y pruebas;
+# no forma parte del build). Un valor vacío heredado de un .env antiguo cuenta como ausente.
+ANATOMY_ASSETS_BASE_URL = env("ANATOMY_ASSETS_BASE_URL", default="") or "/dev-assets"

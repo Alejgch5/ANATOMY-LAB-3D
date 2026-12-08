@@ -37,3 +37,5 @@ CELERY_BROKER_URL = "memory://"
 EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
 
 ANATOMY_ALLOW_FICTITIOUS_CONTENT = True
+# Las pruebas no dependen del .env local: sin origen de activos salvo que la prueba lo fije.
+ANATOMY_ASSETS_BASE_URL = ""

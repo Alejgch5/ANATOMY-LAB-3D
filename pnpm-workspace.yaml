@@ -4,6 +4,7 @@ packages:
   - apps/*
   - packages/*
   - tests/*
+  - tools/*
 
 # openapi-typescript 7.x declara typescript@^5, pero genera correctamente con
 # TypeScript 6.0 (verificado; ver docs/decisions/0003-typescript-6.md).

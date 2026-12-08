@@ -230,6 +230,11 @@ def build_manifest(asset: AnatomicalAsset) -> dict[str, Any]:
                 "structure_id": str(mapping.structure_id),
                 "structure_code": published[mapping.structure_id].code,
                 "structure_version": published[mapping.structure_id].version,
+                "name": {
+                    "es": published[mapping.structure_id].name_es,
+                    "en": published[mapping.structure_id].name_en,
+                    "la": published[mapping.structure_id].name_la,
+                },
                 "type": published[mapping.structure_id].structure_type,
                 "layer": published[mapping.structure_id].layer or None,
                 "laterality": mapping.laterality,

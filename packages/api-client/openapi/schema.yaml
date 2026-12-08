@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: ANATOMY LAB 3D API
-  version: 1.1.0
+  version: 1.2.0
   description: 'API REST de ANATOMY LAB 3D. Todas las rutas usan el prefijo /api/v1/.
     Los errores siguen un formato uniforme: {code, detail, errors?}.'
 paths:
@@ -1379,6 +1379,8 @@ components:
           type: string
         structure_version:
           type: integer
+        name:
+          $ref: '#/components/schemas/TrilingualName'
         type:
           $ref: '#/components/schemas/StructureTypeEnum'
         layer:
@@ -1399,6 +1401,7 @@ components:
       required:
       - laterality
       - layer
+      - name
       - node
       - regions
       - structure_code

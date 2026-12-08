@@ -27,9 +27,9 @@ if _ENV_FILE.is_file():
 
 # --- Identidad del servicio ----------------------------------------------------
 APP_NAME = "ANATOMY LAB 3D"
-APP_VERSION = "0.2.0"
+APP_VERSION = "0.3.0"
 # Versión del contrato OpenAPI de /api/v1/ (independiente de la versión de la app).
-API_CONTRACT_VERSION = "1.1.0"
+API_CONTRACT_VERSION = "1.2.0"
 
 # --- Núcleo --------------------------------------------------------------------
 DEBUG = env.bool("DJANGO_DEBUG", default=False)

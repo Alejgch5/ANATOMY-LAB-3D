@@ -9,6 +9,7 @@ from rest_framework import generics, serializers
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
+from apps.anatomy.api.serializers import TrilingualNameSerializer
 from apps.anatomy.choices import AnatomicalLayer, StructureType
 from apps.anatomy.models import PublishedStructure
 from apps.core.exceptions import ErrorResponseSerializer
@@ -94,6 +95,7 @@ class ManifestNodeSerializer(serializers.Serializer):
     structure_id = serializers.UUIDField()
     structure_code = serializers.CharField()
     structure_version = serializers.IntegerField()
+    name = TrilingualNameSerializer()
     type = serializers.ChoiceField(choices=StructureType.choices)
     layer = serializers.ChoiceField(choices=AnatomicalLayer.choices, allow_null=True)
     laterality = serializers.ChoiceField(choices=Laterality.choices)

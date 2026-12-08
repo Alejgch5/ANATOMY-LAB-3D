@@ -1,6 +1,6 @@
 {
   "name": "@anatomy-lab/api-client",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Cliente tipado de la API REST de ANATOMY LAB 3D, generado desde el esquema OpenAPI del backend.",
   "license": "UNLICENSED",

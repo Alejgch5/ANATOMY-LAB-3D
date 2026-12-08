@@ -129,6 +129,7 @@ def test_manifest_lists_only_verified_nodes_of_published_structures(
     node = manifest["nodes"][0]
     assert node["structure_code"] == published.code
     assert node["laterality"] == "LEFT"
+    assert node["name"]["es"] == "[FICTICIO] Músculo M"
     assert node["systems"] == ["muscular"]
     assert manifest["asset"]["files"][0]["url"] == (
         "https://cdn.example.com/assets/ficticio/upper-limb/v1/muscles-high.glb"

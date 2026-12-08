@@ -628,6 +628,7 @@ export interface components {
             structure_id: string;
             structure_code: string;
             structure_version: number;
+            name: components["schemas"]["TrilingualName"];
             type: components["schemas"]["StructureTypeEnum"];
             layer: (components["schemas"]["AnatomicalLayerEnum"] | components["schemas"]["NullEnum"]) | null;
             laterality: components["schemas"]["LateralityEnum"];

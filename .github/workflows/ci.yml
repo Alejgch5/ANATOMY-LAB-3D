@@ -1,0 +1,173 @@
+# Integración continua de ANATOMY LAB 3D (ver docs/TESTING.md).
+# Backend y frontend en paralelo; las pruebas E2E sobre Docker Compose, al final.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (Django)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/backend
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: anatomy_lab
+          POSTGRES_USER: anatomy_lab
+          POSTGRES_PASSWORD: anatomy_lab_ci_password
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U anatomy_lab -d anatomy_lab"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 3s --health-retries 12
+    env:
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: '5432'
+      POSTGRES_DB: anatomy_lab
+      POSTGRES_USER: anatomy_lab
+      POSTGRES_PASSWORD: anatomy_lab_ci_password
+      REDIS_URL: redis://localhost:6379/0
+      CELERY_BROKER_URL: redis://localhost:6379/1
+      TEST_REDIS_URL: redis://localhost:6379/15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version-file: .python-version
+          cache: pip
+          cache-dependency-path: apps/backend/requirements/dev.txt
+
+      - name: Instalar dependencias
+        run: pip install -r requirements/dev.txt
+
+      - name: Ruff (análisis y formato)
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Comprobaciones de Django
+        run: python manage.py check --fail-level WARNING
+
+      - name: Migraciones al día con los modelos
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Pruebas y cobertura (mínimo 90 %)
+        run: pytest --cov --cov-report=term-missing
+
+      - name: Esquema OpenAPI sin cambios pendientes
+        run: |
+          python manage.py spectacular --validate --fail-on-warn \
+            --file ../../packages/api-client/openapi/schema.yaml
+          git diff --exit-code -- ../../packages/api-client/openapi/schema.yaml \
+            || (echo "::error::El esquema OpenAPI no está actualizado. Ver docs/API_SPECIFICATION.md." && exit 1)
+
+  frontend:
+    name: Frontend (web y api-client)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      # La versión de pnpm sale del campo "packageManager" de package.json.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: Formato (Prettier)
+        run: pnpm format:check
+
+      - name: Lint (ESLint)
+        run: pnpm lint
+
+      - name: Tipos (TypeScript)
+        run: pnpm typecheck
+
+      - name: Tipos de la API sin cambios pendientes
+        run: |
+          pnpm api:generate
+          git diff --exit-code -- packages/api-client/src/generated \
+            || (echo "::error::Los tipos de la API no están actualizados: pnpm api:generate." && exit 1)
+
+      - name: Pruebas de la web (con umbral de cobertura)
+        run: pnpm --filter @anatomy-lab/web test:coverage
+
+      - name: Pruebas del cliente de API
+        run: pnpm --filter @anatomy-lab/api-client test
+
+      - name: Build de producción
+        run: pnpm build
+
+  e2e:
+    name: E2E (Playwright sobre Docker Compose)
+    needs: [backend, frontend]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Validar docker-compose.yml
+        run: docker compose config --quiet
+
+      - name: Levantar el stack completo
+        run: docker compose up -d --build --wait --wait-timeout 600
+
+      - name: Instalar Playwright y Chromium
+        run: |
+          pnpm install --frozen-lockfile --filter @anatomy-lab/e2e
+          pnpm --filter @anatomy-lab/e2e exec playwright install --with-deps chromium
+
+      - name: Pruebas E2E
+        run: pnpm e2e
+
+      - name: Registros de Docker Compose
+        if: failure()
+        run: docker compose logs --no-color > compose-logs.txt
+
+      - name: Guardar informes
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-informes
+          path: |
+            tests/e2e/playwright-report/
+            tests/e2e/test-results/
+            compose-logs.txt
+          retention-days: 7
+
+      - name: Detener el stack
+        if: always()
+        run: docker compose down -v

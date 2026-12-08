@@ -1,0 +1,420 @@
+openapi: 3.0.3
+info:
+  title: ANATOMY LAB 3D API
+  version: 1.0.0
+  description: 'API REST de ANATOMY LAB 3D. Todas las rutas usan el prefijo /api/v1/.
+    Los errores siguen un formato uniforme: {code, detail, errors?}.'
+paths:
+  /api/v1/auth/login/:
+    post:
+      operationId: auth_login
+      description: Devuelve un access token y establece el refresh token en una cookie
+        httpOnly.
+      summary: Iniciar sesión
+      parameters:
+      - in: header
+        name: X-Requested-With
+        schema:
+          type: string
+          enum:
+          - XMLHttpRequest
+        description: Protección CSRF de los endpoints que usan la cookie del refresh
+          token.
+        required: true
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthSession'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/auth/logout/:
+    post:
+      operationId: auth_logout
+      description: Invalida el refresh token de la cookie y la elimina. Es idempotente.
+      summary: Cerrar sesión
+      parameters:
+      - in: header
+        name: X-Requested-With
+        schema:
+          type: string
+          enum:
+          - XMLHttpRequest
+        description: Protección CSRF de los endpoints que usan la cookie del refresh
+          token.
+        required: true
+      tags:
+      - auth
+      responses:
+        '204':
+          description: Sesión cerrada.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/auth/refresh/:
+    post:
+      operationId: auth_refresh
+      description: Usa la cookie del refresh token, la invalida y emite un par nuevo
+        (rotación). Si la cookie no es válida, responde 401 y la elimina.
+      summary: Renovar la sesión
+      parameters:
+      - in: header
+        name: X-Requested-With
+        schema:
+          type: string
+          enum:
+          - XMLHttpRequest
+        description: Protección CSRF de los endpoints que usan la cookie del refresh
+          token.
+        required: true
+      tags:
+      - auth
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthSession'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/auth/register/:
+    post:
+      operationId: auth_register
+      description: Crea una cuenta con el rol STUDENT e inicia la sesión.
+      summary: Crear una cuenta
+      parameters:
+      - in: header
+        name: X-Requested-With
+        schema:
+          type: string
+          enum:
+          - XMLHttpRequest
+        description: Protección CSRF de los endpoints que usan la cookie del refresh
+          token.
+        required: true
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthSession'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/health/:
+    get:
+      operationId: health_retrieve
+      description: |-
+        Estado del servicio y de sus dependencias (PostgreSQL y Redis).
+
+        Responde 200 si todo funciona y 503 si alguna dependencia falla. Lo usan los
+        healthchecks de Docker y la página de estado del frontend.
+      summary: Estado del servicio
+      tags:
+      - system
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+          description: ''
+  /api/v1/users/me/:
+    get:
+      operationId: users_me_retrieve
+      summary: Usuario autenticado
+      tags:
+      - users
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+components:
+  schemas:
+    AuthSession:
+      type: object
+      description: |-
+        Sesión iniciada: access token y datos del usuario.
+
+        El refresh token NO se incluye en el cuerpo: viaja en una cookie httpOnly.
+      properties:
+        access:
+          type: string
+          description: 'Access token JWT. Enviar como ''Authorization: Bearer <token>''.'
+        access_expires_in:
+          type: integer
+          description: Segundos de validez del access token.
+        user:
+          $ref: '#/components/schemas/User'
+      required:
+      - access
+      - access_expires_in
+      - user
+    CheckResult:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/HealthStatusEnum'
+        latency_ms:
+          type: number
+          format: double
+      required:
+      - latency_ms
+      - status
+    ErrorResponse:
+      type: object
+      description: Esquema OpenAPI de las respuestas de error (solo documentación).
+      properties:
+        code:
+          type: string
+          description: Identificador estable del error.
+        detail:
+          type: string
+          description: Mensaje legible en el idioma solicitado.
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+          description: Errores de validación por campo (solo cuando code = validation_error).
+      required:
+      - code
+      - detail
+    Health:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/HealthStatusEnum'
+        service:
+          type: string
+        version:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        checks:
+          $ref: '#/components/schemas/HealthChecks'
+      required:
+      - checks
+      - service
+      - status
+      - timestamp
+      - version
+    HealthChecks:
+      type: object
+      properties:
+        database:
+          $ref: '#/components/schemas/CheckResult'
+        cache:
+          $ref: '#/components/schemas/CheckResult'
+      required:
+      - cache
+      - database
+    HealthStatusEnum:
+      enum:
+      - ok
+      - error
+      type: string
+      description: |-
+        * `ok` - ok
+        * `error` - error
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+          maxLength: 128
+      required:
+      - email
+      - password
+    RegisterRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+          maxLength: 128
+        first_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        last_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+      required:
+      - email
+      - first_name
+      - last_name
+      - password
+    RoleCodeEnum:
+      enum:
+      - STUDENT
+      - TEACHER
+      - ANATOMY_EDITOR
+      - INSTITUTION_ADMIN
+      - SYSTEM_ADMIN
+      type: string
+      description: |-
+        * `STUDENT` - Estudiante
+        * `TEACHER` - Docente
+        * `ANATOMY_EDITOR` - Editor anatómico
+        * `INSTITUTION_ADMIN` - Administrador institucional
+        * `SYSTEM_ADMIN` - Administrador del sistema
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+          title: Correo electrónico
+        first_name:
+          type: string
+          readOnly: true
+          title: Nombre
+        last_name:
+          type: string
+          readOnly: true
+          title: Apellidos
+        roles:
+          type: array
+          items:
+            $ref: '#/components/schemas/RoleCodeEnum'
+          readOnly: true
+          description: Roles de plataforma asignados.
+        date_joined:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Fecha de alta
+      required:
+      - date_joined
+      - email
+      - first_name
+      - id
+      - last_name
+      - roles
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+tags:
+- name: system
+  description: Estado y metadatos del servicio.
+- name: auth
+  description: Registro, inicio de sesión y gestión de tokens.
+- name: users
+  description: Cuenta del usuario autenticado.

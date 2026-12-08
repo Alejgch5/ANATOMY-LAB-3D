@@ -121,6 +121,13 @@ services:
       - web-app-node-modules:/workspace/apps/web/node_modules
       - web-api-client-node-modules:/workspace/packages/api-client/node_modules
       - pnpm-store:/pnpm/store
+    healthcheck:
+      # El primer arranque instala dependencias: start_period da margen (Windows es más lento).
+      test: ['CMD-SHELL', 'wget -q -O /dev/null http://127.0.0.1:5173/ || exit 1']
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 300s
     depends_on:
       backend:
         condition: service_healthy

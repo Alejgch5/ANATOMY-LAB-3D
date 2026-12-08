@@ -1,0 +1,10 @@
+pnpm-lock.yaml
+**/node_modules
+**/dist
+**/coverage
+apps/backend
+packages/api-client/openapi/schema.yaml
+packages/api-client/src/generated
+tests/e2e/test-results
+tests/e2e/playwright-report
+tests/e2e/blob-report

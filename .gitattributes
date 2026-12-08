@@ -1,0 +1,38 @@
+# ANATOMY LAB 3D — normalización de finales de línea.
+# Todo el texto se guarda y se extrae con LF, también en Windows: los scripts que se
+# ejecutan dentro de contenedores Linux fallan con CRLF ("/bin/sh^M: bad interpreter").
+* text=auto eol=lf
+
+# Scripts nativos de Windows: CRLF.
+*.ps1 text eol=crlf
+*.psm1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binarios (no aplicar conversión ni diff de texto).
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.avif binary
+*.glb binary
+*.bin binary
+*.ktx2 binary
+*.basis binary
+*.drc binary
+*.blend binary
+*.fbx binary
+*.zip binary
+*.7z binary
+*.gz binary
+*.pdf binary
+*.mo binary
+*.woff binary
+*.woff2 binary
+
+# Archivos generados: se colapsan en los diffs de GitHub.
+pnpm-lock.yaml linguist-generated=true
+packages/api-client/src/generated/** linguist-generated=true
+apps/backend/requirements/*.txt linguist-generated=true

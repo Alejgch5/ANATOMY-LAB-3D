@@ -1,0 +1,19 @@
+{
+  "name": "@anatomy-lab/e2e",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pruebas de extremo a extremo (Playwright) sobre el stack completo de ANATOMY LAB 3D.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "e2e": "playwright test",
+    "e2e:ui": "playwright test --ui",
+    "browsers:install": "playwright install chromium",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^24.19.4",
+    "typescript": "~6.0.3"
+  }
+}

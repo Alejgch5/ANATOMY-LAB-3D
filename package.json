@@ -18,7 +18,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "api:generate": "pnpm --filter @anatomy-lab/api-client generate",
-    "e2e": "pnpm --filter @anatomy-lab/e2e test",
+    "e2e": "pnpm --filter @anatomy-lab/e2e e2e",
     "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
   },
   "devDependencies": {

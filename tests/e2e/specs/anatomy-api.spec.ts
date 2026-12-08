@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 
 /**
- * API anatómica a través del proxy de la web (mismo origen que usará el visor).
- * En CI la base de datos solo tiene los catálogos sembrados por las migraciones; en
- * local puede contener además los datos FICTICIOS de `seed_fictitious_content`.
+ * API anatómica a través del proxy de la web (mismo origen que usa el visor).
+ * La base de datos tiene los catálogos sembrados por las migraciones y los datos
+ * FICTICIOS de `seed_fictitious_content` (en CI se crean antes de las pruebas E2E).
  */
 test('los catálogos anatómicos son públicos y proceden de la base de datos', async ({
   request,

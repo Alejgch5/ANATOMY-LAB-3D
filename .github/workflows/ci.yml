@@ -83,7 +83,7 @@ jobs:
             || (echo "::error::El esquema OpenAPI no está actualizado. Ver docs/API_SPECIFICATION.md." && exit 1)
 
   frontend:
-    name: Frontend (web y api-client)
+    name: Frontend (web, visor 3D y paquetes)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -121,6 +121,13 @@ jobs:
       - name: Pruebas del cliente de API
         run: pnpm --filter @anatomy-lab/api-client test
 
+      - name: Pruebas del núcleo del visor 3D (con umbral de cobertura)
+        run: pnpm --filter @anatomy-lab/viewer-core test:coverage
+
+      # Comprueba que los GLB versionados coinciden con sus metadatos y se regeneran igual.
+      - name: Herramientas de activos 3D (modelo ficticio reproducible)
+        run: pnpm --filter @anatomy-lab/asset-tools test
+
       - name: Build de producción
         run: pnpm build
 
@@ -144,6 +151,10 @@ jobs:
 
       - name: Levantar el stack completo
         run: docker compose up -d --build --wait --wait-timeout 600
+
+      # El visor 3D se prueba con el modelo geométrico FICTICIO (nunca contenido real).
+      - name: Datos ficticios para el visor 3D
+        run: docker compose exec -T backend python manage.py seed_fictitious_content
 
       - name: Instalar Playwright y Chromium
         run: |

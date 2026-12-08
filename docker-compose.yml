@@ -134,6 +134,7 @@ services:
       - web-root-node-modules:/workspace/node_modules
       - web-app-node-modules:/workspace/apps/web/node_modules
       - web-api-client-node-modules:/workspace/packages/api-client/node_modules
+      - web-viewer-core-node-modules:/workspace/packages/viewer-core/node_modules
       - pnpm-store:/pnpm/store
     healthcheck:
       # El primer arranque instala dependencias: start_period da margen (Windows es más lento).
@@ -152,4 +153,5 @@ volumes:
   web-root-node-modules:
   web-app-node-modules:
   web-api-client-node-modules:
+  web-viewer-core-node-modules:
   pnpm-store:

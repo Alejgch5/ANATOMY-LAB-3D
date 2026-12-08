@@ -25,7 +25,7 @@ export function TextField({ label, error, hint, id, className, ...props }: TextF
         aria-describedby={describedBy}
         className={[
           'block w-full rounded-lg border bg-surface-raised px-3 py-2 text-sm text-fg placeholder:text-fg-muted',
-          error ? 'border-danger' : 'border-border',
+          error ? 'border-danger' : 'border-border-strong',
           className,
         ]
           .filter(Boolean)

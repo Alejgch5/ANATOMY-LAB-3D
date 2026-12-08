@@ -6,20 +6,22 @@
 /*
  * Tokens semánticos de color (docs/DESIGN_SYSTEM.md). Los componentes usan estos
  * nombres (bg-surface, text-fg...) y nunca colores literales, para que ambos temas
- * se mantengan coherentes y con contraste AA.
+ * se mantengan coherentes y con contraste AA. --border es decorativo (tarjetas,
+ * separadores); los controles de formulario usan --border-strong (>= 3:1, WCAG 1.4.11).
  */
 :root {
   --surface: #ffffff;
   --surface-muted: #f3f6fa;
   --surface-raised: #ffffff;
   --border: #d8e1ec;
+  --border-strong: #7b8aa0;
   --fg: #0f172a;
   --fg-muted: #475569;
   --brand: #0f766e;
   --brand-strong: #115e59;
   --brand-fg: #ffffff;
-  --accent: #e11d48;
-  --success: #15803d;
+  --accent: #be123c;
+  --success: #166534;
   --danger: #b91c1c;
   --warning: #b45309;
   --ring: #0d9488;
@@ -31,6 +33,7 @@
   --surface-muted: #0f182a;
   --surface-raised: #131e33;
   --border: #243252;
+  --border-strong: #64748b;
   --fg: #e6edf7;
   --fg-muted: #9fb0c8;
   --brand: #2dd4bf;
@@ -49,6 +52,7 @@
   --color-surface-muted: var(--surface-muted);
   --color-surface-raised: var(--surface-raised);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-fg: var(--fg);
   --color-fg-muted: var(--fg-muted);
   --color-brand: var(--brand);

@@ -39,7 +39,9 @@ export default defineConfig(({ mode }) => {
       environmentOptions: { jsdom: { url: 'http://localhost:5173/' } },
       env: { VITE_API_BASE_URL: 'http://localhost:5173' },
       setupFiles: ['./src/test/setup.ts'],
-      css: false,
+      // El CSS no se procesa en las pruebas, salvo el importado como texto (?raw), que
+      // usa src/styles/contrast.test.ts para medir el contraste de los tokens.
+      css: { include: [/\.css\?raw$/] },
       restoreMocks: true,
       unstubGlobals: true,
       coverage: {

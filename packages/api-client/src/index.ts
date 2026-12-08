@@ -23,6 +23,20 @@ export type RegisterRequest = Schemas['RegisterRequest'];
 export type Health = Schemas['Health'];
 export type HealthCheck = Schemas['CheckResult'];
 
+// Módulo anatómico (Fase 2): contenido publicado, activos 3D y reportes.
+export type AnatomicalSystem = Schemas['System'];
+export type AnatomicalRegion = Schemas['Region'];
+export type AnatomicalDiscipline = Schemas['Discipline'];
+export type RelationshipType = Schemas['RelationshipType'];
+export type StructureSummary = Schemas['StructureSummary'];
+export type StructureCard = Schemas['StructureCard'];
+export type StructureRelation = Schemas['StructureRelation'];
+export type AnatomicalVariant = Schemas['Variant'];
+export type AnatomicalAsset = Schemas['Asset'];
+export type StructureAsset = Schemas['StructureAsset'];
+export type AssetManifest = Schemas['Manifest'];
+export type ContentReportRequest = Schemas['ContentReportCreateRequest'];
+
 /** Cabecera anti-CSRF obligatoria en los endpoints de /api/v1/auth/. */
 export const CSRF_GUARD_HEADERS = { 'X-Requested-With': 'XMLHttpRequest' } as const;
 

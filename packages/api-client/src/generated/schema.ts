@@ -4,6 +4,219 @@
  */
 
 export interface paths {
+    "/api/v1/anatomy/assets/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Activos 3D aprobados */
+        get: operations["anatomy_assets_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/anatomy/assets/{id}/manifest/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Manifiesto de un activo 3D
+         * @description Correspondencia nodo ↔ estructura que usa el visor. Solo incluye nodos verificados de estructuras publicadas; un nodo ausente no es seleccionable.
+         */
+        get: operations["anatomy_assets_manifest_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/anatomy/disciplines/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Disciplinas anatómicas */
+        get: operations["anatomy_disciplines_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/anatomy/regions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Regiones anatómicas */
+        get: operations["anatomy_regions_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/anatomy/relationship-types/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tipos de relación */
+        get: operations["anatomy_relationship_types_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/anatomy/reports/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reportar un error en el contenido
+         * @description Cualquier usuario autenticado puede avisar de un error en contenido publicado.
+         */
+        post: operations["anatomy_reports_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/anatomy/structures/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Estructuras publicadas */
+        get: operations["anatomy_structures_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/anatomy/structures/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ficha de una estructura */
+        get: operations["anatomy_structures_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/anatomy/structures/{id}/assets/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Activos 3D de una estructura */
+        get: operations["anatomy_structures_assets_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/anatomy/structures/{id}/relations/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Relaciones publicadas de una estructura
+         * @description Incluye las relaciones en las que la estructura es origen (tipo canónico) y destino (tipo inverso, p. ej. INNERVATED_BY). Solo aparecen si ambos extremos están publicados.
+         */
+        get: operations["anatomy_structures_relations_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/anatomy/systems/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sistemas anatómicos */
+        get: operations["anatomy_systems_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/anatomy/variants/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Variantes anatómicas publicadas */
+        get: operations["anatomy_variants_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/login/": {
         parameters: {
             query?: never;
@@ -129,6 +342,60 @@ export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         /**
+         * @description * `SKIN` - Piel
+         *     * `SUBCUTANEOUS_TISSUE` - Tejido subcutáneo
+         *     * `FASCIA` - Fascia
+         *     * `MUSCLES` - Músculos
+         *     * `TENDONS` - Tendones
+         *     * `LIGAMENTS` - Ligamentos
+         *     * `BONES` - Huesos
+         *     * `JOINTS` - Articulaciones
+         *     * `NERVES` - Nervios
+         *     * `ARTERIES` - Arterias
+         *     * `VEINS` - Venas
+         *     * `ORGANS` - Órganos
+         *     * `LYMPHATIC` - Estructuras linfáticas
+         * @enum {string}
+         */
+        AnatomicalLayerEnum: "SKIN" | "SUBCUTANEOUS_TISSUE" | "FASCIA" | "MUSCLES" | "TENDONS" | "LIGAMENTS" | "BONES" | "JOINTS" | "NERVES" | "ARTERIES" | "VEINS" | "ORGANS" | "LYMPHATIC";
+        Asset: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            type: components["schemas"]["AssetTypeEnum"];
+            region: string | null;
+            readonly layer: (components["schemas"]["AnatomicalLayerEnum"] | components["schemas"]["NullEnum"]) | null;
+            version: string;
+            files: components["schemas"]["AssetFile"][];
+            provenance: components["schemas"]["AssetAttribution"];
+            is_fictitious: boolean;
+        };
+        AssetAttribution: {
+            code: string;
+            license: string;
+            license_url: string;
+            attribution: string;
+        };
+        AssetFile: {
+            lod: components["schemas"]["LevelOfDetailEnum"];
+            format: components["schemas"]["FileFormatEnum"];
+            url: string | null;
+            size_bytes: number | null;
+            checksum_sha256: string;
+            compression: string;
+        };
+        AssetNode: {
+            node: string;
+            laterality: components["schemas"]["LateralityEnum"];
+        };
+        /**
+         * @description * `MODEL_3D` - Modelo 3D
+         *     * `TEXTURE` - Textura
+         *     * `IMAGE` - Imagen
+         * @enum {string}
+         */
+        AssetTypeEnum: "MODEL_3D" | "TEXTURE" | "IMAGE";
+        /**
          * @description Sesión iniciada: access token y datos del usuario.
          *
          *     El refresh token NO se incluye en el cuerpo: viaja en una cookie httpOnly.
@@ -140,11 +407,71 @@ export interface components {
             access_expires_in: number;
             user: components["schemas"]["User"];
         };
+        BilingualText: {
+            es: string;
+            en: string;
+        };
         CheckResult: {
             status: components["schemas"]["HealthStatusEnum"];
             /** Format: double */
             latency_ms: number;
         };
+        Citation: {
+            source: components["schemas"]["SourceReference"];
+            scope: string;
+            locator: string;
+            /** Format: uuid */
+            landmark_id: string | null;
+            /** Format: uuid */
+            variant_id: string | null;
+        };
+        ContentReportCreate: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Categoría */
+            category: components["schemas"]["ReportCategoryEnum"];
+            /** Mensaje */
+            message: string;
+            /** Estado */
+            readonly status: components["schemas"]["ReportStatusEnum"];
+            /**
+             * Creado el
+             * Format: date-time
+             */
+            readonly created_at: string;
+        };
+        ContentReportCreateRequest: {
+            target_type: components["schemas"]["EntityTypeEnum"];
+            /** Format: uuid */
+            target_id: string;
+            /** Categoría */
+            category: components["schemas"]["ReportCategoryEnum"];
+            /** Mensaje */
+            message: string;
+        };
+        /**
+         * @description * `muscle` - Músculo
+         *     * `nerve` - Nervio
+         *     * `bone` - Hueso
+         *     * `joint` - Articulación
+         *     * `vessel` - Vaso
+         *     * `organ` - Órgano
+         *     * `ligament` - Ligamento
+         * @enum {string}
+         */
+        DetailKindEnum: "muscle" | "nerve" | "bone" | "joint" | "vessel" | "organ" | "ligament";
+        Discipline: {
+            code: string;
+            readonly name: components["schemas"]["TrilingualName"];
+            readonly description: components["schemas"]["BilingualText"];
+            display_order: number;
+        };
+        /**
+         * @description * `STRUCTURE` - Estructura
+         *     * `RELATIONSHIP` - Relación
+         * @enum {string}
+         */
+        EntityTypeEnum: "STRUCTURE" | "RELATIONSHIP";
         /** @description Esquema OpenAPI de las respuestas de error (solo documentación). */
         ErrorResponse: {
             /** @description Identificador estable del error. */
@@ -156,6 +483,28 @@ export interface components {
                 [key: string]: string[];
             };
         };
+        ExternalId: {
+            system: components["schemas"]["ExternalIdSystemEnum"];
+            value: string;
+        };
+        /**
+         * @description * `TA2` - Terminologia Anatomica, 2.ª edición
+         *     * `TA98` - Terminologia Anatomica (1998)
+         *     * `FMA` - Foundational Model of Anatomy
+         *     * `OTHER` - Otro
+         * @enum {string}
+         */
+        ExternalIdSystemEnum: "TA2" | "TA98" | "FMA" | "OTHER";
+        /**
+         * @description * `GLB` - GLB
+         *     * `GLTF` - glTF
+         *     * `KTX2` - KTX2
+         *     * `PNG` - PNG
+         *     * `JPEG` - JPEG
+         *     * `WEBP` - WebP
+         * @enum {string}
+         */
+        FileFormatEnum: "GLB" | "GLTF" | "KTX2" | "PNG" | "JPEG" | "WEBP";
         Health: {
             status: components["schemas"]["HealthStatusEnum"];
             service: string;
@@ -174,10 +523,220 @@ export interface components {
          * @enum {string}
          */
         HealthStatusEnum: "ok" | "error";
+        HierarchyNeighbour: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            type: components["schemas"]["StructureTypeEnum"];
+            name: components["schemas"]["TrilingualName"];
+            hierarchy_type: components["schemas"]["HierarchyTypeEnum"];
+        };
+        /**
+         * @description * `PART_OF` - Parte de
+         *     * `IS_A` - Tipo de
+         * @enum {string}
+         */
+        HierarchyTypeEnum: "PART_OF" | "IS_A";
+        Landmark: {
+            /** Format: uuid */
+            id: string;
+            type: components["schemas"]["LandmarkTypeEnum"];
+            name: components["schemas"]["TrilingualName"];
+            description: components["schemas"]["BilingualText"];
+            is_palpable: boolean | null;
+        };
+        LandmarkReference: {
+            /** Format: uuid */
+            id: string;
+            type: components["schemas"]["LandmarkTypeEnum"];
+            name: components["schemas"]["TrilingualName"];
+        };
+        /**
+         * @description * `FACE` - Cara (superficie)
+         *     * `BORDER` - Borde
+         *     * `ANGLE` - Ángulo
+         *     * `HEAD` - Cabeza
+         *     * `NECK` - Cuello
+         *     * `PROCESS` - Apófisis (proceso)
+         *     * `TUBEROSITY` - Tuberosidad
+         *     * `TUBERCLE` - Tubérculo
+         *     * `CONDYLE` - Cóndilo
+         *     * `EPICONDYLE` - Epicóndilo
+         *     * `CREST` - Cresta
+         *     * `LINE` - Línea
+         *     * `SPINE` - Espina
+         *     * `FOSSA` - Fosa
+         *     * `NOTCH` - Escotadura (incisura)
+         *     * `GROOVE` - Surco
+         *     * `FORAMEN` - Agujero (foramen)
+         *     * `CANAL` - Conducto (canal)
+         *     * `FACET` - Carilla
+         *     * `ARTICULAR_SURFACE` - Superficie articular
+         *     * `SURFACE_LANDMARK` - Referencia de superficie
+         *     * `OTHER` - Otro
+         * @enum {string}
+         */
+        LandmarkTypeEnum: "FACE" | "BORDER" | "ANGLE" | "HEAD" | "NECK" | "PROCESS" | "TUBEROSITY" | "TUBERCLE" | "CONDYLE" | "EPICONDYLE" | "CREST" | "LINE" | "SPINE" | "FOSSA" | "NOTCH" | "GROOVE" | "FORAMEN" | "CANAL" | "FACET" | "ARTICULAR_SURFACE" | "SURFACE_LANDMARK" | "OTHER";
+        /**
+         * @description * `LEFT` - Izquierdo
+         *     * `RIGHT` - Derecho
+         *     * `MIDLINE` - Línea media (impar)
+         *     * `NOT_APPLICABLE` - No aplica
+         * @enum {string}
+         */
+        LateralityEnum: "LEFT" | "RIGHT" | "MIDLINE" | "NOT_APPLICABLE";
+        /**
+         * @description * `HIGH` - Alto
+         *     * `MEDIUM` - Medio
+         *     * `LOW` - Bajo
+         * @enum {string}
+         */
+        LevelOfDetailEnum: "HIGH" | "MEDIUM" | "LOW";
         LoginRequest: {
             /** Format: email */
             email: string;
             password: string;
+        };
+        Manifest: {
+            manifest_version: number;
+            asset: components["schemas"]["ManifestAsset"];
+            provenance: components["schemas"]["ManifestProvenance"];
+            nodes: components["schemas"]["ManifestNode"][];
+            is_fictitious: boolean;
+        };
+        ManifestAsset: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            version: string;
+            region: string | null;
+            layer: (components["schemas"]["AnatomicalLayerEnum"] | components["schemas"]["NullEnum"]) | null;
+            lods: components["schemas"]["LevelOfDetailEnum"][];
+            files: components["schemas"]["ManifestFile"][];
+        };
+        ManifestFile: {
+            lod: components["schemas"]["LevelOfDetailEnum"];
+            format: components["schemas"]["FileFormatEnum"];
+            url: string | null;
+            size_bytes: number | null;
+            checksum_sha256: string | null;
+            compression: string | null;
+        };
+        ManifestNode: {
+            node: string;
+            /** Format: uuid */
+            structure_id: string;
+            structure_code: string;
+            structure_version: number;
+            type: components["schemas"]["StructureTypeEnum"];
+            layer: (components["schemas"]["AnatomicalLayerEnum"] | components["schemas"]["NullEnum"]) | null;
+            laterality: components["schemas"]["LateralityEnum"];
+            systems: string[];
+            regions: string[];
+        };
+        ManifestProvenance: {
+            code: string;
+            license: string;
+            license_url: string | null;
+            attribution: string;
+        };
+        Membership: {
+            code: string;
+            is_primary: boolean;
+        };
+        /**
+         * @description * `es` - Español
+         *     * `en` - Inglés
+         *     * `la` - Latín
+         * @enum {string}
+         */
+        NameLanguageEnum: "es" | "en" | "la";
+        /**
+         * @description * `PREFERRED` - Nombre preferido
+         *     * `SYNONYM` - Sinónimo
+         *     * `EPONYM` - Epónimo
+         *     * `ABBREVIATION` - Abreviatura
+         *     * `OBSOLETE` - Término en desuso
+         * @enum {string}
+         */
+        NameTypeEnum: "PREFERRED" | "SYNONYM" | "EPONYM" | "ABBREVIATION" | "OBSOLETE";
+        NamesOfLanguage: {
+            preferred: string;
+            synonyms: string[];
+            eponyms: string[];
+            abbreviations: string[];
+            obsolete: string[];
+        };
+        /** @enum {unknown} */
+        NullEnum: null;
+        PaginatedAssetList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Asset"][];
+        };
+        PaginatedStructureRelationList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["StructureRelation"][];
+        };
+        PaginatedStructureSummaryList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["StructureSummary"][];
+        };
+        PaginatedVariantList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Variant"][];
+        };
+        Region: {
+            code: string;
+            readonly name: components["schemas"]["TrilingualName"];
+            readonly description: components["schemas"]["BilingualText"];
+            display_order: number;
+            /** @description Estructuras publicadas en esta categoría. */
+            readonly structure_count: number;
+            parent: string | null;
         };
         RegisterRequest: {
             /** Format: email */
@@ -186,6 +745,69 @@ export interface components {
             first_name: string;
             last_name: string;
         };
+        RelatedStructure: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            type: components["schemas"]["StructureTypeEnum"];
+            name: components["schemas"]["TrilingualName"];
+        };
+        RelationContext: {
+            region: string | null;
+            note: components["schemas"]["BilingualText"];
+        };
+        /**
+         * @description * `outgoing` - Saliente
+         *     * `incoming` - Entrante
+         *     * `symmetric` - Simétrica
+         * @enum {string}
+         */
+        RelationDirectionEnum: "outgoing" | "incoming" | "symmetric";
+        /**
+         * @description * `FUNCTIONAL` - Funcional
+         *     * `STRUCTURAL` - Estructural
+         *     * `TOPOGRAPHIC` - Topográfica
+         * @enum {string}
+         */
+        RelationshipCategoryEnum: "FUNCTIONAL" | "STRUCTURAL" | "TOPOGRAPHIC";
+        /**
+         * @description * `MOTOR` - Motor
+         *     * `SENSORY` - Sensitivo
+         *     * `SYMPATHETIC` - Simpático
+         *     * `PARASYMPATHETIC` - Parasimpático
+         *     * `VENOUS` - Venoso
+         *     * `LYMPHATIC` - Linfático
+         * @enum {string}
+         */
+        RelationshipModalityEnum: "MOTOR" | "SENSORY" | "SYMPATHETIC" | "PARASYMPATHETIC" | "VENOUS" | "LYMPHATIC";
+        RelationshipType: {
+            code: string;
+            inverse_code: string;
+            category: components["schemas"]["RelationshipCategoryEnum"];
+            is_symmetric: boolean;
+            readonly label: components["schemas"]["BilingualText"];
+            readonly inverse_label: components["schemas"]["BilingualText"];
+            readonly description: components["schemas"]["BilingualText"];
+            readonly allowed_modalities: components["schemas"]["RelationshipModalityEnum"][];
+        };
+        /**
+         * @description * `TERMINOLOGY` - Terminología
+         *     * `CONTENT` - Contenido anatómico
+         *     * `RELATIONSHIP` - Relación
+         *     * `REFERENCE` - Referencia
+         *     * `MODEL_3D` - Modelo 3D
+         *     * `OTHER` - Otro
+         * @enum {string}
+         */
+        ReportCategoryEnum: "TERMINOLOGY" | "CONTENT" | "RELATIONSHIP" | "REFERENCE" | "MODEL_3D" | "OTHER";
+        /**
+         * @description * `OPEN` - Abierto
+         *     * `IN_REVIEW` - En revisión
+         *     * `RESOLVED` - Resuelto
+         *     * `REJECTED` - Rechazado
+         * @enum {string}
+         */
+        ReportStatusEnum: "OPEN" | "IN_REVIEW" | "RESOLVED" | "REJECTED";
         /**
          * @description * `STUDENT` - Estudiante
          *     * `TEACHER` - Docente
@@ -195,6 +817,153 @@ export interface components {
          * @enum {string}
          */
         RoleCodeEnum: "STUDENT" | "TEACHER" | "ANATOMY_EDITOR" | "INSTITUTION_ADMIN" | "SYSTEM_ADMIN";
+        SourceReference: {
+            /** Format: uuid */
+            id: string;
+            type: string;
+            citation: string;
+            title: string;
+            authors: string;
+            year: number | null;
+            doi: string;
+            pmid: string;
+            isbn: string;
+            url: string;
+            is_fictitious: boolean;
+        };
+        StructureAsset: {
+            asset: components["schemas"]["Asset"];
+            nodes: components["schemas"]["AssetNode"][];
+        };
+        /** @description Ficha anatómica completa de la versión publicada. */
+        StructureCard: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            version: number;
+            type: components["schemas"]["StructureTypeEnum"];
+            layer: (components["schemas"]["AnatomicalLayerEnum"] | components["schemas"]["NullEnum"]) | null;
+            precision_level: number;
+            names: components["schemas"]["StructureNames"];
+            terminology: components["schemas"]["TerminologyEntry"][];
+            description: components["schemas"]["BilingualText"];
+            function: components["schemas"]["BilingualText"];
+            clinical_notes: components["schemas"]["BilingualText"];
+            systems: components["schemas"]["Membership"][];
+            regions: components["schemas"]["Membership"][];
+            parents: components["schemas"]["HierarchyNeighbour"][];
+            children: components["schemas"]["HierarchyNeighbour"][];
+            details: components["schemas"]["StructureDetails"] | null;
+            landmarks: components["schemas"]["Landmark"][];
+            variants: components["schemas"]["VariantContent"][];
+            external_ids: components["schemas"]["ExternalId"][];
+            citations: components["schemas"]["Citation"][];
+            is_fictitious: boolean;
+            /** Format: date-time */
+            published_at: string;
+        };
+        /** @description Atributos propios del tipo. Solo aparecen los campos de ese tipo (``kind``). */
+        StructureDetails: {
+            kind: components["schemas"]["DetailKindEnum"];
+            action?: components["schemas"]["BilingualText"];
+            roots?: string | null;
+            fiber_type?: string | null;
+            trajectory?: components["schemas"]["BilingualText"];
+            bone_shape?: string | null;
+            joint_class?: string | null;
+            synovial_subtype?: string | null;
+            capsule?: components["schemas"]["BilingualText"];
+            axes?: components["schemas"]["BilingualText"];
+            movements?: components["schemas"]["BilingualText"];
+            stability?: components["schemas"]["BilingualText"];
+            articular_surfaces?: components["schemas"]["LandmarkReference"][];
+            location?: components["schemas"]["BilingualText"];
+            ligament_type?: string | null;
+        };
+        StructureNames: {
+            es: components["schemas"]["NamesOfLanguage"];
+            en: components["schemas"]["NamesOfLanguage"];
+            la: components["schemas"]["NamesOfLanguage"];
+        };
+        /** @description Relación vista desde la estructura consultada (con el tipo inverso si es entrante). */
+        StructureRelation: {
+            /** Format: uuid */
+            id: string;
+            /** @description Tipo desde esta estructura (canónico o inverso). */
+            type: string;
+            canonical_type: string;
+            direction: components["schemas"]["RelationDirectionEnum"];
+            category: components["schemas"]["RelationshipCategoryEnum"];
+            label: components["schemas"]["BilingualText"];
+            related_structure: components["schemas"]["RelatedStructure"];
+            modality: (components["schemas"]["RelationshipModalityEnum"] | components["schemas"]["NullEnum"]) | null;
+            structure_landmark: components["schemas"]["LandmarkReference"] | null;
+            related_landmark: components["schemas"]["LandmarkReference"] | null;
+            context: components["schemas"]["RelationContext"];
+            description: components["schemas"]["BilingualText"];
+            citations: components["schemas"]["Citation"][];
+            version: number;
+            is_fictitious: boolean;
+        };
+        StructureSummary: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            type: components["schemas"]["StructureTypeEnum"];
+            readonly layer: (components["schemas"]["AnatomicalLayerEnum"] | components["schemas"]["NullEnum"]) | null;
+            precision_level: number;
+            readonly name: components["schemas"]["TrilingualName"];
+            systems: string[];
+            regions: string[];
+            version: number;
+            is_fictitious?: boolean;
+        };
+        /**
+         * @description * `MUSCLE` - Músculo
+         *     * `NERVE` - Nervio
+         *     * `BONE` - Hueso
+         *     * `JOINT` - Articulación
+         *     * `ARTERY` - Arteria
+         *     * `VEIN` - Vena
+         *     * `ORGAN` - Órgano
+         *     * `LIGAMENT` - Ligamento
+         *     * `CARTILAGE` - Cartílago
+         *     * `TENDON` - Tendón
+         *     * `FASCIA` - Fascia
+         *     * `GLAND` - Glándula
+         *     * `LYMPH_NODE` - Nódulo linfático
+         *     * `VESSEL` - Vaso
+         *     * `TISSUE` - Tejido
+         *     * `PLEXUS` - Plexo nervioso
+         *     * `GANGLION` - Ganglio
+         *     * `NUCLEUS` - Núcleo
+         *     * `TRACT` - Tracto
+         *     * `MEMBRANE` - Membrana
+         *     * `SPACE` - Espacio o cavidad
+         *     * `COMPARTMENT` - Compartimento
+         * @enum {string}
+         */
+        StructureTypeEnum: "MUSCLE" | "NERVE" | "BONE" | "JOINT" | "ARTERY" | "VEIN" | "ORGAN" | "LIGAMENT" | "CARTILAGE" | "TENDON" | "FASCIA" | "GLAND" | "LYMPH_NODE" | "VESSEL" | "TISSUE" | "PLEXUS" | "GANGLION" | "NUCLEUS" | "TRACT" | "MEMBRANE" | "SPACE" | "COMPARTMENT";
+        System: {
+            code: string;
+            readonly name: components["schemas"]["TrilingualName"];
+            readonly description: components["schemas"]["BilingualText"];
+            display_order: number;
+            /** @description Estructuras publicadas en esta categoría. */
+            readonly structure_count: number;
+        };
+        TerminologyEntry: {
+            language: components["schemas"]["NameLanguageEnum"];
+            type: components["schemas"]["NameTypeEnum"];
+            text: string;
+            source: components["schemas"]["SourceReference"] | null;
+            source_locator: string;
+        };
+        TrilingualName: {
+            es: string;
+            en: string;
+            la: string;
+        };
         User: {
             /** Format: uuid */
             readonly id: string;
@@ -215,6 +984,26 @@ export interface components {
              */
             readonly date_joined: string;
         };
+        Variant: {
+            /** Format: uuid */
+            id: string;
+            title: components["schemas"]["BilingualText"];
+            description: components["schemas"]["BilingualText"];
+            /** Format: decimal */
+            prevalence_percent: string | null;
+            clinical_significance: components["schemas"]["BilingualText"];
+            structure: components["schemas"]["RelatedStructure"];
+            citations: components["schemas"]["Citation"][];
+        };
+        VariantContent: {
+            /** Format: uuid */
+            id: string;
+            title: components["schemas"]["BilingualText"];
+            description: components["schemas"]["BilingualText"];
+            /** Format: decimal */
+            prevalence_percent: string | null;
+            clinical_significance: components["schemas"]["BilingualText"];
+        };
     };
     responses: never;
     parameters: never;
@@ -224,6 +1013,393 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    anatomy_assets_list: {
+        parameters: {
+            query?: {
+                /**
+                 * @description * `SKIN` - Piel
+                 *     * `SUBCUTANEOUS_TISSUE` - Tejido subcutáneo
+                 *     * `FASCIA` - Fascia
+                 *     * `MUSCLES` - Músculos
+                 *     * `TENDONS` - Tendones
+                 *     * `LIGAMENTS` - Ligamentos
+                 *     * `BONES` - Huesos
+                 *     * `JOINTS` - Articulaciones
+                 *     * `NERVES` - Nervios
+                 *     * `ARTERIES` - Arterias
+                 *     * `VEINS` - Venas
+                 *     * `ORGANS` - Órganos
+                 *     * `LYMPHATIC` - Estructuras linfáticas
+                 */
+                layer?: "ARTERIES" | "BONES" | "FASCIA" | "JOINTS" | "LIGAMENTS" | "LYMPHATIC" | "MUSCLES" | "NERVES" | "ORGANS" | "SKIN" | "SUBCUTANEOUS_TISSUE" | "TENDONS" | "VEINS";
+                /** @description Qué campo usar para ordenar los resultados. */
+                ordering?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                region?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAssetList"];
+                };
+            };
+        };
+    };
+    anatomy_assets_manifest_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Manifest"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    anatomy_disciplines_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Discipline"][];
+                };
+            };
+        };
+    };
+    anatomy_regions_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Region"][];
+                };
+            };
+        };
+    };
+    anatomy_relationship_types_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RelationshipType"][];
+                };
+            };
+        };
+    };
+    anatomy_reports_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ContentReportCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentReportCreate"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    anatomy_structures_list: {
+        parameters: {
+            query?: {
+                code?: string;
+                /**
+                 * @description * `SKIN` - Piel
+                 *     * `SUBCUTANEOUS_TISSUE` - Tejido subcutáneo
+                 *     * `FASCIA` - Fascia
+                 *     * `MUSCLES` - Músculos
+                 *     * `TENDONS` - Tendones
+                 *     * `LIGAMENTS` - Ligamentos
+                 *     * `BONES` - Huesos
+                 *     * `JOINTS` - Articulaciones
+                 *     * `NERVES` - Nervios
+                 *     * `ARTERIES` - Arterias
+                 *     * `VEINS` - Venas
+                 *     * `ORGANS` - Órganos
+                 *     * `LYMPHATIC` - Estructuras linfáticas
+                 */
+                layer?: "ARTERIES" | "BONES" | "FASCIA" | "JOINTS" | "LIGAMENTS" | "LYMPHATIC" | "MUSCLES" | "NERVES" | "ORGANS" | "SKIN" | "SUBCUTANEOUS_TISSUE" | "TENDONS" | "VEINS";
+                /** @description Qué campo usar para ordenar los resultados. */
+                ordering?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Hijos directos de esta estructura. */
+                parent?: string;
+                /** @description Código de la región (incluye sus subregiones). */
+                region?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Código del sistema. */
+                system?: string;
+                /**
+                 * @description * `MUSCLE` - Músculo
+                 *     * `NERVE` - Nervio
+                 *     * `BONE` - Hueso
+                 *     * `JOINT` - Articulación
+                 *     * `ARTERY` - Arteria
+                 *     * `VEIN` - Vena
+                 *     * `ORGAN` - Órgano
+                 *     * `LIGAMENT` - Ligamento
+                 *     * `CARTILAGE` - Cartílago
+                 *     * `TENDON` - Tendón
+                 *     * `FASCIA` - Fascia
+                 *     * `GLAND` - Glándula
+                 *     * `LYMPH_NODE` - Nódulo linfático
+                 *     * `VESSEL` - Vaso
+                 *     * `TISSUE` - Tejido
+                 *     * `PLEXUS` - Plexo nervioso
+                 *     * `GANGLION` - Ganglio
+                 *     * `NUCLEUS` - Núcleo
+                 *     * `TRACT` - Tracto
+                 *     * `MEMBRANE` - Membrana
+                 *     * `SPACE` - Espacio o cavidad
+                 *     * `COMPARTMENT` - Compartimento
+                 */
+                type?: ("ARTERY" | "BONE" | "CARTILAGE" | "COMPARTMENT" | "FASCIA" | "GANGLION" | "GLAND" | "JOINT" | "LIGAMENT" | "LYMPH_NODE" | "MEMBRANE" | "MUSCLE" | "NERVE" | "NUCLEUS" | "ORGAN" | "PLEXUS" | "SPACE" | "TENDON" | "TISSUE" | "TRACT" | "VEIN" | "VESSEL")[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedStructureSummaryList"];
+                };
+            };
+        };
+    };
+    anatomy_structures_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StructureCard"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    anatomy_structures_assets_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StructureAsset"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    anatomy_structures_relations_list: {
+        parameters: {
+            query?: {
+                category?: "FUNCTIONAL" | "STRUCTURAL" | "TOPOGRAPHIC";
+                direction?: "incoming" | "outgoing" | "symmetric";
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Tipo desde esta estructura, p. ej. INNERVATED_BY. */
+                type?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedStructureRelationList"];
+                };
+            };
+        };
+    };
+    anatomy_systems_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["System"][];
+                };
+            };
+        };
+    };
+    anatomy_variants_list: {
+        parameters: {
+            query?: {
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Solo las de esta estructura. */
+                structure?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedVariantList"];
+                };
+            };
+        };
+    };
     auth_login: {
         parameters: {
             query?: never;

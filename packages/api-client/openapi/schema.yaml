@@ -1,10 +1,533 @@
 openapi: 3.0.3
 info:
   title: ANATOMY LAB 3D API
-  version: 1.0.0
+  version: 1.1.0
   description: 'API REST de ANATOMY LAB 3D. Todas las rutas usan el prefijo /api/v1/.
     Los errores siguen un formato uniforme: {code, detail, errors?}.'
 paths:
+  /api/v1/anatomy/assets/:
+    get:
+      operationId: anatomy_assets_list
+      summary: Activos 3D aprobados
+      parameters:
+      - in: query
+        name: layer
+        schema:
+          type: string
+          title: Capa 3D
+          enum:
+          - ARTERIES
+          - BONES
+          - FASCIA
+          - JOINTS
+          - LIGAMENTS
+          - LYMPHATIC
+          - MUSCLES
+          - NERVES
+          - ORGANS
+          - SKIN
+          - SUBCUTANEOUS_TISSUE
+          - TENDONS
+          - VEINS
+        description: |-
+          * `SKIN` - Piel
+          * `SUBCUTANEOUS_TISSUE` - Tejido subcutáneo
+          * `FASCIA` - Fascia
+          * `MUSCLES` - Músculos
+          * `TENDONS` - Tendones
+          * `LIGAMENTS` - Ligamentos
+          * `BONES` - Huesos
+          * `JOINTS` - Articulaciones
+          * `NERVES` - Nervios
+          * `ARTERIES` - Arterias
+          * `VEINS` - Venas
+          * `ORGANS` - Órganos
+          * `LYMPHATIC` - Estructuras linfáticas
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - in: query
+        name: region
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - anatomy
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAssetList'
+          description: ''
+  /api/v1/anatomy/assets/{id}/manifest/:
+    get:
+      operationId: anatomy_assets_manifest_retrieve
+      description: Correspondencia nodo ↔ estructura que usa el visor. Solo incluye
+        nodos verificados de estructuras publicadas; un nodo ausente no es seleccionable.
+      summary: Manifiesto de un activo 3D
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - anatomy
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Manifest'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/anatomy/disciplines/:
+    get:
+      operationId: anatomy_disciplines_list
+      summary: Disciplinas anatómicas
+      tags:
+      - anatomy
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Discipline'
+          description: ''
+  /api/v1/anatomy/regions/:
+    get:
+      operationId: anatomy_regions_list
+      summary: Regiones anatómicas
+      tags:
+      - anatomy
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Region'
+          description: ''
+  /api/v1/anatomy/relationship-types/:
+    get:
+      operationId: anatomy_relationship_types_list
+      summary: Tipos de relación
+      tags:
+      - anatomy
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RelationshipType'
+          description: ''
+  /api/v1/anatomy/reports/:
+    post:
+      operationId: anatomy_reports_create
+      description: Cualquier usuario autenticado puede avisar de un error en contenido
+        publicado.
+      summary: Reportar un error en el contenido
+      tags:
+      - anatomy
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContentReportCreateRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContentReportCreate'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/anatomy/structures/:
+    get:
+      operationId: anatomy_structures_list
+      summary: Estructuras publicadas
+      parameters:
+      - in: query
+        name: code
+        schema:
+          type: string
+      - in: query
+        name: layer
+        schema:
+          type: string
+          enum:
+          - ARTERIES
+          - BONES
+          - FASCIA
+          - JOINTS
+          - LIGAMENTS
+          - LYMPHATIC
+          - MUSCLES
+          - NERVES
+          - ORGANS
+          - SKIN
+          - SUBCUTANEOUS_TISSUE
+          - TENDONS
+          - VEINS
+        description: |-
+          * `SKIN` - Piel
+          * `SUBCUTANEOUS_TISSUE` - Tejido subcutáneo
+          * `FASCIA` - Fascia
+          * `MUSCLES` - Músculos
+          * `TENDONS` - Tendones
+          * `LIGAMENTS` - Ligamentos
+          * `BONES` - Huesos
+          * `JOINTS` - Articulaciones
+          * `NERVES` - Nervios
+          * `ARTERIES` - Arterias
+          * `VEINS` - Venas
+          * `ORGANS` - Órganos
+          * `LYMPHATIC` - Estructuras linfáticas
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - in: query
+        name: parent
+        schema:
+          type: string
+          format: uuid
+        description: Hijos directos de esta estructura.
+      - in: query
+        name: region
+        schema:
+          type: string
+        description: Código de la región (incluye sus subregiones).
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - in: query
+        name: system
+        schema:
+          type: string
+        description: Código del sistema.
+      - in: query
+        name: type
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - ARTERY
+            - BONE
+            - CARTILAGE
+            - COMPARTMENT
+            - FASCIA
+            - GANGLION
+            - GLAND
+            - JOINT
+            - LIGAMENT
+            - LYMPH_NODE
+            - MEMBRANE
+            - MUSCLE
+            - NERVE
+            - NUCLEUS
+            - ORGAN
+            - PLEXUS
+            - SPACE
+            - TENDON
+            - TISSUE
+            - TRACT
+            - VEIN
+            - VESSEL
+        description: |-
+          * `MUSCLE` - Músculo
+          * `NERVE` - Nervio
+          * `BONE` - Hueso
+          * `JOINT` - Articulación
+          * `ARTERY` - Arteria
+          * `VEIN` - Vena
+          * `ORGAN` - Órgano
+          * `LIGAMENT` - Ligamento
+          * `CARTILAGE` - Cartílago
+          * `TENDON` - Tendón
+          * `FASCIA` - Fascia
+          * `GLAND` - Glándula
+          * `LYMPH_NODE` - Nódulo linfático
+          * `VESSEL` - Vaso
+          * `TISSUE` - Tejido
+          * `PLEXUS` - Plexo nervioso
+          * `GANGLION` - Ganglio
+          * `NUCLEUS` - Núcleo
+          * `TRACT` - Tracto
+          * `MEMBRANE` - Membrana
+          * `SPACE` - Espacio o cavidad
+          * `COMPARTMENT` - Compartimento
+        explode: true
+        style: form
+      tags:
+      - anatomy
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedStructureSummaryList'
+          description: ''
+  /api/v1/anatomy/structures/{id}/:
+    get:
+      operationId: anatomy_structures_retrieve
+      summary: Ficha de una estructura
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - anatomy
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StructureCard'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/anatomy/structures/{id}/assets/:
+    get:
+      operationId: anatomy_structures_assets_list
+      summary: Activos 3D de una estructura
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - anatomy
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StructureAsset'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/anatomy/structures/{id}/relations/:
+    get:
+      operationId: anatomy_structures_relations_list
+      description: Incluye las relaciones en las que la estructura es origen (tipo
+        canónico) y destino (tipo inverso, p. ej. INNERVATED_BY). Solo aparecen si
+        ambos extremos están publicados.
+      summary: Relaciones publicadas de una estructura
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+          enum:
+          - FUNCTIONAL
+          - STRUCTURAL
+          - TOPOGRAPHIC
+      - in: query
+        name: direction
+        schema:
+          type: string
+          enum:
+          - incoming
+          - outgoing
+          - symmetric
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - in: query
+        name: type
+        schema:
+          type: string
+        description: Tipo desde esta estructura, p. ej. INNERVATED_BY.
+      tags:
+      - anatomy
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedStructureRelationList'
+          description: ''
+  /api/v1/anatomy/systems/:
+    get:
+      operationId: anatomy_systems_list
+      summary: Sistemas anatómicos
+      tags:
+      - anatomy
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/System'
+          description: ''
+  /api/v1/anatomy/variants/:
+    get:
+      operationId: anatomy_variants_list
+      summary: Variantes anatómicas publicadas
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - in: query
+        name: structure
+        schema:
+          type: string
+          format: uuid
+        description: Solo las de esta estructura.
+      tags:
+      - anatomy
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedVariantList'
+          description: ''
   /api/v1/auth/login/:
     post:
       operationId: auth_login
@@ -224,6 +747,135 @@ paths:
           description: ''
 components:
   schemas:
+    AnatomicalLayerEnum:
+      enum:
+      - SKIN
+      - SUBCUTANEOUS_TISSUE
+      - FASCIA
+      - MUSCLES
+      - TENDONS
+      - LIGAMENTS
+      - BONES
+      - JOINTS
+      - NERVES
+      - ARTERIES
+      - VEINS
+      - ORGANS
+      - LYMPHATIC
+      type: string
+      description: |-
+        * `SKIN` - Piel
+        * `SUBCUTANEOUS_TISSUE` - Tejido subcutáneo
+        * `FASCIA` - Fascia
+        * `MUSCLES` - Músculos
+        * `TENDONS` - Tendones
+        * `LIGAMENTS` - Ligamentos
+        * `BONES` - Huesos
+        * `JOINTS` - Articulaciones
+        * `NERVES` - Nervios
+        * `ARTERIES` - Arterias
+        * `VEINS` - Venas
+        * `ORGANS` - Órganos
+        * `LYMPHATIC` - Estructuras linfáticas
+    Asset:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        type:
+          $ref: '#/components/schemas/AssetTypeEnum'
+        region:
+          type: string
+          nullable: true
+        layer:
+          nullable: true
+          readOnly: true
+          oneOf:
+          - $ref: '#/components/schemas/AnatomicalLayerEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        version:
+          type: string
+        files:
+          type: array
+          items:
+            $ref: '#/components/schemas/AssetFile'
+        provenance:
+          $ref: '#/components/schemas/AssetAttribution'
+        is_fictitious:
+          type: boolean
+      required:
+      - files
+      - id
+      - is_fictitious
+      - layer
+      - provenance
+      - region
+      - title
+      - type
+      - version
+    AssetAttribution:
+      type: object
+      properties:
+        code:
+          type: string
+        license:
+          type: string
+        license_url:
+          type: string
+        attribution:
+          type: string
+      required:
+      - attribution
+      - code
+      - license
+      - license_url
+    AssetFile:
+      type: object
+      properties:
+        lod:
+          $ref: '#/components/schemas/LevelOfDetailEnum'
+        format:
+          $ref: '#/components/schemas/FileFormatEnum'
+        url:
+          type: string
+          nullable: true
+        size_bytes:
+          type: integer
+          nullable: true
+        checksum_sha256:
+          type: string
+        compression:
+          type: string
+      required:
+      - checksum_sha256
+      - compression
+      - format
+      - lod
+      - size_bytes
+      - url
+    AssetNode:
+      type: object
+      properties:
+        node:
+          type: string
+        laterality:
+          $ref: '#/components/schemas/LateralityEnum'
+      required:
+      - laterality
+      - node
+    AssetTypeEnum:
+      enum:
+      - MODEL_3D
+      - TEXTURE
+      - IMAGE
+      type: string
+      description: |-
+        * `MODEL_3D` - Modelo 3D
+        * `TEXTURE` - Textura
+        * `IMAGE` - Imagen
     AuthSession:
       type: object
       description: |-
@@ -243,6 +895,16 @@ components:
       - access
       - access_expires_in
       - user
+    BilingualText:
+      type: object
+      properties:
+        es:
+          type: string
+        en:
+          type: string
+      required:
+      - en
+      - es
     CheckResult:
       type: object
       properties:
@@ -254,6 +916,131 @@ components:
       required:
       - latency_ms
       - status
+    Citation:
+      type: object
+      properties:
+        source:
+          $ref: '#/components/schemas/SourceReference'
+        scope:
+          type: string
+        locator:
+          type: string
+        landmark_id:
+          type: string
+          format: uuid
+          nullable: true
+        variant_id:
+          type: string
+          format: uuid
+          nullable: true
+      required:
+      - landmark_id
+      - locator
+      - scope
+      - source
+      - variant_id
+    ContentReportCreate:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        category:
+          allOf:
+          - $ref: '#/components/schemas/ReportCategoryEnum'
+          title: Categoría
+        message:
+          type: string
+          title: Mensaje
+          maxLength: 2000
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ReportStatusEnum'
+          readOnly: true
+          title: Estado
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Creado el
+      required:
+      - category
+      - created_at
+      - id
+      - message
+      - status
+    ContentReportCreateRequest:
+      type: object
+      properties:
+        target_type:
+          allOf:
+          - $ref: '#/components/schemas/EntityTypeEnum'
+          writeOnly: true
+        target_id:
+          type: string
+          format: uuid
+          writeOnly: true
+        category:
+          allOf:
+          - $ref: '#/components/schemas/ReportCategoryEnum'
+          title: Categoría
+        message:
+          type: string
+          minLength: 1
+          title: Mensaje
+          maxLength: 2000
+      required:
+      - category
+      - message
+      - target_id
+      - target_type
+    DetailKindEnum:
+      enum:
+      - muscle
+      - nerve
+      - bone
+      - joint
+      - vessel
+      - organ
+      - ligament
+      type: string
+      description: |-
+        * `muscle` - Músculo
+        * `nerve` - Nervio
+        * `bone` - Hueso
+        * `joint` - Articulación
+        * `vessel` - Vaso
+        * `organ` - Órgano
+        * `ligament` - Ligamento
+    Discipline:
+      type: object
+      properties:
+        code:
+          type: string
+        name:
+          allOf:
+          - $ref: '#/components/schemas/TrilingualName'
+          readOnly: true
+        description:
+          allOf:
+          - $ref: '#/components/schemas/BilingualText'
+          readOnly: true
+        display_order:
+          type: integer
+      required:
+      - code
+      - description
+      - display_order
+      - name
+    EntityTypeEnum:
+      enum:
+      - STRUCTURE
+      - RELATIONSHIP
+      type: string
+      description: |-
+        * `STRUCTURE` - Estructura
+        * `RELATIONSHIP` - Relación
     ErrorResponse:
       type: object
       description: Esquema OpenAPI de las respuestas de error (solo documentación).
@@ -274,6 +1061,44 @@ components:
       required:
       - code
       - detail
+    ExternalId:
+      type: object
+      properties:
+        system:
+          $ref: '#/components/schemas/ExternalIdSystemEnum'
+        value:
+          type: string
+      required:
+      - system
+      - value
+    ExternalIdSystemEnum:
+      enum:
+      - TA2
+      - TA98
+      - FMA
+      - OTHER
+      type: string
+      description: |-
+        * `TA2` - Terminologia Anatomica, 2.ª edición
+        * `TA98` - Terminologia Anatomica (1998)
+        * `FMA` - Foundational Model of Anatomy
+        * `OTHER` - Otro
+    FileFormatEnum:
+      enum:
+      - GLB
+      - GLTF
+      - KTX2
+      - PNG
+      - JPEG
+      - WEBP
+      type: string
+      description: |-
+        * `GLB` - GLB
+        * `GLTF` - glTF
+        * `KTX2` - KTX2
+        * `PNG` - PNG
+        * `JPEG` - JPEG
+        * `WEBP` - WebP
     Health:
       type: object
       properties:
@@ -312,6 +1137,139 @@ components:
       description: |-
         * `ok` - ok
         * `error` - error
+    HierarchyNeighbour:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        type:
+          $ref: '#/components/schemas/StructureTypeEnum'
+        name:
+          $ref: '#/components/schemas/TrilingualName'
+        hierarchy_type:
+          $ref: '#/components/schemas/HierarchyTypeEnum'
+      required:
+      - code
+      - hierarchy_type
+      - id
+      - name
+      - type
+    HierarchyTypeEnum:
+      enum:
+      - PART_OF
+      - IS_A
+      type: string
+      description: |-
+        * `PART_OF` - Parte de
+        * `IS_A` - Tipo de
+    Landmark:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          $ref: '#/components/schemas/LandmarkTypeEnum'
+        name:
+          $ref: '#/components/schemas/TrilingualName'
+        description:
+          $ref: '#/components/schemas/BilingualText'
+        is_palpable:
+          type: boolean
+          nullable: true
+      required:
+      - description
+      - id
+      - is_palpable
+      - name
+      - type
+    LandmarkReference:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          $ref: '#/components/schemas/LandmarkTypeEnum'
+        name:
+          $ref: '#/components/schemas/TrilingualName'
+      required:
+      - id
+      - name
+      - type
+    LandmarkTypeEnum:
+      enum:
+      - FACE
+      - BORDER
+      - ANGLE
+      - HEAD
+      - NECK
+      - PROCESS
+      - TUBEROSITY
+      - TUBERCLE
+      - CONDYLE
+      - EPICONDYLE
+      - CREST
+      - LINE
+      - SPINE
+      - FOSSA
+      - NOTCH
+      - GROOVE
+      - FORAMEN
+      - CANAL
+      - FACET
+      - ARTICULAR_SURFACE
+      - SURFACE_LANDMARK
+      - OTHER
+      type: string
+      description: |-
+        * `FACE` - Cara (superficie)
+        * `BORDER` - Borde
+        * `ANGLE` - Ángulo
+        * `HEAD` - Cabeza
+        * `NECK` - Cuello
+        * `PROCESS` - Apófisis (proceso)
+        * `TUBEROSITY` - Tuberosidad
+        * `TUBERCLE` - Tubérculo
+        * `CONDYLE` - Cóndilo
+        * `EPICONDYLE` - Epicóndilo
+        * `CREST` - Cresta
+        * `LINE` - Línea
+        * `SPINE` - Espina
+        * `FOSSA` - Fosa
+        * `NOTCH` - Escotadura (incisura)
+        * `GROOVE` - Surco
+        * `FORAMEN` - Agujero (foramen)
+        * `CANAL` - Conducto (canal)
+        * `FACET` - Carilla
+        * `ARTICULAR_SURFACE` - Superficie articular
+        * `SURFACE_LANDMARK` - Referencia de superficie
+        * `OTHER` - Otro
+    LateralityEnum:
+      enum:
+      - LEFT
+      - RIGHT
+      - MIDLINE
+      - NOT_APPLICABLE
+      type: string
+      description: |-
+        * `LEFT` - Izquierdo
+        * `RIGHT` - Derecho
+        * `MIDLINE` - Línea media (impar)
+        * `NOT_APPLICABLE` - No aplica
+    LevelOfDetailEnum:
+      enum:
+      - HIGH
+      - MEDIUM
+      - LOW
+      type: string
+      description: |-
+        * `HIGH` - Alto
+        * `MEDIUM` - Medio
+        * `LOW` - Bajo
     LoginRequest:
       type: object
       properties:
@@ -328,6 +1286,328 @@ components:
       required:
       - email
       - password
+    Manifest:
+      type: object
+      properties:
+        manifest_version:
+          type: integer
+        asset:
+          $ref: '#/components/schemas/ManifestAsset'
+        provenance:
+          $ref: '#/components/schemas/ManifestProvenance'
+        nodes:
+          type: array
+          items:
+            $ref: '#/components/schemas/ManifestNode'
+        is_fictitious:
+          type: boolean
+      required:
+      - asset
+      - is_fictitious
+      - manifest_version
+      - nodes
+      - provenance
+    ManifestAsset:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        version:
+          type: string
+        region:
+          type: string
+          nullable: true
+        layer:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/AnatomicalLayerEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        lods:
+          type: array
+          items:
+            $ref: '#/components/schemas/LevelOfDetailEnum'
+        files:
+          type: array
+          items:
+            $ref: '#/components/schemas/ManifestFile'
+      required:
+      - files
+      - id
+      - layer
+      - lods
+      - region
+      - title
+      - version
+    ManifestFile:
+      type: object
+      properties:
+        lod:
+          $ref: '#/components/schemas/LevelOfDetailEnum'
+        format:
+          $ref: '#/components/schemas/FileFormatEnum'
+        url:
+          type: string
+          nullable: true
+        size_bytes:
+          type: integer
+          nullable: true
+        checksum_sha256:
+          type: string
+          nullable: true
+        compression:
+          type: string
+          nullable: true
+      required:
+      - checksum_sha256
+      - compression
+      - format
+      - lod
+      - size_bytes
+      - url
+    ManifestNode:
+      type: object
+      properties:
+        node:
+          type: string
+        structure_id:
+          type: string
+          format: uuid
+        structure_code:
+          type: string
+        structure_version:
+          type: integer
+        type:
+          $ref: '#/components/schemas/StructureTypeEnum'
+        layer:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/AnatomicalLayerEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        laterality:
+          $ref: '#/components/schemas/LateralityEnum'
+        systems:
+          type: array
+          items:
+            type: string
+        regions:
+          type: array
+          items:
+            type: string
+      required:
+      - laterality
+      - layer
+      - node
+      - regions
+      - structure_code
+      - structure_id
+      - structure_version
+      - systems
+      - type
+    ManifestProvenance:
+      type: object
+      properties:
+        code:
+          type: string
+        license:
+          type: string
+        license_url:
+          type: string
+          nullable: true
+        attribution:
+          type: string
+      required:
+      - attribution
+      - code
+      - license
+      - license_url
+    Membership:
+      type: object
+      properties:
+        code:
+          type: string
+        is_primary:
+          type: boolean
+      required:
+      - code
+      - is_primary
+    NameLanguageEnum:
+      enum:
+      - es
+      - en
+      - la
+      type: string
+      description: |-
+        * `es` - Español
+        * `en` - Inglés
+        * `la` - Latín
+    NameTypeEnum:
+      enum:
+      - PREFERRED
+      - SYNONYM
+      - EPONYM
+      - ABBREVIATION
+      - OBSOLETE
+      type: string
+      description: |-
+        * `PREFERRED` - Nombre preferido
+        * `SYNONYM` - Sinónimo
+        * `EPONYM` - Epónimo
+        * `ABBREVIATION` - Abreviatura
+        * `OBSOLETE` - Término en desuso
+    NamesOfLanguage:
+      type: object
+      properties:
+        preferred:
+          type: string
+        synonyms:
+          type: array
+          items:
+            type: string
+        eponyms:
+          type: array
+          items:
+            type: string
+        abbreviations:
+          type: array
+          items:
+            type: string
+        obsolete:
+          type: array
+          items:
+            type: string
+      required:
+      - abbreviations
+      - eponyms
+      - obsolete
+      - preferred
+      - synonyms
+    NullEnum:
+      enum:
+      - null
+    PaginatedAssetList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Asset'
+    PaginatedStructureRelationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/StructureRelation'
+    PaginatedStructureSummaryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/StructureSummary'
+    PaginatedVariantList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Variant'
+    Region:
+      type: object
+      properties:
+        code:
+          type: string
+        name:
+          allOf:
+          - $ref: '#/components/schemas/TrilingualName'
+          readOnly: true
+        description:
+          allOf:
+          - $ref: '#/components/schemas/BilingualText'
+          readOnly: true
+        display_order:
+          type: integer
+        structure_count:
+          type: integer
+          readOnly: true
+          description: Estructuras publicadas en esta categoría.
+        parent:
+          type: string
+          nullable: true
+      required:
+      - code
+      - description
+      - display_order
+      - name
+      - parent
+      - structure_count
     RegisterRequest:
       type: object
       properties:
@@ -354,6 +1634,135 @@ components:
       - first_name
       - last_name
       - password
+    RelatedStructure:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        type:
+          $ref: '#/components/schemas/StructureTypeEnum'
+        name:
+          $ref: '#/components/schemas/TrilingualName'
+      required:
+      - code
+      - id
+      - name
+      - type
+    RelationContext:
+      type: object
+      properties:
+        region:
+          type: string
+          nullable: true
+        note:
+          $ref: '#/components/schemas/BilingualText'
+      required:
+      - note
+      - region
+    RelationDirectionEnum:
+      enum:
+      - outgoing
+      - incoming
+      - symmetric
+      type: string
+      description: |-
+        * `outgoing` - Saliente
+        * `incoming` - Entrante
+        * `symmetric` - Simétrica
+    RelationshipCategoryEnum:
+      enum:
+      - FUNCTIONAL
+      - STRUCTURAL
+      - TOPOGRAPHIC
+      type: string
+      description: |-
+        * `FUNCTIONAL` - Funcional
+        * `STRUCTURAL` - Estructural
+        * `TOPOGRAPHIC` - Topográfica
+    RelationshipModalityEnum:
+      enum:
+      - MOTOR
+      - SENSORY
+      - SYMPATHETIC
+      - PARASYMPATHETIC
+      - VENOUS
+      - LYMPHATIC
+      type: string
+      description: |-
+        * `MOTOR` - Motor
+        * `SENSORY` - Sensitivo
+        * `SYMPATHETIC` - Simpático
+        * `PARASYMPATHETIC` - Parasimpático
+        * `VENOUS` - Venoso
+        * `LYMPHATIC` - Linfático
+    RelationshipType:
+      type: object
+      properties:
+        code:
+          type: string
+        inverse_code:
+          type: string
+        category:
+          $ref: '#/components/schemas/RelationshipCategoryEnum'
+        is_symmetric:
+          type: boolean
+        label:
+          allOf:
+          - $ref: '#/components/schemas/BilingualText'
+          readOnly: true
+        inverse_label:
+          allOf:
+          - $ref: '#/components/schemas/BilingualText'
+          readOnly: true
+        description:
+          allOf:
+          - $ref: '#/components/schemas/BilingualText'
+          readOnly: true
+        allowed_modalities:
+          type: array
+          items:
+            $ref: '#/components/schemas/RelationshipModalityEnum'
+          readOnly: true
+      required:
+      - allowed_modalities
+      - category
+      - code
+      - description
+      - inverse_code
+      - inverse_label
+      - is_symmetric
+      - label
+    ReportCategoryEnum:
+      enum:
+      - TERMINOLOGY
+      - CONTENT
+      - RELATIONSHIP
+      - REFERENCE
+      - MODEL_3D
+      - OTHER
+      type: string
+      description: |-
+        * `TERMINOLOGY` - Terminología
+        * `CONTENT` - Contenido anatómico
+        * `RELATIONSHIP` - Relación
+        * `REFERENCE` - Referencia
+        * `MODEL_3D` - Modelo 3D
+        * `OTHER` - Otro
+    ReportStatusEnum:
+      enum:
+      - OPEN
+      - IN_REVIEW
+      - RESOLVED
+      - REJECTED
+      type: string
+      description: |-
+        * `OPEN` - Abierto
+        * `IN_REVIEW` - En revisión
+        * `RESOLVED` - Resuelto
+        * `REJECTED` - Rechazado
     RoleCodeEnum:
       enum:
       - STUDENT
@@ -368,6 +1777,429 @@ components:
         * `ANATOMY_EDITOR` - Editor anatómico
         * `INSTITUTION_ADMIN` - Administrador institucional
         * `SYSTEM_ADMIN` - Administrador del sistema
+    SourceReference:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+        citation:
+          type: string
+        title:
+          type: string
+        authors:
+          type: string
+        year:
+          type: integer
+          nullable: true
+        doi:
+          type: string
+        pmid:
+          type: string
+        isbn:
+          type: string
+        url:
+          type: string
+        is_fictitious:
+          type: boolean
+      required:
+      - authors
+      - citation
+      - doi
+      - id
+      - is_fictitious
+      - isbn
+      - pmid
+      - title
+      - type
+      - url
+      - year
+    StructureAsset:
+      type: object
+      properties:
+        asset:
+          $ref: '#/components/schemas/Asset'
+        nodes:
+          type: array
+          items:
+            $ref: '#/components/schemas/AssetNode'
+      required:
+      - asset
+      - nodes
+    StructureCard:
+      type: object
+      description: Ficha anatómica completa de la versión publicada.
+      properties:
+        id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        version:
+          type: integer
+        type:
+          $ref: '#/components/schemas/StructureTypeEnum'
+        layer:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/AnatomicalLayerEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        precision_level:
+          type: integer
+        names:
+          $ref: '#/components/schemas/StructureNames'
+        terminology:
+          type: array
+          items:
+            $ref: '#/components/schemas/TerminologyEntry'
+        description:
+          $ref: '#/components/schemas/BilingualText'
+        function:
+          $ref: '#/components/schemas/BilingualText'
+        clinical_notes:
+          $ref: '#/components/schemas/BilingualText'
+        systems:
+          type: array
+          items:
+            $ref: '#/components/schemas/Membership'
+        regions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Membership'
+        parents:
+          type: array
+          items:
+            $ref: '#/components/schemas/HierarchyNeighbour'
+        children:
+          type: array
+          items:
+            $ref: '#/components/schemas/HierarchyNeighbour'
+        details:
+          allOf:
+          - $ref: '#/components/schemas/StructureDetails'
+          nullable: true
+        landmarks:
+          type: array
+          items:
+            $ref: '#/components/schemas/Landmark'
+        variants:
+          type: array
+          items:
+            $ref: '#/components/schemas/VariantContent'
+        external_ids:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExternalId'
+        citations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Citation'
+        is_fictitious:
+          type: boolean
+        published_at:
+          type: string
+          format: date-time
+      required:
+      - children
+      - citations
+      - clinical_notes
+      - code
+      - description
+      - details
+      - external_ids
+      - function
+      - id
+      - is_fictitious
+      - landmarks
+      - layer
+      - names
+      - parents
+      - precision_level
+      - published_at
+      - regions
+      - systems
+      - terminology
+      - type
+      - variants
+      - version
+    StructureDetails:
+      type: object
+      description: Atributos propios del tipo. Solo aparecen los campos de ese tipo
+        (``kind``).
+      properties:
+        kind:
+          $ref: '#/components/schemas/DetailKindEnum'
+        action:
+          $ref: '#/components/schemas/BilingualText'
+        roots:
+          type: string
+          nullable: true
+        fiber_type:
+          type: string
+          nullable: true
+        trajectory:
+          $ref: '#/components/schemas/BilingualText'
+        bone_shape:
+          type: string
+          nullable: true
+        joint_class:
+          type: string
+          nullable: true
+        synovial_subtype:
+          type: string
+          nullable: true
+        capsule:
+          $ref: '#/components/schemas/BilingualText'
+        axes:
+          $ref: '#/components/schemas/BilingualText'
+        movements:
+          $ref: '#/components/schemas/BilingualText'
+        stability:
+          $ref: '#/components/schemas/BilingualText'
+        articular_surfaces:
+          type: array
+          items:
+            $ref: '#/components/schemas/LandmarkReference'
+        location:
+          $ref: '#/components/schemas/BilingualText'
+        ligament_type:
+          type: string
+          nullable: true
+      required:
+      - kind
+    StructureNames:
+      type: object
+      properties:
+        es:
+          $ref: '#/components/schemas/NamesOfLanguage'
+        en:
+          $ref: '#/components/schemas/NamesOfLanguage'
+        la:
+          $ref: '#/components/schemas/NamesOfLanguage'
+      required:
+      - en
+      - es
+      - la
+    StructureRelation:
+      type: object
+      description: Relación vista desde la estructura consultada (con el tipo inverso
+        si es entrante).
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          description: Tipo desde esta estructura (canónico o inverso).
+        canonical_type:
+          type: string
+        direction:
+          $ref: '#/components/schemas/RelationDirectionEnum'
+        category:
+          $ref: '#/components/schemas/RelationshipCategoryEnum'
+        label:
+          $ref: '#/components/schemas/BilingualText'
+        related_structure:
+          $ref: '#/components/schemas/RelatedStructure'
+        modality:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/RelationshipModalityEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        structure_landmark:
+          allOf:
+          - $ref: '#/components/schemas/LandmarkReference'
+          nullable: true
+        related_landmark:
+          allOf:
+          - $ref: '#/components/schemas/LandmarkReference'
+          nullable: true
+        context:
+          $ref: '#/components/schemas/RelationContext'
+        description:
+          $ref: '#/components/schemas/BilingualText'
+        citations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Citation'
+        version:
+          type: integer
+        is_fictitious:
+          type: boolean
+      required:
+      - canonical_type
+      - category
+      - citations
+      - context
+      - description
+      - direction
+      - id
+      - is_fictitious
+      - label
+      - modality
+      - related_landmark
+      - related_structure
+      - structure_landmark
+      - type
+      - version
+    StructureSummary:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        code:
+          type: string
+          maxLength: 16
+        type:
+          $ref: '#/components/schemas/StructureTypeEnum'
+        layer:
+          nullable: true
+          readOnly: true
+          oneOf:
+          - $ref: '#/components/schemas/AnatomicalLayerEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        precision_level:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        name:
+          allOf:
+          - $ref: '#/components/schemas/TrilingualName'
+          readOnly: true
+        systems:
+          type: array
+          items:
+            type: string
+        regions:
+          type: array
+          items:
+            type: string
+        version:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        is_fictitious:
+          type: boolean
+      required:
+      - code
+      - id
+      - layer
+      - name
+      - precision_level
+      - regions
+      - systems
+      - type
+      - version
+    StructureTypeEnum:
+      enum:
+      - MUSCLE
+      - NERVE
+      - BONE
+      - JOINT
+      - ARTERY
+      - VEIN
+      - ORGAN
+      - LIGAMENT
+      - CARTILAGE
+      - TENDON
+      - FASCIA
+      - GLAND
+      - LYMPH_NODE
+      - VESSEL
+      - TISSUE
+      - PLEXUS
+      - GANGLION
+      - NUCLEUS
+      - TRACT
+      - MEMBRANE
+      - SPACE
+      - COMPARTMENT
+      type: string
+      description: |-
+        * `MUSCLE` - Músculo
+        * `NERVE` - Nervio
+        * `BONE` - Hueso
+        * `JOINT` - Articulación
+        * `ARTERY` - Arteria
+        * `VEIN` - Vena
+        * `ORGAN` - Órgano
+        * `LIGAMENT` - Ligamento
+        * `CARTILAGE` - Cartílago
+        * `TENDON` - Tendón
+        * `FASCIA` - Fascia
+        * `GLAND` - Glándula
+        * `LYMPH_NODE` - Nódulo linfático
+        * `VESSEL` - Vaso
+        * `TISSUE` - Tejido
+        * `PLEXUS` - Plexo nervioso
+        * `GANGLION` - Ganglio
+        * `NUCLEUS` - Núcleo
+        * `TRACT` - Tracto
+        * `MEMBRANE` - Membrana
+        * `SPACE` - Espacio o cavidad
+        * `COMPARTMENT` - Compartimento
+    System:
+      type: object
+      properties:
+        code:
+          type: string
+        name:
+          allOf:
+          - $ref: '#/components/schemas/TrilingualName'
+          readOnly: true
+        description:
+          allOf:
+          - $ref: '#/components/schemas/BilingualText'
+          readOnly: true
+        display_order:
+          type: integer
+        structure_count:
+          type: integer
+          readOnly: true
+          description: Estructuras publicadas en esta categoría.
+      required:
+      - code
+      - description
+      - display_order
+      - name
+      - structure_count
+    TerminologyEntry:
+      type: object
+      properties:
+        language:
+          $ref: '#/components/schemas/NameLanguageEnum'
+        type:
+          $ref: '#/components/schemas/NameTypeEnum'
+        text:
+          type: string
+        source:
+          allOf:
+          - $ref: '#/components/schemas/SourceReference'
+          nullable: true
+        source_locator:
+          type: string
+      required:
+      - language
+      - source
+      - source_locator
+      - text
+      - type
+    TrilingualName:
+      type: object
+      properties:
+        es:
+          type: string
+        en:
+          type: string
+        la:
+          type: string
+      required:
+      - en
+      - es
+      - la
     User:
       type: object
       properties:
@@ -406,6 +2238,60 @@ components:
       - id
       - last_name
       - roles
+    Variant:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          $ref: '#/components/schemas/BilingualText'
+        description:
+          $ref: '#/components/schemas/BilingualText'
+        prevalence_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          nullable: true
+        clinical_significance:
+          $ref: '#/components/schemas/BilingualText'
+        structure:
+          $ref: '#/components/schemas/RelatedStructure'
+        citations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Citation'
+      required:
+      - citations
+      - clinical_significance
+      - description
+      - id
+      - prevalence_percent
+      - structure
+      - title
+    VariantContent:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          $ref: '#/components/schemas/BilingualText'
+        description:
+          $ref: '#/components/schemas/BilingualText'
+        prevalence_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          nullable: true
+        clinical_significance:
+          $ref: '#/components/schemas/BilingualText'
+      required:
+      - clinical_significance
+      - description
+      - id
+      - prevalence_percent
+      - title
   securitySchemes:
     jwtAuth:
       type: http
@@ -418,3 +2304,6 @@ tags:
   description: Registro, inicio de sesión y gestión de tokens.
 - name: users
   description: Cuenta del usuario autenticado.
+- name: anatomy
+  description: Contenido anatómico publicado (lectura pública), activos 3D y reportes
+    de errores.

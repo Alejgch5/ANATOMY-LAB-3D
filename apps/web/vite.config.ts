@@ -1,0 +1,54 @@
+/// <reference types="vitest/config" />
+import { fileURLToPath } from 'node:url';
+
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import { defineConfig, loadEnv, type ProxyOptions } from 'vite';
+
+// Un único archivo .env en la raíz del monorepositorio para backend y frontend.
+const repoRoot = fileURLToPath(new URL('../..', import.meta.url));
+
+export default defineConfig(({ mode }) => {
+  const env = { ...loadEnv(mode, repoRoot, ''), ...process.env };
+  const apiProxyTarget = env.API_PROXY_TARGET ?? 'http://localhost:8000';
+  const usePolling = env.VITE_USE_POLLING === 'true';
+
+  // El navegador habla siempre con el mismo origen; Vite reenvía /api al backend.
+  // changeOrigin=false conserva el Host original (localhost:5173) para que Django
+  // genere URLs absolutas correctas y la cookie del refresh token sea de este origen.
+  const proxy: Record<string, ProxyOptions> = {
+    '/api': { target: apiProxyTarget, changeOrigin: false, xfwd: true },
+  };
+
+  return {
+    envDir: repoRoot,
+    plugins: [react(), tailwindcss()],
+    server: {
+      port: 5173,
+      strictPort: true,
+      proxy,
+      // Necesario con Docker sobre NTFS (Windows): allí no llegan eventos de archivos.
+      watch: usePolling ? { usePolling: true, interval: 300 } : undefined,
+    },
+    preview: { port: 4173, strictPort: true, proxy },
+    build: { target: 'es2022', sourcemap: true },
+    test: {
+      environment: 'jsdom',
+      // jsdom simula el origen del servidor de desarrollo. El fetch de Node no resuelve
+      // URL relativas (el navegador sí), por eso las pruebas usan un origen absoluto.
+      environmentOptions: { jsdom: { url: 'http://localhost:5173/' } },
+      env: { VITE_API_BASE_URL: 'http://localhost:5173' },
+      setupFiles: ['./src/test/setup.ts'],
+      css: false,
+      restoreMocks: true,
+      unstubGlobals: true,
+      coverage: {
+        provider: 'v8',
+        include: ['src/**/*.{ts,tsx}'],
+        exclude: ['src/test/**', 'src/main.tsx', 'src/**/*.test.{ts,tsx}'],
+        // Umbral mínimo: la integración continua falla si la cobertura baja de aquí.
+        thresholds: { statements: 90, branches: 85, functions: 90, lines: 90 },
+      },
+    },
+  };
+});

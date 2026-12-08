@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+
+/* El modo oscuro se activa con la clase .dark en <html> (ver index.html). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Tokens semánticos de color (docs/DESIGN_SYSTEM.md). Los componentes usan estos
+ * nombres (bg-surface, text-fg...) y nunca colores literales, para que ambos temas
+ * se mantengan coherentes y con contraste AA.
+ */
+:root {
+  --surface: #ffffff;
+  --surface-muted: #f3f6fa;
+  --surface-raised: #ffffff;
+  --border: #d8e1ec;
+  --fg: #0f172a;
+  --fg-muted: #475569;
+  --brand: #0f766e;
+  --brand-strong: #115e59;
+  --brand-fg: #ffffff;
+  --accent: #e11d48;
+  --success: #15803d;
+  --danger: #b91c1c;
+  --warning: #b45309;
+  --ring: #0d9488;
+  color-scheme: light;
+}
+
+.dark {
+  --surface: #0b1220;
+  --surface-muted: #0f182a;
+  --surface-raised: #131e33;
+  --border: #243252;
+  --fg: #e6edf7;
+  --fg-muted: #9fb0c8;
+  --brand: #2dd4bf;
+  --brand-strong: #5eead4;
+  --brand-fg: #042f2e;
+  --accent: #fb7185;
+  --success: #4ade80;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --ring: #5eead4;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-fg: var(--brand-fg);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-ring: var(--ring);
+}
+
+@theme {
+  /* Tipografía del sistema: legible, sin descargas externas y válida sin conexión. */
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans', sans-serif;
+}
+
+@layer base {
+  html {
+    @apply bg-surface text-fg antialiased;
+  }
+
+  body {
+    @apply min-h-dvh;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+/* Animaciones discretas y respeto por la preferencia de movimiento reducido. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

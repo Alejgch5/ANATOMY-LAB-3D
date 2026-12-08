@@ -1,0 +1,51 @@
+amqp==5.4.2               # via kombu, -c requirements/base.txt
+argon2-cffi==25.1.0       # via -c requirements/base.txt, -r requirements/base.in
+argon2-cffi-bindings==26.2.0  # via argon2-cffi, -c requirements/base.txt
+asgiref==3.13.0           # via django, django-cors-headers, -c requirements/base.txt
+attrs==26.1.0             # via jsonschema, referencing, -c requirements/base.txt
+billiard==4.3.2           # via celery, -c requirements/base.txt
+celery==5.7.0             # via -c requirements/base.txt, -r requirements/base.in
+cffi==2.1.1               # via argon2-cffi-bindings, -c requirements/base.txt
+click==8.5.1              # via celery, click-didyoumean, click-plugins, click-repl, -c requirements/base.txt
+click-didyoumean==0.3.1   # via celery, -c requirements/base.txt
+click-plugins==1.1.1.2    # via celery, -c requirements/base.txt
+click-repl==0.4.1         # via celery, -c requirements/base.txt
+colorama==0.4.6 ; sys_platform == 'win32'  # via pytest
+coverage==7.18.0          # via pytest-cov
+django==5.2.20            # via django-cors-headers, django-filter, djangorestframework, djangorestframework-simplejwt, drf-spectacular, -c requirements/base.txt, -r requirements/base.in
+django-cors-headers==4.9.0  # via -c requirements/base.txt, -r requirements/base.in
+django-environ==0.14.0    # via -c requirements/base.txt, -r requirements/base.in
+django-filter==26.2       # via -c requirements/base.txt, -r requirements/base.in
+djangorestframework==3.18.3  # via djangorestframework-simplejwt, drf-spectacular, -c requirements/base.txt, -r requirements/base.in
+djangorestframework-simplejwt==5.5.1  # via -c requirements/base.txt, -r requirements/base.in
+drf-spectacular==0.30.0   # via -c requirements/base.txt, -r requirements/base.in
+inflection==0.6.1         # via drf-spectacular, -c requirements/base.txt
+iniconfig==2.3.1          # via pytest
+jsonschema==4.26.0        # via drf-spectacular, -c requirements/base.txt
+jsonschema-specifications==2025.9.1  # via jsonschema, -c requirements/base.txt
+kombu==5.7.0              # via celery, -c requirements/base.txt
+packaging==26.3           # via kombu, pytest, -c requirements/base.txt
+pluggy==1.7.0             # via pytest, pytest-cov
+prompt-toolkit==3.0.53    # via click-repl, -c requirements/base.txt
+psycopg==3.3.9            # via -c requirements/base.txt, -r requirements/base.in
+psycopg-binary==3.3.9 ; implementation_name != 'pypy'  # via psycopg, -c requirements/base.txt
+pycparser==3.12 ; implementation_name != 'PyPy'  # via cffi, -c requirements/base.txt
+pygments==2.21.0          # via pytest
+pyjwt==2.15.1             # via djangorestframework-simplejwt, -c requirements/base.txt
+pytest==9.2.0             # via pytest-cov, pytest-django, -r requirements/dev.in
+pytest-cov==7.1.0         # via -r requirements/dev.in
+pytest-django==4.14.0     # via -r requirements/dev.in
+python-dateutil==2.9.0.post0  # via celery, -c requirements/base.txt
+pyyaml==6.0.4             # via drf-spectacular, -c requirements/base.txt
+redis==8.2.0              # via kombu, -c requirements/base.txt, -r requirements/base.in
+referencing==0.37.0       # via jsonschema, jsonschema-specifications, -c requirements/base.txt
+rpds-py==2026.9.1         # via jsonschema, referencing, -c requirements/base.txt
+ruff==0.17.6              # via -r requirements/dev.in
+six==1.17.0               # via python-dateutil, -c requirements/base.txt
+sqlparse==0.6.1           # via django, -c requirements/base.txt
+typing-extensions==4.16.0  # via click-repl, -c requirements/base.txt
+tzdata==2026.6 ; sys_platform == 'win32'  # via django, kombu, psycopg, tzlocal, -c requirements/base.txt
+tzlocal==5.4.5            # via celery, -c requirements/base.txt
+uritemplate==4.2.0        # via drf-spectacular, -c requirements/base.txt
+vine==5.1.0               # via amqp, celery, kombu, -c requirements/base.txt
+wcwidth==0.9.6            # via prompt-toolkit, -c requirements/base.txt

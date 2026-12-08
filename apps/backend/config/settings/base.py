@@ -1,0 +1,276 @@
+"""Configuración base de Django para ANATOMY LAB 3D.
+
+Los valores que dependen del entorno se leen de variables de entorno (ver
+``.env.example`` en la raíz del repositorio). Los módulos ``development``,
+``test`` y ``production`` extienden esta configuración y validan lo propio de
+cada entorno. No se almacenan credenciales en el código.
+"""
+
+import os
+from datetime import timedelta
+from pathlib import Path
+
+import environ
+from django.utils.translation import gettext_lazy as _
+
+# apps/backend/
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
+
+env = environ.Env()
+
+# En ejecución nativa se lee el .env de la raíz del monorepositorio. Las variables
+# ya presentes en el entorno (p. ej., definidas por Docker Compose) tienen prioridad.
+_ENV_FILE = Path(os.environ.get("DJANGO_ENV_FILE", BASE_DIR.parent.parent / ".env"))
+if _ENV_FILE.is_file():
+    environ.Env.read_env(str(_ENV_FILE), overwrite=False)
+
+# --- Identidad del servicio ----------------------------------------------------
+APP_NAME = "ANATOMY LAB 3D"
+APP_VERSION = "0.1.0"
+# Versión del contrato OpenAPI de /api/v1/ (independiente de la versión de la app).
+API_CONTRACT_VERSION = "1.0.0"
+
+# --- Núcleo --------------------------------------------------------------------
+DEBUG = env.bool("DJANGO_DEBUG", default=False)
+SECRET_KEY = env("DJANGO_SECRET_KEY", default="")
+ALLOWED_HOSTS: list[str] = env.list("DJANGO_ALLOWED_HOSTS", default=[])
+DJANGO_ADMIN_URL = env("DJANGO_ADMIN_URL", default="admin/")
+API_DOCS_ENABLED = env.bool("API_DOCS_ENABLED", default=False)
+
+INSTALLED_APPS = [
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    # Terceros
+    "rest_framework",
+    "rest_framework_simplejwt.token_blacklist",
+    "django_filters",
+    "corsheaders",
+    "drf_spectacular",
+    # Módulos de ANATOMY LAB 3D (monolito modular)
+    "apps.core",
+    "apps.accounts",
+]
+
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "corsheaders.middleware.CorsMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.locale.LocaleMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+]
+
+ROOT_URLCONF = "config.urls"
+WSGI_APPLICATION = "config.wsgi.application"
+ASGI_APPLICATION = "config.asgi.application"
+
+TEMPLATES = [
+    {
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
+            ],
+        },
+    },
+]
+
+# --- Base de datos (PostgreSQL) -------------------------------------------------
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": env("POSTGRES_DB", default="anatomy_lab"),
+        "USER": env("POSTGRES_USER", default="anatomy_lab"),
+        "PASSWORD": env("POSTGRES_PASSWORD", default=""),
+        "HOST": env("POSTGRES_HOST", default="localhost"),
+        "PORT": env.int("POSTGRES_PORT", default=5432),
+        "CONN_MAX_AGE": env.int("DJANGO_DB_CONN_MAX_AGE", default=60),
+        "CONN_HEALTH_CHECKS": True,
+        "OPTIONS": {"connect_timeout": 5},
+    }
+}
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# --- Caché y limitación de peticiones (Redis) -----------------------------------
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": env("REDIS_URL", default="redis://localhost:6379/0"),
+        "KEY_PREFIX": "alab",
+        "TIMEOUT": 300,
+        "OPTIONS": {"socket_connect_timeout": 2, "socket_timeout": 2},
+    }
+}
+
+# --- Usuarios y contraseñas -----------------------------------------------------
+AUTH_USER_MODEL = "accounts.User"
+
+# Argon2id como algoritmo principal (recomendación OWASP); PBKDF2 como respaldo.
+PASSWORD_HASHERS = [
+    "django.contrib.auth.hashers.Argon2PasswordHasher",
+    "django.contrib.auth.hashers.PBKDF2PasswordHasher",
+    "django.contrib.auth.hashers.PBKDF2SHA1PasswordHasher",
+    "django.contrib.auth.hashers.ScryptPasswordHasher",
+]
+
+AUTH_PASSWORD_VALIDATORS = [
+    {
+        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
+        "OPTIONS": {"user_attributes": ("email", "first_name", "last_name")},
+    },
+    {
+        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
+        "OPTIONS": {"min_length": 10},
+    },
+    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+]
+
+# --- Internacionalización ---------------------------------------------------------
+# Español es el idioma principal; inglés, el adicional. El latín anatómico es
+# contenido (terminología), no un idioma de interfaz.
+LANGUAGE_CODE = "es"
+LANGUAGES = [("es", _("Spanish")), ("en", _("English"))]
+LOCALE_PATHS = [BASE_DIR / "locale"]
+TIME_ZONE = "UTC"
+USE_I18N = True
+USE_TZ = True
+
+# --- Archivos estáticos ---------------------------------------------------------
+STATIC_URL = "static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+# --- Django REST Framework --------------------------------------------------------
+THROTTLE_RATES = {
+    "anon": env("THROTTLE_RATE_ANON", default="120/minute"),
+    "user": env("THROTTLE_RATE_USER", default="600/minute"),
+    "auth": env("THROTTLE_RATE_AUTH", default="10/minute"),
+}
+
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+    ],
+    # Seguro por defecto: cada vista pública debe declararlo explícitamente.
+    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
+    "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
+    "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
+    "DEFAULT_PAGINATION_CLASS": "apps.core.pagination.StandardPagination",
+    "PAGE_SIZE": 20,
+    "DEFAULT_FILTER_BACKENDS": [
+        "django_filters.rest_framework.DjangoFilterBackend",
+        "rest_framework.filters.SearchFilter",
+        "rest_framework.filters.OrderingFilter",
+    ],
+    "DEFAULT_THROTTLE_CLASSES": [
+        "rest_framework.throttling.AnonRateThrottle",
+        "rest_framework.throttling.UserRateThrottle",
+    ],
+    "DEFAULT_THROTTLE_RATES": THROTTLE_RATES,
+    # Número de proxies inversos de confianza delante de Django (Nginx, Cloudflare...).
+    # Necesario para identificar la IP real del cliente al limitar peticiones.
+    "NUM_PROXIES": env.int("DJANGO_NUM_PROXIES", default=None),
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    "EXCEPTION_HANDLER": "apps.core.exceptions.api_exception_handler",
+    "TEST_REQUEST_DEFAULT_FORMAT": "json",
+}
+
+# --- JWT (access token en memoria del cliente; refresh token en cookie httpOnly) ---
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(
+        minutes=env.int("JWT_ACCESS_TOKEN_LIFETIME_MINUTES", default=10)
+    ),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=env.int("JWT_REFRESH_TOKEN_LIFETIME_DAYS", default=7)),
+    "ROTATE_REFRESH_TOKENS": True,
+    "BLACKLIST_AFTER_ROTATION": True,
+    "UPDATE_LAST_LOGIN": False,
+    "ALGORITHM": "HS256",
+    "AUTH_HEADER_TYPES": ("Bearer",),
+    "USER_ID_FIELD": "id",
+    "USER_ID_CLAIM": "user_id",
+}
+# Clave de firma independiente opcional. Si no se define, simplejwt usa SECRET_KEY.
+if env("JWT_SIGNING_KEY", default=""):
+    SIMPLE_JWT["SIGNING_KEY"] = env("JWT_SIGNING_KEY")
+
+AUTH_REFRESH_COOKIE = {
+    "NAME": env("AUTH_REFRESH_COOKIE_NAME", default="alab_refresh"),
+    # La cookie solo viaja a los endpoints de autenticación.
+    "PATH": "/api/v1/auth/",
+    "DOMAIN": env("AUTH_REFRESH_COOKIE_DOMAIN", default=None),
+    "SECURE": env.bool("AUTH_REFRESH_COOKIE_SECURE", default=True),
+    "SAMESITE": env("AUTH_REFRESH_COOKIE_SAMESITE", default="Strict"),
+}
+
+# --- CORS / CSRF ----------------------------------------------------------------
+# En desarrollo el frontend usa el proxy de Vite (mismo origen) y no necesita CORS.
+CORS_ALLOWED_ORIGINS: list[str] = env.list("CORS_ALLOWED_ORIGINS", default=[])
+CORS_ALLOW_CREDENTIALS = True
+CORS_URLS_REGEX = r"^/api/.*$"
+CSRF_TRUSTED_ORIGINS: list[str] = env.list("CSRF_TRUSTED_ORIGINS", default=[])
+
+# --- Cabeceras de seguridad comunes ------------------------------------------------
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin"
+X_FRAME_OPTIONS = "DENY"
+SESSION_COOKIE_HTTPONLY = True
+
+# --- OpenAPI (drf-spectacular) --------------------------------------------------------
+SPECTACULAR_SETTINGS = {
+    "TITLE": "ANATOMY LAB 3D API",
+    "DESCRIPTION": (
+        "API REST de ANATOMY LAB 3D. Todas las rutas usan el prefijo /api/v1/. "
+        "Los errores siguen un formato uniforme: {code, detail, errors?}."
+    ),
+    "VERSION": API_CONTRACT_VERSION,
+    "SERVE_INCLUDE_SCHEMA": False,
+    "COMPONENT_SPLIT_REQUEST": True,
+    "SCHEMA_PATH_PREFIX": r"/api/v1",
+    "TAGS": [
+        {"name": "system", "description": "Estado y metadatos del servicio."},
+        {"name": "auth", "description": "Registro, inicio de sesión y gestión de tokens."},
+        {"name": "users", "description": "Cuenta del usuario autenticado."},
+    ],
+    "ENUM_NAME_OVERRIDES": {
+        "RoleCodeEnum": "apps.accounts.roles.RoleCode",
+        "HealthStatusEnum": "apps.core.health.HEALTH_STATUS_CHOICES",
+    },
+}
+
+# --- Celery ---------------------------------------------------------------------------------
+CELERY_BROKER_URL = env("CELERY_BROKER_URL", default="redis://localhost:6379/1")
+CELERY_RESULT_BACKEND = env("CELERY_RESULT_BACKEND", default=None)
+CELERY_TASK_IGNORE_RESULT = CELERY_RESULT_BACKEND is None
+CELERY_TIMEZONE = TIME_ZONE
+CELERY_TASK_TIME_LIMIT = 300
+CELERY_TASK_SOFT_TIME_LIMIT = 240
+CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
+CELERY_TASK_ALWAYS_EAGER = False
+
+# --- Registro de eventos (logging) --------------------------------------------------------
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "standard": {"format": "%(asctime)s %(levelname)s [%(name)s] %(message)s"},
+    },
+    "handlers": {
+        "console": {"class": "logging.StreamHandler", "formatter": "standard"},
+    },
+    "root": {"handlers": ["console"], "level": env("DJANGO_LOG_LEVEL", default="INFO")},
+    "loggers": {
+        "django.db.backends": {"level": "WARNING"},
+    },
+}

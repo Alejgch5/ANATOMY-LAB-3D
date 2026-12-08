@@ -1,0 +1,22 @@
+"""Rutas de la versión 1 de la API REST (prefijo /api/v1/).
+
+Cada módulo de dominio expone sus propias rutas; aquí solo se componen.
+"""
+
+from django.conf import settings
+from django.urls import include, path
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
+
+from apps.core.views import HealthView
+
+urlpatterns = [
+    path("health/", HealthView.as_view(), name="health"),
+    path("auth/", include("apps.accounts.urls.auth")),
+    path("users/", include("apps.accounts.urls.users")),
+]
+
+if settings.API_DOCS_ENABLED:
+    urlpatterns += [
+        path("schema/", SpectacularAPIView.as_view(), name="schema"),
+        path("docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="docs"),
+    ]

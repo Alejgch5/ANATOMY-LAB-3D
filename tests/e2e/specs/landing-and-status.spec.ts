@@ -14,7 +14,7 @@ test('la portada carga y el estado del sistema consulta el backend real', async 
   for (const label of ['API (Django)', 'Base de datos (PostgreSQL)', 'Caché y colas (Redis)']) {
     await expect(page.getByRole('listitem').filter({ hasText: label })).toContainText('Operativo');
   }
-  await expect(page.getByText('0.1.0', { exact: true })).toBeVisible();
+  await expect(page.getByText('0.2.0', { exact: true })).toBeVisible();
 });
 
 test('el tema y el idioma se aplican y se recuerdan al recargar', async ({ page }) => {

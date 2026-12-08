@@ -3,20 +3,33 @@
 - access token: vida corta; el cliente web lo guarda solo en memoria.
 - refresh token: vida larga; viaja en una cookie httpOnly y se rota en cada uso.
   El token usado pasa a la lista negra, de modo que no puede reutilizarse.
+- Reutilización: si vuelve a presentarse un refresh token auténtico que ya se rotó, se
+  asume un robo y se cierran todas las sesiones del usuario, salvo dentro de un margen
+  breve que cubre renovaciones simultáneas legítimas (ADR 0017).
 """
 
 import contextlib
+import logging
 from dataclasses import dataclass
+from datetime import timedelta
 
+from django.conf import settings
 from django.db import transaction
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from rest_framework import exceptions
-from rest_framework_simplejwt.exceptions import InvalidToken, TokenError
+from rest_framework_simplejwt.exceptions import InvalidToken, TokenBackendError, TokenError
 from rest_framework_simplejwt.settings import api_settings
-from rest_framework_simplejwt.token_blacklist.models import OutstandingToken
+from rest_framework_simplejwt.state import token_backend
+from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken, OutstandingToken
 from rest_framework_simplejwt.tokens import RefreshToken
 
+from apps.core import audit
+from apps.core.models import AuditAction
+
 from .models import User
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -68,8 +81,48 @@ def revoke_refresh_token(raw_refresh: str) -> None:
         RefreshToken(raw_refresh).blacklist()
 
 
+def revoke_all_refresh_tokens(user_id: object) -> int:
+    """Invalida todos los refresh tokens vigentes de un usuario (cierra sus sesiones)."""
+    outstanding = OutstandingToken.objects.filter(
+        user_id=user_id, expires_at__gt=timezone.now(), blacklistedtoken__isnull=True
+    )
+    tokens = [BlacklistedToken(token=token) for token in outstanding]
+    BlacklistedToken.objects.bulk_create(tokens, ignore_conflicts=True)
+    return len(tokens)
+
+
+def _handle_possible_reuse(raw_refresh: str) -> None:
+    """Cierra todas las sesiones si se reutiliza un refresh token auténtico ya rotado."""
+    try:
+        payload = token_backend.decode(raw_refresh, verify=True)
+    except TokenBackendError:
+        return  # Firma no válida o caducado: no prueba nada sobre el usuario.
+    if payload.get(api_settings.TOKEN_TYPE_CLAIM) != "refresh":
+        return
+    blacklisted = BlacklistedToken.objects.filter(
+        token__jti=payload.get(api_settings.JTI_CLAIM)
+    ).first()
+    if blacklisted is None:
+        return
+    leeway = timedelta(seconds=settings.AUTH_REFRESH_REUSE_LEEWAY_SECONDS)
+    if blacklisted.blacklisted_at >= timezone.now() - leeway:
+        return  # Renovación simultánea legítima (p. ej., dos pestañas): solo se rechaza.
+    user_id = payload.get(api_settings.USER_ID_CLAIM)
+    revoked = revoke_all_refresh_tokens(user_id)
+    logger.warning("Reutilización de refresh token: sesiones cerradas para %s.", user_id)
+    audit.record(
+        None,
+        AuditAction.SECURITY,
+        target_type="accounts.user",
+        target_id=str(user_id),
+        target_repr=f"user {user_id}",
+        changes={"event": "refresh_token_reuse", "revoked_sessions": revoked},
+    )
+
+
 def _load_refresh_token(raw_refresh: str) -> RefreshToken:
     try:
         return RefreshToken(raw_refresh)
     except TokenError as exc:
+        _handle_possible_reuse(raw_refresh)
         raise InvalidToken(str(exc)) from exc

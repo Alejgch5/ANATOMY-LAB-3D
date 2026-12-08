@@ -1,0 +1,30 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">{% translate "Home" %}</a>
+  &rsaquo; <a href="{% url 'admin:app_list' app_label=opts.app_label %}">{{ opts.app_config.verbose_name }}</a>
+  &rsaquo; <a href="{% url opts|admin_urlname:'changelist' %}">{{ opts.verbose_name_plural|capfirst }}</a>
+  &rsaquo; <a href="{{ change_url }}">{{ object|truncatewords:"8" }}</a>
+  &rsaquo; {{ item.label }}
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+  <p>{% blocktranslate with action=item.label object=object %}Confirm “{{ action }}” for: {{ object }}{% endblocktranslate %}</p>
+  <form method="post">
+    {% csrf_token %}
+    {% if error %}<p class="errornote">{{ error }}</p>{% endif %}
+    <div class="form-row">
+      <label for="id_note">{% if item.note_label %}{{ item.note_label }}{% else %}{% translate "Note (optional)" %}{% endif %}{% if item.note_required %} *{% endif %}</label>
+      <textarea name="note" id="id_note" rows="4" cols="80"{% if item.note_required %} required{% endif %}></textarea>
+    </div>
+    <div class="submit-row">
+      <input type="submit" value="{{ item.label }}" class="default">
+      <a href="{{ change_url }}" class="closelink">{% translate "Cancel" %}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

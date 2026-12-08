@@ -2,7 +2,7 @@
 # Las dependencias se gestionan en requirements/*.in -> requirements/*.txt.
 [project]
 name = "anatomy-lab-backend"
-version = "0.1.0"
+version = "0.2.0"
 description = "Backend Django de ANATOMY LAB 3D"
 requires-python = ">=3.13"
 

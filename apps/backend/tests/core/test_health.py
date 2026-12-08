@@ -16,7 +16,7 @@ def test_health_reports_ok_with_real_postgres_and_redis(bare_client: APIClient) 
     body = response.json()
     assert body["status"] == "ok"
     assert body["service"] == "anatomy-lab-3d-api"
-    assert body["version"] == "0.1.0"
+    assert body["version"] == "0.2.0"
     assert body["checks"]["database"]["status"] == "ok"
     assert body["checks"]["cache"]["status"] == "ok"
     assert body["checks"]["database"]["latency_ms"] >= 0

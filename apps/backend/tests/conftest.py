@@ -65,6 +65,19 @@ def editor(db: None) -> User:
 
 
 @pytest.fixture
+def reviewer(db: None) -> User:
+    """Segundo editor: el principio de cuatro ojos exige otra persona para revisar."""
+    user = register_user(
+        email="revisora.ficticia@example.com",
+        password=TEST_PASSWORD,
+        first_name="Rosa",
+        last_name="Prueba",
+    )
+    assign_role(user, RoleCode.ANATOMY_EDITOR)
+    return user
+
+
+@pytest.fixture
 def superuser(db: None) -> User:
     return User.objects.create_superuser(
         email="admin.ficticio@example.com",

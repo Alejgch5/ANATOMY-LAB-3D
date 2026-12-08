@@ -34,3 +34,6 @@ if env.bool("DJANGO_USE_X_FORWARDED_PROTO", default=False):
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 API_DOCS_ENABLED = env.bool("API_DOCS_ENABLED", default=False)
+
+# Los datos ficticios nunca se publican en producción.
+ANATOMY_ALLOW_FICTITIOUS_CONTENT = False

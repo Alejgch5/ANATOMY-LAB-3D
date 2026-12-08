@@ -13,6 +13,8 @@ urlpatterns = [
     path("health/", HealthView.as_view(), name="health"),
     path("auth/", include("apps.accounts.urls.auth")),
     path("users/", include("apps.accounts.urls.users")),
+    path("anatomy/", include("apps.anatomy.urls")),
+    path("anatomy/", include("apps.assets.urls")),
 ]
 
 if settings.API_DOCS_ENABLED:

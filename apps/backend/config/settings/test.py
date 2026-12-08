@@ -35,3 +35,5 @@ CELERY_TASK_EAGER_PROPAGATES = True
 CELERY_BROKER_URL = "memory://"
 
 EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
+
+ANATOMY_ALLOW_FICTITIOUS_CONTENT = True

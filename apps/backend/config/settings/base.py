@@ -11,6 +11,7 @@ from datetime import timedelta
 from pathlib import Path
 
 import environ
+from celery.schedules import crontab
 from django.utils.translation import gettext_lazy as _
 
 # apps/backend/
@@ -26,9 +27,9 @@ if _ENV_FILE.is_file():
 
 # --- Identidad del servicio ----------------------------------------------------
 APP_NAME = "ANATOMY LAB 3D"
-APP_VERSION = "0.1.0"
+APP_VERSION = "0.2.0"
 # Versión del contrato OpenAPI de /api/v1/ (independiente de la versión de la app).
-API_CONTRACT_VERSION = "1.0.0"
+API_CONTRACT_VERSION = "1.1.0"
 
 # --- Núcleo --------------------------------------------------------------------
 DEBUG = env.bool("DJANGO_DEBUG", default=False)
@@ -38,12 +39,14 @@ DJANGO_ADMIN_URL = env("DJANGO_ADMIN_URL", default="admin/")
 API_DOCS_ENABLED = env.bool("API_DOCS_ENABLED", default=False)
 
 INSTALLED_APPS = [
-    "django.contrib.admin",
+    # Administración con acceso por roles (config/admin.py).
+    "config.apps.AnatomyLabAdminConfig",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django.contrib.postgres",
     # Terceros
     "rest_framework",
     "rest_framework_simplejwt.token_blacklist",
@@ -53,6 +56,9 @@ INSTALLED_APPS = [
     # Módulos de ANATOMY LAB 3D (monolito modular)
     "apps.core",
     "apps.accounts",
+    "apps.references",
+    "apps.anatomy",
+    "apps.assets",
 ]
 
 MIDDLEWARE = [
@@ -156,6 +162,8 @@ THROTTLE_RATES = {
     "anon": env("THROTTLE_RATE_ANON", default="120/minute"),
     "user": env("THROTTLE_RATE_USER", default="600/minute"),
     "auth": env("THROTTLE_RATE_AUTH", default="10/minute"),
+    # Reportes de errores de contenido enviados por los usuarios.
+    "reports": env("THROTTLE_RATE_REPORTS", default="20/hour"),
 }
 
 REST_FRAMEWORK = {
@@ -204,6 +212,11 @@ SIMPLE_JWT = {
 if env("JWT_SIGNING_KEY", default=""):
     SIMPLE_JWT["SIGNING_KEY"] = env("JWT_SIGNING_KEY")
 
+# Un refresh token ya rotado que vuelve a usarse indica un posible robo: se cierran
+# todas las sesiones del usuario. Dentro de este margen (segundos) se asume una
+# petición simultánea legítima y solo se rechaza (ver ADR 0017).
+AUTH_REFRESH_REUSE_LEEWAY_SECONDS = env.int("AUTH_REFRESH_REUSE_LEEWAY_SECONDS", default=30)
+
 AUTH_REFRESH_COOKIE = {
     "NAME": env("AUTH_REFRESH_COOKIE_NAME", default="alab_refresh"),
     # La cookie solo viaja a los endpoints de autenticación.
@@ -242,10 +255,34 @@ SPECTACULAR_SETTINGS = {
         {"name": "system", "description": "Estado y metadatos del servicio."},
         {"name": "auth", "description": "Registro, inicio de sesión y gestión de tokens."},
         {"name": "users", "description": "Cuenta del usuario autenticado."},
+        {
+            "name": "anatomy",
+            "description": (
+                "Contenido anatómico publicado (lectura pública), activos 3D y reportes de errores."
+            ),
+        },
     ],
     "ENUM_NAME_OVERRIDES": {
         "RoleCodeEnum": "apps.accounts.roles.RoleCode",
         "HealthStatusEnum": "apps.core.health.HEALTH_STATUS_CHOICES",
+        "StructureTypeEnum": "apps.anatomy.choices.StructureType",
+        "AnatomicalLayerEnum": "apps.anatomy.choices.AnatomicalLayer",
+        "NameLanguageEnum": "apps.anatomy.choices.NameLanguage",
+        "NameTypeEnum": "apps.anatomy.choices.NameType",
+        "ExternalIdSystemEnum": "apps.anatomy.choices.ExternalIdSystem",
+        "HierarchyTypeEnum": "apps.anatomy.choices.HierarchyType",
+        "RelationshipCategoryEnum": "apps.anatomy.choices.RelationshipCategory",
+        "RelationshipModalityEnum": "apps.anatomy.choices.RelationshipModality",
+        "RelationDirectionEnum": "apps.anatomy.choices.RelationDirection",
+        "LandmarkTypeEnum": "apps.anatomy.choices.LandmarkType",
+        "DetailKindEnum": "apps.anatomy.choices.DetailKind",
+        "ReportCategoryEnum": "apps.anatomy.choices.ReportCategory",
+        "ReportStatusEnum": "apps.anatomy.choices.ReportStatus",
+        "EntityTypeEnum": "apps.anatomy.choices.EntityType",
+        "AssetTypeEnum": "apps.assets.choices.AssetType",
+        "LevelOfDetailEnum": "apps.assets.choices.LevelOfDetail",
+        "FileFormatEnum": "apps.assets.choices.FileFormat",
+        "LateralityEnum": "apps.assets.choices.Laterality",
     },
 }
 
@@ -258,6 +295,20 @@ CELERY_TASK_TIME_LIMIT = 300
 CELERY_TASK_SOFT_TIME_LIMIT = 240
 CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
 CELERY_TASK_ALWAYS_EAGER = False
+# Tareas periódicas (servicio "beat" de Docker Compose).
+CELERY_BEAT_SCHEDULE = {
+    "accounts.flush-expired-tokens": {
+        "task": "accounts.flush_expired_tokens",
+        "schedule": crontab(hour=3, minute=17),
+    },
+}
+
+# --- Contenido anatómico -------------------------------------------------------------
+# Los datos ficticios (desarrollo y pruebas) solo pueden publicarse si se permite
+# aquí; production.py lo prohíbe siempre.
+ANATOMY_ALLOW_FICTITIOUS_CONTENT = env.bool("ANATOMY_ALLOW_FICTITIOUS_CONTENT", default=False)
+# Origen (CDN o almacenamiento S3 compatible) de los archivos de los activos 3D.
+ANATOMY_ASSETS_BASE_URL = env("ANATOMY_ASSETS_BASE_URL", default="")
 
 # --- Registro de eventos (logging) --------------------------------------------------------
 LOGGING = {

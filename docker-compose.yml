@@ -99,6 +99,20 @@ services:
       retries: 5
       start_period: 20s
 
+  # Tareas periódicas de Celery (p. ej., purga diaria de refresh tokens caducados).
+  beat:
+    <<: *backend-common
+    command:
+      [
+        'celery',
+        '-A',
+        'config',
+        'beat',
+        '--loglevel=INFO',
+        '--schedule',
+        '/tmp/celerybeat-schedule',
+      ]
+
   web:
     build:
       context: .

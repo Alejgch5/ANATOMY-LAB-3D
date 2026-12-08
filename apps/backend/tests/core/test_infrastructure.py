@@ -40,6 +40,18 @@ def test_openapi_schema_is_valid_and_complete(tmp_path: Path) -> None:
         "/api/v1/auth/refresh/",
         "/api/v1/auth/logout/",
         "/api/v1/users/me/",
+        "/api/v1/anatomy/systems/",
+        "/api/v1/anatomy/regions/",
+        "/api/v1/anatomy/disciplines/",
+        "/api/v1/anatomy/relationship-types/",
+        "/api/v1/anatomy/structures/",
+        "/api/v1/anatomy/structures/{id}/",
+        "/api/v1/anatomy/structures/{id}/relations/",
+        "/api/v1/anatomy/structures/{id}/assets/",
+        "/api/v1/anatomy/assets/",
+        "/api/v1/anatomy/assets/{id}/manifest/",
+        "/api/v1/anatomy/variants/",
+        "/api/v1/anatomy/reports/",
     ):
         assert f"{route}:" in schema
 

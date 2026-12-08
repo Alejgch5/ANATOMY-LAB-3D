@@ -12,6 +12,8 @@ Toda respuesta de error bajo /api/ tiene la forma::
 
 from typing import Any
 
+from django.core.exceptions import PermissionDenied as DjangoPermissionDenied
+from django.http import Http404
 from django.utils.translation import gettext_lazy as _
 from rest_framework import exceptions, serializers
 from rest_framework.response import Response
@@ -35,6 +37,12 @@ class ErrorResponseSerializer(serializers.Serializer):
 
 def api_exception_handler(exc: Exception, context: dict[str, Any]) -> Response | None:
     """Convierte las excepciones de DRF al formato uniforme de errores."""
+    # Las excepciones de Django (p. ej., get_object_or_404) se sustituyen por las de DRF
+    # sin su mensaje: el de Django menciona modelos internos y no está traducido.
+    if isinstance(exc, Http404):
+        exc = exceptions.NotFound()
+    elif isinstance(exc, DjangoPermissionDenied):
+        exc = exceptions.PermissionDenied()
     response = exception_handler(exc, context)
     if response is None:
         # Error no controlado: Django lo registra y responde con handler500.

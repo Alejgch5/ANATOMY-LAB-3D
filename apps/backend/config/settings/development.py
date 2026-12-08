@@ -39,3 +39,6 @@ CORS_ALLOWED_ORIGINS = CORS_ALLOWED_ORIGINS or [
 ]
 
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
+# Permite publicar datos ficticios en local (comando seed_fictitious_content).
+ANATOMY_ALLOW_FICTITIOUS_CONTENT = env.bool("ANATOMY_ALLOW_FICTITIOUS_CONTENT", default=True)

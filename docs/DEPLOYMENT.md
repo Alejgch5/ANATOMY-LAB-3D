@@ -1,0 +1,86 @@
+# Despliegue
+
+> **Plan para la Fase 10. No hay ningún despliegue en producción.** Hoy existen los ajustes
+> de producción (`config/settings/production.py`), que las pruebas validan con
+> `manage.py check --deploy`. La imagen Docker de producción todavía no está definida: el
+> Dockerfile del backend solo tiene la etapa de desarrollo.
+
+## Arquitectura objetivo (propuesta)
+
+```mermaid
+flowchart LR
+  U[Usuarios] --> CF[Cloudflare<br/>DNS, TLS, CDN, WAF]
+  CF -- "/" --> WEB[Web estática<br/>build de Vite]
+  CF -- "/api" --> PX[Proxy inverso]
+  PX --> APP[Backend Django<br/>Gunicorn, contenedores]
+  APP --> PG[(PostgreSQL administrado)]
+  APP --> RD[(Redis o Valkey)]
+  WK[Workers y beat de Celery] --> RD
+  WK --> PG
+  CF -- "modelos 3D" --> S3[(Almacenamiento S3 compatible<br/>p. ej., Cloudflare R2)]
+```
+
+- **Mismo origen para la web y la API** (`https://<dominio>/` y `https://<dominio>/api/`):
+  la cookie del refresh token sigue siendo de primera parte con `SameSite=Strict` y no hace
+  falta CORS. Servirlos en dominios distintos exigiría cambiar la política de cookies y se
+  desaconseja.
+- **Entornos:** desarrollo (local), _staging_ (**propuesta**, réplica reducida para
+  validar cada versión) y producción, con secretos y bases de datos separados.
+- **Proveedores candidatos** (sección 20): GitHub, Cloudflare, Cloudflare R2, AWS S3,
+  Vercel y un VPS compatible con Docker. Se elegirán tras evaluar costes, requisitos y
+  disponibilidad; no se contratan servicios de pago durante el desarrollo local.
+
+## Variables de entorno de producción
+
+| Variable                                                                                            | Obligatoria    | Notas                                                                |
+| --------------------------------------------------------------------------------------------------- | -------------- | -------------------------------------------------------------------- |
+| `DJANGO_SETTINGS_MODULE=config.settings.production`                                                 | Sí             | `wsgi.py` y `asgi.py` ya la usan por defecto                         |
+| `DJANGO_SECRET_KEY`                                                                                 | Sí             | 50 caracteres aleatorios o más; se rechazan las claves de desarrollo |
+| `DJANGO_ALLOWED_HOSTS`                                                                              | Sí             | Dominios públicos                                                    |
+| `CSRF_TRUSTED_ORIGINS`                                                                              | Sí             | `https://<dominio>` (administración de Django)                       |
+| `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST`, `POSTGRES_PORT`               | Sí             | Base de datos administrada                                           |
+| `REDIS_URL`, `CELERY_BROKER_URL`                                                                    | Sí             | Bases de datos distintas de Redis o instancias separadas             |
+| `DJANGO_USE_X_FORWARDED_PROTO=true`                                                                 | Según el proxy | Si el proxy termina TLS                                              |
+| `DJANGO_NUM_PROXIES`                                                                                | Recomendable   | Número de proxies de confianza (IP real para los límites)            |
+| `DJANGO_ADMIN_URL`                                                                                  | Recomendable   | Ruta no predecible para la administración                            |
+| `JWT_SIGNING_KEY`                                                                                   | Opcional       | Clave de firma separada de `SECRET_KEY`                              |
+| `DJANGO_SECURE_HSTS_SECONDS`, `DJANGO_SECURE_HSTS_INCLUDE_SUBDOMAINS`, `DJANGO_SECURE_HSTS_PRELOAD` | Opcional       | Por defecto: 1 año, subdominios sí, precarga no                      |
+| `DJANGO_SECURE_SSL_REDIRECT`                                                                        | Opcional       | Por defecto `true`                                                   |
+| `AUTH_REFRESH_COOKIE_DOMAIN`, `AUTH_REFRESH_COOKIE_SAMESITE`                                        | Opcional       | Solo si cambia la topología                                          |
+| `API_DOCS_ENABLED`                                                                                  | Opcional       | Por defecto `false` en producción                                    |
+| `CELERY_RESULT_BACKEND`                                                                             | Opcional       | Solo si alguna tarea necesita resultados                             |
+| `DJANGO_LOG_LEVEL`, `DJANGO_DB_CONN_MAX_AGE`, `THROTTLE_RATE_*`, `JWT_*_LIFETIME_*`                 | Opcional       | Ajustes finos                                                        |
+
+Los secretos se guardan en el gestor del proveedor (o en los secretos de GitHub Actions
+para el despliegue), nunca en el repositorio.
+
+## Trabajo pendiente para la Fase 10
+
+1. Imagen de producción del backend: etapa `production` con usuario sin privilegios,
+   Gunicorn (ya fijado en `requirements/prod.txt`), `collectstatic` y comprobación de salud.
+2. Servir los estáticos de la administración de Django (proxy, CDN o WhiteNoise: decisión
+   pendiente).
+3. Build de la web (`pnpm build`) publicado en el hosting estático con caché inmutable para
+   los recursos con hash.
+4. Celery: workers y `beat` (tareas periódicas como `flushexpiredtokens`).
+5. Pipeline de despliegue en GitHub Actions: pruebas → imágenes → _staging_ → producción,
+   con aprobación manual y vuelta atrás.
+6. Migraciones compatibles hacia atrás (expandir y contraer) para desplegar sin cortes.
+7. Copias de seguridad con recuperación a un instante dado y **restauración probada**.
+8. Monitorización: métricas, registros centralizados, alertas y seguimiento de errores.
+9. Cabeceras de seguridad en la CDN (incluida CSP) y revisión de [SECURITY](SECURITY.md#pendientes).
+10. Revisión legal de licencias antes del lanzamiento ([LICENSING](LICENSING.md)).
+
+## Lista de comprobación antes del lanzamiento
+
+```bash
+DJANGO_SETTINGS_MODULE=config.settings.production python manage.py check --deploy --fail-level WARNING
+python manage.py migrate --plan
+```
+
+- [ ] `check --deploy` sin avisos con las variables reales.
+- [ ] HTTPS forzado y HSTS activo.
+- [ ] `API_DOCS_ENABLED=false` y ruta de administración no predecible.
+- [ ] Copia de seguridad reciente y restauración probada.
+- [ ] Alertas configuradas para `/api/v1/health/` y para los errores.
+- [ ] Atribuciones de licencias visibles en la aplicación.

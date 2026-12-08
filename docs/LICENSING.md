@@ -1,0 +1,100 @@
+# Licencias y procedencia
+
+> Estado: **no se ha incorporado ningún modelo 3D, imagen, texto ni terminología de
+> terceros.** Las fuentes del documento maestro están en evaluación. Este documento no es
+> asesoramiento jurídico: las conclusiones marcadas requieren revisión legal antes de
+> incorporar material o de lanzar planes de pago.
+
+## Licencia del repositorio
+
+`package.json` declara `"license": "UNLICENSED"`: el código es privado y todos los
+derechos están reservados. No hay archivo `LICENSE`. **Decisión pendiente** del responsable
+del proyecto (código propietario o abierto); condiciona si se aceptan contribuciones
+externas y con qué acuerdo.
+
+## Dependencias de software
+
+Revisión del 8 de diciembre de 2026 (`pnpm licenses list` y metadatos de los paquetes de
+Python instalados en el contenedor del backend):
+
+| Ámbito                                                                     | Licencias encontradas                                                               | Observaciones                                                                                                                                                                                            |
+| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Web, producción (14 paquetes)                                              | MIT                                                                                 | React, React Router, TanStack Query, Zustand, openapi-fetch...                                                                                                                                           |
+| JavaScript, todo el espacio de trabajo (271 paquetes con las herramientas) | MIT, Apache-2.0, ISC, BSD-2/3-Clause, BlueOak-1.0.0, MPL-2.0, Python-2.0, CC-BY-4.0 | Lo que no es MIT procede de herramientas de compilación y pruebas, que no se distribuyen. MPL-2.0 (`lightningcss`) y CC-BY-4.0 (datos de `caniuse-lite`) no imponen obligaciones al uso como herramienta |
+| Backend (Python)                                                           | BSD, MIT, Apache-2.0, PSF-2.0, LGPL-3.0                                             | `psycopg` es LGPL-3.0: compatible con su uso como biblioteca sin modificar. Si se distribuyen imágenes Docker a terceros, incluir su aviso de licencia                                                   |
+| PostgreSQL                                                                 | PostgreSQL License (permisiva)                                                      |                                                                                                                                                                                                          |
+| Redis 7.4 (imagen `redis:7-alpine`)                                        | RSALv2 / SSPLv1 (no OSI)                                                            | Permite el uso interno como caché y cola. **Revisión legal** antes de producción; alternativas: Redis administrado o Valkey (BSD), compatibles con el protocolo                                          |
+
+**Propuesta (Fase 10):** comprobación automática de licencias en la CI con una lista de
+licencias permitidas.
+
+## Fuentes de contenido evaluadas
+
+Fuentes que el documento maestro pide evaluar (sección 14). Ninguna está incorporada. El
+detalle y su estado están en el [registro de procedencia](licensing/PROVENANCE_REGISTER.md).
+
+| Fuente                                                                         | Uso posible                            | Licencia (revisión preliminar)                                                                                | Riesgos y verificaciones pendientes                                                                                                         |
+| ------------------------------------------------------------------------------ | -------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy)              | Modelos 3D                             | CC BY-SA 4.0 en su mayor parte, con partes bajo condiciones distintas, incluidas no comerciales (NC)          | Verificar archivo por archivo; excluir todo lo NC si habrá planes de pago; obligación de compartir igual (SA)                               |
+| [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html) | Modelos 3D (con identificadores FMA)   | CC BY-SA 2.1 Japón, según su [página de licencia](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) | **No verificado de primera mano**: confirmar texto, versión y atribución exigida; SA                                                        |
+| Terminologia Anatomica (TA2, FIPAT)                                            | Terminología latina e inglesa, códigos | Por confirmar                                                                                                 | Confirmar condiciones de reutilización de términos y códigos. Las traducciones al español tienen derechos propios: no copiarlas sin permiso |
+| [OpenStax](https://openstax.org/) (Anatomy and Physiology)                     | Textos e imágenes de apoyo             | CC BY 4.0 (libros)                                                                                            | Algunas figuras son de terceros con otras licencias: revisar el crédito de cada una; atribución obligatoria                                 |
+| [PubMed](https://pubmed.ncbi.nlm.nih.gov/)                                     | Localizar y citar bibliografía         | No es una licencia de contenido                                                                               | Solo para referencias: los resúmenes y artículos conservan los derechos de sus editoriales                                                  |
+
+## Reglas para incorporar material
+
+Antes de incorporar cualquier modelo, imagen o texto de terceros (sección 14):
+
+1. Identificar al autor.
+2. Identificar la fuente.
+3. Revisar la licencia (texto y versión exactos).
+4. Identificar las restricciones.
+5. Registrar la atribución exigida.
+6. Registrar las modificaciones que haremos.
+7. Determinar si permite uso comercial.
+8. Determinar si exige compartir las adaptaciones (SA).
+9. Registrar la versión o fecha del material.
+10. Aprobar la incorporación (responsable del proyecto y, si procede, revisión legal).
+
+Además:
+
+- No se asume que un modelo gratuito permite uso comercial.
+- No se incorporan modelos de plataformas comerciales sin autorización escrita.
+- Sin entrada **aprobada** en el registro de procedencia, el material no entra en el
+  repositorio, en el almacenamiento ni en la base de datos.
+- Los archivos fuente pesados (`assets/anatomy/**/source/`) no se guardan en git: se
+  conservan en el almacenamiento del proyecto junto con su licencia y su registro.
+
+## Compartir igual (SA) y modelo de negocio
+
+Si se adoptan modelos CC BY-SA (BodyParts3D o Z-Anatomy):
+
+- Las adaptaciones (modelos limpiados, segmentados u optimizados) deben publicarse con la
+  misma licencia o una compatible.
+- La licencia **prohíbe aplicar medidas tecnológicas** (p. ej., cifrado o DRM) que impidan
+  ejercer los derechos que concede. Afecta al contenido PLUS y a las descargas sin conexión
+  (Fase 7) si incluyen esos modelos.
+- Cobrar por un servicio no está prohibido por sí mismo, pero el diseño del plan PLUS debe
+  revisarse legalmente antes de la Fase 9.
+- La atribución debe mostrarse en la aplicación: créditos generales y atribución de cada
+  modelo en el visor (generada desde el registro).
+
+Esto es coherente con un principio del documento maestro: el contenido anatómico
+fundamental no se bloquea tras una suscripción.
+
+## Contenido propio y generado por IA
+
+- **Decisión pendiente:** licencia de los textos y fichas propios (propietaria o abierta).
+  Un texto adaptado de una fuente SA hereda su licencia.
+- El contenido generado o asistido por IA no es una fuente anatómica: pasa el flujo
+  editorial completo con revisión humana. Las condiciones del proveedor de IA del tutor se
+  revisarán al elegirlo.
+- Iconos: propios (`apps/web/src/components/icons.tsx`). Tipografía: fuentes del sistema
+  (no se distribuyen).
+
+## Registro central de procedencia
+
+- Fase 1: [docs/licensing/PROVENANCE_REGISTER.md](licensing/PROVENANCE_REGISTER.md).
+- Fase 2 (**propuesta**): el registro pasa a la base de datos (campos de licencia y
+  procedencia en `anatomical_assets` y `bibliographic_sources`) y el documento se genera
+  desde ella.

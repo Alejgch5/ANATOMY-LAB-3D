@@ -1,0 +1,256 @@
+# Entorno de desarrollo local (Windows 11)
+
+Guía para preparar un equipo Windows 11 y ejecutar ANATOMY LAB 3D en local. También sirve
+para Linux, macOS y WSL con los comandos equivalentes indicados.
+
+> **Estado de verificación.** El stack completo (Docker Compose, pruebas y E2E) se ha
+> verificado en Linux. Los pasos propios de Windows (instalación con `winget`, el script
+> `verify-environment.ps1` y Docker Desktop sobre WSL2) aún no se han ejecutado en un equipo
+> Windows; ver el [informe de la Fase 1](../reports/PHASE_1_REPORT.md#limitaciones-de-la-verificación).
+
+## Índice
+
+1. [Requisitos del equipo](#1-requisitos-del-equipo)
+2. [Instalar las herramientas](#2-instalar-las-herramientas)
+3. [Configurar Windows y Git](#3-configurar-windows-y-git)
+4. [Obtener el código y verificar el entorno](#4-obtener-el-código-y-verificar-el-entorno)
+5. [Modo A: todo en Docker (recomendado)](#5-modo-a-todo-en-docker-recomendado)
+6. [Modo B: híbrido (servicios en Docker, código nativo)](#6-modo-b-híbrido-servicios-en-docker-código-nativo)
+7. [Comandos habituales](#7-comandos-habituales)
+8. [Direcciones y servicios](#8-direcciones-y-servicios)
+9. [Solución de problemas](#9-solución-de-problemas)
+
+## 1. Requisitos del equipo
+
+| Recurso        | Mínimo                    | Recomendado               |
+| -------------- | ------------------------- | ------------------------- |
+| Sistema        | Windows 11 22H2 (64 bits) | Windows 11 al día         |
+| Virtualización | Activada en la BIOS/UEFI  | —                         |
+| Memoria RAM    | 8 GB                      | 16 GB (Docker usa 4-6 GB) |
+| Disco libre    | 20 GB                     | 40 GB en SSD              |
+| Puertos libres | 5432, 6379, 8000 y 5173   | —                         |
+
+## 2. Instalar las herramientas
+
+Abre **PowerShell** (no hace falta que sea como administrador salvo donde se indica) e
+instala con `winget`:
+
+```powershell
+winget install --id Git.Git -e
+winget install --id Schniz.fnm -e
+winget install --id Python.Python.3.13 -e
+winget install --id Docker.DockerDesktop -e
+winget install --id Microsoft.VisualStudioCode -e
+```
+
+Opcional, solo para regenerar las dependencias fijadas de Python
+([CONTRIBUTING](../CONTRIBUTING.md#dependencias-de-python)):
+
+```powershell
+winget install --id astral-sh.uv -e
+```
+
+Cierra y vuelve a abrir PowerShell para que se apliquen los cambios del `PATH`.
+
+### Node.js 24 con fnm
+
+El proyecto usa **Node.js 24 LTS** (archivo `.nvmrc`) y **pnpm 10** instalado por
+**Corepack**. No instales Node con `winget install OpenJS.NodeJS.LTS`: ese paquete instala
+la LTS más reciente (Node 26 en diciembre de 2026), que ya no incluye Corepack (ver
+[ADR 0001](../decisions/0001-monorepo-pnpm-node-24.md)). `fnm` instala la versión del
+proyecto sin permisos de administrador:
+
+```powershell
+# Activa fnm en cada sesión de PowerShell (añade la línea a tu perfil).
+if (-not (Test-Path $PROFILE)) { New-Item -ItemType File -Path $PROFILE -Force | Out-Null }
+Add-Content -Path $PROFILE -Value 'fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression'
+. $PROFILE
+
+fnm install 24
+fnm default 24
+node --version          # v24.x
+corepack enable         # crea el comando pnpm
+pnpm --version          # 10.x (Corepack descarga la versión fijada en package.json)
+```
+
+### Docker Desktop con WSL2
+
+1. Instala WSL2 (PowerShell **como administrador**) y reinicia:
+
+   ```powershell
+   wsl --install
+   ```
+
+2. Abre Docker Desktop y comprueba en _Settings → General_ que está activado
+   _Use the WSL 2 based engine_.
+3. Comprueba que funciona:
+
+   ```powershell
+   docker version
+   docker compose version
+   ```
+
+### Visual Studio Code
+
+Al abrir la carpeta del repositorio, VS Code propone las extensiones recomendadas
+(`.vscode/extensions.json`): ESLint, Prettier, Tailwind CSS, Vitest, Playwright, Python,
+Pylance, Ruff, Docker, WSL y EditorConfig. Acepta la instalación.
+
+## 3. Configurar Windows y Git
+
+```powershell
+# Permite ejecutar scripts locales (entorno virtual de Python, fnm y pnpm).
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+
+# Rutas de más de 260 caracteres (node_modules profundos). Requiere administrador.
+New-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem' `
+  -Name LongPathsEnabled -Value 1 -PropertyType DWORD -Force
+
+# Git: rutas largas e identidad.
+git config --global core.longpaths true
+git config --global user.name "Nombre Apellido"
+git config --global user.email "correo@ejemplo.com"
+```
+
+Los finales de línea se controlan con `.gitattributes` (LF en todo el repositorio, CRLF
+solo en `.ps1`, `.bat` y `.cmd`). No hace falta cambiar `core.autocrlf`.
+
+## 4. Obtener el código y verificar el entorno
+
+```powershell
+cd $HOME\source          # o la carpeta que prefieras
+git clone https://github.com/Alejgch5/ANATOMY-LAB-3D.git
+cd ANATOMY-LAB-3D
+Copy-Item .env.example .env
+powershell -ExecutionPolicy Bypass -File .\scripts\verify-environment.ps1
+```
+
+El script **solo lee** información: no instala ni cambia nada. Muestra `OK`, `AVISO` o
+`ERROR` para cada requisito (versión de Windows, RAM, disco, rutas largas, directiva de
+ejecución, Git y su configuración, Node, pnpm, Python, uv, Docker, Compose, motor WSL2,
+WSL, puertos, VS Code y `.env`) y explica cómo
+corregir cada problema. Termina con código 1 si hay algún `ERROR`.
+
+En Linux, macOS o WSL: `bash scripts/verify-environment.sh`.
+
+> **Dónde guardar el repositorio.** En una carpeta de Windows (p. ej., `C:\Users\...`) todo
+> funciona, pero Docker no recibe los eventos de cambio de archivos de NTFS: activa
+> `VITE_USE_POLLING=true` en `.env` para que la web se recargue sola. Para un rendimiento
+> mejor, clona el repositorio dentro de WSL (`\\wsl$\Ubuntu\home\...`) y ábrelo con la
+> extensión WSL de VS Code; en ese caso no hace falta el sondeo.
+
+## 5. Modo A: todo en Docker (recomendado)
+
+Levanta PostgreSQL 17, Redis 7, la API Django, el worker de Celery y la web (Vite):
+
+```powershell
+docker compose up --build -d --wait
+```
+
+- `--wait` espera a que todos los servicios estén sanos. El primer arranque tarda más: la
+  web instala sus dependencias dentro del contenedor.
+- Las migraciones se aplican solas al arrancar el backend.
+- El código se monta como volumen: los cambios se ven sin reconstruir (Django se recarga
+  solo; el worker de Celery necesita `docker compose restart worker`).
+
+Crea un administrador (pide correo, nombre, apellidos y contraseña; recibe el rol
+`SYSTEM_ADMIN`):
+
+```powershell
+docker compose exec backend python manage.py createsuperuser
+```
+
+Abre <http://localhost:5173>. Para detener el entorno:
+
+```powershell
+docker compose down
+```
+
+`docker compose down -v` borra además los volúmenes, **incluida la base de datos local**.
+
+## 6. Modo B: híbrido (servicios en Docker, código nativo)
+
+Útil para depurar con VS Code. PostgreSQL y Redis siguen en Docker; Django, Celery y Vite
+se ejecutan en Windows y leen el mismo `.env` (con `localhost`).
+
+```powershell
+# 1) Servicios
+docker compose up -d --wait db redis
+
+# 2) Backend (terminal 1)
+cd apps\backend
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements\dev.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+```powershell
+# 3) Worker de Celery (terminal 2). En Windows se usa el pool "solo".
+cd apps\backend
+.\.venv\Scripts\Activate.ps1
+celery -A config worker --loglevel=INFO --pool=solo
+```
+
+```powershell
+# 4) Web (terminal 3, desde la raíz del repositorio)
+pnpm install
+pnpm dev:web
+```
+
+El servidor de Vite reenvía `/api` a `API_PROXY_TARGET` (por defecto
+`http://localhost:8000`), así que el navegador siempre habla con `http://localhost:5173`.
+
+## 7. Comandos habituales
+
+| Tarea                                 | Comando                                                                  |
+| ------------------------------------- | ------------------------------------------------------------------------ |
+| Comprobación completa del frontend    | `pnpm verify` (formato, lint, tipos, pruebas y build)                    |
+| Pruebas de la web                     | `pnpm --filter @anatomy-lab/web test`                                    |
+| Cobertura de la web                   | `pnpm --filter @anatomy-lab/web test:coverage`                           |
+| Pruebas del backend (Docker)          | `docker compose exec backend pytest`                                     |
+| Pruebas del backend (nativo)          | `cd apps\backend; pytest` (con `db` y `redis` en marcha)                 |
+| Lint del backend                      | `ruff check .` y `ruff format --check .` en `apps/backend`               |
+| Comprobaciones de Django              | `python manage.py check --fail-level WARNING`                            |
+| Migraciones pendientes                | `python manage.py makemigrations --check --dry-run`                      |
+| Regenerar el contrato OpenAPI y tipos | Ver [API_SPECIFICATION](../API_SPECIFICATION.md#regenerar-el-contrato)   |
+| Pruebas E2E (con el stack levantado)  | `pnpm --filter @anatomy-lab/e2e browsers:install` (una vez) y `pnpm e2e` |
+| Registros de un servicio              | `docker compose logs -f backend` (o `web`, `worker`, `db`, `redis`)      |
+| Consola de Django                     | `docker compose exec backend python manage.py shell`                     |
+| Consola de PostgreSQL                 | `docker compose exec db psql -U anatomy_lab -d anatomy_lab`              |
+| Comprobar Celery                      | `docker compose exec worker celery -A config inspect ping`               |
+
+## 8. Direcciones y servicios
+
+| Servicio           | Dirección                              | Notas                                          |
+| ------------------ | -------------------------------------- | ---------------------------------------------- |
+| Web                | <http://localhost:5173>                | React + Vite con recarga en caliente           |
+| Estado del sistema | <http://localhost:5173/status>         | Consulta `/api/v1/health/`                     |
+| API                | <http://localhost:8000/api/v1/>        | También accesible a través de la web (`/api`)  |
+| Documentación API  | <http://localhost:8000/api/v1/docs/>   | Swagger UI (solo con `API_DOCS_ENABLED=true`)  |
+| Esquema OpenAPI    | <http://localhost:8000/api/v1/schema/> | Ídem                                           |
+| Administración     | <http://localhost:8000/admin/>         | Ruta configurable con `DJANGO_ADMIN_URL`       |
+| PostgreSQL         | `localhost:5432`                       | Usuario y base `anatomy_lab` (solo desarrollo) |
+| Redis              | `localhost:6379`                       | DB 0 caché, DB 1 Celery, DB 15 pruebas         |
+
+Los puertos publicados se cambian en `.env` (`POSTGRES_HOST_PORT`, `REDIS_HOST_PORT`,
+`BACKEND_HOST_PORT`, `WEB_HOST_PORT`).
+
+## 9. Solución de problemas
+
+| Síntoma                                                      | Causa probable                                           | Solución                                                                                                                                                          |
+| ------------------------------------------------------------ | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `port is already allocated` al levantar Docker               | PostgreSQL, Redis u otro servicio local ya usa el puerto | Busca el proceso con `Get-NetTCPConnection -LocalPort 5432 -State Listen` y detenlo, o cambia `POSTGRES_HOST_PORT` (y `POSTGRES_PORT` en modo híbrido) en `.env`. |
+| `la ejecución de scripts está deshabilitada en este sistema` | Directiva de ejecución restrictiva                       | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`                                                                                                             |
+| La web no se recarga al guardar (Docker)                     | NTFS no propaga eventos de archivos a los contenedores   | `VITE_USE_POLLING=true` en `.env` y `docker compose up -d web`                                                                                                    |
+| El worker de Celery se cuelga en Windows                     | El pool por defecto (prefork) no funciona en Windows     | Arráncalo con `--pool=solo` (modo híbrido)                                                                                                                        |
+| `/bin/sh^M: bad interpreter`                                 | Archivos con CRLF dentro de un contenedor                | `.gitattributes` fuerza LF; si el clon es anterior: `git add --renormalize .` o vuelve a clonar                                                                   |
+| `Filename too long` al clonar o instalar                     | Rutas de más de 260 caracteres                           | Activa `LongPathsEnabled` y `git config --global core.longpaths true`                                                                                             |
+| `python` abre Microsoft Store                                | Alias de ejecución de aplicaciones                       | Usa `py -3.13` o desactiva los alias en _Configuración → Aplicaciones → Configuración avanzada de aplicaciones → Alias de ejecución de aplicaciones_              |
+| `error during connect ... dockerDesktopLinuxEngine`          | Docker Desktop no está en marcha                         | Abre Docker Desktop y espera a que indique _Engine running_                                                                                                       |
+| `corepack: command not found`                                | Node 25 o superior (sin Corepack)                        | Usa Node 24 con fnm (sección 2)                                                                                                                                   |
+| `corepack enable` falla con `EPERM`                          | Node instalado en `Program Files`                        | Usa fnm (sin administrador) o abre PowerShell como administrador una vez                                                                                          |
+| `web` no llega a _healthy_ en el primer arranque             | La instalación de dependencias tarda                     | Mira `docker compose logs -f web` y repite `docker compose up -d --wait`                                                                                          |
+| `could not connect to server` en modo híbrido                | `db` no está en marcha o el puerto no coincide           | `docker compose up -d --wait db redis` y revisa `POSTGRES_PORT` en `.env`                                                                                         |

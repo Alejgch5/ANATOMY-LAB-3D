@@ -1,0 +1,122 @@
+# Sistema de diseño
+
+> Estado: base de la Fase 1 en `apps/web`. Se extraerá a `packages/design-system` cuando la
+> aplicación móvil lo necesite (Fase 7).
+
+## Dirección de diseño
+
+Del documento maestro (sección 3): interfaz moderna, profesional y limpia que transmita
+precisión científica y claridad académica. **El modelo anatómico es el protagonista.**
+
+- **Modo oscuro** como opción destacada (es el predeterminado) y modo claro.
+- Fondo oscuro en el visor anatómico en ambos temas (Fase 3).
+- Paneles laterales organizados, navegación intuitiva, iconografía coherente, tipografía
+  legible, animaciones discretas y diseño adaptable a escritorio, tablet y móvil.
+- Sin recargar la interfaz ni restar espacio al visor con paneles grandes.
+
+## Implementación
+
+| Pieza        | Ubicación                                           | Detalle                                                                          |
+| ------------ | --------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Tokens       | `apps/web/src/styles/index.css`                     | Variables CSS por tema expuestas a Tailwind CSS 4 (`bg-surface`, `text-fg`...)   |
+| Tema         | Clase `.dark` en `<html>`                           | Un script en `index.html` aplica el tema guardado antes de pintar (sin parpadeo) |
+| Preferencias | `stores/preferencesStore.ts`                        | Tema e idioma persistidos en `localStorage` (`alab-preferences`)                 |
+| Textos       | `i18n/messages/{es,en}.ts`                          | Ningún texto de interfaz escrito en los componentes                              |
+| Iconos       | `components/icons.tsx`                              | SVG propios: cuadrícula de 24 px, trazo de 2 px, `currentColor`, `aria-hidden`   |
+| Tipografía   | Pila del sistema (`system-ui`, Segoe UI, Roboto...) | Sin descargas externas: rápida y válida sin conexión                             |
+
+Regla: los componentes usan **solo tokens semánticos**, nunca colores literales.
+
+## Tokens de color
+
+| Token            | Claro     | Oscuro    | Uso                                            |
+| ---------------- | --------- | --------- | ---------------------------------------------- |
+| `surface`        | `#ffffff` | `#0b1220` | Fondo de página                                |
+| `surface-muted`  | `#f3f6fa` | `#0f182a` | Secciones y estados _hover_                    |
+| `surface-raised` | `#ffffff` | `#131e33` | Tarjetas, campos y paneles                     |
+| `border`         | `#d8e1ec` | `#243252` | Bordes **decorativos** (tarjetas, separadores) |
+| `border-strong`  | `#7b8aa0` | `#64748b` | Bordes de **controles** de formulario          |
+| `fg`             | `#0f172a` | `#e6edf7` | Texto principal                                |
+| `fg-muted`       | `#475569` | `#9fb0c8` | Texto secundario                               |
+| `brand`          | `#0f766e` | `#2dd4bf` | Acción principal, enlaces, marca               |
+| `brand-strong`   | `#115e59` | `#5eead4` | _Hover_ de la acción principal                 |
+| `brand-fg`       | `#ffffff` | `#042f2e` | Texto sobre `brand`                            |
+| `accent`         | `#be123c` | `#fb7185` | Acento de marca (logotipo)                     |
+| `success`        | `#166534` | `#4ade80` | Estado correcto                                |
+| `danger`         | `#b91c1c` | `#f87171` | Errores                                        |
+| `warning`        | `#b45309` | `#fbbf24` | Advertencias                                   |
+| `ring`           | `#0d9488` | `#5eead4` | Anillo de foco                                 |
+
+## Contraste (WCAG 2.x, nivel AA)
+
+Mínimo medido de cada token sobre las tres superficies. Lo comprueba automáticamente
+`apps/web/src/styles/contrast.test.ts` (70 pares); la prueba falla si algún par baja del
+mínimo y lo nombra.
+
+| Tipo     | Par                                          | Claro   | Oscuro  | Mínimo exigido |
+| -------- | -------------------------------------------- | ------- | ------- | -------------- |
+| Texto    | `fg`                                         | 16.47:1 | 14.13:1 | 4.5:1          |
+| Texto    | `fg-muted`                                   | 6.99:1  | 7.55:1  | 4.5:1          |
+| Texto    | `brand`                                      | 5.05:1  | 8.94:1  | 4.5:1          |
+| Texto    | `danger`                                     | 5.97:1  | 6.02:1  | 4.5:1          |
+| Texto    | `success`                                    | 6.58:1  | 9.56:1  | 4.5:1          |
+| Texto    | `warning`                                    | 4.63:1  | 9.97:1  | 4.5:1          |
+| Texto    | `accent`                                     | 5.80:1  | 6.19:1  | 4.5:1          |
+| Texto    | `brand-fg` sobre `brand`                     | 5.47:1  | 7.77:1  | 4.5:1          |
+| Texto    | `brand-fg` sobre `brand-strong`              | 7.58:1  | 9.78:1  | 4.5:1          |
+| Texto    | `danger` sobre su fondo al 10 % (avisos)     | 5.05:1  | 5.29:1  | 4.5:1          |
+| Texto    | `success` sobre su fondo al 10 % (insignias) | 5.69:1  | 7.82:1  | 4.5:1          |
+| No texto | `ring` (foco)                                | 3.45:1  | 11.26:1 | 3:1            |
+| No texto | `border-strong` (controles)                  | 3.24:1  | 3.50:1  | 3:1            |
+
+`border` no se mide: es decorativo y no identifica ningún control (WCAG 1.4.11 no aplica).
+
+## Componentes
+
+| Componente         | Archivo                                                         | Notas de uso y accesibilidad                                                       |
+| ------------------ | --------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Botón              | `components/ui/buttonStyles.ts`, `Button.tsx`                   | Variantes `primary`, `secondary` y `ghost`; `buttonClasses()` también para enlaces |
+| Campo de texto     | `components/ui/TextField.tsx`                                   | Etiqueta asociada; ayuda y error enlazados con `aria-describedby`; `aria-invalid`  |
+| Aviso              | `components/ui/Alert.tsx`                                       | Tonos `error` (`role="alert"`), `info` y `success` (`role="status"`)               |
+| Indicador de carga | `components/ui/Spinner.tsx`                                     | `role="status"` con texto                                                          |
+| Estado del sistema | `features/system-status/StatusBadge.tsx`, `StatusIndicator.tsx` | Color y texto (nunca solo color)                                                   |
+| Tema e idioma      | `components/ThemeToggle.tsx`, `LanguageSwitcher.tsx`            | Etiquetas accesibles; el idioma actualiza `<html lang>`                            |
+| Estructura         | `layouts/MainLayout.tsx`                                        | Enlace «Saltar al contenido», cabecera adaptable y pie                             |
+| Tarjeta de acceso  | `features/authentication/AuthCard.tsx`                          | Contenedor de registro e inicio de sesión                                          |
+
+## Accesibilidad
+
+- Contraste AA verificado por prueba automática (sección anterior).
+- Foco visible en todos los elementos interactivos (`:focus-visible` con `ring`).
+- Todos los campos tienen etiqueta; los errores se anuncian y se asocian al campo.
+- Con `prefers-reduced-motion` se anulan animaciones y transiciones.
+- Enlace para saltar al contenido y `lang` del documento sincronizado con el idioma.
+- Pendiente: auditoría automática (p. ej., axe en las pruebas E2E) y revisión con lector de
+  pantalla antes de la Fase 4 ([TESTING](TESTING.md)).
+
+## Pantallas
+
+Pantallas principales de la sección 15 del documento maestro:
+
+| Pantalla                                                                    | Estado                                                                      |
+| --------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Landing page, registro, inicio de sesión                                    | Hechas (Fase 1)                                                             |
+| Dashboard                                                                   | Versión inicial: datos de la cuenta y aviso de próximas fases               |
+| Estado del sistema                                                          | Hecha (ampliación de la Fase 1, sin contenido anatómico)                    |
+| Atlas 3D, exploradores por sistemas y regiones, ficha anatómica, relaciones | Fases 3-4                                                                   |
+| Disección, biblioteca, neuroanatomía                                        | Fase 5 (neuroanatomía: **propuesta**)                                       |
+| Radiología, anatomía clínica, evaluaciones, Spotter, resultados             | Fase 6 (radiología: **propuesta**)                                          |
+| Perfil, seguimiento                                                         | Fases 5-6                                                                   |
+| Cursos, panel docente, administración                                       | Fase 8                                                                      |
+| Suscripciones                                                               | Fase 9                                                                      |
+| Configuración                                                               | Tema e idioma ya disponibles en la cabecera; pantalla completa en la Fase 5 |
+
+## Distribución prevista del visor
+
+Según la sección 15 del documento maestro: **barra superior** (logo, buscador, región
+actual, perfil); **panel izquierdo** (sistemas, regiones, árbol anatómico, capas); **zona
+central** (modelo 3D, controles, cámara, herramientas de disección); **panel derecho**
+(nombre, descripción, origen, inserción, inervación, irrigación, función, relaciones,
+bibliografía, aplicación clínica); **panel inferior** (navegación, vistas, herramientas
+rápidas). Los paneles serán plegables para no restar espacio al modelo; en móvil, hojas
+deslizantes.

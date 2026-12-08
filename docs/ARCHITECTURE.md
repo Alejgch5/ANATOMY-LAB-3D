@@ -1,0 +1,212 @@
+# Arquitectura
+
+> Estado: Fase 1 implementada. Las piezas de fases posteriores aparecen marcadas como
+> **previstas** o **propuesta**. Las decisiones están registradas en [decisions/](decisions/README.md).
+
+## Visión general
+
+```mermaid
+flowchart LR
+  subgraph Clientes
+    W[Web<br/>React + Vite]
+    M[Móvil<br/>React Native + Expo<br/><i>Fase 7</i>]
+  end
+  subgraph Backend[Backend: monolito modular Django + DRF]
+    API[API REST /api/v1/<br/>JWT, permisos por rol,<br/>OpenAPI]
+    WK[Worker Celery]
+  end
+  PG[(PostgreSQL 17)]
+  RD[(Redis 7<br/>caché, límites, broker)]
+  S3[(Almacenamiento S3 compatible<br/>+ CDN<br/><i>Fases 2-3 y 10</i>)]
+
+  W -- "/api (mismo origen)" --> API
+  M -. "/api" .-> API
+  API --> PG
+  API --> RD
+  WK --> RD
+  WK --> PG
+  W -. "modelos GLB" .-> S3
+```
+
+- **Monolito modular** (sin microservicios): un único despliegue de Django dividido en
+  aplicaciones con una responsabilidad cada una. Las aplicaciones solo se comunican a
+  través de sus servicios públicos, no de los modelos internos de otra aplicación.
+- **Frontends independientes:** la web y la app móvil consumen la misma API.
+- **Contrato explícito:** el backend exporta el esquema OpenAPI y los clientes generan sus
+  tipos a partir de él ([ADR 0006](decisions/0006-contrato-openapi-cliente-generado.md)).
+- **Mismo origen en la web:** el navegador habla siempre con el origen de la web; en
+  desarrollo, Vite reenvía `/api` a Django, y en producción lo hará el proxy inverso o la
+  CDN. Así la cookie del refresh token es de primera parte y no hace falta CORS.
+
+## Backend (`apps/backend`)
+
+| Capa               | Ubicación                                               | Responsabilidad                                                      |
+| ------------------ | ------------------------------------------------------- | -------------------------------------------------------------------- |
+| Configuración      | `config/settings/{base,development,test,production}.py` | Ajustes por entorno; todo lo variable llega por variables de entorno |
+| Rutas              | `config/urls.py`, `config/api_v1.py`                    | Composición de las rutas de cada módulo bajo `/api/v1/`              |
+| Módulos de dominio | `apps/<módulo>/`                                        | Modelos, servicios (casos de uso), serializadores, vistas, permisos  |
+| Tareas asíncronas  | `config/celery.py`, `apps/*/tasks.py`                   | Celery con Redis como broker                                         |
+| Traducciones       | `locale/es/`                                            | Mensajes de la API en español (inglés como idioma fuente)            |
+| Pruebas            | `tests/`                                                | pytest con PostgreSQL y Redis reales                                 |
+
+Reglas de diseño de cada módulo:
+
+- **Las vistas no contienen lógica de negocio:** validan la entrada (serializadores),
+  llaman a un servicio (`services.py`) y serializan la salida.
+- **Seguro por defecto:** la clase de permiso por defecto es `IsAuthenticated`; cada vista
+  pública lo declara explícitamente. Los permisos por rol están en
+  `apps/accounts/permissions.py` (`require_roles(...)`).
+- **Errores uniformes** `{code, detail, errors?}` ([ADR 0009](decisions/0009-formato-uniforme-de-errores.md)).
+- **Idioma de la respuesta** según `Accept-Language` (español por defecto).
+
+### Módulos
+
+| Módulo          | Estado                      | Contenido                                                                             |
+| --------------- | --------------------------- | ------------------------------------------------------------------------------------- |
+| `core`          | Fase 1                      | Estado del servicio (`/health/`), formato de errores, paginación, tarea `core.ping`   |
+| `accounts`      | Fase 1                      | Usuarios (correo como identificador, UUID), roles, autenticación JWT con cookie       |
+| `anatomy`       | Prevista (2)                | Sistemas, regiones, estructuras, nombres, jerarquías, relaciones, detalles, variantes |
+| `references`    | Prevista (2)                | Fuentes bibliográficas y citas                                                        |
+| `assets`        | Prevista (2-3)              | Activos 3D, manifiestos y mapeo activo ↔ estructura                                   |
+| `learning`      | Prevista (5)                | Biblioteca, lecciones, recursos, recorridos guiados                                   |
+| `progress`      | Prevista (5-6)              | Progreso, dominio de estructuras, estadísticas                                        |
+| `assessments`   | Prevista (6)                | Cuestionarios, preguntas, Spotter, intentos y respuestas                              |
+| `clinical`      | Prevista (6)                | Casos y preguntas clínicas                                                            |
+| `institutions`  | Prevista (8)                | Instituciones, membresías, cursos, grupos                                             |
+| `notifications` | Prevista (**propuesta**: 8) | Notificaciones                                                                        |
+| `subscriptions` | Prevista (9)                | Planes, suscripciones, pagos mediante proveedor externo                               |
+
+## Web (`apps/web`)
+
+| Carpeta                                | Contenido                                                                                         |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `src/app`                              | Rutas (React Router), proveedores, página de error y 404                                          |
+| `src/features/<funcionalidad>`         | Pantallas, hooks y llamadas a la API de cada funcionalidad                                        |
+| `src/components`                       | Componentes compartidos (`ui/` para los básicos: botón, campo, aviso...)                          |
+| `src/layouts`                          | Estructura común (cabecera, navegación, pie)                                                      |
+| `src/services`                         | Cliente HTTP, sesión y TanStack Query                                                             |
+| `src/stores`                           | Estado global con Zustand (sesión en memoria, preferencias persistidas)                           |
+| `src/i18n`                             | Textos en español e inglés con tipado completo ([ADR 0007](decisions/0007-i18n-tipado-minimo.md)) |
+| `src/hooks`, `src/utils`, `src/styles` | Utilidades, validaciones, tokens de diseño                                                        |
+| `src/test`                             | Utilidades de prueba (simulación de la API, renderizado con rutas)                                |
+
+Funcionalidades actuales: `landing`, `authentication`, `dashboard` y `system-status`.
+Las previstas en el documento maestro (`anatomy`, `viewer`, `dissection`, `library`,
+`learning`, `assessments`, `clinical`, `radiology`) se crearán en su fase.
+
+**Estado:** TanStack Query para datos del servidor; Zustand solo para estado de cliente
+(sesión y preferencias). El access token vive únicamente en memoria.
+
+### Flujo de sesión
+
+```mermaid
+sequenceDiagram
+  participant N as Navegador (web)
+  participant A as API Django
+  N->>A: POST /api/v1/auth/login/ (X-Requested-With)
+  A-->>N: 200 {access, access_expires_in, user} + Set-Cookie alab_refresh (httpOnly, SameSite=Strict, Path=/api/v1/auth/)
+  N->>A: GET /api/v1/users/me/ (Authorization: Bearer access)
+  A-->>N: 200 usuario
+  Note over N: Al caducar el access token (10 min)
+  N->>A: GET /api/v1/... → 401
+  N->>A: POST /api/v1/auth/refresh/ (cookie, una sola petición entre pestañas)
+  A-->>N: 200 nuevo access + nueva cookie (la anterior pasa a la lista negra)
+  N->>A: Repite la petición original con el nuevo token
+```
+
+Detalle y alternativas en [ADR 0004](decisions/0004-jwt-access-en-memoria-refresh-en-cookie.md).
+
+## Paquetes compartidos (`packages/`)
+
+| Paquete          | Estado            | Contenido                                                                       |
+| ---------------- | ----------------- | ------------------------------------------------------------------------------- |
+| `api-client`     | Fase 1            | Tipos generados desde OpenAPI, cliente `openapi-fetch`, `ApiError` y utilidades |
+| `viewer-core`    | **Propuesta** (3) | Núcleo del visor 3D independiente de React ([3D_ENGINE](3D_ENGINE.md))          |
+| `anatomy-domain` | Previsto (2-4)    | Tipos y reglas del dominio anatómico compartidos por web y móvil                |
+| `design-system`  | Previsto (7)      | Tokens y componentes compartidos con la app móvil                               |
+| `validation`     | Previsto (7)      | Validaciones de formularios compartidas                                         |
+| `shared-types`   | Previsto          | Solo tipos que no procedan de la API (los de la API los genera `api-client`)    |
+
+## Estructura del monorepositorio
+
+Se mantiene la estructura de la sección 5 del documento maestro. Las ampliaciones están
+justificadas en la tabla posterior. Git no guarda carpetas vacías: cada carpeta prevista se
+crea con su primer archivo.
+
+```text
+ANATOMY-LAB-3D/
+├── apps/
+│   ├── backend/                  Django + DRF
+│   │   ├── apps/
+│   │   │   ├── core/             [F1] salud, errores, paginación
+│   │   │   ├── accounts/         [F1] usuarios, roles, JWT
+│   │   │   └── anatomy/ references/ assets/ learning/ progress/
+│   │   │       assessments/ clinical/ institutions/ notifications/
+│   │   │       subscriptions/    [F2-F9]
+│   │   ├── config/               ajustes, rutas, Celery
+│   │   ├── locale/               traducciones de la API
+│   │   ├── requirements/         dependencias (.in → .txt fijados)
+│   │   ├── tests/
+│   │   └── manage.py
+│   ├── web/                      React + TypeScript + Vite
+│   │   ├── public/
+│   │   └── src/ app/ components/ features/ hooks/ i18n/ layouts/
+│   │            services/ stores/ styles/ test/ utils/
+│   └── mobile/                   [F7] React Native + Expo (hoy, solo el plan)
+├── packages/
+│   ├── api-client/               [F1] contrato OpenAPI y cliente tipado
+│   └── viewer-core/ anatomy-domain/ design-system/ validation/
+│       shared-types/             [F2-F7]
+├── assets/anatomy/               [F2-F3] manifiestos y activos optimizados por región
+├── infrastructure/
+│   ├── docker/                   [F1] Dockerfiles de backend y web
+│   └── nginx/ monitoring/ deployment/   [F10]
+├── docs/                         documentación (14 documentos obligatorios en la raíz)
+│   ├── architecture/ decisions/ setup/ reports/
+│   └── database/ api/ anatomy/ licensing/ security/   (cuando tengan contenido)
+├── scripts/                      verificación del entorno (Windows y Linux/macOS)
+├── tests/e2e/                    [F1] Playwright sobre el stack completo
+├── .github/workflows/ci.yml      [F1] integración continua
+├── docker-compose.yml
+├── pnpm-workspace.yaml
+├── package.json
+└── README.md
+```
+
+| Ampliación respecto al documento maestro         | Motivo                                                                               |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `apps/backend/apps/core/`                        | Piezas transversales (salud, errores, paginación) que no pertenecen a ningún dominio |
+| `apps/backend/config/settings/` por entorno      | Separar desarrollo, pruebas y producción (sección 4.5)                               |
+| `apps/backend/locale/`                           | Mensajes de la API en español                                                        |
+| `apps/web/src/i18n/` y `src/test/`               | Textos bilingües tipados y utilidades de prueba                                      |
+| `packages/viewer-core/` (propuesta)              | Visor testeable y separado de React (sección 8.4)                                    |
+| `docs/setup/` y `docs/reports/`                  | Guía de instalación e informes de fase                                               |
+| `tests/e2e/` como paquete del espacio de trabajo | Playwright con sus propias dependencias                                              |
+| `.github/workflows/`                             | Integración continua (sección 4.5)                                                   |
+
+## Versiones de referencia
+
+| Componente     | Versión | Componente                    | Versión |
+| -------------- | ------- | ----------------------------- | ------- |
+| Node.js        | 24 LTS  | Python                        | 3.13    |
+| pnpm           | 10.34   | Django                        | 5.2 LTS |
+| TypeScript     | 6.0     | Django REST Framework         | 3.18    |
+| React          | 19.3    | djangorestframework-simplejwt | 5.5     |
+| Vite           | 8.4     | drf-spectacular               | 0.30    |
+| Tailwind CSS   | 4.3     | Celery                        | 5.7     |
+| React Router   | 8.5     | psycopg                       | 3.3     |
+| TanStack Query | 5.108   | PostgreSQL                    | 17      |
+| Zustand        | 5.1     | Redis                         | 7       |
+| Vitest         | 5.1     | pytest                        | 9.2     |
+| Playwright     | 1.65    | Ruff                          | 0.17    |
+
+Three.js, React Three Fiber y Drei se añadirán en la Fase 3: no se instalan dependencias que
+todavía no se usan.
+
+## Entornos
+
+| Entorno    | Ajustes                       | Uso                                                                             |
+| ---------- | ----------------------------- | ------------------------------------------------------------------------------- |
+| Desarrollo | `config.settings.development` | Docker Compose o modo híbrido ([LOCAL_DEVELOPMENT](setup/LOCAL_DEVELOPMENT.md)) |
+| Pruebas    | `config.settings.test`        | pytest local y en CI (PostgreSQL y Redis reales)                                |
+| Producción | `config.settings.production`  | Fase 10 ([DEPLOYMENT](DEPLOYMENT.md)); exige secretos y HTTPS                   |

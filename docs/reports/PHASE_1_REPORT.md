@@ -219,9 +219,10 @@ el equipo:
    sistema.
 3. **GitHub Actions:** el flujo pasa `actionlint` y sus pasos se reprodujeron en local, pero
    no se ha ejecutado en GitHub.
-4. **Envío al repositorio remoto:** GitHub rechazó el `git push` con un error 403 (la
-   integración de GitHub de Claude no tiene acceso al repositorio). Los commits están en la
-   rama local `claude/tender-bell-gp3nvx`. Hay que conceder el acceso y repetir el envío.
+4. **Envío al repositorio remoto (resuelto):** durante la fase, GitHub rechazó el `git push`
+   con un error 403 porque la integración de GitHub de Claude no tenía acceso al
+   repositorio. Tras conceder el acceso, la rama `claude/tender-bell-gp3nvx` se subió el 8
+   de diciembre de 2026. La CI se ejecutará al abrir una pull request hacia `main`.
 
 ## Decisiones pendientes
 

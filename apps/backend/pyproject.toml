@@ -30,10 +30,12 @@ ignore = [
 known-first-party = ["apps", "config"]
 
 [tool.pytest.ini_options]
-DJANGO_SETTINGS_MODULE = "config.settings.test"
+# --ds (y no la clave DJANGO_SETTINGS_MODULE) porque en pytest-django la variable de
+# entorno DJANGO_SETTINGS_MODULE tiene prioridad sobre este archivo: en Docker vale
+# config.settings.development y las pruebas usarían la caché y Celery de desarrollo.
+addopts = "-ra --strict-markers --strict-config --ds=config.settings.test"
 testpaths = ["tests"]
 python_files = ["test_*.py"]
-addopts = "-ra --strict-markers --strict-config"
 
 [tool.coverage.run]
 source = ["apps", "config"]

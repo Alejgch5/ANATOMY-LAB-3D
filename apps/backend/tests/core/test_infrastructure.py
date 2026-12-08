@@ -15,6 +15,14 @@ from apps.core.tasks import ping
 BACKEND_DIR = Path(__file__).resolve().parents[2]
 
 
+def test_suite_runs_with_test_settings() -> None:
+    # Protege la caché y la cola de desarrollo: la suite nunca debe usar otros ajustes,
+    # aunque DJANGO_SETTINGS_MODULE apunte a desarrollo (como ocurre en Docker).
+    from django.conf import settings
+
+    assert settings.SETTINGS_MODULE == "config.settings.test"
+
+
 def test_celery_ping_task_runs() -> None:
     assert ping.delay().get(timeout=5) == "pong"
 

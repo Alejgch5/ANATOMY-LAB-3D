@@ -11,6 +11,20 @@ export { expect } from '@playwright/test';
 export const test = base.extend<{ browserDiagnostics: void }>({
   browserDiagnostics: [
     async ({ page }, use, testInfo) => {
+      // Cuenta los borrados del lienzo WebGL (uno o más por fotograma pintado): permite saber,
+      // si la imagen no se estabiliza, si el visor sigue pintando (support/viewer.ts).
+      await page.addInitScript(() => {
+        const counters = { clears: 0 };
+        Object.defineProperty(window, '__e2eWebgl', { value: counters });
+        for (const context of [window.WebGLRenderingContext, window.WebGL2RenderingContext]) {
+          if (!context) continue;
+          const clear = context.prototype.clear;
+          context.prototype.clear = function (this: WebGLRenderingContext, mask: number) {
+            counters.clears += 1;
+            clear.call(this, mask);
+          };
+        }
+      });
       const lines: string[] = [];
       page.on('console', (message) => {
         if (message.type() === 'error' || message.type() === 'warning') {

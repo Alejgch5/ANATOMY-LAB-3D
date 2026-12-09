@@ -1,5 +1,7 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 
+import { describePngDifference } from './png';
+
 /**
  * Utilidades compartidas de las pruebas E2E del visor 3D sobre el modelo geométrico
  * FICTICIO que crea `python manage.py seed_fictitious_content`.
@@ -32,21 +34,90 @@ export async function screenPoint(page: Page, x: number, y: number) {
   };
 }
 
-/** Espera a que la imagen del lienzo deje de cambiar (cámara quieta) y la devuelve. */
+interface CanvasChange {
+  atMs: number;
+  before: Buffer;
+  after: Buffer;
+  box: string;
+  clears: number;
+}
+
+/** Borrados del lienzo WebGL contados por el fixture (support/fixtures.ts); -1 si no hay. */
+const webglClears = (page: Page): Promise<number> =>
+  page.evaluate(
+    () => (window as unknown as { __e2eWebgl?: { clears: number } }).__e2eWebgl?.clears ?? -1,
+  );
+
+async function canvasBox(page: Page): Promise<string> {
+  const box = await viewerCanvas(page).boundingBox();
+  return box
+    ? `${Math.round(box.x)},${Math.round(box.y)} ${Math.round(box.width)}×${Math.round(box.height)}`
+    : 'sin caja';
+}
+
+/** Informe de por qué la imagen no se estabiliza: se imprime en el registro de la CI. */
+async function unstableCanvasReport(page: Page, changes: readonly CanvasChange[]) {
+  const lines = changes.map((change, index) => {
+    const previous = changes[index - 1];
+    const painted = previous ? ` (+${change.clears - previous.clears})` : '';
+    return (
+      `  t=${change.atMs} ms · caja ${change.box} · borrados WebGL ${change.clears}${painted} · ` +
+      describePngDifference(change.before, change.after)
+    );
+  });
+  const buffer = await page.evaluate(() => {
+    const canvas = document.querySelector('[data-testid="viewer-canvas"] canvas');
+    return canvas instanceof HTMLCanvasElement ? `${canvas.width}×${canvas.height}` : 'sin lienzo';
+  });
+  const overlay = (await viewerCanvas(page).locator('xpath=..').innerText())
+    .replace(/\s+/g, ' ')
+    .slice(0, 600);
+  return [
+    'Últimos cambios entre capturas seguidas (t desde el inicio de la espera):',
+    ...lines,
+    `Búfer de dibujo WebGL: ${buffer}`,
+    `Texto sobre el lienzo: ${overlay}`,
+  ].join('\n');
+}
+
+/**
+ * Espera a que la imagen del lienzo deje de cambiar (cámara quieta) y la devuelve. Si no se
+ * estabiliza, el error describe los últimos cambios: qué píxeles, si el lienzo cambió de
+ * tamaño, si WebGL siguió pintando y qué texto había encima.
+ */
 export async function stableCanvas(page: Page): Promise<Buffer> {
+  const start = Date.now();
+  const changes: CanvasChange[] = [];
   let previous = await viewerCanvas(page).screenshot();
-  await expect
-    .poll(
-      async () => {
-        await page.waitForTimeout(250);
-        const current = await viewerCanvas(page).screenshot();
-        const same = current.equals(previous);
-        previous = current;
-        return same;
-      },
-      { timeout: 15_000 },
-    )
-    .toBe(true);
+  try {
+    await expect
+      .poll(
+        async () => {
+          await page.waitForTimeout(250);
+          const current = await viewerCanvas(page).screenshot();
+          const same = current.equals(previous);
+          if (!same) {
+            changes.push({
+              atMs: Date.now() - start,
+              before: previous,
+              after: current,
+              box: await canvasBox(page),
+              clears: await webglClears(page),
+            });
+            if (changes.length > 5) changes.shift();
+          }
+          previous = current;
+          return same;
+        },
+        { timeout: 15_000 },
+      )
+      .toBe(true);
+  } catch (error) {
+    const report = await unstableCanvasReport(page, changes);
+    throw new Error(`La imagen del lienzo no se estabilizó en 15 s.\n${report}`, {
+      cause: error,
+    });
+  }
   return previous;
 }
 

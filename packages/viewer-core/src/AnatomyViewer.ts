@@ -19,6 +19,7 @@ import {
   type ViewerState,
   ViewerStore,
 } from './store';
+import { type SceneState, sceneStructureIds } from './scene';
 import { isMesh, materialsOf } from './three-utils';
 import type {
   CameraView,
@@ -717,6 +718,12 @@ export class AnatomyViewer {
 
   /** Vuelve al estado inicial del modelo: todo visible, opaco, sin cortes ni selección. */
   resetAll(): void {
+    this.resetState();
+    void this.frameAll();
+  }
+
+  /** Estado inicial del modelo sin mover la cámara. */
+  private resetState(): void {
     this.showAll();
     this.resetPlanes();
     this.transparency.reset();
@@ -727,7 +734,32 @@ export class AnatomyViewer {
     this.selection.clear();
     this.store.update({ structureOpacity: {} });
     this.syncVisibility();
-    void this.frameAll();
+  }
+
+  /**
+   * Aplica la escena de un paso guiado (ADR 0030): parte del estado inicial del modelo y
+   * aplica ocultaciones, aislamiento, disección, selección, etiquetas y cámara. Las
+   * estructuras que no están en el modelo se ignoran y se devuelven para avisar.
+   */
+  async applyScene(scene: SceneState): Promise<string[]> {
+    const missing = sceneStructureIds(scene).filter((id) => !this.registry.has(id));
+    const known = (values: readonly string[] | undefined) =>
+      (values ?? []).filter((id) => this.registry.has(id));
+    this.resetState();
+    const hidden = known(scene.hide);
+    if (hidden.length > 0) this.visibility.hide(hidden);
+    const isolated = known(scene.isolate?.ids);
+    if (scene.isolate && isolated.length > 0) this.visibility.isolate(isolated, scene.isolate.mode);
+    if (scene.dissectionLevel !== undefined) this.dissection.setLevel(scene.dissectionLevel);
+    this.syncVisibility();
+    this.selection.set(known(scene.select));
+    if (scene.labels) this.setLabels(scene.labels);
+    const focus = known(scene.focus);
+    // Incluye las estructuras ocultas: encuadrar lo que se acaba de retirar tiene sentido.
+    const box = focus.length > 0 ? this.registry.box(focus) : this.scene.modelBox();
+    if (scene.view) await this.cameraManager?.setView(scene.view, box);
+    else if (focus.length > 0) await this.cameraManager?.frame(box);
+    return missing;
   }
 
   // --- Relaciones y etiquetas ----------------------------------------------------------------

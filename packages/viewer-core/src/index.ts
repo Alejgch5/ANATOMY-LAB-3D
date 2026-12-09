@@ -131,6 +131,7 @@ export {
   type StructureFilter,
   VisibilityController,
 } from './managers/VisibilityController';
+export { sanitizeScene, type SceneState, sceneStructureIds } from './scene';
 export { isLine, isMesh, isTexture, materialsOf } from './three-utils';
 export { createCameraControls } from './adapters/cameraControls';
 export { type BrowserGltfParser, createGltfParser, type GltfParserOptions } from './adapters/gltf';

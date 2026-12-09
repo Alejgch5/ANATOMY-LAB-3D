@@ -2,7 +2,13 @@ import { Box3, type Mesh, type Object3D, PropertyBinding, Vector3 } from 'three'
 
 import { isLayer, type LayerKey, UNASSIGNED } from '../layers';
 import { isMesh } from '../three-utils';
-import type { StructureEntry, ViewerManifest } from '../types';
+import type { Laterality, StructureEntry, ViewerManifest } from '../types';
+
+/** Centro de una instancia (nodo) de una estructura y su lado según el manifiesto. */
+export interface InstanceAnchor {
+  center: Vector3;
+  laterality: Laterality;
+}
 
 function depth(object: Object3D): number {
   let count = 0;
@@ -20,7 +26,7 @@ function depth(object: Object3D): number {
 export class ModelRegistry {
   private readonly entries = new Map<string, StructureEntry>();
   private readonly meshes = new Map<string, Mesh[]>();
-  private readonly instances = new Map<string, Mesh[][]>();
+  private readonly instances = new Map<string, { meshes: Mesh[]; laterality: Laterality }[]>();
   private context: Mesh[] = [];
   missingNodes: string[] = [];
   unmappedNodes: string[] = [];
@@ -74,7 +80,7 @@ export class ModelRegistry {
         // Cada nodo es una instancia (p. ej., izquierda y derecha de una estructura par).
         this.instances.set(node.structure_id, [
           ...(this.instances.get(node.structure_id) ?? []),
-          assigned,
+          { meshes: assigned, laterality: node.laterality },
         ]);
       }
     }
@@ -151,13 +157,18 @@ export class ModelRegistry {
     return box;
   }
 
-  /** Centro de cada instancia (nodo) de la estructura: las pares tienen dos. */
-  instanceCenters(id: string): Vector3[] {
-    return (this.instances.get(id) ?? []).flatMap((meshes) => {
+  /** Centro y lado de cada instancia (nodo) de la estructura: las pares tienen dos. */
+  instanceAnchors(id: string): InstanceAnchor[] {
+    return (this.instances.get(id) ?? []).flatMap(({ meshes, laterality }) => {
       const box = new Box3();
       for (const mesh of meshes) box.expandByObject(mesh);
-      return box.isEmpty() ? [] : [box.getCenter(new Vector3())];
+      return box.isEmpty() ? [] : [{ center: box.getCenter(new Vector3()), laterality }];
     });
+  }
+
+  /** Centro de cada instancia (nodo) de la estructura: las pares tienen dos. */
+  instanceCenters(id: string): Vector3[] {
+    return this.instanceAnchors(id).map((anchor) => anchor.center);
   }
 
   center(id: string): Vector3 | null {

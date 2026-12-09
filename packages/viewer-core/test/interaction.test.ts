@@ -22,7 +22,7 @@ import {
 } from '../src/managers/HighlightManager';
 import { ModelRegistry } from '../src/managers/ModelRegistry';
 import { RaycastManager } from '../src/managers/RaycastManager';
-import { RelationshipRenderer } from '../src/managers/RelationshipRenderer';
+import { guideSegments, RelationshipRenderer } from '../src/managers/RelationshipRenderer';
 import { SelectionManager } from '../src/managers/SelectionManager';
 import { GHOST_OPACITY, TransparencyController } from '../src/managers/TransparencyController';
 import { VisibilityController } from '../src/managers/VisibilityController';
@@ -339,6 +339,44 @@ describe('RelationshipRenderer', () => {
       1,
     );
     expect(relations.group.children).toHaveLength(0); // sin origen no hay guía
+  });
+
+  it('traza una guía por instancia: de una estructura única a cada lado de una par', () => {
+    const { registry, materials } = setup();
+    const relations = new RelationshipRenderer(registry, new HighlightManager(materials));
+    relations.show(IDS.bone, [{ structureId: IDS.muscle, category: 'FUNCTIONAL' }]);
+    const ends = relations.group.children.map((child) => {
+      const position = (child as Line).geometry.getAttribute('position');
+      return Math.round(position.getX(1) * 10) / 10;
+    });
+    expect(ends.sort()).toEqual([-0.5, 0.5]);
+  });
+});
+
+describe('guideSegments', () => {
+  const anchor = (x: number, laterality: 'LEFT' | 'RIGHT' | 'MIDLINE') => ({
+    center: new Vector3(x, 0, 0),
+    laterality,
+  });
+
+  it('une izquierda con izquierda y derecha con derecha', () => {
+    const segments = guideSegments(
+      [anchor(0.3, 'LEFT'), anchor(-0.3, 'RIGHT')],
+      [anchor(-0.25, 'RIGHT'), anchor(0.25, 'LEFT')],
+    );
+    expect(segments.map(([from, to]) => [from.x, to.x])).toEqual([
+      [-0.3, -0.25],
+      [0.3, 0.25],
+    ]);
+  });
+
+  it('sin el mismo lado en el origen, usa la instancia de origen más cercana', () => {
+    const segments = guideSegments(
+      [anchor(0, 'MIDLINE'), anchor(2, 'RIGHT')],
+      [anchor(0.4, 'LEFT'), anchor(1.8, 'MIDLINE')],
+    );
+    expect(segments.map(([from]) => from.x)).toEqual([0, 2]);
+    expect(guideSegments([], [anchor(0, 'LEFT')])).toEqual([]);
   });
 });
 

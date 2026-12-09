@@ -24,6 +24,8 @@ import { type MessageKey, useLocale, useT } from '../../i18n';
 import { describeError } from '../../utils/errors';
 import { useRegions, useSystems } from '../atlas/api';
 import { STRUCTURE_PARAM } from '../atlas/paths';
+import { localName } from '../atlas/text';
+import { guideFromSearch } from '../learning/paths';
 import { type TimedManifest, useManifest } from './api';
 import {
   deviceContext,
@@ -46,6 +48,8 @@ import { ViewerCanvas } from './ViewerCanvas';
 import { useViewerPreferences } from './viewerPreferences';
 import { ViewerStatusBar } from './ViewerStatusBar';
 import { ViewerTabs } from './ViewerTabs';
+import { GuidePanel } from './guide/GuidePanel';
+import { useGuide } from './guide/useGuide';
 
 function PageMessage({ children }: { children: ReactNode }) {
   const t = useT();
@@ -93,6 +97,24 @@ function ViewerWorkspace({ handle, timed }: { handle: ViewerHandle; timed: Timed
     requested !== null && state.structures.length > 0 && !viewer.registry.has(requested);
   const attached = renderer !== null;
   const animateCamera = preferences.animateCamera ?? !prefersReducedMotion();
+  // Guía de una actividad (?leccion=, ?recorrido= o ?diseccion=; ADR 0030).
+  const guide = useGuide(
+    viewer,
+    manifest.asset.id,
+    state.structures.length > 0,
+    guideFromSearch(searchParams),
+  );
+  const guideStep = guide?.item?.steps[guide.step];
+  const guideNotice =
+    guide?.item && guideStep
+      ? t('learning.guide.announce', {
+          step: guide.step + 1,
+          total: guide.total,
+          title:
+            localName(guideStep.title, locale) ||
+            (guideStep.structure ? localName(guideStep.structure.name, locale) : ''),
+        })
+      : '';
 
   useEffect(() => {
     viewer.setAutoQuality(preferences.autoQuality);
@@ -187,6 +209,15 @@ function ViewerWorkspace({ handle, timed }: { handle: ViewerHandle; timed: Timed
   }
 
   const tabs = [
+    ...(guide
+      ? [
+          {
+            id: 'guide',
+            label: t('learning.guide.tab'),
+            content: <GuidePanel guide={guide} assetId={manifest.asset.id} />,
+          },
+        ]
+      : []),
     {
       id: 'structures',
       label: t('viewer.tabs.structures'),
@@ -299,6 +330,9 @@ function ViewerWorkspace({ handle, timed }: { handle: ViewerHandle; timed: Timed
       </div>
       <div aria-live="polite" className="sr-only">
         {qualityNotice}
+      </div>
+      <div aria-live="polite" className="sr-only">
+        {guideNotice}
       </div>
     </div>
   );

@@ -54,10 +54,19 @@ function SiteHeader() {
           <NavLink to="/viewer" className={navLinkClasses}>
             {t('viewer.nav')}
           </NavLink>
+          <NavLink to="/learning" className={navLinkClasses}>
+            {t('learning.nav')}
+          </NavLink>
+          <NavLink to="/library" className={navLinkClasses}>
+            {t('learning.library.nav')}
+          </NavLink>
           {isAuthenticated ? (
             <>
-              <NavLink to="/app" className={navLinkClasses}>
+              <NavLink to="/app" end className={navLinkClasses}>
                 {t('nav.dashboard')}
+              </NavLink>
+              <NavLink to="/app/progress" className={navLinkClasses}>
+                {t('nav.progress')}
               </NavLink>
               {user ? (
                 <span className="sr-only">{t('nav.signedInAs', { email: user.email })}</span>

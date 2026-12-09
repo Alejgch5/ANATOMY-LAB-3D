@@ -6,6 +6,7 @@ import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import { useLocale, useT } from '../../i18n';
 import { describeError } from '../../utils/errors';
 import { formatDate } from '../../utils/format';
+import { EmailVerificationNotice } from '../authentication/EmailVerificationNotice';
 import { useCurrentUser } from '../authentication/hooks';
 
 export function DashboardPage() {
@@ -26,6 +27,7 @@ export function DashboardPage() {
         </h1>
       </header>
 
+      <EmailVerificationNotice />
       {currentUser.isPending ? <Spinner label={t('common.loading')} /> : null}
       {currentUser.isError ? (
         <Alert tone="error">
@@ -65,6 +67,15 @@ export function DashboardPage() {
             <h2 className="text-lg font-semibold">{t('dashboard.nextTitle')}</h2>
             <p className="mt-4 text-sm text-fg-muted">{t('dashboard.nextText')}</p>
             <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
+              <Link to="/learning" className="text-brand hover:underline">
+                {t('dashboard.openLearning')}
+              </Link>
+              <Link to="/app/progress" className="text-brand hover:underline">
+                {t('learning.progress.dashboardLink')}
+              </Link>
+              <Link to="/library" className="text-brand hover:underline">
+                {t('learning.library.nav')}
+              </Link>
               <Link to="/atlas" className="text-brand hover:underline">
                 {t('atlas.nav')}
               </Link>

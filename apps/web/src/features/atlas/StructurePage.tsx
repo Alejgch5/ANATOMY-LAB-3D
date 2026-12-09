@@ -7,6 +7,7 @@ import { Spinner } from '../../components/ui/Spinner';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import { useLocale, useT } from '../../i18n';
 import { describeError } from '../../utils/errors';
+import { RelatedLearning } from '../learning/components/RelatedLearning';
 import {
   useRegions,
   useStructureAssets,
@@ -90,6 +91,7 @@ export function StructurePage() {
             render={linkToCard}
             actions={<ViewIn3d id={id} />}
           />
+          <RelatedLearning structureId={card.data.id} />
           <section
             aria-labelledby="report-title"
             className="space-y-3 rounded-xl border border-border p-4"

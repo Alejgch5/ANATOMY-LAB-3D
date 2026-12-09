@@ -78,6 +78,11 @@ export function LoginPage() {
           onChange={(event) => update('password', event.target.value)}
           error={errors.password ?? apiFieldError(apiError, 'password')}
         />
+        <p className="text-right text-sm">
+          <Link to="/forgot-password" className="font-medium text-brand hover:underline">
+            {t('auth.login.forgotPassword')}
+          </Link>
+        </p>
         <Button type="submit" className="w-full" disabled={loginMutation.isPending}>
           {loginMutation.isPending ? t('auth.login.submitting') : t('auth.login.submit')}
         </Button>

@@ -6,10 +6,17 @@ import { SearchPage } from '../features/atlas/SearchPage';
 import { StructurePage } from '../features/atlas/StructurePage';
 import { SystemPage } from '../features/atlas/SystemPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
+import { ForgotPasswordPage } from '../features/authentication/ForgotPasswordPage';
 import { LoginPage } from '../features/authentication/LoginPage';
 import { RegisterPage } from '../features/authentication/RegisterPage';
+import { ResetPasswordPage } from '../features/authentication/ResetPasswordPage';
+import { VerifyEmailPage } from '../features/authentication/VerifyEmailPage';
 import { RedirectIfAuthenticated, RequireAuth } from '../features/authentication/RouteGuards';
 import { LandingPage } from '../features/landing/LandingPage';
+import { ActivityPage } from '../features/learning/ActivityPage';
+import { LearningHomePage } from '../features/learning/LearningHomePage';
+import { ProgressPage } from '../features/learning/ProgressPage';
+import { LibraryPage } from '../features/library/LibraryPage';
 import { SystemStatusPage } from '../features/system-status/SystemStatusPage';
 import { AssetListPage } from '../features/viewer/AssetListPage';
 import { LazyViewerPage } from '../features/viewer/LazyViewerPage';
@@ -32,16 +39,27 @@ export const routes: RouteObject[] = [
       { path: 'atlas/regions/:code', element: <RegionPage /> },
       { path: 'atlas/structures/:id', element: <StructurePage /> },
       { path: 'viewer', element: <AssetListPage /> },
+      // Aprendizaje y biblioteca: públicos; el progreso se guarda solo con sesión (Fase 5).
+      { path: 'learning', element: <LearningHomePage /> },
+      { path: 'learning/:kind/:slug', element: <ActivityPage /> },
+      { path: 'library', element: <LibraryPage /> },
+      // Enlaces de los correos: funcionan con o sin sesión abierta.
+      { path: 'verify-email', element: <VerifyEmailPage /> },
+      { path: 'reset-password', element: <ResetPasswordPage /> },
       {
         element: <RedirectIfAuthenticated />,
         children: [
           { path: 'login', element: <LoginPage /> },
           { path: 'register', element: <RegisterPage /> },
+          { path: 'forgot-password', element: <ForgotPasswordPage /> },
         ],
       },
       {
         element: <RequireAuth />,
-        children: [{ path: 'app', element: <DashboardPage /> }],
+        children: [
+          { path: 'app', element: <DashboardPage /> },
+          { path: 'app/progress', element: <ProgressPage /> },
+        ],
       },
       { path: '*', element: <NotFoundPage /> },
     ],

@@ -13,6 +13,7 @@ import {
   related,
 } from '../../test/anatomy';
 import { apiError, json, mockApi, type RouteKey, sessionFor } from '../../test/api';
+import { imageAsset, makeLearningItem } from '../../test/learning';
 import { renderApp } from '../../test/render';
 
 const BASE = '/api/v1/anatomy/structures';
@@ -70,6 +71,8 @@ function structureApi(overrides: Partial<Record<RouteKey, () => Response>> = {})
     [`GET ${BASE}/${ATLAS_IDS.nerve}/relations/` as RouteKey]: () => json(page(nerveRelations)),
     [`GET ${BASE}/${ATLAS_IDS.nerve}/assets/` as RouteKey]: () =>
       json([{ asset: makeAsset(), nodes: [{ node: 'nerve_example_L', laterality: 'LEFT' }] }]),
+    'GET /api/v1/learning/items/': () => json(page([])),
+    'GET /api/v1/anatomy/assets/': () => json(page([])),
     ...overrides,
   });
 }
@@ -254,5 +257,43 @@ describe('ficha anatómica completa', () => {
     await user.click(screen.getByRole('button', { name: 'Enviar el reporte' }));
     expect(await screen.findByText('Describe el problema que has encontrado.')).toBeInTheDocument();
     expect(screen.getByLabelText('Qué has encontrado')).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it('«Aprende más» enlaza las actividades y las imágenes de la estructura', async () => {
+    const api = structureApi({
+      'GET /api/v1/learning/items/': () => json(page([makeLearningItem('TOUR')])),
+      'GET /api/v1/anatomy/assets/': () => json(page([imageAsset])),
+    });
+    renderApp(`/atlas/structures/${ATLAS_IDS.nerve}`);
+
+    const related = await screen.findByRole('region', { name: 'Aprende más' });
+    expect(
+      await within(related).findByRole('link', {
+        name: '[FICTICIO] Recorrido de ejemplo del nervio',
+      }),
+    ).toHaveAttribute('href', '/learning/tours/ficticio-recorrido-nervio');
+    expect(
+      await within(related).findByRole('img', {
+        name: '[FICTICIO] Esquema de rectángulos de colores',
+      }),
+    ).toBeInTheDocument();
+    const activities = new URL(api.calls('GET /api/v1/learning/items/')[0]?.url ?? 'http://x');
+    expect(activities.searchParams.get('structure')).toBe(ATLAS_IDS.nerve);
+    const images = new URL(api.calls('GET /api/v1/anatomy/assets/')[0]?.url ?? 'http://x');
+    expect(images.searchParams.get('type')).toBe('IMAGE');
+    expect(images.searchParams.get('structure')).toBe(ATLAS_IDS.nerve);
+  });
+
+  it('sin actividades ni imágenes, lo dice sin mostrar secciones vacías', async () => {
+    structureApi();
+    renderApp(`/atlas/structures/${ATLAS_IDS.nerve}`);
+
+    const related = await screen.findByRole('region', { name: 'Aprende más' });
+    expect(
+      await within(related).findByText(
+        'Todavía no hay actividades publicadas con esta estructura.',
+      ),
+    ).toBeInTheDocument();
+    expect(within(related).queryByRole('heading', { name: 'Imágenes' })).not.toBeInTheDocument();
   });
 });

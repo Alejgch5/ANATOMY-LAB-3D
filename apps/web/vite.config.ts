@@ -41,9 +41,10 @@ export default defineConfig(({ mode }) => {
     build: {
       target: 'es2022',
       sourcemap: true,
-      // El fragmento del visor (Three.js y React Three Fiber, el stack obligatorio) mide
-      // 1,18 MB sin comprimir (324 kB con gzip) y solo se descarga al abrir el visor. El
-      // límite deja un margen sobre lo medido para detectar crecimientos inesperados.
+      // El fragmento del visor (Three.js y React Three Fiber, el stack obligatorio, más la
+      // guía de actividades de la Fase 5) mide 1,20 MB sin comprimir (329 kB con gzip) y solo
+      // se descarga al abrir el visor. El límite deja un margen sobre lo medido para detectar
+      // crecimientos inesperados.
       chunkSizeWarningLimit: 1300,
     },
     test: {

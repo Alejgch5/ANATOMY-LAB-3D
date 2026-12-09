@@ -1,5 +1,6 @@
 import type { Messages } from './es';
 import { atlasEn } from './atlas.en';
+import { learningEn } from './learning.en';
 import { viewerEn } from './viewer.en';
 
 /** User interface texts in English (additional language). */
@@ -7,7 +8,7 @@ export const en: Messages = {
   app: {
     name: 'ANATOMY LAB 3D',
     tagline: 'Explore. Understand. Relate. Learn.',
-    devBadge: 'Development build · Phase 4: integrated atlas',
+    devBadge: 'Development build · Phase 5: learning',
   },
   nav: {
     skipToContent: 'Skip to main content',
@@ -17,6 +18,7 @@ export const en: Messages = {
     login: 'Sign in',
     register: 'Create account',
     dashboard: 'My dashboard',
+    progress: 'My progress',
     logout: 'Sign out',
     loggingOut: 'Signing out…',
     signedInAs: 'Signed in as {email}',
@@ -62,6 +64,41 @@ export const en: Messages = {
       submitting: 'Signing in…',
       noAccount: "Don't have an account yet?",
       createAccount: 'Create one',
+      forgotPassword: 'Forgot your password?',
+    },
+    forgot: {
+      title: 'Reset your password',
+      subtitle: 'We will send you a one-time link to choose a new password.',
+      submit: 'Send the link',
+      submitting: 'Sending…',
+      back: 'Back to sign in',
+      sent: 'If an account exists for that address, we have sent it a link to reset the password. Check your email.',
+    },
+    reset: {
+      title: 'Choose a new password',
+      subtitle: 'Changing it signs you out of every open session.',
+      submit: 'Change the password',
+      submitting: 'Changing…',
+      done: 'Password changed. You can now sign in with the new one.',
+      signIn: 'Sign in',
+      missingToken: 'The link is not valid: the code is missing. Ask for a new one.',
+      requestAgain: 'Ask for a new link',
+    },
+    verify: {
+      title: 'Verify your email',
+      checking: 'Checking the link…',
+      done: 'Email verified. Thank you!',
+      failed: 'The link is invalid or has expired.',
+      continue: 'Go to my dashboard',
+      missingToken: 'The link is not valid: the code is missing.',
+    },
+    verification: {
+      pending:
+        'You have not verified your email yet. Open the link we sent you when you created the account.',
+      resend: 'Resend the link',
+      resending: 'Sending…',
+      sent: 'We have sent you a new confirmation link.',
+      already: 'Your email is already verified.',
     },
     register: {
       title: 'Create account',
@@ -95,9 +132,10 @@ export const en: Messages = {
     roles: 'Roles',
     memberSince: 'Member since',
     loadError: 'Your account details could not be loaded.',
-    nextTitle: 'Anatomy atlas',
+    nextTitle: 'Learning',
     nextText:
-      'Search structures, read their card and relationships and open them in the 3D viewer. For now the content is FICTITIOUS test content. The library, lessons and assessments will arrive in the next phases.',
+      'Follow lessons, guided tours and guided dissections on the 3D model and browse the library. For now the content is FICTITIOUS test content. Assessments will arrive in Phase 6.',
+    openLearning: 'Go to learning',
   },
   roles: {
     STUDENT: 'Student',
@@ -138,4 +176,5 @@ export const en: Messages = {
   },
   atlas: atlasEn,
   viewer: viewerEn,
+  learning: learningEn,
 };

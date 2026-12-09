@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 
-import { describePngDifference } from './png';
+import { describePngDifference, PIXEL_NOISE, pngsDiffer } from './png';
 
 /**
  * Utilidades compartidas de las pruebas E2E del visor 3D sobre el modelo geométrico
@@ -81,9 +81,10 @@ async function unstableCanvasReport(page: Page, changes: readonly CanvasChange[]
 }
 
 /**
- * Espera a que la imagen del lienzo deje de cambiar (cámara quieta) y la devuelve. Si no se
- * estabiliza, el error describe los últimos cambios: qué píxeles, si el lienzo cambió de
- * tamaño, si WebGL siguió pintando y qué texto había encima.
+ * Espera a que la imagen del lienzo deje de cambiar (cámara quieta) y la devuelve. Dos
+ * capturas cuentan como iguales si ningún píxel difiere más que el ruido de composición
+ * (PIXEL_NOISE). Si no se estabiliza, el error describe los últimos cambios: qué píxeles, si
+ * el lienzo cambió de tamaño, si WebGL siguió pintando y qué texto había encima.
  */
 export async function stableCanvas(page: Page): Promise<Buffer> {
   const start = Date.now();
@@ -95,7 +96,7 @@ export async function stableCanvas(page: Page): Promise<Buffer> {
         async () => {
           await page.waitForTimeout(250);
           const current = await viewerCanvas(page).screenshot();
-          const same = current.equals(previous);
+          const same = !pngsDiffer(previous, current);
           if (!same) {
             changes.push({
               atMs: Date.now() - start,
@@ -121,13 +122,29 @@ export async function stableCanvas(page: Page): Promise<Buffer> {
   return previous;
 }
 
-/** Espera a que la imagen del lienzo cambie respecto a ``before``. */
+/**
+ * Espera a que la imagen del lienzo cambie respecto a ``before`` más que el ruido de
+ * composición (PIXEL_NOISE): un píxel que varía en 1 unidad no cuenta como cambio.
+ */
 export async function expectCanvasChanged(page: Page, before: Buffer): Promise<void> {
-  await expect
-    .poll(async () => (await viewerCanvas(page).screenshot()).equals(before), {
-      timeout: 15_000,
-    })
-    .toBe(false);
+  let last = before;
+  try {
+    await expect
+      .poll(
+        async () => {
+          last = await viewerCanvas(page).screenshot();
+          return pngsDiffer(before, last);
+        },
+        { timeout: 15_000 },
+      )
+      .toBe(true);
+  } catch (error) {
+    throw new Error(
+      `La imagen del lienzo no cambió en 15 s (más allá del ruido de ${PIXEL_NOISE}): ` +
+        describePngDifference(before, last),
+      { cause: error },
+    );
+  }
 }
 
 /** Encabezado de la estructura seleccionada en la ficha del panel derecho. */

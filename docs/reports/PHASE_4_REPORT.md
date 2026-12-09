@@ -310,7 +310,8 @@ El responsable respondió a las decisiones pendientes:
 - perfiles y objetivos de rendimiento ([ADR 0027](../decisions/0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md));
 - pull request hacia `main` sin fusión automática.
 
-Las primeras ejecuciones de la CI en GitHub sacaron a la luz dos fallos, ya corregidos: el
-modelo ficticio generado con Node 22 y la pérdida de los volúmenes de `node_modules` del
-contenedor web en el trabajo E2E. Las causas, las correcciones y las limitaciones están en
+Las primeras ejecuciones de la CI en GitHub sacaron a la luz tres fallos, ya corregidos: el
+modelo ficticio generado con Node 22, la pérdida de los volúmenes de `node_modules` del
+contenedor web y una comparación de capturas del lienzo demasiado estricta en el trabajo E2E.
+Las causas, las correcciones y las limitaciones están en
 [TESTING](../TESTING.md#integración-continua).

@@ -142,7 +142,10 @@ menos triángulos y usa Draco. Los GLB versionados coinciden con los metadatos d
 `tests/e2e/support/viewer.ts` reúne las utilidades del visor que comparten las
 especificaciones: el punto de pantalla de una coordenada del modelo en la vista anterior,
 volver a encuadrar, esperar a que la imagen del lienzo se estabilice o cambie y localizar
-estructuras.
+estructuras. Las capturas se comparan píxel a píxel (`support/png.ts`) con una tolerancia de 2
+unidades por canal, el ruido de composición observado en GitHub. Si la imagen no se estabiliza
+o no cambia, el error describe qué píxeles cambian, si el lienzo cambió de tamaño, si WebGL
+siguió pintando y qué texto había encima.
 
 Las pruebas del visor necesitan los datos ficticios (`seed_fictitious_content`): la CI los
 crea antes de las E2E. Playwright arranca Chromium con WebGL por software (SwiftShader:
@@ -196,13 +199,14 @@ excepciones, peticiones fallidas y respuestas HTTP de error (`tests/e2e/support/
 
 La CI se ejecutó por primera vez en GitHub en la pull request
 [alejgch5/anatomy-lab-3d#1](https://github.com/alejgch5/anatomy-lab-3d/pull/1) (9-12-2026),
-abierta con autorización del responsable para ese fin y sin fusión automática. Destapó dos
+abierta con autorización del responsable para ese fin y sin fusión automática. Destapó tres
 fallos que no aparecían en local:
 
 | Fallo                                                                                                                  | Causa                                                                                                                     | Corrección                                                                                                                                                                                                      |
 | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Frontend: la regeneración del modelo ficticio no daba los mismos bytes                                                 | Los GLB se habían generado con Node 22, y la CI usa Node 24 (`.nvmrc`): otra versión de V8 puede producir bytes distintos | GLB regenerados con Node 24; la prueba de bytes idénticos solo se exige con la versión de `.nvmrc`                                                                                                              |
 | E2E: la web no arrancaba (404 en `/@vite/client`) y fallaban todas las pruebas con navegador; las de la API sí pasaban | Ver el párrafo siguiente                                                                                                  | Las dependencias del anfitrión se instalan antes de `docker compose up`, un paso comprueba que Vite sirve `/@vite/client` y `/src/main.tsx`, y la comprobación de salud del contenedor web pide `/@vite/client` |
+| E2E: dos pruebas del visor agotaban la espera de imagen estable (15 s)                                                 | Ver «Por qué la imagen no se estabilizaba»                                                                                | Las capturas se comparan con una tolerancia de 2 unidades por canal, también al esperar un cambio; si la imagen no se estabiliza, el error describe qué cambia                                                  |
 
 **Por qué la web perdía sus dependencias.** El contenedor web monta el repositorio y, encima,
 volúmenes propios para cada `node_modules`. En un clon nuevo esas carpetas no existen, así que
@@ -220,6 +224,18 @@ privilegios en el orden anterior de la CI. Una prueba en un contenedor mínimo c
 retirar el punto de montaje en el anfitrión desmonta el volumen dentro del contenedor, y que
 reiniciar el contenedor vuelve a montarlo. Con el orden corregido, las 9 pruebas E2E pasan en
 esas mismas condiciones.
+
+**Por qué la imagen no se estabilizaba.** Con la web ya arrancando, dos pruebas del visor
+agotaban `stableCanvas`, que esperaba dos capturas seguidas idénticas byte a byte. En local no
+se reproducía: ni con el navegador limitado a un núcleo, ni con el modo _headless shell_, ni con
+una ventana más baja. Hay que tener en cuenta que en local se usó el Chromium 158 preinstalado,
+y la CI usa el que instala Playwright 1.65.2 (Chromium 159.0.8154.6). Los artefactos de la CI no
+se pueden descargar desde el entorno de desarrollo, así que el error pasó a describir los
+cambios en el propio registro del trabajo. En las tres paradas, el cambio entre capturas era
+siempre el mismo: **un único píxel, que variaba en 1 unidad, sin ningún borrado WebGL entre
+capturas** (el visor no volvía a pintar). El píxel cae en la zona donde el texto de la licencia
+se superpone al lienzo, según la maquetación medida en local. La escena estaba quieta y la
+diferencia venía de la composición de la página.
 
 ### Limitaciones conocidas
 
@@ -239,6 +255,10 @@ esas mismas condiciones.
    regeneración idéntica se omite (las demás pruebas del modelo se ejecutan igual).
 6. **Imágenes de desarrollo:** el trabajo E2E construye las imágenes de Docker de desarrollo.
    La CI no construye imágenes de producción ni despliega nada.
+7. **Tolerancia de las capturas:** las esperas del lienzo ignoran diferencias de hasta 2
+   unidades por canal. Un cambio real de la escena que no alterase ningún píxel en más de 2
+   unidades no se detectaría. Las comprobaciones actuales (girar, acercar, trayecto, músculos
+   inervados y capas) la superan: las 9 pruebas pasan en local con la tolerancia.
 
 ## Pendientes y propuestas
 

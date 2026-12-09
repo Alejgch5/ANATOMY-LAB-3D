@@ -1,10 +1,17 @@
 import { inflateSync } from 'node:zlib';
 
 /**
- * Decodificador PNG mínimo para el diagnóstico de las pruebas del visor: lee las capturas de
- * Playwright (8 bits por canal, RGB o RGBA, sin entrelazado) y describe en qué se diferencian
- * dos de ellas. No es un decodificador general.
+ * Comparación de capturas del visor con un decodificador PNG mínimo: lee las capturas de
+ * Playwright (8 bits por canal, RGB o RGBA, sin entrelazado). No es un decodificador general.
  */
+
+/**
+ * Diferencia por canal que se trata como ruido de composición. En GitHub Actions, entre dos
+ * capturas seguidas del lienzo quieto, un píxel del texto superpuesto variaba en 1 unidad sin
+ * que WebGL volviera a pintar (docs/TESTING.md, «Primeras ejecuciones en GitHub»). Un cambio
+ * real de la escena (cámara, capas, resaltado) supera con mucho este umbral.
+ */
+export const PIXEL_NOISE = 2;
 
 interface DecodedPng {
   width: number;
@@ -73,20 +80,35 @@ function decodePng(buffer: Buffer): DecodedPng {
   return { width, height, channels, pixels };
 }
 
-/** Resumen legible de lo que cambia entre dos capturas PNG del mismo elemento. */
-export function describePngDifference(before: Buffer, after: Buffer): string {
+interface PngDifference {
+  /** Texto si no se pudieron comparar (tamaño distinto o formato no admitido). */
+  incomparable: string | null;
+  /** Píxeles con alguna diferencia. */
+  changed: number;
+  /** Píxeles cuya diferencia supera el ruido (PIXEL_NOISE). */
+  significant: number;
+  maxDelta: number;
+  region: string;
+  size: string;
+  total: number;
+}
+
+function comparePngs(before: Buffer, after: Buffer): PngDifference {
+  const empty = { changed: 0, significant: 0, maxDelta: 0, region: '', size: '', total: 0 };
   let first: DecodedPng;
   let second: DecodedPng;
   try {
     first = decodePng(before);
     second = decodePng(after);
   } catch (error) {
-    return `no se pudieron comparar: ${(error as Error).message}`;
+    return { ...empty, incomparable: `no se pudieron comparar: ${(error as Error).message}` };
   }
   if (first.width !== second.width || first.height !== second.height) {
-    return `cambia el tamaño: ${first.width}×${first.height} → ${second.width}×${second.height}`;
+    const change = `${first.width}×${first.height} → ${second.width}×${second.height}`;
+    return { ...empty, incomparable: `cambia el tamaño: ${change}` };
   }
   let changed = 0;
+  let significant = 0;
   let maxDelta = 0;
   let minX = Number.POSITIVE_INFINITY;
   let minY = Number.POSITIVE_INFINITY;
@@ -105,6 +127,7 @@ export function describePngDifference(before: Buffer, after: Buffer): string {
       }
       if (delta === 0) continue;
       changed += 1;
+      if (delta > PIXEL_NOISE) significant += 1;
       maxDelta = Math.max(maxDelta, delta);
       minX = Math.min(minX, x);
       minY = Math.min(minY, y);
@@ -112,10 +135,37 @@ export function describePngDifference(before: Buffer, after: Buffer): string {
       maxY = Math.max(maxY, y);
     }
   }
-  if (changed === 0) return 'mismos píxeles (solo cambia la codificación)';
-  const percent = ((changed * 100) / (first.width * first.height)).toFixed(2);
+  return {
+    incomparable: null,
+    changed,
+    significant,
+    maxDelta,
+    region: `x=${minX}…${maxX}, y=${minY}…${maxY}`,
+    size: `${first.width}×${first.height}`,
+    total: first.width * first.height,
+  };
+}
+
+/**
+ * true si la escena cambió entre dos capturas: algún píxel difiere más que el ruido de
+ * composición, o la captura cambió de tamaño.
+ */
+export function pngsDiffer(before: Buffer, after: Buffer): boolean {
+  if (before.equals(after)) return false;
+  const difference = comparePngs(before, after);
+  return difference.incomparable !== null || difference.significant > 0;
+}
+
+/** Resumen legible de lo que cambia entre dos capturas PNG del mismo elemento. */
+export function describePngDifference(before: Buffer, after: Buffer): string {
+  if (before.equals(after)) return 'capturas idénticas';
+  const difference = comparePngs(before, after);
+  if (difference.incomparable !== null) return difference.incomparable;
+  if (difference.changed === 0) return 'mismos píxeles (solo cambia la codificación)';
+  const percent = ((difference.changed * 100) / difference.total).toFixed(2);
   return (
-    `${changed} píxeles distintos (${percent} %) en x=${minX}…${maxX}, y=${minY}…${maxY} ` +
-    `de ${first.width}×${first.height}; diferencia máxima por canal ${maxDelta}`
+    `${difference.changed} píxeles distintos (${percent} %; ${difference.significant} por ` +
+    `encima del ruido de ${PIXEL_NOISE}) en ${difference.region} de ${difference.size}; ` +
+    `diferencia máxima por canal ${difference.maxDelta}`
   );
 }

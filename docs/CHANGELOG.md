@@ -34,6 +34,11 @@ CI en GitHub. La Fase 5 empezará cuando se autorice.
   anfitrión antes de levantar el stack y comprueba que Vite sirve los módulos de la web, y la
   comprobación de salud del contenedor web pide `/@vite/client`. La guía de desarrollo local
   explica cómo evitarlo y cómo recuperarse (`docker compose restart web`).
+- Dos E2E del visor agotaban en GitHub la espera de imagen estable: entre capturas seguidas del
+  lienzo quieto, un píxel del texto superpuesto variaba en 1 unidad sin que WebGL volviera a
+  pintar, y la espera exigía capturas idénticas. Las capturas se comparan ahora con una
+  tolerancia de 2 unidades por canal, y el error describe qué cambia (píxeles, tamaño, pintado
+  WebGL y texto superpuesto) para diagnosticarlo desde el registro de la CI.
 
 ## [0.4.0] - 2026-12-09
 

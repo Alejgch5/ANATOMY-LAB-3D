@@ -1,0 +1,273 @@
+# Pruebas
+
+> Estrategia y ejecución de las pruebas. Cifras de la última ejecución completa: cierre de la
+> Fase 3, 8 de diciembre de 2026 (Linux, en el entorno de desarrollo del proyecto).
+
+## Principios
+
+- Se prueba el comportamiento observable, no la implementación.
+- **Dependencias reales cuando es viable:** el backend se prueba contra PostgreSQL y Redis
+  reales, no contra SQLite ni simulaciones.
+- En la web, la red se simula en el límite (`fetch`) con respuestas que siguen el contrato
+  OpenAPI.
+- Las E2E recorren el stack completo (web, API, base de datos y Redis).
+- Datos de prueba siempre ficticios (`example.com`, «Ana Ficticia»).
+- **Nunca se afirma que una prueba pasó sin haberla ejecutado.**
+
+## Inventario
+
+| Suite             | Herramientas                              | Pruebas | Cobertura                         | Umbral en la CI                                      |
+| ----------------- | ----------------------------------------- | ------- | --------------------------------- | ---------------------------------------------------- |
+| Backend           | pytest, pytest-django, pytest-cov         | 153     | 97,66 %                           | 90 %                                                 |
+| Web               | Vitest, React Testing Library, jsdom      | 177     | 97,42 % sentencias, 87,65 % ramas | 90 % sentencias, 85 % ramas, 90 % funciones y líneas |
+| Núcleo del visor  | Vitest (Node, sin WebGL)                  | 96      | 99,71 % sentencias, 93,83 % ramas | 90 % sentencias, 85 % ramas, 90 % funciones y líneas |
+| Herramientas 3D   | Vitest (Node)                             | 7       | —                                 | —                                                    |
+| Cliente de la API | Vitest                                    | 3       | —                                 | —                                                    |
+| Extremo a extremo | Playwright (Chromium, WebGL por software) | 9       | —                                 | —                                                    |
+
+### Backend (`apps/backend/tests`)
+
+| Archivo                                              | Qué cubre                                                                                                                                                                                                                                                                                       |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `accounts/test_models.py`                            | Catálogo de roles sembrado, normalización y unicidad del correo, asignación de roles, superusuario                                                                                                                                                                                              |
+| `accounts/test_auth_api.py`                          | Registro, inicio y cierre de sesión, renovación con rotación y lista negra, cookies, CSRF, límites, idioma, cuentas desactivadas o borradas, hash                                                                                                                                               |
+| `accounts/test_permissions.py`                       | Permisos por rol y obligación de declarar los endpoints públicos                                                                                                                                                                                                                                |
+| `accounts/test_token_security.py`                    | Reutilización de refresh tokens (fuera y dentro del margen, tokens falsificados), purga de caducados, tarea programada y **concurrencia real** de dos rotaciones simultáneas                                                                                                                    |
+| `anatomy/test_models.py`                             | Catálogos del documento maestro, tipos de relación, regiones sin ciclos, nombres únicos, jerarquía sin ciclos, restricciones de relaciones (autorrelación, calificadores, simétricas, duplicados, reglas de dominio, accidentes), detalles por tipo, citas, prevalencia, fuentes                |
+| `anatomy/test_editorial_workflow.py`                 | Estados, permisos, cuatro ojos, notas obligatorias, versiones, proyección publicada, revisiones que no se filtran, retirada y reactivación, bloqueo de datos ficticios, fuentes verificables y reales                                                                                           |
+| `anatomy/test_public_api.py`                         | Catálogos con recuentos (también con subregiones), listado solo publicado, filtros, búsqueda sin tildes, con erratas y por relevancia, ficha, relaciones desde ambos lados, relaciones ocultas, variantes, reportes (permisos, validación, límite), 404 en formato uniforme                     |
+| `anatomy/test_admin.py`                              | Acceso por roles sin `is_staff`, edición solo en borrador, botones según rol y cuatro ojos, confirmación de transiciones, borrado, auditoría, roles concedidos, escalada de privilegios, procedencia, verificación masiva de nodos                                                              |
+| `anatomy/test_admin_editing.py`                      | Edición real con tablas en línea, borrado auditado, aprobación y retirada de activos, invalidación de mapeos, resolución de reportes                                                                                                                                                            |
+| `anatomy/test_seed_command.py`                       | Datos ficticios publicados (12 estructuras, 20 relaciones, activo con dos archivos cuyo tamaño y SHA-256 coinciden con el modelo generado, 20 nodos con capa y lateralidad), fichas de la primera demostración (trayecto, territorios, accidentes, articulación) y rechazo donde no se permiten |
+| `assets/test_assets.py`, `assets/test_assets_api.py` | Registro sembrado, aprobación de procedencia (solo administradores, 10 pasos), activos (procedencia aprobada y comercial, archivos), retirada en cascada, manifiesto, API pública de activos                                                                                                    |
+| `core/test_health.py`                                | Estado con PostgreSQL y Redis reales y respuestas 503 ante fallos                                                                                                                                                                                                                               |
+| `core/test_errors.py`                                | Formato uniforme en 404, 405 y 500 (sin detalles internos), límite de paginación                                                                                                                                                                                                                |
+| `core/test_audit.py`                                 | Auditoría: secretos ocultos y valores acotados                                                                                                                                                                                                                                                  |
+| `core/test_infrastructure.py`                        | Ajustes de prueba activos, tarea de Celery, esquema OpenAPI válido y completo, Swagger, administración, validaciones de los ajustes de producción y `check --deploy`                                                                                                                            |
+
+`pyproject.toml` fuerza `--ds=config.settings.test` porque `DJANGO_SETTINGS_MODULE`
+(definida en Docker) tendría prioridad; una prueba lo vigila.
+
+Los datos de prueba del módulo anatómico salen de `tests/anatomy/factories.py` y
+`tests/assets/factories.py`: siempre llevan `[FICTICIO]` e `is_fictitious`. Las secuencias
+de PostgreSQL no se deshacen entre pruebas, así que ninguna prueba depende de un código
+concreto (`AL-…`, `PRV-…`).
+
+### Web (`apps/web/src/**/*.test.ts(x)`)
+
+- Utilidades: `src/test/api.ts` (`mockApi`, simulación de `fetch` por `"MÉTODO /ruta/"`,
+  falla ante peticiones no previstas) y `src/test/render.tsx` (`renderApp(ruta)` con las
+  rutas reales).
+- `src/test/setup.ts` reinicia almacenamiento, stores, tema, idioma y caché antes de cada
+  prueba.
+- Cubre i18n, validaciones, navegación segura, errores, stores, cliente HTTP y renovación de
+  sesión, guardas de rutas, páginas de acceso, panel, estado del sistema, cabecera, página de
+  error, script anti-parpadeo de `index.html` y **contraste de los tokens de color**
+  (`src/styles/contrast.test.ts`).
+- **Visor 3D** (`src/features/viewer/`): jsdom no tiene WebGL, así que `src/test/viewer.tsx`
+  sustituye solo el lienzo de React Three Fiber (`FakeViewerCanvas`) y el analizador glTF. El
+  núcleo funciona de verdad. Se prueban la lista de modelos, la carga, la selección, ocultar y
+  aislar, la búsqueda y los filtros, la comparación, las relaciones, las capas y la disección,
+  las herramientas, la calidad, la exportación de métricas, el teclado, las pestañas, los
+  errores, las etiquetas y el hook en modo estricto. `ViewerCanvas.tsx` queda fuera de la
+  cobertura unitaria: lo cubren las E2E con WebGL real.
+- **Atlas** (`src/features/atlas/`, Fase 4): `src/test/anatomy.ts` aporta fichas, relaciones,
+  catálogos y resultados FICTICIOS con la forma exacta del contrato. `card/sections.test.ts`
+  prueba el perfil de cada tipo (músculo, nervio, hueso, articulación, vasos, órgano,
+  compartimento), que cada relación aparezca una sola vez y la agrupación de las restantes. Las
+  páginas cubren el inicio (sin enlaces a categorías vacías), sistemas con filtro por tipo y
+  «Cargar más», regiones con migas de pan, subregiones y modelos, la ficha completa (secciones,
+  relaciones, terminología, bibliografía, «Ver en el modelo 3D», no publicada), el reporte de
+  errores con y sin sesión, la página de resultados y el buscador global con teclado y ratón.
+- En el visor se prueban además la ficha compacta (secciones, «Resaltar» por sección, enlaces a
+  fichas fuera del modelo), el enlace profundo `?estructura=` (también a una estructura que no
+  está en el modelo), «Ver el recorrido», el árbol anatómico plegable y la barra rápida.
+- `vite-plugins/viewerAssets.test.ts`: tipos y tamaños servidos, `HEAD`, 405, 403 ante `../`,
+  404, decodificadores de la lista y build sin duplicados, con su aviso de licencia.
+
+### Núcleo del visor (`packages/viewer-core/test`)
+
+Pruebas en Node sobre objetos reales de Three.js: el raycasting, las cajas, los planos y los
+materiales funcionan sin WebGL. `test/helpers.ts` aporta un modelo, un manifiesto, controles,
+un renderer, un elemento con eventos de puntero, `fetch` y un analizador ficticios.
+
+| Archivo               | Qué cubre                                                                                                                                                              |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `basics.test.ts`      | Capas y orden de disección, emisor, store, perfiles, `detectQuality`, `chooseFile`, calidad adaptativa, métricas y resumen de fotogramas                               |
+| `materials.test.ts`   | Copia por malla, resaltado emisivo y por color, opacidad y profundidad, planos, varios materiales y restauración                                                       |
+| `scene.test.ts`       | Escena, luces y sombras, renderer (pérdida de contexto y errores de shader), vistas anatómicas, cámara, teclado, `zoom` y límites                                      |
+| `registry.test.ts`    | Nodos ↔ estructuras, grupos, nodo más profundo, nombres normalizados, ausentes, contexto, instancias, cajas y centros                                                  |
+| `interaction.test.ts` | Transparencia, visibilidad y sus motivos, resaltado, selección, raycasting (fantasma, opacidad, contexto que tapa, planos), disección, relaciones y etiquetas          |
+| `loading.test.ts`     | Descarga con progreso, SHA-256, errores HTTP, de red, de integridad y de análisis, cancelación, caché LRU, liberación y estimación de memoria                          |
+| `input.test.ts`       | Clic frente a arrastre, gestos de varios dedos, clic aditivo, paso del ratón, bloqueo y medición de rendimiento                                                        |
+| `viewer.test.ts`      | Fachada: carga progresiva que conserva el estado, caché, cancelación, errores, lienzo, clic y paso del ratón, comandos, cámara, calidad adaptativa, medición e informe |
+
+### Herramientas de activos (`tools/asset-pipeline/test`)
+
+El modelo ficticio tiene nodos únicos y respeta la convención de ejes (el músculo B queda
+por detrás del A). El nivel LOW tiene
+menos triángulos y usa Draco. Los GLB versionados coinciden con los metadatos de
+`seed_fictitious_content` y regenerarlos produce los mismos bytes.
+
+### Extremo a extremo (`tests/e2e`)
+
+1. La portada carga y el estado del sistema consulta el backend real.
+2. El tema y el idioma se aplican y se recuerdan al recargar.
+3. Recorrido de la cuenta: registro, sesión que sobrevive a la recarga sin JWT en el
+   almacenamiento, atributos de la cookie, cierre de sesión, redirección con `?next=`, error
+   con contraseña incorrecta e inicio de sesión correcto.
+4. Los catálogos anatómicos son públicos y proceden de la base de datos (a través del proxy
+   de la web).
+5. Solo se sirve contenido publicado; los 404 siguen el formato uniforme; reportar exige
+   una cuenta.
+6. **Visor 3D** con WebGL real:
+   - carga primero el nivel LOW (decodificador Draco propio) y después el HIGH;
+   - un clic en el modelo selecciona la piel y, tras retirar dos capas y volver a encuadrar
+     (la ficha abierta estrecha el lienzo), el mismo punto selecciona el músculo A;
+   - relaciones resaltadas, plano sagital, todas las etiquetas y restablecer;
+   - búsqueda y selección desde la lista, y métricas sin errores de renderizado.
+7. Con calidad baja solo se descarga el nivel LOW.
+8. **Primera demostración funcional** (`specs/first-demo.spec.ts`): los 13 pasos de la
+   sección 25 como `test.step` numerados: abrir la aplicación; ir del atlas a «Miembro
+   superior» y «Brazo» y abrir su modelo; rotar y acercar o alejar (rueda y barra rápida;
+   se comprueba que la imagen cambia); seleccionar el músculo con un clic tras la disección;
+   resaltarlo (lista, etiqueta y anuncio); su ficha compacta (origen con su accidente,
+   inserción, acción, inervación, irrigación, compartimento, variaciones, función, aplicación
+   clínica y bibliografía); ocultarlo y comprobar que el mismo clic llega al hueso; elegir el
+   nervio en el árbol anatómico; su trayecto y «Ver el recorrido»; los dos músculos que inerva
+   y su resaltado; las relaciones en el modelo; y desactivar y activar la capa de nervios.
+9. Del buscador global a la ficha completa del nervio y de la ficha al visor con la
+   estructura seleccionada (`?estructura=`).
+
+`tests/e2e/support/viewer.ts` reúne las utilidades del visor que comparten las
+especificaciones: el punto de pantalla de una coordenada del modelo en la vista anterior,
+volver a encuadrar, esperar a que la imagen del lienzo se estabilice o cambie y localizar
+estructuras. Las capturas se comparan píxel a píxel (`support/png.ts`) con una tolerancia de 2
+unidades por canal, el ruido de composición observado en GitHub. Si la imagen no se estabiliza
+o no cambia, el error describe qué píxeles cambian, si el lienzo cambió de tamaño, si WebGL
+siguió pintando y qué texto había encima.
+
+Las pruebas del visor necesitan los datos ficticios (`seed_fictitious_content`): la CI los
+crea antes de las E2E. Playwright arranca Chromium con WebGL por software (SwiftShader:
+`--use-angle=swiftshader --enable-unsafe-swiftshader`), que funciona en máquinas sin GPU.
+
+## Cómo ejecutarlas
+
+```bash
+# Backend (stack de Docker en marcha)
+docker compose exec backend pytest --cov
+
+# Datos ficticios para probar la API y la administración a mano (solo desarrollo)
+docker compose exec backend python manage.py seed_fictitious_content
+
+# Web y cliente de la API
+pnpm test
+pnpm --filter @anatomy-lab/web test:coverage
+
+# Núcleo del visor y herramientas de activos
+pnpm --filter @anatomy-lab/viewer-core test:coverage
+pnpm --filter @anatomy-lab/asset-tools test
+
+# E2E (stack levantado y datos ficticios creados; instalar el navegador una vez)
+docker compose exec backend python manage.py seed_fictitious_content
+pnpm --filter @anatomy-lab/e2e browsers:install
+pnpm e2e
+```
+
+Variables de las E2E: `E2E_BASE_URL` (por defecto `http://localhost:5173`) y
+`E2E_CHROMIUM_EXECUTABLE` (navegador ya instalado, opcional).
+
+En un clon nuevo, instala las dependencias en el anfitrión (`pnpm install`) **antes** del
+primer `docker compose up`: ver la limitación 2 de la [integración continua](#limitaciones-conocidas).
+
+## Integración continua
+
+`.github/workflows/ci.yml` se ejecuta en cada push a `main`, en cada pull request y bajo
+demanda. Un push nuevo a la misma rama cancela la ejecución en curso.
+
+| Trabajo  | Pasos                                                                                                                                                                                                                                                        |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Backend  | PostgreSQL 17 y Redis 7 como servicios; Ruff (lint y formato); `check --fail-level WARNING`; migraciones pendientes; pytest con cobertura; esquema OpenAPI sin cambios pendientes                                                                            |
+| Frontend | Formato, lint, tipos, tipos de la API sin cambios pendientes, pruebas con cobertura de la web y del núcleo del visor, pruebas del cliente de la API y de las herramientas de activos, y build                                                                |
+| E2E      | Tras los dos anteriores: dependencias de las E2E y Chromium en el anfitrión, `docker compose up --build --wait`, datos ficticios, comprobación de que Vite sirve los módulos de la web, Playwright con WebGL por software, y registros y artefactos si falla |
+
+Si algo falla, el trabajo E2E vuelca los registros de `web` y `backend` en su propio registro
+(se leen sin descargar los artefactos) y cada prueba imprime los errores del navegador: consola,
+excepciones, peticiones fallidas y respuestas HTTP de error (`tests/e2e/support/fixtures.ts`).
+
+### Primeras ejecuciones en GitHub
+
+La CI se ejecutó por primera vez en GitHub en la pull request
+[alejgch5/anatomy-lab-3d#1](https://github.com/alejgch5/anatomy-lab-3d/pull/1) (9-12-2026),
+abierta con autorización del responsable para ese fin y sin fusión automática. Destapó tres
+fallos que no aparecían en local:
+
+| Fallo                                                                                                                  | Causa                                                                                                                     | Corrección                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Frontend: la regeneración del modelo ficticio no daba los mismos bytes                                                 | Los GLB se habían generado con Node 22, y la CI usa Node 24 (`.nvmrc`): otra versión de V8 puede producir bytes distintos | GLB regenerados con Node 24; la prueba de bytes idénticos solo se exige con la versión de `.nvmrc`                                                                                                              |
+| E2E: la web no arrancaba (404 en `/@vite/client`) y fallaban todas las pruebas con navegador; las de la API sí pasaban | Ver el párrafo siguiente                                                                                                  | Las dependencias del anfitrión se instalan antes de `docker compose up`, un paso comprueba que Vite sirve `/@vite/client` y `/src/main.tsx`, y la comprobación de salud del contenedor web pide `/@vite/client` |
+| E2E: dos pruebas del visor agotaban la espera de imagen estable (15 s)                                                 | Ver «Por qué la imagen no se estabilizaba»                                                                                | Las capturas se comparan con una tolerancia de 2 unidades por canal, también al esperar un cambio; si la imagen no se estabiliza, el error describe qué cambia                                                  |
+
+**Por qué la web perdía sus dependencias.** El contenedor web monta el repositorio y, encima,
+volúmenes propios para cada `node_modules`. En un clon nuevo esas carpetas no existen, así que
+Docker las crea vacías y de root como puntos de montaje. En GitHub, `pnpm install` corre en el
+anfitrión con el usuario `runner`: no puede escribir en esas carpetas y las reemplaza por otras
+suyas. Al retirar un directorio que es punto de montaje en otro espacio de nombres, Linux
+desmonta ese montaje, y el contenedor pasa a ver el `node_modules` del anfitrión, que solo tiene
+las dependencias de las E2E. Vite, ya en marcha, no encuentra entonces su cliente
+(`vite/dist/client`) y responde 404 a las peticiones de script del navegador. Las peticiones a
+la API, que atraviesan el proxy de Vite, seguían respondiendo. En local no ocurría porque
+`node_modules` ya existía en el anfitrión antes de levantar el stack.
+
+Se reprodujo en este entorno con el `docker-compose.yml` real, un clon nuevo y un usuario sin
+privilegios en el orden anterior de la CI. Una prueba en un contenedor mínimo confirmó que
+retirar el punto de montaje en el anfitrión desmonta el volumen dentro del contenedor, y que
+reiniciar el contenedor vuelve a montarlo. Con el orden corregido, las 9 pruebas E2E pasan en
+esas mismas condiciones.
+
+**Por qué la imagen no se estabilizaba.** Con la web ya arrancando, dos pruebas del visor
+agotaban `stableCanvas`, que esperaba dos capturas seguidas idénticas byte a byte. En local no
+se reproducía: ni con el navegador limitado a un núcleo, ni con el modo _headless shell_, ni con
+una ventana más baja. Hay que tener en cuenta que en local se usó el Chromium 158 preinstalado,
+y la CI usa el que instala Playwright 1.65.2 (Chromium 159.0.8154.6). Los artefactos de la CI no
+se pueden descargar desde el entorno de desarrollo, así que el error pasó a describir los
+cambios en el propio registro del trabajo. En las tres paradas, el cambio entre capturas era
+siempre el mismo: **un único píxel, que variaba en 1 unidad, sin ningún borrado WebGL entre
+capturas** (el visor no volvía a pintar). El píxel cae en la zona donde el texto de la licencia
+se superpone al lienzo, según la maquetación medida en local. La escena estaba quieta y la
+diferencia venía de la composición de la página.
+
+### Limitaciones conocidas
+
+1. **Vite responde con `index.html` a las rutas que no encuentra.** Si una petición no lleva la
+   cabecera `Sec-Fetch-Dest: script`, que el navegador sí envía, obtiene un 200 aunque el
+   módulo falte. Las comprobaciones de la CI y del contenedor web envían esa cabecera.
+2. **Desarrollo local:** el mismo fallo aparece en Linux si se ejecuta `pnpm install` en el
+   anfitrión después del primer `docker compose up` de un clon nuevo, o si se borra
+   `node_modules` con el stack en marcha. Se arregla con `docker compose restart web`
+   ([Modo A](setup/LOCAL_DEVELOPMENT.md#5-modo-a-todo-en-docker-recomendado)). Comprobado en
+   Linux con Docker Engine; no se ha comprobado en Docker Desktop (Windows, macOS) ni en WSL.
+3. **WebGL por software:** las E2E usan SwiftShader. La CI no mide rendimiento: los objetivos
+   del [ADR 0027](decisions/0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md) exigen
+   dispositivos reales.
+4. **Un solo navegador:** solo Chromium (ver los pendientes).
+5. **Modelo ficticio:** con una versión de Node distinta de la de `.nvmrc`, la prueba de
+   regeneración idéntica se omite (las demás pruebas del modelo se ejecutan igual).
+6. **Imágenes de desarrollo:** el trabajo E2E construye las imágenes de Docker de desarrollo.
+   La CI no construye imágenes de producción ni despliega nada.
+7. **Tolerancia de las capturas:** las esperas del lienzo ignoran diferencias de hasta 2
+   unidades por canal. Un cambio real de la escena que no alterase ningún píxel en más de 2
+   unidades no se detectaría. Las comprobaciones actuales (girar, acercar, trayecto, músculos
+   inervados y capas) la superan: las 9 pruebas pasan en local con la tolerancia.
+
+## Pendientes y propuestas
+
+| Pendiente                                                                                           | Fase                         |
+| --------------------------------------------------------------------------------------------------- | ---------------------------- |
+| Auditoría de accesibilidad automática (axe) en las E2E (no se incorporó en la Fase 4)               | 5                            |
+| Regresión visual de escenas 3D (capturas con cámara fija; no se incorporó en la Fase 4)             | 5                            |
+| Mediciones de rendimiento en dispositivos reales ([protocolo](performance/MEASUREMENT_PROTOCOL.md)) | Faltan los dispositivos      |
+| Pruebas E2E en Firefox y WebKit (hoy solo Chromium)                                                 | 5                            |
+| Pruebas en Android e iOS, memoria e interacción táctil                                              | 7                            |
+| Pruebas de carga de la API                                                                          | 10                           |
+| Ejecutar `scripts/verify-environment.ps1` en Windows 11                                             | Cierre de la Fase 1 (equipo) |

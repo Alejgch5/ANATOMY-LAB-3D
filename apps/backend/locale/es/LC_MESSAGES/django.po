@@ -1,0 +1,1608 @@
+# Traducciones al español del backend de ANATOMY LAB 3D.
+# Fuente: inglés (convención de Django). Regenerar con makemessages y compilemessages
+# (ver docs/CONTRIBUTING.md).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: anatomy-lab-backend 0.2.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 03:33+0000\n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: ANATOMY LAB 3D\n"
+"Language-Team: Español\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? "
+"1 : 2;\n"
+
+msgid "Personal info"
+msgstr "Información personal"
+
+msgid "Permissions"
+msgstr "Permisos"
+
+msgid "Important dates"
+msgstr "Fechas importantes"
+
+msgid "Accounts"
+msgstr "Cuentas"
+
+msgid "code"
+msgstr "código"
+
+msgid "description"
+msgstr "descripción"
+
+msgid "role"
+msgstr "rol"
+
+msgid "roles"
+msgstr "roles"
+
+msgid "email address"
+msgstr "correo electrónico"
+
+msgid "user"
+msgstr "usuario"
+
+msgid "users"
+msgstr "usuarios"
+
+msgid "granted at"
+msgstr "asignado el"
+
+msgid "granted by"
+msgstr "asignado por"
+
+msgid "role assignment"
+msgstr "asignación de rol"
+
+msgid "role assignments"
+msgstr "asignaciones de roles"
+
+msgid "The X-Requested-With: XMLHttpRequest header is required."
+msgstr "Se requiere la cabecera X-Requested-With: XMLHttpRequest."
+
+msgid "Student"
+msgstr "Estudiante"
+
+msgid "Teacher"
+msgstr "Docente"
+
+msgid "Anatomy editor"
+msgstr "Editor anatómico"
+
+msgid "Institution administrator"
+msgstr "Administrador institucional"
+
+msgid "System administrator"
+msgstr "Administrador del sistema"
+
+msgid "Invalid email or password."
+msgstr "Correo electrónico o contraseña incorrectos."
+
+msgid "The account is not available."
+msgstr "La cuenta no está disponible."
+
+msgid "An account with this email address already exists."
+msgstr "Ya existe una cuenta con este correo electrónico."
+
+msgid "There is no active session."
+msgstr "No hay una sesión activa."
+
+msgid "Editorial workflow"
+msgstr "Flujo editorial"
+
+msgid "Changes requested"
+msgstr "Cambios solicitados"
+
+msgid "Reason for deprecation"
+msgstr "Motivo de la retirada"
+
+msgid "Editorial status"
+msgstr "Estado editorial"
+
+msgid "Published version"
+msgstr "Versión publicada"
+
+msgid "Visible to students"
+msgstr "Visible para los estudiantes"
+
+msgid "Yes"
+msgstr "Sí"
+
+msgid "No"
+msgstr "No"
+
+msgid "Data"
+msgstr "Datos"
+
+msgid "Fictitious (development and tests only)"
+msgstr "Ficticios (solo desarrollo y pruebas)"
+
+msgid "Editing"
+msgstr "Edición"
+
+msgid "Only drafts can be edited. Use the actions above to change the status."
+msgstr ""
+"Solo se pueden editar los borradores. Usa las acciones de arriba para "
+"cambiar el estado."
+
+msgid "Precision and context"
+msgstr "Precisión y contexto"
+
+msgid "Description"
+msgstr "Descripción"
+
+msgid "parent structure"
+msgstr "estructura padre"
+
+msgid "hierarchy: parent structures"
+msgstr "jerarquía: estructuras padre"
+
+msgid "Card texts"
+msgstr "Textos de la ficha"
+
+msgid "preferred name (Spanish)"
+msgstr "nombre preferido (español)"
+
+msgid "Text in any name or synonym (accents and case are ignored)."
+msgstr ""
+"Texto en cualquier nombre o sinónimo (no distingue tildes ni mayúsculas)."
+
+msgid "System code."
+msgstr "Código del sistema."
+
+msgid "Region code (includes its subregions)."
+msgstr "Código de la región (incluye sus subregiones)."
+
+msgid "Direct children of this structure."
+msgstr "Hijos directos de esta estructura."
+
+msgid "Describe the problem you found."
+msgstr "Describe el problema que has encontrado."
+
+msgid "Only published content can be reported."
+msgstr "Solo se puede reportar contenido publicado."
+
+msgid "Anatomy"
+msgstr "Anatomía"
+
+msgid "Muscle"
+msgstr "Músculo"
+
+msgid "Nerve"
+msgstr "Nervio"
+
+msgid "Bone"
+msgstr "Hueso"
+
+msgid "Joint"
+msgstr "Articulación"
+
+msgid "Artery"
+msgstr "Arteria"
+
+msgid "Vein"
+msgstr "Vena"
+
+msgid "Organ"
+msgstr "Órgano"
+
+msgid "Ligament"
+msgstr "Ligamento"
+
+msgid "Cartilage"
+msgstr "Cartílago"
+
+msgid "Tendon"
+msgstr "Tendón"
+
+msgid "Fascia"
+msgstr "Fascia"
+
+msgid "Gland"
+msgstr "Glándula"
+
+msgid "Lymph node"
+msgstr "Nódulo linfático"
+
+msgid "Vessel"
+msgstr "Vaso"
+
+msgid "Tissue"
+msgstr "Tejido"
+
+msgid "Nerve plexus"
+msgstr "Plexo nervioso"
+
+msgid "Ganglion"
+msgstr "Ganglio"
+
+msgid "Nucleus"
+msgstr "Núcleo"
+
+msgid "Tract"
+msgstr "Tracto"
+
+msgid "Membrane"
+msgstr "Membrana"
+
+msgid "Space or cavity"
+msgstr "Espacio o cavidad"
+
+msgid "Compartment"
+msgstr "Compartimento"
+
+msgid "Skin"
+msgstr "Piel"
+
+msgid "Subcutaneous tissue"
+msgstr "Tejido subcutáneo"
+
+msgid "Muscles"
+msgstr "Músculos"
+
+msgid "Tendons"
+msgstr "Tendones"
+
+msgid "Ligaments"
+msgstr "Ligamentos"
+
+msgid "Bones"
+msgstr "Huesos"
+
+msgid "Joints"
+msgstr "Articulaciones"
+
+msgid "Nerves"
+msgstr "Nervios"
+
+msgid "Arteries"
+msgstr "Arterias"
+
+msgid "Veins"
+msgstr "Venas"
+
+msgid "Organs"
+msgstr "Órganos"
+
+msgid "Lymphatic structures"
+msgstr "Estructuras linfáticas"
+
+msgid "Main structure"
+msgstr "Estructura principal"
+
+msgid "Part of a structure"
+msgstr "Parte de una estructura"
+
+msgid "Fine detail"
+msgstr "Detalle fino"
+
+msgid "Spanish"
+msgstr "Español"
+
+msgid "English"
+msgstr "Inglés"
+
+msgid "Latin"
+msgstr "Latín"
+
+msgid "Preferred name"
+msgstr "Nombre preferido"
+
+msgid "Synonym"
+msgstr "Sinónimo"
+
+msgid "Eponym"
+msgstr "Epónimo"
+
+msgid "Abbreviation"
+msgstr "Abreviatura"
+
+msgid "Obsolete term"
+msgstr "Término en desuso"
+
+msgid "Terminologia Anatomica, 2nd edition"
+msgstr "Terminologia Anatomica, 2.ª edición"
+
+msgid "Terminologia Anatomica (1998)"
+msgstr "Terminologia Anatomica (1998)"
+
+msgid "Foundational Model of Anatomy"
+msgstr "Foundational Model of Anatomy"
+
+msgid "Other"
+msgstr "Otro"
+
+msgid "Part of"
+msgstr "Parte de"
+
+msgid "Type of"
+msgstr "Tipo de"
+
+msgid "Functional"
+msgstr "Funcional"
+
+msgid "Structural"
+msgstr "Estructural"
+
+msgid "Topographic"
+msgstr "Topográfica"
+
+msgid "Motor"
+msgstr "Motor"
+
+msgid "Sensory"
+msgstr "Sensitivo"
+
+msgid "Sympathetic"
+msgstr "Simpático"
+
+msgid "Parasympathetic"
+msgstr "Parasimpático"
+
+msgid "Venous"
+msgstr "Venoso"
+
+msgid "Lymphatic"
+msgstr "Linfático"
+
+msgid "Face (surface)"
+msgstr "Cara (superficie)"
+
+msgid "Border"
+msgstr "Borde"
+
+msgid "Angle"
+msgstr "Ángulo"
+
+msgid "Head"
+msgstr "Cabeza"
+
+msgid "Neck"
+msgstr "Cuello"
+
+msgid "Process"
+msgstr "Apófisis (proceso)"
+
+msgid "Tuberosity"
+msgstr "Tuberosidad"
+
+msgid "Tubercle"
+msgstr "Tubérculo"
+
+msgid "Condyle"
+msgstr "Cóndilo"
+
+msgid "Epicondyle"
+msgstr "Epicóndilo"
+
+msgid "Crest"
+msgstr "Cresta"
+
+msgid "Line"
+msgstr "Línea"
+
+msgid "Spine"
+msgstr "Espina"
+
+msgid "Fossa"
+msgstr "Fosa"
+
+msgid "Notch"
+msgstr "Escotadura (incisura)"
+
+msgid "Groove"
+msgstr "Surco"
+
+msgid "Foramen"
+msgstr "Agujero (foramen)"
+
+msgid "Canal"
+msgstr "Conducto (canal)"
+
+msgid "Facet"
+msgstr "Carilla"
+
+msgid "Articular surface"
+msgstr "Superficie articular"
+
+msgid "Surface landmark"
+msgstr "Referencia de superficie"
+
+msgid "Long"
+msgstr "Largo"
+
+msgid "Short"
+msgstr "Corto"
+
+msgid "Flat"
+msgstr "Plano"
+
+msgid "Irregular"
+msgstr "Irregular"
+
+msgid "Sesamoid"
+msgstr "Sesamoideo"
+
+msgid "Pneumatic"
+msgstr "Neumático"
+
+msgid "Mixed"
+msgstr "Mixto"
+
+msgid "Autonomic"
+msgstr "Autónomo"
+
+msgid "Fibrous"
+msgstr "Fibrosa"
+
+msgid "Cartilaginous"
+msgstr "Cartilaginosa"
+
+msgid "Synovial"
+msgstr "Sinovial"
+
+msgid "Plane"
+msgstr "Plana"
+
+msgid "Hinge"
+msgstr "Bisagra (gínglimo)"
+
+msgid "Pivot"
+msgstr "Trocoide (pivote)"
+
+msgid "Bicondylar"
+msgstr "Bicondílea"
+
+msgid "Ellipsoid"
+msgstr "Elipsoidea"
+
+msgid "Saddle"
+msgstr "Selar (en silla de montar)"
+
+msgid "Spheroidal (ball and socket)"
+msgstr "Esferoidea (enartrosis)"
+
+msgid "Capsular"
+msgstr "Capsular"
+
+msgid "Extracapsular"
+msgstr "Extracapsular"
+
+msgid "Intracapsular"
+msgstr "Intracapsular"
+
+msgid "Visceral"
+msgstr "Visceral"
+
+msgid "Terminology"
+msgstr "Terminología"
+
+msgid "Anatomical content"
+msgstr "Contenido anatómico"
+
+msgid "Relationship"
+msgstr "Relación"
+
+msgid "Reference"
+msgstr "Referencia"
+
+msgid "3D model"
+msgstr "Modelo 3D"
+
+msgid "Open"
+msgstr "Abierto"
+
+msgid "In review"
+msgstr "En revisión"
+
+msgid "Resolved"
+msgstr "Resuelto"
+
+msgid "Rejected"
+msgstr "Rechazado"
+
+msgid "Structure"
+msgstr "Estructura"
+
+msgid "Published"
+msgstr "Publicado"
+
+msgid "Deprecated"
+msgstr "Retirado"
+
+msgid "Outgoing"
+msgstr "Saliente"
+
+msgid "Incoming"
+msgstr "Entrante"
+
+msgid "Symmetric"
+msgstr "Simétrica"
+
+msgid "name (Spanish)"
+msgstr "nombre (español)"
+
+msgid "name (English)"
+msgstr "nombre (inglés)"
+
+msgid "name (Latin)"
+msgstr "nombre (latín)"
+
+msgid "description (Spanish)"
+msgstr "descripción (español)"
+
+msgid "description (English)"
+msgstr "descripción (inglés)"
+
+msgid "display order"
+msgstr "orden de presentación"
+
+msgid "active"
+msgstr "activo"
+
+msgid "anatomical system"
+msgstr "sistema anatómico"
+
+msgid "anatomical systems"
+msgstr "sistemas anatómicos"
+
+msgid "parent region"
+msgstr "región padre"
+
+msgid "anatomical region"
+msgstr "región anatómica"
+
+msgid "anatomical regions"
+msgstr "regiones anatómicas"
+
+msgid "A region cannot be inside itself."
+msgstr "Una región no puede estar dentro de sí misma."
+
+msgid "anatomical discipline"
+msgstr "disciplina anatómica"
+
+msgid "anatomical disciplines"
+msgstr "disciplinas anatómicas"
+
+msgid "inverse code"
+msgstr "código inverso"
+
+msgid "category"
+msgstr "categoría"
+
+msgid "symmetric"
+msgstr "simétrica"
+
+msgid "label (Spanish)"
+msgstr "etiqueta (español)"
+
+msgid "label (English)"
+msgstr "etiqueta (inglés)"
+
+msgid "inverse label (Spanish)"
+msgstr "etiqueta inversa (español)"
+
+msgid "inverse label (English)"
+msgstr "etiqueta inversa (inglés)"
+
+msgid "relationship type"
+msgstr "tipo de relación"
+
+msgid "relationship types"
+msgstr "tipos de relación"
+
+msgid "source"
+msgstr "fuente"
+
+msgid "structure"
+msgstr "estructura"
+
+msgid "relationship"
+msgstr "relación"
+
+msgid "landmark"
+msgstr "accidente"
+
+msgid "variant"
+msgstr "variante"
+
+msgid "supported data"
+msgstr "dato respaldado"
+
+msgid "What this citation supports, e.g. “action” or “course”."
+msgstr "Qué respalda esta cita, p. ej., «acción» o «trayecto»."
+
+msgid "location in the source"
+msgstr "localización en la fuente"
+
+msgid "Page, figure, table or section."
+msgstr "Página, figura, tabla o sección."
+
+msgid "note"
+msgstr "nota"
+
+msgid "citation"
+msgstr "cita"
+
+msgid "citations"
+msgstr "citas"
+
+msgid "The landmark must belong to the cited structure."
+msgstr "El accidente debe pertenecer a la estructura citada."
+
+msgid "The variant must belong to the cited structure."
+msgstr "La variante debe pertenecer a la estructura citada."
+
+msgid "A citation supports a landmark or a variant, not both."
+msgstr "Una cita respalda un accidente o una variante, no ambos."
+
+msgid "These details do not apply to this type of structure."
+msgstr "Estos detalles no corresponden a este tipo de estructura."
+
+msgid "action (Spanish)"
+msgstr "acción (español)"
+
+msgid "action (English)"
+msgstr "acción (inglés)"
+
+msgid "muscle details"
+msgstr "detalles del músculo"
+
+msgid "roots"
+msgstr "raíces"
+
+msgid "Spinal segments, e.g. C5-C6."
+msgstr "Segmentos medulares, p. ej., C5-C6."
+
+msgid "fiber type"
+msgstr "tipo de fibras"
+
+msgid "course (Spanish)"
+msgstr "trayecto (español)"
+
+msgid "course (English)"
+msgstr "trayecto (inglés)"
+
+msgid "nerve details"
+msgstr "detalles del nervio"
+
+msgid "shape"
+msgstr "forma"
+
+msgid "bone details"
+msgstr "detalles del hueso"
+
+msgid "structural class"
+msgstr "clase estructural"
+
+msgid "synovial subtype"
+msgstr "subtipo sinovial"
+
+msgid "capsule (Spanish)"
+msgstr "cápsula (español)"
+
+msgid "capsule (English)"
+msgstr "cápsula (inglés)"
+
+msgid "axes (Spanish)"
+msgstr "ejes (español)"
+
+msgid "axes (English)"
+msgstr "ejes (inglés)"
+
+msgid "movements (Spanish)"
+msgstr "movimientos (español)"
+
+msgid "movements (English)"
+msgstr "movimientos (inglés)"
+
+msgid "stability (Spanish)"
+msgstr "estabilidad (español)"
+
+msgid "stability (English)"
+msgstr "estabilidad (inglés)"
+
+msgid "articular surfaces"
+msgstr "superficies articulares"
+
+msgid "joint details"
+msgstr "detalles de la articulación"
+
+msgid "vessel details"
+msgstr "detalles del vaso"
+
+msgid "location (Spanish)"
+msgstr "ubicación (español)"
+
+msgid "location (English)"
+msgstr "ubicación (inglés)"
+
+msgid "organ details"
+msgstr "detalles del órgano"
+
+msgid "ligament type"
+msgstr "tipo de ligamento"
+
+msgid "ligament details"
+msgstr "detalles del ligamento"
+
+msgid "type"
+msgstr "tipo"
+
+msgid "palpable"
+msgstr "palpable"
+
+msgid "Relevant for surface anatomy."
+msgstr "Relevante para la anatomía de superficie."
+
+msgid "anatomical landmark"
+msgstr "accidente anatómico"
+
+msgid "anatomical landmarks"
+msgstr "accidentes anatómicos"
+
+msgid "title (Spanish)"
+msgstr "título (español)"
+
+msgid "title (English)"
+msgstr "título (inglés)"
+
+msgid "prevalence (%)"
+msgstr "prevalencia (%)"
+
+msgid "Only with a citation that supports it."
+msgstr "Solo con una cita que la respalde."
+
+msgid "clinical significance (Spanish)"
+msgstr "importancia clínica (español)"
+
+msgid "clinical significance (English)"
+msgstr "importancia clínica (inglés)"
+
+msgid "anatomical variant"
+msgstr "variante anatómica"
+
+msgid "anatomical variants"
+msgstr "variantes anatómicas"
+
+msgid "entity type"
+msgstr "tipo de entidad"
+
+msgid "entity id"
+msgstr "identificador de la entidad"
+
+msgid "version"
+msgstr "versión"
+
+msgid "action"
+msgstr "acción"
+
+msgid "snapshot"
+msgstr "instantánea"
+
+msgid "actor"
+msgstr "usuario"
+
+msgid "date"
+msgstr "fecha"
+
+msgid "content version"
+msgstr "versión del contenido"
+
+msgid "content versions"
+msgstr "versiones del contenido"
+
+msgid "source structure"
+msgstr "estructura de origen"
+
+msgid "target structure"
+msgstr "estructura de destino"
+
+msgid "qualifier"
+msgstr "calificador"
+
+msgid "landmark of the source"
+msgstr "accidente del origen"
+
+msgid "landmark of the target"
+msgstr "accidente del destino"
+
+msgid "context region"
+msgstr "región de contexto"
+
+msgid "context (Spanish)"
+msgstr "contexto (español)"
+
+msgid "context (English)"
+msgstr "contexto (inglés)"
+
+msgid "anatomical relationship"
+msgstr "relación anatómica"
+
+msgid "anatomical relationships"
+msgstr "relaciones anatómicas"
+
+msgid "A structure cannot be related to itself."
+msgstr "Una estructura no puede relacionarse consigo misma."
+
+msgid "The landmark must belong to the source structure."
+msgstr "El accidente debe pertenecer a la estructura de origen."
+
+msgid "The landmark must belong to the target structure."
+msgstr "El accidente debe pertenecer a la estructura de destino."
+
+msgid "reported by"
+msgstr "reportado por"
+
+msgid "message"
+msgstr "mensaje"
+
+msgid "status"
+msgstr "estado"
+
+msgid "resolution note"
+msgstr "nota de resolución"
+
+msgid "resolved by"
+msgstr "resuelto por"
+
+msgid "resolved at"
+msgstr "resuelto el"
+
+msgid "content report"
+msgstr "reporte de contenido"
+
+msgid "content reports"
+msgstr "reportes de contenido"
+
+msgid "3D layer"
+msgstr "capa 3D"
+
+msgid "precision level"
+msgstr "nivel de precisión"
+
+msgid "function (Spanish)"
+msgstr "función (español)"
+
+msgid "function (English)"
+msgstr "función (inglés)"
+
+msgid "clinical application (Spanish)"
+msgstr "aplicación clínica (español)"
+
+msgid "clinical application (English)"
+msgstr "aplicación clínica (inglés)"
+
+msgid "systems"
+msgstr "sistemas"
+
+msgid "regions"
+msgstr "regiones"
+
+msgid "anatomical structure"
+msgstr "estructura anatómica"
+
+msgid "anatomical structures"
+msgstr "estructuras anatómicas"
+
+msgid "(unnamed)"
+msgstr "(sin nombre)"
+
+msgid "system"
+msgstr "sistema"
+
+msgid "primary"
+msgstr "principal"
+
+msgid "system membership"
+msgstr "pertenencia a un sistema"
+
+msgid "system memberships"
+msgstr "pertenencia a sistemas"
+
+msgid "region"
+msgstr "región"
+
+msgid "region membership"
+msgstr "pertenencia a una región"
+
+msgid "region memberships"
+msgstr "pertenencia a regiones"
+
+msgid "language"
+msgstr "idioma"
+
+msgid "name type"
+msgstr "tipo de nombre"
+
+msgid "name"
+msgstr "nombre"
+
+msgid "terminology source"
+msgstr "fuente terminológica"
+
+msgid "Term identifier, page or section."
+msgstr "Identificador del término, página o sección."
+
+msgid "structure name"
+msgstr "nombre de la estructura"
+
+msgid "structure names"
+msgstr "nombres de la estructura"
+
+msgid "identifier"
+msgstr "identificador"
+
+msgid "notes"
+msgstr "notas"
+
+msgid "external identifier"
+msgstr "identificador externo"
+
+msgid "external identifiers"
+msgstr "identificadores externos"
+
+msgid "child structure"
+msgstr "estructura hija"
+
+msgid "hierarchy type"
+msgstr "tipo de jerarquía"
+
+msgid "hierarchy link"
+msgstr "vínculo jerárquico"
+
+msgid "hierarchy links"
+msgstr "vínculos jerárquicos"
+
+msgid "This link would create a cycle in the hierarchy."
+msgstr "Este vínculo crearía un ciclo en la jerarquía."
+
+msgid "This qualifier does not apply to this type of relationship."
+msgstr "Este calificador no corresponde a este tipo de relación."
+
+msgid "This type of structure cannot be the origin of this relationship."
+msgstr "Este tipo de estructura no puede ser el origen de esta relación."
+
+msgid "This type of structure cannot be the target of this relationship."
+msgstr "Este tipo de estructura no puede ser el destino de esta relación."
+
+msgid "Both structures must belong to the same family (nerves or vessels)."
+msgstr "Ambas estructuras deben ser de la misma familia (nervios o vasos)."
+
+msgid "Unknown editorial action."
+msgstr "Acción editorial desconocida."
+
+msgid "Only anatomy editors can change the editorial status."
+msgstr "Solo los editores anatómicos pueden cambiar el estado editorial."
+
+#, python-format
+msgid "This action is not available in the status “%(status)s”."
+msgstr "Esta acción no está disponible en el estado «%(status)s»."
+
+msgid ""
+"The review must be done by a different person from the one who submitted."
+msgstr ""
+"La revisión debe hacerla una persona distinta de quien envió el contenido."
+
+msgid "Content that was never published is deleted, not deprecated."
+msgstr "El contenido que nunca se publicó se borra; no se retira."
+
+msgid "Explain the reason in the note."
+msgstr "Explica el motivo en la nota."
+
+msgid "Add at least one citation of a bibliographic source."
+msgstr "Añade al menos una cita de una fuente bibliográfica."
+
+#, python-format
+msgid ""
+"The source “%(source)s” needs a DOI, PMID, ISBN or URL to be verifiable."
+msgstr ""
+"La fuente «%(source)s» necesita un DOI, PMID, ISBN o URL para ser "
+"verificable."
+
+#, python-format
+msgid "Real content cannot cite the fictitious source “%(source)s”."
+msgstr "El contenido real no puede citar la fuente ficticia «%(source)s»."
+
+msgid "Add the preferred name in Spanish."
+msgstr "Añade el nombre preferido en español."
+
+msgid "Add the preferred name in English."
+msgstr "Añade el nombre preferido en inglés."
+
+msgid "Assign at least one anatomical system."
+msgstr "Asigna al menos un sistema anatómico."
+
+msgid "Write the description in Spanish."
+msgstr "Escribe la descripción en español."
+
+#, python-format
+msgid "Add the English name of the landmark “%(name)s”."
+msgstr "Añade el nombre en inglés del accidente «%(name)s»."
+
+#, python-format
+msgid ""
+"Remove the details that do not match the type of the structure (%(kind)s)."
+msgstr ""
+"Elimina los detalles que no corresponden al tipo de la estructura (%(kind)s)."
+
+msgid "Real content cannot belong to a fictitious structure."
+msgstr "El contenido real no puede pertenecer a una estructura ficticia."
+
+msgid "A real relationship cannot connect fictitious structures."
+msgstr "Una relación real no puede unir estructuras ficticias."
+
+msgid "Fictitious data cannot be published in this environment."
+msgstr "En este entorno no se pueden publicar datos ficticios."
+
+msgid "1-4. Author, source, license and restrictions"
+msgstr "1-4. Autor, fuente, licencia y restricciones"
+
+msgid "5-9. Attribution, modifications, use and version"
+msgstr "5-9. Atribución, modificaciones, uso y versión"
+
+msgid "10. Approval"
+msgstr "10. Aprobación"
+
+msgid "Approve the incorporation"
+msgstr "Aprobar la incorporación"
+
+msgid "Reject"
+msgstr "Rechazar"
+
+msgid "Withdraw (also retires its assets)"
+msgstr "Retirar (retira también sus activos)"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Pending steps"
+msgstr "Pasos pendientes"
+
+msgid "None: ready to approve."
+msgstr "Ninguno: listo para aprobar."
+
+msgid "Approve the asset"
+msgstr "Aprobar el activo"
+
+msgid "Retire"
+msgstr "Retirar"
+
+#, python-format
+msgid "%(count)d mappings updated."
+msgstr "%(count)d correspondencias actualizadas."
+
+msgid "Verify the selected mappings"
+msgstr "Verificar las correspondencias seleccionadas"
+
+msgid "Reject the selected mappings"
+msgstr "Rechazar las correspondencias seleccionadas"
+
+msgid "3D assets and provenance"
+msgstr "Activos 3D y procedencia"
+
+msgid "Image"
+msgstr "Imagen"
+
+msgid "Text"
+msgstr "Texto"
+
+msgid "Dataset"
+msgstr "Conjunto de datos"
+
+msgid "To be verified"
+msgstr "Por verificar"
+
+msgid "Under evaluation"
+msgstr "En evaluación"
+
+msgid "Approved"
+msgstr "Aprobado"
+
+msgid "Withdrawn"
+msgstr "Retirado"
+
+msgid "Texture"
+msgstr "Textura"
+
+msgid "Proposed"
+msgstr "Propuesto"
+
+msgid "Retired"
+msgstr "Retirado"
+
+msgid "High"
+msgstr "Alto"
+
+msgid "Medium"
+msgstr "Medio"
+
+msgid "Low"
+msgstr "Bajo"
+
+msgid "Left"
+msgstr "Izquierdo"
+
+msgid "Right"
+msgstr "Derecho"
+
+msgid "Midline (unpaired)"
+msgstr "Línea media (impar)"
+
+msgid "Not applicable"
+msgstr "No aplica"
+
+msgid "Pending verification"
+msgstr "Pendiente de verificación"
+
+msgid "Verified"
+msgstr "Verificado"
+
+msgid "material"
+msgstr "material"
+
+msgid "material type"
+msgstr "tipo de material"
+
+msgid "author or rights holder"
+msgstr "autor o titular de los derechos"
+
+msgid "license"
+msgstr "licencia"
+
+msgid "license version"
+msgstr "versión de la licencia"
+
+msgid "license text"
+msgstr "texto de la licencia"
+
+msgid "restrictions"
+msgstr "restricciones"
+
+msgid "required attribution"
+msgstr "atribución exigida"
+
+msgid "modifications"
+msgstr "modificaciones"
+
+msgid "commercial use allowed"
+msgstr "permite uso comercial"
+
+msgid "share-alike required"
+msgstr "exige compartir igual"
+
+msgid "redistribution allowed"
+msgstr "permite redistribuir"
+
+msgid ""
+"Whether the license lets us distribute the material or its adaptations to "
+"users (the web and the apps send the files to every device)."
+msgstr ""
+"Si la licencia permite entregar el material o sus adaptaciones a los usuarios "
+"(la web y las aplicaciones envían los archivos a cada dispositivo)."
+
+msgid "material version"
+msgstr "versión del material"
+
+msgid "retrieved on"
+msgstr "obtenido el"
+
+msgid "SHA-256 checksum"
+msgstr "suma de comprobación SHA-256"
+
+msgid "status reason"
+msgstr "motivo del estado"
+
+msgid "approved by"
+msgstr "aprobado por"
+
+msgid "approved at"
+msgstr "aprobado el"
+
+msgid "legal review"
+msgstr "revisión legal"
+
+msgid "fictitious data"
+msgstr "datos ficticios"
+
+msgid "created by"
+msgstr "creado por"
+
+msgid "provenance record"
+msgstr "registro de procedencia"
+
+msgid "provenance register"
+msgstr "registro de procedencia"
+
+msgid "Identify the author or rights holder."
+msgstr "Identifica al autor o titular de los derechos."
+
+msgid "Identify the source."
+msgstr "Identifica la fuente."
+
+msgid "Record the license and a link to its text."
+msgstr "Registra la licencia y un enlace a su texto."
+
+msgid "Record the required attribution."
+msgstr "Registra la atribución exigida."
+
+msgid "Determine whether commercial use is allowed."
+msgstr "Determina si permite el uso comercial."
+
+msgid "Determine whether adaptations must be shared alike."
+msgstr "Determina si exige compartir igual las adaptaciones."
+
+msgid "Determine whether the material may be redistributed."
+msgstr "Determina si permite redistribuir el material."
+
+msgid "Describe the modifications, or state that there are none."
+msgstr "Describe las modificaciones o indica que no las hay."
+
+msgid "Record the version or retrieval date of the material."
+msgstr "Registra la versión o la fecha de obtención del material."
+
+msgid "title"
+msgstr "título"
+
+msgid "proposed by"
+msgstr "propuesto por"
+
+msgid "3D asset"
+msgstr "activo 3D"
+
+msgid "3D assets"
+msgstr "activos 3D"
+
+msgid "The provenance record must be approved first."
+msgstr "Primero debe aprobarse el registro de procedencia."
+
+msgid "The license of the material must allow commercial use."
+msgstr "La licencia del material debe permitir el uso comercial."
+
+msgid "The license of the material must allow redistribution."
+msgstr "La licencia del material debe permitir su redistribución."
+
+msgid "Add at least one file."
+msgstr "Añade al menos un archivo."
+
+msgid "asset"
+msgstr "activo"
+
+msgid "level of detail"
+msgstr "nivel de detalle"
+
+msgid "format"
+msgstr "formato"
+
+msgid "storage key"
+msgstr "clave de almacenamiento"
+
+msgid ""
+"Path in the S3-compatible storage, e.g. models/upper-limb/v1/muscles-high.glb"
+msgstr ""
+"Ruta en el almacenamiento S3 compatible, p. ej., models/upper-limb/v1/"
+"muscles-high.glb"
+
+msgid "size (bytes)"
+msgstr "tamaño (bytes)"
+
+msgid "compression"
+msgstr "compresión"
+
+msgid "asset file"
+msgstr "archivo del activo"
+
+msgid "asset files"
+msgstr "archivos del activo"
+
+msgid "node name"
+msgstr "nombre del nodo"
+
+msgid "laterality"
+msgstr "lateralidad"
+
+msgid "verified by"
+msgstr "verificado por"
+
+msgid "verified at"
+msgstr "verificado el"
+
+msgid "node mapping"
+msgstr "correspondencia de nodo"
+
+msgid "node mappings"
+msgstr "correspondencias de nodos"
+
+msgid "Fictitious data cannot be approved in this environment."
+msgstr "En este entorno no se pueden aprobar datos ficticios."
+
+msgid "Only a system administrator can approve material."
+msgstr "Solo un administrador del sistema puede aprobar material."
+
+msgid "Only records under evaluation can be approved."
+msgstr "Solo se pueden aprobar registros en evaluación."
+
+msgid "Only a system administrator can reject material."
+msgstr "Solo un administrador del sistema puede rechazar material."
+
+msgid "Only records under evaluation can be rejected."
+msgstr "Solo se pueden rechazar registros en evaluación."
+
+msgid "Only a system administrator can withdraw material."
+msgstr "Solo un administrador del sistema puede retirar material."
+
+msgid "Only approved records can be withdrawn."
+msgstr "Solo se pueden retirar registros aprobados."
+
+msgid "Only anatomy editors can approve assets."
+msgstr "Solo los editores anatómicos pueden aprobar activos."
+
+msgid "Only proposed assets can be approved."
+msgstr "Solo se pueden aprobar activos propuestos."
+
+msgid "Only anatomy editors can retire assets."
+msgstr "Solo los editores anatómicos pueden retirar activos."
+
+msgid "The asset is already retired."
+msgstr "El activo ya está retirado."
+
+msgid "Only anatomy editors can review node mappings."
+msgstr ""
+"Solo los editores anatómicos pueden revisar las correspondencias de nodos."
+
+msgid "Unknown mapping status."
+msgstr "Estado de correspondencia desconocido."
+
+msgid "The mappings of a retired asset cannot be reviewed."
+msgstr "No se pueden revisar las correspondencias de un activo retirado."
+
+msgid "This action is not available."
+msgstr "Esta acción no está disponible."
+
+#, python-format
+msgid "Done: %(action)s."
+msgstr "Hecho: %(action)s."
+
+msgid "Core"
+msgstr "Núcleo"
+
+msgid "Draft"
+msgstr "Borrador"
+
+msgid "Under review"
+msgstr "En revisión"
+
+msgid "Submit for review"
+msgstr "Enviar a revisión"
+
+msgid "Return to draft"
+msgstr "Volver a borrador"
+
+msgid "Request changes"
+msgstr "Solicitar cambios"
+
+msgid "Verify"
+msgstr "Verificar"
+
+msgid "Publish"
+msgstr "Publicar"
+
+msgid "Start a revision"
+msgstr "Iniciar una revisión"
+
+msgid "Deprecate"
+msgstr "Retirar"
+
+msgid "Reactivate"
+msgstr "Reactivar"
+
+msgid "editorial status"
+msgstr "estado editorial"
+
+msgid "published version"
+msgstr "versión publicada"
+
+msgid "visible to students"
+msgstr "visible para los estudiantes"
+
+msgid "A published version is currently visible to students."
+msgstr "Hay una versión publicada visible para los estudiantes."
+
+msgid ""
+"Development and test data. It can only be published where the settings allow "
+"it, never in production."
+msgstr ""
+"Datos de desarrollo y pruebas. Solo se publican donde los ajustes lo "
+"permiten, nunca en producción."
+
+msgid "submitted by"
+msgstr "enviado por"
+
+msgid "submitted at"
+msgstr "enviado el"
+
+msgid "published by"
+msgstr "publicado por"
+
+msgid "published at"
+msgstr "publicado el"
+
+msgid "deprecation reason"
+msgstr "motivo de la retirada"
+
+msgid "The submitted data is not valid."
+msgstr "Los datos enviados no son válidos."
+
+msgid "created at"
+msgstr "creado el"
+
+msgid "updated at"
+msgstr "actualizado el"
+
+msgid "Create"
+msgstr "Alta"
+
+msgid "Update"
+msgstr "Cambio"
+
+msgid "Delete"
+msgstr "Baja"
+
+msgid "Editorial transition"
+msgstr "Transición editorial"
+
+msgid "Role granted"
+msgstr "Rol concedido"
+
+msgid "Role revoked"
+msgstr "Rol retirado"
+
+msgid "Security event"
+msgstr "Evento de seguridad"
+
+msgid "target type"
+msgstr "tipo de objeto"
+
+msgid "target id"
+msgstr "identificador del objeto"
+
+msgid "target"
+msgstr "objeto"
+
+msgid "changes"
+msgstr "cambios"
+
+msgid "audit log entry"
+msgstr "entrada de auditoría"
+
+msgid "audit log"
+msgstr "registro de auditoría"
+
+msgid "Home"
+msgstr "Inicio"
+
+#, python-format
+msgid "Confirm “%(action)s” for: %(object)s"
+msgstr "Confirma «%(action)s» para: %(object)s"
+
+msgid "Note (optional)"
+msgstr "Nota (opcional)"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "The request is not valid."
+msgstr "La solicitud no es válida."
+
+msgid "You do not have permission to perform this action."
+msgstr "No tienes permiso para realizar esta acción."
+
+msgid "The requested resource was not found."
+msgstr "No se encontró el recurso solicitado."
+
+msgid "An unexpected error occurred."
+msgstr "Se produjo un error inesperado."
+
+msgid "Publication"
+msgstr "Publicación"
+
+msgid "Identifiers (at least one makes it verifiable)"
+msgstr "Identificadores (con uno basta para que sea verificable)"
+
+msgid "verifiable"
+msgstr "verificable"
+
+msgid "References"
+msgstr "Referencias"
+
+msgid "Book"
+msgstr "Libro"
+
+msgid "Journal article"
+msgstr "Artículo de revista"
+
+msgid "Atlas"
+msgstr "Atlas"
+
+msgid "Terminology standard"
+msgstr "Estándar terminológico"
+
+msgid "Website"
+msgstr "Sitio web"
+
+msgid "Database"
+msgstr "Base de datos"
+
+msgid "authors"
+msgstr "autores"
+
+msgid "edition"
+msgstr "edición"
+
+msgid "year"
+msgstr "año"
+
+msgid "publisher"
+msgstr "editorial"
+
+msgid "journal"
+msgstr "revista"
+
+msgid "volume"
+msgstr "volumen"
+
+msgid "issue"
+msgstr "número"
+
+msgid "pages"
+msgstr "páginas"
+
+msgid "DOI"
+msgstr "DOI"
+
+msgid "PMID"
+msgstr "PMID"
+
+msgid "ISBN"
+msgstr "ISBN"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "accessed on"
+msgstr "consultado el"
+
+msgid "Development and test data, never a real reference."
+msgstr "Datos de desarrollo y pruebas; nunca una referencia real."
+
+msgid "bibliographic source"
+msgstr "fuente bibliográfica"
+
+msgid "bibliographic sources"
+msgstr "fuentes bibliográficas"
+
+msgid "Enter a DOI such as 10.1000/xyz123."
+msgstr "Introduce un DOI como 10.1000/xyz123."
+
+msgid "Enter an ISBN-10 or ISBN-13."
+msgstr "Introduce un ISBN-10 o un ISBN-13."
+
+msgid "A PMID contains only digits."
+msgstr "Un PMID solo contiene dígitos."
+
+msgid "This account does not have access to the editorial administration."
+msgstr "Esta cuenta no tiene acceso a la administración editorial."
+
+msgid "ANATOMY LAB 3D · Editorial administration"
+msgstr "ANATOMY LAB 3D · Administración editorial"
+
+msgid "ANATOMY LAB 3D"
+msgstr "ANATOMY LAB 3D"
+
+msgid "Content and administration"
+msgstr "Contenido y administración"

@@ -1,0 +1,17 @@
+# Dependencias directas de ejecución del backend (todas las configuraciones).
+# Edita este archivo y regenera los .txt fijados (desde apps/backend) con:
+#   uv pip compile --universal --python-version 3.13 --no-header --annotation-style line \
+#     requirements/base.in -o requirements/base.txt
+# y lo mismo para dev.in y prod.in, en ese orden (dependen de base.txt).
+# (ver docs/CONTRIBUTING.md, sección "Dependencias de Python").
+Django>=5.2.20,<5.3
+djangorestframework>=3.18.3,<3.19
+djangorestframework-simplejwt>=5.5.1,<5.6
+drf-spectacular>=0.30.0,<0.31
+django-filter>=26.2,<27
+django-cors-headers>=4.9.0,<5
+django-environ>=0.14.0,<0.15
+psycopg[binary]>=3.3,<3.4
+celery[redis]>=5.7.0,<5.8
+redis>=5
+argon2-cffi>=25.1.0,<26

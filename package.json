@@ -1,0 +1,27 @@
+{
+  "name": "anatomy-lab-3d",
+  "version": "0.4.0",
+  "private": true,
+  "description": "ANATOMY LAB 3D: plataforma universitaria integral de anatomía humana en 3D (monorepositorio).",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=22.22.0",
+    "pnpm": ">=10.28.0"
+  },
+  "scripts": {
+    "dev:web": "pnpm --filter @anatomy-lab/web dev",
+    "build": "pnpm --filter @anatomy-lab/web build",
+    "lint": "pnpm -r --if-present lint",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "api:generate": "pnpm --filter @anatomy-lab/api-client generate",
+    "e2e": "pnpm --filter @anatomy-lab/e2e e2e",
+    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2"
+  }
+}

@@ -1,0 +1,130 @@
+# Licencias y procedencia
+
+> Estado: **no se ha incorporado ningún modelo 3D, imagen, texto ni terminología de
+> terceros.** El único modelo 3D del proyecto es el modelo geométrico FICTICIO que genera
+> el propio proyecto (Fase 3, ampliado con un segundo músculo en la Fase 4). Las fuentes del
+> documento maestro están en evaluación. Este documento no es
+> asesoramiento jurídico: las conclusiones marcadas requieren revisión legal antes de
+> incorporar material o de lanzar planes de pago.
+
+## Licencia del repositorio
+
+`package.json` declara `"license": "UNLICENSED"`: el código es privado y todos los
+derechos están reservados. No hay archivo `LICENSE`. **Decisión pendiente** del responsable
+del proyecto (código propietario o abierto); condiciona si se aceptan contribuciones
+externas y con qué acuerdo.
+
+## Dependencias de software
+
+Revisión del 8 de diciembre de 2026, al cierre de la Fase 3 (`pnpm licenses list` y
+metadatos de los paquetes de Python instalados en el contenedor del backend). La Fase 4 (9 de
+diciembre de 2026) no añadió dependencias: `pnpm licenses list --prod` da las mismas licencias.
+
+| Ámbito                                                                     | Licencias encontradas                                                                                                 | Observaciones                                                                                                                                                                                                                                                                                                                                                     |
+| -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Web, producción (69 paquetes con el visor 3D)                              | MIT (60), Apache-2.0 (5), ISC (3), BSD-3-Clause (1)                                                                   | React, React Router, TanStack Query, Zustand, openapi-fetch, Three.js, React Three Fiber, Drei y camera-controls son MIT. Los Apache-2.0 (`@mediapipe/tasks-vision`, `hls.js`, `@dimforge/rapier3d-compat`, `draco3d`, `promise-worker-transferable`) son dependencias de Drei o de sus tipos que no entran en el paquete: solo se importan el gizmo y sus piezas |
+| Decodificadores distribuidos (`dist/decoders/`)                            | Apache-2.0                                                                                                            | Draco (Google LLC) y Basis Universal (Binomial LLC), sin modificar. El build incluye `THIRD_PARTY_NOTICES.txt` y `LICENSE-Apache-2.0.txt` junto a ellos (exigencia de la licencia al redistribuir)                                                                                                                                                                |
+| Herramientas de activos (`tools/asset-pipeline`, no se distribuyen)        | MIT, Apache-2.0, LGPL-3.0-or-later                                                                                    | glTF Transform (MIT), `draco3dgltf` (Apache-2.0) y `sharp` (Apache-2.0), que enlaza `libvips` (LGPL-3.0-or-later). Solo se usan en desarrollo para generar e inspeccionar GLB: no forman parte de la web ni del backend                                                                                                                                           |
+| JavaScript, todo el espacio de trabajo (338 paquetes con las herramientas) | MIT, Apache-2.0, ISC, BSD-2/3-Clause, BlueOak-1.0.0, MPL-2.0, Python-2.0, CC-BY-4.0, LGPL-3.0-or-later, MIT o CC0-1.0 | Lo que no es MIT procede de herramientas de compilación, pruebas y activos, que no se distribuyen. MPL-2.0 (`lightningcss`) y CC-BY-4.0 (datos de `caniuse-lite`) no imponen obligaciones al uso como herramienta                                                                                                                                                 |
+| Backend (Python)                                                           | BSD, MIT, Apache-2.0, PSF-2.0, LGPL-3.0                                                                               | `psycopg` es LGPL-3.0: compatible con su uso como biblioteca sin modificar. Si se distribuyen imágenes Docker a terceros, incluir su aviso de licencia                                                                                                                                                                                                            |
+| PostgreSQL                                                                 | PostgreSQL License (permisiva)                                                                                        |                                                                                                                                                                                                                                                                                                                                                                   |
+| Redis 7.4 (imagen `redis:7-alpine`)                                        | RSALv2 / SSPLv1 (no OSI)                                                                                              | Permite el uso interno como caché y cola. **Revisión legal** antes de producción; alternativas: Redis administrado o Valkey (BSD), compatibles con el protocolo                                                                                                                                                                                                   |
+
+**Propuesta (Fase 10):** comprobación automática de licencias en la CI con una lista de
+licencias permitidas.
+
+## Fuentes de contenido evaluadas
+
+Fuentes que el documento maestro pide evaluar (sección 14). Ninguna está incorporada. El
+detalle y su estado están en el [registro de procedencia](licensing/PROVENANCE_REGISTER.md).
+El responsable del proyecto decidió el 9-12-2026 investigar Z-Anatomy y BodyParts3D como
+fuentes iniciales de modelos y prepararlos con Blender
+([ADR 0026](decisions/0026-fuentes-de-activos-3d-y-preparacion-con-blender.md)).
+
+| Fuente                                                                         | Uso posible                            | Licencia (revisión preliminar)                                                                                                    | Riesgos y verificaciones pendientes                                                                                                                                                                                    |
+| ------------------------------------------------------------------------------ | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy)              | Modelos 3D                             | CC BY-SA 4.0 según su `License.txt` (verificado el 9-12-2026), con componentes bajo otras licencias                               | Excluidos el oído interno (CC BY-NC-SA 4.0) y el riñón (CC BY-NC 4.0), no comerciales, y «Brainder» y «White matter», sin licencia declarada; obligación de compartir igual (SA); revisión legal pendiente             |
+| [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html) | Modelos 3D (con identificadores FMA)   | **Por verificar:** indicios de CC BY 4.0 vigente (página actualizada el 27-02-2025) y de CC BY-SA 2.1 Japón en versiones antiguas | La [página de licencia](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) no es accesible desde el entorno de desarrollo: una persona debe confirmar el texto, la versión a la que se aplica y la atribución |
+| Terminologia Anatomica (TA2, FIPAT)                                            | Terminología latina e inglesa, códigos | Por confirmar                                                                                                                     | Confirmar condiciones de reutilización de términos y códigos. Las traducciones al español tienen derechos propios: no copiarlas sin permiso                                                                            |
+| [OpenStax](https://openstax.org/) (Anatomy and Physiology)                     | Textos e imágenes de apoyo             | CC BY 4.0 (libros)                                                                                                                | Algunas figuras son de terceros con otras licencias: revisar el crédito de cada una; atribución obligatoria                                                                                                            |
+| [PubMed](https://pubmed.ncbi.nlm.nih.gov/)                                     | Localizar y citar bibliografía         | No es una licencia de contenido                                                                                                   | Solo para referencias: los resúmenes y artículos conservan los derechos de sus editoriales                                                                                                                             |
+
+## Reglas para incorporar material
+
+Antes de incorporar cualquier modelo, imagen o texto de terceros (sección 14):
+
+1. Identificar al autor.
+2. Identificar la fuente.
+3. Revisar la licencia (texto y versión exactos).
+4. Identificar las restricciones.
+5. Registrar la atribución exigida.
+6. Registrar las modificaciones que haremos.
+7. Determinar si permite uso comercial.
+8. Determinar si exige compartir las adaptaciones (SA).
+9. Registrar la versión o fecha del material.
+10. Aprobar la incorporación (responsable del proyecto y, si procede, revisión legal).
+
+Por decisión del responsable (9-12-2026), cada activo documenta además sus **permisos de
+redistribución**: la web y las aplicaciones envían los archivos a cada dispositivo. El sistema
+exige determinarlos y describir las modificaciones para aprobar el material, y no aprueba un
+activo cuyo material no permita el uso comercial y la redistribución. **No se incorporan
+activos con licencia desconocida.**
+
+Además:
+
+- No se asume que un modelo gratuito permite uso comercial.
+- No se incorporan modelos de plataformas comerciales sin autorización escrita.
+- Sin entrada **aprobada** en el registro de procedencia, el material no entra en el
+  repositorio, en el almacenamiento ni en la base de datos.
+- Los archivos fuente pesados (`assets/anatomy/**/source/`) no se guardan en git: se
+  conservan en el almacenamiento del proyecto junto con su licencia y su registro.
+- **Blender** prepara y optimiza los modelos. Según [blender.org](https://www.blender.org/about/license/),
+  la GPL se aplica al programa y no a lo que se crea con él: los modelos preparados siguen
+  sujetos a la licencia de su fuente. La versión de Blender y las operaciones aplicadas se
+  registran como modificaciones.
+
+## Compartir igual (SA) y modelo de negocio
+
+Si se adoptan modelos CC BY-SA (BodyParts3D o Z-Anatomy):
+
+- Las adaptaciones (modelos limpiados, segmentados u optimizados) deben publicarse con la
+  misma licencia o una compatible.
+- La licencia **prohíbe aplicar medidas tecnológicas** (p. ej., cifrado o DRM) que impidan
+  ejercer los derechos que concede. Afecta al contenido PLUS y a las descargas sin conexión
+  (Fase 7) si incluyen esos modelos.
+- Cobrar por un servicio no está prohibido por sí mismo, pero el diseño del plan PLUS debe
+  revisarse legalmente antes de la Fase 9.
+- La atribución debe mostrarse en la aplicación: créditos generales y atribución de cada
+  modelo en el visor (generada desde el registro).
+
+Esto es coherente con un principio del documento maestro: el contenido anatómico
+fundamental no se bloquea tras una suscripción.
+
+## Contenido propio y generado por IA
+
+- **Decisión pendiente:** licencia de los textos y fichas propios (propietaria o abierta).
+  Un texto adaptado de una fuente SA hereda su licencia.
+- El contenido generado o asistido por IA no es una fuente anatómica: pasa el flujo
+  editorial completo con revisión humana. Las condiciones del proveedor de IA del tutor se
+  revisarán al elegirlo.
+- Iconos: propios (`apps/web/src/components/icons.tsx`). Tipografía: fuentes del sistema
+  (no se distribuyen).
+- **Modelo geométrico ficticio** (`apps/web/dev-assets/`): lo genera el propio proyecto con
+  `tools/asset-pipeline` a partir de primitivas, sin material de terceros. Lleva la marca
+  FICTICIO, no representa anatomía real, solo se sirve en desarrollo y pruebas, y nunca se
+  aprueba en producción (ADR 0020).
+
+## Registro central de procedencia
+
+- Desde la Fase 2, la **fuente de verdad es la base de datos** (`provenance_records`). Se
+  gestiona en la administración: _Activos 3D y procedencia → Registro de procedencia_.
+  [docs/licensing/PROVENANCE_REGISTER.md](licensing/PROVENANCE_REGISTER.md) es una copia
+  legible del estado al cierre de cada fase.
+- Las 4 fuentes de la Fase 1 están sembradas como `EN EVALUACIÓN`. Ninguna está aprobada.
+- La aplicación hace cumplir las reglas:
+  - solo un administrador del sistema aprueba;
+  - solo se aprueba con los 10 pasos completos;
+  - un activo solo se aprueba si su procedencia está aprobada y permite el uso comercial;
+  - retirar una procedencia retira sus activos;
+  - el material ficticio nunca se aprueba en producción.
+- La atribución exigida viaja con cada activo en la API y en el manifiesto del visor.

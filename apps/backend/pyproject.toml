@@ -1,0 +1,53 @@
+# Configuración de herramientas del backend (no es un paquete instalable).
+# Las dependencias se gestionan en requirements/*.in -> requirements/*.txt.
+[project]
+name = "anatomy-lab-backend"
+version = "0.3.0"
+description = "Backend Django de ANATOMY LAB 3D"
+requires-python = ">=3.13"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = [
+  "E", "W", "F", "I", "N", "UP", "B", "C4", "DJ", "S", "SIM", "RUF",
+  "DTZ", "T20", "PT", "RET", "PIE", "ERA", "BLE", "LOG",
+]
+ignore = [
+  "RUF012", # Atributos mutables de clase: patrón habitual en Django/DRF (Meta, fields).
+]
+
+[tool.ruff.lint.per-file-ignores]
+"config/settings/*.py" = ["F403", "F405"]
+# Credenciales deliberadamente ficticias, exclusivas de desarrollo y pruebas.
+"config/settings/{development,test}.py" = ["F403", "F405", "S105"]
+"**/migrations/*.py" = ["E501", "RUF012"]
+"tests/**/*.py" = ["S101", "S105", "S106"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["apps", "config"]
+
+[tool.pytest.ini_options]
+# --ds (y no la clave DJANGO_SETTINGS_MODULE) porque en pytest-django la variable de
+# entorno DJANGO_SETTINGS_MODULE tiene prioridad sobre este archivo: en Docker vale
+# config.settings.development y las pruebas usarían la caché y Celery de desarrollo.
+addopts = "-ra --strict-markers --strict-config --ds=config.settings.test"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.coverage.run]
+source = ["apps", "config"]
+omit = [
+  "*/migrations/*",
+  "config/asgi.py",
+  "config/wsgi.py",
+  "config/settings/development.py",
+  "config/settings/production.py",
+]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+skip_covered = true

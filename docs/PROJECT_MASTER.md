@@ -1,0 +1,179 @@
+# ANATOMY LAB 3D: documento maestro del proyecto
+
+> Resumen operativo del documento maestro de desarrollo (v1.0, diciembre de 2026) y estado
+> actual del proyecto. Es el punto de entrada a la documentación; el detalle vive en los
+> documentos enlazados. Última actualización: cierre de la Fase 3 (diciembre de 2026).
+
+## Visión
+
+Plataforma universitaria integral para estudiar anatomía humana con representaciones
+tridimensionales realistas, interactivas y académicamente fundamentadas. No es solo un
+atlas 3D: integra disección virtual, relaciones anatómicas, biblioteca académica,
+neuroanatomía, anatomía radiológica y clínica, evaluaciones (incluido Spotter), cursos,
+seguimiento del aprendizaje, tutor educativo, aplicación móvil y contenido sin conexión.
+
+- **Concepto:** «Explora. Comprende. Relaciona. Aprende.»
+- **Objetivo principal:** que el estudiante comprenda la anatomía explorando las
+  estructuras, sus relaciones espaciales, sus funciones y sus implicaciones clínicas.
+- **Público:** estudiantes de Medicina (primer enfoque), Enfermería, Fisioterapia,
+  Odontología y otras ciencias de la salud; docentes e instituciones.
+- **Plataformas:** web, Android e iOS. **Idiomas:** español (principal) e inglés; el latín
+  anatómico es terminología de cada estructura, no un idioma de interfaz.
+
+## Principios fundamentales
+
+1. La precisión anatómica está por encima de la cantidad de contenido.
+2. La experiencia 3D debe aportar valor educativo real.
+3. Toda estructura tiene identidad única.
+4. Toda relación tiene un significado explícito.
+5. Los modelos pueden sustituirse sin romper el contenido.
+6. El sistema funciona en equipos de diferentes capacidades.
+7. El estudiante puede aprender sin pagar.
+8. El contenido está documentado.
+9. Las licencias se respetan.
+10. La arquitectura permite crecer.
+11. El código es mantenible.
+12. La aplicación es accesible.
+13. Las funcionalidades están probadas.
+14. La información médica tiene fuentes.
+15. La IA apoya el aprendizaje; no sustituye la validación científica.
+
+## Arquitectura en una frase
+
+Monolito modular Django + DRF (PostgreSQL, Redis, Celery) con API REST versionada
+`/api/v1/` y contrato OpenAPI; aplicación web React + Vite (Three.js, React Three Fiber y
+Drei para el visor); aplicación móvil React Native + Expo; monorepositorio pnpm; Docker
+Compose en desarrollo; GitHub Actions; Cloudflare y almacenamiento S3 compatible en
+producción. Detalle en [ARCHITECTURE](ARCHITECTURE.md).
+
+## Estado actual
+
+| Fase | Nombre                   | Estado                                                                                                    |
+| ---- | ------------------------ | --------------------------------------------------------------------------------------------------------- |
+| 1    | Fundamentos              | **Completada** (pendiente de verificación en Windows 11 por el equipo)                                    |
+| 2    | Modelo anatómico         | **Completada** ([informe](reports/PHASE_2_REPORT.md))                                                     |
+| 3    | Motor 3D                 | **Completada** ([informe](reports/PHASE_3_REPORT.md))                                                     |
+| 4    | Integración              | **Completada** ([informe](reports/PHASE_4_REPORT.md)): primera demostración funcional con datos ficticios |
+| 5-10 | Aprendizaje → Producción | No iniciadas; requieren autorización                                                                      |
+
+Lo que existe hoy:
+
+- Infraestructura local (Docker Compose con PostgreSQL 17, Redis 7, API, worker, beat y
+  web), autenticación completa, roles, estado del sistema e interfaz bilingüe con modo
+  oscuro y claro.
+- **Base de conocimiento anatómico preparada para todos los sistemas**: estructuras con
+  nombres en tres idiomas, jerarquía, relaciones tipadas con su inverso, detalles por tipo,
+  accidentes, variantes, citas verificables e identificadores externos.
+- **Flujo editorial** con cuatro ojos, versiones inmutables y publicación que no expone
+  borradores. La herramienta editorial es la administración de Django por roles
+  ([guía](anatomy/EDITORIAL_GUIDE.md)).
+- **API pública** de lectura del contenido publicado, reportes de errores, registro de
+  procedencia en base de datos, activos 3D con mapeo de nodos y manifiestos para el visor.
+- **Visor 3D** público (`/viewer`) con las 20 funciones de la sección 8.2: rotación, zoom,
+  selección, ocultar, aislar, transparencia, 13 capas, disección, planos, etiquetas,
+  relaciones, búsqueda, comparación y exploración por sistemas y regiones. El núcleo
+  (`packages/viewer-core`) no depende de React. Carga progresiva con LOD y Draco, perfiles
+  gráficos, calidad adaptativa y métricas exportables ([3D_ENGINE](3D_ENGINE.md)).
+- **Atlas** público (`/atlas`) conectado a la base de datos: exploración por sistemas y por
+  regiones, buscador global, ficha anatómica completa con los atributos de cada tipo, relaciones,
+  bibliografía y reporte de errores, y enlace con el visor, que muestra la ficha de la selección,
+  sus relaciones y el recorrido de nervios y vasos. Cumple la **primera demostración funcional**
+  de la sección 25 con datos ficticios (prueba E2E de los 13 pasos).
+- Contrato OpenAPI 1.3.0 con cliente tipado, auditoría, pruebas (unitarias, integración, E2E
+  con WebGL y concurrencia), integración continua y documentación.
+
+**No existe todavía contenido anatómico real ni modelos 3D anatómicos.** Solo están los
+catálogos de navegación del documento maestro (sistemas, regiones, disciplinas y tipos de
+relación). En desarrollo se puede crear una red de datos **ficticios** con un modelo
+geométrico de prueba, que producción no permite publicar. El contenido real necesita un
+revisor anatómico, fuentes verificables, la licencia de la terminología y modelos con
+procedencia aprobada.
+
+## Módulos funcionales
+
+| #   | Módulo                          | Fase prevista                                                       |
+| --- | ------------------------------- | ------------------------------------------------------------------- |
+| 01  | Atlas anatómico                 | 2-4                                                                 |
+| 02  | Disección virtual               | 3 y 5                                                               |
+| 03  | Relaciones anatómicas           | 2-4                                                                 |
+| 04  | Biblioteca anatómica            | 5                                                                   |
+| 05  | Neuroanatomía                   | Sin fase en el documento maestro; **propuesta**: 5                  |
+| 06  | Anatomía radiológica            | Sin fase; **propuesta**: 6                                          |
+| 07  | Anatomía clínica                | 6                                                                   |
+| 08  | Evaluaciones (incluido Spotter) | 6                                                                   |
+| 09  | Aula virtual                    | 8 (las lecciones, en la 5)                                          |
+| 10  | Seguimiento                     | 5 (básico) y 6 (estadísticas)                                       |
+| 11  | Tutor anatómico                 | Sin fase; **propuesta**: tras la 6, con proveedor de IA por decidir |
+| 12  | Contenido offline               | 7 (móvil); web, **propuesta**: 7                                    |
+
+Las propuestas están razonadas en [ROADMAP](ROADMAP.md) y requieren aprobación.
+
+## Usuarios y negocio
+
+- **Roles:** VISITOR (anónimo), STUDENT, TEACHER, ANATOMY_EDITOR, INSTITUTION_ADMIN y
+  SYSTEM_ADMIN. La autorización se aplica siempre en el backend ([SECURITY](SECURITY.md)).
+- **Freemium:** FREE (contenido anatómico fundamental siempre gratuito), PLUS e
+  INSTITUTION. Sin precios hasta analizar costes y mercado; los pagos, mediante un
+  proveedor externo, nunca con datos de tarjetas en la plataforma (Fase 9).
+
+## Calidad del contenido
+
+Flujo editorial DRAFT → UNDER_REVIEW → VERIFIED → PUBLISHED (→ DEPRECATED). Cada estructura
+publicada necesita referencias verificables y revisión humana especializada; la IA no
+certifica contenido médico. Los datos de prueba se identifican siempre como ficticios.
+Ver [ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md) y [LICENSING](LICENSING.md).
+
+## Decisiones pendientes del responsable del proyecto
+
+| Decisión                                                                                                                                                                                   | Necesaria antes de                                                           |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
+| Identificar al revisor académico (médico anatomista o docente de Anatomía Humana) y que confirme las propuestas del [registro de revisión](anatomy/ACADEMIC_REVIEW.md)                     | Publicar contenido real                                                      |
+| Revisión legal de la licencia CC BY-SA de los modelos y verificación de la licencia vigente de BodyParts3D ([ADR 0026](decisions/0026-fuentes-de-activos-3d-y-preparacion-con-blender.md)) | Incorporar el primer modelo real                                             |
+| Equipos concretos de cada perfil de referencia y de Android de gama media ([ADR 0027](decisions/0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md))                                | Medir y calibrar los perfiles gráficos                                       |
+| Licencia de la terminología en español                                                                                                                                                     | Cargar terminología (Fase 2)                                                 |
+| Jurisdicción de privacidad y política de datos de estudiantes                                                                                                                              | Datos reales de usuarios (Fase 8)                                            |
+| Proveedor de IA del tutor                                                                                                                                                                  | Módulo 11                                                                    |
+| Proveedor de pagos                                                                                                                                                                         | Fase 9                                                                       |
+| Licencia del repositorio (hoy `UNLICENSED`, todos los derechos reservados)                                                                                                                 | Publicar código o aceptar contribuciones externas                            |
+| Proveedores de alojamiento, dominio y CDN                                                                                                                                                  | Fase 10                                                                      |
+| Cuentas de desarrollador de Apple y Google                                                                                                                                                 | Fase 7                                                                       |
+| Migración de Node 24 a Node 26 (sin Corepack)                                                                                                                                              | Antes de abril de 2028 ([ADR 0001](decisions/0001-monorepo-pnpm-node-24.md)) |
+
+## Decisiones del responsable del proyecto
+
+| Fecha      | Decisión                                                                                                                                     | Dónde se documenta                                                                               |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| 2026-12-09 | Verificación del correo y restablecimiento de la contraseña en la Fase 5                                                                     | [ROADMAP](ROADMAP.md), [SECURITY](SECURITY.md#pendientes)                                        |
+| 2026-12-09 | Revisión académica por un médico anatomista o docente de Anatomía Humana; nada generado por IA se considera validado sin revisión            | [ADR 0025](decisions/0025-proceso-de-revision-academica.md)                                      |
+| 2026-12-09 | Z-Anatomy y BodyParts3D como fuentes iniciales, Blender para prepararlas, ficha completa por activo y ningún activo con licencia desconocida | [ADR 0026](decisions/0026-fuentes-de-activos-3d-y-preparacion-con-blender.md)                    |
+| 2026-12-09 | Perfiles de referencia (mínimo, recomendado y alto) y Android de gama media; objetivos iniciales de 30 y 60 FPS, sujetos a mediciones        | [ADR 0027](decisions/0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md)                  |
+| 2026-12-09 | Pull request hacia `main` para ejecutar GitHub Actions, sin fusión automática: revisar, corregir y documentar antes de pedir la aprobación   | [CONTRIBUTING](CONTRIBUTING.md#integración-y-fusión), [TESTING](TESTING.md#integración-continua) |
+
+Regla general: toda decisión técnica, anatómica, legal o de rendimiento queda documentada y es
+verificable, y la información desconocida no se sustituye por supuestos.
+
+## Mapa de la documentación
+
+| Documento                                                               | Contenido                                                   |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------- |
+| [ARCHITECTURE](ARCHITECTURE.md)                                         | Componentes, flujos, estructura del monorepositorio         |
+| [DATABASE](DATABASE.md)                                                 | Esquema actual, convenciones y tablas previstas             |
+| [ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md)                             | Modelo de conocimiento anatómico (borrador para la Fase 2)  |
+| [3D_ENGINE](3D_ENGINE.md)                                               | Motor 3D implementado: arquitectura, funciones, rendimiento |
+| [performance/MEASUREMENT_PROTOCOL](performance/MEASUREMENT_PROTOCOL.md) | Protocolo de medición del rendimiento del visor             |
+| [API_SPECIFICATION](API_SPECIFICATION.md)                               | Convenciones, endpoints y contrato OpenAPI                  |
+| [DESIGN_SYSTEM](DESIGN_SYSTEM.md)                                       | Tokens, componentes, accesibilidad                          |
+| [LICENSING](LICENSING.md)                                               | Licencias, fuentes y registro de procedencia                |
+| [SECURITY](SECURITY.md)                                                 | Controles implementados y pendientes                        |
+| [ROADMAP](ROADMAP.md)                                                   | Fases, criterios y asignación propuesta de módulos          |
+| [CONTRIBUTING](CONTRIBUTING.md)                                         | Flujo de trabajo, estilo, dependencias, traducciones        |
+| [DEPLOYMENT](DEPLOYMENT.md)                                             | Plan de despliegue (Fase 10)                                |
+| [TESTING](TESTING.md)                                                   | Estrategia y ejecución de pruebas                           |
+| [CHANGELOG](CHANGELOG.md)                                               | Historial de cambios                                        |
+| [decisions/](decisions/README.md)                                       | Registro de decisiones de arquitectura (ADR)                |
+| [setup/LOCAL_DEVELOPMENT](setup/LOCAL_DEVELOPMENT.md)                   | Instalación en Windows 11                                   |
+| [architecture/PHASE_0_ANALYSIS](architecture/PHASE_0_ANALYSIS.md)       | Análisis inicial del documento maestro                      |
+| [reports/PHASE_1_REPORT](reports/PHASE_1_REPORT.md)                     | Informe de cierre de la Fase 1                              |
+| [reports/PHASE_2_REPORT](reports/PHASE_2_REPORT.md)                     | Informe de cierre de la Fase 2                              |
+| [reports/PHASE_3_REPORT](reports/PHASE_3_REPORT.md)                     | Informe de cierre de la Fase 3                              |
+| [anatomy/EDITORIAL_GUIDE](anatomy/EDITORIAL_GUIDE.md)                   | Guía para editores y revisores                              |

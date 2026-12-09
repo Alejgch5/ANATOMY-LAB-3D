@@ -1,0 +1,12 @@
+ANATOMY LAB 3D — decodificadores de terceros servidos en /decoders/
+
+Se distribuyen sin modificar, tal como los incluye three.js r187
+(examples/jsm/libs). Texto completo de la licencia: LICENSE-Apache-2.0.txt.
+
+- Draco (draco/): biblioteca de compresión de geometría 3D.
+  Copyright Google LLC. Licencia Apache 2.0.
+  https://github.com/google/draco
+
+- Basis Universal (basis/): transcodificador de texturas KTX2.
+  Copyright Binomial LLC. Licencia Apache 2.0.
+  https://github.com/BinomialLLC/basis_universal

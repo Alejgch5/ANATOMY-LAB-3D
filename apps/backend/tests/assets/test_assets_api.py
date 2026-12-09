@@ -1,0 +1,72 @@
+"""API pública de activos 3D: solo aprobados; nodos verificados; manifiesto."""
+
+import pytest
+
+from apps.assets.choices import Laterality, MappingStatus
+from apps.assets.models import AssetStructureMapping
+from apps.assets.services import approve_asset, approve_provenance, set_mapping_status
+from tests.anatomy.factories import make_structure, publish
+
+from .factories import make_asset, make_provenance
+
+pytestmark = pytest.mark.django_db
+BASE = "/api/v1/anatomy"
+
+
+@pytest.fixture
+def scene(editor, reviewer, superuser):
+    provenance = approve_provenance(make_provenance(), superuser)
+    approved = approve_asset(make_asset(provenance, title="[FICTICIO] Miembro superior"), editor)
+    proposed = make_asset(provenance, title="[FICTICIO] Propuesto")
+    muscle = publish(make_structure("Músculo con modelo"), editor, reviewer)
+    for node, side in (("m_left", Laterality.LEFT), ("m_right", Laterality.RIGHT)):
+        mapping = AssetStructureMapping.objects.create(
+            asset=approved, node_name=node, structure=muscle, laterality=side
+        )
+        set_mapping_status(mapping, editor, MappingStatus.VERIFIED)
+    return {"approved": approved, "proposed": proposed, "muscle": muscle}
+
+
+def test_asset_list_only_shows_approved_assets(bare_client, scene) -> None:
+    body = bare_client.get(f"{BASE}/assets/").json()
+
+    assert [item["title"] for item in body["results"]] == ["[FICTICIO] Miembro superior"]
+    item = body["results"][0]
+    assert item["region"] == "upper-limb"
+    assert item["provenance"]["attribution"] == "[FICTICIO] Atribución de prueba"
+    assert item["files"][0]["url"] is None  # sin ANATOMY_ASSETS_BASE_URL configurado
+    assert bare_client.get(f"{BASE}/assets/?region=lower-limb").json()["count"] == 0
+
+
+def test_asset_region_filter_includes_subregions(bare_client, scene, editor) -> None:
+    arm = approve_asset(
+        make_asset(scene["approved"].provenance, title="[FICTICIO] Brazo", region_id="arm"), editor
+    )
+
+    def titles(region: str) -> list[str]:
+        body = bare_client.get(f"{BASE}/assets/?region={region}").json()
+        return [item["title"] for item in body["results"]]
+
+    assert titles("upper-limb") == ["[FICTICIO] Brazo", "[FICTICIO] Miembro superior"]
+    assert titles("arm") == [arm.title]
+    assert titles("forearm") == []
+
+
+def test_structure_assets_lists_verified_nodes_by_side(bare_client, scene) -> None:
+    items = bare_client.get(f"{BASE}/structures/{scene['muscle'].pk}/assets/").json()
+
+    assert len(items) == 1
+    assert items[0]["asset"]["id"] == str(scene["approved"].pk)
+    assert items[0]["nodes"] == [
+        {"node": "m_left", "laterality": "LEFT"},
+        {"node": "m_right", "laterality": "RIGHT"},
+    ]
+
+
+def test_manifest_is_only_served_for_approved_assets(bare_client, scene) -> None:
+    manifest = bare_client.get(f"{BASE}/assets/{scene['approved'].pk}/manifest/").json()
+
+    assert manifest["manifest_version"] == 1
+    assert {node["node"] for node in manifest["nodes"]} == {"m_left", "m_right"}
+    assert manifest["nodes"][0]["structure_code"] == scene["muscle"].code
+    assert bare_client.get(f"{BASE}/assets/{scene['proposed'].pk}/manifest/").status_code == 404

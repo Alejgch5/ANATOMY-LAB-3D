@@ -1,0 +1,170 @@
+# Hoja de ruta
+
+> Las 10 fases del documento maestro (sección 22). Cada fase empieza solo con la
+> autorización del responsable del proyecto y sin errores críticos pendientes en la
+> anterior. Las asignaciones marcadas como **propuesta** requieren aprobación.
+
+## Resumen
+
+| Fase | Nombre           | Entregable                                                       | Estado                                                |
+| ---- | ---------------- | ---------------------------------------------------------------- | ----------------------------------------------------- |
+| 1    | Fundamentos      | Infraestructura local funcional                                  | **Completada** ([informe](reports/PHASE_1_REPORT.md)) |
+| 2    | Modelo anatómico | Base de conocimiento preparada para todos los sistemas           | **Completada** ([informe](reports/PHASE_2_REPORT.md)) |
+| 3    | Motor 3D         | Visor 3D funcional                                               | **Completada** ([informe](reports/PHASE_3_REPORT.md)) |
+| 4    | Integración      | Atlas 3D conectado a la base de datos (**primera demostración**) | **Completada** ([informe](reports/PHASE_4_REPORT.md)) |
+| 5    | Aprendizaje      | Plataforma académica funcional                                   | Pendiente de autorización                             |
+| 6    | Evaluaciones     | Laboratorio de evaluación                                        | Pendiente                                             |
+| 7    | Aplicación móvil | Aplicación móvil funcional                                       | Pendiente                                             |
+| 8    | Universidades    | Plataforma universitaria                                         | Pendiente                                             |
+| 9    | Monetización     | Modelo de negocio implementado                                   | Pendiente                                             |
+| 10   | Producción       | Producto preparado para el lanzamiento                           | Pendiente                                             |
+
+## Fases
+
+### Fase 1. Fundamentos (completada)
+
+Repositorio, monorepositorio, Docker, React, Django, PostgreSQL, Redis, variables de
+entorno, autenticación, estructura de carpetas y documentación.
+
+### Fase 2. Modelo anatómico
+
+Sistemas, regiones, estructuras, relaciones, terminología, fichas, referencias, modelos 3D
+e identificadores. **Completada**: modelo en [ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md),
+herramienta editorial en la [guía editorial](anatomy/EDITORIAL_GUIDE.md) y detalle en el
+[informe](reports/PHASE_2_REPORT.md).
+
+Criterios de aceptación cumplidos:
+
+- migraciones y API de lectura con pruebas;
+- flujo editorial con permisos por rol y cuatro ojos;
+- auditoría;
+- datos de prueba marcados como ficticios;
+- ninguna estructura publicable sin referencias verificables y revisión de otra persona.
+
+Siguen abiertos estos requisitos de contenido (no de software), necesarios antes de
+publicar contenido real:
+
+- revisor anatómico identificado;
+- licencia de la terminología en español;
+- primeras fuentes del registro de procedencia aprobadas.
+
+### Fase 3. Motor 3D
+
+Escena, cámara, iluminación, ModelLoader, selección, raycasting, capas, transparencia,
+resaltado y controles. **Completada**: visor público en `/viewer` con las 20 funciones de la
+sección 8.2, núcleo `packages/viewer-core` y modelo geométrico ficticio de prueba
+([3D_ENGINE](3D_ENGINE.md) e [informe](reports/PHASE_3_REPORT.md)).
+
+Criterios de aceptación:
+
+- componentes del visor con pruebas unitarias: **cumplido** (93 pruebas en Node, 99 % de
+  sentencias) y E2E con WebGL real;
+- carga por activo (cada activo es una región) y bajo demanda, con LOD y compresión:
+  **cumplido**;
+- perfiles LOW, MEDIUM y HIGH: **implementados**. Las **mediciones en dispositivos reales**
+  siguen pendientes: hay instrumentación y [protocolo](performance/MEASUREMENT_PROTOCOL.md),
+  pero faltan los dispositivos de referencia. Sin ellas, los perfiles y la calidad adaptativa
+  quedan como provisionales.
+
+Siguen abiertos, como en la Fase 2: el revisor anatómico (que validará, entre otras cosas, el
+orden de disección) y los modelos con licencia que sustituirán al ficticio.
+
+### Fase 4. Integración
+
+API, selección anatómica, fichas, relaciones, buscador y navegación.
+**Primera demostración funcional** (sección 25), que exige las Fases 2-4:
+
+1. Abrir ANATOMY LAB 3D.
+2. Visualizar una región anatómica.
+3. Rotar el modelo.
+4. Acercar y alejar.
+5. Seleccionar un músculo.
+6. Resaltar el músculo.
+7. Consultar su ficha.
+8. Ocultarlo.
+9. Seleccionar un nervio.
+10. Consultar su trayecto.
+11. Consultar los músculos que inerva.
+12. Mostrar estructuras relacionadas.
+13. Activar y desactivar capas.
+
+No se considerará terminada si solo muestra un modelo 3D sin interacción anatómica real, ni
+si usa datos anatómicos no revisados presentados como válidos.
+
+**Completada** como demostración del software ([informe](reports/PHASE_4_REPORT.md)): atlas
+en `/atlas` (exploradores por sistemas y regiones, buscador global, ficha completa por tipo con
+relaciones y bibliografía), visor integrado (ficha compacta, recorridos, enlace profundo,
+árbol anatómico, barra rápida) y la prueba E2E `first-demo.spec.ts`, que recorre los 13 pasos
+con WebGL real. Los datos son la red **ficticia** de desarrollo, marcada como tal en todas las
+pantallas: no se presentan como anatomía validada.
+
+Criterios de aceptación:
+
+- interacción anatómica real (selección en 3D, ficha, relaciones, trayecto, capas) conectada a
+  la base de datos: **cumplido** y probado de principio a fin;
+- ningún dato no revisado presentado como válido: **cumplido** (todo es ficticio y está
+  marcado);
+- la correspondencia entre relaciones y secciones de la ficha es una **propuesta** pendiente
+  del revisor anatómico ([ADR 0022](decisions/0022-ficha-por-tipo-a-partir-de-relaciones-tipadas.md)).
+
+Para la demostración con contenido real siguen faltando, como en las fases anteriores, el
+revisor anatómico, la licencia de la terminología, fuentes aprobadas y modelos con licencia.
+
+### Fase 5. Aprendizaje
+
+Biblioteca, lecciones, disección, recorridos y progreso. Incluye además el restablecimiento de la
+contraseña y la verificación del correo, **reprogramados** desde la Fase 2 con la aprobación del
+responsable del 9-12-2026 ([SECURITY](SECURITY.md#pendientes)).
+
+Decisiones del responsable que condicionan esta fase y las siguientes (9-12-2026):
+
+- revisión académica de todo el contenido real ([ADR 0025](decisions/0025-proceso-de-revision-academica.md));
+- Z-Anatomy y BodyParts3D como fuentes 3D iniciales, preparadas con Blender
+  ([ADR 0026](decisions/0026-fuentes-de-activos-3d-y-preparacion-con-blender.md));
+- perfiles de referencia y objetivos de rendimiento
+  ([ADR 0027](decisions/0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md)).
+
+### Fase 6. Evaluaciones
+
+Spotter, cuestionarios, casos clínicos, resultados y estadísticas.
+
+### Fase 7. Aplicación móvil
+
+React Native, navegación, visor, descargas y sincronización. Empieza con el spike de la
+tecnología 3D móvil ([apps/mobile](../apps/mobile/README.md)).
+
+### Fase 8. Universidades
+
+Docentes, instituciones, grupos, cursos y evaluaciones institucionales.
+
+### Fase 9. Monetización
+
+Free, Plus, Institution, suscripciones, pagos y permisos premium. Requiere la revisión
+legal de las licencias SA ([LICENSING](LICENSING.md#compartir-igual-sa-y-modelo-de-negocio)).
+
+### Fase 10. Producción
+
+Seguridad, pruebas, rendimiento, despliegue, monitorización, copias de seguridad y
+documentación final ([DEPLOYMENT](DEPLOYMENT.md)).
+
+## Módulos sin fase en el documento maestro (propuesta)
+
+| Módulo                     | Fase propuesta | Motivo                                                                                                                |
+| -------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------- |
+| 05 Neuroanatomía           | 5              | Usa el modelo anatómico (Fase 2) y el visor (Fase 3); comparte las fichas y recorridos del aprendizaje                |
+| 06 Anatomía radiológica    | 6              | Necesita imágenes con licencia y anonimizadas, y su correspondencia con estructuras 3D; encaja con los casos clínicos |
+| 11 Tutor anatómico         | Tras la 6      | Solo puede responder con contenido verificado y citado, que antes no existe; proveedor de IA por decidir              |
+| 12 Contenido offline (web) | 7              | Comparte con el móvil la gestión de descargas, versiones y espacio                                                    |
+| Notificaciones             | 8              | Las necesitan sobre todo cursos y grupos                                                                              |
+
+## Criterios de aceptación del producto
+
+El producto completo (sección 26) deberá cumplir: arquitectura modular, base anatómica
+escalable, modelos identificables, navegación por sistemas y regiones, fichas, relaciones
+verificadas, disección, evaluaciones prácticas, casos clínicos, anatomía radiológica,
+seguimiento, usuarios y permisos, aplicación móvil, funcionamiento sin conexión parcial,
+panel docente, gestión institucional, modelo freemium, seguridad, pruebas, documentación y
+control de licencias.
+
+El lanzamiento requerirá contenido anatómico suficiente, revisado y con cobertura
+documentada. Crear las categorías de los sistemas no equivale a cobertura anatómica.

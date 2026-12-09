@@ -1,0 +1,128 @@
+{
+  "_aviso": "Generado por tools/asset-pipeline (pnpm --filter @anatomy-lab/asset-tools generate:fictitious). No editar a mano.",
+  "aviso": "FICTICIO: modelo geométrico de prueba de ANATOMY LAB 3D. No representa anatomía real.",
+  "files": [
+    {
+      "lod": "HIGH",
+      "storage_key": "ficticio/brazo/v1/modelo-high.glb",
+      "size_bytes": 209204,
+      "checksum_sha256": "50e93beea620ab0ca1b414fb75f00ef5b68979755a0543bfb385b57368bc8d4e",
+      "compression": "",
+      "triangles": 22432
+    },
+    {
+      "lod": "LOW",
+      "storage_key": "ficticio/brazo/v1/modelo-low.glb",
+      "size_bytes": 21416,
+      "checksum_sha256": "7e854b5c8323fd0c75a1eb9fdf52cb05bcc0b2fd1728a4b5818c886412b04e66",
+      "compression": "draco",
+      "triangles": 3690
+    }
+  ],
+  "nodes": [
+    {
+      "node": "skin_example_L",
+      "structure": "skin",
+      "laterality": "LEFT"
+    },
+    {
+      "node": "fascia_example_L",
+      "structure": "fascia",
+      "laterality": "LEFT"
+    },
+    {
+      "node": "muscle_example_L",
+      "structure": "muscle",
+      "laterality": "LEFT"
+    },
+    {
+      "node": "muscle_example_b_L",
+      "structure": "muscle_b",
+      "laterality": "LEFT"
+    },
+    {
+      "node": "bone_example_a_L",
+      "structure": "bone_a",
+      "laterality": "LEFT"
+    },
+    {
+      "node": "bone_example_b_L",
+      "structure": "bone_b",
+      "laterality": "LEFT"
+    },
+    {
+      "node": "joint_example_L",
+      "structure": "joint",
+      "laterality": "LEFT"
+    },
+    {
+      "node": "nerve_example_L",
+      "structure": "nerve",
+      "laterality": "LEFT"
+    },
+    {
+      "node": "artery_example_L",
+      "structure": "artery",
+      "laterality": "LEFT"
+    },
+    {
+      "node": "vein_example_L",
+      "structure": "vein",
+      "laterality": "LEFT"
+    },
+    {
+      "node": "skin_example_R",
+      "structure": "skin",
+      "laterality": "RIGHT"
+    },
+    {
+      "node": "fascia_example_R",
+      "structure": "fascia",
+      "laterality": "RIGHT"
+    },
+    {
+      "node": "muscle_example_R",
+      "structure": "muscle",
+      "laterality": "RIGHT"
+    },
+    {
+      "node": "muscle_example_b_R",
+      "structure": "muscle_b",
+      "laterality": "RIGHT"
+    },
+    {
+      "node": "bone_example_a_R",
+      "structure": "bone_a",
+      "laterality": "RIGHT"
+    },
+    {
+      "node": "bone_example_b_R",
+      "structure": "bone_b",
+      "laterality": "RIGHT"
+    },
+    {
+      "node": "joint_example_R",
+      "structure": "joint",
+      "laterality": "RIGHT"
+    },
+    {
+      "node": "nerve_example_R",
+      "structure": "nerve",
+      "laterality": "RIGHT"
+    },
+    {
+      "node": "artery_example_R",
+      "structure": "artery",
+      "laterality": "RIGHT"
+    },
+    {
+      "node": "vein_example_R",
+      "structure": "vein",
+      "laterality": "RIGHT"
+    }
+  ],
+  "unmapped_nodes": [
+    "unmapped_ring_example_L",
+    "unmapped_ring_example_R"
+  ]
+}

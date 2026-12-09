@@ -1,0 +1,4 @@
+# Servidor de aplicaciones para producción (Fase 10).
+-c base.txt
+-r base.in
+gunicorn>=27.0.1,<28

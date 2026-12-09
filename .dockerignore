@@ -1,0 +1,9 @@
+# Contexto de construcción de la imagen web (raíz del repositorio).
+# Lista blanca: la imagen de desarrollo solo necesita los manifiestos de pnpm;
+# el código se monta como volumen en tiempo de ejecución.
+*
+!package.json
+!pnpm-workspace.yaml
+!pnpm-lock.yaml
+!apps/web/package.json
+!packages/*/package.json

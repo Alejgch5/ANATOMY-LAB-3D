@@ -1,0 +1,24 @@
+{
+  "name": "@anatomy-lab/api-client",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Cliente tipado de la API REST de ANATOMY LAB 3D, generado desde el esquema OpenAPI del backend.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "generate": "openapi-typescript openapi/schema.yaml --output src/generated/schema.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "openapi-fetch": "^0.17.0"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.13.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

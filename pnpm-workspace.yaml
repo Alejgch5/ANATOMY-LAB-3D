@@ -1,0 +1,13 @@
+# Espacio de trabajo pnpm de ANATOMY LAB 3D.
+# El backend (apps/backend) es Python y no forma parte del grafo de pnpm.
+packages:
+  - apps/*
+  - packages/*
+  - tests/*
+  - tools/*
+
+# openapi-typescript 7.x declara typescript@^5, pero genera correctamente con
+# TypeScript 6.0 (verificado; ver docs/decisions/0003-typescript-6.md).
+peerDependencyRules:
+  allowedVersions:
+    openapi-typescript>typescript: '6'

@@ -1,0 +1,58 @@
+/**
+ * @anatomy-lab/api-client: contrato tipado de la API de ANATOMY LAB 3D.
+ *
+ * Los tipos de `./generated/schema` se generan desde el esquema OpenAPI que
+ * exporta el backend (openapi/schema.yaml). No editar a mano: ejecutar
+ * `pnpm api:generate` (ver docs/API_SPECIFICATION.md).
+ */
+import createClient, { type ClientOptions } from 'openapi-fetch';
+
+import type { components, paths } from './generated/schema';
+
+export type { Middleware } from 'openapi-fetch';
+export type { components, paths } from './generated/schema';
+export { API_ERROR_CODES, ApiError, networkError, toApiError } from './errors';
+export type { ApiErrorBody } from './errors';
+
+type Schemas = components['schemas'];
+export type User = Schemas['User'];
+export type RoleCode = Schemas['RoleCodeEnum'];
+export type AuthSession = Schemas['AuthSession'];
+export type LoginRequest = Schemas['LoginRequest'];
+export type RegisterRequest = Schemas['RegisterRequest'];
+export type Health = Schemas['Health'];
+export type HealthCheck = Schemas['CheckResult'];
+
+// Módulo anatómico (Fase 2): contenido publicado, activos 3D y reportes.
+export type AnatomicalSystem = Schemas['System'];
+export type AnatomicalRegion = Schemas['Region'];
+export type AnatomicalDiscipline = Schemas['Discipline'];
+export type RelationshipType = Schemas['RelationshipType'];
+export type StructureSummary = Schemas['StructureSummary'];
+export type StructureCard = Schemas['StructureCard'];
+export type StructureRelation = Schemas['StructureRelation'];
+export type AnatomicalVariant = Schemas['Variant'];
+export type AnatomicalAsset = Schemas['Asset'];
+export type StructureAsset = Schemas['StructureAsset'];
+export type AssetManifest = Schemas['Manifest'];
+export type ContentReportRequest = Schemas['ContentReportCreateRequest'];
+export type ContentReport = Schemas['ContentReportCreate'];
+export type ReportCategory = Schemas['ReportCategoryEnum'];
+export type StructureType = Schemas['StructureTypeEnum'];
+// Piezas de la ficha (Fase 4): accidentes, citas, jerarquía y referencias.
+export type StructureLandmark = Schemas['Landmark'];
+export type LandmarkReference = Schemas['LandmarkReference'];
+export type StructureCitation = Schemas['Citation'];
+export type HierarchyNeighbour = Schemas['HierarchyNeighbour'];
+export type RelatedStructure = Schemas['RelatedStructure'];
+export type VariantContent = Schemas['VariantContent'];
+
+/** Cabecera anti-CSRF obligatoria en los endpoints de /api/v1/auth/. */
+export const CSRF_GUARD_HEADERS = { 'X-Requested-With': 'XMLHttpRequest' } as const;
+
+export type ApiClient = ReturnType<typeof createClient<paths>>;
+
+/** Crea un cliente HTTP tipado. `baseUrl` es el origen del backend ('' = mismo origen). */
+export function createApiClient(options: ClientOptions = {}): ApiClient {
+  return createClient<paths>(options);
+}

@@ -1,0 +1,265 @@
+# Arquitectura
+
+> Estado: Fases 1 a 3 implementadas. Las piezas de fases posteriores aparecen marcadas como
+> **previstas** o **propuesta**. Las decisiones están registradas en [decisions/](decisions/README.md).
+
+## Visión general
+
+```mermaid
+flowchart LR
+  subgraph Clientes
+    W[Web<br/>React + Vite]
+    M[Móvil<br/>React Native + Expo<br/><i>Fase 7</i>]
+  end
+  subgraph Backend[Backend: monolito modular Django + DRF]
+    API[API REST /api/v1/<br/>JWT, permisos por rol,<br/>OpenAPI]
+    WK[Worker y beat de Celery]
+  end
+  PG[(PostgreSQL 17)]
+  RD[(Redis 7<br/>caché, límites, broker)]
+  S3[(Almacenamiento S3 compatible<br/>+ CDN<br/><i>Fase 10; en desarrollo, /dev-assets</i>)]
+
+  W -- "/api (mismo origen)" --> API
+  M -. "/api" .-> API
+  API --> PG
+  API --> RD
+  WK --> RD
+  WK --> PG
+  W -. "modelos GLB" .-> S3
+```
+
+- **Monolito modular** (sin microservicios): un único despliegue de Django dividido en
+  aplicaciones con una responsabilidad cada una. Las aplicaciones solo se comunican a
+  través de sus servicios públicos, no de los modelos internos de otra aplicación.
+- **Frontends independientes:** la web y la app móvil consumen la misma API.
+- **Contrato explícito:** el backend exporta el esquema OpenAPI y los clientes generan sus
+  tipos a partir de él ([ADR 0006](decisions/0006-contrato-openapi-cliente-generado.md)).
+- **Mismo origen en la web:** el navegador habla siempre con el origen de la web; en
+  desarrollo, Vite reenvía `/api` a Django, y en producción lo hará el proxy inverso o la
+  CDN. Así la cookie del refresh token es de primera parte y no hace falta CORS.
+
+## Backend (`apps/backend`)
+
+| Capa               | Ubicación                                               | Responsabilidad                                                      |
+| ------------------ | ------------------------------------------------------- | -------------------------------------------------------------------- |
+| Configuración      | `config/settings/{base,development,test,production}.py` | Ajustes por entorno; todo lo variable llega por variables de entorno |
+| Rutas              | `config/urls.py`, `config/api_v1.py`                    | Composición de las rutas de cada módulo bajo `/api/v1/`              |
+| Módulos de dominio | `apps/<módulo>/`                                        | Modelos, servicios (casos de uso), serializadores, vistas, permisos  |
+| Tareas asíncronas  | `config/celery.py`, `apps/*/tasks.py`                   | Celery con Redis como broker                                         |
+| Traducciones       | `locale/es/`                                            | Mensajes de la API en español (inglés como idioma fuente)            |
+| Pruebas            | `tests/`                                                | pytest con PostgreSQL y Redis reales                                 |
+
+Reglas de diseño de cada módulo:
+
+- **Las vistas no contienen lógica de negocio:** validan la entrada (serializadores),
+  llaman a un servicio (`services.py`) y serializan la salida.
+- **Seguro por defecto:** la clase de permiso por defecto es `IsAuthenticated`; cada vista
+  pública lo declara explícitamente. Los permisos por rol están en
+  `apps/accounts/permissions.py` (`require_roles(...)`).
+- **Errores uniformes** `{code, detail, errors?}` ([ADR 0009](decisions/0009-formato-uniforme-de-errores.md)).
+- **Idioma de la respuesta** según `Accept-Language` (español por defecto).
+
+### Módulos
+
+| Módulo          | Estado                      | Contenido                                                                                                                                                            |
+| --------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `core`          | Fases 1-2                   | Estado del servicio, formato de errores, paginación, auditoría (`audit_logs`), estados editoriales comunes y piezas de la administración                             |
+| `accounts`      | Fases 1-2                   | Usuarios, roles y JWT con cookie; detección de reutilización de refresh tokens y purga diaria (Celery beat)                                                          |
+| `anatomy`       | Fase 2                      | Catálogos, estructuras, nombres, jerarquía, relaciones, detalles, accidentes, variantes, citas, flujo editorial, modelo de lectura publicado, reportes y API pública |
+| `references`    | Fase 2                      | Fuentes bibliográficas verificables                                                                                                                                  |
+| `assets`        | Fase 2                      | Registro de procedencia, activos 3D, archivos, mapeo nodo ↔ estructura con lateralidad y manifiestos                                                                 |
+| `learning`      | Prevista (5)                | Biblioteca, lecciones, recursos, recorridos guiados                                                                                                                  |
+| `progress`      | Prevista (5-6)              | Progreso, dominio de estructuras, estadísticas                                                                                                                       |
+| `assessments`   | Prevista (6)                | Cuestionarios, preguntas, Spotter, intentos y respuestas                                                                                                             |
+| `clinical`      | Prevista (6)                | Casos y preguntas clínicas                                                                                                                                           |
+| `institutions`  | Prevista (8)                | Instituciones, membresías, cursos, grupos                                                                                                                            |
+| `notifications` | Prevista (**propuesta**: 8) | Notificaciones                                                                                                                                                       |
+| `subscriptions` | Prevista (9)                | Planes, suscripciones, pagos mediante proveedor externo                                                                                                              |
+
+### Contenido anatómico: edición y publicación
+
+```mermaid
+flowchart LR
+  E[Editores y revisores] --> ADM[Administración de Django<br/>acceso por roles]
+  ADM --> SRV[Servicios editoriales<br/>validación, cuatro ojos, auditoría]
+  SRV --> LIVE[(Tablas vivas<br/>copia de trabajo)]
+  SRV -- publicar --> SNAP[(content_versions<br/>instantáneas)]
+  SRV -- publicar --> READ[(Tablas de lectura<br/>published_*)]
+  READ --> API[API pública /api/v1/anatomy/]
+  API --> W2[Web, visor y móvil]
+```
+
+Las tablas vivas solo las edita la administración, siempre a través de los servicios. Las
+tablas de lectura solo las escribe la publicación. La API pública solo lee estas últimas, así
+que nada sin revisar llega a los estudiantes (ADR 0011 y ADR 0012).
+
+## Web (`apps/web`)
+
+| Carpeta                                | Contenido                                                                                         |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `src/app`                              | Rutas (React Router), proveedores, página de error y 404                                          |
+| `src/features/<funcionalidad>`         | Pantallas, hooks y llamadas a la API de cada funcionalidad                                        |
+| `src/components`                       | Componentes compartidos (`ui/` para los básicos: botón, campo, aviso...)                          |
+| `src/layouts`                          | Estructura común (cabecera, navegación, pie)                                                      |
+| `src/services`                         | Cliente HTTP, sesión y TanStack Query                                                             |
+| `src/stores`                           | Estado global con Zustand (sesión en memoria, preferencias persistidas)                           |
+| `src/i18n`                             | Textos en español e inglés con tipado completo ([ADR 0007](decisions/0007-i18n-tipado-minimo.md)) |
+| `src/hooks`, `src/utils`, `src/styles` | Utilidades, validaciones, tokens de diseño                                                        |
+| `src/test`                             | Utilidades de prueba (simulación de la API, renderizado con rutas)                                |
+
+Funcionalidades actuales: `landing`, `authentication`, `dashboard`, `system-status`,
+`atlas` (Fase 4) y `viewer` (visor 3D, Fase 3, cargado bajo demanda). Las demás previstas en
+el documento maestro (`dissection`, `library`, `learning`, `assessments`, `clinical`,
+`radiology`) se crearán en su fase. La disección virtual forma parte del visor.
+
+`atlas` agrupa el acceso al contenido anatómico publicado que comparten el atlas y el visor:
+
+| Archivo o carpeta                         | Contenido                                                                                                                                           |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `atlas/api.ts`                            | Consultas de TanStack Query: catálogos, listados, sugerencias, ficha, relaciones, activos, reportes                                                 |
+| `atlas/card/sections.ts`                  | Ficha por tipo a partir de la ficha y las relaciones (módulo puro, [ADR 0022](decisions/0022-ficha-por-tipo-a-partir-de-relaciones-tipadas.md))     |
+| `atlas/card/*.tsx`                        | Presentación de la ficha: secciones, relaciones, bibliografía, reporte de errores                                                                   |
+| `atlas/*Page.tsx`, `GlobalSearch.tsx`     | Inicio, sistemas, regiones, ficha completa, resultados y buscador global ([ADR 0023](decisions/0023-atlas-rutas-buscador-y-enlace-con-el-visor.md)) |
+| `atlas/paths.ts`, `regions.ts`, `text.ts` | Rutas y enlaces profundos, árbol de regiones y textos localizados                                                                                   |
+
+El visor importa del atlas los datos y la ficha (no al revés), y el atlas no importa Three.js:
+sus páginas van en el paquete principal y el visor se sigue descargando solo al abrirlo.
+
+**Flujo de la ficha:** `GET /structures/{id}/` y `GET /structures/{id}/relations/` →
+`buildCardModel` (secciones del tipo, datos de cabecera, relaciones restantes y jerarquía) →
+`StructureCardView` (página `/atlas/structures/:id`) o `CompactCard` (panel derecho del
+visor, donde las estructuras del modelo se seleccionan en 3D).
+
+`vite-plugins/viewerAssets.ts` sirve los decodificadores del visor (Draco y Basis) desde el
+propio origen y, solo en desarrollo, los modelos de `dev-assets/`
+([3D_ENGINE](3D_ENGINE.md#decodificadores-y-archivos-de-desarrollo)).
+
+**Estado:** TanStack Query para datos del servidor; Zustand solo para estado de cliente
+(sesión y preferencias, también las del visor). El estado del visor 3D vive en su núcleo
+(`ViewerStore` de `viewer-core`) y React lo lee con `useSyncExternalStore`. El access token
+vive únicamente en memoria.
+
+### Flujo de sesión
+
+```mermaid
+sequenceDiagram
+  participant N as Navegador (web)
+  participant A as API Django
+  N->>A: POST /api/v1/auth/login/ (X-Requested-With)
+  A-->>N: 200 {access, access_expires_in, user} + Set-Cookie alab_refresh (httpOnly, SameSite=Strict, Path=/api/v1/auth/)
+  N->>A: GET /api/v1/users/me/ (Authorization: Bearer access)
+  A-->>N: 200 usuario
+  Note over N: Al caducar el access token (10 min)
+  N->>A: GET /api/v1/... → 401
+  N->>A: POST /api/v1/auth/refresh/ (cookie, una sola petición entre pestañas)
+  A-->>N: 200 nuevo access + nueva cookie (la anterior pasa a la lista negra)
+  N->>A: Repite la petición original con el nuevo token
+```
+
+Detalle y alternativas en [ADR 0004](decisions/0004-jwt-access-en-memoria-refresh-en-cookie.md).
+
+## Paquetes compartidos (`packages/`)
+
+| Paquete          | Estado         | Contenido                                                                                        |
+| ---------------- | -------------- | ------------------------------------------------------------------------------------------------ |
+| `api-client`     | Fase 1         | Tipos generados desde OpenAPI, cliente `openapi-fetch`, `ApiError` y utilidades                  |
+| `viewer-core`    | Fase 3         | Núcleo del visor 3D sobre Three.js, independiente de React ([3D_ENGINE](3D_ENGINE.md), ADR 0018) |
+| `anatomy-domain` | Previsto (2-4) | Tipos y reglas del dominio anatómico compartidos por web y móvil                                 |
+| `design-system`  | Previsto (7)   | Tokens y componentes compartidos con la app móvil                                                |
+| `validation`     | Previsto (7)   | Validaciones de formularios compartidas                                                          |
+| `shared-types`   | Previsto       | Solo tipos que no procedan de la API (los de la API los genera `api-client`)                     |
+
+Herramientas (`tools/`, fuera del código que se distribuye):
+
+| Paquete                | Estado | Contenido                                                                                  |
+| ---------------------- | ------ | ------------------------------------------------------------------------------------------ |
+| `tools/asset-pipeline` | Fase 3 | Modelo geométrico FICTICIO de desarrollo e inspección de GLB con glTF Transform (ADR 0020) |
+
+## Estructura del monorepositorio
+
+Se mantiene la estructura de la sección 5 del documento maestro. Las ampliaciones están
+justificadas en la tabla posterior. Git no guarda carpetas vacías: cada carpeta prevista se
+crea con su primer archivo.
+
+```text
+ANATOMY-LAB-3D/
+├── apps/
+│   ├── backend/                  Django + DRF
+│   │   ├── apps/
+│   │   │   ├── core/             [F1] salud, errores, paginación
+│   │   │   ├── accounts/         [F1] usuarios, roles, JWT
+│   │   │   └── anatomy/ references/ assets/ learning/ progress/
+│   │   │       assessments/ clinical/ institutions/ notifications/
+│   │   │       subscriptions/    [F2-F9]
+│   │   ├── config/               ajustes, rutas, Celery
+│   │   ├── locale/               traducciones de la API
+│   │   ├── requirements/         dependencias (.in → .txt fijados)
+│   │   ├── tests/
+│   │   └── manage.py
+│   ├── web/                      React + TypeScript + Vite
+│   │   ├── public/
+│   │   ├── dev-assets/           [F3] modelo ficticio (solo desarrollo, fuera del build)
+│   │   ├── vite-plugins/         [F3] decodificadores y dev-assets del visor
+│   │   └── src/ app/ components/ features/ hooks/ i18n/ layouts/
+│   │            services/ stores/ styles/ test/ utils/
+│   └── mobile/                   [F7] React Native + Expo (hoy, solo el plan)
+├── packages/
+│   ├── api-client/               [F1] contrato OpenAPI y cliente tipado
+│   ├── viewer-core/              [F3] núcleo del visor 3D (Three.js, sin React)
+│   └── anatomy-domain/ design-system/ validation/
+│       shared-types/             [F4-F7]
+├── assets/anatomy/               [F2-F3] manifiestos y activos optimizados por región
+├── infrastructure/
+│   ├── docker/                   [F1] Dockerfiles de backend y web
+│   └── nginx/ monitoring/ deployment/   [F10]
+├── docs/                         documentación (14 documentos obligatorios en la raíz)
+│   ├── architecture/ decisions/ setup/ reports/
+│   └── database/ api/ anatomy/ licensing/ security/   (cuando tengan contenido)
+├── scripts/                      verificación del entorno (Windows y Linux/macOS)
+├── tests/e2e/                    [F1] Playwright sobre el stack completo
+├── tools/asset-pipeline/         [F3] herramientas de activos 3D (desarrollo)
+├── .github/workflows/ci.yml      [F1] integración continua
+├── docker-compose.yml
+├── pnpm-workspace.yaml
+├── package.json
+└── README.md
+```
+
+| Ampliación respecto al documento maestro          | Motivo                                                                               |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `apps/backend/apps/core/`                         | Piezas transversales (salud, errores, paginación) que no pertenecen a ningún dominio |
+| `apps/backend/config/settings/` por entorno       | Separar desarrollo, pruebas y producción (sección 4.5)                               |
+| `apps/backend/locale/`                            | Mensajes de la API en español                                                        |
+| `apps/web/src/i18n/` y `src/test/`                | Textos bilingües tipados y utilidades de prueba                                      |
+| `packages/viewer-core/`                           | Visor testeable y separado de React (sección 8.4, ADR 0018)                          |
+| `tools/asset-pipeline/`                           | Generar e inspeccionar activos 3D sin mezclarlo con el código distribuido (ADR 0020) |
+| `apps/web/dev-assets/` y `apps/web/vite-plugins/` | Modelo ficticio solo en desarrollo y decodificadores desde el propio origen          |
+| `docs/setup/` y `docs/reports/`                   | Guía de instalación e informes de fase                                               |
+| `tests/e2e/` como paquete del espacio de trabajo  | Playwright con sus propias dependencias                                              |
+| `.github/workflows/`                              | Integración continua (sección 4.5)                                                   |
+
+## Versiones de referencia
+
+| Componente      | Versión | Componente                    | Versión    |
+| --------------- | ------- | ----------------------------- | ---------- |
+| Node.js         | 24 LTS  | Python                        | 3.13       |
+| pnpm            | 10.34   | Django                        | 5.2 LTS    |
+| TypeScript      | 6.0     | Django REST Framework         | 3.18       |
+| React           | 19.3    | djangorestframework-simplejwt | 5.5        |
+| Vite            | 8.4     | drf-spectacular               | 0.30       |
+| Tailwind CSS    | 4.3     | Celery                        | 5.7        |
+| React Router    | 8.5     | psycopg                       | 3.3        |
+| TanStack Query  | 5.108   | PostgreSQL                    | 17         |
+| Zustand         | 5.1     | Redis                         | 7          |
+| Vitest          | 5.1     | pytest                        | 9.2        |
+| Playwright      | 1.65    | Ruff                          | 0.17       |
+| Three.js        | r187    | React Three Fiber / Drei      | 9.8 / 10.7 |
+| camera-controls | 3.1     | glTF Transform (herramientas) | 4.5        |
+
+## Entornos
+
+| Entorno    | Ajustes                       | Uso                                                                             |
+| ---------- | ----------------------------- | ------------------------------------------------------------------------------- |
+| Desarrollo | `config.settings.development` | Docker Compose o modo híbrido ([LOCAL_DEVELOPMENT](setup/LOCAL_DEVELOPMENT.md)) |
+| Pruebas    | `config.settings.test`        | pytest local y en CI (PostgreSQL y Redis reales)                                |
+| Producción | `config.settings.production`  | Fase 10 ([DEPLOYMENT](DEPLOYMENT.md)); exige secretos y HTTPS                   |

@@ -1,0 +1,268 @@
+# Registro de cambios
+
+Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
+[versionado semántico](https://semver.org/lang/es/). La versión del contrato de la API
+(hoy `1.3.0`) se versiona por separado ([API_SPECIFICATION](API_SPECIFICATION.md)).
+
+## [Sin publicar]
+
+Decisiones del responsable del proyecto del 9 de diciembre de 2026 y primera ejecución de la
+CI en GitHub. La Fase 5 empezará cuando se autorice.
+
+### Añadido
+
+- ADR 0025 (revisión académica), 0026 (fuentes 3D iniciales y Blender) y 0027 (perfiles de
+  referencia y objetivos de rendimiento).
+- [Registro de revisión académica](anatomy/ACADEMIC_REVIEW.md) con las propuestas generadas
+  con IA pendientes de revisar.
+- Registro de procedencia: campo de permisos de redistribución. Para aprobar material hay que
+  determinarlo y describir las modificaciones; un activo solo se aprueba si su material
+  permite el uso comercial y la redistribución.
+- Evaluación de Z-Anatomy (CC BY-SA 4.0, sin los componentes no comerciales o sin licencia) y
+  de BodyParts3D (licencia vigente por verificar en la fuente oficial). Nada incorporado.
+- Pruebas E2E con diagnóstico del navegador, y la CI vuelca los registros de Docker cuando
+  algo falla.
+
+### Corregido
+
+- La CI de GitHub fallaba porque los GLB ficticios se habían generado con Node 22. Se
+  regeneran con Node 24 (`.nvmrc`), y la prueba de regeneración idéntica solo se exige con esa
+  versión.
+- Las E2E de la CI de GitHub fallaban con la web en blanco (404 en `/@vite/client`):
+  `pnpm install` en el anfitrión reemplazaba las carpetas `node_modules` que Docker crea vacías y
+  de root, y el contenedor web perdía sus volúmenes. La CI instala ahora las dependencias del
+  anfitrión antes de levantar el stack y comprueba que Vite sirve los módulos de la web, y la
+  comprobación de salud del contenedor web pide `/@vite/client`. La guía de desarrollo local
+  explica cómo evitarlo y cómo recuperarse (`docker compose restart web`).
+- Dos E2E del visor agotaban en GitHub la espera de imagen estable: entre capturas seguidas del
+  lienzo quieto, un píxel del texto superpuesto variaba en 1 unidad sin que WebGL volviera a
+  pintar, y la espera exigía capturas idénticas. Las capturas se comparan ahora con una
+  tolerancia de 2 unidades por canal, y el error describe qué cambia (píxeles, tamaño, pintado
+  WebGL y texto superpuesto) para diagnosticarlo desde el registro de la CI.
+
+## [0.4.0] - 2026-12-09
+
+Fase 4 (Integración): atlas 3D conectado a la base de datos y **primera demostración
+funcional** (sección 25). Contrato de la API 1.3.0, compatible. **Todo el contenido sigue siendo
+FICTICIO** y está marcado como tal: no es anatomía validada.
+
+### Añadido
+
+- Atlas público en `/atlas` (ADR 0023):
+  - inicio con buscador, exploración por sistemas (sin enlace a los que no tienen contenido) y
+    árbol de regiones con su recuento;
+  - páginas de sistema y de región (migas de pan, subregiones, modelos 3D de la región y sus
+    estructuras, con filtro por tipo y «Cargar más»);
+  - ficha anatómica completa en `/atlas/structures/:id` con los atributos de la sección 7.4 por
+    tipo, función, aplicación clínica, relaciones por categoría, jerarquía, terminología,
+    identificadores, bibliografía con enlaces verificables, «Ver en el modelo 3D» y reporte de
+    errores para usuarios con sesión;
+  - resultados de búsqueda en `/atlas/search?q=`.
+- Ficha por tipo construida a partir de las relaciones tipadas (`buildCardModel`, ADR 0022),
+  compartida por el atlas y el visor; la correspondencia es una propuesta pendiente del revisor.
+- Buscador global en la cabecera: combobox accesible con sugerencias, teclado y página de
+  resultados.
+- Visor (ADR 0024):
+  - ficha compacta en el panel derecho, en su propia columna desde 1280 px;
+  - estructuras relacionadas seleccionables en 3D y «Resaltar» por sección;
+  - «Ver el recorrido en el modelo» para nervios y vasos;
+  - enlace profundo `?estructura=<id>`;
+  - región actual enlazada, vista de árbol anatómico y barra rápida inferior (acercar, alejar,
+    encuadrar y vistas).
+- `viewer-core`: comando `zoom(1 | -1)`.
+- API: `total_structure_count` en las regiones (con subregiones, sin repetir).
+- Búsqueda de estructuras: tolerancia a erratas en palabras de 4 letras o más y orden por
+  relevancia cuando no se pide otro orden (índice de trigramas existente).
+- Datos ficticios: segundo músculo (también en el modelo 3D), plexo fuera del modelo, trayectos
+  de nervio y vasos, raíces y tipo de fibras, detalles de la articulación con sus superficies,
+  caras, bordes y accidentes de los huesos, nombres en latín, sinónimos, función y aplicación
+  clínica, y relaciones de inervación sensitiva, ramas y vecindad (12 estructuras, 20
+  relaciones, 20 nodos).
+- Pruebas: E2E `first-demo.spec.ts` con los 13 pasos de la sección 25 y del buscador al visor;
+  pruebas unitarias de la ficha por tipo, del árbol de regiones y del modelo, de las páginas del
+  atlas y del buscador.
+- ADR 0022, 0023 y 0024 e [informe de la Fase 4](reports/PHASE_4_REPORT.md).
+
+### Cambiado
+
+- `GET /api/v1/anatomy/assets/?region=` incluye las subregiones, como ya hacía el listado de
+  estructuras.
+- El músculo ficticio pasa a llamarse «Músculo de ejemplo A». El modelo ficticio se ha
+  regenerado: hay que volver a crear los datos con `seed_fictitious_content --reset`.
+- La ficha de la selección deja de tapar el modelo desde 1280 px; la licencia y la barra rápida
+  se apilan para no solaparse.
+- Los datos del atlas (catálogos, fichas y relaciones) se consultan desde `features/atlas/api.ts`,
+  compartido con el visor.
+- Portada y panel enlazan el atlas; versión 0.4.0.
+
+### Corregido
+
+- Las guías de las relaciones entre estructuras pares cruzaban el plano medio: ahora se trazan
+  instancia a instancia, del mismo lado (error presente desde la Fase 3).
+
+## [0.3.0] - 2026-12-08
+
+Fase 3 (Motor 3D): visor 3D funcional. Contrato de la API 1.2.0. **Solo incluye un modelo
+geométrico FICTICIO de prueba:** ningún modelo anatómico real.
+
+### Añadido
+
+- `packages/viewer-core`: núcleo del visor sobre Three.js, sin React (ADR 0018). Contiene:
+  - los 16 componentes de la sección 8.4, más `PointerInput` y `BenchmarkRunner`;
+  - la fachada `AnatomyViewer`, con comandos, estado observable y eventos;
+  - adaptadores para camera-controls y para GLTFLoader con Draco, KTX2 y Meshopt.
+- Visor web público en `/viewer` (lista de modelos) y `/viewer/:id`, con las 20 funciones
+  de la sección 8.2:
+  - rotación, zoom y desplazamiento;
+  - selección individual y comparación de hasta 4 estructuras, con resaltado;
+  - ocultar, mostrar, aislar (también con el resto translúcido) y transparencia por
+    estructura y por capa;
+  - 13 capas y disección virtual progresiva;
+  - planos sagital, coronal y transversal;
+  - etiquetas por instancia y sin solapes;
+  - relaciones publicadas resaltadas en el modelo;
+  - búsqueda en tres idiomas, filtros por sistema y región, vistas anatómicas y cámara
+    configurable.
+- Carga progresiva (LOW y después el nivel preferido), verificación SHA-256, caché LRU con
+  liberación de memoria, cancelación de cargas y conservación del estado al cambiar de nivel
+  de detalle.
+- Rendimiento:
+  - perfiles LOW, MEDIUM y HIGH y pintado bajo demanda;
+  - calidad adaptativa con parámetros provisionales (ADR 0021);
+  - métricas de la sección 18, medición reproducible de 10 s y exportación en JSON;
+  - [protocolo de medición](performance/MEASUREMENT_PROTOCOL.md).
+- Accesibilidad del visor: teclado completo en el lienzo, anuncios `aria-live`, pestañas
+  WAI-ARIA, lista de estructuras como alternativa al 3D y movimiento reducido.
+- `tools/asset-pipeline`: modelo geométrico ficticio determinista (HIGH de 184 KiB y LOW de
+  19 KiB con Draco) e inspección de GLB con glTF Transform (ADR 0020).
+- Plugin de Vite `viewerAssets`: decodificadores Draco y Basis desde el propio origen, con su
+  aviso de licencia en el build, y `/dev-assets/` solo en desarrollo.
+- `seed_fictitious_content`:
+  - 10 estructuras (nuevas: piel, fascia y vena) y 9 relaciones;
+  - activo con dos archivos (tamaño y SHA-256 incluidos) y 18 nodos mapeados.
+- Pruebas:
+  - 93 unitarias del núcleo (99,6 % de sentencias);
+  - 36 nuevas en la web, con el visor y el plugin;
+  - 7 de las herramientas de activos;
+  - 2 E2E del visor con WebGL real (SwiftShader).
+- CI:
+  - pruebas del núcleo con umbral de cobertura y de las herramientas de activos;
+  - datos ficticios antes de las E2E;
+  - WebGL por software en Playwright.
+- Documentación:
+  - [3D_ENGINE](3D_ENGINE.md) reescrito;
+  - ADR 0018-0021;
+  - [informe de la Fase 3](reports/PHASE_3_REPORT.md).
+
+### Cambiado
+
+- Contrato 1.2.0: cada nodo del manifiesto incluye `name` (español, inglés y latín) de su
+  estructura.
+- En desarrollo, `ANATOMY_ASSETS_BASE_URL` vale `/dev-assets` por defecto (también si el `.env`
+  lo deja vacío). Las pruebas lo fijan vacío.
+- La navegación principal enlaza el visor 3D, y el panel y la portada describen la fase actual.
+- Versión 0.3.0 (backend, web, cliente de la API, E2E y paquetes nuevos).
+
+### Corregido
+
+- **Cierre de sesión desde una ruta privada:** a veces llevaba a `/login?next=/app` en lugar de
+  a la portada. La navegación era una transición de baja prioridad y la sesión se borraba
+  antes. Ahora la navegación se confirma al momento (`flushSync`).
+
+## [0.2.0] - 2026-12-08
+
+Fase 2 (Modelo anatómico): base de conocimiento preparada para todos los sistemas.
+Contrato de la API 1.1.0. **No incluye contenido anatómico real.**
+
+### Añadido
+
+- Módulo `anatomy`:
+  - catálogos del documento maestro: 15 sistemas, 24 regiones jerárquicas, 13 disciplinas
+    y 16 tipos de relación con su inverso;
+  - estructuras con código `AL-000001`, nombres en español, inglés y latín, sistemas y
+    regiones, jerarquía sin ciclos, identificadores TA2/FMA, detalles por tipo, accidentes,
+    variantes y citas;
+  - relaciones tipadas con calificadores, accidentes y contexto;
+  - flujo editorial con cuatro ojos, versiones inmutables y modelo de lectura publicado;
+  - reportes de errores.
+- Módulo `references`: fuentes bibliográficas verificables (DOI, PMID, ISBN o URL).
+- Módulo `assets`:
+  - registro de procedencia en base de datos (las 4 fuentes de la Fase 1, en evaluación);
+  - activos 3D y sus archivos;
+  - mapeo nodo ↔ estructura con lateralidad;
+  - manifiesto del visor.
+- API pública `/api/v1/anatomy/`: 12 endpoints (catálogos, listado con búsqueda sin tildes
+  y filtros, ficha, relaciones desde ambos lados, activos, manifiesto, variantes, reportes).
+- Herramienta editorial sobre la administración de Django:
+  - acceso por roles;
+  - edición solo en borrador;
+  - botones de transición con confirmación;
+  - auditoría;
+  - traducción completa al español.
+- Auditoría (`audit_logs`) de cambios, transiciones, roles y eventos de seguridad.
+- Detección de reutilización de refresh tokens y purga diaria de tokens caducados (servicio
+  `beat` de Celery).
+- Comando `seed_fictitious_content` con datos ficticios de desarrollo; producción no permite
+  publicarlos.
+- Pruebas: 148 del backend (97,56 % de cobertura), incluida una prueba de concurrencia real,
+  y 5 de extremo a extremo.
+- Documentación:
+  - ADR 0011-0017;
+  - guía editorial;
+  - modelo anatómico implementado;
+  - informe de la Fase 2.
+
+### Cambiado
+
+- Los errores 404 que lanza Django dentro de la API usan el formato uniforme y el mensaje
+  traducido, sin nombres de modelos internos.
+- Los campos URL de la administración asumen `https` (comportamiento de Django 6).
+- El restablecimiento de la contraseña y la verificación del correo pasan de la Fase 2 a la
+  Fase 5 ([SECURITY](SECURITY.md#pendientes)).
+
+## [0.1.0] - 2026-12-08
+
+Fase 1 (Fundamentos): infraestructura local funcional. **No incluye contenido anatómico.**
+
+### Añadido
+
+- Monorepositorio con pnpm 10, Node 24 LTS, TypeScript 6 en modo estricto, Prettier,
+  EditorConfig, `.gitattributes` y configuración de VS Code.
+- Backend Django 5.2 LTS + DRF como monolito modular:
+  - `core`: estado del servicio (`/api/v1/health/`), formato uniforme de errores,
+    paginación y tarea de Celery de comprobación.
+  - `accounts`: usuarios con correo como identificador, roles en tablas (`roles`,
+    `user_roles`) y permisos por rol en el backend.
+  - Autenticación JWT: registro, inicio y cierre de sesión y renovación con rotación; el
+    refresh token va en una cookie `httpOnly` y hay protección CSRF por cabecera.
+  - Ajustes por entorno (desarrollo, pruebas y producción), Argon2, límites de peticiones,
+    traducción al español y OpenAPI con Swagger.
+- `@anatomy-lab/api-client`: tipos generados desde el esquema OpenAPI y cliente tipado.
+- Aplicación web React 19 + Vite 8 + Tailwind 4:
+  - Portada, registro, inicio de sesión, panel y estado del sistema.
+  - Modo oscuro y claro, español e inglés y sesión renovada de forma transparente.
+- Docker Compose con PostgreSQL 17, Redis 7, API, worker de Celery y web, todos con
+  comprobación de salud.
+- Pruebas: 55 del backend, 99 de la web (incluido el contraste de los colores), 3 del
+  cliente y 3 de extremo a extremo con Playwright.
+- Integración continua en GitHub Actions (backend, frontend y E2E).
+- Scripts de verificación del entorno para Windows (`.ps1`) y para Linux, macOS y WSL
+  (`.sh`).
+- Plan de la aplicación móvil (`apps/mobile/README.md`).
+- Documentación:
+  - Los 14 documentos obligatorios, 10 ADR y el análisis inicial.
+  - La guía de instalación en Windows 11, el registro de procedencia y el informe de la
+    Fase 1.
+
+### Corregido (durante la fase)
+
+- Los parámetros `?next=` con caracteres de control ya no permiten una redirección abierta.
+- Volver a la página pedida tras iniciar sesión ahora funciona aunque el formulario ya no
+  esté visible.
+- La suite del backend usa siempre los ajustes de prueba, aunque Docker defina
+  `DJANGO_SETTINGS_MODULE`.
+- La cabecera se adapta al móvil sin ocupar tres filas.
+- Contraste WCAG AA:
+  - Texto de las insignias de éxito.
+  - Color de acento.
+  - Borde de los campos de formulario (nuevo token `border-strong`).

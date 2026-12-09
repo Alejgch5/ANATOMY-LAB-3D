@@ -1,0 +1,52 @@
+# --- Entorno y secretos (nunca subir credenciales) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Node / pnpm ---
+node_modules/
+.pnpm-store/
+.pnpm-debug.log*
+npm-debug.log*
+dist/
+dist-ssr/
+*.tsbuildinfo
+coverage/
+.vite/
+.eslintcache
+
+# --- Python / Django ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+apps/backend/staticfiles/
+apps/backend/media/
+celerybeat-schedule*
+
+# --- Playwright ---
+tests/e2e/test-results/
+tests/e2e/playwright-report/
+tests/e2e/blob-report/
+tests/e2e/.auth/
+
+# --- Recursos anatómicos de origen (pesados; se gestionan fuera de git, ver docs/LICENSING.md) ---
+assets/anatomy/**/source/
+
+# --- Editores y sistema operativo ---
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

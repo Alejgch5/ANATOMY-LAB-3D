@@ -1,0 +1,192 @@
+# Base de datos
+
+> PostgreSQL 17. Esquema actual: Fase 1 (cuentas y roles) y Fase 2 (conocimiento anatómico,
+> referencias, activos 3D y auditoría). Las tablas de fases posteriores figuran como
+> **previstas**.
+
+## Convenciones
+
+| Aspecto           | Convención                                                                                                                                                          |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nombres           | Tablas en inglés, plural y `snake_case` (`anatomical_structures`), fijadas con `db_table`                                                                           |
+| Claves primarias  | UUID en entidades expuestas por la API (`users`, entidades anatómicas); clave natural en catálogos estables (`roles.code`); `bigint` en tablas internas de relación |
+| Fechas            | `timestamptz` en UTC (`USE_TZ = True`); la interfaz convierte a la hora local                                                                                       |
+| Integridad        | Claves foráneas, restricciones `UNIQUE` y `CHECK` en la base de datos, no solo en la aplicación                                                                     |
+| Borrado           | `on_delete` explícito en cada clave foránea (`CASCADE`, `PROTECT` o `SET_NULL`). En Django 5.2 lo aplica el ORM, no la base de datos                                |
+| Normalización     | No se duplica información que pueda obtenerse de relaciones (sección 10 del documento maestro)                                                                      |
+| Migraciones       | Migraciones de Django revisadas en cada cambio; la CI falla si falta alguna (`makemigrations --check`)                                                              |
+| Datos de catálogo | Migraciones de datos idempotentes (p. ej., `0002_seed_roles`)                                                                                                       |
+| Datos de prueba   | Fixtures y factorías claramente ficticios (`example.com`, «Ana Ficticia»); nunca como contenido anatómico validado                                                  |
+
+## Esquema de la Fase 1: cuentas y roles
+
+```mermaid
+erDiagram
+  users ||--o{ user_roles : "tiene"
+  roles ||--o{ user_roles : "se asigna en"
+  users |o--o{ user_roles : "concede (granted_by)"
+  users ||--o{ token_blacklist_outstandingtoken : "emite"
+  token_blacklist_outstandingtoken ||--o| token_blacklist_blacklistedtoken : "invalidado en"
+
+  users {
+    uuid id PK
+    varchar email UK "minúsculas; único sin distinguir mayúsculas"
+    varchar password "hash Argon2id"
+    varchar first_name
+    varchar last_name
+    boolean is_active
+    boolean is_staff
+    boolean is_superuser
+    timestamptz date_joined
+    timestamptz last_login
+  }
+  roles {
+    varchar code PK "STUDENT, TEACHER, ..."
+    text description
+  }
+  user_roles {
+    bigint id PK
+    uuid user_id FK
+    varchar role_id FK
+    timestamptz granted_at
+    uuid granted_by_id FK "nullable"
+  }
+```
+
+### `users`
+
+Modelo `apps.accounts.User` (hereda de `AbstractUser` sin `username`).
+
+| Columna                                 | Tipo           | Notas                                                                                          |
+| --------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------- |
+| `id`                                    | `uuid` PK      | Generado por la aplicación (`uuid4`)                                                           |
+| `email`                                 | `varchar(254)` | Identificador de acceso; se guarda en minúsculas                                               |
+| `password`                              | `varchar(128)` | Hash Argon2id (PBKDF2 solo para verificar hashes antiguos)                                     |
+| `first_name`, `last_name`               | `varchar(150)` | Obligatorios en el registro                                                                    |
+| `is_active`, `is_staff`, `is_superuser` | `boolean`      | Estado y acceso a la administración                                                            |
+| `date_joined`, `last_login`             | `timestamptz`  | `last_login` se actualiza en cada inicio de sesión (señal `user_logged_in`), no al registrarse |
+
+Restricciones e índices: `users_pkey`, `users_email_key` (`UNIQUE (email)`),
+`users_email_ci_unique` (`UNIQUE (lower(email))`, evita duplicados que solo difieren en
+mayúsculas) y `users_email_..._like` (búsquedas por prefijo).
+
+### `roles`
+
+Catálogo de roles de plataforma, creado por la migración de datos `0002_seed_roles`:
+`STUDENT`, `TEACHER`, `ANATOMY_EDITOR`, `INSTITUTION_ADMIN` y `SYSTEM_ADMIN`. `VISITOR` no
+se guarda: es cualquier petición anónima ([ADR 0005](decisions/0005-roles-en-tablas.md)).
+
+### `user_roles`
+
+Asignación de roles (ampliación justificada: el documento maestro lista `roles`, y una
+relación muchos a muchos necesita su tabla intermedia).
+
+| Columna         | Tipo                       | Notas                                                      |
+| --------------- | -------------------------- | ---------------------------------------------------------- |
+| `id`            | `bigint` PK                |                                                            |
+| `user_id`       | `uuid` FK → `users`        | `CASCADE`: al borrar el usuario se borran sus asignaciones |
+| `role_id`       | `varchar(32)` FK → `roles` | `PROTECT`: no se puede borrar un rol asignado              |
+| `granted_at`    | `timestamptz`              |                                                            |
+| `granted_by_id` | `uuid` FK → `users`, nulo  | `SET_NULL`; quién concedió el rol (auditoría básica)       |
+
+Restricción `user_roles_user_role_unique (user_id, role_id)` e índices por cada clave
+foránea.
+
+### Tablas de terceros
+
+| Tablas                                                                                              | Origen                        | Uso                                                                              |
+| --------------------------------------------------------------------------------------------------- | ----------------------------- | -------------------------------------------------------------------------------- |
+| `token_blacklist_outstandingtoken`, `token_blacklist_blacklistedtoken`                              | djangorestframework-simplejwt | Refresh tokens emitidos e invalidados (rotación y cierre de sesión)              |
+| `auth_group`, `auth_permission`, `auth_group_permissions`, `users_groups`, `users_user_permissions` | Django                        | Permisos de la administración de Django (los roles de la plataforma no los usan) |
+| `django_admin_log`, `django_content_type`, `django_migrations`, `django_session`                    | Django                        | Administración, migraciones y sesiones del panel de administración               |
+
+Mantenimiento: la tarea diaria `accounts.flush_expired_tokens` (Celery beat, servicio
+`beat` de Docker Compose) purga los refresh tokens caducados.
+
+## Esquema de la Fase 2: conocimiento anatómico
+
+Detalle funcional en [ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md). Todas las tablas
+siguientes existen y tienen migraciones, restricciones y pruebas.
+
+| Grupo               | Tablas                                                                                                                                                   | Notas                                                                                                                                                                       |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Catálogos           | `anatomical_systems`, `anatomical_regions`, `anatomical_disciplines`, `relationship_types`                                                               | Clave primaria = código estable. Sembrados por `anatomy.0002_seed_catalogs` (15, 24, 13 y 16 filas)                                                                         |
+| Estructura          | `anatomical_structures`, `structure_names`, `structure_systems`, `structure_regions`, `structure_external_ids`, `structure_hierarchies`                  | Código `AL-000001` de la secuencia `anatomical_structure_code_seq`; un nombre preferido por idioma; un principal por sistema o región; jerarquía sin ciclos (CTE recursiva) |
+| Detalles por tipo   | `muscle_details`, `nerve_details`, `bone_details`, `joint_details` (+ `joint_articular_surfaces`), `vessel_details`, `organ_details`, `ligament_details` | Relación 1:1 con la estructura; solo atributos propios                                                                                                                      |
+| Partes              | `anatomical_landmarks`, `anatomical_variants`                                                                                                            | Prevalencia de 0 a 100 (`CHECK`)                                                                                                                                            |
+| Relaciones          | `structure_relationships`                                                                                                                                | `CHECK`: sin autorrelación, calificador según el tipo y orden canónico de las simétricas. `UNIQUE NULLS NOT DISTINCT` contra duplicados                                     |
+| Referencias         | `bibliographic_sources`, `citations`                                                                                                                     | DOI y PMID únicos; cada cita pertenece a una sola unidad (`CHECK`)                                                                                                          |
+| Versiones y lectura | `content_versions`, `published_structures`, `published_hierarchy`, `published_relationships`, `published_variants`                                       | Solo los escribe el servicio editorial (ADR 0012). Índices GIN en los códigos de sistema y región y trigramas (`pg_trgm`) para la búsqueda                                  |
+| Activos 3D          | `provenance_records`, `anatomical_assets`, `anatomical_asset_files`, `asset_structure_map`                                                               | Código `PRV-0001` de la secuencia `provenance_record_code_seq`; registro sembrado con las 4 fuentes en evaluación                                                           |
+| Calidad             | `content_reports`, `audit_logs`                                                                                                                          | Reportes de usuarios y auditoría inmutable                                                                                                                                  |
+
+Ampliaciones respecto a la sección 10 del documento maestro (permitidas: «las tablas pueden
+ampliarse cuando sea necesario»):
+
+- `anatomical_disciplines` y `relationship_types`;
+- las tablas intermedias (`structure_systems`, `structure_regions`,
+  `joint_articular_surfaces`);
+- `structure_external_ids`;
+- `anatomical_asset_files`;
+- `provenance_records` (registro central exigido por la sección 14);
+- `content_reports` (reporte de errores de la sección 17);
+- las tablas de lectura publicadas.
+
+Integridad: `on_delete` = `PROTECT` donde borrar rompería contenido (estructuras con
+relaciones o hijos, fuentes citadas, procedencias con activos); `CASCADE` en las partes de
+una unidad. La regla «solo se borra lo nunca publicado» la aplican los servicios y la
+administración.
+
+## Tablas previstas
+
+### Educativas (Fases 5, 6 y 8)
+
+| Tablas                                                                                                 | Fase | Módulo                 |
+| ------------------------------------------------------------------------------------------------------ | ---- | ---------------------- |
+| `users`, `roles` (+ `user_roles`)                                                                      | 1    | `accounts` (hecho)     |
+| `profiles`                                                                                             | 5    | `accounts`             |
+| `learning_resources`, `lessons`, `learning_progress`, `structure_mastery`                              | 5    | `learning`, `progress` |
+| `quizzes`, `questions`, `answers`, `spotter_exams`, `spotter_items`, `attempts`, `responses`, `grades` | 6    | `assessments`          |
+| `clinical_cases`, `clinical_questions`                                                                 | 6    | `clinical`             |
+| `institutions`, `memberships`, `courses`, `course_modules`, `enrollments`                              | 8    | `institutions`         |
+
+Fases y módulos **propuestos**.
+
+### Referencia y administración pendientes
+
+| Tablas                      | Fase             | Módulo                                                                  |
+| --------------------------- | ---------------- | ----------------------------------------------------------------------- |
+| `notifications`             | **Propuesta**: 8 | `notifications`                                                         |
+| `subscriptions`, `payments` | 9                | `subscriptions` (sin datos de tarjetas: solo referencias del proveedor) |
+
+## Búsqueda
+
+Implementada en la Fase 2 sobre `published_structures.search_text`:
+
+- todos los nombres (los tres idiomas y todos los tipos) y el código, sin tildes ni
+  mayúsculas;
+- búsqueda por subcadena con un índice GIN de trigramas (`pg_trgm`);
+- cada palabra buscada debe aparecer.
+
+La Fase 4 («Buscador») añadió sobre la misma base:
+
+- **tolerancia a erratas:** una palabra de 4 letras o más coincide también con palabras
+  parecidas (`search_text %> término`, similitud de trigramas por palabra de al menos
+  `pg_trgm.word_similarity_threshold`, 0,6 por defecto), de modo que «nervo» encuentra
+  «nervio». Las palabras más cortas solo coinciden como texto exacto;
+- **orden por relevancia** cuando no se pide otro orden: primero la mayor similitud por
+  palabra entre la consulta y los nombres (`word_similarity`) y, a igualdad, la mayor
+  similitud con el conjunto (`similarity`), que adelanta los nombres más específicos.
+
+Ambos parámetros son iniciales y no se han medido con contenido real. Solo se introducirá un
+motor externo si las mediciones lo justifican.
+
+## Operación
+
+| Aspecto             | Configuración                                                                 |
+| ------------------- | ----------------------------------------------------------------------------- |
+| Conexiones          | `CONN_MAX_AGE=60` s con comprobación de salud; `connect_timeout=5` s          |
+| Pruebas             | pytest crea y destruye `test_anatomy_lab` en el mismo servidor                |
+| Desarrollo          | Volumen `postgres-data` de Docker Compose (`docker compose down -v` lo borra) |
+| Copias de seguridad | Fase 10, con el proveedor administrado ([DEPLOYMENT](DEPLOYMENT.md))          |
+| Consola             | `docker compose exec db psql -U anatomy_lab -d anatomy_lab`                   |

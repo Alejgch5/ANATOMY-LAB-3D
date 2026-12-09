@@ -5,16 +5,16 @@
     {
       "lod": "HIGH",
       "storage_key": "ficticio/brazo/v1/modelo-high.glb",
-      "size_bytes": 209200,
-      "checksum_sha256": "83b1a94498d1d17c101164560d39e73593542cbfc45e93f31e86cc14b8cdc3cf",
+      "size_bytes": 209204,
+      "checksum_sha256": "50e93beea620ab0ca1b414fb75f00ef5b68979755a0543bfb385b57368bc8d4e",
       "compression": "",
       "triangles": 22432
     },
     {
       "lod": "LOW",
       "storage_key": "ficticio/brazo/v1/modelo-low.glb",
-      "size_bytes": 21412,
-      "checksum_sha256": "94c4382ae1df0120d082db07b7be57b3c711561d2d895eb124033ec0186021cf",
+      "size_bytes": 21416,
+      "checksum_sha256": "7e854b5c8323fd0c75a1eb9fdf52cb05bcc0b2fd1728a4b5818c886412b04e66",
       "compression": "draco",
       "triangles": 3690
     }

@@ -30,6 +30,10 @@ interface SeedData {
 
 const seed = JSON.parse(await readFile(SEED_DATA_FILE, 'utf8')) as SeedData;
 
+/** Versión mayor de Node del proyecto (.nvmrc) y si es la que ejecuta las pruebas. */
+const NODE_MAJOR = (await readFile(new URL('../../../.nvmrc', import.meta.url), 'utf8')).trim();
+const REFERENCE_NODE = process.versions.node.split('.')[0] === NODE_MAJOR;
+
 describe('modelo geométrico ficticio', () => {
   it('tiene dos miembros con las mismas piezas y nombres de nodo únicos', () => {
     const document = buildFictitiousDocument('HIGH');
@@ -100,10 +104,16 @@ describe('archivos versionados', () => {
     expect(seed.unmapped_nodes).toEqual(unmappedNodes());
   });
 
-  it('regenerar produce exactamente los mismos archivos', async () => {
-    for (const entry of seed.files) {
-      const bytes = await generateGlb(entry.lod === 'LOW' ? 'LOW' : 'HIGH');
-      expect(sha256(bytes)).toBe(entry.checksum_sha256);
-    }
-  });
+  // Los bytes dependen del motor de JavaScript: otra versión de V8 puede redondear de otra
+  // forma algún cálculo de coma flotante. La referencia es la versión de Node del proyecto
+  // (.nvmrc), la misma de la CI; con otra versión la comparación no es significativa.
+  it.skipIf(!REFERENCE_NODE)(
+    `regenerar con Node ${NODE_MAJOR} produce exactamente los mismos archivos`,
+    async () => {
+      for (const entry of seed.files) {
+        const bytes = await generateGlb(entry.lod === 'LOW' ? 'LOW' : 'HIGH');
+        expect(sha256(bytes)).toBe(entry.checksum_sha256);
+      }
+    },
+  );
 });

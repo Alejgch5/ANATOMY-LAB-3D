@@ -6,6 +6,9 @@
  *
  *   pnpm --filter @anatomy-lab/asset-tools generate:fictitious
  *
+ * Hay que ejecutarlo con la versión de Node del proyecto (.nvmrc): otra versión de V8 puede
+ * producir bytes distintos y la CI, que usa esa versión, rechazaría los archivos.
+ *
  * Escribe los GLB en apps/web/dev-assets/ y los metadatos que usa
  * seed_fictitious_content (tamaño, SHA-256 y nodos mapeados).
  */

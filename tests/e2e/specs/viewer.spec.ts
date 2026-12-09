@@ -1,15 +1,18 @@
 import { expect, type Page, test } from '@playwright/test';
 
+import {
+  frameAnterior,
+  MODEL,
+  screenPoint,
+  selectedHeading,
+  structureButton,
+} from '../support/viewer';
+
 /**
  * Visor 3D con WebGL real (SwiftShader en CI) sobre el modelo geométrico FICTICIO que crea
  * `python manage.py seed_fictitious_content`. Ese paso es obligatorio antes de estas pruebas:
  * el flujo de CI lo ejecuta y docs/TESTING.md explica cómo hacerlo en local.
  */
-
-const MODEL = '[FICTICIO] Modelo de ejemplo del brazo';
-
-/** Radio de la esfera que envuelve el modelo ficticio (cajas de ±0,4 × ±0,55 × ±0,1 m). */
-const MODEL_RADIUS = Math.hypot(0.4, 0.55, 0.1);
 
 async function openModel(page: Page, quality: 'alta' | 'baja') {
   await page.goto('/viewer');
@@ -18,27 +21,6 @@ async function openModel(page: Page, quality: 'alta' | 'baja') {
   await expect(page).toHaveURL(/\/viewer\/[0-9a-f-]{36}$/);
   await page.goto(`${page.url()}?calidad=${quality}`);
 }
-
-/**
- * Punto de pantalla de una coordenada del modelo en la vista anterior inicial (cámara
- * en +Z, campo de visión de 45° y el mismo encuadre que computeView del núcleo).
- */
-async function screenPoint(page: Page, x: number, y: number) {
-  const box = await page.getByTestId('viewer-canvas').boundingBox();
-  if (!box) throw new Error('El lienzo no tiene tamaño');
-  const halfFov = Math.PI / 8;
-  const aspect = box.width / box.height;
-  const limiting = Math.min(2 * halfFov, 2 * Math.atan(Math.tan(halfFov) * aspect));
-  const distance = (MODEL_RADIUS / Math.sin(limiting / 2)) * 1.15;
-  const halfHeight = Math.tan(halfFov) * distance;
-  return {
-    x: box.x + box.width / 2 + (x / (halfHeight * aspect)) * (box.width / 2),
-    y: box.y + box.height / 2 - (y / halfHeight) * (box.height / 2),
-  };
-}
-
-const selectedHeading = (page: Page, name: string) =>
-  page.getByRole('heading', { level: 3, name, exact: true });
 
 test.describe('visor 3D', () => {
   test('carga progresiva con Draco, selección, disección, cortes y etiquetas', async ({ page }) => {
@@ -64,7 +46,7 @@ test.describe('visor 3D', () => {
     });
 
     // Miembro izquierdo del sujeto (X+): a la derecha de la pantalla en la vista anterior.
-    const limb = await screenPoint(page, 0.3, 0.25);
+    let limb = await screenPoint(page, 0.3, 0.25);
 
     await test.step('un clic en el modelo selecciona la estructura más superficial', async () => {
       await page.mouse.click(limb.x, limb.y);
@@ -76,8 +58,11 @@ test.describe('visor 3D', () => {
       await page.getByRole('tab', { name: 'Capas' }).click();
       await page.getByLabel(/Capas retiradas/).fill('2');
       await expect(page.getByText('Capas retiradas: 2 de 8')).toBeVisible();
+      // La ficha abierta ocupa una columna y estrecha el lienzo: se vuelve a encuadrar.
+      await frameAnterior(page);
+      limb = await screenPoint(page, 0.3, 0.25);
       await page.mouse.click(limb.x, limb.y);
-      await expect(selectedHeading(page, '[FICTICIO] Músculo de ejemplo')).toBeVisible();
+      await expect(selectedHeading(page, '[FICTICIO] Músculo de ejemplo A')).toBeVisible();
       await expect(page.getByText('Lateralidad')).toBeVisible();
     });
 
@@ -101,8 +86,8 @@ test.describe('visor 3D', () => {
     await test.step('búsqueda y selección desde la lista', async () => {
       await page.getByRole('tab', { name: 'Estructuras' }).click();
       await page.getByLabel('Buscar estructura').fill('vena');
-      await expect(page.getByText('1 de 9 estructuras')).toBeVisible();
-      await page.getByRole('button', { name: /^\[FICTICIO\] Vena de ejemplo/ }).click();
+      await expect(page.getByText('1 de 10 estructuras')).toBeVisible();
+      await structureButton(page, '[FICTICIO] Vena de ejemplo').click();
       await expect(selectedHeading(page, '[FICTICIO] Vena de ejemplo')).toBeVisible();
     });
 

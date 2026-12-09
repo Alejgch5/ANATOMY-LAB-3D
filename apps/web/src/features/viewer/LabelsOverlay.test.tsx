@@ -57,7 +57,7 @@ describe('LabelsOverlay', () => {
       viewer.setLabels('all');
       viewer.update(0.016);
     });
-    expect(overlay.children).toHaveLength(3);
+    expect(overlay.children).toHaveLength(4);
 
     act(() => {
       viewer.setLabels('none');

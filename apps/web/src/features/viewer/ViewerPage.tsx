@@ -14,7 +14,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import { Link, useLocation, useParams } from 'react-router';
+import { Link, useLocation, useParams, useSearchParams } from 'react-router';
 import type { WebGLRenderer } from 'three';
 
 import { Alert } from '../../components/ui/Alert';
@@ -22,7 +22,9 @@ import { Spinner } from '../../components/ui/Spinner';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import { type MessageKey, useLocale, useT } from '../../i18n';
 import { describeError } from '../../utils/errors';
-import { type TimedManifest, useManifest, useRegions, useSystems } from './api';
+import { useRegions, useSystems } from '../atlas/api';
+import { STRUCTURE_PARAM } from '../atlas/paths';
+import { type TimedManifest, useManifest } from './api';
 import {
   deviceContext,
   deviceHints,
@@ -37,6 +39,7 @@ import { PerformancePanel } from './panels/PerformancePanel';
 import { SelectionPanel } from './panels/SelectionPanel';
 import { StructuresPanel } from './panels/StructuresPanel';
 import { ToolsPanel } from './panels/ToolsPanel';
+import { QuickToolbar } from './QuickToolbar';
 import { structureName } from './text';
 import { useAnatomyViewer, useViewerState, type ViewerHandle } from './useAnatomyViewer';
 import { ViewerCanvas } from './ViewerCanvas';
@@ -82,6 +85,12 @@ function ViewerWorkspace({ handle, timed }: { handle: ViewerHandle; timed: Timed
   const [contextLost, setContextLost] = useState(false);
   const [qualityNotice, setQualityNotice] = useState('');
   const loaded = useRef<AssetManifest | null>(null);
+  const [searchParams] = useSearchParams();
+  // Enlace profundo (?estructura=): se aplica una vez, cuando la estructura está en el modelo.
+  const [requested] = useState(() => searchParams.get(STRUCTURE_PARAM));
+  const preselected = useRef(false);
+  const missing =
+    requested !== null && state.structures.length > 0 && !viewer.registry.has(requested);
   const attached = renderer !== null;
   const animateCamera = preferences.animateCamera ?? !prefersReducedMotion();
 
@@ -101,6 +110,14 @@ function ViewerWorkspace({ handle, timed }: { handle: ViewerHandle; timed: Timed
     viewer.recordApiTime(timed.durationMs);
     void viewer.loadManifest(manifest, { progressive: true });
   }, [attached, manifest, timed.durationMs, viewer]);
+
+  useEffect(() => {
+    if (!requested || preselected.current || state.structures.length === 0) return;
+    preselected.current = true;
+    if (!viewer.registry.has(requested)) return;
+    viewer.select(requested);
+    void viewer.focusSelection();
+  }, [requested, state.structures, viewer]);
 
   useEffect(() => {
     if (!renderer) return undefined;
@@ -215,8 +232,10 @@ function ViewerWorkspace({ handle, timed }: { handle: ViewerHandle; timed: Timed
 
   return (
     <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-      <section className="relative order-1 flex flex-col lg:order-2 lg:min-h-0 lg:flex-1">
-        <div className="relative h-[55dvh] shrink-0 bg-[#0b1220] lg:absolute lg:inset-0 lg:h-auto">
+      {/* Móvil: lienzo, ficha y paneles apilados. lg: paneles a la izquierda y la ficha sobre el
+          lienzo. xl: tres columnas (paneles, lienzo y ficha), sin tapar el modelo. */}
+      <section className="relative order-1 flex flex-col lg:order-2 lg:min-h-0 lg:flex-1 xl:flex-row">
+        <div className="relative h-[55dvh] shrink-0 bg-[#0b1220] lg:absolute lg:inset-0 lg:h-auto xl:relative xl:inset-auto xl:min-w-0 xl:flex-1">
           <div
             tabIndex={0}
             role="application"
@@ -243,21 +262,30 @@ function ViewerWorkspace({ handle, timed }: { handle: ViewerHandle; timed: Timed
           <ViewerStatusBar
             state={state}
             manifest={manifest}
+            regions={regions}
             contextLost={contextLost}
+            notice={missing ? t('viewer.page.structureMissing') : ''}
             onRetry={() => void viewer.loadManifest(manifest, { progressive: true })}
           />
-          <p className="pointer-events-none absolute bottom-2 left-3 max-w-[calc(100%-9rem)] text-[11px] leading-snug text-[#9fb0c8]">
-            {t('viewer.list.license')}: {manifest.provenance.license} ·{' '}
-            {manifest.provenance.attribution}
-          </p>
+          {/* Barra rápida y licencia apiladas: nunca se solapan, sea cual sea la anchura. */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-1.5 px-3 pb-2">
+            <QuickToolbar viewer={viewer} state={state} />
+            <p className="max-w-[calc(100%-9rem)] text-[11px] leading-snug text-[#9fb0c8]">
+              {t('viewer.list.license')}: {manifest.provenance.license} ·{' '}
+              {manifest.provenance.attribution}
+            </p>
+          </div>
           <p id={helpId} className="sr-only">
             {t('viewer.page.canvasHelp')}
           </p>
         </div>
         {state.selection.length > 0 ? (
-          <div className="border-b border-border bg-surface p-4 lg:absolute lg:top-3 lg:right-3 lg:max-h-[calc(100%-1.5rem)] lg:w-80 lg:overflow-y-auto lg:rounded-xl lg:border lg:bg-surface/95 lg:shadow-lg">
+          <aside
+            aria-label={t('viewer.page.selectionPanel')}
+            className="border-b border-border bg-surface p-4 lg:absolute lg:top-3 lg:right-3 lg:max-h-[calc(100%-1.5rem)] lg:w-80 lg:overflow-y-auto lg:rounded-xl lg:border lg:bg-surface/95 lg:shadow-lg xl:static xl:max-h-none xl:w-[22rem] xl:shrink-0 xl:rounded-none xl:border-0 xl:border-l xl:bg-surface xl:shadow-none"
+          >
             <SelectionPanel viewer={viewer} state={state} systems={systems} regions={regions} />
-          </div>
+          </aside>
         ) : null}
       </section>
       <aside

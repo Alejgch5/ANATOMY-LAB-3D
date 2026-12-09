@@ -3,7 +3,12 @@
  * (@anatomy-lab/viewer-core) funciona de verdad; solo se sustituyen el lienzo de React Three
  * Fiber y el analizador glTF. Todos los datos son FICTICIOS.
  */
-import type { AssetManifest } from '@anatomy-lab/api-client';
+import type {
+  AssetManifest,
+  RelatedStructure,
+  StructureCard,
+  StructureRelation,
+} from '@anatomy-lab/api-client';
 import type { ViewerCanvasProps } from '../features/viewer/ViewerCanvas';
 import { useEffect, useRef } from 'react';
 import {
@@ -21,6 +26,7 @@ import { vi } from 'vitest';
 
 import type { RendererLike } from '@anatomy-lab/viewer-core';
 
+import { fictitious, makeCard, makeRelation, page } from './anatomy';
 import { json, type MockedApi, mockApi, type RouteKey } from './api';
 
 export const ASSET_ID = 'a0000000-0000-4000-8000-0000000000aa';
@@ -28,6 +34,9 @@ export const IDS = {
   skin: '00000000-0000-4000-8000-0000000000a1',
   muscle: '00000000-0000-4000-8000-0000000000a2',
   bone: '00000000-0000-4000-8000-0000000000a3',
+  nerve: '00000000-0000-4000-8000-0000000000a4',
+  /** Relacionada que no está en el modelo de prueba. */
+  outside: '00000000-0000-4000-8000-0000000000ff',
 } as const;
 
 const GLB_URL = 'http://localhost:5173/dev-assets/ficticio/brazo/v1/modelo-high.glb';
@@ -105,6 +114,12 @@ export function viewerManifest(overrides: Partial<AssetManifest> = {}): AssetMan
         systems: ['skeletal'],
         regions: ['arm', 'forearm'],
       }),
+      node('nerve_example_L', IDS.nerve, {
+        name: { es: '[FICTICIO] Nervio de ejemplo', en: '[FICTITIOUS] Example nerve', la: '' },
+        type: 'NERVE',
+        layer: 'NERVES',
+        systems: ['peripheral-nervous'],
+      }),
     ],
     is_fictitious: true,
     ...overrides,
@@ -127,6 +142,7 @@ export function makeTestModel(): Group {
     mesh('skin_example_L', 2),
     mesh('muscle_example_L', 0.5, 0.4),
     mesh('bone_example_a_L', 0.2),
+    mesh('nerve_example_L', 0.1, -0.4),
     context,
   );
   return root;
@@ -186,6 +202,10 @@ export const testSystems = [
   },
   { code: 'muscular', name: { es: 'Sistema muscular', en: 'Muscular system', la: '' } },
   { code: 'skeletal', name: { es: 'Sistema esquelético', en: 'Skeletal system', la: '' } },
+  {
+    code: 'peripheral-nervous',
+    name: { es: 'Sistema nervioso periférico', en: 'Peripheral nervous system', la: '' },
+  },
 ].map((item, index) => ({
   ...item,
   description: { es: '', en: '' },
@@ -201,32 +221,60 @@ export const testRegions = [
   description: { es: '', en: '' },
   display_order: index,
   structure_count: 1,
+  total_structure_count: 1,
 }));
 
-function relation(id: string, relatedId: string, name: string, category: string) {
-  return {
-    id,
-    type: 'INNERVATED_BY',
-    canonical_type: 'INNERVATES',
-    direction: 'incoming',
-    category,
-    label: { es: 'inervado por', en: 'innervated by' },
-    related_structure: {
-      id: relatedId,
-      code: 'FIC-X',
-      type: 'NERVE',
-      name: { es: name, en: name, la: '' },
+const reference = (id: string, es: string, type: RelatedStructure['type']) => ({
+  id,
+  code: `FIC-${id.slice(-2)}`,
+  type,
+  name: { es, en: es, la: '' },
+});
+
+/** Fichas y relaciones FICTICIAS de las estructuras del modelo de prueba. */
+export const viewerCards: Record<string, StructureCard> = {
+  [IDS.muscle]: makeCard(IDS.muscle, {
+    type: 'MUSCLE',
+    description: { es: '[FICTICIO] Descripción de prueba.', en: '[FICTITIOUS] Test description.' },
+    details: { kind: 'muscle', action: fictitious('Acción de prueba.') },
+  }),
+  [IDS.nerve]: makeCard(IDS.nerve, {
+    type: 'NERVE',
+    details: {
+      kind: 'nerve',
+      roots: '',
+      fiber_type: 'MIXED',
+      trajectory: fictitious('Trayecto de prueba.'),
     },
-    modality: null,
-    structure_landmark: null,
-    related_landmark: null,
-    context: {},
-    description: { es: '', en: '' },
-    citations: [],
-    version: 1,
-    is_fictitious: true,
-  };
-}
+  }),
+  [IDS.bone]: makeCard(IDS.bone, { type: 'BONE' }),
+  [IDS.skin]: makeCard(IDS.skin, { type: 'TISSUE' }),
+};
+
+export const viewerRelations: Record<string, StructureRelation[]> = {
+  [IDS.muscle]: [
+    makeRelation('ORIGINATES_FROM', IDS.bone, {
+      category: 'STRUCTURAL',
+      related_structure: reference(IDS.bone, '[FICTICIO] Hueso de ejemplo A', 'BONE'),
+    }),
+    makeRelation('INNERVATED_BY', IDS.nerve, {
+      direction: 'incoming',
+      modality: 'MOTOR',
+      related_structure: reference(IDS.nerve, '[FICTICIO] Nervio de ejemplo', 'NERVE'),
+    }),
+    makeRelation('ADJACENT_TO', IDS.outside, {
+      category: 'TOPOGRAPHIC',
+      label: { es: 'adyacente a', en: 'adjacent to' },
+      related_structure: reference(IDS.outside, '[FICTICIO] Arteria de ejemplo', 'ARTERY'),
+    }),
+  ],
+  [IDS.nerve]: [
+    makeRelation('INNERVATES', IDS.muscle, {
+      modality: 'MOTOR',
+      related_structure: reference(IDS.muscle, '[FICTICIO] Músculo de ejemplo', 'MUSCLE'),
+    }),
+  ],
+};
 
 /** API simulada del visor y fetch de los archivos GLB (sin construir Request: jsdom y AbortSignal). */
 export function mockViewerApi(manifest: AssetManifest = viewerManifest()): MockedApi {
@@ -234,27 +282,15 @@ export function mockViewerApi(manifest: AssetManifest = viewerManifest()): Mocke
     [`GET /api/v1/anatomy/assets/${ASSET_ID}/manifest/` as RouteKey]: () => json(manifest),
     'GET /api/v1/anatomy/systems/': () => json(testSystems),
     'GET /api/v1/anatomy/regions/': () => json(testRegions),
-    [`GET /api/v1/anatomy/structures/${IDS.muscle}/` as RouteKey]: () =>
-      json({
-        id: IDS.muscle,
-        description: {
-          es: '[FICTICIO] Descripción de prueba.',
-          en: '[FICTITIOUS] Test description.',
-        },
-      }),
-    [`GET /api/v1/anatomy/structures/${IDS.muscle}/relations/` as RouteKey]: () =>
-      json({
-        count: 2,
-        results: [
-          relation('r1', IDS.bone, '[FICTICIO] Hueso de ejemplo A', 'STRUCTURAL'),
-          relation(
-            'r2',
-            '00000000-0000-4000-8000-0000000000ff',
-            '[FICTICIO] Nervio de ejemplo',
-            'FUNCTIONAL',
-          ),
+    ...Object.fromEntries(
+      Object.entries(viewerCards).flatMap(([id, card]) => [
+        [`GET /api/v1/anatomy/structures/${id}/`, () => json(card)],
+        [
+          `GET /api/v1/anatomy/structures/${id}/relations/`,
+          () => json(page(viewerRelations[id] ?? [])),
         ],
-      }),
+      ]),
+    ),
   });
   const apiFetch = api.fetch;
   vi.stubGlobal('fetch', (input: RequestInfo | URL, init?: RequestInit) => {

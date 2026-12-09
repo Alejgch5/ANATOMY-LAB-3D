@@ -1,7 +1,7 @@
 import type { AnatomyViewer, ViewerState } from '@anatomy-lab/viewer-core';
 
 import { useT } from '../../../i18n';
-import { layerName } from '../text';
+import { layerName } from '../../atlas/text';
 import { CheckboxField, PanelSection, RangeField } from './controls';
 
 /** Capas anatómicas (función 10) y disección virtual progresiva (función 11). */

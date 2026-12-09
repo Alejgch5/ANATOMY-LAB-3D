@@ -1,3 +1,4 @@
+import { atlasEs } from './atlas.es';
 import { viewerEs } from './viewer.es';
 
 /** Textos de la interfaz en español (idioma principal). */
@@ -5,7 +6,7 @@ export const es = {
   app: {
     name: 'ANATOMY LAB 3D',
     tagline: 'Explora. Comprende. Relaciona. Aprende.',
-    devBadge: 'Versión de desarrollo · Fase 3: motor 3D',
+    devBadge: 'Versión de desarrollo · Fase 4: atlas integrado',
   },
   nav: {
     skipToContent: 'Saltar al contenido principal',
@@ -33,9 +34,10 @@ export const es = {
     ctaRegister: 'Crear una cuenta gratuita',
     ctaLogin: 'Ya tengo cuenta',
     ctaDashboard: 'Ir a mi panel',
+    ctaAtlas: 'Explorar el atlas',
     buildingTitle: 'Lo que estamos construyendo',
     buildingNotice:
-      'Estas capacidades forman parte del plan del producto y se incorporarán por fases. Hoy están disponibles la base técnica (cuentas, sesión segura y estado del sistema) y el visor 3D, que de momento solo muestra un modelo geométrico ficticio de prueba.',
+      'Estas capacidades forman parte del plan del producto y se incorporarán por fases. Hoy están disponibles la base técnica (cuentas, sesión segura y estado del sistema), el atlas con fichas, relaciones y buscador, y el visor 3D conectado a él. Todo el contenido anatómico publicado es, por ahora, FICTICIO de prueba: falta la revisión anatómica y los modelos con licencia.',
     pillars: {
       atlasTitle: 'Atlas 3D interactivo',
       atlasText:
@@ -93,9 +95,9 @@ export const es = {
     roles: 'Roles',
     memberSince: 'Miembro desde',
     loadError: 'No se pudieron cargar los datos de tu cuenta.',
-    nextTitle: 'Visor 3D',
+    nextTitle: 'Atlas anatómico',
     nextText:
-      'Explora el visor 3D con el modelo geométrico ficticio de prueba. El atlas, la biblioteca anatómica y las evaluaciones llegarán en las próximas fases.',
+      'Busca estructuras, consulta su ficha y sus relaciones y ábrelas en el visor 3D. Por ahora el contenido es FICTICIO de prueba. La biblioteca, las lecciones y las evaluaciones llegarán en las próximas fases.',
   },
   roles: {
     STUDENT: 'Estudiante',
@@ -134,6 +136,7 @@ export const es = {
     loading: 'Cargando…',
     footer: 'Plataforma universitaria de anatomía humana en 3D.',
   },
+  atlas: atlasEs,
   viewer: viewerEs,
 };
 

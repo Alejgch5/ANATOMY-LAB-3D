@@ -1,5 +1,10 @@
 import type { RouteObject } from 'react-router';
 
+import { AtlasHomePage } from '../features/atlas/AtlasHomePage';
+import { RegionPage } from '../features/atlas/RegionPage';
+import { SearchPage } from '../features/atlas/SearchPage';
+import { StructurePage } from '../features/atlas/StructurePage';
+import { SystemPage } from '../features/atlas/SystemPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
 import { LoginPage } from '../features/authentication/LoginPage';
 import { RegisterPage } from '../features/authentication/RegisterPage';
@@ -19,7 +24,13 @@ export const routes: RouteObject[] = [
     children: [
       { index: true, element: <LandingPage /> },
       { path: 'status', element: <SystemStatusPage /> },
-      // El atlas 3D es público: el contenido anatómico fundamental no requiere suscripción.
+      // El atlas y el visor 3D son públicos: el contenido anatómico fundamental no requiere
+      // suscripción (ADR 0016).
+      { path: 'atlas', element: <AtlasHomePage /> },
+      { path: 'atlas/search', element: <SearchPage /> },
+      { path: 'atlas/systems/:code', element: <SystemPage /> },
+      { path: 'atlas/regions/:code', element: <RegionPage /> },
+      { path: 'atlas/structures/:id', element: <StructurePage /> },
       { path: 'viewer', element: <AssetListPage /> },
       {
         element: <RedirectIfAuthenticated />,

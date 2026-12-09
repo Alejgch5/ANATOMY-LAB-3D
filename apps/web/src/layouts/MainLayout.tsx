@@ -4,6 +4,7 @@ import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { Logo } from '../components/Logo';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { buttonClasses } from '../components/ui/buttonStyles';
+import { GlobalSearch } from '../features/atlas/GlobalSearch';
 import { useLogout, useSession } from '../features/authentication/hooks';
 import { StatusIndicator } from '../features/system-status/StatusIndicator';
 import { useT } from '../i18n';
@@ -32,20 +33,24 @@ function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-10 border-b border-border bg-surface/90 backdrop-blur">
-      {/* Móvil: logo y preferencias en la primera fila, navegación en la segunda.
-          Desde sm: una sola fila (logo, navegación, preferencias). */}
+      {/* Móvil: logo y preferencias, después el buscador y la navegación (una fila cada uno).
+          Desde lg: una sola fila (logo, buscador, navegación, preferencias). */}
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3">
         <Link to="/" aria-label={t('nav.home')} className="rounded-lg">
           <Logo />
         </Link>
-        <div className="flex items-center gap-1 sm:order-last sm:border-l sm:border-border sm:pl-2">
+        <div className="flex items-center gap-1 lg:order-last lg:border-l lg:border-border lg:pl-2">
           <LanguageSwitcher />
           <ThemeToggle />
         </div>
+        <GlobalSearch className="w-full sm:max-w-sm lg:w-64" />
         <nav
           aria-label={t('nav.mainNavigation')}
-          className="flex w-full flex-wrap items-center gap-1 sm:ml-auto sm:w-auto"
+          className="flex w-full flex-wrap items-center gap-1 sm:w-auto lg:ml-auto"
         >
+          <NavLink to="/atlas" className={navLinkClasses}>
+            {t('atlas.nav')}
+          </NavLink>
           <NavLink to="/viewer" className={navLinkClasses}>
             {t('viewer.nav')}
           </NavLink>

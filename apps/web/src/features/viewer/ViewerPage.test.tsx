@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { apiError, type RouteKey } from '../../test/api';
 import { renderApp } from '../../test/render';
-import { ASSET_ID, mockViewerApi, viewerManifest } from '../../test/viewer';
+import { ASSET_ID, IDS, mockViewerApi, viewerManifest } from '../../test/viewer';
 import type * as Device from './device';
 import { hasWebGL } from './device';
 import { useViewerPreferences } from './viewerPreferences';
@@ -61,7 +61,11 @@ describe('ViewerPage', () => {
     expect(
       screen.getByRole('application', { name: 'Modelo 3D: [FICTICIO] Modelo de prueba' }),
     ).toBeInTheDocument();
-    expect(screen.getByText('3 de 3 estructuras')).toBeInTheDocument();
+    expect(screen.getByText('4 de 4 estructuras')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Región: Brazo' })).toHaveAttribute(
+      'href',
+      '/atlas/regions/arm',
+    );
     await waitFor(() => expect(screen.getByText('Detalle: HIGH')).toBeInTheDocument());
     expect(document.title).toContain('Visor 3D: [FICTICIO] Modelo de prueba');
   });
@@ -79,6 +83,14 @@ describe('ViewerPage', () => {
     expect(within(details).getByText('Musculus fictus')).toBeInTheDocument();
     expect(await screen.findByText('[FICTICIO] Descripción de prueba.')).toBeInTheDocument();
     expect(screen.getByText('Seleccionado: [FICTICIO] Músculo de ejemplo.')).toBeInTheDocument();
+    // Ficha compacta: secciones del músculo con datos y enlace a la ficha completa.
+    expect(screen.getByRole('heading', { name: 'Origen', level: 4 })).toBeInTheDocument();
+    expect(screen.getByText('[FICTICIO] Acción de prueba.')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Variaciones' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Abrir la ficha completa' })).toHaveAttribute(
+      'href',
+      `/atlas/structures/${IDS.muscle}`,
+    );
 
     await user.click(screen.getByRole('button', { name: 'Ocultar' }));
     expect(screen.getByText('Oculta.')).toBeInTheDocument();
@@ -101,17 +113,17 @@ describe('ViewerPage', () => {
     mockViewerApi();
     const { user } = await openViewer();
     await user.type(screen.getByLabelText('Buscar estructura'), 'hueso');
-    expect(screen.getByText('1 de 3 estructuras')).toBeInTheDocument();
+    expect(screen.getByText('1 de 4 estructuras')).toBeInTheDocument();
     await user.clear(screen.getByLabelText('Buscar estructura'));
     await waitFor(() =>
       expect(screen.getByRole('option', { name: 'Sistema muscular' })).toBeInTheDocument(),
     );
     await user.selectOptions(screen.getByLabelText('Sistema'), 'muscular');
-    expect(screen.getByText('1 de 3 estructuras')).toBeInTheDocument();
+    expect(screen.getByText('1 de 4 estructuras')).toBeInTheDocument();
     await user.selectOptions(screen.getByLabelText('Región'), 'forearm');
     expect(screen.getByText('Ninguna estructura coincide con la búsqueda.')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Mostrar todo' }));
-    expect(screen.getByText('3 de 3 estructuras')).toBeInTheDocument();
+    expect(screen.getByText('4 de 4 estructuras')).toBeInTheDocument();
   });
 
   it('compara estructuras con sus colores y una tabla', async () => {
@@ -141,10 +153,22 @@ describe('ViewerPage', () => {
     const { user } = await openViewer();
     await user.click(structureButton('[FICTICIO] Músculo de ejemplo'));
     const toggle = await screen.findByLabelText(
-      /Resaltar las relaciones en el modelo \(1 en este modelo\)/,
+      /Resaltar las relaciones en el modelo \(2 en este modelo\)/,
+    );
+    // La relación topográfica no es de ninguna sección del músculo: va a «Relaciones».
+    expect(screen.getByRole('link', { name: '[FICTICIO] Arteria de ejemplo' })).toHaveAttribute(
+      'href',
+      `/atlas/structures/${IDS.outside}`,
     );
     expect(screen.getByText(/no está en este modelo/)).toBeInTheDocument();
     await user.click(toggle);
+    expect(toggle).toBeChecked();
+    const section = screen.getByRole('button', { name: 'Resaltar en el modelo: Inervación' });
+    await user.click(section);
+    expect(section).toHaveAttribute('aria-pressed', 'true');
+    expect(toggle).not.toBeChecked();
+    await user.click(section);
+    expect(section).toHaveAttribute('aria-pressed', 'false');
     await user.click(screen.getByRole('button', { name: '[FICTICIO] Hueso de ejemplo A' }));
     expect(
       screen.getByRole('heading', { name: '[FICTICIO] Hueso de ejemplo A', level: 3 }),
@@ -163,7 +187,7 @@ describe('ViewerPage', () => {
     });
     expect(screen.getByLabelText('Opacidad de la capa Huesos')).toHaveValue('50');
     fireEvent.change(screen.getByLabelText(/Capas retiradas/), { target: { value: '2' } });
-    expect(screen.getByText('Capas retiradas: 2 de 3')).toBeInTheDocument();
+    expect(screen.getByText('Capas retiradas: 2 de 4')).toBeInTheDocument();
     expect(screen.getAllByText('retirada')).toHaveLength(2);
     expect(screen.getByText(/pendiente de revisión anatómica/)).toBeInTheDocument();
   });
@@ -175,7 +199,9 @@ describe('ViewerPage', () => {
     for (const view of ['Anterior', 'Posterior', 'Lateral izquierda', 'Superior']) {
       await user.click(screen.getByRole('button', { name: view }));
     }
-    await user.click(screen.getByRole('button', { name: 'Encuadrar todo' }));
+    await user.click(
+      within(screen.getByRole('tabpanel')).getByRole('button', { name: 'Encuadrar todo' }),
+    );
     await user.click(screen.getByRole('checkbox', { name: 'Corte Sagital' }));
     fireEvent.change(screen.getByLabelText('Posición del corte Sagital'), {
       target: { value: '25' },
@@ -250,6 +276,73 @@ describe('ViewerPage', () => {
       'true',
     );
     await user.keyboard('a');
+  });
+
+  it('el enlace ?estructura= selecciona el nervio: trayecto, recorrido y músculos que inerva', async () => {
+    mockViewerApi();
+    const { user } = await openViewer(`/viewer/${ASSET_ID}?estructura=${IDS.nerve}`);
+    expect(
+      await screen.findByRole('heading', { name: '[FICTICIO] Nervio de ejemplo', level: 3 }),
+    ).toBeInTheDocument();
+    expect(await screen.findByText('[FICTICIO] Trayecto de prueba.')).toBeInTheDocument();
+    expect(screen.getByText('Mixto')).toBeInTheDocument();
+
+    const course = screen.getByRole('button', { name: 'Ver el recorrido en el modelo' });
+    await user.click(course);
+    expect(course).toHaveAttribute('aria-pressed', 'true');
+    await user.click(course);
+    expect(course).toHaveAttribute('aria-pressed', 'false');
+
+    // Territorio motor: el músculo inervado se selecciona en el modelo.
+    expect(screen.getByRole('heading', { name: 'Territorio motor', level: 4 })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '[FICTICIO] Músculo de ejemplo' }));
+    expect(
+      await screen.findByRole('heading', { name: '[FICTICIO] Músculo de ejemplo', level: 3 }),
+    ).toBeInTheDocument();
+  });
+
+  it('avisa si la estructura del enlace no está en el modelo', async () => {
+    mockViewerApi();
+    await openViewer(`/viewer/${ASSET_ID}?estructura=${IDS.outside}`);
+    expect(
+      await screen.findByText('La estructura del enlace no aparece en este modelo.'),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { level: 3 })).not.toBeInTheDocument();
+  });
+
+  it('árbol anatómico: regiones plegables con las estructuras del modelo', async () => {
+    mockViewerApi();
+    const { user } = await openViewer();
+    await user.click(screen.getByRole('button', { name: 'Árbol anatómico' }));
+    const tree = screen.getByRole('list', { name: 'Árbol anatómico' });
+    const arm = within(tree).getByRole('button', { name: /Brazo/ });
+    expect(arm).toHaveAttribute('aria-expanded', 'true');
+    await user.click(within(tree).getByRole('button', { name: /^\[FICTICIO\] Nervio de ejemplo/ }));
+    expect(
+      await screen.findByRole('heading', { name: '[FICTICIO] Nervio de ejemplo', level: 3 }),
+    ).toBeInTheDocument();
+    await user.click(arm);
+    expect(arm).toHaveAttribute('aria-expanded', 'false');
+    expect(within(tree).queryByRole('button', { name: /Nervio/ })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Lista' }));
+    expect(screen.queryByRole('list', { name: 'Árbol anatómico' })).not.toBeInTheDocument();
+  });
+
+  it('barra inferior: acercar, alejar, encuadrar, enfocar y vistas', async () => {
+    mockViewerApi();
+    const { user } = await openViewer();
+    const toolbar = screen.getByRole('toolbar', { name: 'Herramientas rápidas' });
+    expect(within(toolbar).getByRole('button', { name: 'Encuadrar la selección' })).toBeDisabled();
+    await user.click(within(toolbar).getByRole('button', { name: 'Acercar' }));
+    await user.click(within(toolbar).getByRole('button', { name: 'Alejar' }));
+    await user.click(within(toolbar).getByRole('button', { name: 'Encuadrar todo' }));
+    await user.click(structureButton('[FICTICIO] Hueso de ejemplo A'));
+    const focus = within(toolbar).getByRole('button', { name: 'Encuadrar la selección' });
+    expect(focus).toBeEnabled();
+    await user.click(focus);
+    const view = within(toolbar).getByLabelText('Vista');
+    await user.selectOptions(view, 'POSTERIOR');
+    expect(view).toHaveValue('');
   });
 
   it('informa de un error de carga del archivo y permite reintentar', async () => {

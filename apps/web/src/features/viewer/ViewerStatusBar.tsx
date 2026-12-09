@@ -1,19 +1,36 @@
-import type { AssetManifest } from '@anatomy-lab/api-client';
+import type { AnatomicalRegion, AssetManifest } from '@anatomy-lab/api-client';
 import type { ViewerState } from '@anatomy-lab/viewer-core';
 import { Link } from 'react-router';
 
-import { type MessageKey, useT } from '../../i18n';
+import { type MessageKey, useLocale, useT } from '../../i18n';
+import { atlasPaths } from '../atlas/paths';
+import { catalogName } from '../atlas/text';
 
 interface ViewerStatusBarProps {
   state: ViewerState;
   manifest: AssetManifest;
+  regions: AnatomicalRegion[] | undefined;
   contextLost: boolean;
+  /** Aviso informativo (p. ej., la estructura del enlace no está en este modelo). */
+  notice?: string;
   onRetry: () => void;
 }
 
-/** Título, aviso de contenido ficticio, progreso de carga, nivel de detalle y errores. */
-export function ViewerStatusBar({ state, manifest, contextLost, onRetry }: ViewerStatusBarProps) {
+/**
+ * Título, región actual, aviso de contenido ficticio, progreso de carga, nivel de detalle y
+ * errores.
+ */
+export function ViewerStatusBar({
+  state,
+  manifest,
+  regions,
+  contextLost,
+  notice,
+  onRetry,
+}: ViewerStatusBarProps) {
   const t = useT();
+  const locale = useLocale();
+  const region = manifest.asset.region;
   const loadingFirst = state.status === 'loading' && !state.asset?.lod;
   const refining = state.status === 'loading' && Boolean(state.asset?.lod);
   const percent = Math.round(state.progress * 100);
@@ -24,6 +41,13 @@ export function ViewerStatusBar({ state, manifest, contextLost, onRetry }: Viewe
           ← {t('viewer.page.back')}
         </Link>
         <h1 className="text-sm font-semibold sm:text-base">{manifest.asset.title}</h1>
+        {region ? (
+          <p className="text-xs">
+            <Link to={atlasPaths.region(region)} className="text-fg-muted hover:underline">
+              {t('viewer.page.region', { region: catalogName(regions, region, locale) })}
+            </Link>
+          </p>
+        ) : null}
         {manifest.is_fictitious ? (
           <p className="mt-1 rounded bg-warning/15 px-2 py-0.5 text-[11px] font-semibold text-warning sm:py-1 sm:text-xs">
             {t('viewer.fictitious')}
@@ -63,6 +87,14 @@ export function ViewerStatusBar({ state, manifest, contextLost, onRetry }: Viewe
             {t('viewer.errors.retry')}
           </button>
         </div>
+      ) : null}
+      {notice ? (
+        <p
+          role="status"
+          className="pointer-events-auto rounded-xl bg-surface/95 px-3 py-2 text-sm text-warning shadow"
+        >
+          {notice}
+        </p>
       ) : null}
       {contextLost ? (
         <p

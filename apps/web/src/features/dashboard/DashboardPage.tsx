@@ -64,12 +64,14 @@ export function DashboardPage() {
           <article className="rounded-xl border border-border bg-surface-raised p-6">
             <h2 className="text-lg font-semibold">{t('dashboard.nextTitle')}</h2>
             <p className="mt-4 text-sm text-fg-muted">{t('dashboard.nextText')}</p>
-            <Link
-              to="/viewer"
-              className="mt-4 inline-block text-sm font-semibold text-brand hover:underline"
-            >
-              {t('viewer.nav')}
-            </Link>
+            <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
+              <Link to="/atlas" className="text-brand hover:underline">
+                {t('atlas.nav')}
+              </Link>
+              <Link to="/viewer" className="text-brand hover:underline">
+                {t('viewer.nav')}
+              </Link>
+            </div>
           </article>
         </div>
       ) : null}

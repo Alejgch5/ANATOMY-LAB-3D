@@ -43,6 +43,9 @@ export function LandingPage() {
                 </Link>
               </>
             )}
+            <Link to="/atlas" className={buttonClasses('secondary')}>
+              {t('landing.ctaAtlas')}
+            </Link>
           </div>
         </div>
         <StructureNetwork className="mx-auto w-full max-w-md" />

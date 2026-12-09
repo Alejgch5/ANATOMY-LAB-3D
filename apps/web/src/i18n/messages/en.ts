@@ -1,4 +1,5 @@
 import type { Messages } from './es';
+import { atlasEn } from './atlas.en';
 import { viewerEn } from './viewer.en';
 
 /** User interface texts in English (additional language). */
@@ -6,7 +7,7 @@ export const en: Messages = {
   app: {
     name: 'ANATOMY LAB 3D',
     tagline: 'Explore. Understand. Relate. Learn.',
-    devBadge: 'Development build · Phase 3: 3D engine',
+    devBadge: 'Development build · Phase 4: integrated atlas',
   },
   nav: {
     skipToContent: 'Skip to main content',
@@ -34,9 +35,10 @@ export const en: Messages = {
     ctaRegister: 'Create a free account',
     ctaLogin: 'I already have an account',
     ctaDashboard: 'Go to my dashboard',
+    ctaAtlas: 'Explore the atlas',
     buildingTitle: 'What we are building',
     buildingNotice:
-      'These capabilities are part of the product plan and will be delivered in phases. Available today: the technical foundation (accounts, secure sessions and system status) and the 3D viewer, which for now only shows a fictitious geometric test model.',
+      'These capabilities are part of the product plan and will be delivered in phases. Available today: the technical foundation (accounts, secure sessions and system status), the atlas with cards, relationships and search, and the 3D viewer connected to it. All published anatomical content is, for now, FICTITIOUS test content: the anatomical review and licensed models are still pending.',
     pillars: {
       atlasTitle: 'Interactive 3D atlas',
       atlasText:
@@ -93,9 +95,9 @@ export const en: Messages = {
     roles: 'Roles',
     memberSince: 'Member since',
     loadError: 'Your account details could not be loaded.',
-    nextTitle: '3D viewer',
+    nextTitle: 'Anatomy atlas',
     nextText:
-      'Explore the 3D viewer with the fictitious geometric test model. The atlas, the anatomy library and assessments will arrive in the next phases.',
+      'Search structures, read their card and relationships and open them in the 3D viewer. For now the content is FICTITIOUS test content. The library, lessons and assessments will arrive in the next phases.',
   },
   roles: {
     STUDENT: 'Student',
@@ -134,5 +136,6 @@ export const en: Messages = {
     loading: 'Loading…',
     footer: '3D human anatomy platform for universities.',
   },
+  atlas: atlasEn,
   viewer: viewerEn,
 };

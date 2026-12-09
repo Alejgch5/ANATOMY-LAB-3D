@@ -3,8 +3,11 @@ import type { AnatomyViewer, ViewerState } from '@anatomy-lab/viewer-core';
 import { useId, useMemo, useState } from 'react';
 
 import { useLocale, useT } from '../../../i18n';
-import { catalogName, matchesSearch, structureName, typeName } from '../text';
+import { catalogName } from '../../atlas/text';
+import { matchesSearch } from '../text';
 import { SmallButton } from './controls';
+import { StructureRow } from './StructureRow';
+import { StructureTree } from './StructureTree';
 
 interface StructuresPanelProps {
   viewer: AnatomyViewer;
@@ -13,7 +16,10 @@ interface StructuresPanelProps {
   regions: AnatomicalRegion[] | undefined;
 }
 
-/** Búsqueda (función 14) y exploración por sistemas y regiones (funciones 19 y 20). */
+/**
+ * Búsqueda (función 14), exploración por sistemas y regiones (funciones 19 y 20) y árbol
+ * anatómico del modelo (panel izquierdo del diseño del visor).
+ */
 export function StructuresPanel({ viewer, state, systems, regions }: StructuresPanelProps) {
   const t = useT();
   const locale = useLocale();
@@ -21,6 +27,7 @@ export function StructuresPanel({ viewer, state, systems, regions }: StructuresP
   const [query, setQuery] = useState('');
   const [system, setSystem] = useState('');
   const [region, setRegion] = useState('');
+  const [view, setView] = useState<'list' | 'tree'>('list');
 
   const systemCodes = useMemo(
     () => [...new Set(state.structures.flatMap((entry) => entry.systems))].sort(),
@@ -110,43 +117,29 @@ export function StructuresPanel({ viewer, state, systems, regions }: StructuresP
         </p>
         <SmallButton onClick={showAll}>{t('viewer.structures.showAll')}</SmallButton>
       </div>
+      <div role="group" aria-label={t('viewer.structures.view')} className="flex gap-1">
+        {(['list', 'tree'] as const).map((mode) => (
+          <SmallButton
+            key={mode}
+            aria-pressed={view === mode}
+            onClick={() => setView(mode)}
+            className={view === mode ? 'border-brand bg-brand/10' : undefined}
+          >
+            {t(mode === 'list' ? 'viewer.structures.viewList' : 'viewer.structures.viewTree')}
+          </SmallButton>
+        ))}
+      </div>
       {shown.length === 0 ? (
         <p className="text-sm text-fg-muted">{t('viewer.structures.none')}</p>
+      ) : view === 'tree' ? (
+        <StructureTree viewer={viewer} state={state} entries={shown} regions={regions} />
       ) : (
         <ul className="space-y-1">
-          {shown.map((entry) => {
-            const name = structureName(entry, locale);
-            const selected = state.selection.includes(entry.id);
-            const hidden = viewer.hiddenReason(entry.id) !== null;
-            return (
-              <li key={entry.id} className="flex items-center gap-1">
-                <button
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => viewer.select(entry.id)}
-                  className={[
-                    'min-w-0 flex-1 rounded-lg px-2 py-1.5 text-left text-sm transition-colors',
-                    selected ? 'bg-brand/15 text-fg' : 'hover:bg-surface-muted',
-                  ].join(' ')}
-                >
-                  <span className="block truncate font-medium">{name}</span>
-                  <span className="block truncate text-xs text-fg-muted">
-                    {typeName(t, entry.type)}
-                    {hidden ? ` · ${t('viewer.structures.hidden')}` : ''}
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  aria-label={t('viewer.structures.compare', { name })}
-                  title={t('viewer.structures.compare', { name })}
-                  onClick={() => viewer.select(entry.id, true)}
-                  className="rounded-md px-2 py-1 text-lg leading-none text-fg-muted hover:bg-surface-muted hover:text-fg"
-                >
-                  +
-                </button>
-              </li>
-            );
-          })}
+          {shown.map((entry) => (
+            <li key={entry.id}>
+              <StructureRow viewer={viewer} state={state} entry={entry} />
+            </li>
+          ))}
         </ul>
       )}
     </div>

@@ -166,7 +166,10 @@ jobs:
 
       - name: Registros de Docker Compose
         if: failure()
-        run: docker compose logs --no-color > compose-logs.txt
+        run: |
+          docker compose logs --no-color > compose-logs.txt
+          # También en el registro del trabajo: se leen sin descargar los artefactos.
+          docker compose logs --no-color --tail=200 web backend
 
       - name: Guardar informes
         if: failure()

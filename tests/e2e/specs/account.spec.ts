@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../support/fixtures';
 
 // Cuenta ficticia y única en cada ejecución (dominio reservado example.com).
 const email = `e2e.${Date.now()}.${Math.random().toString(36).slice(2, 8)}@example.com`;

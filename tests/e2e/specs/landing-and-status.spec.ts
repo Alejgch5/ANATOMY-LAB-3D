@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../support/fixtures';
 
 test('la portada carga y el estado del sistema consulta el backend real', async ({ page }) => {
   await page.goto('/');

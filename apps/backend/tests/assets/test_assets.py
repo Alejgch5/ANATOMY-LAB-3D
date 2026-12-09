@@ -5,7 +5,14 @@ import re
 import pytest
 from django.test import override_settings
 
-from apps.assets.choices import AssetStatus, Laterality, MappingStatus, ProvenanceStatus, TriState
+from apps.assets.choices import (
+    AssetStatus,
+    AssetType,
+    Laterality,
+    MappingStatus,
+    ProvenanceStatus,
+    TriState,
+)
 from apps.assets.models import AssetStructureMapping, ProvenanceRecord
 from apps.assets.services import (
     AssetError,
@@ -102,6 +109,19 @@ def test_assets_need_approved_commercial_provenance_and_files(editor, superuser)
 
     asset = approve_asset(make_asset(approved), editor)
     assert asset.status == AssetStatus.APPROVED
+
+
+def test_images_need_alternative_text_to_be_approved(editor, superuser) -> None:
+    approved = approve_provenance(make_provenance(), superuser)
+    image = make_asset(approved, title="[FICTICIO] Esquema", asset_type=AssetType.IMAGE)
+
+    with pytest.raises(AssetError) as excinfo:
+        approve_asset(image, editor)
+    assert excinfo.value.messages == ["Escribe el texto alternativo de la imagen (español)."]
+
+    image.alt_text_es = "[FICTICIO] Esquema del brazo"
+    image.save()
+    assert approve_asset(image, editor).status == AssetStatus.APPROVED
 
 
 def test_withdrawing_provenance_retires_its_assets(editor, superuser) -> None:

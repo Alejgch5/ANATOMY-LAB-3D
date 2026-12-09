@@ -400,6 +400,137 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/learning/dissections/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Disecciones guiadas publicadas
+         * @description Lista de actividades publicadas; ``kind`` la limita a un tipo.
+         */
+        get: operations["learning_dissections_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning/dissections/{slug}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Disección guiada publicada */
+        get: operations["learning_dissections_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning/items/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Actividades publicadas
+         * @description Lista de actividades publicadas; ``kind`` la limita a un tipo.
+         */
+        get: operations["learning_items_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning/lessons/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lecciones publicadas
+         * @description Lista de actividades publicadas; ``kind`` la limita a un tipo.
+         */
+        get: operations["learning_lessons_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning/lessons/{slug}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lección publicada */
+        get: operations["learning_lessons_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning/tours/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Recorridos publicados
+         * @description Lista de actividades publicadas; ``kind`` la limita a un tipo.
+         */
+        get: operations["learning_tours_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning/tours/{slug}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Recorrido publicado */
+        get: operations["learning_tours_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/users/me/": {
         parameters: {
             query?: never;
@@ -451,6 +582,10 @@ export interface components {
             id: string;
             title: string;
             type: components["schemas"]["AssetTypeEnum"];
+            /** @description Texto alternativo (imágenes). */
+            readonly alt_text: components["schemas"]["BilingualText"];
+            /** @description Pie de imagen. */
+            readonly caption: components["schemas"]["BilingualText"];
             region: string | null;
             readonly layer: (components["schemas"]["AnatomicalLayerEnum"] | components["schemas"]["NullEnum"]) | null;
             version: string;
@@ -476,6 +611,11 @@ export interface components {
             node: string;
             laterality: components["schemas"]["LateralityEnum"];
         };
+        AssetRef: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+        };
         /**
          * @description * `MODEL_3D` - Modelo 3D
          *     * `TEXTURE` - Textura
@@ -499,6 +639,16 @@ export interface components {
             es: string;
             en: string;
         };
+        /**
+         * @description * `ANTERIOR` - Anterior
+         *     * `POSTERIOR` - Posterior
+         *     * `LEFT` - Lateral izquierda
+         *     * `RIGHT` - Lateral derecha
+         *     * `SUPERIOR` - Superior
+         *     * `INFERIOR` - Inferior
+         * @enum {string}
+         */
+        CameraViewEnum: "ANTERIOR" | "POSTERIOR" | "LEFT" | "RIGHT" | "SUPERIOR" | "INFERIOR";
         CheckResult: {
             status: components["schemas"]["HealthStatusEnum"];
             /** Format: double */
@@ -628,6 +778,28 @@ export interface components {
          * @enum {string}
          */
         HierarchyTypeEnum: "PART_OF" | "IS_A";
+        ImageAttribution: {
+            license: string;
+            license_url: string;
+            attribution: string;
+        };
+        ImageFile: {
+            lod: components["schemas"]["LevelOfDetailEnum"];
+            format: components["schemas"]["FileFormatEnum"];
+            readonly url: string | null;
+            size_bytes: number | null;
+        };
+        Isolation: {
+            ids: string[];
+            mode: components["schemas"]["ModeEnum"];
+        };
+        /**
+         * @description * `none` - none
+         *     * `selection` - selection
+         *     * `all` - all
+         * @enum {string}
+         */
+        LabelsEnum: "none" | "selection" | "all";
         Landmark: {
             /** Format: uuid */
             id: string;
@@ -676,6 +848,99 @@ export interface components {
          * @enum {string}
          */
         LateralityEnum: "LEFT" | "RIGHT" | "MIDLINE" | "NOT_APPLICABLE";
+        LearningCitation: {
+            /** Format: uuid */
+            id: string;
+            type: string;
+            citation: string;
+            title: string;
+            authors: string;
+            year: number | null;
+            doi: string;
+            pmid: string;
+            isbn: string;
+            url: string;
+            is_fictitious: boolean;
+            locator: string;
+        };
+        LearningItemDetail: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["LearningKindEnum"];
+            slug: string;
+            version: number;
+            readonly title: components["schemas"]["BilingualText"];
+            readonly summary: components["schemas"]["BilingualText"];
+            level: components["schemas"]["LearningLevelEnum"];
+            estimated_minutes: number;
+            readonly region: components["schemas"]["RegionRef"] | null;
+            readonly asset: components["schemas"]["AssetRef"] | null;
+            readonly structures: components["schemas"]["StructureRef"][];
+            step_count: number;
+            is_fictitious: boolean;
+            /** Format: date-time */
+            published_at: string;
+            /** @description Lecciones. */
+            readonly objectives: components["schemas"]["Objectives"] | null;
+            readonly steps: components["schemas"]["LearningStep"][];
+            readonly citations: components["schemas"]["LearningCitation"][];
+        };
+        LearningItemSummary: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["LearningKindEnum"];
+            slug: string;
+            version: number;
+            readonly title: components["schemas"]["BilingualText"];
+            readonly summary: components["schemas"]["BilingualText"];
+            level: components["schemas"]["LearningLevelEnum"];
+            estimated_minutes: number;
+            readonly region: components["schemas"]["RegionRef"] | null;
+            readonly asset: components["schemas"]["AssetRef"] | null;
+            readonly structures: components["schemas"]["StructureRef"][];
+            step_count: number;
+            is_fictitious: boolean;
+            /** Format: date-time */
+            published_at: string;
+        };
+        /**
+         * @description * `LESSON` - Lección
+         *     * `TOUR` - Recorrido guiado
+         *     * `DISSECTION` - Disección guiada
+         * @enum {string}
+         */
+        LearningKindEnum: "LESSON" | "TOUR" | "DISSECTION";
+        /**
+         * @description * `INTRODUCTORY` - Introductorio
+         *     * `INTERMEDIATE` - Intermedio
+         *     * `ADVANCED` - Avanzado
+         * @enum {string}
+         */
+        LearningLevelEnum: "INTRODUCTORY" | "INTERMEDIATE" | "ADVANCED";
+        /** @description Paso de una actividad: sección de lección, parada de recorrido o paso de disección. */
+        LearningStep: {
+            title: components["schemas"]["BilingualText"];
+            body: components["schemas"]["BilingualText"];
+            scene: components["schemas"]["Scene"] | null;
+            /** @description Lecciones. */
+            image?: components["schemas"]["LessonImage"] | null;
+            /** @description Recorridos: estructura de la parada. */
+            structure?: components["schemas"]["StructureRef"] | null;
+            /** @description Disecciones: estructuras retiradas en el paso. */
+            remove?: components["schemas"]["StructureRef"][];
+            /** @description Disecciones: estructuras que hay que identificar. */
+            identify?: components["schemas"]["StructureRef"][];
+        };
+        LessonImage: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            alt_text: components["schemas"]["BilingualText"];
+            caption: components["schemas"]["BilingualText"];
+            files: components["schemas"]["ImageFile"][];
+            attribution: components["schemas"]["ImageAttribution"];
+            is_fictitious: boolean;
+        };
         /**
          * @description * `HIGH` - Alto
          *     * `MEDIUM` - Medio
@@ -737,6 +1002,12 @@ export interface components {
             is_primary: boolean;
         };
         /**
+         * @description * `hide` - hide
+         *     * `ghost` - ghost
+         * @enum {string}
+         */
+        ModeEnum: "hide" | "ghost";
+        /**
          * @description * `es` - Español
          *     * `en` - Inglés
          *     * `la` - Latín
@@ -761,6 +1032,10 @@ export interface components {
         };
         /** @enum {unknown} */
         NullEnum: null;
+        Objectives: {
+            es: string[];
+            en: string[];
+        };
         PaginatedAssetList: {
             /** @example 123 */
             count: number;
@@ -775,6 +1050,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Asset"][];
+        };
+        PaginatedLearningItemSummaryList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["LearningItemSummary"][];
         };
         PaginatedStructureRelationList: {
             /** @example 123 */
@@ -840,6 +1130,10 @@ export interface components {
             parent: string | null;
             /** @description Estructuras publicadas en esta región o en sus subregiones (sin repetir). */
             readonly total_structure_count: number;
+        };
+        RegionRef: {
+            code: string;
+            name: components["schemas"]["BilingualText"];
         };
         RegisterRequest: {
             /** Format: email */
@@ -920,6 +1214,16 @@ export interface components {
          * @enum {string}
          */
         RoleCodeEnum: "STUDENT" | "TEACHER" | "ANATOMY_EDITOR" | "INSTITUTION_ADMIN" | "SYSTEM_ADMIN";
+        /** @description Escena del visor (ADR 0030). Las claves ausentes no cambian nada. */
+        Scene: {
+            view?: components["schemas"]["CameraViewEnum"];
+            focus?: string[];
+            select?: string[];
+            hide?: string[];
+            isolate?: components["schemas"]["Isolation"];
+            dissection_level?: number;
+            labels?: components["schemas"]["LabelsEnum"];
+        };
         SourceReference: {
             /** Format: uuid */
             id: string;
@@ -987,6 +1291,12 @@ export interface components {
             es: components["schemas"]["NamesOfLanguage"];
             en: components["schemas"]["NamesOfLanguage"];
             la: components["schemas"]["NamesOfLanguage"];
+        };
+        StructureRef: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            name: components["schemas"]["BilingualText"];
         };
         /** @description Relación vista desde la estructura consultada (con el tipo inverso si es entrante). */
         StructureRelation: {
@@ -1147,6 +1457,14 @@ export interface operations {
                 region?: string;
                 /** @description Un término de búsqueda. */
                 search?: string;
+                /**
+                 * @description Tipo de activo.
+                 *
+                 *     * `MODEL_3D` - Modelo 3D
+                 *     * `TEXTURE` - Textura
+                 *     * `IMAGE` - Imagen
+                 */
+                type?: "IMAGE" | "MODEL_3D" | "TEXTURE";
             };
             header?: never;
             path?: never;
@@ -1871,6 +2189,269 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Health"];
+                };
+            };
+        };
+    };
+    learning_dissections_list: {
+        parameters: {
+            query?: {
+                /**
+                 * @description * `LESSON` - Lección
+                 *     * `TOUR` - Recorrido guiado
+                 *     * `DISSECTION` - Disección guiada
+                 */
+                kind?: ("DISSECTION" | "LESSON" | "TOUR")[];
+                /**
+                 * @description * `INTRODUCTORY` - Introductorio
+                 *     * `INTERMEDIATE` - Intermedio
+                 *     * `ADVANCED` - Avanzado
+                 */
+                level?: ("ADVANCED" | "INTERMEDIATE" | "INTRODUCTORY")[];
+                /** @description Qué campo usar para ordenar los resultados. */
+                ordering?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Código de la región (incluye sus subregiones). */
+                region?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Actividades que usan esta estructura (como estructura clave o en algún paso). */
+                structure?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedLearningItemSummaryList"];
+                };
+            };
+        };
+    };
+    learning_dissections_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearningItemDetail"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    learning_items_list: {
+        parameters: {
+            query?: {
+                /**
+                 * @description * `LESSON` - Lección
+                 *     * `TOUR` - Recorrido guiado
+                 *     * `DISSECTION` - Disección guiada
+                 */
+                kind?: ("DISSECTION" | "LESSON" | "TOUR")[];
+                /**
+                 * @description * `INTRODUCTORY` - Introductorio
+                 *     * `INTERMEDIATE` - Intermedio
+                 *     * `ADVANCED` - Avanzado
+                 */
+                level?: ("ADVANCED" | "INTERMEDIATE" | "INTRODUCTORY")[];
+                /** @description Qué campo usar para ordenar los resultados. */
+                ordering?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Código de la región (incluye sus subregiones). */
+                region?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Actividades que usan esta estructura (como estructura clave o en algún paso). */
+                structure?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedLearningItemSummaryList"];
+                };
+            };
+        };
+    };
+    learning_lessons_list: {
+        parameters: {
+            query?: {
+                /**
+                 * @description * `LESSON` - Lección
+                 *     * `TOUR` - Recorrido guiado
+                 *     * `DISSECTION` - Disección guiada
+                 */
+                kind?: ("DISSECTION" | "LESSON" | "TOUR")[];
+                /**
+                 * @description * `INTRODUCTORY` - Introductorio
+                 *     * `INTERMEDIATE` - Intermedio
+                 *     * `ADVANCED` - Avanzado
+                 */
+                level?: ("ADVANCED" | "INTERMEDIATE" | "INTRODUCTORY")[];
+                /** @description Qué campo usar para ordenar los resultados. */
+                ordering?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Código de la región (incluye sus subregiones). */
+                region?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Actividades que usan esta estructura (como estructura clave o en algún paso). */
+                structure?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedLearningItemSummaryList"];
+                };
+            };
+        };
+    };
+    learning_lessons_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearningItemDetail"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    learning_tours_list: {
+        parameters: {
+            query?: {
+                /**
+                 * @description * `LESSON` - Lección
+                 *     * `TOUR` - Recorrido guiado
+                 *     * `DISSECTION` - Disección guiada
+                 */
+                kind?: ("DISSECTION" | "LESSON" | "TOUR")[];
+                /**
+                 * @description * `INTRODUCTORY` - Introductorio
+                 *     * `INTERMEDIATE` - Intermedio
+                 *     * `ADVANCED` - Avanzado
+                 */
+                level?: ("ADVANCED" | "INTERMEDIATE" | "INTRODUCTORY")[];
+                /** @description Qué campo usar para ordenar los resultados. */
+                ordering?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Código de la región (incluye sus subregiones). */
+                region?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Actividades que usan esta estructura (como estructura clave o en algún paso). */
+                structure?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedLearningItemSummaryList"];
+                };
+            };
+        };
+    };
+    learning_tours_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearningItemDetail"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };

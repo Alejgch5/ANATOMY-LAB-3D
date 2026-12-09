@@ -192,6 +192,17 @@ class EntityType(models.TextChoices):
     RELATIONSHIP = "RELATIONSHIP", _("Relationship")
 
 
+class VersionedEntityType(models.TextChoices):
+    """Unidades con versiones en content_versions: las anatómicas y las actividades de la
+    Fase 5. ``EntityType`` sigue siendo lo que admite el reporte de errores."""
+
+    STRUCTURE = "STRUCTURE", _("Structure")
+    RELATIONSHIP = "RELATIONSHIP", _("Relationship")
+    LESSON = "LESSON", _("Lesson")
+    TOUR = "TOUR", _("Guided tour")
+    DISSECTION = "DISSECTION", _("Guided dissection")
+
+
 class VersionAction(models.TextChoices):
     PUBLISHED = "PUBLISHED", _("Published")
     DEPRECATED = "DEPRECATED", _("Deprecated")

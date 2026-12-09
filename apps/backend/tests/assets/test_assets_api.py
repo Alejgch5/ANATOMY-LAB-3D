@@ -52,6 +52,26 @@ def test_asset_region_filter_includes_subregions(bare_client, scene, editor) -> 
     assert titles("forearm") == []
 
 
+def test_images_expose_their_texts_and_can_be_filtered_by_type(bare_client, scene, editor) -> None:
+    image = make_asset(
+        scene["approved"].provenance,
+        title="[FICTICIO] Esquema",
+        asset_type="IMAGE",
+        alt_text_es="[FICTICIO] Texto alternativo",
+        caption_en="[FICTITIOUS] Caption",
+    )
+    approve_asset(image, editor)
+
+    body = bare_client.get(f"{BASE}/assets/?type=IMAGE").json()
+
+    assert [item["title"] for item in body["results"]] == ["[FICTICIO] Esquema"]
+    item = body["results"][0]
+    assert item["type"] == "IMAGE"
+    assert item["alt_text"] == {"es": "[FICTICIO] Texto alternativo", "en": ""}
+    assert item["caption"] == {"es": "", "en": "[FICTITIOUS] Caption"}
+    assert bare_client.get(f"{BASE}/assets/?type=MODEL_3D").json()["count"] == 1
+
+
 def test_structure_assets_lists_verified_nodes_by_side(bare_client, scene) -> None:
     items = bare_client.get(f"{BASE}/structures/{scene['muscle'].pk}/assets/").json()
 

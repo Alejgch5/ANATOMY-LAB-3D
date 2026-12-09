@@ -72,6 +72,21 @@ paths:
         description: Un término de búsqueda.
         schema:
           type: string
+      - in: query
+        name: type
+        schema:
+          type: string
+          title: Tipo
+          enum:
+          - IMAGE
+          - MODEL_3D
+          - TEXTURE
+        description: |-
+          Tipo de activo.
+
+          * `MODEL_3D` - Modelo 3D
+          * `TEXTURE` - Textura
+          * `IMAGE` - Imagen
       tags:
       - anatomy
       security:
@@ -856,6 +871,434 @@ paths:
               schema:
                 $ref: '#/components/schemas/Health'
           description: ''
+  /api/v1/learning/dissections/:
+    get:
+      operationId: learning_dissections_list
+      description: Lista de actividades publicadas; ``kind`` la limita a un tipo.
+      summary: Disecciones guiadas publicadas
+      parameters:
+      - in: query
+        name: kind
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - DISSECTION
+            - LESSON
+            - TOUR
+        description: |-
+          * `LESSON` - Lección
+          * `TOUR` - Recorrido guiado
+          * `DISSECTION` - Disección guiada
+        explode: true
+        style: form
+      - in: query
+        name: level
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - ADVANCED
+            - INTERMEDIATE
+            - INTRODUCTORY
+        description: |-
+          * `INTRODUCTORY` - Introductorio
+          * `INTERMEDIATE` - Intermedio
+          * `ADVANCED` - Avanzado
+        explode: true
+        style: form
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - in: query
+        name: region
+        schema:
+          type: string
+        description: Código de la región (incluye sus subregiones).
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - in: query
+        name: structure
+        schema:
+          type: string
+          format: uuid
+        description: Actividades que usan esta estructura (como estructura clave o
+          en algún paso).
+      tags:
+      - learning
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLearningItemSummaryList'
+          description: ''
+  /api/v1/learning/dissections/{slug}/:
+    get:
+      operationId: learning_dissections_retrieve
+      summary: Disección guiada publicada
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - learning
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LearningItemDetail'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/learning/items/:
+    get:
+      operationId: learning_items_list
+      description: Lista de actividades publicadas; ``kind`` la limita a un tipo.
+      summary: Actividades publicadas
+      parameters:
+      - in: query
+        name: kind
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - DISSECTION
+            - LESSON
+            - TOUR
+        description: |-
+          * `LESSON` - Lección
+          * `TOUR` - Recorrido guiado
+          * `DISSECTION` - Disección guiada
+        explode: true
+        style: form
+      - in: query
+        name: level
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - ADVANCED
+            - INTERMEDIATE
+            - INTRODUCTORY
+        description: |-
+          * `INTRODUCTORY` - Introductorio
+          * `INTERMEDIATE` - Intermedio
+          * `ADVANCED` - Avanzado
+        explode: true
+        style: form
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - in: query
+        name: region
+        schema:
+          type: string
+        description: Código de la región (incluye sus subregiones).
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - in: query
+        name: structure
+        schema:
+          type: string
+          format: uuid
+        description: Actividades que usan esta estructura (como estructura clave o
+          en algún paso).
+      tags:
+      - learning
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLearningItemSummaryList'
+          description: ''
+  /api/v1/learning/lessons/:
+    get:
+      operationId: learning_lessons_list
+      description: Lista de actividades publicadas; ``kind`` la limita a un tipo.
+      summary: Lecciones publicadas
+      parameters:
+      - in: query
+        name: kind
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - DISSECTION
+            - LESSON
+            - TOUR
+        description: |-
+          * `LESSON` - Lección
+          * `TOUR` - Recorrido guiado
+          * `DISSECTION` - Disección guiada
+        explode: true
+        style: form
+      - in: query
+        name: level
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - ADVANCED
+            - INTERMEDIATE
+            - INTRODUCTORY
+        description: |-
+          * `INTRODUCTORY` - Introductorio
+          * `INTERMEDIATE` - Intermedio
+          * `ADVANCED` - Avanzado
+        explode: true
+        style: form
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - in: query
+        name: region
+        schema:
+          type: string
+        description: Código de la región (incluye sus subregiones).
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - in: query
+        name: structure
+        schema:
+          type: string
+          format: uuid
+        description: Actividades que usan esta estructura (como estructura clave o
+          en algún paso).
+      tags:
+      - learning
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLearningItemSummaryList'
+          description: ''
+  /api/v1/learning/lessons/{slug}/:
+    get:
+      operationId: learning_lessons_retrieve
+      summary: Lección publicada
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - learning
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LearningItemDetail'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/learning/tours/:
+    get:
+      operationId: learning_tours_list
+      description: Lista de actividades publicadas; ``kind`` la limita a un tipo.
+      summary: Recorridos publicados
+      parameters:
+      - in: query
+        name: kind
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - DISSECTION
+            - LESSON
+            - TOUR
+        description: |-
+          * `LESSON` - Lección
+          * `TOUR` - Recorrido guiado
+          * `DISSECTION` - Disección guiada
+        explode: true
+        style: form
+      - in: query
+        name: level
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - ADVANCED
+            - INTERMEDIATE
+            - INTRODUCTORY
+        description: |-
+          * `INTRODUCTORY` - Introductorio
+          * `INTERMEDIATE` - Intermedio
+          * `ADVANCED` - Avanzado
+        explode: true
+        style: form
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - in: query
+        name: region
+        schema:
+          type: string
+        description: Código de la región (incluye sus subregiones).
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - in: query
+        name: structure
+        schema:
+          type: string
+          format: uuid
+        description: Actividades que usan esta estructura (como estructura clave o
+          en algún paso).
+      tags:
+      - learning
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLearningItemSummaryList'
+          description: ''
+  /api/v1/learning/tours/{slug}/:
+    get:
+      operationId: learning_tours_retrieve
+      summary: Recorrido publicado
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - learning
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LearningItemDetail'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
   /api/v1/users/me/:
     get:
       operationId: users_me_retrieve
@@ -937,6 +1380,16 @@ components:
           type: string
         type:
           $ref: '#/components/schemas/AssetTypeEnum'
+        alt_text:
+          allOf:
+          - $ref: '#/components/schemas/BilingualText'
+          readOnly: true
+          description: Texto alternativo (imágenes).
+        caption:
+          allOf:
+          - $ref: '#/components/schemas/BilingualText'
+          readOnly: true
+          description: Pie de imagen.
         region:
           type: string
           nullable: true
@@ -957,6 +1410,8 @@ components:
         is_fictitious:
           type: boolean
       required:
+      - alt_text
+      - caption
       - files
       - id
       - is_fictitious
@@ -1016,6 +1471,17 @@ components:
       required:
       - laterality
       - node
+    AssetRef:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+      required:
+      - id
+      - title
     AssetTypeEnum:
       enum:
       - MODEL_3D
@@ -1055,6 +1521,22 @@ components:
       required:
       - en
       - es
+    CameraViewEnum:
+      enum:
+      - ANTERIOR
+      - POSTERIOR
+      - LEFT
+      - RIGHT
+      - SUPERIOR
+      - INFERIOR
+      type: string
+      description: |-
+        * `ANTERIOR` - Anterior
+        * `POSTERIOR` - Posterior
+        * `LEFT` - Lateral izquierda
+        * `RIGHT` - Lateral derecha
+        * `SUPERIOR` - Superior
+        * `INFERIOR` - Inferior
     CheckResult:
       type: object
       properties:
@@ -1322,6 +1804,61 @@ components:
       description: |-
         * `PART_OF` - Parte de
         * `IS_A` - Tipo de
+    ImageAttribution:
+      type: object
+      properties:
+        license:
+          type: string
+        license_url:
+          type: string
+        attribution:
+          type: string
+      required:
+      - attribution
+      - license
+      - license_url
+    ImageFile:
+      type: object
+      properties:
+        lod:
+          $ref: '#/components/schemas/LevelOfDetailEnum'
+        format:
+          $ref: '#/components/schemas/FileFormatEnum'
+        url:
+          type: string
+          nullable: true
+          readOnly: true
+        size_bytes:
+          type: integer
+          nullable: true
+      required:
+      - format
+      - lod
+      - size_bytes
+      - url
+    Isolation:
+      type: object
+      properties:
+        ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+        mode:
+          $ref: '#/components/schemas/ModeEnum'
+      required:
+      - ids
+      - mode
+    LabelsEnum:
+      enum:
+      - none
+      - selection
+      - all
+      type: string
+      description: |-
+        * `none` - none
+        * `selection` - selection
+        * `all` - all
     Landmark:
       type: object
       properties:
@@ -1417,6 +1954,276 @@ components:
         * `RIGHT` - Derecho
         * `MIDLINE` - Línea media (impar)
         * `NOT_APPLICABLE` - No aplica
+    LearningCitation:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+        citation:
+          type: string
+        title:
+          type: string
+        authors:
+          type: string
+        year:
+          type: integer
+          nullable: true
+        doi:
+          type: string
+        pmid:
+          type: string
+        isbn:
+          type: string
+        url:
+          type: string
+        is_fictitious:
+          type: boolean
+        locator:
+          type: string
+      required:
+      - authors
+      - citation
+      - doi
+      - id
+      - is_fictitious
+      - isbn
+      - locator
+      - pmid
+      - title
+      - type
+      - url
+      - year
+    LearningItemDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        kind:
+          $ref: '#/components/schemas/LearningKindEnum'
+        slug:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+        version:
+          type: integer
+        title:
+          allOf:
+          - $ref: '#/components/schemas/BilingualText'
+          readOnly: true
+        summary:
+          allOf:
+          - $ref: '#/components/schemas/BilingualText'
+          readOnly: true
+        level:
+          $ref: '#/components/schemas/LearningLevelEnum'
+        estimated_minutes:
+          type: integer
+        region:
+          allOf:
+          - $ref: '#/components/schemas/RegionRef'
+          nullable: true
+          readOnly: true
+        asset:
+          allOf:
+          - $ref: '#/components/schemas/AssetRef'
+          nullable: true
+          readOnly: true
+        structures:
+          type: array
+          items:
+            $ref: '#/components/schemas/StructureRef'
+          readOnly: true
+        step_count:
+          type: integer
+        is_fictitious:
+          type: boolean
+        published_at:
+          type: string
+          format: date-time
+        objectives:
+          allOf:
+          - $ref: '#/components/schemas/Objectives'
+          nullable: true
+          readOnly: true
+          description: Lecciones.
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/LearningStep'
+          readOnly: true
+        citations:
+          type: array
+          items:
+            $ref: '#/components/schemas/LearningCitation'
+          readOnly: true
+      required:
+      - asset
+      - citations
+      - estimated_minutes
+      - id
+      - is_fictitious
+      - kind
+      - level
+      - objectives
+      - published_at
+      - region
+      - slug
+      - step_count
+      - steps
+      - structures
+      - summary
+      - title
+      - version
+    LearningItemSummary:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        kind:
+          $ref: '#/components/schemas/LearningKindEnum'
+        slug:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+        version:
+          type: integer
+        title:
+          allOf:
+          - $ref: '#/components/schemas/BilingualText'
+          readOnly: true
+        summary:
+          allOf:
+          - $ref: '#/components/schemas/BilingualText'
+          readOnly: true
+        level:
+          $ref: '#/components/schemas/LearningLevelEnum'
+        estimated_minutes:
+          type: integer
+        region:
+          allOf:
+          - $ref: '#/components/schemas/RegionRef'
+          nullable: true
+          readOnly: true
+        asset:
+          allOf:
+          - $ref: '#/components/schemas/AssetRef'
+          nullable: true
+          readOnly: true
+        structures:
+          type: array
+          items:
+            $ref: '#/components/schemas/StructureRef'
+          readOnly: true
+        step_count:
+          type: integer
+        is_fictitious:
+          type: boolean
+        published_at:
+          type: string
+          format: date-time
+      required:
+      - asset
+      - estimated_minutes
+      - id
+      - is_fictitious
+      - kind
+      - level
+      - published_at
+      - region
+      - slug
+      - step_count
+      - structures
+      - summary
+      - title
+      - version
+    LearningKindEnum:
+      enum:
+      - LESSON
+      - TOUR
+      - DISSECTION
+      type: string
+      description: |-
+        * `LESSON` - Lección
+        * `TOUR` - Recorrido guiado
+        * `DISSECTION` - Disección guiada
+    LearningLevelEnum:
+      enum:
+      - INTRODUCTORY
+      - INTERMEDIATE
+      - ADVANCED
+      type: string
+      description: |-
+        * `INTRODUCTORY` - Introductorio
+        * `INTERMEDIATE` - Intermedio
+        * `ADVANCED` - Avanzado
+    LearningStep:
+      type: object
+      description: 'Paso de una actividad: sección de lección, parada de recorrido
+        o paso de disección.'
+      properties:
+        title:
+          $ref: '#/components/schemas/BilingualText'
+        body:
+          $ref: '#/components/schemas/BilingualText'
+        scene:
+          allOf:
+          - $ref: '#/components/schemas/Scene'
+          nullable: true
+        image:
+          allOf:
+          - $ref: '#/components/schemas/LessonImage'
+          nullable: true
+          description: Lecciones.
+        structure:
+          allOf:
+          - $ref: '#/components/schemas/StructureRef'
+          nullable: true
+          description: 'Recorridos: estructura de la parada.'
+        remove:
+          type: array
+          items:
+            $ref: '#/components/schemas/StructureRef'
+          description: 'Disecciones: estructuras retiradas en el paso.'
+        identify:
+          type: array
+          items:
+            $ref: '#/components/schemas/StructureRef'
+          description: 'Disecciones: estructuras que hay que identificar.'
+      required:
+      - body
+      - scene
+      - title
+    LessonImage:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        alt_text:
+          $ref: '#/components/schemas/BilingualText'
+        caption:
+          $ref: '#/components/schemas/BilingualText'
+        files:
+          type: array
+          items:
+            $ref: '#/components/schemas/ImageFile'
+        attribution:
+          $ref: '#/components/schemas/ImageAttribution'
+        is_fictitious:
+          type: boolean
+      required:
+      - alt_text
+      - attribution
+      - caption
+      - files
+      - id
+      - is_fictitious
+      - title
     LevelOfDetailEnum:
       enum:
       - HIGH
@@ -1593,6 +2400,14 @@ components:
       required:
       - code
       - is_primary
+    ModeEnum:
+      enum:
+      - hide
+      - ghost
+      type: string
+      description: |-
+        * `hide` - hide
+        * `ghost` - ghost
     NameLanguageEnum:
       enum:
       - es
@@ -1647,6 +2462,20 @@ components:
     NullEnum:
       enum:
       - null
+    Objectives:
+      type: object
+      properties:
+        es:
+          type: array
+          items:
+            type: string
+        en:
+          type: array
+          items:
+            type: string
+      required:
+      - en
+      - es
     PaginatedAssetList:
       type: object
       required:
@@ -1670,6 +2499,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Asset'
+    PaginatedLearningItemSummaryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/LearningItemSummary'
     PaginatedStructureRelationList:
       type: object
       required:
@@ -1800,6 +2652,16 @@ components:
       - parent
       - structure_count
       - total_structure_count
+    RegionRef:
+      type: object
+      properties:
+        code:
+          type: string
+        name:
+          $ref: '#/components/schemas/BilingualText'
+      required:
+      - code
+      - name
     RegisterRequest:
       type: object
       properties:
@@ -1969,6 +2831,33 @@ components:
         * `ANATOMY_EDITOR` - Editor anatómico
         * `INSTITUTION_ADMIN` - Administrador institucional
         * `SYSTEM_ADMIN` - Administrador del sistema
+    Scene:
+      type: object
+      description: Escena del visor (ADR 0030). Las claves ausentes no cambian nada.
+      properties:
+        view:
+          $ref: '#/components/schemas/CameraViewEnum'
+        focus:
+          type: array
+          items:
+            type: string
+            format: uuid
+        select:
+          type: array
+          items:
+            type: string
+            format: uuid
+        hide:
+          type: array
+          items:
+            type: string
+            format: uuid
+        isolate:
+          $ref: '#/components/schemas/Isolation'
+        dissection_level:
+          type: integer
+        labels:
+          $ref: '#/components/schemas/LabelsEnum'
     SourceReference:
       type: object
       properties:
@@ -2174,6 +3063,20 @@ components:
       - en
       - es
       - la
+    StructureRef:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        name:
+          $ref: '#/components/schemas/BilingualText'
+      required:
+      - code
+      - id
+      - name
     StructureRelation:
       type: object
       description: Relación vista desde la estructura consultada (con el tipo inverso

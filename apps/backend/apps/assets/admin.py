@@ -174,8 +174,17 @@ def _asset_editable(asset: Any) -> bool:
 class AnatomicalAssetAdmin(
     ObjectActionsAdminMixin, AuditedAdminMixin, RoleBasedAdminMixin, admin.ModelAdmin
 ):
-    list_display = ("title", "version", "region", "layer", "status", "provenance", "is_fictitious")
-    list_filter = ("status", "layer", "region", "is_fictitious")
+    list_display = (
+        "title",
+        "asset_type",
+        "version",
+        "region",
+        "layer",
+        "status",
+        "provenance",
+        "is_fictitious",
+    )
+    list_filter = ("status", "asset_type", "layer", "region", "is_fictitious")
     search_fields = ("title", "provenance__code", "provenance__material")
     autocomplete_fields = ("region", "provenance")
     readonly_fields = (

@@ -1715,3 +1715,340 @@ msgid ""
 msgstr ""
 "Si existe una cuenta con esta dirección, le hemos enviado un enlace para "
 "restablecer la contraseña."
+
+msgid "Dissection order"
+msgstr "Orden de disección"
+
+msgid ""
+"The order of the steps is anatomical content: the academic reviewer "
+"validates it before publication (ADR 0025)."
+msgstr ""
+"El orden de los pasos es contenido anatómico: lo valida el revisor académico"
+" antes de publicarlo (ADR 0025)."
+
+msgid "Learning"
+msgstr "Aprendizaje"
+
+msgid "Lesson"
+msgstr "Lección"
+
+msgid "Guided tour"
+msgstr "Recorrido guiado"
+
+msgid "Guided dissection"
+msgstr "Disección guiada"
+
+msgid "Introductory"
+msgstr "Introductorio"
+
+msgid "Intermediate"
+msgstr "Intermedio"
+
+msgid "Advanced"
+msgstr "Avanzado"
+
+msgid "Anterior"
+msgstr "Anterior"
+
+msgid "Posterior"
+msgstr "Posterior"
+
+msgid "Left lateral"
+msgstr "Lateral izquierda"
+
+msgid "Right lateral"
+msgstr "Lateral derecha"
+
+msgid "Superior"
+msgstr "Superior"
+
+msgid "Inferior"
+msgstr "Inferior"
+
+msgid "3D scene"
+msgstr "Escena 3D"
+
+msgid "kind"
+msgstr "tipo"
+
+msgid "slug"
+msgstr "identificador en la dirección"
+
+msgid "summary (Spanish)"
+msgstr "resumen (español)"
+
+msgid "summary (English)"
+msgstr "resumen (inglés)"
+
+msgid "level"
+msgstr "nivel"
+
+msgid "estimated minutes"
+msgstr "minutos estimados"
+
+msgid "learning activity"
+msgstr "actividad de aprendizaje"
+
+msgid "learning activities"
+msgstr "actividades de aprendizaje"
+
+msgid "objectives (Spanish)"
+msgstr "objetivos (español)"
+
+msgid "objectives (English)"
+msgstr "objetivos (inglés)"
+
+msgid "lesson"
+msgstr "lección"
+
+msgid "lessons"
+msgstr "lecciones"
+
+msgid "order"
+msgstr "orden"
+
+msgid "heading (Spanish)"
+msgstr "encabezado (español)"
+
+msgid "heading (English)"
+msgstr "encabezado (inglés)"
+
+msgid "text (Spanish)"
+msgstr "texto (español)"
+
+msgid "text (English)"
+msgstr "texto (inglés)"
+
+msgid "lesson section"
+msgstr "sección de lección"
+
+msgid "lesson sections"
+msgstr "secciones de lección"
+
+msgid "guided tour"
+msgstr "recorrido guiado"
+
+msgid "guided tours"
+msgstr "recorridos guiados"
+
+msgid "tour stop"
+msgstr "parada del recorrido"
+
+msgid "tour stops"
+msgstr "paradas del recorrido"
+
+msgid "guided dissection"
+msgstr "disección guiada"
+
+msgid "guided dissections"
+msgstr "disecciones guiadas"
+
+msgid "instructions (Spanish)"
+msgstr "instrucciones (español)"
+
+msgid "instructions (English)"
+msgstr "instrucciones (inglés)"
+
+msgid "dissection step"
+msgstr "paso de disección"
+
+msgid "dissection steps"
+msgstr "pasos de disección"
+
+msgid "key structure"
+msgstr "estructura clave"
+
+msgid "key structures"
+msgstr "estructuras clave"
+
+msgid ""
+"What the viewer shows in this step (optional). Keys: view, focus, select, "
+"hide, isolate {ids, mode}, dissection_level and labels. Structures by "
+"identifier."
+msgstr ""
+"Lo que muestra el visor en este paso (opcional). Claves: view, focus, "
+"select, hide, isolate {ids, mode}, dissection_level y labels. Estructuras "
+"por su identificador."
+
+msgid "Address of the activity in the web."
+msgstr "Dirección de la actividad en la web."
+
+msgid "Model on which the 3D scenes of the activity are shown."
+msgstr "Modelo en el que se muestran las escenas 3D de la actividad."
+
+msgid "One learning objective per line."
+msgstr "Un objetivo de aprendizaje por línea."
+
+msgid "Plain text; a blank line separates paragraphs."
+msgstr "Texto sin formato; una línea en blanco separa los párrafos."
+
+msgid "image"
+msgstr "imagen"
+
+msgid "tour"
+msgstr "recorrido"
+
+msgid "Empty = the name of the structure."
+msgstr "Vacío = el nombre de la estructura."
+
+msgid "structures removed in this step"
+msgstr "estructuras que se retiran en este paso"
+
+msgid "They stay hidden in the following steps."
+msgstr "Siguen ocultas en los pasos siguientes."
+
+msgid "structures to identify"
+msgstr "estructuras que hay que identificar"
+
+msgid "Pages, chapter or section."
+msgstr "Páginas, capítulo o apartado."
+
+msgid "The scene must be a JSON object."
+msgstr "La escena debe ser un objeto JSON."
+
+msgid "“labels” must be “none”, “selection” or “all”."
+msgstr "«labels» debe ser «none», «selection» o «all»."
+
+#, python-format
+msgid "“%(key)s” must be a list of structure identifiers."
+msgstr "«%(key)s» debe ser una lista de identificadores de estructura."
+
+#, python-format
+msgid "“%(key)s” admits at most %(max)d structures."
+msgstr "«%(key)s» admite como máximo %(max)d estructuras."
+
+#, python-format
+msgid "Unknown scene keys: %(keys)s."
+msgstr "Claves de escena desconocidas: %(keys)s."
+
+#, python-format
+msgid "Unknown camera view: %(view)s."
+msgstr "Vista de cámara desconocida: %(view)s."
+
+msgid "“isolate” must be an object with “ids” and “mode”."
+msgstr "«isolate» debe ser un objeto con «ids» y «mode»."
+
+#, python-format
+msgid "“dissection_level” must be a whole number from 0 to %(max)d."
+msgstr "«dissection_level» debe ser un número entero de 0 a %(max)d."
+
+msgid "The isolation mode must be “hide” or “ghost”."
+msgstr "El modo de aislamiento debe ser «hide» o «ghost»."
+
+msgid "Write the title in Spanish."
+msgstr "Escribe el título en español."
+
+msgid "Write the summary in Spanish."
+msgstr "Escribe el resumen en español."
+
+msgid "Add at least one key structure."
+msgstr "Añade al menos una estructura clave."
+
+msgid "Key structures"
+msgstr "Estructuras clave"
+
+msgid "Add at least one section."
+msgstr "Añade al menos una sección."
+
+#, python-format
+msgid "Section %(number)d"
+msgstr "Sección %(number)d"
+
+msgid "A guided tour needs at least two stops."
+msgstr "Un recorrido guiado necesita al menos dos paradas."
+
+#, python-format
+msgid "Stop %(number)d"
+msgstr "Parada %(number)d"
+
+msgid "Add at least one step."
+msgstr "Añade al menos un paso."
+
+#, python-format
+msgid "Step %(number)d"
+msgstr "Paso %(number)d"
+
+msgid "a 3D scene needs the 3D model of the activity."
+msgstr "una escena 3D necesita el modelo 3D de la actividad."
+
+msgid "the scene mentions structures that are not in the 3D model."
+msgstr "la escena menciona estructuras que no están en el modelo 3D."
+
+msgid "Choose the 3D model of the activity."
+msgstr "Elige el modelo 3D de la actividad."
+
+#, python-format
+msgid "“%(title)s” is not of the expected type."
+msgstr "«%(title)s» no es del tipo esperado."
+
+#, python-format
+msgid "“%(title)s” is not approved."
+msgstr "«%(title)s» no está aprobado."
+
+#, python-format
+msgid "real content cannot use the fictitious asset “%(title)s”."
+msgstr "el contenido real no puede usar el activo ficticio «%(title)s»."
+
+msgid "write the heading and the text in Spanish."
+msgstr "escribe el encabezado y el texto en español."
+
+msgid "write the text in Spanish."
+msgstr "escribe el texto en español."
+
+msgid "the structure is not in the 3D model."
+msgstr "la estructura no está en el modelo 3D."
+
+msgid "write the title and the instructions in Spanish."
+msgstr "escribe el título y las instrucciones en español."
+
+msgid "choose structures to remove or to identify."
+msgstr "elige estructuras para retirar o para identificar."
+
+msgid "some structures are not in the 3D model."
+msgstr "algunas estructuras no están en el modelo 3D."
+
+#, python-format
+msgid "the structure “%(name)s” is not published."
+msgstr "la estructura «%(name)s» no está publicada."
+
+#, python-format
+msgid "real content cannot use the fictitious structure “%(name)s”."
+msgstr "el contenido real no puede usar la estructura ficticia «%(name)s»."
+
+#, python-format
+msgid "“%(name)s” was already removed in an earlier step."
+msgstr "«%(name)s» ya se retiró en un paso anterior."
+
+#, python-format
+msgid "“%(name)s” cannot be identified once removed."
+msgstr "«%(name)s» no se puede identificar una vez retirada."
+
+msgid "Activities that use this structure (key structure or in any step)."
+msgstr ""
+"Actividades que usan esta estructura (como estructura clave o en algún "
+"paso)."
+
+msgid "Text in the title, summary or key structures."
+msgstr "Texto en el título, el resumen o las estructuras clave."
+
+msgid "alternative text (Spanish)"
+msgstr "texto alternativo (español)"
+
+msgid "alternative text (English)"
+msgstr "texto alternativo (inglés)"
+
+msgid "caption (Spanish)"
+msgstr "pie de imagen (español)"
+
+msgid "caption (English)"
+msgstr "pie de imagen (inglés)"
+
+msgid ""
+"Describes the image for people who cannot see it. Required to approve an "
+"image."
+msgstr ""
+"Describe la imagen para quien no puede verla. Obligatorio para aprobar una "
+"imagen."
+
+msgid "Write the alternative text of the image (Spanish)."
+msgstr "Escribe el texto alternativo de la imagen (español)."

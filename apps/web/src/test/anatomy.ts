@@ -191,6 +191,8 @@ export function makeAsset(overrides: Partial<AnatomicalAsset> = {}): AnatomicalA
     id: ATLAS_IDS.asset,
     title: '[FICTICIO] Modelo de ejemplo del brazo',
     type: 'MODEL_3D',
+    alt_text: { es: '', en: '' },
+    caption: { es: '', en: '' },
     region: 'arm',
     layer: null,
     version: '1.0.0',

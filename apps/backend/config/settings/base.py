@@ -59,6 +59,7 @@ INSTALLED_APPS = [
     "apps.references",
     "apps.anatomy",
     "apps.assets",
+    "apps.learning",
 ]
 
 MIDDLEWARE = [
@@ -283,6 +284,9 @@ SPECTACULAR_SETTINGS = {
         "LevelOfDetailEnum": "apps.assets.choices.LevelOfDetail",
         "FileFormatEnum": "apps.assets.choices.FileFormat",
         "LateralityEnum": "apps.assets.choices.Laterality",
+        "LearningKindEnum": "apps.learning.choices.LearningKind",
+        "LearningLevelEnum": "apps.learning.choices.LearningLevel",
+        "CameraViewEnum": "apps.learning.choices.CameraView",
     },
 }
 

@@ -10,7 +10,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
 from apps.anatomy.api.filters import region_with_descendants
-from apps.anatomy.api.serializers import TrilingualNameSerializer
+from apps.anatomy.api.serializers import BilingualTextSerializer, TrilingualNameSerializer
 from apps.anatomy.choices import AnatomicalLayer, StructureType
 from apps.anatomy.models import PublishedStructure
 from apps.core.exceptions import ErrorResponseSerializer
@@ -43,6 +43,8 @@ class AssetSerializer(serializers.Serializer):
     id = serializers.UUIDField()
     title = serializers.CharField()
     type = serializers.ChoiceField(source="asset_type", choices=AssetType.choices)
+    alt_text = serializers.SerializerMethodField(help_text="Texto alternativo (imágenes).")
+    caption = serializers.SerializerMethodField(help_text="Pie de imagen.")
     region = serializers.CharField(source="region_id", allow_null=True)
     layer = serializers.SerializerMethodField()
     version = serializers.CharField()
@@ -53,6 +55,14 @@ class AssetSerializer(serializers.Serializer):
     @extend_schema_field(serializers.ChoiceField(choices=AnatomicalLayer.choices, allow_null=True))
     def get_layer(self, obj: AnatomicalAsset) -> str | None:
         return obj.layer or None
+
+    @extend_schema_field(BilingualTextSerializer)
+    def get_alt_text(self, obj: AnatomicalAsset) -> dict[str, str]:
+        return {"es": obj.alt_text_es, "en": obj.alt_text_en}
+
+    @extend_schema_field(BilingualTextSerializer)
+    def get_caption(self, obj: AnatomicalAsset) -> dict[str, str]:
+        return {"es": obj.caption_es, "en": obj.caption_en}
 
 
 class AssetNodeSerializer(serializers.Serializer):
@@ -117,6 +127,9 @@ class AssetFilter(django_filters.FilterSet):
         method="filter_region", label="Código de región (incluye sus subregiones)."
     )
     layer = django_filters.ChoiceFilter(choices=AnatomicalLayer.choices)
+    type = django_filters.ChoiceFilter(
+        field_name="asset_type", choices=AssetType.choices, label="Tipo de activo."
+    )
 
     class Meta:
         model = AnatomicalAsset

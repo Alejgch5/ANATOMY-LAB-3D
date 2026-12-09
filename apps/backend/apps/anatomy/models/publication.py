@@ -13,7 +13,7 @@ from django.core.serializers.json import DjangoJSONEncoder
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
-from ..choices import EntityType, HierarchyType, VersionAction
+from ..choices import HierarchyType, VersionAction, VersionedEntityType
 from .catalogs import RelationshipType
 from .relationships import StructureRelationship
 from .structures import AnatomicalStructure
@@ -22,7 +22,9 @@ from .structures import AnatomicalStructure
 class ContentVersion(models.Model):
     """Instantánea inmutable de una unidad editorial en una publicación o retirada."""
 
-    entity_type = models.CharField(_("entity type"), max_length=16, choices=EntityType.choices)
+    entity_type = models.CharField(
+        _("entity type"), max_length=16, choices=VersionedEntityType.choices
+    )
     entity_id = models.UUIDField(_("entity id"))
     version = models.PositiveIntegerField(_("version"))
     action = models.CharField(_("action"), max_length=12, choices=VersionAction.choices)

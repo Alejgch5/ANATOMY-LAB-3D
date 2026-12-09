@@ -160,7 +160,7 @@ Atlas: <http://localhost:5173/atlas>. Visor con una estructura seleccionada:
 | Suite                 | Pruebas | Resultado                                                        |
 | --------------------- | ------- | ---------------------------------------------------------------- |
 | Backend               | 153     | Todas pasan; 97,66 % de cobertura                                |
-| Núcleo del visor      | 93      | Todas pasan; 99,63 % sentencias, 93,66 % ramas                   |
+| Núcleo del visor      | 96      | Todas pasan; 99,71 % sentencias, 93,83 % ramas                   |
 | Web                   | 177     | Todas pasan; 97,42 % sentencias, 87,65 % ramas                   |
 | Herramientas 3D       | 7       | Todas pasan (incluida la regeneración idéntica)                  |
 | Cliente de la API     | 3       | Todas pasan                                                      |
@@ -227,15 +227,16 @@ sirvieron para corregir dos solapes (ver «Hallazgos»).
 
 ## Hallazgos corregidos durante la fase
 
-| Hallazgo                                                                                                                                       | Corrección                                                                                     |
-| ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| «Ver en el modelo 3D» tenía un nombre accesible distinto del texto visible (incumplía WCAG 2.5.3, lo detectó el script de verificación manual) | El nombre empieza por el texto visible y nombra el modelo con un sufijo solo para lectores     |
-| A 1280 px la barra rápida pisaba la atribución de la licencia; entre 1024 y 1279 px la ficha superpuesta tapaba la barra                       | Barra y licencia apiladas en un mismo contenedor; en lg la barra se alinea a la izquierda      |
-| En móvil el selector de vistas de la barra quedaba bajo el gizmo de orientación                                                                | En móvil se omite (las vistas siguen en «Herramientas»)                                        |
-| Con la ficha en columna, el lienzo cambia de ancho al seleccionar y la E2E de la Fase 3 hacía clic en coordenadas ya no válidas                | Utilidad `frameAnterior` en las E2E: se vuelve a encuadrar antes de calcular puntos del modelo |
-| En el buscador, la flecha arriba sin opción activa iba a la segunda opción en lugar de a la última (lo detectó una prueba)                     | Sin opción activa, ↓ va a la primera y ↑ a la última                                           |
-| El aviso de «estructura del enlace que no está en el modelo» se guardaba con `setState` dentro de un efecto (aviso del linter de React)        | Se calcula a partir del estado del visor                                                       |
-| [ANATOMY_DATA_MODEL](../ANATOMY_DATA_MODEL.md) describía la red ficticia de la Fase 2 (7 estructuras)                                          | Descripción actualizada                                                                        |
+| Hallazgo                                                                                                                                                                                       | Corrección                                                                                          |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| «Ver en el modelo 3D» tenía un nombre accesible distinto del texto visible (incumplía WCAG 2.5.3, lo detectó el script de verificación manual)                                                 | El nombre empieza por el texto visible y nombra el modelo con un sufijo solo para lectores          |
+| A 1280 px la barra rápida pisaba la atribución de la licencia; entre 1024 y 1279 px la ficha superpuesta tapaba la barra                                                                       | Barra y licencia apiladas en un mismo contenedor; en lg la barra se alinea a la izquierda           |
+| En móvil el selector de vistas de la barra quedaba bajo el gizmo de orientación                                                                                                                | En móvil se omite (las vistas siguen en «Herramientas»)                                             |
+| Con la ficha en columna, el lienzo cambia de ancho al seleccionar y la E2E de la Fase 3 hacía clic en coordenadas ya no válidas                                                                | Utilidad `frameAnterior` en las E2E: se vuelve a encuadrar antes de calcular puntos del modelo      |
+| En el buscador, la flecha arriba sin opción activa iba a la segunda opción en lugar de a la última (lo detectó una prueba)                                                                     | Sin opción activa, ↓ va a la primera y ↑ a la última                                                |
+| El aviso de «estructura del enlace que no está en el modelo» se guardaba con `setState` dentro de un efecto (aviso del linter de React)                                                        | Se calcula a partir del estado del visor                                                            |
+| [ANATOMY_DATA_MODEL](../ANATOMY_DATA_MODEL.md) describía la red ficticia de la Fase 2 (7 estructuras)                                                                                          | Descripción actualizada                                                                             |
+| **Error previo (Fase 3):** la guía de una relación entre estructuras pares iba de un centro común a otro, por el plano medio entre los dos miembros (lo reveló la captura final del recorrido) | Una guía por instancia, que une cada lado con el mismo lado (`guideSegments`); pruebas de regresión |
 
 ## Cambios de plan y decisiones
 

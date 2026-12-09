@@ -20,7 +20,7 @@
 | ----------------- | ----------------------------------------- | ------- | --------------------------------- | ---------------------------------------------------- |
 | Backend           | pytest, pytest-django, pytest-cov         | 153     | 97,66 %                           | 90 %                                                 |
 | Web               | Vitest, React Testing Library, jsdom      | 177     | 97,42 % sentencias, 87,65 % ramas | 90 % sentencias, 85 % ramas, 90 % funciones y líneas |
-| Núcleo del visor  | Vitest (Node, sin WebGL)                  | 93      | 99,63 % sentencias, 93,66 % ramas | 90 % sentencias, 85 % ramas, 90 % funciones y líneas |
+| Núcleo del visor  | Vitest (Node, sin WebGL)                  | 96      | 99,71 % sentencias, 93,83 % ramas | 90 % sentencias, 85 % ramas, 90 % funciones y líneas |
 | Herramientas 3D   | Vitest (Node)                             | 7       | —                                 | —                                                    |
 | Cliente de la API | Vitest                                    | 3       | —                                 | —                                                    |
 | Extremo a extremo | Playwright (Chromium, WebGL por software) | 9       | —                                 | —                                                    |

@@ -63,6 +63,11 @@ FICTICIO** y está marcado como tal: no es anatomía validada.
   compartido con el visor.
 - Portada y panel enlazan el atlas; versión 0.4.0.
 
+### Corregido
+
+- Las guías de las relaciones entre estructuras pares cruzaban el plano medio: ahora se trazan
+  instancia a instancia, del mismo lado (error presente desde la Fase 3).
+
 ## [0.3.0] - 2026-12-08
 
 Fase 3 (Motor 3D): visor 3D funcional. Contrato de la API 1.2.0. **Solo incluye un modelo

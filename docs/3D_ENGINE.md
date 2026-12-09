@@ -259,7 +259,9 @@ con un enlace a la ficha completa.
   que no están enlazan con su ficha del atlas e indican «no está en este modelo».
 - **Resaltar:** «Resaltar las relaciones en el modelo» colorea todas las relacionadas presentes
   según su categoría (funcional, estructural o topográfica) y `RelationshipRenderer` traza una
-  guía desde la estructura de origen. Cada sección con estructuras del modelo tiene su propio
+  guía desde la estructura de origen, instancia a instancia: cada lado de una estructura par se
+  une con el mismo lado de la otra (o con la instancia más cercana si alguna no tiene lado), y
+  la guía nunca cruza el plano medio entre los dos miembros. Cada sección con estructuras del modelo tiene su propio
   «Resaltar» (p. ej., solo el territorio motor de un nervio). Solo hay un resaltado activo.
 - **Recorrido:** en nervios, plexos y vasos, «Ver el recorrido en el modelo» aísla la estructura
   con el resto translúcido (`isolate([id], 'ghost')`) y la encuadra; el texto del trayecto está
@@ -408,7 +410,7 @@ aprobar un activo real.
 
 | Nivel       | Herramienta                        | Qué se prueba                                                                                                                                                                                                                    |
 | ----------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Unitario    | Vitest (Node)                      | Los 18 componentes y la fachada sobre objetos reales de Three.js, sin WebGL (93 pruebas, 99 % de sentencias)                                                                                                                     |
+| Unitario    | Vitest (Node)                      | Los 18 componentes y la fachada sobre objetos reales de Three.js, sin WebGL (96 pruebas, 99 % de sentencias)                                                                                                                     |
 | Componente  | Vitest + Testing Library (jsdom)   | Página del visor con el núcleo real y un lienzo simulado: paneles, selección, ficha compacta, enlace profundo, recorrido, árbol, barra rápida, capas, cortes, calidad, exportación, teclado y errores                            |
 | Activos     | Vitest (Node)                      | Modelo ficticio: nodos, convención de ejes, Draco, GLB versionados y metadatos coincidentes, regeneración idéntica                                                                                                               |
 | E2E         | Playwright con WebGL (SwiftShader) | Carga progresiva con Draco, clic en el modelo, disección, relaciones, plano, etiquetas, búsqueda y métricas; calidad baja solo con LOW; primera demostración (13 pasos de la sección 25) y del atlas al visor con `?estructura=` |

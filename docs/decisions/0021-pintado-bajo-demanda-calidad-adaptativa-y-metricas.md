@@ -1,6 +1,7 @@
 # 0021. Pintado bajo demanda, calidad adaptativa y métricas sin objetivos de FPS
 
-- Estado: Aceptada (parámetros pendientes de calibrar en dispositivos reales)
+- Estado: Aceptada (parámetros pendientes de calibrar en dispositivos reales; los objetivos
+  iniciales de FPS los fija el [ADR 0027](0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md))
 - Fecha: 2026-12-08
 
 ## Problema

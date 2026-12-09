@@ -1,0 +1,56 @@
+# Registro de revisión académica
+
+> Proceso decidido por el responsable del proyecto el 9 de diciembre de 2026
+> ([ADR 0025](../decisions/0025-proceso-de-revision-academica.md)). **Ningún contenido generado por
+> IA, o con ayuda de IA, se considera validado sin la revisión del revisor académico.** Este
+> registro es la lista comprobable de lo que falta por revisar.
+
+## Revisor académico
+
+| Campo                  | Valor                                                         |
+| ---------------------- | ------------------------------------------------------------- |
+| Perfil requerido       | Médico anatomista o docente de Anatomía Humana                |
+| Persona                | **Por identificar**                                           |
+| Titulación y centro    | Por registrar                                                 |
+| Fecha de incorporación | Por registrar                                                 |
+| Alcance                | Contenido anatómico, orden de disección y propuestas de abajo |
+
+## Cómo se registra una revisión
+
+1. El revisor revisa el elemento en su ubicación (documento, código o herramienta editorial).
+2. Se añade una fila al **historial** de este documento con:
+   - la fecha;
+   - el revisor;
+   - los elementos revisados;
+   - la decisión (aprobado, aprobado con cambios o rechazado);
+   - la referencia de los cambios (ADR, commit o versión editorial).
+3. Se actualiza el estado del elemento en la tabla de pendientes, y los cambios se aplican en el
+   ADR o el código correspondientes, con referencia a la revisión.
+4. El contenido anatómico real se revisa en la herramienta editorial: el revisor hace el paso
+   «Verificar» ([guía editorial](EDITORIAL_GUIDE.md#5-revisar-y-publicar)) y el sistema guarda
+   la transición y la versión.
+
+## Pendientes de revisión
+
+Todos estos elementos son **propuestas generadas con ayuda de IA**. Los datos de desarrollo,
+marcados como FICTICIOS, no se revisan porque no son contenido.
+
+| ID    | Elemento                                                                                                       | Dónde                                                                                | Estado     |
+| ----- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------- |
+| RA-01 | Orden de disección por defecto                                                                                 | ADR 0019; `DEFAULT_DISSECTION_ORDER` en `packages/viewer-core/src/layers.ts`         | Pendiente  |
+| RA-02 | Reglas de dominio de las relaciones (tipos admitidos, calificadores, simetría, familias)                       | ADR 0014; `apps/backend/apps/anatomy/rules.py`                                       | Pendiente  |
+| RA-03 | Interpretación de `SUPPLIES`, de los calificadores y de `ANASTOMOSES_WITH`                                     | [ANATOMY_DATA_MODEL](../ANATOMY_DATA_MODEL.md#cuestiones-abiertas-revisor-anatómico) | Pendiente  |
+| RA-04 | Capa por defecto de cada tipo de estructura                                                                    | `DEFAULT_LAYER_BY_TYPE` en `rules.py`                                                | Pendiente  |
+| RA-05 | Jerarquía provisional de regiones                                                                              | `REGIONS` en `apps/backend/apps/anatomy/migrations/0002_seed_catalogs.py`            | Pendiente  |
+| RA-06 | Catálogos de sistemas, disciplinas y tipos de relación (nombres y etiquetas)                                   | `SYSTEMS`, `DISCIPLINES` y `RELATIONSHIP_TYPES` en la misma migración                | Pendiente  |
+| RA-07 | Significado de «nivel de precisión»                                                                            | `PrecisionLevel` en `apps/backend/apps/anatomy/choices.py`                           | Pendiente  |
+| RA-08 | Correspondencia entre relaciones y secciones de la ficha por tipo, y las secciones añadidas                    | ADR 0022; `apps/web/src/features/atlas/card/sections.ts`                             | Pendiente  |
+| RA-09 | Terminología de la interfaz: tipos, capas, tipos de accidente, subtipos de articulación, fibras, calificadores | `apps/web/src/i18n/messages/atlas.es.ts` y `viewer.es.ts`                            | Pendiente  |
+| RA-10 | Mapeo de nodos de los modelos 3D reales                                                                        | Herramienta editorial (no hay modelos reales todavía)                                | Sin objeto |
+| RA-11 | Todo el contenido anatómico real (estructuras, relaciones, fichas)                                             | Herramienta editorial (no hay contenido real todavía)                                | Sin objeto |
+
+## Historial
+
+| Fecha | Revisor | Elementos | Decisión | Referencia |
+| ----- | ------- | --------- | -------- | ---------- |
+| —     | —       | —         | —        | —          |

@@ -27,10 +27,13 @@ anterior.
 | [0018](0018-nucleo-del-visor-independiente-de-react.md)                   | Núcleo del visor independiente de React, integrado con React Three Fiber      | Aceptada                                         |
 | [0019](0019-convencion-de-ejes-y-orden-de-diseccion.md)                   | Convención de ejes y orden de disección por defecto                           | Aceptada (orden pendiente del revisor)           |
 | [0020](0020-modelo-ficticio-herramientas-de-activos-y-decodificadores.md) | Modelo geométrico ficticio, herramientas de activos y decodificadores propios | Aceptada                                         |
-| [0021](0021-pintado-bajo-demanda-calidad-adaptativa-y-metricas.md)        | Pintado bajo demanda, calidad adaptativa y métricas sin objetivos de FPS      | Aceptada (parámetros por calibrar)               |
+| [0021](0021-pintado-bajo-demanda-calidad-adaptativa-y-metricas.md)        | Pintado bajo demanda, calidad adaptativa y métricas sin objetivos de FPS      | Aceptada (objetivos en el ADR 0027)              |
 | [0022](0022-ficha-por-tipo-a-partir-de-relaciones-tipadas.md)             | Ficha anatómica por tipo construida a partir de las relaciones tipadas        | Aceptada (correspondencia pendiente del revisor) |
 | [0023](0023-atlas-rutas-buscador-y-enlace-con-el-visor.md)                | Atlas web: rutas, buscador global y enlace profundo con el visor 3D           | Aceptada                                         |
 | [0024](0024-distribucion-del-visor-ficha-barra-inferior-y-arbol.md)       | Distribución del visor: ficha en columna, barra inferior y árbol anatómico    | Aceptada                                         |
+| [0025](0025-proceso-de-revision-academica.md)                             | Proceso de revisión académica del contenido anatómico                         | Aceptada (revisor por identificar)               |
+| [0026](0026-fuentes-de-activos-3d-y-preparacion-con-blender.md)           | Fuentes iniciales de activos 3D, preparación con Blender y ficha obligatoria  | Aceptada (fuentes en evaluación)                 |
+| [0027](0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md)         | Perfiles de hardware de referencia y objetivos iniciales de rendimiento       | Aceptada (sujeto a mediciones)                   |
 
 ## Plantilla
 

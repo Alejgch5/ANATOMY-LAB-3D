@@ -125,19 +125,32 @@ Ver [ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md) y [LICENSING](LICENSING.md).
 
 ## Decisiones pendientes del responsable del proyecto
 
-| Decisión                                                                                                                                                                | Necesaria antes de                                                           |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Revisor o revisores anatómicos humanos, y confirmación de las propuestas del modelo ([ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md#cuestiones-abiertas-revisor-anatómico)) | Publicar contenido real                                                      |
-| Fuentes de modelos 3D y su revisión legal (licencias CC BY-SA, partes NC)                                                                                               | Sustituir el modelo ficticio por modelos reales (Fase 4)                     |
-| Dispositivos de referencia para medir el rendimiento ([protocolo](performance/MEASUREMENT_PROTOCOL.md))                                                                 | Calibrar perfiles y calidad adaptativa (Fase 4)                              |
-| Licencia de la terminología en español                                                                                                                                  | Cargar terminología (Fase 2)                                                 |
-| Jurisdicción de privacidad y política de datos de estudiantes                                                                                                           | Datos reales de usuarios (Fase 8)                                            |
-| Proveedor de IA del tutor                                                                                                                                               | Módulo 11                                                                    |
-| Proveedor de pagos                                                                                                                                                      | Fase 9                                                                       |
-| Licencia del repositorio (hoy `UNLICENSED`, todos los derechos reservados)                                                                                              | Publicar código o aceptar contribuciones externas                            |
-| Proveedores de alojamiento, dominio y CDN                                                                                                                               | Fase 10                                                                      |
-| Cuentas de desarrollador de Apple y Google                                                                                                                              | Fase 7                                                                       |
-| Migración de Node 24 a Node 26 (sin Corepack)                                                                                                                           | Antes de abril de 2028 ([ADR 0001](decisions/0001-monorepo-pnpm-node-24.md)) |
+| Decisión                                                                                                                                                                                   | Necesaria antes de                                                           |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
+| Identificar al revisor académico (médico anatomista o docente de Anatomía Humana) y que confirme las propuestas del [registro de revisión](anatomy/ACADEMIC_REVIEW.md)                     | Publicar contenido real                                                      |
+| Revisión legal de la licencia CC BY-SA de los modelos y verificación de la licencia vigente de BodyParts3D ([ADR 0026](decisions/0026-fuentes-de-activos-3d-y-preparacion-con-blender.md)) | Incorporar el primer modelo real                                             |
+| Equipos concretos de cada perfil de referencia y de Android de gama media ([ADR 0027](decisions/0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md))                                | Medir y calibrar los perfiles gráficos                                       |
+| Licencia de la terminología en español                                                                                                                                                     | Cargar terminología (Fase 2)                                                 |
+| Jurisdicción de privacidad y política de datos de estudiantes                                                                                                                              | Datos reales de usuarios (Fase 8)                                            |
+| Proveedor de IA del tutor                                                                                                                                                                  | Módulo 11                                                                    |
+| Proveedor de pagos                                                                                                                                                                         | Fase 9                                                                       |
+| Licencia del repositorio (hoy `UNLICENSED`, todos los derechos reservados)                                                                                                                 | Publicar código o aceptar contribuciones externas                            |
+| Proveedores de alojamiento, dominio y CDN                                                                                                                                                  | Fase 10                                                                      |
+| Cuentas de desarrollador de Apple y Google                                                                                                                                                 | Fase 7                                                                       |
+| Migración de Node 24 a Node 26 (sin Corepack)                                                                                                                                              | Antes de abril de 2028 ([ADR 0001](decisions/0001-monorepo-pnpm-node-24.md)) |
+
+## Decisiones del responsable del proyecto
+
+| Fecha      | Decisión                                                                                                                                     | Dónde se documenta                                                                               |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| 2026-12-09 | Verificación del correo y restablecimiento de la contraseña en la Fase 5                                                                     | [ROADMAP](ROADMAP.md), [SECURITY](SECURITY.md#pendientes)                                        |
+| 2026-12-09 | Revisión académica por un médico anatomista o docente de Anatomía Humana; nada generado por IA se considera validado sin revisión            | [ADR 0025](decisions/0025-proceso-de-revision-academica.md)                                      |
+| 2026-12-09 | Z-Anatomy y BodyParts3D como fuentes iniciales, Blender para prepararlas, ficha completa por activo y ningún activo con licencia desconocida | [ADR 0026](decisions/0026-fuentes-de-activos-3d-y-preparacion-con-blender.md)                    |
+| 2026-12-09 | Perfiles de referencia (mínimo, recomendado y alto) y Android de gama media; objetivos iniciales de 30 y 60 FPS, sujetos a mediciones        | [ADR 0027](decisions/0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md)                  |
+| 2026-12-09 | Pull request hacia `main` para ejecutar GitHub Actions, sin fusión automática: revisar, corregir y documentar antes de pedir la aprobación   | [CONTRIBUTING](CONTRIBUTING.md#integración-y-fusión), [TESTING](TESTING.md#integración-continua) |
+
+Regla general: toda decisión técnica, anatómica, legal o de rendimiento queda documentada y es
+verificable, y la información desconocida no se sustituye por supuestos.
 
 ## Mapa de la documentación
 

@@ -81,6 +81,12 @@ Los botones aparecen arriba a la derecha de cada ficha, solo cuando la acción e
 para ti. Si falta algo, el sistema lo explica y no cambia el estado. Mientras la unidad no
 está en borrador, sus campos se muestran en modo lectura.
 
+**Revisión académica (ADR 0025):** en el contenido real, el paso **Verificar** lo hace el
+revisor académico, un médico anatomista o docente de Anatomía Humana. Mientras no esté
+identificado, no se publica contenido real. Ningún contenido generado o asistido por IA se
+considera validado sin su revisión. El [registro de revisión académica](ACADEMIC_REVIEW.md)
+recoge qué falta por revisar y el historial de revisiones.
+
 ## 6. Corregir lo publicado
 
 Pulsa **Iniciar una revisión**: la copia de trabajo vuelve a borrador y los estudiantes
@@ -97,8 +103,10 @@ versión siguiente. El historial completo está en _Versiones del contenido_.
 
 1. Con la procedencia aprobada, crea el activo (_Activos 3D_) y sus archivos: nivel de
    detalle, formato y clave en el almacenamiento.
-2. **Aprobar el activo** exige que su procedencia permita el uso comercial y que tenga al
-   menos un archivo.
+2. **Aprobar el activo** exige que su procedencia esté aprobada y permita el uso comercial y
+   la redistribución, y que tenga al menos un archivo. Para aprobar la procedencia hay que
+   registrar, entre otros datos, las modificaciones (o que no las hay) y los permisos de
+   redistribución (ADR 0026).
 3. En _Correspondencias de nodos_, asigna cada nodo del modelo a su estructura y su lado
    (izquierdo, derecho, línea media). Revisa y usa la acción **Verificar las
    correspondencias seleccionadas**. Si cambias el nodo, la estructura o el lado, la

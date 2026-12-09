@@ -6,7 +6,28 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 
 ## [Sin publicar]
 
-Nada todavía. La Fase 5 empezará cuando se autorice.
+Decisiones del responsable del proyecto del 9 de diciembre de 2026 y primera ejecución de la
+CI en GitHub. La Fase 5 empezará cuando se autorice.
+
+### Añadido
+
+- ADR 0025 (revisión académica), 0026 (fuentes 3D iniciales y Blender) y 0027 (perfiles de
+  referencia y objetivos de rendimiento).
+- [Registro de revisión académica](anatomy/ACADEMIC_REVIEW.md) con las propuestas generadas
+  con IA pendientes de revisar.
+- Registro de procedencia: campo de permisos de redistribución. Para aprobar material hay que
+  determinarlo y describir las modificaciones; un activo solo se aprueba si su material
+  permite el uso comercial y la redistribución.
+- Evaluación de Z-Anatomy (CC BY-SA 4.0, sin los componentes no comerciales o sin licencia) y
+  de BodyParts3D (licencia vigente por verificar en la fuente oficial). Nada incorporado.
+- Pruebas E2E con diagnóstico del navegador, y la CI vuelca los registros de Docker cuando
+  algo falla.
+
+### Corregido
+
+- La CI de GitHub fallaba porque los GLB ficticios se habían generado con Node 22. Se
+  regeneran con Node 24 (`.nvmrc`), y la prueba de regeneración idéntica solo se exige con esa
+  versión.
 
 ## [0.4.0] - 2026-12-09
 

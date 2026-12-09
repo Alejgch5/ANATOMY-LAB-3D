@@ -228,6 +228,10 @@ las reglas de este documento, del revisor anatómico.
 
 ## Cuestiones abiertas (revisor anatómico)
 
+El responsable del proyecto decidió el 9-12-2026 que las revise un revisor académico
+([ADR 0025](decisions/0025-proceso-de-revision-academica.md)). El
+[registro de revisión académica](anatomy/ACADEMIC_REVIEW.md) las sigue una a una.
+
 1. Jerarquía provisional de las regiones.
 2. Significado de «nivel de precisión».
 3. Interpretación de `SUPPLIES`, calificadores y `ANASTOMOSES_WITH`.

@@ -24,18 +24,29 @@ Todo se exporta con **Rendimiento → Exportar las métricas (JSON)**, junto con
 dispositivo: agente de usuario, densidad de píxeles, pantalla, ventana, núcleos, memoria
 declarada, puntero táctil y GPU según WebGL (si el navegador la expone).
 
-## Dispositivos de referencia (por definir)
+## Perfiles de referencia y objetivos
 
-Hacen falta al menos tres por categoría, elegidos con el equipo docente según los
-dispositivos reales del alumnado:
+Decididos por el responsable del proyecto el 9-12-2026
+([ADR 0027](../decisions/0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md)):
 
-| Categoría    | Ejemplos de criterio                                       |
-| ------------ | ---------------------------------------------------------- |
-| Móvil básico | Android de gama baja, 3-4 GB de RAM, GPU integrada antigua |
-| Móvil medio  | Android o iPhone de 2-3 años                               |
-| Tableta      | iPad o tableta Android habitual en las aulas               |
-| Portátil     | Portátil de estudiante con GPU integrada                   |
-| Escritorio   | Equipo de aula o laboratorio de la universidad             |
+| Perfil                | Hardware                                         | Objetivo inicial    |
+| --------------------- | ------------------------------------------------ | ------------------- |
+| Mínimo                | 8 GB de RAM, gráficos integrados, pantalla 1080p | 30 FPS              |
+| Recomendado           | 16 GB de RAM, GPU dedicada de gama media         | 60 FPS              |
+| Alto                  | 32 GB de RAM, GPU dedicada de gama alta          | Sin objetivo fijado |
+| Android de gama media | Por concretar                                    | Sin objetivo fijado |
+
+Los objetivos están sujetos a mediciones reproducibles con este protocolo. Siguen **por
+definir**:
+
+- los equipos concretos de cada perfil (o equivalentes);
+- el procesador, el sistema operativo y el navegador de cada perfil;
+- la resolución de los perfiles recomendado y alto;
+- los objetivos del perfil alto y de Android.
+
+**Criterio de cumplimiento propuesto, pendiente de confirmar:** la mediana de tres mediciones
+de 10 s alcanza el objetivo con la calidad que el visor elige por defecto en ese equipo.
+También se registran las otras calidades.
 
 ## Procedimiento
 
@@ -60,7 +71,8 @@ dispositivos reales del alumnado:
   - el umbral y el número de ventanas de la calidad adaptativa;
   - el tamaño máximo razonable de cada nivel de detalle para los modelos reales.
 - Las decisiones se documentan en un ADR nuevo que sustituya los valores provisionales del
-  ADR 0021, con las mediciones como anexo.
+  ADR 0021, con las mediciones como anexo, y se comprueba si se alcanzan los objetivos del
+  ADR 0027.
 
 ## Qué no sirve para calibrar
 

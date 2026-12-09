@@ -145,7 +145,9 @@ El contenido se crea, revisa y publica en la administración editorial, siguiend
 - No se inventan datos ni nombres anatómicos. Toda afirmación lleva una referencia
   verificable.
 - El contenido pasa el flujo editorial con revisión humana especializada; la IA no lo
-  certifica.
+  certifica. Lo generado o asistido por IA es una **propuesta** hasta que lo revisa el revisor
+  académico ([ADR 0025](decisions/0025-proceso-de-revision-academica.md)); las propuestas nuevas
+  se añaden al [registro de revisión académica](anatomy/ACADEMIC_REVIEW.md).
 - Los datos de prueba se marcan como ficticios (`[FICTICIO]`, `example.com`) y nunca se
   presentan como contenido validado.
 - Ningún material de terceros sin entrada aprobada en el
@@ -160,6 +162,13 @@ El contenido se crea, revisa y publica en la administración editorial, siguiend
 - Nunca subas secretos: `.env` está ignorado por git; usa `.env.example` como plantilla.
 - No uses datos personales reales en pruebas ni capturas.
 - Vulnerabilidades: por canal privado ([SECURITY](SECURITY.md#notificar-una-vulnerabilidad)).
+
+## Integración y fusión
+
+Decisión del responsable del proyecto (9-12-2026): el trabajo llega a `main` mediante una pull
+request que ejecuta la CI de GitHub Actions. **No se fusiona automáticamente.** Antes de pedir
+la aprobación de la fusión hay que revisar los resultados, corregir los fallos y documentar las
+limitaciones ([TESTING](TESTING.md#integración-continua)). La fusión la aprueba el responsable.
 
 ## Antes de abrir una PR
 

@@ -299,3 +299,16 @@ sirvieron para corregir dos solapes (ver «Hallazgos»).
 progreso, más el restablecimiento de la contraseña y la verificación del correo si confirmas su
 reprogramación. Para que el atlas y la demostración usen contenido real hace falta, en paralelo,
 identificar al revisor anatómico y aprobar al menos una fuente de modelos 3D.
+
+## Anexo: decisiones del responsable tras el cierre (9 de diciembre de 2026)
+
+El responsable respondió a las decisiones pendientes:
+
+- autenticación pendiente en la Fase 5;
+- revisión académica ([ADR 0025](../decisions/0025-proceso-de-revision-academica.md));
+- fuentes 3D y Blender ([ADR 0026](../decisions/0026-fuentes-de-activos-3d-y-preparacion-con-blender.md));
+- perfiles y objetivos de rendimiento ([ADR 0027](../decisions/0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md));
+- pull request hacia `main` sin fusión automática.
+
+La primera ejecución de la CI en GitHub sacó a la luz el fallo del modelo ficticio generado con
+Node 22, ya corregido; el estado de la CI está en [TESTING](../TESTING.md#integración-continua).

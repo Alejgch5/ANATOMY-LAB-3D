@@ -37,14 +37,17 @@ licencias permitidas.
 
 Fuentes que el documento maestro pide evaluar (sección 14). Ninguna está incorporada. El
 detalle y su estado están en el [registro de procedencia](licensing/PROVENANCE_REGISTER.md).
+El responsable del proyecto decidió el 9-12-2026 investigar Z-Anatomy y BodyParts3D como
+fuentes iniciales de modelos y prepararlos con Blender
+([ADR 0026](decisions/0026-fuentes-de-activos-3d-y-preparacion-con-blender.md)).
 
-| Fuente                                                                         | Uso posible                            | Licencia (revisión preliminar)                                                                                | Riesgos y verificaciones pendientes                                                                                                         |
-| ------------------------------------------------------------------------------ | -------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy)              | Modelos 3D                             | CC BY-SA 4.0 en su mayor parte, con partes bajo condiciones distintas, incluidas no comerciales (NC)          | Verificar archivo por archivo; excluir todo lo NC si habrá planes de pago; obligación de compartir igual (SA)                               |
-| [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html) | Modelos 3D (con identificadores FMA)   | CC BY-SA 2.1 Japón, según su [página de licencia](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) | **No verificado de primera mano**: confirmar texto, versión y atribución exigida; SA                                                        |
-| Terminologia Anatomica (TA2, FIPAT)                                            | Terminología latina e inglesa, códigos | Por confirmar                                                                                                 | Confirmar condiciones de reutilización de términos y códigos. Las traducciones al español tienen derechos propios: no copiarlas sin permiso |
-| [OpenStax](https://openstax.org/) (Anatomy and Physiology)                     | Textos e imágenes de apoyo             | CC BY 4.0 (libros)                                                                                            | Algunas figuras son de terceros con otras licencias: revisar el crédito de cada una; atribución obligatoria                                 |
-| [PubMed](https://pubmed.ncbi.nlm.nih.gov/)                                     | Localizar y citar bibliografía         | No es una licencia de contenido                                                                               | Solo para referencias: los resúmenes y artículos conservan los derechos de sus editoriales                                                  |
+| Fuente                                                                         | Uso posible                            | Licencia (revisión preliminar)                                                                                                    | Riesgos y verificaciones pendientes                                                                                                                                                                                    |
+| ------------------------------------------------------------------------------ | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy)              | Modelos 3D                             | CC BY-SA 4.0 según su `License.txt` (verificado el 9-12-2026), con componentes bajo otras licencias                               | Excluidos el oído interno (CC BY-NC-SA 4.0) y el riñón (CC BY-NC 4.0), no comerciales, y «Brainder» y «White matter», sin licencia declarada; obligación de compartir igual (SA); revisión legal pendiente             |
+| [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html) | Modelos 3D (con identificadores FMA)   | **Por verificar:** indicios de CC BY 4.0 vigente (página actualizada el 27-02-2025) y de CC BY-SA 2.1 Japón en versiones antiguas | La [página de licencia](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) no es accesible desde el entorno de desarrollo: una persona debe confirmar el texto, la versión a la que se aplica y la atribución |
+| Terminologia Anatomica (TA2, FIPAT)                                            | Terminología latina e inglesa, códigos | Por confirmar                                                                                                                     | Confirmar condiciones de reutilización de términos y códigos. Las traducciones al español tienen derechos propios: no copiarlas sin permiso                                                                            |
+| [OpenStax](https://openstax.org/) (Anatomy and Physiology)                     | Textos e imágenes de apoyo             | CC BY 4.0 (libros)                                                                                                                | Algunas figuras son de terceros con otras licencias: revisar el crédito de cada una; atribución obligatoria                                                                                                            |
+| [PubMed](https://pubmed.ncbi.nlm.nih.gov/)                                     | Localizar y citar bibliografía         | No es una licencia de contenido                                                                                                   | Solo para referencias: los resúmenes y artículos conservan los derechos de sus editoriales                                                                                                                             |
 
 ## Reglas para incorporar material
 
@@ -61,6 +64,12 @@ Antes de incorporar cualquier modelo, imagen o texto de terceros (sección 14):
 9. Registrar la versión o fecha del material.
 10. Aprobar la incorporación (responsable del proyecto y, si procede, revisión legal).
 
+Por decisión del responsable (9-12-2026), cada activo documenta además sus **permisos de
+redistribución**: la web y las aplicaciones envían los archivos a cada dispositivo. El sistema
+exige determinarlos y describir las modificaciones para aprobar el material, y no aprueba un
+activo cuyo material no permita el uso comercial y la redistribución. **No se incorporan
+activos con licencia desconocida.**
+
 Además:
 
 - No se asume que un modelo gratuito permite uso comercial.
@@ -69,6 +78,10 @@ Además:
   repositorio, en el almacenamiento ni en la base de datos.
 - Los archivos fuente pesados (`assets/anatomy/**/source/`) no se guardan en git: se
   conservan en el almacenamiento del proyecto junto con su licencia y su registro.
+- **Blender** prepara y optimiza los modelos. Según [blender.org](https://www.blender.org/about/license/),
+  la GPL se aplica al programa y no a lo que se crea con él: los modelos preparados siguen
+  sujetos a la licencia de su fuente. La versión de Blender y las operaciones aplicadas se
+  registran como modificaciones.
 
 ## Compartir igual (SA) y modelo de negocio
 

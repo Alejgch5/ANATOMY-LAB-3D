@@ -113,7 +113,16 @@ revisor anatómico, la licencia de la terminología, fuentes aprobadas y modelos
 ### Fase 5. Aprendizaje
 
 Biblioteca, lecciones, disección, recorridos y progreso. Incluye además el restablecimiento de la
-contraseña y la verificación del correo, **reprogramados** desde la Fase 2 ([SECURITY](SECURITY.md#pendientes)).
+contraseña y la verificación del correo, **reprogramados** desde la Fase 2 con la aprobación del
+responsable del 9-12-2026 ([SECURITY](SECURITY.md#pendientes)).
+
+Decisiones del responsable que condicionan esta fase y las siguientes (9-12-2026):
+
+- revisión académica de todo el contenido real ([ADR 0025](decisions/0025-proceso-de-revision-academica.md));
+- Z-Anatomy y BodyParts3D como fuentes 3D iniciales, preparadas con Blender
+  ([ADR 0026](decisions/0026-fuentes-de-activos-3d-y-preparacion-con-blender.md));
+- perfiles de referencia y objetivos de rendimiento
+  ([ADR 0027](decisions/0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md)).
 
 ### Fase 6. Evaluaciones
 

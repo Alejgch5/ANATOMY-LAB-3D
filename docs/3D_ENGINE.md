@@ -372,15 +372,23 @@ aprobar un activo real.
 
 ## Cadena de producción de activos reales (pendiente de modelos con licencia)
 
-1. Registro de procedencia aprobado ([LICENSING](LICENSING.md)): sin él no se importa nada.
-2. Limpieza en Blender: escala en metros, posición anatómica con la convención de ejes y
-   nombres de nodo estables.
+Fuentes iniciales en evaluación: Z-Anatomy y BodyParts3D
+([ADR 0026](decisions/0026-fuentes-de-activos-3d-y-preparacion-con-blender.md)).
+
+1. Registro de procedencia aprobado ([LICENSING](LICENSING.md)), con las modificaciones y los
+   permisos de redistribución: sin él no se importa nada.
+2. Preparación en Blender (versión registrada): escala en metros, posición anatómica con la
+   convención de ejes, nombres de nodo estables y optimización inicial de la malla.
 3. Exportación a GLB por región y capa.
 4. Optimización con glTF Transform: `weld`, `dedup`, `prune`, LOD con `simplify`, Draco o Meshopt
    y texturas KTX2.
 5. Validación (glTF Validator e `inspect`) y comprobación de que cada nodo tiene estructura.
 6. Subida al almacenamiento con ruta versionada, registro de `AssetFile` (tamaño y SHA-256) y
-   mapeos verificados.
+   mapeos verificados, con la revisión académica del mapeo
+   ([ADR 0025](decisions/0025-proceso-de-revision-academica.md)).
+7. Medición en los perfiles de referencia
+   ([ADR 0027](decisions/0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md)): mínimo, a
+   30 FPS, y recomendado, a 60 FPS, sujetos a mediciones reproducibles.
 
 ## Accesibilidad
 

@@ -1,6 +1,6 @@
 {
   "name": "@anatomy-lab/asset-tools",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Herramientas de activos 3D de ANATOMY LAB 3D: modelo geométrico FICTICIO de desarrollo e inspección de archivos GLB.",
   "license": "UNLICENSED",

@@ -73,18 +73,23 @@ mínimo y lo nombra.
 
 ## Componentes
 
-| Componente         | Archivo                                                         | Notas de uso y accesibilidad                                                       |
-| ------------------ | --------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Botón              | `components/ui/buttonStyles.ts`, `Button.tsx`                   | Variantes `primary`, `secondary` y `ghost`; `buttonClasses()` también para enlaces |
-| Campo de texto     | `components/ui/TextField.tsx`                                   | Etiqueta asociada; ayuda y error enlazados con `aria-describedby`; `aria-invalid`  |
-| Aviso              | `components/ui/Alert.tsx`                                       | Tonos `error` (`role="alert"`), `info` y `success` (`role="status"`)               |
-| Indicador de carga | `components/ui/Spinner.tsx`                                     | `role="status"` con texto                                                          |
-| Estado del sistema | `features/system-status/StatusBadge.tsx`, `StatusIndicator.tsx` | Color y texto (nunca solo color)                                                   |
-| Tema e idioma      | `components/ThemeToggle.tsx`, `LanguageSwitcher.tsx`            | Etiquetas accesibles; el idioma actualiza `<html lang>`                            |
-| Estructura         | `layouts/MainLayout.tsx`                                        | Enlace «Saltar al contenido», cabecera adaptable y pie                             |
-| Tarjeta de acceso  | `features/authentication/AuthCard.tsx`                          | Contenedor de registro e inicio de sesión                                          |
-| Pestañas           | `features/viewer/ViewerTabs.tsx`                                | Patrón WAI-ARIA: flechas, Inicio y Fin; un solo panel montado a la vez             |
-| Controles de panel | `features/viewer/panels/controls.tsx`                           | Deslizadores y casillas con etiqueta visible; botones compactos                    |
+| Componente         | Archivo                                                         | Notas de uso y accesibilidad                                                                               |
+| ------------------ | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Botón              | `components/ui/buttonStyles.ts`, `Button.tsx`                   | Variantes `primary`, `secondary` y `ghost`; `buttonClasses()` también para enlaces                         |
+| Campo de texto     | `components/ui/TextField.tsx`                                   | Etiqueta asociada; ayuda y error enlazados con `aria-describedby`; `aria-invalid`                          |
+| Aviso              | `components/ui/Alert.tsx`                                       | Tonos `error` (`role="alert"`), `info` y `success` (`role="status"`)                                       |
+| Indicador de carga | `components/ui/Spinner.tsx`                                     | `role="status"` con texto                                                                                  |
+| Estado del sistema | `features/system-status/StatusBadge.tsx`, `StatusIndicator.tsx` | Color y texto (nunca solo color)                                                                           |
+| Tema e idioma      | `components/ThemeToggle.tsx`, `LanguageSwitcher.tsx`            | Etiquetas accesibles; el idioma actualiza `<html lang>`                                                    |
+| Estructura         | `layouts/MainLayout.tsx`                                        | Enlace «Saltar al contenido», cabecera adaptable y pie                                                     |
+| Tarjeta de acceso  | `features/authentication/AuthCard.tsx`                          | Contenedor de registro e inicio de sesión                                                                  |
+| Pestañas           | `features/viewer/ViewerTabs.tsx`                                | Patrón WAI-ARIA: flechas, Inicio y Fin; un solo panel montado a la vez                                     |
+| Controles de panel | `features/viewer/panels/controls.tsx`                           | Deslizadores y casillas con etiqueta visible; botones compactos                                            |
+| Buscador global    | `features/atlas/GlobalSearch.tsx`                               | Combobox WAI-ARIA 1.2: `aria-activedescendant`, flechas, Intro y Escape; anuncio del número de sugerencias |
+| Migas de pan       | `features/atlas/components/Breadcrumbs.tsx`                     | `nav` con etiqueta propia; la página actual lleva `aria-current="page"`                                    |
+| Ficha anatómica    | `features/atlas/card/CardSections.tsx`, `StructureCardView.tsx` | Una sección por atributo del tipo con su título; sin datos, «Sin datos publicados»                         |
+| Marca de ficticio  | `features/atlas/components/FictitiousBadge.tsx`                 | Texto «FICTICIO» siempre visible junto al contenido de prueba (nunca solo color)                           |
+| Barra rápida       | `features/viewer/QuickToolbar.tsx`                              | `role="toolbar"`; botones de icono con nombre accesible y `title`                                          |
 
 ## Accesibilidad
 
@@ -96,8 +101,11 @@ mínimo y lo nombra.
 - Visor 3D: lienzo enfocable con instrucciones, teclado completo, anuncios `aria-live` de la
   selección y de los cambios de calidad, y la lista de estructuras como alternativa al 3D
   ([3D_ENGINE](3D_ENGINE.md#accesibilidad)).
+- Atlas: nombres en otros idiomas marcados con `lang` (`en`, `la`), migas de pan y
+  encabezados jerárquicos en la ficha; el enlace «Ver en el modelo 3D» empieza por su texto
+  visible y nombra el modelo para los lectores de pantalla (WCAG 2.5.3).
 - Pendiente: auditoría automática (p. ej., axe en las pruebas E2E) y revisión con lector de
-  pantalla antes de la Fase 4 ([TESTING](TESTING.md)).
+  pantalla ([TESTING](TESTING.md)). Siguen sin hacer tras la Fase 4.
 
 ## Pantallas
 
@@ -109,7 +117,9 @@ Pantallas principales de la sección 15 del documento maestro:
 | Dashboard                                                                       | Versión inicial: datos de la cuenta y aviso de próximas fases               |
 | Estado del sistema                                                              | Hecha (ampliación de la Fase 1, sin contenido anatómico)                    |
 | Visor 3D con exploración por sistemas y regiones, capas, disección y relaciones | Hecho (Fase 3), con el modelo ficticio                                      |
-| Atlas conectado al contenido real, ficha anatómica completa                     | Fase 4                                                                      |
+| Atlas 3D conectado a la base de datos (pantalla 5)                              | Hecho (Fase 4): ficha compacta, recorridos y enlace profundo en el visor    |
+| Explorador por sistemas y por regiones (pantallas 6 y 7)                        | Hechos (Fase 4): `/atlas`, `/atlas/systems/:code`, `/atlas/regions/:code`   |
+| Ficha anatómica y relaciones anatómicas (pantallas 8 y 10)                      | Hechas (Fase 4): `/atlas/structures/:id`, con datos ficticios               |
 | Disección, biblioteca, neuroanatomía                                            | Fase 5 (neuroanatomía: **propuesta**)                                       |
 | Radiología, anatomía clínica, evaluaciones, Spotter, resultados                 | Fase 6 (radiología: **propuesta**)                                          |
 | Perfil, seguimiento                                                             | Fases 5-6                                                                   |
@@ -117,20 +127,22 @@ Pantallas principales de la sección 15 del documento maestro:
 | Suscripciones                                                                   | Fase 9                                                                      |
 | Configuración                                                                   | Tema e idioma ya disponibles en la cabecera; pantalla completa en la Fase 5 |
 
-## Distribución del visor (Fase 3)
+## Distribución del visor (Fases 3 y 4)
 
-Según la sección 15 del documento maestro, con lo implementado:
+Según la sección 15 del documento maestro, con lo implementado
+([ADR 0024](decisions/0024-distribucion-del-visor-ficha-barra-inferior-y-arbol.md)):
 
-| Zona del documento maestro | Implementación                                                                                                                                                                                                                                         |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Barra superior             | Cabecera de la aplicación; en el lienzo, tarjeta con el título, el aviso de contenido ficticio y el nivel de detalle                                                                                                                                   |
-| Panel izquierdo            | Pestañas: Estructuras (búsqueda, sistemas, regiones), Capas (con disección), Herramientas y Rendimiento                                                                                                                                                |
-| Zona central               | Lienzo a pantalla completa con gizmo de orientación, etiquetas y la licencia del modelo                                                                                                                                                                |
-| Panel derecho              | Selección: nombres en tres idiomas, tipo, capa, lateralidad, sistemas, regiones, descripción, acciones, relaciones y comparación. Origen, inserción, inervación, irrigación, bibliografía y aplicación clínica llegarán con la ficha completa (Fase 4) |
-| Panel inferior             | Vistas y herramientas rápidas dentro de la pestaña Herramientas                                                                                                                                                                                        |
+| Zona del documento maestro | Implementación                                                                                                                                                                                                     |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Barra superior             | Cabecera con logo, buscador global y navegación; en el lienzo, tarjeta con el título, la región actual (enlazada), el aviso de contenido ficticio y el nivel de detalle. El perfil llegará con su pantalla         |
+| Panel izquierdo            | Pestañas: Estructuras (búsqueda, sistemas, regiones y vista Lista o Árbol anatómico), Capas (con disección), Herramientas y Rendimiento                                                                            |
+| Zona central               | Lienzo con gizmo de orientación y etiquetas                                                                                                                                                                        |
+| Panel derecho              | Ficha de la selección: nombres en tres idiomas, datos generales, acciones (ocultar, aislar, recorrido, opacidad) y ficha compacta del tipo con función, aplicación clínica, relaciones y bibliografía; comparación |
+| Panel inferior             | Barra rápida (acercar, alejar, encuadrar, enfocar la selección y vistas) apilada con la licencia del modelo                                                                                                        |
 
-En móvil el lienzo ocupa la parte superior, la selección aparece debajo y las pestañas al
-final, con desplazamiento de la página.
+Por anchura: en móvil el lienzo ocupa la parte superior, la ficha aparece debajo y las
+pestañas al final; entre 1024 y 1279 px la ficha se superpone a la derecha del lienzo; desde
+1280 px hay tres columnas y la ficha solo ocupa espacio cuando hay selección.
 
 **Colores del visor.** El fondo es `#0b1220` en ambos temas. Ninguno de estos colores es la
 única pista: siempre van con texto.

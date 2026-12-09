@@ -11,8 +11,8 @@
 | 1    | Fundamentos      | Infraestructura local funcional                                  | **Completada** ([informe](reports/PHASE_1_REPORT.md)) |
 | 2    | Modelo anatómico | Base de conocimiento preparada para todos los sistemas           | **Completada** ([informe](reports/PHASE_2_REPORT.md)) |
 | 3    | Motor 3D         | Visor 3D funcional                                               | **Completada** ([informe](reports/PHASE_3_REPORT.md)) |
-| 4    | Integración      | Atlas 3D conectado a la base de datos (**primera demostración**) | Pendiente de autorización                             |
-| 5    | Aprendizaje      | Plataforma académica funcional                                   | Pendiente                                             |
+| 4    | Integración      | Atlas 3D conectado a la base de datos (**primera demostración**) | **Completada** ([informe](reports/PHASE_4_REPORT.md)) |
+| 5    | Aprendizaje      | Plataforma académica funcional                                   | Pendiente de autorización                             |
 | 6    | Evaluaciones     | Laboratorio de evaluación                                        | Pendiente                                             |
 | 7    | Aplicación móvil | Aplicación móvil funcional                                       | Pendiente                                             |
 | 8    | Universidades    | Plataforma universitaria                                         | Pendiente                                             |
@@ -90,6 +90,25 @@ API, selección anatómica, fichas, relaciones, buscador y navegación.
 
 No se considerará terminada si solo muestra un modelo 3D sin interacción anatómica real, ni
 si usa datos anatómicos no revisados presentados como válidos.
+
+**Completada** como demostración del software ([informe](reports/PHASE_4_REPORT.md)): atlas
+en `/atlas` (exploradores por sistemas y regiones, buscador global, ficha completa por tipo con
+relaciones y bibliografía), visor integrado (ficha compacta, recorridos, enlace profundo,
+árbol anatómico, barra rápida) y la prueba E2E `first-demo.spec.ts`, que recorre los 13 pasos
+con WebGL real. Los datos son la red **ficticia** de desarrollo, marcada como tal en todas las
+pantallas: no se presentan como anatomía validada.
+
+Criterios de aceptación:
+
+- interacción anatómica real (selección en 3D, ficha, relaciones, trayecto, capas) conectada a
+  la base de datos: **cumplido** y probado de principio a fin;
+- ningún dato no revisado presentado como válido: **cumplido** (todo es ficticio y está
+  marcado);
+- la correspondencia entre relaciones y secciones de la ficha es una **propuesta** pendiente
+  del revisor anatómico ([ADR 0022](decisions/0022-ficha-por-tipo-a-partir-de-relaciones-tipadas.md)).
+
+Para la demostración con contenido real siguen faltando, como en las fases anteriores, el
+revisor anatómico, la licencia de la terminología, fuentes aprobadas y modelos con licencia.
 
 ### Fase 5. Aprendizaje
 

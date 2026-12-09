@@ -2,7 +2,8 @@
 
 > Estado: **no se ha incorporado ningún modelo 3D, imagen, texto ni terminología de
 > terceros.** El único modelo 3D del proyecto es el modelo geométrico FICTICIO que genera
-> el propio proyecto (Fase 3). Las fuentes del documento maestro están en evaluación. Este documento no es
+> el propio proyecto (Fase 3, ampliado con un segundo músculo en la Fase 4). Las fuentes del
+> documento maestro están en evaluación. Este documento no es
 > asesoramiento jurídico: las conclusiones marcadas requieren revisión legal antes de
 > incorporar material o de lanzar planes de pago.
 
@@ -16,7 +17,8 @@ externas y con qué acuerdo.
 ## Dependencias de software
 
 Revisión del 8 de diciembre de 2026, al cierre de la Fase 3 (`pnpm licenses list` y
-metadatos de los paquetes de Python instalados en el contenedor del backend):
+metadatos de los paquetes de Python instalados en el contenedor del backend). La Fase 4 (9 de
+diciembre de 2026) no añadió dependencias: `pnpm licenses list --prod` da las mismas licencias.
 
 | Ámbito                                                                     | Licencias encontradas                                                                                                 | Observaciones                                                                                                                                                                                                                                                                                                                                                     |
 | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

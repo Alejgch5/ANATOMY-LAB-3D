@@ -107,10 +107,28 @@ que nada sin revisar llega a los estudiantes (ADR 0011 y ADR 0012).
 | `src/hooks`, `src/utils`, `src/styles` | Utilidades, validaciones, tokens de diseño                                                        |
 | `src/test`                             | Utilidades de prueba (simulación de la API, renderizado con rutas)                                |
 
-Funcionalidades actuales: `landing`, `authentication`, `dashboard`, `system-status` y
-`viewer` (visor 3D, Fase 3, cargado bajo demanda). Las demás previstas en el documento
-maestro (`anatomy`, `dissection`, `library`, `learning`, `assessments`, `clinical`,
+Funcionalidades actuales: `landing`, `authentication`, `dashboard`, `system-status`,
+`atlas` (Fase 4) y `viewer` (visor 3D, Fase 3, cargado bajo demanda). Las demás previstas en
+el documento maestro (`dissection`, `library`, `learning`, `assessments`, `clinical`,
 `radiology`) se crearán en su fase. La disección virtual forma parte del visor.
+
+`atlas` agrupa el acceso al contenido anatómico publicado que comparten el atlas y el visor:
+
+| Archivo o carpeta                         | Contenido                                                                                                                                           |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `atlas/api.ts`                            | Consultas de TanStack Query: catálogos, listados, sugerencias, ficha, relaciones, activos, reportes                                                 |
+| `atlas/card/sections.ts`                  | Ficha por tipo a partir de la ficha y las relaciones (módulo puro, [ADR 0022](decisions/0022-ficha-por-tipo-a-partir-de-relaciones-tipadas.md))     |
+| `atlas/card/*.tsx`                        | Presentación de la ficha: secciones, relaciones, bibliografía, reporte de errores                                                                   |
+| `atlas/*Page.tsx`, `GlobalSearch.tsx`     | Inicio, sistemas, regiones, ficha completa, resultados y buscador global ([ADR 0023](decisions/0023-atlas-rutas-buscador-y-enlace-con-el-visor.md)) |
+| `atlas/paths.ts`, `regions.ts`, `text.ts` | Rutas y enlaces profundos, árbol de regiones y textos localizados                                                                                   |
+
+El visor importa del atlas los datos y la ficha (no al revés), y el atlas no importa Three.js:
+sus páginas van en el paquete principal y el visor se sigue descargando solo al abrirlo.
+
+**Flujo de la ficha:** `GET /structures/{id}/` y `GET /structures/{id}/relations/` →
+`buildCardModel` (secciones del tipo, datos de cabecera, relaciones restantes y jerarquía) →
+`StructureCardView` (página `/atlas/structures/:id`) o `CompactCard` (panel derecho del
+visor, donde las estructuras del modelo se seleccionan en 3D).
 
 `vite-plugins/viewerAssets.ts` sirve los decodificadores del visor (Draco y Basis) desde el
 propio origen y, solo en desarrollo, los modelos de `dev-assets/`

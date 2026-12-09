@@ -1,12 +1,15 @@
 # Motor 3D anatómico
 
-> **Implementado en la Fase 3 (versión 0.3.0).** El visor funciona con WebGL real y cubre
-> las 20 funciones obligatorias de la sección 8.2. Hoy solo muestra un **modelo geométrico
-> FICTICIO** de prueba: no hay modelos anatómicos con licencia aprobada
+> **Implementado en la Fase 3 (versión 0.3.0) e integrado con el atlas en la Fase 4 (versión
+> 0.4.0).** El visor funciona con WebGL real y cubre las 20 funciones obligatorias de la
+> sección 8.2; desde la Fase 4 muestra la ficha de cada estructura, sus relaciones y su
+> recorrido, y se abre desde el atlas con una estructura seleccionada. Hoy solo muestra un
+> **modelo geométrico FICTICIO** de prueba: no hay modelos anatómicos con licencia aprobada
 > ([LICENSING](LICENSING.md)). Decisiones: ADR [0018](decisions/0018-nucleo-del-visor-independiente-de-react.md),
 > [0019](decisions/0019-convencion-de-ejes-y-orden-de-diseccion.md),
-> [0020](decisions/0020-modelo-ficticio-herramientas-de-activos-y-decodificadores.md) y
-> [0021](decisions/0021-pintado-bajo-demanda-calidad-adaptativa-y-metricas.md).
+> [0020](decisions/0020-modelo-ficticio-herramientas-de-activos-y-decodificadores.md),
+> [0021](decisions/0021-pintado-bajo-demanda-calidad-adaptativa-y-metricas.md) y
+> [0024](decisions/0024-distribucion-del-visor-ficha-barra-inferior-y-arbol.md).
 
 ## Requisitos y dónde se cumplen
 
@@ -163,7 +166,7 @@ mostrarlo. Ejemplo con el activo ficticio:
         "lod": "HIGH",
         "format": "GLB",
         "url": "/dev-assets/ficticio/brazo/v1/modelo-high.glb",
-        "size_bytes": 188764,
+        "size_bytes": 209200,
         "checksum_sha256": "<sha-256>",
         "compression": null
       },
@@ -171,7 +174,7 @@ mostrarlo. Ejemplo con el activo ficticio:
         "lod": "LOW",
         "format": "GLB",
         "url": "/dev-assets/ficticio/brazo/v1/modelo-low.glb",
-        "size_bytes": 19832,
+        "size_bytes": 21412,
         "checksum_sha256": "<sha-256>",
         "compression": "draco"
       }
@@ -187,12 +190,12 @@ mostrarlo. Ejemplo con el activo ficticio:
     {
       "node": "muscle_example_L",
       "structure_id": "<uuid>",
-      "structure_code": "AL-000005",
+      "structure_code": "AL-000039",
       "structure_version": 1,
       "name": {
-        "es": "[FICTICIO] Músculo de ejemplo",
-        "en": "[FICTITIOUS] Example muscle",
-        "la": ""
+        "es": "[FICTICIO] Músculo de ejemplo A",
+        "en": "[FICTITIOUS] Example muscle A",
+        "la": "[FICTICIO] Musculus exempli A"
       },
       "type": "MUSCLE",
       "layer": "MUSCLES",
@@ -243,12 +246,30 @@ que hay detrás, pero no se puede seleccionar (`unmappedNodes`).
   que se solaparían con otra más cercana a la cámara. Son `aria-hidden`: el panel de selección
   ofrece el nombre accesible.
 
-## Relaciones
+## Relaciones y ficha (Fase 4)
 
-El panel de selección carga `GET /api/v1/anatomy/structures/{id}/relations/`. Muestra todas
-las relaciones publicadas e indica las que no están en el modelo. Al activar «Resaltar las
-relaciones», `RelationshipRenderer` colorea las presentes según su categoría (funcional,
-estructural o topográfica) y traza una guía desde el centro de la estructura de origen.
+El panel derecho carga la ficha (`GET /api/v1/anatomy/structures/{id}/`) y las relaciones
+(`.../relations/`) de la estructura seleccionada y las organiza con el mismo módulo que la
+ficha completa del atlas ([ADR 0022](decisions/0022-ficha-por-tipo-a-partir-de-relaciones-tipadas.md)):
+las secciones del tipo que tienen datos (origen, inserción, inervación, trayecto, territorio
+motor...), función, aplicación clínica, el resto de relaciones por categoría y la bibliografía,
+con un enlace a la ficha completa.
+
+- Una estructura relacionada que está en el modelo se **selecciona en 3D** desde la ficha; las
+  que no están enlazan con su ficha del atlas e indican «no está en este modelo».
+- **Resaltar:** «Resaltar las relaciones en el modelo» colorea todas las relacionadas presentes
+  según su categoría (funcional, estructural o topográfica) y `RelationshipRenderer` traza una
+  guía desde la estructura de origen. Cada sección con estructuras del modelo tiene su propio
+  «Resaltar» (p. ej., solo el territorio motor de un nervio). Solo hay un resaltado activo.
+- **Recorrido:** en nervios, plexos y vasos, «Ver el recorrido en el modelo» aísla la estructura
+  con el resto translúcido (`isolate([id], 'ghost')`) y la encuadra; el texto del trayecto está
+  en la sección «Trayecto».
+- **Enlace profundo:** `/viewer/:assetId?estructura=<uuid>` selecciona y encuadra la estructura
+  en cuanto el modelo tiene sus nodos; si no está en ese modelo, se avisa
+  ([ADR 0023](decisions/0023-atlas-rutas-buscador-y-enlace-con-el-visor.md)).
+- **Región actual:** la tarjeta del lienzo muestra la región del activo y enlaza con su página.
+- **Árbol anatómico:** la pestaña «Estructuras» ofrece la vista Lista o Árbol (regiones del
+  catálogo con las estructuras del modelo según su región principal).
 
 ## Cámara y teclado
 
@@ -263,6 +284,9 @@ tamaño. Teclado en el lienzo (enfocable, `role="application"` con instrucciones
 | `F`             | Encuadrar la selección                  |
 | `Esc`           | Quitar la selección                     |
 | Doble clic      | Encuadrar la estructura pulsada (ratón) |
+
+La barra rápida del lienzo (panel inferior) acerca y aleja con `viewer.zoom(1 | -1)` (el mismo
+paso que `+` y `−`), encuadra todo o la selección y cambia de vista anatómica.
 
 Con `prefers-reduced-motion` (o si el usuario lo desactiva) no hay transiciones de cámara.
 
@@ -316,17 +340,21 @@ Con `prefers-reduced-motion` (o si el usuario lo desactiva) no hay transiciones 
 ## Modelo geométrico ficticio
 
 `tools/asset-pipeline` genera con Three.js y glTF Transform dos «miembros» simétricos de
-primitivas: piel, fascia, músculo, dos huesos, articulación, nervio, arteria y vena por lado, más
+primitivas: piel, fascia, dos músculos (el B, posterior y más fino, se añadió en la Fase 4 para
+que el nervio inerve más de uno), dos huesos, articulación, nervio, arteria y vena por lado, más
 un anillo sin mapear que hace de contexto. **No representa anatomía real.**
 
 | Nivel | Tamaño   | Triángulos | Compresión |
 | ----- | -------- | ---------- | ---------- |
-| HIGH  | 184 KiB  | 19 360     | Ninguna    |
-| LOW   | 19,4 KiB | 3306       | Draco      |
+| HIGH  | 204 KiB  | 22 432     | Ninguna    |
+| LOW   | 20,9 KiB | 3690       | Draco      |
 
 El generador es determinista: regenerar produce exactamente los mismos bytes, y una prueba lo
 comprueba. Escribe los GLB en `apps/web/dev-assets/` y sus metadatos (tamaño, SHA-256 y nodos
-mapeados) en `seed_fictitious_content`, que crea el activo, sus dos archivos y los 18 mapeos.
+mapeados) en `seed_fictitious_content`, que crea el activo, sus dos archivos y los 20 mapeos.
+Los archivos conservan la ruta `ficticio/brazo/v1/`: son datos de desarrollo, se sirven con
+`Cache-Control: no-cache` y, tras regenerarlos, hay que volver a crear los datos con
+`seed_fictitious_content --reset` para que las sumas SHA-256 coincidan.
 
 ```bash
 pnpm --filter @anatomy-lab/asset-tools generate:fictitious
@@ -354,8 +382,11 @@ aprobar un activo real.
 
 ## Accesibilidad
 
-- Alternativa sin 3D: la lista de estructuras (búsqueda y filtros) permite seleccionar y
-  consultar todo con teclado y lector de pantalla.
+- Alternativa sin 3D: la lista y el árbol de estructuras (búsqueda y filtros) permiten
+  seleccionar y consultar todo con teclado y lector de pantalla, y la ficha completa del atlas
+  ofrece la misma información sin WebGL.
+- Barra rápida con `role="toolbar"` y botones con nombre accesible; árbol con botones
+  desplegables (`aria-expanded`).
 - Lienzo enfocable con instrucciones (`aria-describedby`), teclado completo y foco visible.
 - Anuncios `aria-live` de la selección, la comparación y los cambios automáticos de calidad.
 - Pestañas con el patrón WAI-ARIA (flechas, Inicio y Fin).
@@ -375,21 +406,24 @@ aprobar un activo real.
 
 ## Pruebas
 
-| Nivel       | Herramienta                        | Qué se prueba                                                                                                                          |
-| ----------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Unitario    | Vitest (Node)                      | Los 18 componentes y la fachada sobre objetos reales de Three.js, sin WebGL (93 pruebas, 99 % de sentencias)                           |
-| Componente  | Vitest + Testing Library (jsdom)   | Página del visor con el núcleo real y un lienzo simulado: paneles, selección, capas, cortes, calidad, exportación, teclado y errores   |
-| Activos     | Vitest (Node)                      | Modelo ficticio: nodos, convención de ejes, Draco, GLB versionados y metadatos coincidentes, regeneración idéntica                     |
-| E2E         | Playwright con WebGL (SwiftShader) | Carga progresiva con Draco, clic en el modelo, disección, relaciones, plano, etiquetas, búsqueda y métricas; calidad baja solo con LOW |
-| Rendimiento | Protocolo en dispositivos reales   | [MEASUREMENT_PROTOCOL](performance/MEASUREMENT_PROTOCOL.md)                                                                            |
+| Nivel       | Herramienta                        | Qué se prueba                                                                                                                                                                                                                    |
+| ----------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unitario    | Vitest (Node)                      | Los 18 componentes y la fachada sobre objetos reales de Three.js, sin WebGL (93 pruebas, 99 % de sentencias)                                                                                                                     |
+| Componente  | Vitest + Testing Library (jsdom)   | Página del visor con el núcleo real y un lienzo simulado: paneles, selección, ficha compacta, enlace profundo, recorrido, árbol, barra rápida, capas, cortes, calidad, exportación, teclado y errores                            |
+| Activos     | Vitest (Node)                      | Modelo ficticio: nodos, convención de ejes, Draco, GLB versionados y metadatos coincidentes, regeneración idéntica                                                                                                               |
+| E2E         | Playwright con WebGL (SwiftShader) | Carga progresiva con Draco, clic en el modelo, disección, relaciones, plano, etiquetas, búsqueda y métricas; calidad baja solo con LOW; primera demostración (13 pasos de la sección 25) y del atlas al visor con `?estructura=` |
+| Rendimiento | Protocolo en dispositivos reales   | [MEASUREMENT_PROTOCOL](performance/MEASUREMENT_PROTOCOL.md)                                                                                                                                                                      |
 
 ## Limitaciones conocidas
 
 - **Cortes huecos:** los planos no dibujan tapas en la sección, así que se ve el interior.
 - **Etiquetas sin oclusión:** las de estructuras internas se muestran aunque las tape otra.
-- **Panel de selección sobre el lienzo (escritorio):** puede tapar parte del modelo porque el
-  encuadre no lo descuenta. Se puede desplazar la cámara o quitar la selección. Se revisará con
-  la ficha completa (Fase 4).
+- **Ficha sobre el lienzo entre 1024 y 1279 px:** en esa anchura la ficha se superpone y
+  puede tapar parte del modelo (desde 1280 px ocupa su propia columna). Se puede desplazar la
+  cámara o quitar la selección.
+- **El lienzo cambia de ancho al abrir la ficha (desde 1280 px):** la cámara conserva su
+  distancia, así que el modelo se ve más estrecho hasta que se vuelve a encuadrar.
+- **El enlace profundo es de ida:** seleccionar otra estructura no cambia la dirección.
 - **KTX2 sin probar con un modelo real:** está configurado, pero el modelo ficticio no tiene
   texturas.
 - **Aviso de dependencia:** React Three Fiber 9.8 usa `THREE.Clock`, que Three.js r187 marca como

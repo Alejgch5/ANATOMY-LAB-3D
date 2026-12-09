@@ -161,14 +161,30 @@ Crea un administrador (pide correo, nombre, apellidos y contraseña; recibe el r
 docker compose exec backend python manage.py createsuperuser
 ```
 
-Para trabajar con contenido de ejemplo, crea la red **ficticia** de desarrollo: 10
-estructuras, 9 relaciones y un activo 3D con el modelo geométrico ficticio en dos niveles de
-detalle y 18 nodos mapeados. El comando también crea tres cuentas de prueba —dos editores y
-un administrador del sistema— y muestra sus contraseñas:
+Para trabajar con contenido de ejemplo, crea la red **ficticia** de desarrollo: 12
+estructuras con sus fichas por tipo (trayecto del nervio, acción de los músculos, detalles de
+la articulación, accidentes...), 20 relaciones y un activo 3D con el modelo geométrico ficticio
+en dos niveles de detalle y 20 nodos mapeados. El comando también crea tres cuentas de prueba
+—dos editores y un administrador del sistema— y muestra sus contraseñas:
 
 ```powershell
 docker compose exec backend python manage.py seed_fictitious_content
 ```
+
+**Si ya tenías los datos ficticios de la Fase 3**, recréalos: la Fase 4 añadió estructuras y
+relaciones, y regeneró el modelo (cambian sus sumas SHA-256, así que el visor rechazaría el
+archivo nuevo con los datos antiguos):
+
+```powershell
+docker compose exec backend python manage.py seed_fictitious_content --reset
+```
+
+### Atlas
+
+Abre <http://localhost:5173/atlas>: buscador, exploración por sistemas y regiones, fichas
+completas en `/atlas/structures/<id>` y, desde cada ficha, «Ver en el modelo 3D», que abre el
+visor con la estructura seleccionada (`?estructura=<id>`). El buscador de la cabecera está en
+todas las páginas.
 
 ### Visor 3D
 

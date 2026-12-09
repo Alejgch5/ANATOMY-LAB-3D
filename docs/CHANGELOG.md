@@ -2,11 +2,66 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 [versionado semántico](https://semver.org/lang/es/). La versión del contrato de la API
-(hoy `1.2.0`) se versiona por separado ([API_SPECIFICATION](API_SPECIFICATION.md)).
+(hoy `1.3.0`) se versiona por separado ([API_SPECIFICATION](API_SPECIFICATION.md)).
 
 ## [Sin publicar]
 
-Nada todavía. La Fase 4 empezará cuando se autorice.
+Nada todavía. La Fase 5 empezará cuando se autorice.
+
+## [0.4.0] - 2026-12-09
+
+Fase 4 (Integración): atlas 3D conectado a la base de datos y **primera demostración
+funcional** (sección 25). Contrato de la API 1.3.0, compatible. **Todo el contenido sigue siendo
+FICTICIO** y está marcado como tal: no es anatomía validada.
+
+### Añadido
+
+- Atlas público en `/atlas` (ADR 0023):
+  - inicio con buscador, exploración por sistemas (sin enlace a los que no tienen contenido) y
+    árbol de regiones con su recuento;
+  - páginas de sistema y de región (migas de pan, subregiones, modelos 3D de la región y sus
+    estructuras, con filtro por tipo y «Cargar más»);
+  - ficha anatómica completa en `/atlas/structures/:id` con los atributos de la sección 7.4 por
+    tipo, función, aplicación clínica, relaciones por categoría, jerarquía, terminología,
+    identificadores, bibliografía con enlaces verificables, «Ver en el modelo 3D» y reporte de
+    errores para usuarios con sesión;
+  - resultados de búsqueda en `/atlas/search?q=`.
+- Ficha por tipo construida a partir de las relaciones tipadas (`buildCardModel`, ADR 0022),
+  compartida por el atlas y el visor; la correspondencia es una propuesta pendiente del revisor.
+- Buscador global en la cabecera: combobox accesible con sugerencias, teclado y página de
+  resultados.
+- Visor (ADR 0024):
+  - ficha compacta en el panel derecho, en su propia columna desde 1280 px;
+  - estructuras relacionadas seleccionables en 3D y «Resaltar» por sección;
+  - «Ver el recorrido en el modelo» para nervios y vasos;
+  - enlace profundo `?estructura=<id>`;
+  - región actual enlazada, vista de árbol anatómico y barra rápida inferior (acercar, alejar,
+    encuadrar y vistas).
+- `viewer-core`: comando `zoom(1 | -1)`.
+- API: `total_structure_count` en las regiones (con subregiones, sin repetir).
+- Búsqueda de estructuras: tolerancia a erratas en palabras de 4 letras o más y orden por
+  relevancia cuando no se pide otro orden (índice de trigramas existente).
+- Datos ficticios: segundo músculo (también en el modelo 3D), plexo fuera del modelo, trayectos
+  de nervio y vasos, raíces y tipo de fibras, detalles de la articulación con sus superficies,
+  caras, bordes y accidentes de los huesos, nombres en latín, sinónimos, función y aplicación
+  clínica, y relaciones de inervación sensitiva, ramas y vecindad (12 estructuras, 20
+  relaciones, 20 nodos).
+- Pruebas: E2E `first-demo.spec.ts` con los 13 pasos de la sección 25 y del buscador al visor;
+  pruebas unitarias de la ficha por tipo, del árbol de regiones y del modelo, de las páginas del
+  atlas y del buscador.
+- ADR 0022, 0023 y 0024 e [informe de la Fase 4](reports/PHASE_4_REPORT.md).
+
+### Cambiado
+
+- `GET /api/v1/anatomy/assets/?region=` incluye las subregiones, como ya hacía el listado de
+  estructuras.
+- El músculo ficticio pasa a llamarse «Músculo de ejemplo A». El modelo ficticio se ha
+  regenerado: hay que volver a crear los datos con `seed_fictitious_content --reset`.
+- La ficha de la selección deja de tapar el modelo desde 1280 px; la licencia y la barra rápida
+  se apilan para no solaparse.
+- Los datos del atlas (catálogos, fichas y relaciones) se consultan desde `features/atlas/api.ts`,
+  compartido con el visor.
+- Portada y panel enlazan el atlas; versión 0.4.0.
 
 ## [0.3.0] - 2026-12-08
 

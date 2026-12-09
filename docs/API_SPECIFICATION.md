@@ -1,8 +1,9 @@
 # Especificación de la API
 
-> API REST de ANATOMY LAB 3D, versión del contrato **1.2.0** (1.0.0 en la Fase 1; la Fase 2
-> añade el módulo anatómico y la Fase 3 el nombre de la estructura en cada nodo del
-> manifiesto, sin cambios incompatibles). La fuente de verdad es el
+> API REST de ANATOMY LAB 3D, versión del contrato **1.3.0** (1.0.0 en la Fase 1; la Fase 2
+> añade el módulo anatómico, la Fase 3 el nombre de la estructura en cada nodo del
+> manifiesto y la Fase 4 el recuento de regiones con sus subregiones y el filtro de activos
+> por región con subregiones, sin cambios incompatibles). La fuente de verdad es el
 > esquema OpenAPI que genera el backend: `packages/api-client/openapi/schema.yaml`. Este
 > documento explica las convenciones y resume los endpoints. Los ejemplos son respuestas
 > reales del entorno de desarrollo con datos ficticios.
@@ -158,49 +159,50 @@ datos de desarrollo llevan `"is_fictitious": true`.
 | Método y ruta                                    | Contenido                                                                                                              | Paginado |
 | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- | -------- |
 | `GET /api/v1/anatomy/systems/`                   | Sistemas con `structure_count` (estructuras publicadas)                                                                | No       |
-| `GET /api/v1/anatomy/regions/`                   | Regiones con `parent` y `structure_count`                                                                              | No       |
+| `GET /api/v1/anatomy/regions/`                   | Regiones con `parent`, `structure_count` y, desde 1.3.0, `total_structure_count` (con sus subregiones, sin repetir)    | No       |
 | `GET /api/v1/anatomy/disciplines/`               | Disciplinas                                                                                                            | No       |
 | `GET /api/v1/anatomy/relationship-types/`        | Tipos de relación con inverso, categoría y `allowed_modalities`                                                        | No       |
 | `GET /api/v1/anatomy/structures/`                | Listado de estructuras publicadas                                                                                      | Sí       |
 | `GET /api/v1/anatomy/structures/{id}/`           | Ficha completa (nombres, textos, detalle, accidentes, variantes, citas, padres e hijos)                                | —        |
 | `GET /api/v1/anatomy/structures/{id}/relations/` | Relaciones vistas desde la estructura                                                                                  | Sí       |
 | `GET /api/v1/anatomy/structures/{id}/assets/`    | Activos 3D aprobados con sus nodos verificados y su lateralidad                                                        | No       |
-| `GET /api/v1/anatomy/assets/`                    | Activos 3D aprobados (`?region=`, `?layer=`)                                                                           | Sí       |
+| `GET /api/v1/anatomy/assets/`                    | Activos 3D aprobados (`?region=`, que desde 1.3.0 incluye las subregiones, y `?layer=`)                                | Sí       |
 | `GET /api/v1/anatomy/assets/{id}/manifest/`      | Manifiesto del visor ([3D_ENGINE](3D_ENGINE.md#manifiestos)). Desde 1.2.0, cada nodo incluye `name` (`es`, `en`, `la`) | —        |
 | `GET /api/v1/anatomy/variants/`                  | Variantes publicadas (`?structure=`) con sus citas                                                                     | Sí       |
 | `POST /api/v1/anatomy/reports/`                  | Reporte de un error (requiere sesión; 20 por hora)                                                                     | —        |
 
 ### Filtros del listado de estructuras
 
-| Parámetro  | Efecto                                                                                                                          |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `search`   | Texto en cualquier nombre o sinónimo, en los tres idiomas; no distingue tildes ni mayúsculas; todas las palabras deben aparecer |
-| `type`     | Tipo de estructura; admite varios (`?type=NERVE&type=MUSCLE`)                                                                   |
-| `layer`    | Capa 3D                                                                                                                         |
-| `system`   | Código de sistema                                                                                                               |
-| `region`   | Código de región, **incluidas sus subregiones**                                                                                 |
-| `parent`   | Hijos directos (UUID) en la jerarquía publicada                                                                                 |
-| `code`     | Código exacto (`AL-000005`)                                                                                                     |
-| `ordering` | `name_es` (por defecto), `name_en` o `code` (con `-` delante para invertir)                                                     |
+| Parámetro  | Efecto                                                                                                                                                                                                                                                                    |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `search`   | Texto en cualquier nombre o sinónimo, en los tres idiomas; no distingue tildes ni mayúsculas; todas las palabras deben aparecer. Desde la Fase 4 tolera erratas en palabras de 4 letras o más y, sin `ordering`, ordena por relevancia ([DATABASE](DATABASE.md#búsqueda)) |
+| `type`     | Tipo de estructura; admite varios (`?type=NERVE&type=MUSCLE`)                                                                                                                                                                                                             |
+| `layer`    | Capa 3D                                                                                                                                                                                                                                                                   |
+| `system`   | Código de sistema                                                                                                                                                                                                                                                         |
+| `region`   | Código de región, **incluidas sus subregiones**                                                                                                                                                                                                                           |
+| `parent`   | Hijos directos (UUID) en la jerarquía publicada                                                                                                                                                                                                                           |
+| `code`     | Código exacto (`AL-000005`)                                                                                                                                                                                                                                               |
+| `ordering` | `name_es` (por defecto; con `search`, el orden por defecto es la relevancia), `name_en` o `code` (con `-` delante para invertir)                                                                                                                                          |
 
-Ejemplo (`GET /api/v1/anatomy/structures/?search=musculo`, datos ficticios):
+Ejemplo (`GET /api/v1/anatomy/structures/?search=musculo`, datos ficticios; se muestra el
+primero de los dos resultados):
 
 ```json
 {
-  "count": 1,
+  "count": 2,
   "next": null,
   "previous": null,
   "results": [
     {
       "id": "…",
-      "code": "AL-000005",
+      "code": "AL-000039",
       "type": "MUSCLE",
       "layer": "MUSCLES",
       "precision_level": 1,
       "name": {
-        "es": "[FICTICIO] Músculo de ejemplo",
-        "en": "[FICTITIOUS] Example muscle",
-        "la": ""
+        "es": "[FICTICIO] Músculo de ejemplo A",
+        "en": "[FICTITIOUS] Example muscle A",
+        "la": "[FICTICIO] Musculus exempli A"
       },
       "systems": ["muscular"],
       "regions": ["arm"],
@@ -210,6 +212,29 @@ Ejemplo (`GET /api/v1/anatomy/structures/?search=musculo`, datos ficticios):
   ]
 }
 ```
+
+### Regiones con sus subregiones (1.3.0)
+
+`structure_count` cuenta las estructuras publicadas cuya región es exactamente esa;
+`total_structure_count` cuenta también las de todas sus subregiones, y una estructura que
+está en varias subregiones cuenta una sola vez (consulta recursiva sobre el catálogo). El
+atlas lo usa para no presentar como vacía una región que solo tiene contenido en sus
+subregiones. Ejemplo con los datos ficticios:
+
+```json
+{
+  "code": "upper-limb",
+  "name": { "es": "Miembro superior", "en": "Upper limb", "la": "" },
+  "description": { "es": "", "en": "" },
+  "display_order": 11,
+  "structure_count": 1,
+  "parent": null,
+  "total_structure_count": 12
+}
+```
+
+Del mismo modo, `GET /api/v1/anatomy/assets/?region=upper-limb` devuelve los modelos del
+miembro superior y de todas sus subregiones (el brazo, el antebrazo...).
 
 ### Relaciones
 

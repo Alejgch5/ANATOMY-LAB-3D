@@ -4,12 +4,13 @@ Plataforma universitaria integral para estudiar anatomía humana con modelos
 tridimensionales interactivos y académicamente fundamentados. Web, Android e iOS.
 _Explora. Comprende. Relaciona. Aprende._
 
-> **Estado: Fase 3 (Motor 3D) completada.** Ya están la infraestructura local, la
-> autenticación, la base de conocimiento anatómico con flujo editorial y API pública, y el
-> **visor 3D** con las 20 funciones del documento maestro (capas, disección, planos,
-> etiquetas, relaciones, comparación...). **Todavía no hay contenido anatómico real:** el
-> visor muestra un modelo geométrico FICTICIO de prueba. Ver la
-> [hoja de ruta](docs/ROADMAP.md) y el [informe de la Fase 3](docs/reports/PHASE_3_REPORT.md).
+> **Estado: Fase 4 (Integración) completada: primera demostración funcional.** Ya están la
+> infraestructura local, la autenticación, la base de conocimiento anatómico con flujo
+> editorial y API pública, el **visor 3D** con las 20 funciones del documento maestro y el
+> **atlas** conectado a la base de datos (exploradores por sistemas y regiones, buscador,
+> fichas por tipo con relaciones y bibliografía, y enlace con el visor). **Todavía no hay
+> contenido anatómico real:** todo lo publicado es FICTICIO y está marcado como tal. Ver la
+> [hoja de ruta](docs/ROADMAP.md) y el [informe de la Fase 4](docs/reports/PHASE_4_REPORT.md).
 
 ## Inicio rápido
 
@@ -26,7 +27,8 @@ docker compose up --build -d --wait
 Abre <http://localhost:5173>. La API está en <http://localhost:8000/api/v1/>, su
 documentación interactiva en <http://localhost:8000/api/v1/docs/> y la administración
 editorial en <http://localhost:8000/admin/>. Con los datos ficticios creados (comando
-siguiente), el visor 3D está en <http://localhost:5173/viewer>.
+siguiente), el atlas está en <http://localhost:5173/atlas> y el visor 3D en
+<http://localhost:5173/viewer>.
 
 ```bash
 docker compose exec backend python manage.py createsuperuser   # administrador
@@ -70,7 +72,7 @@ docs                 Documentación del proyecto
 | [ARCHITECTURE](docs/ARCHITECTURE.md)              | Componentes, flujos y estructura del monorepositorio |
 | [DATABASE](docs/DATABASE.md)                      | Esquema y convenciones                               |
 | [ANATOMY_DATA_MODEL](docs/ANATOMY_DATA_MODEL.md)  | Modelo de conocimiento anatómico (borrador, Fase 2)  |
-| [3D_ENGINE](docs/3D_ENGINE.md)                    | Motor 3D y visor (Fase 3)                            |
+| [3D_ENGINE](docs/3D_ENGINE.md)                    | Motor 3D y visor (Fases 3 y 4)                       |
 | [API_SPECIFICATION](docs/API_SPECIFICATION.md)    | Convenciones y endpoints de la API                   |
 | [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md)            | Tokens, componentes y accesibilidad                  |
 | [LICENSING](docs/LICENSING.md)                    | Licencias y registro de procedencia                  |

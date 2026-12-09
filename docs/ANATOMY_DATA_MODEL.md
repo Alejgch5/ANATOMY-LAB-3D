@@ -210,10 +210,21 @@ los gestionan en la administración y queda registrado quién los resuelve y cu�
 
 - Los datos de desarrollo y pruebas llevan `is_fictitious` y el prefijo
   `[FICTICIO]`/`[FICTITIOUS]`, y usan fuentes de `example.com`.
-- `python manage.py seed_fictitious_content` crea una red ficticia publicada (7 estructuras,
-  6 relaciones y un activo con 4 nodos). Solo funciona donde `ANATOMY_ALLOW_FICTITIOUS_CONTENT`
-  está activado; producción lo prohíbe siempre.
+- `python manage.py seed_fictitious_content` crea una red ficticia publicada: 12 estructuras
+  con detalles por tipo (trayectos, acción, articulación con sus superficies, accidentes), 20
+  relaciones (inervación motora y sensitiva, irrigación, drenaje, origen e inserción con su
+  accidente, ramas, vecindad...) y un activo con 20 nodos (desde la Fase 4). Solo funciona
+  donde `ANATOMY_ALLOW_FICTITIOUS_CONTENT` está activado; producción lo prohíbe siempre.
 - Las pruebas validan la estructura y las reglas de los datos, no su veracidad anatómica.
+
+## De los datos a la ficha (Fase 4)
+
+La web presenta cada estructura con los atributos de su tipo (sección 7.4) a partir de la ficha
+publicada y de sus relaciones: lo que conecta dos estructuras sale de las relaciones (origen,
+inserción, inervación, territorios...) y el resto de los detalles por tipo. La correspondencia
+completa y las secciones propuestas están en el
+[ADR 0022](decisions/0022-ficha-por-tipo-a-partir-de-relaciones-tipadas.md), pendiente, como
+las reglas de este documento, del revisor anatómico.
 
 ## Cuestiones abiertas (revisor anatómico)
 
@@ -223,3 +234,4 @@ los gestionan en la administración y queda registrado quién los resuelve y cu�
 4. Reglas de dominio de las relaciones.
 5. Formato definitivo del código único (hoy `AL-` y seis cifras).
 6. Licencia de la terminología en español (y, con ella, los nombres latinos).
+7. Correspondencia entre relaciones y secciones de la ficha por tipo (ADR 0022).

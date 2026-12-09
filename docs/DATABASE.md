@@ -168,8 +168,18 @@ Implementada en la Fase 2 sobre `published_structures.search_text`:
 - búsqueda por subcadena con un índice GIN de trigramas (`pg_trgm`);
 - cada palabra buscada debe aparecer.
 
-La Fase 4 («Buscador») añadirá ordenación por relevancia y tolerancia a erratas sobre la
-misma base. Solo se introducirá un motor externo si las mediciones lo justifican.
+La Fase 4 («Buscador») añadió sobre la misma base:
+
+- **tolerancia a erratas:** una palabra de 4 letras o más coincide también con palabras
+  parecidas (`search_text %> término`, similitud de trigramas por palabra de al menos
+  `pg_trgm.word_similarity_threshold`, 0,6 por defecto), de modo que «nervo» encuentra
+  «nervio». Las palabras más cortas solo coinciden como texto exacto;
+- **orden por relevancia** cuando no se pide otro orden: primero la mayor similitud por
+  palabra entre la consulta y los nombres (`word_similarity`) y, a igualdad, la mayor
+  similitud con el conjunto (`similarity`), que adelanta los nombres más específicos.
+
+Ambos parámetros son iniciales y no se han medido con contenido real. Solo se introducirá un
+motor externo si las mediciones lo justifican.
 
 ## Operación
 

@@ -48,12 +48,13 @@ producción. Detalle en [ARCHITECTURE](ARCHITECTURE.md).
 
 ## Estado actual
 
-| Fase | Nombre                   | Estado                                                                 |
-| ---- | ------------------------ | ---------------------------------------------------------------------- |
-| 1    | Fundamentos              | **Completada** (pendiente de verificación en Windows 11 por el equipo) |
-| 2    | Modelo anatómico         | **Completada** ([informe](reports/PHASE_2_REPORT.md))                  |
-| 3    | Motor 3D                 | **Completada** ([informe](reports/PHASE_3_REPORT.md))                  |
-| 4-10 | Integración → Producción | No iniciadas; requieren autorización                                   |
+| Fase | Nombre                   | Estado                                                                                                    |
+| ---- | ------------------------ | --------------------------------------------------------------------------------------------------------- |
+| 1    | Fundamentos              | **Completada** (pendiente de verificación en Windows 11 por el equipo)                                    |
+| 2    | Modelo anatómico         | **Completada** ([informe](reports/PHASE_2_REPORT.md))                                                     |
+| 3    | Motor 3D                 | **Completada** ([informe](reports/PHASE_3_REPORT.md))                                                     |
+| 4    | Integración              | **Completada** ([informe](reports/PHASE_4_REPORT.md)): primera demostración funcional con datos ficticios |
+| 5-10 | Aprendizaje → Producción | No iniciadas; requieren autorización                                                                      |
 
 Lo que existe hoy:
 
@@ -73,7 +74,12 @@ Lo que existe hoy:
   relaciones, búsqueda, comparación y exploración por sistemas y regiones. El núcleo
   (`packages/viewer-core`) no depende de React. Carga progresiva con LOD y Draco, perfiles
   gráficos, calidad adaptativa y métricas exportables ([3D_ENGINE](3D_ENGINE.md)).
-- Contrato OpenAPI 1.2.0 con cliente tipado, auditoría, pruebas (unitarias, integración, E2E
+- **Atlas** público (`/atlas`) conectado a la base de datos: exploración por sistemas y por
+  regiones, buscador global, ficha anatómica completa con los atributos de cada tipo, relaciones,
+  bibliografía y reporte de errores, y enlace con el visor, que muestra la ficha de la selección,
+  sus relaciones y el recorrido de nervios y vasos. Cumple la **primera demostración funcional**
+  de la sección 25 con datos ficticios (prueba E2E de los 13 pasos).
+- Contrato OpenAPI 1.3.0 con cliente tipado, auditoría, pruebas (unitarias, integración, E2E
   con WebGL y concurrencia), integración continua y documentación.
 
 **No existe todavía contenido anatómico real ni modelos 3D anatómicos.** Solo están los

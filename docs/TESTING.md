@@ -18,32 +18,32 @@
 
 | Suite             | Herramientas                              | Pruebas | Cobertura                         | Umbral en la CI                                      |
 | ----------------- | ----------------------------------------- | ------- | --------------------------------- | ---------------------------------------------------- |
-| Backend           | pytest, pytest-django, pytest-cov         | 148     | 97,57 %                           | 90 %                                                 |
-| Web               | Vitest, React Testing Library, jsdom      | 135     | 97,55 % sentencias, 90,61 % ramas | 90 % sentencias, 85 % ramas, 90 % funciones y líneas |
-| Núcleo del visor  | Vitest (Node, sin WebGL)                  | 93      | 99,63 % sentencias, 93,76 % ramas | 90 % sentencias, 85 % ramas, 90 % funciones y líneas |
+| Backend           | pytest, pytest-django, pytest-cov         | 153     | 97,66 %                           | 90 %                                                 |
+| Web               | Vitest, React Testing Library, jsdom      | 177     | 97,42 % sentencias, 87,65 % ramas | 90 % sentencias, 85 % ramas, 90 % funciones y líneas |
+| Núcleo del visor  | Vitest (Node, sin WebGL)                  | 93      | 99,63 % sentencias, 93,66 % ramas | 90 % sentencias, 85 % ramas, 90 % funciones y líneas |
 | Herramientas 3D   | Vitest (Node)                             | 7       | —                                 | —                                                    |
 | Cliente de la API | Vitest                                    | 3       | —                                 | —                                                    |
-| Extremo a extremo | Playwright (Chromium, WebGL por software) | 7       | —                                 | —                                                    |
+| Extremo a extremo | Playwright (Chromium, WebGL por software) | 9       | —                                 | —                                                    |
 
 ### Backend (`apps/backend/tests`)
 
-| Archivo                                              | Qué cubre                                                                                                                                                                                                                                                                        |
-| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `accounts/test_models.py`                            | Catálogo de roles sembrado, normalización y unicidad del correo, asignación de roles, superusuario                                                                                                                                                                               |
-| `accounts/test_auth_api.py`                          | Registro, inicio y cierre de sesión, renovación con rotación y lista negra, cookies, CSRF, límites, idioma, cuentas desactivadas o borradas, hash                                                                                                                                |
-| `accounts/test_permissions.py`                       | Permisos por rol y obligación de declarar los endpoints públicos                                                                                                                                                                                                                 |
-| `accounts/test_token_security.py`                    | Reutilización de refresh tokens (fuera y dentro del margen, tokens falsificados), purga de caducados, tarea programada y **concurrencia real** de dos rotaciones simultáneas                                                                                                     |
-| `anatomy/test_models.py`                             | Catálogos del documento maestro, tipos de relación, regiones sin ciclos, nombres únicos, jerarquía sin ciclos, restricciones de relaciones (autorrelación, calificadores, simétricas, duplicados, reglas de dominio, accidentes), detalles por tipo, citas, prevalencia, fuentes |
-| `anatomy/test_editorial_workflow.py`                 | Estados, permisos, cuatro ojos, notas obligatorias, versiones, proyección publicada, revisiones que no se filtran, retirada y reactivación, bloqueo de datos ficticios, fuentes verificables y reales                                                                            |
-| `anatomy/test_public_api.py`                         | Catálogos con recuentos, listado solo publicado, filtros, búsqueda sin tildes, ficha, relaciones desde ambos lados, relaciones ocultas, variantes, reportes (permisos, validación, límite), 404 en formato uniforme                                                              |
-| `anatomy/test_admin.py`                              | Acceso por roles sin `is_staff`, edición solo en borrador, botones según rol y cuatro ojos, confirmación de transiciones, borrado, auditoría, roles concedidos, escalada de privilegios, procedencia, verificación masiva de nodos                                               |
-| `anatomy/test_admin_editing.py`                      | Edición real con tablas en línea, borrado auditado, aprobación y retirada de activos, invalidación de mapeos, resolución de reportes                                                                                                                                             |
-| `anatomy/test_seed_command.py`                       | Datos ficticios publicados (10 estructuras, 9 relaciones, activo con dos archivos cuyo tamaño y SHA-256 coinciden con el modelo generado, 18 nodos con capa y lateralidad) y rechazo donde no se permiten                                                                        |
-| `assets/test_assets.py`, `assets/test_assets_api.py` | Registro sembrado, aprobación de procedencia (solo administradores, 10 pasos), activos (procedencia aprobada y comercial, archivos), retirada en cascada, manifiesto, API pública de activos                                                                                     |
-| `core/test_health.py`                                | Estado con PostgreSQL y Redis reales y respuestas 503 ante fallos                                                                                                                                                                                                                |
-| `core/test_errors.py`                                | Formato uniforme en 404, 405 y 500 (sin detalles internos), límite de paginación                                                                                                                                                                                                 |
-| `core/test_audit.py`                                 | Auditoría: secretos ocultos y valores acotados                                                                                                                                                                                                                                   |
-| `core/test_infrastructure.py`                        | Ajustes de prueba activos, tarea de Celery, esquema OpenAPI válido y completo, Swagger, administración, validaciones de los ajustes de producción y `check --deploy`                                                                                                             |
+| Archivo                                              | Qué cubre                                                                                                                                                                                                                                                                                       |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `accounts/test_models.py`                            | Catálogo de roles sembrado, normalización y unicidad del correo, asignación de roles, superusuario                                                                                                                                                                                              |
+| `accounts/test_auth_api.py`                          | Registro, inicio y cierre de sesión, renovación con rotación y lista negra, cookies, CSRF, límites, idioma, cuentas desactivadas o borradas, hash                                                                                                                                               |
+| `accounts/test_permissions.py`                       | Permisos por rol y obligación de declarar los endpoints públicos                                                                                                                                                                                                                                |
+| `accounts/test_token_security.py`                    | Reutilización de refresh tokens (fuera y dentro del margen, tokens falsificados), purga de caducados, tarea programada y **concurrencia real** de dos rotaciones simultáneas                                                                                                                    |
+| `anatomy/test_models.py`                             | Catálogos del documento maestro, tipos de relación, regiones sin ciclos, nombres únicos, jerarquía sin ciclos, restricciones de relaciones (autorrelación, calificadores, simétricas, duplicados, reglas de dominio, accidentes), detalles por tipo, citas, prevalencia, fuentes                |
+| `anatomy/test_editorial_workflow.py`                 | Estados, permisos, cuatro ojos, notas obligatorias, versiones, proyección publicada, revisiones que no se filtran, retirada y reactivación, bloqueo de datos ficticios, fuentes verificables y reales                                                                                           |
+| `anatomy/test_public_api.py`                         | Catálogos con recuentos (también con subregiones), listado solo publicado, filtros, búsqueda sin tildes, con erratas y por relevancia, ficha, relaciones desde ambos lados, relaciones ocultas, variantes, reportes (permisos, validación, límite), 404 en formato uniforme                     |
+| `anatomy/test_admin.py`                              | Acceso por roles sin `is_staff`, edición solo en borrador, botones según rol y cuatro ojos, confirmación de transiciones, borrado, auditoría, roles concedidos, escalada de privilegios, procedencia, verificación masiva de nodos                                                              |
+| `anatomy/test_admin_editing.py`                      | Edición real con tablas en línea, borrado auditado, aprobación y retirada de activos, invalidación de mapeos, resolución de reportes                                                                                                                                                            |
+| `anatomy/test_seed_command.py`                       | Datos ficticios publicados (12 estructuras, 20 relaciones, activo con dos archivos cuyo tamaño y SHA-256 coinciden con el modelo generado, 20 nodos con capa y lateralidad), fichas de la primera demostración (trayecto, territorios, accidentes, articulación) y rechazo donde no se permiten |
+| `assets/test_assets.py`, `assets/test_assets_api.py` | Registro sembrado, aprobación de procedencia (solo administradores, 10 pasos), activos (procedencia aprobada y comercial, archivos), retirada en cascada, manifiesto, API pública de activos                                                                                                    |
+| `core/test_health.py`                                | Estado con PostgreSQL y Redis reales y respuestas 503 ante fallos                                                                                                                                                                                                                               |
+| `core/test_errors.py`                                | Formato uniforme en 404, 405 y 500 (sin detalles internos), límite de paginación                                                                                                                                                                                                                |
+| `core/test_audit.py`                                 | Auditoría: secretos ocultos y valores acotados                                                                                                                                                                                                                                                  |
+| `core/test_infrastructure.py`                        | Ajustes de prueba activos, tarea de Celery, esquema OpenAPI válido y completo, Swagger, administración, validaciones de los ajustes de producción y `check --deploy`                                                                                                                            |
 
 `pyproject.toml` fuerza `--ds=config.settings.test` porque `DJANGO_SETTINGS_MODULE`
 (definida en Docker) tendría prioridad; una prueba lo vigila.
@@ -71,6 +71,17 @@ concreto (`AL-…`, `PRV-…`).
   las herramientas, la calidad, la exportación de métricas, el teclado, las pestañas, los
   errores, las etiquetas y el hook en modo estricto. `ViewerCanvas.tsx` queda fuera de la
   cobertura unitaria: lo cubren las E2E con WebGL real.
+- **Atlas** (`src/features/atlas/`, Fase 4): `src/test/anatomy.ts` aporta fichas, relaciones,
+  catálogos y resultados FICTICIOS con la forma exacta del contrato. `card/sections.test.ts`
+  prueba el perfil de cada tipo (músculo, nervio, hueso, articulación, vasos, órgano,
+  compartimento), que cada relación aparezca una sola vez y la agrupación de las restantes. Las
+  páginas cubren el inicio (sin enlaces a categorías vacías), sistemas con filtro por tipo y
+  «Cargar más», regiones con migas de pan, subregiones y modelos, la ficha completa (secciones,
+  relaciones, terminología, bibliografía, «Ver en el modelo 3D», no publicada), el reporte de
+  errores con y sin sesión, la página de resultados y el buscador global con teclado y ratón.
+- En el visor se prueban además la ficha compacta (secciones, «Resaltar» por sección, enlaces a
+  fichas fuera del modelo), el enlace profundo `?estructura=` (también a una estructura que no
+  está en el modelo), «Ver el recorrido», el árbol anatómico plegable y la barra rápida.
 - `vite-plugins/viewerAssets.test.ts`: tipos y tamaños servidos, `HEAD`, 405, 403 ante `../`,
   404, decodificadores de la lista y build sin duplicados, con su aviso de licencia.
 
@@ -84,7 +95,7 @@ un renderer, un elemento con eventos de puntero, `fetch` y un analizador fictici
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `basics.test.ts`      | Capas y orden de disección, emisor, store, perfiles, `detectQuality`, `chooseFile`, calidad adaptativa, métricas y resumen de fotogramas                               |
 | `materials.test.ts`   | Copia por malla, resaltado emisivo y por color, opacidad y profundidad, planos, varios materiales y restauración                                                       |
-| `scene.test.ts`       | Escena, luces y sombras, renderer (pérdida de contexto y errores de shader), vistas anatómicas, cámara, teclado y límites                                              |
+| `scene.test.ts`       | Escena, luces y sombras, renderer (pérdida de contexto y errores de shader), vistas anatómicas, cámara, teclado, `zoom` y límites                                      |
 | `registry.test.ts`    | Nodos ↔ estructuras, grupos, nodo más profundo, nombres normalizados, ausentes, contexto, instancias, cajas y centros                                                  |
 | `interaction.test.ts` | Transparencia, visibilidad y sus motivos, resaltado, selección, raycasting (fantasma, opacidad, contexto que tapa, planos), disección, relaciones y etiquetas          |
 | `loading.test.ts`     | Descarga con progreso, SHA-256, errores HTTP, de red, de integridad y de análisis, cancelación, caché LRU, liberación y estimación de memoria                          |
@@ -93,7 +104,8 @@ un renderer, un elemento con eventos de puntero, `fetch` y un analizador fictici
 
 ### Herramientas de activos (`tools/asset-pipeline/test`)
 
-El modelo ficticio tiene nodos únicos y respeta la convención de ejes. El nivel LOW tiene
+El modelo ficticio tiene nodos únicos y respeta la convención de ejes (el músculo B queda
+por detrás del A). El nivel LOW tiene
 menos triángulos y usa Draco. Los GLB versionados coinciden con los metadatos de
 `seed_fictitious_content` y regenerarlos produce los mismos bytes.
 
@@ -110,11 +122,27 @@ menos triángulos y usa Draco. Los GLB versionados coinciden con los metadatos d
    una cuenta.
 6. **Visor 3D** con WebGL real:
    - carga primero el nivel LOW (decodificador Draco propio) y después el HIGH;
-   - un clic en el modelo selecciona la piel y, tras retirar dos capas, el mismo clic
-     selecciona el músculo;
+   - un clic en el modelo selecciona la piel y, tras retirar dos capas y volver a encuadrar
+     (la ficha abierta estrecha el lienzo), el mismo punto selecciona el músculo A;
    - relaciones resaltadas, plano sagital, todas las etiquetas y restablecer;
    - búsqueda y selección desde la lista, y métricas sin errores de renderizado.
 7. Con calidad baja solo se descarga el nivel LOW.
+8. **Primera demostración funcional** (`specs/first-demo.spec.ts`): los 13 pasos de la
+   sección 25 como `test.step` numerados: abrir la aplicación; ir del atlas a «Miembro
+   superior» y «Brazo» y abrir su modelo; rotar y acercar o alejar (rueda y barra rápida;
+   se comprueba que la imagen cambia); seleccionar el músculo con un clic tras la disección;
+   resaltarlo (lista, etiqueta y anuncio); su ficha compacta (origen con su accidente,
+   inserción, acción, inervación, irrigación, compartimento, variaciones, función, aplicación
+   clínica y bibliografía); ocultarlo y comprobar que el mismo clic llega al hueso; elegir el
+   nervio en el árbol anatómico; su trayecto y «Ver el recorrido»; los dos músculos que inerva
+   y su resaltado; las relaciones en el modelo; y desactivar y activar la capa de nervios.
+9. Del buscador global a la ficha completa del nervio y de la ficha al visor con la
+   estructura seleccionada (`?estructura=`).
+
+`tests/e2e/support/viewer.ts` reúne las utilidades del visor que comparten las
+especificaciones: el punto de pantalla de una coordenada del modelo en la vista anterior,
+volver a encuadrar, esperar a que la imagen del lienzo se estabilice o cambie y localizar
+estructuras.
 
 Las pruebas del visor necesitan los datos ficticios (`seed_fictitious_content`): la CI los
 crea antes de las E2E. Playwright arranca Chromium con WebGL por software (SwiftShader:
@@ -165,9 +193,10 @@ hacia `main` (ver el [informe de la Fase 1](reports/PHASE_1_REPORT.md)).
 
 | Pendiente                                                                                           | Fase                         |
 | --------------------------------------------------------------------------------------------------- | ---------------------------- |
-| Auditoría de accesibilidad automática (axe) en las E2E                                              | 4                            |
-| Regresión visual de escenas 3D (capturas con cámara fija)                                           | 4                            |
-| Mediciones de rendimiento en dispositivos reales ([protocolo](performance/MEASUREMENT_PROTOCOL.md)) | 4 (faltan los dispositivos)  |
+| Auditoría de accesibilidad automática (axe) en las E2E (no se incorporó en la Fase 4)               | 5                            |
+| Regresión visual de escenas 3D (capturas con cámara fija; no se incorporó en la Fase 4)             | 5                            |
+| Mediciones de rendimiento en dispositivos reales ([protocolo](performance/MEASUREMENT_PROTOCOL.md)) | Faltan los dispositivos      |
+| Pruebas E2E en Firefox y WebKit (hoy solo Chromium)                                                 | 5                            |
 | Pruebas en Android e iOS, memoria e interacción táctil                                              | 7                            |
 | Pruebas de carga de la API                                                                          | 10                           |
 | Ejecutar `scripts/verify-environment.ps1` en Windows 11                                             | Cierre de la Fase 1 (equipo) |

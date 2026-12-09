@@ -1,6 +1,6 @@
 {
   "name": "@anatomy-lab/e2e",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Pruebas de extremo a extremo (Playwright) sobre el stack completo de ANATOMY LAB 3D.",
   "license": "UNLICENSED",

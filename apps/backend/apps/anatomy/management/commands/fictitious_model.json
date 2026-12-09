@@ -5,18 +5,18 @@
     {
       "lod": "HIGH",
       "storage_key": "ficticio/brazo/v1/modelo-high.glb",
-      "size_bytes": 188744,
-      "checksum_sha256": "90bf710f658162c9bf3458af394e8763929f23e77f945f0218b97fffe0ba6344",
+      "size_bytes": 209200,
+      "checksum_sha256": "83b1a94498d1d17c101164560d39e73593542cbfc45e93f31e86cc14b8cdc3cf",
       "compression": "",
-      "triangles": 19360
+      "triangles": 22432
     },
     {
       "lod": "LOW",
       "storage_key": "ficticio/brazo/v1/modelo-low.glb",
-      "size_bytes": 19812,
-      "checksum_sha256": "30a243fec065f9cc738b1b82d019618161ad5956996d7a527b0807b4db4bc8ba",
+      "size_bytes": 21412,
+      "checksum_sha256": "94c4382ae1df0120d082db07b7be57b3c711561d2d895eb124033ec0186021cf",
       "compression": "draco",
-      "triangles": 3306
+      "triangles": 3690
     }
   ],
   "nodes": [
@@ -33,6 +33,11 @@
     {
       "node": "muscle_example_L",
       "structure": "muscle",
+      "laterality": "LEFT"
+    },
+    {
+      "node": "muscle_example_b_L",
+      "structure": "muscle_b",
       "laterality": "LEFT"
     },
     {
@@ -78,6 +83,11 @@
     {
       "node": "muscle_example_R",
       "structure": "muscle",
+      "laterality": "RIGHT"
+    },
+    {
+      "node": "muscle_example_b_R",
+      "structure": "muscle_b",
       "laterality": "RIGHT"
     },
     {

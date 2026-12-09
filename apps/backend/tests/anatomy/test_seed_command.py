@@ -20,8 +20,8 @@ MODEL_DATA = json.loads(Path(seed_fictitious_content.MODEL_DATA).read_text(encod
 def test_seed_creates_published_fictitious_content(bare_client) -> None:
     call_command("seed_fictitious_content", stdout=StringIO())
 
-    assert PublishedStructure.objects.filter(is_fictitious=True).count() == 10
-    assert PublishedRelationship.objects.count() == 9
+    assert PublishedStructure.objects.filter(is_fictitious=True).count() == 12
+    assert PublishedRelationship.objects.count() == 20
     assert not PublishedStructure.objects.exclude(name_es__startswith="[FICTICIO]").exists()
     assert PublishedStructure.objects.get(name_es="[FICTICIO] Piel de ejemplo").layer == "SKIN"
     assets = bare_client.get("/api/v1/anatomy/assets/").json()["results"]
@@ -38,11 +38,57 @@ def test_seed_creates_published_fictitious_content(bare_client) -> None:
     assert files["LOW"]["compression"] == "draco"
     nodes = {item["node"]: item for item in manifest["nodes"]}
     assert set(nodes) == {item["node"] for item in MODEL_DATA["nodes"]}
-    assert len(nodes) == 18
+    assert len(nodes) == 20
     assert nodes["skin_example_L"]["laterality"] == "LEFT"
     assert nodes["skin_example_L"]["layer"] == "SKIN"
     assert nodes["vein_example_R"]["layer"] == "VEINS"
     assert not set(MODEL_DATA["unmapped_nodes"]) & set(nodes)
+
+
+def test_seed_fills_the_cards_needed_by_the_first_demo(bare_client) -> None:
+    call_command("seed_fictitious_content", stdout=StringIO())
+    base = "/api/v1/anatomy/structures"
+
+    def find(name: str) -> dict:
+        return bare_client.get(f"{base}/?search={name}").json()["results"][0]
+
+    nerve = find("nervio de ejemplo")
+    card = bare_client.get(f"{base}/{nerve['id']}/").json()
+    assert card["details"]["kind"] == "nerve"
+    assert card["details"]["fiber_type"] == "MIXED"
+    assert card["details"]["trajectory"]["es"].startswith("[FICTICIO] Trayecto de ejemplo")
+    assert card["names"]["la"]["preferred"] == "[FICTICIO] Nervus exempli"
+    assert card["function"]["es"].startswith("[FICTICIO]")
+    relations = bare_client.get(f"{base}/{nerve['id']}/relations/?type=INNERVATES").json()
+    innervated = {
+        (item["related_structure"]["name"]["es"], item["modality"]) for item in relations["results"]
+    }
+    assert innervated == {
+        ("[FICTICIO] Músculo de ejemplo A", "MOTOR"),
+        ("[FICTICIO] Músculo de ejemplo B", "MOTOR"),
+        ("[FICTICIO] Piel de ejemplo", "SENSORY"),
+    }
+
+    muscle = bare_client.get(f"{base}/{find('músculo de ejemplo A')['id']}/").json()
+    assert muscle["details"]["action"]["es"].startswith("[FICTICIO] Acción de ejemplo A")
+    assert [parent["name"]["es"] for parent in muscle["parents"]] == [
+        "[FICTICIO] Compartimento de ejemplo"
+    ]
+    origin = bare_client.get(f"{base}/{muscle['id']}/relations/?type=ORIGINATES_FROM").json()[
+        "results"
+    ][0]
+    assert origin["related_landmark"]["name"]["es"] == "[FICTICIO] Accidente de ejemplo"
+
+    joint = bare_client.get(f"{base}/{find('articulación de ejemplo')['id']}/").json()
+    assert joint["details"]["synovial_subtype"] == "HINGE"
+    assert len(joint["details"]["articular_surfaces"]) == 2
+    bone = bare_client.get(f"{base}/{find('hueso de ejemplo A')['id']}/").json()
+    assert {landmark["type"] for landmark in bone["landmarks"]} == {
+        "PROCESS",
+        "FACE",
+        "BORDER",
+        "ARTICULAR_SURFACE",
+    }
 
 
 def test_seed_refuses_to_duplicate_and_can_reset() -> None:
@@ -51,7 +97,7 @@ def test_seed_refuses_to_duplicate_and_can_reset() -> None:
     with pytest.raises(CommandError):
         call_command("seed_fictitious_content", stdout=StringIO())
     call_command("seed_fictitious_content", "--reset", stdout=StringIO())
-    assert PublishedStructure.objects.count() == 10
+    assert PublishedStructure.objects.count() == 12
 
 
 @override_settings(ANATOMY_ALLOW_FICTITIOUS_CONTENT=False)

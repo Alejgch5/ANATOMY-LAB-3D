@@ -60,6 +60,10 @@ describe('modelo geométrico ficticio', () => {
     // Los vasos y nervios quedan hacia el plano medio (medial) o lateral según su pieza.
     expect(getBounds(node('artery_example_L')).min[0]).toBeLessThan(0.3);
     expect(getBounds(node('artery_example_R')).max[0]).toBeGreaterThan(-0.3);
+    // El músculo B es posterior (Z negativo) al A y no lo toca.
+    expect(getBounds(node('muscle_example_b_L')).max[2]).toBeLessThan(
+      getBounds(node('muscle_example_L')).min[2],
+    );
   });
 
   it('el nivel bajo tiene menos triángulos y usa compresión Draco', async () => {

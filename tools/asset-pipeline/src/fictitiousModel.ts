@@ -79,12 +79,12 @@ function vessel(points: Vec3[], radius: number, resolution: Resolution): BufferG
   return new TubeGeometry(curve, resolution.tubular, radius, resolution.tube, false);
 }
 
-/** Huso (perfil sinusoidal en torno al eje Y). */
-function spindle(resolution: Resolution): BufferGeometry {
+/** Huso (perfil sinusoidal en torno al eje Y) de radio máximo ``0,004 + bulge``. */
+function spindle(resolution: Resolution, bulge = 0.031): BufferGeometry {
   const points: Vector2[] = [];
   for (let step = 0; step <= resolution.lathe; step += 1) {
     const t = step / resolution.lathe;
-    points.push(new Vector2(0.004 + 0.031 * Math.sin(Math.PI * t), -0.18 + 0.36 * t));
+    points.push(new Vector2(0.004 + bulge * Math.sin(Math.PI * t), -0.18 + 0.36 * t));
   }
   return new LatheGeometry(points, resolution.radial);
 }
@@ -113,6 +113,13 @@ export const PARTS: readonly FictitiousPart[] = [
     structure: 'muscle',
     material: 'musculo',
     build: (r) => ({ geometry: spindle(r), position: [0, 0.25, 0.04] }),
+  },
+  {
+    // Segundo músculo, posterior y algo más fino: el nervio ficticio inerva a los dos.
+    base: 'muscle_example_b',
+    structure: 'muscle_b',
+    material: 'musculo',
+    build: (r) => ({ geometry: spindle(r, 0.026), position: [0, 0.22, -0.042] }),
   },
   {
     base: 'bone_example_a',

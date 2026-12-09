@@ -18,6 +18,11 @@ if len(SECRET_KEY) < 50 or SECRET_KEY.startswith(_INSECURE_KEY_PREFIXES):
     )
 if not ALLOWED_HOSTS:
     raise ImproperlyConfigured("DJANGO_ALLOWED_HOSTS debe definirse en producción.")
+if not env("WEB_APP_URL", default="").startswith("https://"):
+    raise ImproperlyConfigured(
+        "WEB_APP_URL debe definirse en producción con el origen HTTPS de la web: los enlaces "
+        "de los correos llevan a ella."
+    )
 
 # --- HTTPS y cookies ----------------------------------------------------------------
 SECURE_SSL_REDIRECT = env.bool("DJANGO_SECURE_SSL_REDIRECT", default=True)

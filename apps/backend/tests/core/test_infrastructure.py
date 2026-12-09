@@ -77,7 +77,7 @@ def run_production_check(**env_overrides: str) -> subprocess.CompletedProcess[st
     env = {
         key: value
         for key, value in os.environ.items()
-        if not key.startswith(("DJANGO_", "POSTGRES_"))
+        if not key.startswith(("DJANGO_", "POSTGRES_", "WEB_APP_URL"))
     }
     env.update(
         {
@@ -111,9 +111,23 @@ def test_production_settings_require_allowed_hosts() -> None:
     assert "DJANGO_ALLOWED_HOSTS" in result.stderr
 
 
+@pytest.mark.parametrize("web_app_url", [None, "http://anatomylab.example.com"])
+def test_production_settings_require_an_https_web_app_url(web_app_url: str | None) -> None:
+    variables = {
+        "DJANGO_SECRET_KEY": "k9Qz-ficticia-solo-para-la-prueba-" + "Wm3xP8rT2vLc7nYb5Hs4",
+        "DJANGO_ALLOWED_HOSTS": "anatomylab.example.com",
+    }
+    if web_app_url:
+        variables["WEB_APP_URL"] = web_app_url
+    result = run_production_check(**variables)
+    assert result.returncode != 0
+    assert "WEB_APP_URL" in result.stderr
+
+
 def test_production_settings_pass_deploy_checks_when_configured() -> None:
     result = run_production_check(
         DJANGO_SECRET_KEY="k9Qz-ficticia-solo-para-la-prueba-" + "Wm3xP8rT2vLc7nYb5Hs4",
         DJANGO_ALLOWED_HOSTS="anatomylab.example.com",
+        WEB_APP_URL="https://anatomylab.example.com",
     )
     assert result.returncode == 0, result.stderr

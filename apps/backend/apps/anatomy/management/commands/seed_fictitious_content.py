@@ -24,6 +24,7 @@ from typing import Any
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
+from django.utils import timezone
 
 from apps.accounts.models import User
 from apps.accounts.roles import RoleCode
@@ -217,8 +218,13 @@ class Command(BaseCommand):
             user = User.objects.filter(email=email).first()
             if user is None:
                 password = secrets.token_urlsafe(12)
+                # Las crea el propio comando: el correo (example.com) se da por verificado.
                 user = User.objects.create_user(
-                    email=email, password=password, first_name=first_name, last_name="Ficticia"
+                    email=email,
+                    password=password,
+                    first_name=first_name,
+                    last_name="Ficticia",
+                    email_verified_at=timezone.now(),
                 )
                 self.stdout.write(f"Cuenta de desarrollo: {email} · contraseña: {password}")
             assign_role(user, role)

@@ -2,10 +2,11 @@
 
 from typing import Any
 
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.utils.translation import gettext_lazy as _
 from drf_spectacular.utils import OpenApiParameter, OpenApiResponse, extend_schema
 from rest_framework import exceptions, status
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
@@ -15,9 +16,29 @@ from apps.core.exceptions import ErrorResponseSerializer
 
 from .cookies import clear_refresh_cookie, read_refresh_cookie, set_refresh_cookie
 from .permissions import CSRF_GUARD_HEADER, CSRF_GUARD_VALUE, RequiresCsrfGuardHeader
-from .serializers import AuthSessionSerializer, LoginSerializer, RegisterSerializer, UserSerializer
-from .services import EmailAlreadyRegisteredError, authenticate_user, register_user
+from .serializers import (
+    AccountMessageSerializer,
+    AccountTokenSerializer,
+    AuthSessionSerializer,
+    EmailVerificationResultSerializer,
+    LoginSerializer,
+    PasswordResetConfirmSerializer,
+    PasswordResetRequestSerializer,
+    RegisterSerializer,
+    UserSerializer,
+)
+from .services import (
+    EmailAlreadyRegisteredError,
+    EmailAlreadyVerifiedError,
+    authenticate_user,
+    register_user,
+    request_email_verification,
+    request_password_reset,
+    reset_password,
+    verify_email,
+)
 from .tokens import issue_tokens, revoke_refresh_token, rotate_refresh_token
+from .verification import InvalidAccountTokenError
 
 CSRF_GUARD_PARAMETER = OpenApiParameter(
     name=CSRF_GUARD_HEADER,
@@ -48,7 +69,10 @@ class RegisterView(CookieAuthView):
     @extend_schema(
         operation_id="auth_register",
         summary="Crear una cuenta",
-        description="Crea una cuenta con el rol STUDENT e inicia la sesión.",
+        description=(
+            "Crea una cuenta con el rol STUDENT, inicia la sesión y envía el enlace para "
+            "verificar el correo."
+        ),
         tags=["auth"],
         auth=[],
         parameters=[CSRF_GUARD_PARAMETER],
@@ -59,7 +83,7 @@ class RegisterView(CookieAuthView):
         serializer = RegisterSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         try:
-            user = register_user(**serializer.validated_data)
+            user = register_user(**serializer.validated_data, language=request.LANGUAGE_CODE)
         except EmailAlreadyRegisteredError as exc:
             raise exceptions.ValidationError(
                 {"email": [_("An account with this email address already exists.")]},
@@ -164,3 +188,131 @@ class MeView(APIView):
     )
     def get(self, request: Request) -> Response:
         return Response(UserSerializer(request.user).data)
+
+
+INVALID_LINK = _("The link is invalid or has expired.")
+
+
+class EmailAlreadyVerified(exceptions.APIException):
+    status_code = status.HTTP_409_CONFLICT
+    default_detail = _("Your email address is already verified.")
+    default_code = "already_verified"
+
+
+def invalid_link() -> exceptions.ValidationError:
+    return exceptions.ValidationError({"token": [INVALID_LINK]}, code="invalid_token")
+
+
+class AnonymousAccountView(APIView):
+    """Endpoints de los enlaces del correo: no usan la sesión y comparten el límite «auth»."""
+
+    authentication_classes = ()
+    permission_classes = (AllowAny,)
+    throttle_classes = (ScopedRateThrottle,)
+    throttle_scope = "auth"
+
+
+class EmailVerifyView(AnonymousAccountView):
+    @extend_schema(
+        operation_id="auth_email_verify",
+        summary="Verificar el correo",
+        description="Confirma el correo con el token del enlace. Es idempotente.",
+        tags=["auth"],
+        auth=[],
+        request=AccountTokenSerializer,
+        responses={200: EmailVerificationResultSerializer, 400: ERROR, 429: ERROR},
+    )
+    def post(self, request: Request) -> Response:
+        serializer = AccountTokenSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            user = verify_email(serializer.validated_data["token"])
+        except InvalidAccountTokenError as exc:
+            raise invalid_link() from exc
+        return Response({"email_verified": user.email_verified})
+
+
+class EmailVerificationRequestView(APIView):
+    permission_classes = (IsAuthenticated,)
+    throttle_classes = (ScopedRateThrottle,)
+    throttle_scope = "auth"
+
+    @extend_schema(
+        operation_id="auth_email_verification_create",
+        summary="Reenviar el enlace de verificación",
+        description=(
+            "Envía de nuevo el enlace al correo de la cuenta autenticada. Como máximo uno por "
+            "minuto: una petición antes de tiempo responde igual, pero no envía otro."
+        ),
+        tags=["auth"],
+        request=None,
+        responses={202: AccountMessageSerializer, 401: ERROR, 409: ERROR, 429: ERROR},
+    )
+    def post(self, request: Request) -> Response:
+        try:
+            request_email_verification(request.user, request.LANGUAGE_CODE)
+        except EmailAlreadyVerifiedError as exc:
+            raise EmailAlreadyVerified from exc
+        return Response(
+            {"detail": _("We have sent you a new confirmation link.")},
+            status=status.HTTP_202_ACCEPTED,
+        )
+
+
+class PasswordResetRequestView(AnonymousAccountView):
+    @extend_schema(
+        operation_id="auth_password_reset_create",
+        summary="Pedir el restablecimiento de la contraseña",
+        description=(
+            "Envía un enlace de un solo uso si existe una cuenta activa con ese correo. La "
+            "respuesta es siempre la misma: no revela si la cuenta existe."
+        ),
+        tags=["auth"],
+        auth=[],
+        request=PasswordResetRequestSerializer,
+        responses={202: AccountMessageSerializer, 400: ERROR, 429: ERROR},
+    )
+    def post(self, request: Request) -> Response:
+        serializer = PasswordResetRequestSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        request_password_reset(serializer.validated_data["email"], request.LANGUAGE_CODE)
+        return Response(
+            {
+                "detail": _(
+                    "If an account exists for this address, we have sent it a link to reset "
+                    "the password."
+                )
+            },
+            status=status.HTTP_202_ACCEPTED,
+        )
+
+
+class PasswordResetConfirmView(AnonymousAccountView):
+    @extend_schema(
+        operation_id="auth_password_reset_confirm",
+        summary="Elegir una contraseña nueva",
+        description=(
+            "Cambia la contraseña con el token del enlace y cierra todas las sesiones de la "
+            "cuenta. El enlace deja de valer al usarlo."
+        ),
+        tags=["auth"],
+        auth=[],
+        request=PasswordResetConfirmSerializer,
+        responses={
+            204: OpenApiResponse(description="Contraseña cambiada."),
+            400: ERROR,
+            429: ERROR,
+        },
+    )
+    def post(self, request: Request) -> Response:
+        serializer = PasswordResetConfirmSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            reset_password(
+                serializer.validated_data["token"], serializer.validated_data["password"]
+            )
+        except InvalidAccountTokenError as exc:
+            raise invalid_link() from exc
+        except DjangoValidationError as exc:
+            raise exceptions.ValidationError({"password": list(exc.messages)}) from exc
+        return Response(status=status.HTTP_204_NO_CONTENT)

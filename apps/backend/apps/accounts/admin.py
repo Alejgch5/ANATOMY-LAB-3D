@@ -45,12 +45,24 @@ class UserAdmin(RoleBasedAdminMixin, DjangoUserAdmin):
     add_form = UserCreationForm
     inlines = (UserRoleInline,)
     ordering = ("email",)
-    list_display = ("email", "first_name", "last_name", "is_active", "date_joined")
-    list_filter = ("is_active", "is_superuser", "role_assignments__role")
+    list_display = (
+        "email",
+        "first_name",
+        "last_name",
+        "is_active",
+        "email_verified_at",
+        "date_joined",
+    )
+    list_filter = (
+        "is_active",
+        ("email_verified_at", admin.EmptyFieldListFilter),
+        "is_superuser",
+        "role_assignments__role",
+    )
     search_fields = ("email", "first_name", "last_name")
     readonly_fields = ("last_login", "date_joined")
     fieldsets = (
-        (None, {"fields": ("email", "password")}),
+        (None, {"fields": ("email", "email_verified_at", "password")}),
         (_("Personal info"), {"fields": ("first_name", "last_name")}),
         (
             _("Permissions"),

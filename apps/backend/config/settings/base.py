@@ -303,6 +303,30 @@ CELERY_BEAT_SCHEDULE = {
     },
 }
 
+# --- Correo y enlaces a la web --------------------------------------------------------------
+# El proveedor de producción está por decidir (SECURITY.md): cualquier servidor SMTP se
+# configura por entorno. En desarrollo los correos se guardan como archivos
+# (development.py) y en las pruebas, en memoria.
+EMAIL_BACKEND = env("EMAIL_BACKEND", default="django.core.mail.backends.smtp.EmailBackend")
+EMAIL_HOST = env("EMAIL_HOST", default="localhost")
+EMAIL_PORT = env.int("EMAIL_PORT", default=587)
+EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
+EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
+EMAIL_USE_TLS = env.bool("EMAIL_USE_TLS", default=True)
+EMAIL_TIMEOUT = env.int("EMAIL_TIMEOUT", default=10)
+EMAIL_FILE_PATH = env("EMAIL_FILE_PATH", default=str(BASE_DIR / "tmp" / "emails"))
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="ANATOMY LAB 3D <no-reply@localhost>")
+# Origen de la web: los enlaces de los correos llevan a sus páginas.
+WEB_APP_URL = env("WEB_APP_URL", default="http://localhost:5173").rstrip("/")
+# Validez de los enlaces (segundos). PASSWORD_RESET_TIMEOUT es el ajuste de Django.
+PASSWORD_RESET_TIMEOUT = env.int("PASSWORD_RESET_TIMEOUT", default=60 * 60)
+ACCOUNT_EMAIL_VERIFICATION_MAX_AGE = env.int(
+    "ACCOUNT_EMAIL_VERIFICATION_MAX_AGE", default=3 * 24 * 60 * 60
+)
+# Como máximo un correo de cada tipo por cuenta en este intervalo (segundos): evita que se
+# use el formulario para inundar un buzón.
+ACCOUNT_EMAIL_COOLDOWN = env.int("ACCOUNT_EMAIL_COOLDOWN", default=60)
+
 # --- Contenido anatómico -------------------------------------------------------------
 # Los datos ficticios (desarrollo y pruebas) solo pueden publicarse si se permite
 # aquí; production.py lo prohíbe siempre.

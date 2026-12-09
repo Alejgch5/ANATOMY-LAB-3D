@@ -36,6 +36,15 @@ class User(AbstractUser):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     username = None  # type: ignore[assignment]
     email = models.EmailField(_("email address"), unique=True)
+    email_verified_at = models.DateTimeField(
+        _("email verified at"),
+        null=True,
+        blank=True,
+        help_text=_(
+            "When the user confirmed the address with the link sent by email. Changing the "
+            "address removes the verification."
+        ),
+    )
     roles = models.ManyToManyField(
         Role,
         through="UserRole",
@@ -63,13 +72,31 @@ class User(AbstractUser):
     def __str__(self) -> str:
         return self.email
 
+    @classmethod
+    def from_db(cls, db: str | None, field_names: Any, values: Any) -> "User":
+        instance = super().from_db(db, field_names, values)
+        # Correo cargado de la base de datos: si cambia, la verificación deja de valer.
+        instance._loaded_email = instance.__dict__.get("email")
+        return instance
+
+    @property
+    def email_verified(self) -> bool:
+        return self.email_verified_at is not None
+
     def clean(self) -> None:
         super().clean()
         self.email = UserManager.normalize_email(self.email)
 
     def save(self, *args: Any, **kwargs: Any) -> None:
         self.email = UserManager.normalize_email(self.email)
+        loaded = getattr(self, "_loaded_email", None)
+        if loaded is not None and loaded != self.email:
+            self.email_verified_at = None
+            update_fields = kwargs.get("update_fields")
+            if update_fields is not None:
+                kwargs["update_fields"] = {*update_fields, "email_verified_at"}
         super().save(*args, **kwargs)
+        self._loaded_email = self.email
 
     @cached_property
     def role_codes(self) -> frozenset[str]:

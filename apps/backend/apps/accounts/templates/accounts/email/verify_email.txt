@@ -1,0 +1,10 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate %}Hello {{ first_name }},{% endblocktranslate %}
+
+{% translate "Confirm your email address by opening this link:" %}
+
+{{ link }}
+
+{% blocktranslate %}The link is valid for {{ valid_for }}. If you did not create an account, ignore this message.{% endblocktranslate %}
+
+{{ app_name }}
+{% endautoescape %}

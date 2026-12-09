@@ -10,10 +10,21 @@ from .roles import RoleCode
 
 class UserSerializer(serializers.ModelSerializer):
     roles = serializers.SerializerMethodField(help_text="Roles de plataforma asignados.")
+    email_verified = serializers.BooleanField(
+        read_only=True, help_text="El usuario confirmó su correo con el enlace enviado."
+    )
 
     class Meta:
         model = User
-        fields = ("id", "email", "first_name", "last_name", "roles", "date_joined")
+        fields = (
+            "id",
+            "email",
+            "email_verified",
+            "first_name",
+            "last_name",
+            "roles",
+            "date_joined",
+        )
         read_only_fields = fields
 
     @extend_schema_field(
@@ -72,3 +83,27 @@ class AuthSessionSerializer(serializers.Serializer):
         return AuthSessionSerializer(
             {"access": access, "access_expires_in": int(lifetime.total_seconds()), "user": user}
         ).data
+
+
+class AccountTokenSerializer(serializers.Serializer):
+    token = serializers.CharField(
+        max_length=512, trim_whitespace=True, help_text="Token del enlace recibido por correo."
+    )
+
+
+class PasswordResetRequestSerializer(serializers.Serializer):
+    email = serializers.EmailField(max_length=254)
+
+
+class PasswordResetConfirmSerializer(AccountTokenSerializer):
+    password = serializers.CharField(
+        write_only=True, trim_whitespace=False, max_length=128, style={"input_type": "password"}
+    )
+
+
+class EmailVerificationResultSerializer(serializers.Serializer):
+    email_verified = serializers.BooleanField()
+
+
+class AccountMessageSerializer(serializers.Serializer):
+    detail = serializers.CharField(help_text="Mensaje para mostrar al usuario.")

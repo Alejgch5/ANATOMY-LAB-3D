@@ -149,6 +149,16 @@ jobs:
       - name: Validar docker-compose.yml
         run: docker compose config --quiet
 
+      # ANTES de levantar el stack. Si Docker crea primero los puntos de montaje de los
+      # volúmenes de node_modules (vacíos y de root), `pnpm install` en el anfitrión los
+      # reemplaza al no poder escribir en ellos, y el núcleo desmonta esos volúmenes dentro
+      # del contenedor web: Vite deja de encontrar sus archivos y responde 404 a
+      # /@vite/client. Ver la sección «Integración continua» de docs/TESTING.md.
+      - name: Instalar Playwright y Chromium
+        run: |
+          pnpm install --frozen-lockfile --filter @anatomy-lab/e2e
+          pnpm --filter @anatomy-lab/e2e exec playwright install --with-deps chromium
+
       - name: Levantar el stack completo
         run: docker compose up -d --build --wait --wait-timeout 600
 
@@ -156,10 +166,15 @@ jobs:
       - name: Datos ficticios para el visor 3D
         run: docker compose exec -T backend python manage.py seed_fictitious_content
 
-      - name: Instalar Playwright y Chromium
+      # Falla pronto y con un mensaje claro si la web no puede servir sus módulos. La
+      # cabecera es la de una petición de script del navegador: sin ella, Vite responde
+      # con index.html (200) a cualquier ruta que no encuentra.
+      - name: Comprobar que Vite sirve los módulos de la web
         run: |
-          pnpm install --frozen-lockfile --filter @anatomy-lab/e2e
-          pnpm --filter @anatomy-lab/e2e exec playwright install --with-deps chromium
+          for path in /@vite/client /src/main.tsx; do
+            curl -fsS -o /dev/null -H 'Sec-Fetch-Dest: script' "http://localhost:5173$path" ||
+              { echo "::error::Vite no sirve $path (¿volúmenes de node_modules desmontados?)"; exit 1; }
+          done
 
       - name: Pruebas E2E
         run: pnpm e2e

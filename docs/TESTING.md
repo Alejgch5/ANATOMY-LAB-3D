@@ -174,20 +174,71 @@ pnpm e2e
 Variables de las E2E: `E2E_BASE_URL` (por defecto `http://localhost:5173`) y
 `E2E_CHROMIUM_EXECUTABLE` (navegador ya instalado, opcional).
 
+En un clon nuevo, instala las dependencias en el anfitrión (`pnpm install`) **antes** del
+primer `docker compose up`: ver la limitación 2 de la [integración continua](#limitaciones-conocidas).
+
 ## Integración continua
 
 `.github/workflows/ci.yml` se ejecuta en cada push a `main`, en cada pull request y bajo
-demanda:
+demanda. Un push nuevo a la misma rama cancela la ejecución en curso.
 
-| Trabajo  | Pasos                                                                                                                                                                                         |
-| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Backend  | PostgreSQL 17 y Redis 7 como servicios; Ruff (lint y formato); `check --fail-level WARNING`; migraciones pendientes; pytest con cobertura; esquema OpenAPI sin cambios pendientes             |
-| Frontend | Formato, lint, tipos, tipos de la API sin cambios pendientes, pruebas con cobertura de la web y del núcleo del visor, pruebas del cliente de la API y de las herramientas de activos, y build |
-| E2E      | Tras los dos anteriores: `docker compose up --build --wait`, datos ficticios, Playwright con WebGL por software y artefactos si falla                                                         |
+| Trabajo  | Pasos                                                                                                                                                                                                                                                        |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Backend  | PostgreSQL 17 y Redis 7 como servicios; Ruff (lint y formato); `check --fail-level WARNING`; migraciones pendientes; pytest con cobertura; esquema OpenAPI sin cambios pendientes                                                                            |
+| Frontend | Formato, lint, tipos, tipos de la API sin cambios pendientes, pruebas con cobertura de la web y del núcleo del visor, pruebas del cliente de la API y de las herramientas de activos, y build                                                                |
+| E2E      | Tras los dos anteriores: dependencias de las E2E y Chromium en el anfitrión, `docker compose up --build --wait`, datos ficticios, comprobación de que Vite sirve los módulos de la web, Playwright con WebGL por software, y registros y artefactos si falla |
 
-El flujo pasa `actionlint` y todos sus pasos se han reproducido en local, pero **no se ha
-ejecutado todavía en GitHub**: se ejecutará al abrir una pull request de la rama de trabajo
-hacia `main` (ver el [informe de la Fase 1](reports/PHASE_1_REPORT.md)).
+Si algo falla, el trabajo E2E vuelca los registros de `web` y `backend` en su propio registro
+(se leen sin descargar los artefactos) y cada prueba imprime los errores del navegador: consola,
+excepciones, peticiones fallidas y respuestas HTTP de error (`tests/e2e/support/fixtures.ts`).
+
+### Primeras ejecuciones en GitHub
+
+La CI se ejecutó por primera vez en GitHub en la pull request
+[alejgch5/anatomy-lab-3d#1](https://github.com/alejgch5/anatomy-lab-3d/pull/1) (9-12-2026),
+abierta con autorización del responsable para ese fin y sin fusión automática. Destapó dos
+fallos que no aparecían en local:
+
+| Fallo                                                                                                                  | Causa                                                                                                                     | Corrección                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Frontend: la regeneración del modelo ficticio no daba los mismos bytes                                                 | Los GLB se habían generado con Node 22, y la CI usa Node 24 (`.nvmrc`): otra versión de V8 puede producir bytes distintos | GLB regenerados con Node 24; la prueba de bytes idénticos solo se exige con la versión de `.nvmrc`                                                                                                              |
+| E2E: la web no arrancaba (404 en `/@vite/client`) y fallaban todas las pruebas con navegador; las de la API sí pasaban | Ver el párrafo siguiente                                                                                                  | Las dependencias del anfitrión se instalan antes de `docker compose up`, un paso comprueba que Vite sirve `/@vite/client` y `/src/main.tsx`, y la comprobación de salud del contenedor web pide `/@vite/client` |
+
+**Por qué la web perdía sus dependencias.** El contenedor web monta el repositorio y, encima,
+volúmenes propios para cada `node_modules`. En un clon nuevo esas carpetas no existen, así que
+Docker las crea vacías y de root como puntos de montaje. En GitHub, `pnpm install` corre en el
+anfitrión con el usuario `runner`: no puede escribir en esas carpetas y las reemplaza por otras
+suyas. Al retirar un directorio que es punto de montaje en otro espacio de nombres, Linux
+desmonta ese montaje, y el contenedor pasa a ver el `node_modules` del anfitrión, que solo tiene
+las dependencias de las E2E. Vite, ya en marcha, no encuentra entonces su cliente
+(`vite/dist/client`) y responde 404 a las peticiones de script del navegador. Las peticiones a
+la API, que atraviesan el proxy de Vite, seguían respondiendo. En local no ocurría porque
+`node_modules` ya existía en el anfitrión antes de levantar el stack.
+
+Se reprodujo en este entorno con el `docker-compose.yml` real, un clon nuevo y un usuario sin
+privilegios en el orden anterior de la CI. Una prueba en un contenedor mínimo confirmó que
+retirar el punto de montaje en el anfitrión desmonta el volumen dentro del contenedor, y que
+reiniciar el contenedor vuelve a montarlo. Con el orden corregido, las 9 pruebas E2E pasan en
+esas mismas condiciones.
+
+### Limitaciones conocidas
+
+1. **Vite responde con `index.html` a las rutas que no encuentra.** Si una petición no lleva la
+   cabecera `Sec-Fetch-Dest: script`, que el navegador sí envía, obtiene un 200 aunque el
+   módulo falte. Las comprobaciones de la CI y del contenedor web envían esa cabecera.
+2. **Desarrollo local:** el mismo fallo aparece en Linux si se ejecuta `pnpm install` en el
+   anfitrión después del primer `docker compose up` de un clon nuevo, o si se borra
+   `node_modules` con el stack en marcha. Se arregla con `docker compose restart web`
+   ([Modo A](setup/LOCAL_DEVELOPMENT.md#5-modo-a-todo-en-docker-recomendado)). Comprobado en
+   Linux con Docker Engine; no se ha comprobado en Docker Desktop (Windows, macOS) ni en WSL.
+3. **WebGL por software:** las E2E usan SwiftShader. La CI no mide rendimiento: los objetivos
+   del [ADR 0027](decisions/0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md) exigen
+   dispositivos reales.
+4. **Un solo navegador:** solo Chromium (ver los pendientes).
+5. **Modelo ficticio:** con una versión de Node distinta de la de `.nvmrc`, la prueba de
+   regeneración idéntica se omite (las demás pruebas del modelo se ejecutan igual).
+6. **Imágenes de desarrollo:** el trabajo E2E construye las imágenes de Docker de desarrollo.
+   La CI no construye imágenes de producción ni despliega nada.
 
 ## Pendientes y propuestas
 

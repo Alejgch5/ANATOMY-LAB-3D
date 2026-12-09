@@ -138,7 +138,14 @@ services:
       - pnpm-store:/pnpm/store
     healthcheck:
       # El primer arranque instala dependencias: start_period da margen (Windows es más lento).
-      test: ['CMD-SHELL', 'wget -q -O /dev/null http://127.0.0.1:5173/ || exit 1']
+      # /@vite/client se pide como script (sin la cabecera, Vite responde con index.html):
+      # falla si los volúmenes de node_modules dejan de estar montados (docs/TESTING.md).
+      test:
+        - CMD-SHELL
+        - >-
+          wget -q -O /dev/null http://127.0.0.1:5173/ &&
+          wget -q -O /dev/null --header 'Sec-Fetch-Dest: script' http://127.0.0.1:5173/@vite/client ||
+          exit 1
       interval: 10s
       timeout: 5s
       retries: 6

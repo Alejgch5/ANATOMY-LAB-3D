@@ -154,6 +154,15 @@ docker compose up --build -d --wait
 - El código se monta como volumen: los cambios se ven sin reconstruir (Django se recarga
   solo; el worker de Celery necesita `docker compose restart worker`).
 
+> **Si también usas pnpm en el anfitrión** (pruebas, E2E o el editor), ejecuta `pnpm install`
+> en el anfitrión **antes** del primer `docker compose up` de un clon nuevo. Si no, Docker crea
+> las carpetas `node_modules` vacías como puntos de montaje (en Linux, de root), y un
+> `pnpm install` posterior en el anfitrión las reemplaza: el contenedor web pierde sus
+> dependencias y la página queda en blanco, con un 404 en `/@vite/client` en la consola del
+> navegador. Ocurre lo mismo si borras `node_modules` con el stack en marcha. Se arregla con
+> `docker compose restart web`. Comprobado en Linux con Docker Engine; no se ha comprobado en
+> Docker Desktop ni en WSL ([detalles](../TESTING.md#primeras-ejecuciones-en-github)).
+
 Crea un administrador (pide correo, nombre, apellidos y contraseña; recibe el rol
 `SYSTEM_ADMIN`):
 
@@ -308,6 +317,7 @@ Los puertos publicados se cambian en `.env` (`POSTGRES_HOST_PORT`, `REDIS_HOST_P
 | `error during connect ... dockerDesktopLinuxEngine`            | Docker Desktop no está en marcha                         | Abre Docker Desktop y espera a que indique _Engine running_                                                                                                       |
 | `corepack: command not found`                                  | Node 25 o superior (sin Corepack)                        | Usa Node 24 con fnm (sección 2)                                                                                                                                   |
 | `corepack enable` falla con `EPERM`                            | Node instalado en `Program Files`                        | Usa fnm (sin administrador) o abre PowerShell como administrador una vez                                                                                          |
+| Página en blanco y 404 en `/@vite/client` (consola)            | Volúmenes de `node_modules` desmontados (sección 5)      | `docker compose restart web`; en un clon nuevo, `pnpm install` en el anfitrión antes del primer `docker compose up`                                               |
 | `web` no llega a _healthy_ en el primer arranque               | La instalación de dependencias tarda                     | Mira `docker compose logs -f web` y repite `docker compose up -d --wait`                                                                                          |
 | `could not connect to server` en modo híbrido                  | `db` no está en marcha o el puerto no coincide           | `docker compose up -d --wait db redis` y revisa `POSTGRES_PORT` en `.env`                                                                                         |
 | «Todavía no hay modelos 3D publicados» en `/viewer`            | Faltan los datos ficticios                               | `docker compose exec backend python manage.py seed_fictitious_content`                                                                                            |

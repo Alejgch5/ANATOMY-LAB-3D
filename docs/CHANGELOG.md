@@ -28,6 +28,12 @@ CI en GitHub. La Fase 5 empezará cuando se autorice.
 - La CI de GitHub fallaba porque los GLB ficticios se habían generado con Node 22. Se
   regeneran con Node 24 (`.nvmrc`), y la prueba de regeneración idéntica solo se exige con esa
   versión.
+- Las E2E de la CI de GitHub fallaban con la web en blanco (404 en `/@vite/client`):
+  `pnpm install` en el anfitrión reemplazaba las carpetas `node_modules` que Docker crea vacías y
+  de root, y el contenedor web perdía sus volúmenes. La CI instala ahora las dependencias del
+  anfitrión antes de levantar el stack y comprueba que Vite sirve los módulos de la web, y la
+  comprobación de salud del contenedor web pide `/@vite/client`. La guía de desarrollo local
+  explica cómo evitarlo y cómo recuperarse (`docker compose restart web`).
 
 ## [0.4.0] - 2026-12-09
 

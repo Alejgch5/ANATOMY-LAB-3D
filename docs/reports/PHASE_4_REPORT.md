@@ -310,5 +310,7 @@ El responsable respondió a las decisiones pendientes:
 - perfiles y objetivos de rendimiento ([ADR 0027](../decisions/0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md));
 - pull request hacia `main` sin fusión automática.
 
-La primera ejecución de la CI en GitHub sacó a la luz el fallo del modelo ficticio generado con
-Node 22, ya corregido; el estado de la CI está en [TESTING](../TESTING.md#integración-continua).
+Las primeras ejecuciones de la CI en GitHub sacaron a la luz dos fallos, ya corregidos: el
+modelo ficticio generado con Node 22 y la pérdida de los volúmenes de `node_modules` del
+contenedor web en el trabajo E2E. Las causas, las correcciones y las limitaciones están en
+[TESTING](../TESTING.md#integración-continua).

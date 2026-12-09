@@ -19,6 +19,7 @@ from .publication import (
     PublishedHierarchyEdge,
     PublishedRelationship,
     PublishedStructure,
+    PublishedTerm,
     PublishedVariant,
 )
 from .relationships import StructureRelationship
@@ -54,6 +55,7 @@ __all__ = [
     "PublishedHierarchyEdge",
     "PublishedRelationship",
     "PublishedStructure",
+    "PublishedTerm",
     "PublishedVariant",
     "RelationshipType",
     "StructureDetail",

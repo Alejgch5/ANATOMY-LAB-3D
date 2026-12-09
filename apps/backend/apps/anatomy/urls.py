@@ -1,6 +1,6 @@
 from django.urls import path
 
-from .api import views
+from .api import glossary, views
 
 urlpatterns = [
     path("systems/", views.SystemListView.as_view(), name="anatomy-systems"),
@@ -23,5 +23,7 @@ urlpatterns = [
         name="anatomy-structure-relations",
     ),
     path("variants/", views.VariantListView.as_view(), name="anatomy-variants"),
+    path("terms/", glossary.GlossaryView.as_view(), name="anatomy-terms"),
+    path("terms/index/", glossary.GlossaryIndexView.as_view(), name="anatomy-terms-index"),
     path("reports/", views.ContentReportCreateView.as_view(), name="anatomy-reports"),
 ]

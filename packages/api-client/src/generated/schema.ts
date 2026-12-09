@@ -200,6 +200,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/anatomy/terms/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Glosario: términos de la terminología publicada */
+        get: operations["anatomy_terms_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/anatomy/terms/index/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Índice alfabético del glosario */
+        get: operations["anatomy_terms_index_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/anatomy/variants/": {
         parameters: {
             query?: never;
@@ -729,6 +763,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/references/sources/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bibliografía: fuentes citadas por el contenido publicado */
+        get: operations["references_sources_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/references/sources/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Fuente citada y contenido publicado que la cita */
+        get: operations["references_sources_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/users/me/": {
         parameters: {
             query?: never;
@@ -861,6 +929,56 @@ export interface components {
             /** Format: uuid */
             variant_id: string | null;
         };
+        CitedBy: {
+            structures: components["schemas"]["CitingStructure"][];
+            activities: components["schemas"]["CitingActivity"][];
+        };
+        CitedSource: {
+            /** Format: uuid */
+            id: string;
+            type: components["schemas"]["SourceTypeEnum"];
+            citation: string;
+            title: string;
+            authors: string;
+            year: number | null;
+            doi: string;
+            pmid: string;
+            isbn: string;
+            url: string;
+            is_fictitious: boolean;
+            structure_count: number;
+            relationship_count: number;
+            activity_count: number;
+        };
+        CitedSourceDetail: {
+            /** Format: uuid */
+            id: string;
+            type: components["schemas"]["SourceTypeEnum"];
+            citation: string;
+            title: string;
+            authors: string;
+            year: number | null;
+            doi: string;
+            pmid: string;
+            isbn: string;
+            url: string;
+            is_fictitious: boolean;
+            structure_count: number;
+            relationship_count: number;
+            activity_count: number;
+            readonly cited_by: components["schemas"]["CitedBy"];
+        };
+        CitingActivity: {
+            kind: components["schemas"]["LearningKindEnum"];
+            slug: string;
+            title: components["schemas"]["BilingualText"];
+        };
+        CitingStructure: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            name: components["schemas"]["BilingualText"];
+        };
         ContentReportCreate: {
             /** Format: uuid */
             readonly id: string;
@@ -951,6 +1069,24 @@ export interface components {
          * @enum {string}
          */
         FileFormatEnum: "GLB" | "GLTF" | "KTX2" | "PNG" | "JPEG" | "WEBP";
+        GlossaryLetter: {
+            /** @description Letra a-z, o «#» para lo que no empieza por letra. */
+            letter: string;
+            count: number;
+        };
+        GlossaryStructure: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            name: components["schemas"]["BilingualText"];
+        };
+        GlossaryTerm: {
+            text: string;
+            language: components["schemas"]["NameLanguageEnum"];
+            type: components["schemas"]["NameTypeEnum"];
+            readonly structure: components["schemas"]["GlossaryStructure"];
+            is_fictitious: boolean;
+        };
         Health: {
             status: components["schemas"]["HealthStatusEnum"];
             service: string;
@@ -1261,6 +1397,36 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Asset"][];
         };
+        PaginatedCitedSourceList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["CitedSource"][];
+        };
+        PaginatedGlossaryTermList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["GlossaryTerm"][];
+        };
         PaginatedLearningItemSummaryList: {
             /** @example 123 */
             count: number;
@@ -1515,6 +1681,17 @@ export interface components {
             url: string;
             is_fictitious: boolean;
         };
+        /**
+         * @description * `BOOK` - Libro
+         *     * `JOURNAL_ARTICLE` - Artículo de revista
+         *     * `ATLAS` - Atlas
+         *     * `TERMINOLOGY` - Estándar terminológico
+         *     * `WEBSITE` - Sitio web
+         *     * `DATABASE` - Base de datos
+         *     * `OTHER` - Otro
+         * @enum {string}
+         */
+        SourceTypeEnum: "BOOK" | "JOURNAL_ARTICLE" | "ATLAS" | "TERMINOLOGY" | "WEBSITE" | "DATABASE" | "OTHER";
         StepRequest: {
             /** @description Paso que el usuario ha visto. */
             position: number;
@@ -1764,6 +1941,8 @@ export interface operations {
                 region?: string;
                 /** @description Un término de búsqueda. */
                 search?: string;
+                /** @description Activos con un nodo verificado de esta estructura (p. ej., sus imágenes). */
+                structure?: string;
                 /**
                  * @description Tipo de activo.
                  *
@@ -2101,6 +2280,71 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["System"][];
+                };
+            };
+        };
+    };
+    anatomy_terms_list: {
+        parameters: {
+            query?: {
+                /**
+                 * @description * `es` - Español
+                 *     * `en` - Inglés
+                 *     * `la` - Latín
+                 */
+                language?: "en" | "es" | "la";
+                /** @description Initial letter (a-z) or # for the rest. */
+                letter?: string;
+                /** @description Qué campo usar para ordenar los resultados. */
+                ordering?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /**
+                 * @description * `PREFERRED` - Nombre preferido
+                 *     * `SYNONYM` - Sinónimo
+                 *     * `EPONYM` - Epónimo
+                 *     * `ABBREVIATION` - Abreviatura
+                 *     * `OBSOLETE` - Término en desuso
+                 */
+                type?: ("ABBREVIATION" | "EPONYM" | "OBSOLETE" | "PREFERRED" | "SYNONYM")[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedGlossaryTermList"];
+                };
+            };
+        };
+    };
+    anatomy_terms_index_list: {
+        parameters: {
+            query?: {
+                language?: "en" | "es" | "la";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GlossaryLetter"][];
                 };
             };
         };
@@ -3322,6 +3566,73 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PaginatedStructureProgressList"];
+                };
+            };
+        };
+    };
+    references_sources_list: {
+        parameters: {
+            query?: {
+                /** @description Qué campo usar para ordenar los resultados. */
+                ordering?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /**
+                 * @description * `BOOK` - Libro
+                 *     * `JOURNAL_ARTICLE` - Artículo de revista
+                 *     * `ATLAS` - Atlas
+                 *     * `TERMINOLOGY` - Estándar terminológico
+                 *     * `WEBSITE` - Sitio web
+                 *     * `DATABASE` - Base de datos
+                 *     * `OTHER` - Otro
+                 */
+                type?: ("ATLAS" | "BOOK" | "DATABASE" | "JOURNAL_ARTICLE" | "OTHER" | "TERMINOLOGY" | "WEBSITE")[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedCitedSourceList"];
+                };
+            };
+        };
+    };
+    references_sources_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CitedSourceDetail"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };

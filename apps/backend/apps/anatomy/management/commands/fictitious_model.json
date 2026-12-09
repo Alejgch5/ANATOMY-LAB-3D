@@ -124,5 +124,48 @@
   "unmapped_nodes": [
     "unmapped_ring_example_L",
     "unmapped_ring_example_R"
+  ],
+  "images": [
+    {
+      "storage_key": "ficticio/brazo/v1/esquema-anterior.png",
+      "size_bytes": 2556,
+      "checksum_sha256": "f4117a1873b274fc8d5d2a7c4eb65e3120c1101b3dda82e3e180d82970e4f667",
+      "width": 640,
+      "height": 400,
+      "legend": [
+        {
+          "key": "leyenda-piel",
+          "structure": "skin"
+        },
+        {
+          "key": "leyenda-hueso",
+          "structure": "bone_a"
+        },
+        {
+          "key": "leyenda-musculo",
+          "structure": "muscle"
+        },
+        {
+          "key": "leyenda-musculo-b",
+          "structure": "muscle_b"
+        },
+        {
+          "key": "leyenda-articulacion",
+          "structure": "joint"
+        },
+        {
+          "key": "leyenda-nervio",
+          "structure": "nerve"
+        },
+        {
+          "key": "leyenda-arteria",
+          "structure": "artery"
+        },
+        {
+          "key": "leyenda-vena",
+          "structure": "vein"
+        }
+      ]
+    }
   ]
 }

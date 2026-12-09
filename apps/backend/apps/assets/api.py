@@ -130,6 +130,10 @@ class AssetFilter(django_filters.FilterSet):
     type = django_filters.ChoiceFilter(
         field_name="asset_type", choices=AssetType.choices, label="Tipo de activo."
     )
+    structure = django_filters.UUIDFilter(
+        method="filter_structure",
+        label="Activos con un nodo verificado de esta estructura (p. ej., sus imágenes).",
+    )
 
     class Meta:
         model = AnatomicalAsset
@@ -137,6 +141,11 @@ class AssetFilter(django_filters.FilterSet):
 
     def filter_region(self, queryset, name: str, value: str):
         return queryset.filter(region_id__in=region_with_descendants(value))
+
+    def filter_structure(self, queryset, name: str, value):
+        return queryset.filter(
+            mappings__structure_id=value, mappings__status=MappingStatus.VERIFIED
+        ).distinct()
 
 
 def approved_assets():
@@ -173,7 +182,8 @@ class AssetManifestView(generics.GenericAPIView):
     serializer_class = ManifestSerializer
 
     def get_queryset(self):
-        return approved_assets()
+        # Solo los modelos 3D tienen manifiesto (las imágenes no se abren en el visor).
+        return approved_assets().filter(asset_type=AssetType.MODEL_3D)
 
     def get(self, request, id) -> Response:
         asset = get_object_or_404(self.get_queryset(), pk=id)
@@ -199,6 +209,7 @@ class StructureAssetsView(generics.ListAPIView):
         assets = (
             approved_assets()
             .filter(
+                asset_type=AssetType.MODEL_3D,
                 mappings__structure_id=published.structure_id,
                 mappings__status=MappingStatus.VERIFIED,
             )

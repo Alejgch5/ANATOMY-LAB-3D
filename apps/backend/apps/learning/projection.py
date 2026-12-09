@@ -4,6 +4,7 @@ from datetime import datetime
 from typing import Any
 
 from apps.anatomy.services.text import normalize_search
+from apps.references.usage import project_citations, snapshot_source_ids, unproject_citations
 
 from .models import LearningItem, PublishedLearningItem
 from .scenes import scene_structure_ids
@@ -49,7 +50,9 @@ def project_item(item: LearningItem, snapshot: dict[str, Any], published_at: dat
             "published_at": published_at,
         },
     )
+    project_citations(item.kind, item.pk, snapshot_source_ids(snapshot))
 
 
 def unproject_item(item: LearningItem) -> None:
     PublishedLearningItem.objects.filter(item_id=item.pk).delete()
+    unproject_citations(item.kind, item.pk)

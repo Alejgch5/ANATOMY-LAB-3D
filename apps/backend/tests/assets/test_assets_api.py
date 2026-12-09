@@ -90,3 +90,29 @@ def test_manifest_is_only_served_for_approved_assets(bare_client, scene) -> None
     assert {node["node"] for node in manifest["nodes"]} == {"m_left", "m_right"}
     assert manifest["nodes"][0]["structure_code"] == scene["muscle"].code
     assert bare_client.get(f"{BASE}/assets/{scene['proposed'].pk}/manifest/").status_code == 404
+
+
+def test_images_never_reach_the_3d_viewer(bare_client, scene, editor) -> None:
+    image = make_asset(
+        scene["approved"].provenance,
+        title="[FICTICIO] Esquema mapeado",
+        asset_type="IMAGE",
+        alt_text_es="[FICTICIO] Texto alternativo",
+    )
+    approve_asset(image, editor)
+    mapping = AssetStructureMapping.objects.create(
+        asset=image, node_name="leyenda-1", structure=scene["muscle"]
+    )
+    set_mapping_status(mapping, editor, MappingStatus.VERIFIED)
+    muscle = scene["muscle"].pk
+
+    structure_assets = bare_client.get(f"{BASE}/structures/{muscle}/assets/").json()
+    assert [item["asset"]["title"] for item in structure_assets] == ["[FICTICIO] Miembro superior"]
+    assert bare_client.get(f"{BASE}/assets/{image.pk}/manifest/").status_code == 404
+
+    def titles(**query) -> list[str]:
+        body = bare_client.get(f"{BASE}/assets/", query).json()
+        return [item["title"] for item in body["results"]]
+
+    assert titles(structure=muscle) == ["[FICTICIO] Esquema mapeado", "[FICTICIO] Miembro superior"]
+    assert titles(structure=muscle, type="IMAGE") == ["[FICTICIO] Esquema mapeado"]

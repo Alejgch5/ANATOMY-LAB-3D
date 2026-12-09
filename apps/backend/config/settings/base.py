@@ -288,6 +288,7 @@ SPECTACULAR_SETTINGS = {
         "LearningKindEnum": "apps.learning.choices.LearningKind",
         "LearningLevelEnum": "apps.learning.choices.LearningLevel",
         "CameraViewEnum": "apps.learning.choices.CameraView",
+        "SourceTypeEnum": "apps.references.models.SourceType",
     },
 }
 

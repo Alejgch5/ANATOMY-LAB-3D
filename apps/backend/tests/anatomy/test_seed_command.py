@@ -10,6 +10,7 @@ from django.test import override_settings
 
 from apps.anatomy.management.commands import seed_fictitious_content
 from apps.anatomy.models import PublishedRelationship, PublishedStructure
+from apps.learning.models import PublishedLearningItem
 
 pytestmark = pytest.mark.django_db
 
@@ -24,7 +25,8 @@ def test_seed_creates_published_fictitious_content(bare_client) -> None:
     assert PublishedRelationship.objects.count() == 20
     assert not PublishedStructure.objects.exclude(name_es__startswith="[FICTICIO]").exists()
     assert PublishedStructure.objects.get(name_es="[FICTICIO] Piel de ejemplo").layer == "SKIN"
-    assets = bare_client.get("/api/v1/anatomy/assets/").json()["results"]
+    models = {"type": "MODEL_3D"}  # la lista completa incluye también la imagen del esquema
+    assets = bare_client.get("/api/v1/anatomy/assets/", models).json()["results"]
     manifest = bare_client.get(f"/api/v1/anatomy/assets/{assets[0]['id']}/manifest/").json()
     assert manifest["is_fictitious"] is True
     assert manifest["asset"]["lods"] == ["HIGH", "LOW"]
@@ -91,6 +93,37 @@ def test_seed_fills_the_cards_needed_by_the_first_demo(bare_client) -> None:
     }
 
 
+@override_settings(ANATOMY_ASSETS_BASE_URL="/dev-assets")
+def test_seed_publishes_the_learning_content_and_the_library(bare_client) -> None:
+    call_command("seed_fictitious_content", stdout=StringIO())
+
+    items = bare_client.get("/api/v1/learning/items/").json()["results"]
+    assert sorted((item["kind"], item["slug"], item["step_count"]) for item in items) == [
+        ("DISSECTION", "ficticio-diseccion-brazo", 3),
+        ("LESSON", "ficticio-leccion-brazo", 4),
+        ("LESSON", "ficticio-leccion-capas", 3),
+        ("TOUR", "ficticio-recorrido-nervio", 4),
+    ]
+    assert all(item["is_fictitious"] for item in items)
+    dissection = bare_client.get("/api/v1/learning/dissections/ficticio-diseccion-brazo/").json()
+    assert "NO es un protocolo de disección validado" in dissection["summary"]["es"]
+    assert len(dissection["steps"][2]["scene"]["hide"]) == 2  # piel y fascia ya retiradas
+    lesson = bare_client.get("/api/v1/learning/lessons/ficticio-leccion-brazo/").json()
+    image = lesson["steps"][3]["image"]
+    data = MODEL_DATA["images"][0]
+    assert image["files"][0]["url"] == f"/dev-assets/{data['storage_key']}"
+    assert image["alt_text"]["es"].startswith("[FICTICIO]")
+
+    images = bare_client.get("/api/v1/anatomy/assets/", {"type": "IMAGE"}).json()["results"]
+    assert [entry["title"] for entry in images] == ["[FICTICIO] Esquema de ejemplo del brazo"]
+    assert images[0]["files"][0]["size_bytes"] == data["size_bytes"]
+    # El visor solo recibe modelos 3D: la imagen no tiene manifiesto.
+    assert bare_client.get(f"/api/v1/anatomy/assets/{images[0]['id']}/manifest/").status_code == 404
+    assert bare_client.get("/api/v1/anatomy/terms/").json()["count"] > 12
+    manual = bare_client.get("/api/v1/references/sources/").json()["results"][0]
+    assert (manual["structure_count"], manual["activity_count"]) == (12, 4)
+
+
 def test_seed_refuses_to_duplicate_and_can_reset() -> None:
     call_command("seed_fictitious_content", stdout=StringIO())
 
@@ -98,6 +131,7 @@ def test_seed_refuses_to_duplicate_and_can_reset() -> None:
         call_command("seed_fictitious_content", stdout=StringIO())
     call_command("seed_fictitious_content", "--reset", stdout=StringIO())
     assert PublishedStructure.objects.count() == 12
+    assert PublishedLearningItem.objects.count() == 4
 
 
 @override_settings(ANATOMY_ALLOW_FICTITIOUS_CONTENT=False)

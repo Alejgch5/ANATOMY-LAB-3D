@@ -169,3 +169,34 @@ class PublishedVariant(models.Model):
 
     def __str__(self) -> str:
         return str(self.variant_id)
+
+
+class PublishedTerm(models.Model):
+    """Glosario de la biblioteca (Fase 5): cada término de la terminología publicada.
+
+    ``normalized`` (minúsculas y sin tildes) ordena y busca; ``initial`` es su primera
+    letra (a-z) o «#» para el resto, y sirve para el índice alfabético.
+    """
+
+    structure = models.ForeignKey(
+        AnatomicalStructure, on_delete=models.CASCADE, related_name="published_terms"
+    )
+    language = models.CharField(max_length=2)
+    term_type = models.CharField(max_length=16)
+    text = models.CharField(max_length=255)
+    normalized = models.CharField(max_length=255)
+    initial = models.CharField(max_length=1)
+    is_fictitious = models.BooleanField(default=False)
+
+    class Meta:
+        db_table = "published_terms"
+        ordering = ["normalized", "language", "id"]
+        indexes = [
+            models.Index(fields=["initial", "normalized"], name="published_terms_initial_idx"),
+            GinIndex(
+                fields=["normalized"], opclasses=["gin_trgm_ops"], name="published_terms_trgm"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.text} ({self.language})"

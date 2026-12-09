@@ -73,6 +73,13 @@ paths:
         schema:
           type: string
       - in: query
+        name: structure
+        schema:
+          type: string
+          format: uuid
+        description: Activos con un nodo verificado de esta estructura (p. ej., sus
+          imágenes).
+      - in: query
         name: type
         schema:
           type: string
@@ -508,6 +515,111 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/System'
+          description: ''
+  /api/v1/anatomy/terms/:
+    get:
+      operationId: anatomy_terms_list
+      summary: 'Glosario: términos de la terminología publicada'
+      parameters:
+      - in: query
+        name: language
+        schema:
+          type: string
+          enum:
+          - en
+          - es
+          - la
+        description: |-
+          * `es` - Español
+          * `en` - Inglés
+          * `la` - Latín
+      - in: query
+        name: letter
+        schema:
+          type: string
+        description: 'Initial letter (a-z) or # for the rest.'
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - in: query
+        name: type
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - ABBREVIATION
+            - EPONYM
+            - OBSOLETE
+            - PREFERRED
+            - SYNONYM
+        description: |-
+          * `PREFERRED` - Nombre preferido
+          * `SYNONYM` - Sinónimo
+          * `EPONYM` - Epónimo
+          * `ABBREVIATION` - Abreviatura
+          * `OBSOLETE` - Término en desuso
+        explode: true
+        style: form
+      tags:
+      - anatomy
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedGlossaryTermList'
+          description: ''
+  /api/v1/anatomy/terms/index/:
+    get:
+      operationId: anatomy_terms_index_list
+      summary: Índice alfabético del glosario
+      parameters:
+      - in: query
+        name: language
+        schema:
+          type: string
+          enum:
+          - en
+          - es
+          - la
+      tags:
+      - anatomy
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/GlossaryLetter'
           description: ''
   /api/v1/anatomy/variants/:
     get:
@@ -1843,6 +1955,101 @@ paths:
               schema:
                 $ref: '#/components/schemas/PaginatedStructureProgressList'
           description: ''
+  /api/v1/references/sources/:
+    get:
+      operationId: references_sources_list
+      summary: 'Bibliografía: fuentes citadas por el contenido publicado'
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - in: query
+        name: type
+        schema:
+          type: array
+          items:
+            type: string
+            title: Tipo
+            enum:
+            - ATLAS
+            - BOOK
+            - DATABASE
+            - JOURNAL_ARTICLE
+            - OTHER
+            - TERMINOLOGY
+            - WEBSITE
+        description: |-
+          * `BOOK` - Libro
+          * `JOURNAL_ARTICLE` - Artículo de revista
+          * `ATLAS` - Atlas
+          * `TERMINOLOGY` - Estándar terminológico
+          * `WEBSITE` - Sitio web
+          * `DATABASE` - Base de datos
+          * `OTHER` - Otro
+        explode: true
+        style: form
+      tags:
+      - references
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCitedSourceList'
+          description: ''
+  /api/v1/references/sources/{id}/:
+    get:
+      operationId: references_sources_retrieve
+      summary: Fuente citada y contenido publicado que la cita
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - references
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CitedSourceDetail'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
   /api/v1/users/me/:
     get:
       operationId: users_me_retrieve
@@ -2115,6 +2322,149 @@ components:
       - scope
       - source
       - variant_id
+    CitedBy:
+      type: object
+      properties:
+        structures:
+          type: array
+          items:
+            $ref: '#/components/schemas/CitingStructure'
+        activities:
+          type: array
+          items:
+            $ref: '#/components/schemas/CitingActivity'
+      required:
+      - activities
+      - structures
+    CitedSource:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          $ref: '#/components/schemas/SourceTypeEnum'
+        citation:
+          type: string
+        title:
+          type: string
+        authors:
+          type: string
+        year:
+          type: integer
+          nullable: true
+        doi:
+          type: string
+        pmid:
+          type: string
+        isbn:
+          type: string
+        url:
+          type: string
+        is_fictitious:
+          type: boolean
+        structure_count:
+          type: integer
+        relationship_count:
+          type: integer
+        activity_count:
+          type: integer
+      required:
+      - activity_count
+      - authors
+      - citation
+      - doi
+      - id
+      - is_fictitious
+      - isbn
+      - pmid
+      - relationship_count
+      - structure_count
+      - title
+      - type
+      - url
+      - year
+    CitedSourceDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          $ref: '#/components/schemas/SourceTypeEnum'
+        citation:
+          type: string
+        title:
+          type: string
+        authors:
+          type: string
+        year:
+          type: integer
+          nullable: true
+        doi:
+          type: string
+        pmid:
+          type: string
+        isbn:
+          type: string
+        url:
+          type: string
+        is_fictitious:
+          type: boolean
+        structure_count:
+          type: integer
+        relationship_count:
+          type: integer
+        activity_count:
+          type: integer
+        cited_by:
+          allOf:
+          - $ref: '#/components/schemas/CitedBy'
+          readOnly: true
+      required:
+      - activity_count
+      - authors
+      - citation
+      - cited_by
+      - doi
+      - id
+      - is_fictitious
+      - isbn
+      - pmid
+      - relationship_count
+      - structure_count
+      - title
+      - type
+      - url
+      - year
+    CitingActivity:
+      type: object
+      properties:
+        kind:
+          $ref: '#/components/schemas/LearningKindEnum'
+        slug:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+        title:
+          $ref: '#/components/schemas/BilingualText'
+      required:
+      - kind
+      - slug
+      - title
+    CitingStructure:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        name:
+          $ref: '#/components/schemas/BilingualText'
+      required:
+      - code
+      - id
+      - name
     ContentReportCreate:
       type: object
       properties:
@@ -2308,6 +2658,52 @@ components:
         * `PNG` - PNG
         * `JPEG` - JPEG
         * `WEBP` - WebP
+    GlossaryLetter:
+      type: object
+      properties:
+        letter:
+          type: string
+          description: Letra a-z, o «#» para lo que no empieza por letra.
+        count:
+          type: integer
+      required:
+      - count
+      - letter
+    GlossaryStructure:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        name:
+          $ref: '#/components/schemas/BilingualText'
+      required:
+      - code
+      - id
+      - name
+    GlossaryTerm:
+      type: object
+      properties:
+        text:
+          type: string
+        language:
+          $ref: '#/components/schemas/NameLanguageEnum'
+        type:
+          $ref: '#/components/schemas/NameTypeEnum'
+        structure:
+          allOf:
+          - $ref: '#/components/schemas/GlossaryStructure'
+          readOnly: true
+        is_fictitious:
+          type: boolean
+      required:
+      - is_fictitious
+      - language
+      - structure
+      - text
+      - type
     Health:
       type: object
       properties:
@@ -3082,6 +3478,52 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Asset'
+    PaginatedCitedSourceList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CitedSource'
+    PaginatedGlossaryTermList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/GlossaryTerm'
     PaginatedLearningItemSummaryList:
       type: object
       required:
@@ -3612,6 +4054,24 @@ components:
       - type
       - url
       - year
+    SourceTypeEnum:
+      enum:
+      - BOOK
+      - JOURNAL_ARTICLE
+      - ATLAS
+      - TERMINOLOGY
+      - WEBSITE
+      - DATABASE
+      - OTHER
+      type: string
+      description: |-
+        * `BOOK` - Libro
+        * `JOURNAL_ARTICLE` - Artículo de revista
+        * `ATLAS` - Atlas
+        * `TERMINOLOGY` - Estándar terminológico
+        * `WEBSITE` - Sitio web
+        * `DATABASE` - Base de datos
+        * `OTHER` - Otro
     StepRequest:
       type: object
       properties:

@@ -786,6 +786,11 @@ export class AnatomyViewer {
     if (ids.length > 0) await this.frameStructures(ids);
   }
 
+  /** Acerca (1) o aleja (-1) la cámara un paso: botones de la barra inferior del visor. */
+  zoom(direction: 1 | -1): boolean {
+    return this.cameraManager?.zoom(direction) ?? false;
+  }
+
   /** Teclado del lienzo: flechas, +/-, F (encuadrar la selección) y Escape. */
   handleKey(key: string): boolean {
     if (key === 'Escape') {

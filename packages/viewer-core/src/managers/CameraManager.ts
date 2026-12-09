@@ -145,6 +145,13 @@ export class CameraManager {
     return this.controls?.onChange(listener) ?? (() => undefined);
   }
 
+  /** Acerca (``direction`` = 1) o aleja (-1) un paso. Devuelve false si no hay controles. */
+  zoom(direction: 1 | -1): boolean {
+    if (!this.controls) return false;
+    void this.controls.dolly(direction * this.lastDistance * DOLLY_FACTOR, this.transition);
+    return true;
+  }
+
   /** Teclado: flechas rotan, + y - acercan o alejan. Devuelve true si la tecla se usó. */
   handleKey(key: string): boolean {
     if (!this.controls) return false;
@@ -153,9 +160,9 @@ export class CameraManager {
       ArrowRight: () => this.controls?.rotate(ROTATE_STEP, 0, this.transition),
       ArrowUp: () => this.controls?.rotate(0, -ROTATE_STEP, this.transition),
       ArrowDown: () => this.controls?.rotate(0, ROTATE_STEP, this.transition),
-      '+': () => this.controls?.dolly(this.lastDistance * DOLLY_FACTOR, this.transition),
-      '=': () => this.controls?.dolly(this.lastDistance * DOLLY_FACTOR, this.transition),
-      '-': () => this.controls?.dolly(-this.lastDistance * DOLLY_FACTOR, this.transition),
+      '+': () => this.zoom(1),
+      '=': () => this.zoom(1),
+      '-': () => this.zoom(-1),
     };
     const action = actions[key];
     if (!action) return false;

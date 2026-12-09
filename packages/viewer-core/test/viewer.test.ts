@@ -332,6 +332,7 @@ describe('AnatomyViewer: lienzo e interacción', () => {
     const { camera } = attach(viewer, false);
     expect(camera.position.z).toBeGreaterThan(0);
     expect(viewer.handleKey('ArrowLeft')).toBe(false);
+    expect(viewer.zoom(1)).toBe(false);
   });
 });
 
@@ -457,6 +458,10 @@ describe('AnatomyViewer: comandos', () => {
     expect(viewer.handleKey('ArrowLeft')).toBe(true);
     expect(controls.rotate).toHaveBeenCalled();
     expect(viewer.handleKey('q')).toBe(false);
+    expect(viewer.zoom(1)).toBe(true);
+    expect(controls.dolly.mock.lastCall?.[0]).toBeGreaterThan(0);
+    expect(viewer.zoom(-1)).toBe(true);
+    expect(controls.dolly.mock.lastCall?.[0]).toBeLessThan(0);
     viewer.setReducedMotion(true);
     await viewer.setView('ANTERIOR');
     expect(controls.setLookAt).toHaveBeenLastCalledWith(

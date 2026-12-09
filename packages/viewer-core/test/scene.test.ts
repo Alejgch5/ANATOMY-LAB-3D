@@ -144,6 +144,7 @@ describe('CameraManager', () => {
     expect(camera.position.x).toBeGreaterThan(0);
     expect(manager.hasControls).toBe(false);
     expect(manager.handleKey('ArrowLeft')).toBe(false);
+    expect(manager.zoom(1)).toBe(false);
     expect(manager.update(0.016)).toBe(false);
     expect(manager.saveView()).toBeNull();
     manager.onChange(() => undefined)();
@@ -205,6 +206,8 @@ describe('CameraManager', () => {
     expect(controls.dolly).toHaveBeenCalledTimes(3);
     expect(controls.dolly.mock.calls[0]?.[0]).toBeGreaterThan(0);
     expect(controls.dolly.mock.calls[2]?.[0]).toBeLessThan(0);
+    expect(manager.zoom(-1)).toBe(true);
+    expect(controls.dolly.mock.calls[3]?.[0]).toBe(controls.dolly.mock.calls[2]?.[0]);
     expect(manager.handleKey('x')).toBe(false);
   });
 

@@ -43,9 +43,31 @@ def test_only_system_admins_approve_and_every_step_is_required(editor, superuser
         approve_provenance(incomplete, superuser)
     assert len(excinfo.value.messages) >= 5
 
+    # Las modificaciones y los permisos de redistribución son obligatorios (decisión del
+    # responsable del 9 de diciembre de 2026).
+    with pytest.raises(AssetError) as excinfo:
+        approve_provenance(
+            make_provenance(modifications=" ", redistribution=TriState.UNKNOWN), superuser
+        )
+    assert len(excinfo.value.messages) == 2
+
     record = approve_provenance(make_provenance(), superuser, note="Prueba.")
     assert record.status == ProvenanceStatus.APPROVED
     assert record.approved_by == superuser
+
+
+def test_initial_3d_sources_keep_their_evaluation_from_official_sources() -> None:
+    # Evaluación del 9-12-2026 (migración 0004): nada aprobado y lo no verificado, como tal.
+    z_anatomy = ProvenanceRecord.objects.get(code="PRV-0001")
+    assert z_anatomy.status == ProvenanceStatus.EVALUATING
+    assert (z_anatomy.license_name, z_anatomy.license_version) == ("CC BY-SA", "4.0")
+    assert "CC BY-NC-SA 4.0" in z_anatomy.restrictions
+    assert "EXCLUIDOS" in z_anatomy.restrictions
+    assert z_anatomy.redistribution == TriState.UNKNOWN
+    bodyparts = ProvenanceRecord.objects.get(code="PRV-0002")
+    assert bodyparts.status == ProvenanceStatus.EVALUATING
+    assert bodyparts.license_name == "Por verificar en la fuente oficial"
+    assert bodyparts.share_alike == TriState.UNKNOWN
 
 
 def test_rejection_needs_a_reason(superuser) -> None:
@@ -66,6 +88,12 @@ def test_assets_need_approved_commercial_provenance_and_files(editor, superuser)
     with pytest.raises(AssetError) as excinfo:
         approve_asset(make_asset(non_commercial, title="NC"), editor)
     assert "uso comercial" in excinfo.value.messages[0]
+
+    # La web y las apps envían los archivos a cada dispositivo: deben poder redistribuirse.
+    closed = approve_provenance(make_provenance(redistribution=TriState.NO), superuser)
+    with pytest.raises(AssetError) as excinfo:
+        approve_asset(make_asset(closed, title="Sin redistribución"), editor)
+    assert "redistribución" in excinfo.value.messages[0]
 
     approved = approve_provenance(make_provenance(), superuser)
     with pytest.raises(AssetError) as excinfo:

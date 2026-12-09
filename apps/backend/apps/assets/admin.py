@@ -39,9 +39,17 @@ class ProvenanceRecordAdmin(
         "license_name",
         "commercial_use",
         "share_alike",
+        "redistribution",
         "status",
     )
-    list_filter = ("status", "material_type", "commercial_use", "share_alike", "is_fictitious")
+    list_filter = (
+        "status",
+        "material_type",
+        "commercial_use",
+        "share_alike",
+        "redistribution",
+        "is_fictitious",
+    )
     search_fields = ("code", "material", "author", "license_name")
     formfield_overrides = URL_FIELD_OVERRIDES
     readonly_fields = (
@@ -77,6 +85,7 @@ class ProvenanceRecordAdmin(
                     "modifications",
                     "commercial_use",
                     "share_alike",
+                    "redistribution",
                     "material_version",
                     "retrieved_at",
                     "checksum_sha256",

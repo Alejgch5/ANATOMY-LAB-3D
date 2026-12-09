@@ -18,8 +18,10 @@ def make_provenance(**overrides: Any) -> ProvenanceRecord:
         "license_name": "Licencia ficticia de prueba",
         "license_url": "https://example.com/licencia-ficticia",
         "attribution_text": "[FICTICIO] Atribución de prueba",
+        "modifications": "Ninguna.",
         "commercial_use": TriState.YES,
         "share_alike": TriState.NO,
+        "redistribution": TriState.YES,
         "material_version": "1.0",
         "is_fictitious": True,
     }

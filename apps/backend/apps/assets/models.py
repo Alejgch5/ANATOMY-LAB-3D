@@ -64,6 +64,16 @@ class ProvenanceRecord(TimeStampedModel):
     share_alike = models.CharField(
         _("share-alike required"), max_length=8, choices=TriState.choices, default=TriState.UNKNOWN
     )
+    redistribution = models.CharField(
+        _("redistribution allowed"),
+        max_length=8,
+        choices=TriState.choices,
+        default=TriState.UNKNOWN,
+        help_text=_(
+            "Whether the license lets us distribute the material or its adaptations to users "
+            "(the web and the apps send the files to every device)."
+        ),
+    )
     material_version = models.CharField(_("material version"), max_length=100, blank=True)
     retrieved_at = models.DateField(_("retrieved on"), null=True, blank=True)
     checksum_sha256 = models.CharField(_("SHA-256 checksum"), max_length=64, blank=True)
@@ -124,6 +134,10 @@ class ProvenanceRecord(TimeStampedModel):
             errors.append(gettext("Determine whether commercial use is allowed."))
         if self.share_alike == TriState.UNKNOWN:
             errors.append(gettext("Determine whether adaptations must be shared alike."))
+        if self.redistribution == TriState.UNKNOWN:
+            errors.append(gettext("Determine whether the material may be redistributed."))
+        if not self.modifications.strip():
+            errors.append(gettext("Describe the modifications, or state that there are none."))
         if not (self.material_version or self.retrieved_at):
             errors.append(gettext("Record the version or retrieval date of the material."))
         return errors
@@ -194,6 +208,8 @@ class AnatomicalAsset(TimeStampedModel):
             errors.append(gettext("The provenance record must be approved first."))
         elif self.provenance.commercial_use != TriState.YES:
             errors.append(gettext("The license of the material must allow commercial use."))
+        elif self.provenance.redistribution != TriState.YES:
+            errors.append(gettext("The license of the material must allow redistribution."))
         if not self.files.exists():
             errors.append(gettext("Add at least one file."))
         return errors

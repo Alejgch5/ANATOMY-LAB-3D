@@ -2052,3 +2052,63 @@ msgstr ""
 
 msgid "Write the alternative text of the image (Spanish)."
 msgstr "Escribe el texto alternativo de la imagen (español)."
+
+msgid "Progress"
+msgstr "Progreso"
+
+msgid "In progress"
+msgstr "En curso"
+
+msgid "Completed"
+msgstr "Completada"
+
+msgid "Seen"
+msgstr "Vista"
+
+msgid "Studied"
+msgstr "Estudiada"
+
+msgid "current step"
+msgstr "paso actual"
+
+msgid "version followed"
+msgstr "versión seguida"
+
+msgid "times completed"
+msgstr "veces completada"
+
+msgid "started at"
+msgstr "empezada el"
+
+msgid "last completed at"
+msgstr "completada por última vez el"
+
+msgid "last activity"
+msgstr "última actividad"
+
+msgid "learning progress"
+msgstr "progreso de aprendizaje"
+
+msgid "times studied"
+msgstr "veces estudiada"
+
+msgid "first seen at"
+msgstr "vista por primera vez el"
+
+msgid "last seen at"
+msgstr "vista por última vez el"
+
+msgid "last studied at"
+msgstr "estudiada por última vez el"
+
+msgid "structure studied"
+msgstr "estructura estudiada"
+
+msgid "structures studied"
+msgstr "estructuras estudiadas"
+
+msgid "steps done"
+msgstr "pasos hechos"
+
+msgid "This step does not exist."
+msgstr "Este paso no existe."

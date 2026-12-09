@@ -1,0 +1,156 @@
+"""API del progreso (/api/v1/progress/): solo los datos del propio usuario autenticado."""
+
+from django.shortcuts import get_object_or_404
+from django.utils.translation import gettext_lazy as _
+from drf_spectacular.utils import extend_schema
+from rest_framework import generics
+from rest_framework.exceptions import ValidationError
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.request import Request
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from apps.core.exceptions import ErrorResponseSerializer
+from apps.learning.choices import LearningKind
+from apps.learning.models import PublishedLearningItem
+
+from .. import services
+from ..models import LearningProgress, MasteryLevel, ProgressStatus, StructureMastery
+from .serializers import (
+    DashboardSerializer,
+    NotStarted,
+    ProgressSerializer,
+    StepSerializer,
+    StructureProgressSerializer,
+)
+
+TAGS = ["progress"]
+ERROR = ErrorResponseSerializer
+PRIVATE = (IsAuthenticated,)
+
+
+class DashboardView(APIView):
+    permission_classes = PRIVATE
+
+    @extend_schema(
+        tags=TAGS,
+        summary="Panel de progreso",
+        description=(
+            "Totales por tipo de actividad, estructuras vistas y estudiadas, actividades en "
+            "curso y completadas, y recomendaciones con su motivo."
+        ),
+        responses={200: DashboardSerializer, 401: ERROR},
+    )
+    def get(self, request: Request) -> Response:
+        return Response(DashboardSerializer(services.dashboard(request.user)).data)
+
+
+class ActivityHistoryView(generics.ListAPIView):
+    permission_classes = PRIVATE
+    serializer_class = ProgressSerializer
+
+    @extend_schema(tags=TAGS, summary="Historial de actividades del usuario")
+    def get(self, request: Request, *args, **kwargs) -> Response:
+        return super().get(request, *args, **kwargs)
+
+    def get_queryset(self):
+        if getattr(self, "swagger_fake_view", False):  # generación del esquema OpenAPI
+            return LearningProgress.objects.none()
+        queryset = LearningProgress.objects.filter(user=self.request.user).select_related(
+            "item__published"
+        )
+        if self.request.query_params.get("status") in ProgressStatus.values:
+            queryset = queryset.filter(status=self.request.query_params["status"])
+        return queryset
+
+
+class ActivityProgressView(APIView):
+    """Progreso del usuario en una actividad publicada (por tipo e identificador)."""
+
+    permission_classes = PRIVATE
+    kind: str = LearningKind.LESSON
+
+    def _published(self, slug: str) -> PublishedLearningItem:
+        return get_object_or_404(PublishedLearningItem, kind=self.kind, slug=slug)
+
+    def _respond(self, entry, published: PublishedLearningItem) -> Response:
+        return Response(ProgressSerializer(entry or NotStarted(published.item)).data)
+
+    @extend_schema(
+        tags=TAGS,
+        summary="Progreso en una actividad",
+        description="Si no la ha empezado, responde con el estado NOT_STARTED.",
+        responses={200: ProgressSerializer, 401: ERROR, 404: ERROR},
+    )
+    def get(self, request: Request, slug: str) -> Response:
+        published = self._published(slug)
+        entry = LearningProgress.objects.filter(user=request.user, item=published.item).first()
+        return self._respond(entry, published)
+
+    @extend_schema(
+        tags=TAGS,
+        summary="Registrar el paso actual",
+        description="Guarda el paso en que está el usuario y lo marca como visto.",
+        request=StepSerializer,
+        responses={200: ProgressSerializer, 400: ERROR, 401: ERROR, 404: ERROR},
+    )
+    def put(self, request: Request, slug: str) -> Response:
+        published = self._published(slug)
+        serializer = StepSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            entry = services.record_step(
+                request.user, published, serializer.validated_data["position"]
+            )
+        except services.StepOutOfRangeError as exc:
+            raise ValidationError({"position": [_("This step does not exist.")]}) from exc
+        return self._respond(entry, published)
+
+    @extend_schema(
+        tags=TAGS,
+        summary="Volver a empezar una actividad",
+        description="Vuelve al primer paso; conserva cuántas veces se completó y cuándo.",
+        request=None,
+        responses={200: ProgressSerializer, 401: ERROR, 404: ERROR},
+    )
+    def delete(self, request: Request, slug: str) -> Response:
+        published = self._published(slug)
+        return self._respond(services.restart(request.user, published), published)
+
+
+class ActivityCompleteView(ActivityProgressView):
+    # El recurso «complete» solo admite POST (el resto responde 405).
+    http_method_names = ["post", "options"]
+
+    @extend_schema(
+        tags=TAGS,
+        summary="Completar una actividad",
+        description=(
+            "Marca la actividad como completada y sus estructuras clave como estudiadas. Es "
+            "idempotente hasta que se vuelva a empezar."
+        ),
+        request=None,
+        responses={200: ProgressSerializer, 401: ERROR, 404: ERROR},
+    )
+    def post(self, request: Request, slug: str) -> Response:
+        published = self._published(slug)
+        return self._respond(services.complete(request.user, published), published)
+
+
+class StructureProgressView(generics.ListAPIView):
+    permission_classes = PRIVATE
+    serializer_class = StructureProgressSerializer
+
+    @extend_schema(tags=TAGS, summary="Estructuras vistas y estudiadas por el usuario")
+    def get(self, request: Request, *args, **kwargs) -> Response:
+        return super().get(request, *args, **kwargs)
+
+    def get_queryset(self):
+        if getattr(self, "swagger_fake_view", False):  # generación del esquema OpenAPI
+            return StructureMastery.objects.none()
+        queryset = StructureMastery.objects.filter(user=self.request.user).select_related(
+            "structure__published"
+        )
+        if self.request.query_params.get("level") in MasteryLevel.values:
+            queryset = queryset.filter(level=self.request.query_params["level"])
+        return queryset

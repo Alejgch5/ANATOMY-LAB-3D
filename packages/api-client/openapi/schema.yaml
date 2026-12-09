@@ -1299,6 +1299,550 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: ''
+  /api/v1/progress/activities/:
+    get:
+      operationId: progress_activities_list
+      summary: Historial de actividades del usuario
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - progress
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedProgressList'
+          description: ''
+  /api/v1/progress/activities/dissections/{slug}/:
+    get:
+      operationId: progress_activities_dissections_retrieve
+      description: Si no la ha empezado, responde con el estado NOT_STARTED.
+      summary: Progreso en una actividad
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - progress
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Progress'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+    put:
+      operationId: progress_activities_dissections_update
+      description: Guarda el paso en que está el usuario y lo marca como visto.
+      summary: Registrar el paso actual
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - progress
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StepRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Progress'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+    delete:
+      operationId: progress_activities_dissections_destroy
+      description: Vuelve al primer paso; conserva cuántas veces se completó y cuándo.
+      summary: Volver a empezar una actividad
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - progress
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Progress'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/progress/activities/dissections/{slug}/complete/:
+    post:
+      operationId: progress_activities_dissections_complete_create
+      description: Marca la actividad como completada y sus estructuras clave como
+        estudiadas. Es idempotente hasta que se vuelva a empezar.
+      summary: Completar una actividad
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - progress
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Progress'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/progress/activities/lessons/{slug}/:
+    get:
+      operationId: progress_activities_lessons_retrieve
+      description: Si no la ha empezado, responde con el estado NOT_STARTED.
+      summary: Progreso en una actividad
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - progress
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Progress'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+    put:
+      operationId: progress_activities_lessons_update
+      description: Guarda el paso en que está el usuario y lo marca como visto.
+      summary: Registrar el paso actual
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - progress
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StepRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Progress'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+    delete:
+      operationId: progress_activities_lessons_destroy
+      description: Vuelve al primer paso; conserva cuántas veces se completó y cuándo.
+      summary: Volver a empezar una actividad
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - progress
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Progress'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/progress/activities/lessons/{slug}/complete/:
+    post:
+      operationId: progress_activities_lessons_complete_create
+      description: Marca la actividad como completada y sus estructuras clave como
+        estudiadas. Es idempotente hasta que se vuelva a empezar.
+      summary: Completar una actividad
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - progress
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Progress'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/progress/activities/tours/{slug}/:
+    get:
+      operationId: progress_activities_tours_retrieve
+      description: Si no la ha empezado, responde con el estado NOT_STARTED.
+      summary: Progreso en una actividad
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - progress
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Progress'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+    put:
+      operationId: progress_activities_tours_update
+      description: Guarda el paso en que está el usuario y lo marca como visto.
+      summary: Registrar el paso actual
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - progress
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StepRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Progress'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+    delete:
+      operationId: progress_activities_tours_destroy
+      description: Vuelve al primer paso; conserva cuántas veces se completó y cuándo.
+      summary: Volver a empezar una actividad
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - progress
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Progress'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/progress/activities/tours/{slug}/complete/:
+    post:
+      operationId: progress_activities_tours_complete_create
+      description: Marca la actividad como completada y sus estructuras clave como
+        estudiadas. Es idempotente hasta que se vuelva a empezar.
+      summary: Completar una actividad
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - progress
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Progress'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/progress/dashboard/:
+    get:
+      operationId: progress_dashboard_retrieve
+      description: Totales por tipo de actividad, estructuras vistas y estudiadas,
+        actividades en curso y completadas, y recomendaciones con su motivo.
+      summary: Panel de progreso
+      tags:
+      - progress
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dashboard'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/progress/structures/:
+    get:
+      operationId: progress_structures_list
+      summary: Estructuras vistas y estudiadas por el usuario
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - progress
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedStructureProgressList'
+          description: ''
   /api/v1/users/me/:
     get:
       operationId: users_me_retrieve
@@ -1627,6 +2171,32 @@ components:
       - message
       - target_id
       - target_type
+    Dashboard:
+      type: object
+      properties:
+        continue:
+          type: array
+          items:
+            $ref: '#/components/schemas/Progress'
+        totals:
+          $ref: '#/components/schemas/Totals'
+        structures:
+          $ref: '#/components/schemas/StructureTotals'
+        recent:
+          type: array
+          items:
+            $ref: '#/components/schemas/Progress'
+        recommendations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Recommendation'
+          readOnly: true
+      required:
+      - continue
+      - recent
+      - recommendations
+      - structures
+      - totals
     DetailKindEnum:
       enum:
       - muscle
@@ -1849,6 +2419,19 @@ components:
       required:
       - ids
       - mode
+    KindTotals:
+      type: object
+      properties:
+        available:
+          type: integer
+        in_progress:
+          type: integer
+        completed:
+          type: integer
+      required:
+      - available
+      - completed
+      - in_progress
     LabelsEnum:
       enum:
       - none
@@ -2522,6 +3105,52 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/LearningItemSummary'
+    PaginatedProgressList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Progress'
+    PaginatedStructureProgressList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/StructureProgress'
     PaginatedStructureRelationList:
       type: object
       required:
@@ -2617,6 +3246,92 @@ components:
           maxLength: 254
       required:
       - email
+    Progress:
+      type: object
+      description: Progreso de una actividad. ``item`` es null si la actividad ya
+        no está publicada.
+      properties:
+        item:
+          allOf:
+          - $ref: '#/components/schemas/LearningItemSummary'
+          nullable: true
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/ProgressStatusEnum'
+        position:
+          type: integer
+          description: Paso actual (0 = el primero).
+        completed_steps:
+          type: array
+          items:
+            type: integer
+        step_count:
+          type: integer
+          nullable: true
+          readOnly: true
+        completion_count:
+          type: integer
+        item_version:
+          type: integer
+          nullable: true
+        outdated:
+          type: boolean
+          readOnly: true
+          description: Se publicó una versión nueva desde la que siguió el usuario.
+        started_at:
+          type: string
+          format: date-time
+          nullable: true
+        completed_at:
+          type: string
+          format: date-time
+          nullable: true
+        last_activity_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - completed_at
+      - completed_steps
+      - completion_count
+      - item
+      - item_version
+      - last_activity_at
+      - outdated
+      - position
+      - started_at
+      - status
+      - step_count
+    ProgressStatusEnum:
+      enum:
+      - NOT_STARTED
+      - IN_PROGRESS
+      - COMPLETED
+      type: string
+      description: |-
+        * `NOT_STARTED` - Not started
+        * `IN_PROGRESS` - En curso
+        * `COMPLETED` - Completada
+    ReasonEnum:
+      enum:
+      - SAME_REGION
+      - RELATED_STRUCTURES
+      - NEW
+      type: string
+      description: |-
+        * `SAME_REGION` - Same region as your last activity
+        * `RELATED_STRUCTURES` - Shares structures you have studied
+        * `NEW` - Not started yet
+    Recommendation:
+      type: object
+      properties:
+        item:
+          $ref: '#/components/schemas/LearningItemSummary'
+        reason:
+          $ref: '#/components/schemas/ReasonEnum'
+      required:
+      - item
+      - reason
     Region:
       type: object
       properties:
@@ -2897,6 +3612,15 @@ components:
       - type
       - url
       - year
+    StepRequest:
+      type: object
+      properties:
+        position:
+          type: integer
+          minimum: 0
+          description: Paso que el usuario ha visto.
+      required:
+      - position
     StructureAsset:
       type: object
       properties:
@@ -3063,6 +3787,42 @@ components:
       - en
       - es
       - la
+    StructureProgress:
+      type: object
+      properties:
+        structure:
+          allOf:
+          - $ref: '#/components/schemas/StructureRef'
+          readOnly: true
+        level:
+          $ref: '#/components/schemas/StructureProgressLevelEnum'
+        times_studied:
+          type: integer
+        first_seen_at:
+          type: string
+          format: date-time
+        last_seen_at:
+          type: string
+          format: date-time
+        studied_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - first_seen_at
+      - last_seen_at
+      - level
+      - structure
+      - studied_at
+      - times_studied
+    StructureProgressLevelEnum:
+      enum:
+      - SEEN
+      - STUDIED
+      type: string
+      description: |-
+        * `SEEN` - Vista
+        * `STUDIED` - Estudiada
     StructureRef:
       type: object
       properties:
@@ -3188,6 +3948,16 @@ components:
       - systems
       - type
       - version
+    StructureTotals:
+      type: object
+      properties:
+        seen:
+          type: integer
+        studied:
+          type: integer
+      required:
+      - seen
+      - studied
     StructureTypeEnum:
       enum:
       - MUSCLE
@@ -3282,6 +4052,19 @@ components:
       - source_locator
       - text
       - type
+    Totals:
+      type: object
+      properties:
+        LESSON:
+          $ref: '#/components/schemas/KindTotals'
+        TOUR:
+          $ref: '#/components/schemas/KindTotals'
+        DISSECTION:
+          $ref: '#/components/schemas/KindTotals'
+      required:
+      - DISSECTION
+      - LESSON
+      - TOUR
     TrilingualName:
       type: object
       properties:

@@ -531,6 +531,204 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/progress/activities/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Historial de actividades del usuario */
+        get: operations["progress_activities_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/activities/dissections/{slug}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Progreso en una actividad
+         * @description Si no la ha empezado, responde con el estado NOT_STARTED.
+         */
+        get: operations["progress_activities_dissections_retrieve"];
+        /**
+         * Registrar el paso actual
+         * @description Guarda el paso en que está el usuario y lo marca como visto.
+         */
+        put: operations["progress_activities_dissections_update"];
+        post?: never;
+        /**
+         * Volver a empezar una actividad
+         * @description Vuelve al primer paso; conserva cuántas veces se completó y cuándo.
+         */
+        delete: operations["progress_activities_dissections_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/activities/dissections/{slug}/complete/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Completar una actividad
+         * @description Marca la actividad como completada y sus estructuras clave como estudiadas. Es idempotente hasta que se vuelva a empezar.
+         */
+        post: operations["progress_activities_dissections_complete_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/activities/lessons/{slug}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Progreso en una actividad
+         * @description Si no la ha empezado, responde con el estado NOT_STARTED.
+         */
+        get: operations["progress_activities_lessons_retrieve"];
+        /**
+         * Registrar el paso actual
+         * @description Guarda el paso en que está el usuario y lo marca como visto.
+         */
+        put: operations["progress_activities_lessons_update"];
+        post?: never;
+        /**
+         * Volver a empezar una actividad
+         * @description Vuelve al primer paso; conserva cuántas veces se completó y cuándo.
+         */
+        delete: operations["progress_activities_lessons_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/activities/lessons/{slug}/complete/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Completar una actividad
+         * @description Marca la actividad como completada y sus estructuras clave como estudiadas. Es idempotente hasta que se vuelva a empezar.
+         */
+        post: operations["progress_activities_lessons_complete_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/activities/tours/{slug}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Progreso en una actividad
+         * @description Si no la ha empezado, responde con el estado NOT_STARTED.
+         */
+        get: operations["progress_activities_tours_retrieve"];
+        /**
+         * Registrar el paso actual
+         * @description Guarda el paso en que está el usuario y lo marca como visto.
+         */
+        put: operations["progress_activities_tours_update"];
+        post?: never;
+        /**
+         * Volver a empezar una actividad
+         * @description Vuelve al primer paso; conserva cuántas veces se completó y cuándo.
+         */
+        delete: operations["progress_activities_tours_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/activities/tours/{slug}/complete/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Completar una actividad
+         * @description Marca la actividad como completada y sus estructuras clave como estudiadas. Es idempotente hasta que se vuelva a empezar.
+         */
+        post: operations["progress_activities_tours_complete_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/dashboard/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Panel de progreso
+         * @description Totales por tipo de actividad, estructuras vistas y estudiadas, actividades en curso y completadas, y recomendaciones con su motivo.
+         */
+        get: operations["progress_dashboard_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/structures/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Estructuras vistas y estudiadas por el usuario */
+        get: operations["progress_structures_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/users/me/": {
         parameters: {
             query?: never;
@@ -687,6 +885,13 @@ export interface components {
             /** Mensaje */
             message: string;
         };
+        Dashboard: {
+            continue: components["schemas"]["Progress"][];
+            totals: components["schemas"]["Totals"];
+            structures: components["schemas"]["StructureTotals"];
+            recent: components["schemas"]["Progress"][];
+            readonly recommendations: components["schemas"]["Recommendation"][];
+        };
         /**
          * @description * `muscle` - Músculo
          *     * `nerve` - Nervio
@@ -792,6 +997,11 @@ export interface components {
         Isolation: {
             ids: string[];
             mode: components["schemas"]["ModeEnum"];
+        };
+        KindTotals: {
+            available: number;
+            in_progress: number;
+            completed: number;
         };
         /**
          * @description * `none` - none
@@ -1066,6 +1276,36 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["LearningItemSummary"][];
         };
+        PaginatedProgressList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Progress"][];
+        };
+        PaginatedStructureProgressList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["StructureProgress"][];
+        };
         PaginatedStructureRelationList: {
             /** @example 123 */
             count: number;
@@ -1119,6 +1359,43 @@ export interface components {
         PasswordResetRequestRequest: {
             /** Format: email */
             email: string;
+        };
+        /** @description Progreso de una actividad. ``item`` es null si la actividad ya no está publicada. */
+        Progress: {
+            readonly item: components["schemas"]["LearningItemSummary"] | null;
+            status: components["schemas"]["ProgressStatusEnum"];
+            /** @description Paso actual (0 = el primero). */
+            position: number;
+            completed_steps: number[];
+            readonly step_count: number | null;
+            completion_count: number;
+            item_version: number | null;
+            /** @description Se publicó una versión nueva desde la que siguió el usuario. */
+            readonly outdated: boolean;
+            /** Format: date-time */
+            started_at: string | null;
+            /** Format: date-time */
+            completed_at: string | null;
+            /** Format: date-time */
+            last_activity_at: string | null;
+        };
+        /**
+         * @description * `NOT_STARTED` - Not started
+         *     * `IN_PROGRESS` - En curso
+         *     * `COMPLETED` - Completada
+         * @enum {string}
+         */
+        ProgressStatusEnum: "NOT_STARTED" | "IN_PROGRESS" | "COMPLETED";
+        /**
+         * @description * `SAME_REGION` - Same region as your last activity
+         *     * `RELATED_STRUCTURES` - Shares structures you have studied
+         *     * `NEW` - Not started yet
+         * @enum {string}
+         */
+        ReasonEnum: "SAME_REGION" | "RELATED_STRUCTURES" | "NEW";
+        Recommendation: {
+            item: components["schemas"]["LearningItemSummary"];
+            reason: components["schemas"]["ReasonEnum"];
         };
         Region: {
             code: string;
@@ -1238,6 +1515,10 @@ export interface components {
             url: string;
             is_fictitious: boolean;
         };
+        StepRequest: {
+            /** @description Paso que el usuario ha visto. */
+            position: number;
+        };
         StructureAsset: {
             asset: components["schemas"]["Asset"];
             nodes: components["schemas"]["AssetNode"][];
@@ -1292,6 +1573,23 @@ export interface components {
             en: components["schemas"]["NamesOfLanguage"];
             la: components["schemas"]["NamesOfLanguage"];
         };
+        StructureProgress: {
+            readonly structure: components["schemas"]["StructureRef"];
+            level: components["schemas"]["StructureProgressLevelEnum"];
+            times_studied: number;
+            /** Format: date-time */
+            first_seen_at: string;
+            /** Format: date-time */
+            last_seen_at: string;
+            /** Format: date-time */
+            studied_at: string | null;
+        };
+        /**
+         * @description * `SEEN` - Vista
+         *     * `STUDIED` - Estudiada
+         * @enum {string}
+         */
+        StructureProgressLevelEnum: "SEEN" | "STUDIED";
         StructureRef: {
             /** Format: uuid */
             id: string;
@@ -1330,6 +1628,10 @@ export interface components {
             regions: string[];
             version: number;
             is_fictitious?: boolean;
+        };
+        StructureTotals: {
+            seen: number;
+            studied: number;
         };
         /**
          * @description * `MUSCLE` - Músculo
@@ -1371,6 +1673,11 @@ export interface components {
             text: string;
             source: components["schemas"]["SourceReference"] | null;
             source_locator: string;
+        };
+        Totals: {
+            LESSON: components["schemas"]["KindTotals"];
+            TOUR: components["schemas"]["KindTotals"];
+            DISSECTION: components["schemas"]["KindTotals"];
         };
         TrilingualName: {
             es: string;
@@ -2452,6 +2759,569 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_activities_list: {
+        parameters: {
+            query?: {
+                /** @description Qué campo usar para ordenar los resultados. */
+                ordering?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Un término de búsqueda. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedProgressList"];
+                };
+            };
+        };
+    };
+    progress_activities_dissections_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_activities_dissections_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StepRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_activities_dissections_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_activities_dissections_complete_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_activities_lessons_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_activities_lessons_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StepRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_activities_lessons_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_activities_lessons_complete_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_activities_tours_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_activities_tours_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StepRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_activities_tours_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_activities_tours_complete_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_dashboard_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Dashboard"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_structures_list: {
+        parameters: {
+            query?: {
+                /** @description Qué campo usar para ordenar los resultados. */
+                ordering?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Un término de búsqueda. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedStructureProgressList"];
                 };
             };
         };

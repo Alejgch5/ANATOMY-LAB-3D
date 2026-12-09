@@ -60,6 +60,7 @@ INSTALLED_APPS = [
     "apps.anatomy",
     "apps.assets",
     "apps.learning",
+    "apps.progress",
 ]
 
 MIDDLEWARE = [

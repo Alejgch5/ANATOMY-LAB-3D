@@ -36,6 +36,16 @@ export type AnatomicalAsset = Schemas['Asset'];
 export type StructureAsset = Schemas['StructureAsset'];
 export type AssetManifest = Schemas['Manifest'];
 export type ContentReportRequest = Schemas['ContentReportCreateRequest'];
+export type ContentReport = Schemas['ContentReportCreate'];
+export type ReportCategory = Schemas['ReportCategoryEnum'];
+export type StructureType = Schemas['StructureTypeEnum'];
+// Piezas de la ficha (Fase 4): accidentes, citas, jerarquía y referencias.
+export type StructureLandmark = Schemas['Landmark'];
+export type LandmarkReference = Schemas['LandmarkReference'];
+export type StructureCitation = Schemas['Citation'];
+export type HierarchyNeighbour = Schemas['HierarchyNeighbour'];
+export type RelatedStructure = Schemas['RelatedStructure'];
+export type VariantContent = Schemas['VariantContent'];
 
 /** Cabecera anti-CSRF obligatoria en los endpoints de /api/v1/auth/. */
 export const CSRF_GUARD_HEADERS = { 'X-Requested-With': 'XMLHttpRequest' } as const;

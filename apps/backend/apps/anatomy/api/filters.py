@@ -1,10 +1,17 @@
 import django_filters
-from django.db.models import QuerySet
+from django.contrib.postgres.search import TrigramSimilarity, TrigramWordSimilarity
+from django.db.models import Q, QuerySet
 from django.utils.translation import gettext_lazy as _
 
 from ..choices import AnatomicalLayer, StructureType
 from ..models import AnatomicalRegion, PublishedHierarchyEdge, PublishedStructure
 from ..services.text import normalize_search
+
+# Erratas: un término de al menos estas letras coincide también con palabras parecidas
+# (similitud de trigramas por palabra igual o superior a pg_trgm.word_similarity_threshold,
+# 0,6 por defecto). Los términos más cortos solo coinciden como texto exacto: con tan pocas
+# letras, la similitud daría demasiados falsos positivos. Parámetro inicial, no medido.
+FUZZY_MIN_LENGTH = 4
 
 
 def region_with_descendants(code: str) -> list[str]:
@@ -43,9 +50,22 @@ class PublishedStructureFilter(django_filters.FilterSet):
         fields: list[str] = []
 
     def filter_search(self, queryset: QuerySet, name: str, value: str) -> QuerySet:
-        for term in normalize_search(value).split():
-            queryset = queryset.filter(search_text__contains=term)
-        return queryset
+        terms = normalize_search(value).split()
+        for term in terms:
+            match = Q(search_text__contains=term)
+            if len(term) >= FUZZY_MIN_LENGTH:
+                match |= Q(search_text__trigram_word_similar=term)
+            queryset = queryset.filter(match)
+        if not terms:
+            return queryset
+        # Relevancia (la usa StructureListView si no se pide otro orden): primero cuánto se
+        # parece la consulta a alguna parte de los nombres y, a igualdad, cuánto se parece al
+        # conjunto (los nombres más específicos, con menos texto de sobra, van antes).
+        query = " ".join(terms)
+        return queryset.annotate(
+            search_rank=TrigramWordSimilarity(query, "search_text"),
+            search_closeness=TrigramSimilarity("search_text", query),
+        )
 
     def filter_system(self, queryset: QuerySet, name: str, value: str) -> QuerySet:
         return queryset.filter(system_codes__contains=[value])

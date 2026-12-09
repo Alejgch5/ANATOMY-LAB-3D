@@ -48,6 +48,27 @@ def published_counts(column: str) -> dict[str, int]:
         return dict(cursor.fetchall())
 
 
+def published_region_totals() -> dict[str, int]:
+    """Estructuras publicadas por región contando sus subregiones (cada estructura una vez)."""
+    with connection.cursor() as cursor:
+        cursor.execute(
+            """
+            WITH RECURSIVE tree(ancestor, code) AS (
+                SELECT code, code FROM anatomical_regions
+                UNION ALL
+                SELECT tree.ancestor, child.code
+                FROM anatomical_regions AS child
+                JOIN tree ON child.parent_id = tree.code
+            )
+            SELECT tree.ancestor, COUNT(DISTINCT published.structure_id)
+            FROM tree
+            JOIN published_structures AS published ON tree.code = ANY(published.region_codes)
+            GROUP BY tree.ancestor
+            """
+        )
+        return dict(cursor.fetchall())
+
+
 def structure_reference(published: PublishedStructure) -> dict[str, Any]:
     return {
         "id": published.structure_id,
@@ -81,7 +102,11 @@ class RegionListView(generics.ListAPIView):
     queryset = AnatomicalRegion.objects.filter(is_active=True)
 
     def get_serializer_context(self) -> dict[str, Any]:
-        return {**super().get_serializer_context(), "counts": published_counts("region_codes")}
+        return {
+            **super().get_serializer_context(),
+            "counts": published_counts("region_codes"),
+            "totals": published_region_totals(),
+        }
 
 
 @extend_schema(tags=TAGS, summary="Disciplinas anatómicas")
@@ -113,6 +138,14 @@ class StructureListView(generics.ListAPIView):
     filterset_class = PublishedStructureFilter
     ordering_fields = ("name_es", "name_en", "code")
     ordering = ("name_es",)
+
+    def filter_queryset(self, queryset):
+        queryset = super().filter_queryset(queryset)
+        # Con búsqueda y sin un orden pedido expresamente, primero lo más parecido.
+        searching = "search_rank" in queryset.query.annotations
+        if searching and not self.request.query_params.get("ordering"):
+            queryset = queryset.order_by("-search_rank", "-search_closeness", "name_es")
+        return queryset
 
 
 def _neighbours(edges, attribute: str) -> list[dict[str, Any]]:

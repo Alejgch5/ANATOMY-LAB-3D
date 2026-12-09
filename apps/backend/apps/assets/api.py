@@ -9,6 +9,7 @@ from rest_framework import generics, serializers
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
+from apps.anatomy.api.filters import region_with_descendants
 from apps.anatomy.api.serializers import TrilingualNameSerializer
 from apps.anatomy.choices import AnatomicalLayer, StructureType
 from apps.anatomy.models import PublishedStructure
@@ -112,12 +113,17 @@ class ManifestSerializer(serializers.Serializer):
 
 
 class AssetFilter(django_filters.FilterSet):
-    region = django_filters.CharFilter(field_name="region_id")
+    region = django_filters.CharFilter(
+        method="filter_region", label="Código de región (incluye sus subregiones)."
+    )
     layer = django_filters.ChoiceFilter(choices=AnatomicalLayer.choices)
 
     class Meta:
         model = AnatomicalAsset
         fields: list[str] = []
+
+    def filter_region(self, queryset, name: str, value: str):
+        return queryset.filter(region_id__in=region_with_descendants(value))
 
 
 def approved_assets():

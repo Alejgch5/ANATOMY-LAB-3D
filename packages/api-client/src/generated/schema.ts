@@ -738,6 +738,8 @@ export interface components {
             /** @description Estructuras publicadas en esta categoría. */
             readonly structure_count: number;
             parent: string | null;
+            /** @description Estructuras publicadas en esta región o en sus subregiones (sin repetir). */
+            readonly total_structure_count: number;
         };
         RegisterRequest: {
             /** Format: email */
@@ -1039,6 +1041,7 @@ export interface operations {
                 page?: number;
                 /** @description Número de resultados a devolver por página. */
                 page_size?: number;
+                /** @description Código de región (incluye sus subregiones). */
                 region?: string;
                 /** @description Un término de búsqueda. */
                 search?: string;

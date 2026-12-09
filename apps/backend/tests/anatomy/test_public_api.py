@@ -84,6 +84,25 @@ def test_catalogs_are_public_and_count_published_structures(bare_client, publish
     ]
 
 
+def test_region_totals_include_subregions_without_duplicates(
+    bare_client, published, editor, reviewer
+) -> None:
+    # Una estructura en dos subregiones del miembro superior cuenta una sola vez en él.
+    shared = make_structure("Compartida")
+    StructureRegion.objects.create(structure=shared, region_id="arm", is_primary=True)
+    StructureRegion.objects.create(structure=shared, region_id="forearm")
+    publish(shared, editor, reviewer)
+
+    regions = {item["code"]: item for item in bare_client.get(f"{BASE}/regions/").json()}
+
+    assert regions["upper-limb"]["structure_count"] == 0
+    assert regions["upper-limb"]["total_structure_count"] == 2
+    assert regions["arm"]["total_structure_count"] == 2
+    assert regions["forearm"]["structure_count"] == 1
+    assert regions["forearm"]["total_structure_count"] == 1
+    assert regions["lower-limb"]["total_structure_count"] == 0
+
+
 # --- Listado y filtros ----------------------------------------------------------------------
 
 
@@ -112,6 +131,31 @@ def test_structure_filters(bare_client, published) -> None:
     # La región incluye sus subregiones: el músculo está en «brazo».
     assert codes(bare_client.get(f"{BASE}/structures/?region=upper-limb")) == {muscle}
     assert codes(bare_client.get(f"{BASE}/structures/?code={muscle.lower()}")) == {muscle}
+
+
+def test_search_tolerates_typos_in_long_terms(bare_client, published) -> None:
+    nerve = published["nerve"].code
+
+    assert codes(bare_client.get(f"{BASE}/structures/?search=nervo")) == {nerve}
+    # Con menos de cuatro letras solo vale el texto exacto: «nrv» no encuentra «nervio».
+    assert codes(bare_client.get(f"{BASE}/structures/?search=nrv")) == set()
+    assert codes(bare_client.get(f"{BASE}/structures/?search=zzzzzz")) == set()
+
+
+def test_search_orders_by_relevance_unless_another_order_is_requested(
+    bare_client, published, editor, reviewer
+) -> None:
+    # Alfabéticamente, «Abductor del nervio» va antes que «Nervio Ácido».
+    longer = publish(make_structure("Abductor del nervio"), editor, reviewer)
+    nerve = published["nerve"]
+
+    def ordered(query: str) -> list[str]:
+        response = bare_client.get(f"{BASE}/structures/?{query}")
+        return [item["code"] for item in response.json()["results"]]
+
+    assert ordered("search=nervio") == [nerve.code, longer.code]
+    assert ordered("search=nervio&ordering=name_es") == [longer.code, nerve.code]
+    assert ordered("search=abductor nervio") == [longer.code]
 
 
 def test_search_ignores_accents_case_and_term_order(bare_client, published) -> None:

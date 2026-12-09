@@ -38,6 +38,20 @@ def test_asset_list_only_shows_approved_assets(bare_client, scene) -> None:
     assert bare_client.get(f"{BASE}/assets/?region=lower-limb").json()["count"] == 0
 
 
+def test_asset_region_filter_includes_subregions(bare_client, scene, editor) -> None:
+    arm = approve_asset(
+        make_asset(scene["approved"].provenance, title="[FICTICIO] Brazo", region_id="arm"), editor
+    )
+
+    def titles(region: str) -> list[str]:
+        body = bare_client.get(f"{BASE}/assets/?region={region}").json()
+        return [item["title"] for item in body["results"]]
+
+    assert titles("upper-limb") == ["[FICTICIO] Brazo", "[FICTICIO] Miembro superior"]
+    assert titles("arm") == [arm.title]
+    assert titles("forearm") == []
+
+
 def test_structure_assets_lists_verified_nodes_by_side(bare_client, scene) -> None:
     items = bare_client.get(f"{BASE}/structures/{scene['muscle'].pk}/assets/").json()
 

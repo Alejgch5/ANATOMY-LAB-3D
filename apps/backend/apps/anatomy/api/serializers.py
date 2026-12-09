@@ -75,6 +75,12 @@ class SystemSerializer(CountedCatalogEntrySerializer):
 
 class RegionSerializer(CountedCatalogEntrySerializer):
     parent = serializers.CharField(source="parent_id", allow_null=True)
+    total_structure_count = serializers.SerializerMethodField(
+        help_text="Estructuras publicadas en esta región o en sus subregiones (sin repetir)."
+    )
+
+    def get_total_structure_count(self, obj) -> int:
+        return self.context.get("totals", {}).get(obj.code, 0)
 
 
 class DisciplineSerializer(CatalogEntrySerializer):

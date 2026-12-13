@@ -13,8 +13,17 @@ type Palette = Record<string, Rgb>;
 
 const SURFACES = ['surface', 'surface-muted', 'surface-raised'] as const;
 const TEXT_TOKENS = ['fg', 'fg-muted', 'brand', 'danger', 'success', 'warning', 'accent'] as const;
-/** Avisos e insignias: texto del tono sobre el mismo tono al 10 % (bg-danger/10...). */
-const TINTED_TOKENS = ['danger', 'success'] as const;
+/**
+ * Avisos e insignias: texto de un tono sobre un fondo tintado con el tinte más alto que usa la
+ * interfaz (por ejemplo, `bg-warning/15 text-warning`; `bg-brand/10 text-brand-strong`). Un tinte
+ * más alto oscurece el fondo en el tema claro y lo aclara en el oscuro: reduce el contraste.
+ */
+const TINTED: readonly [text: string, tint: string, alpha: number][] = [
+  ['brand-strong', 'brand', 0.1],
+  ['danger', 'danger', 0.1],
+  ['success', 'success', 0.15],
+  ['warning', 'warning', 0.15],
+];
 const NON_TEXT_TOKENS = ['border-strong', 'ring'] as const;
 
 const AA_TEXT = 4.5;
@@ -99,14 +108,14 @@ describe('contraste de los tokens de color', () => {
     });
 
     it('el texto de avisos e insignias cumple 4.5:1 sobre su fondo tintado', () => {
-      const pairs = TINTED_TOKENS.flatMap((token) =>
-        SURFACES.map((surface): [string, number] => {
-          const tone = color(palette, token);
-          return [
-            `${token} / ${token} 10 % sobre ${surface}`,
-            contrast(tone, blend(tone, color(palette, surface), 0.1)),
-          ];
-        }),
+      const pairs = TINTED.flatMap(([text, tint, alpha]) =>
+        SURFACES.map((surface): [string, number] => [
+          `${text} / ${tint} ${alpha * 100} % sobre ${surface}`,
+          contrast(
+            color(palette, text),
+            blend(color(palette, tint), color(palette, surface), alpha),
+          ),
+        ]),
       );
       expect(failures(pairs, AA_TEXT)).toEqual([]);
     });

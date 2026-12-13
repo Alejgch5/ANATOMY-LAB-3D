@@ -36,8 +36,10 @@ function SiteHeader() {
       {/* Móvil: logo y preferencias, después el buscador y la navegación (una fila cada uno).
           Desde lg: una sola fila (logo, buscador, navegación, preferencias). */}
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3">
-        <Link to="/" aria-label={t('nav.home')} className="rounded-lg">
+        <Link to="/" className="rounded-lg">
           <Logo />
+          {/* El nombre accesible empieza por el texto visible (WCAG 2.5.3). */}
+          <span className="sr-only">: {t('nav.home')}</span>
         </Link>
         <div className="flex items-center gap-1 lg:order-last lg:border-l lg:border-border lg:pl-2">
           <LanguageSwitcher />

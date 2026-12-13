@@ -1,13 +1,14 @@
 import { useT } from '../i18n';
 import { usePreferencesStore, type Locale } from '../stores/preferencesStore';
 
-const OPTIONS: {
-  locale: Locale;
-  short: string;
-  labelKey: 'preferences.spanish' | 'preferences.english';
-}[] = [
-  { locale: 'es', short: 'ES', labelKey: 'preferences.spanish' },
-  { locale: 'en', short: 'EN', labelKey: 'preferences.english' },
+/**
+ * Cada idioma se nombra en su propio idioma («Español», «English»), con su atributo `lang`, y
+ * el nombre accesible empieza por el código visible (WCAG 2.5.3): quien usa control por voz
+ * dice lo que ve («ES») y un lector de pantalla oye el nombre completo.
+ */
+const OPTIONS: { locale: Locale; short: string; name: string }[] = [
+  { locale: 'es', short: 'ES', name: 'Español' },
+  { locale: 'en', short: 'EN', name: 'English' },
 ];
 
 export function LanguageSwitcher() {
@@ -27,7 +28,6 @@ export function LanguageSwitcher() {
           type="button"
           lang={option.locale}
           aria-pressed={locale === option.locale}
-          aria-label={t(option.labelKey)}
           onClick={() => setLocale(option.locale)}
           className={[
             'rounded-md px-2 py-1 text-xs font-semibold transition-colors',
@@ -37,6 +37,7 @@ export function LanguageSwitcher() {
           ].join(' ')}
         >
           {option.short}
+          <span className="sr-only"> ({option.name})</span>
         </button>
       ))}
     </div>

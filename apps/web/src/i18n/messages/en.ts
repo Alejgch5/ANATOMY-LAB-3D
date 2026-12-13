@@ -27,8 +27,6 @@ export const en: Messages = {
     switchToLight: 'Switch to light theme',
     switchToDark: 'Switch to dark theme',
     language: 'Language',
-    spanish: 'Spanish',
-    english: 'English',
   },
   landing: {
     title: '3D human anatomy for universities',

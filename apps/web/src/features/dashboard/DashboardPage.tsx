@@ -50,7 +50,7 @@ export function DashboardPage() {
                   {user.roles.map((role) => (
                     <span
                       key={role}
-                      className="rounded-full bg-brand/10 px-2.5 py-1 text-xs font-semibold text-brand"
+                      className="rounded-full bg-brand/10 px-2.5 py-1 text-xs font-semibold text-brand-strong"
                     >
                       {t(`roles.${role}`)}
                     </span>

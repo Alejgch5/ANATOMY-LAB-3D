@@ -1,0 +1,145 @@
+import AxeBuilder from '@axe-core/playwright';
+import type { Page } from '@playwright/test';
+
+import { expect, test } from '../support/fixtures';
+
+/**
+ * Auditoría automática de accesibilidad (axe-core) de las pantallas principales, con las reglas
+ * de WCAG 2.0 y 2.1 de nivel A y AA, en los dos temas. Una auditoría automática no sustituye la
+ * revisión con lectores de pantalla: detecta, por ejemplo, contraste insuficiente, controles sin
+ * nombre o roles mal anidados.
+ */
+
+const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
+
+async function audit(page: Page, label: string) {
+  const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
+  const violations = results.violations.map((violation) => ({
+    regla: violation.id,
+    impacto: violation.impact,
+    descripcion: violation.help,
+    elementos: violation.nodes.slice(0, 5).map((node) => node.target.join(' ')),
+  }));
+  expect(violations, `${label}: ${JSON.stringify(violations, null, 2)}`).toEqual([]);
+}
+
+/** Abre la ruta con el tema elegido (preferencia guardada, como la deja la interfaz). */
+async function open(page: Page, path: string, theme: 'dark' | 'light') {
+  await page.addInitScript((value) => {
+    localStorage.setItem(
+      'alab-preferences',
+      JSON.stringify({ state: { theme: value, locale: 'es' }, version: 1 }),
+    );
+  }, theme);
+  await page.goto(path);
+}
+
+const PUBLIC_PAGES: { path: string; ready: (page: Page) => Promise<void> }[] = [
+  {
+    path: '/',
+    ready: (page) => expect(page.getByRole('heading', { level: 1 })).toBeVisible(),
+  },
+  {
+    path: '/atlas',
+    ready: (page) =>
+      expect(page.getByRole('heading', { name: 'Atlas anatómico', level: 1 })).toBeVisible(),
+  },
+  {
+    path: '/learning',
+    ready: (page) => expect(page.getByRole('region', { name: 'Lecciones' })).toBeVisible(),
+  },
+  {
+    path: '/learning/dissections/ficticio-diseccion-brazo',
+    ready: (page) =>
+      expect(
+        page.getByRole('heading', { name: '[FICTICIO] Disección de ejemplo del brazo' }),
+      ).toBeVisible(),
+  },
+  {
+    path: '/library',
+    ready: (page) => expect(page.getByText(/\d+ términos?$/)).toBeVisible(),
+  },
+  {
+    path: '/library?seccion=images',
+    ready: (page) => expect(page.getByRole('img', { name: /Esquema geométrico/ })).toBeVisible(),
+  },
+  {
+    path: '/library?seccion=bibliography',
+    ready: (page) => expect(page.getByRole('button', { name: 'Ver dónde se cita' })).toBeVisible(),
+  },
+  {
+    path: '/login',
+    ready: (page) => expect(page.getByRole('button', { name: 'Entrar' })).toBeVisible(),
+  },
+  {
+    path: '/register',
+    ready: (page) => expect(page.getByRole('button', { name: 'Crear cuenta' })).toBeVisible(),
+  },
+  {
+    path: '/forgot-password',
+    ready: (page) => expect(page.getByRole('button', { name: 'Enviar el enlace' })).toBeVisible(),
+  },
+  {
+    path: '/reset-password?token=sin-valor',
+    ready: (page) =>
+      expect(page.getByRole('button', { name: 'Cambiar la contraseña' })).toBeVisible(),
+  },
+  {
+    path: '/viewer',
+    ready: (page) => expect(page.getByRole('heading', { level: 1 })).toBeVisible(),
+  },
+];
+
+for (const theme of ['dark', 'light'] as const) {
+  test.describe(`accesibilidad (tema ${theme === 'dark' ? 'oscuro' : 'claro'})`, () => {
+    for (const { path, ready } of PUBLIC_PAGES) {
+      test(`sin infracciones de WCAG A y AA en ${path}`, async ({ page }) => {
+        await open(page, path, theme);
+        await ready(page);
+        await audit(page, path);
+      });
+    }
+
+    test('sin infracciones en la ficha de una estructura y en la guía del visor', async ({
+      page,
+      request,
+    }) => {
+      const search = await request.get('/api/v1/anatomy/structures/?search=nervio');
+      const [nerve] = (await search.json()).results as { id: string }[];
+      if (!nerve) throw new Error('Faltan los datos ficticios (seed_fictitious_content)');
+      await open(page, `/atlas/structures/${nerve.id}`, theme);
+      await expect(page.getByRole('heading', { name: 'Aprende más' })).toBeVisible();
+      await audit(page, 'ficha del nervio');
+
+      await page.goto('/learning/dissections/ficticio-diseccion-brazo');
+      await page.getByRole('link', { name: 'Empezar en el visor 3D' }).click();
+      await expect(page.getByText(/^Detalle: (LOW|MEDIUM|HIGH)$/)).toBeVisible({
+        timeout: 30_000,
+      });
+      await expect(
+        page.getByRole('region', { name: 'Guía de la actividad' }).getByRole('progressbar'),
+      ).toBeVisible();
+      await audit(page, 'visor con la guía');
+    });
+  });
+}
+
+test('sin infracciones en el panel y en «Mi progreso» (con sesión)', async ({ page }) => {
+  const email = `e2e.accesibilidad.${Date.now()}@example.com`;
+  await page.goto('/register');
+  await page.getByLabel('Nombre', { exact: true }).fill('Accesible');
+  await page.getByLabel('Apellidos', { exact: true }).fill('Extremo');
+  await page.getByLabel('Correo electrónico', { exact: true }).fill(email);
+  await page.getByLabel('Contraseña', { exact: true }).fill('Ficticia-Segura-2026!');
+  await page.getByLabel('Confirmar contraseña', { exact: true }).fill('Ficticia-Segura-2026!');
+  await page.getByRole('button', { name: 'Crear cuenta' }).click();
+  await expect(page.getByText(/Todavía no has verificado tu correo/)).toBeVisible();
+  await audit(page, 'panel');
+
+  await page
+    .getByRole('navigation', { name: 'Navegación principal' })
+    .getByRole('link', { name: 'Mi progreso' })
+    .click();
+  await expect(page.getByRole('heading', { name: 'Te recomendamos' })).toBeVisible();
+  await audit(page, 'mi progreso');
+});

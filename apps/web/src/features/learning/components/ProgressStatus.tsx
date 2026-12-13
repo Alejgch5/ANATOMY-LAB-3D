@@ -10,7 +10,7 @@ export function ProgressStatus({ progress }: { progress: ActivityProgress | unde
   return (
     <span
       className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
-        completed ? 'bg-success/15 text-success' : 'bg-brand/10 text-brand'
+        completed ? 'bg-success/15 text-success' : 'bg-brand/10 text-brand-strong'
       }`}
     >
       {completed

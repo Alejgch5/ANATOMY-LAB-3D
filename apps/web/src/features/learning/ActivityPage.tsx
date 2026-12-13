@@ -126,7 +126,10 @@ export function ActivityPage() {
         {data.region ? (
           <p className="text-sm">
             {t('learning.activity.region')}:{' '}
-            <Link to={atlasPaths.region(data.region.code)} className="text-brand hover:underline">
+            <Link
+              to={atlasPaths.region(data.region.code)}
+              className="text-brand underline underline-offset-2 hover:no-underline"
+            >
               {localName(data.region.name, locale)}
             </Link>
           </p>

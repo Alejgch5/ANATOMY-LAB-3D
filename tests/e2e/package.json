@@ -1,6 +1,6 @@
 {
   "name": "@anatomy-lab/e2e",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "description": "Pruebas de extremo a extremo (Playwright) sobre el stack completo de ANATOMY LAB 3D.",
   "license": "UNLICENSED",
@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
     "@types/node": "^24.19.4",
     "typescript": "~6.0.3"

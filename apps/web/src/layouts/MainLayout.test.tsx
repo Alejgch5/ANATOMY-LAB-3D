@@ -27,12 +27,16 @@ describe('MainLayout', () => {
     mockApi();
     const { user } = renderApp('/');
 
-    await user.click(screen.getByRole('button', { name: 'Inglés' }));
+    await user.click(screen.getByRole('button', { name: /^EN/ }));
 
     expect(
       screen.getByRole('heading', { name: '3D human anatomy for universities' }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: /^EN ?\(English\)$/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.getByRole('button', { name: /^ES ?\(Español\)$/ })).toHaveAttribute('lang', 'es');
     expect(document.documentElement.lang).toBe('en');
   });
 

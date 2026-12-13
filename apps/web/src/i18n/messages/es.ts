@@ -26,8 +26,6 @@ export const es = {
     switchToLight: 'Cambiar a tema claro',
     switchToDark: 'Cambiar a tema oscuro',
     language: 'Idioma',
-    spanish: 'Español',
-    english: 'Inglés',
   },
   landing: {
     title: 'Anatomía humana en 3D para la universidad',

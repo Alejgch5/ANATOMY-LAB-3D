@@ -124,10 +124,23 @@ def test_production_settings_require_an_https_web_app_url(web_app_url: str | Non
     assert "WEB_APP_URL" in result.stderr
 
 
-def test_production_settings_pass_deploy_checks_when_configured() -> None:
+def test_production_settings_require_an_explicit_number_of_proxies() -> None:
+    # Sin él, DRF tomaría la IP del cliente de X-Forwarded-For tal como llega.
     result = run_production_check(
         DJANGO_SECRET_KEY="k9Qz-ficticia-solo-para-la-prueba-" + "Wm3xP8rT2vLc7nYb5Hs4",
         DJANGO_ALLOWED_HOSTS="anatomylab.example.com",
         WEB_APP_URL="https://anatomylab.example.com",
+    )
+    assert result.returncode != 0
+    assert "DJANGO_NUM_PROXIES" in result.stderr
+
+
+@pytest.mark.parametrize("num_proxies", ["0", "1"])
+def test_production_settings_pass_deploy_checks_when_configured(num_proxies: str) -> None:
+    result = run_production_check(
+        DJANGO_SECRET_KEY="k9Qz-ficticia-solo-para-la-prueba-" + "Wm3xP8rT2vLc7nYb5Hs4",
+        DJANGO_ALLOWED_HOSTS="anatomylab.example.com",
+        WEB_APP_URL="https://anatomylab.example.com",
+        DJANGO_NUM_PROXIES=num_proxies,
     )
     assert result.returncode == 0, result.stderr

@@ -9,6 +9,7 @@ from .base import (
     AUTH_REFRESH_COOKIE,
     CORS_ALLOWED_ORIGINS,
     DATABASES,
+    REST_FRAMEWORK,
     SECRET_KEY,
     env,
 )
@@ -37,6 +38,17 @@ CORS_ALLOWED_ORIGINS = CORS_ALLOWED_ORIGINS or [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
 ]
+
+# Peticiones de cuenta (registro, inicio de sesión, enlaces de correo): 30 por minuto en
+# desarrollo frente a las 10 de producción. Las pruebas E2E y el trabajo manual las repiten
+# desde la misma IP, y dos ejecuciones seguidas de las E2E superarían el límite de producción.
+REST_FRAMEWORK = {
+    **REST_FRAMEWORK,
+    "DEFAULT_THROTTLE_RATES": {
+        **REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"],
+        "auth": env("THROTTLE_RATE_AUTH", default="30/minute"),
+    },
+}
 
 # Los correos se guardan como archivos en EMAIL_FILE_PATH (por defecto apps/backend/tmp/emails):
 # se abren con cualquier editor y las pruebas E2E los leen para seguir los enlaces.

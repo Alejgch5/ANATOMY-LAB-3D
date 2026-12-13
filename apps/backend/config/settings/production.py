@@ -7,7 +7,7 @@ protecciones HTTPS. Validar con: ``python manage.py check --deploy``.
 from django.core.exceptions import ImproperlyConfigured
 
 from .base import *
-from .base import ALLOWED_HOSTS, AUTH_REFRESH_COOKIE, SECRET_KEY, env
+from .base import ALLOWED_HOSTS, AUTH_REFRESH_COOKIE, REST_FRAMEWORK, SECRET_KEY, env
 
 DEBUG = False
 
@@ -22,6 +22,15 @@ if not env("WEB_APP_URL", default="").startswith("https://"):
     raise ImproperlyConfigured(
         "WEB_APP_URL debe definirse en producción con el origen HTTPS de la web: los enlaces "
         "de los correos llevan a ella."
+    )
+# Sin un número explícito de proxies de confianza, DRF toma la IP del cliente de la cabecera
+# X-Forwarded-For tal como llega, y cualquiera podría esquivar los límites de peticiones (por
+# ejemplo, el de inicio de sesión) cambiándola en cada intento.
+if REST_FRAMEWORK["NUM_PROXIES"] is None:
+    raise ImproperlyConfigured(
+        "DJANGO_NUM_PROXIES debe definirse en producción con el número de proxies inversos de "
+        "confianza delante de Django (0 si no hay ninguno): de él depende la IP del cliente "
+        "que usan los límites de peticiones."
     )
 
 # --- HTTPS y cookies ----------------------------------------------------------------

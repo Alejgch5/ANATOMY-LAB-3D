@@ -11,3 +11,9 @@ export const FICTITIOUS_STORAGE_PREFIX = 'ficticio/brazo/v1';
 
 /** Datos del modelo para seed_fictitious_content (tamaños, sumas y nodos mapeados). */
 export const SEED_DATA_FILE = `${REPO_ROOT}apps/backend/apps/anatomy/management/commands/fictitious_model.json`;
+
+/** Esqueleto real de BodyParts3D (CC BY 4.0): clave de almacenamiento de sus archivos. */
+export const SKELETON_STORAGE_PREFIX = 'bodyparts3d/esqueleto/v1';
+
+/** Inventario del esqueleto para import_bodyparts3d_skeleton (archivos, sumas y nodos). */
+export const SKELETON_DATA_FILE = `${REPO_ROOT}apps/backend/apps/anatomy/data/bodyparts3d/skeleton_model.json`;

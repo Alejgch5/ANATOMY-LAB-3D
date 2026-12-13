@@ -1,0 +1,2247 @@
+{
+  "_aviso": "Generado por tools/asset-pipeline (pnpm --filter @anatomy-lab/asset-tools generate:skeleton). No editar a mano.",
+  "source": {
+    "name": "BodyParts3D",
+    "release": "4.0",
+    "released_on": "2013-06-19",
+    "holder": "Database Center for Life Science (DBCLS), Research Organization of Information and Systems",
+    "homepage": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html",
+    "license": "CC BY 4.0",
+    "license_url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+    "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+    "literature": "Mitsuhashi N, Fujieda K, Tamura T, Kawamoto S, Takagi T, Okubo K. BodyParts3D: 3D structure database for anatomical concepts. Nucleic Acids Res. 2008. PMID: 18835852",
+    "pmid": "18835852",
+    "retrieved_on": "2026-12-13",
+    "files": {
+      "isa_BP3D_4.0_obj_99.zip": {
+        "url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip",
+        "bytes": 142717267,
+        "sha256": "ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793"
+      },
+      "isa_inclusion_relation_list.txt": {
+        "url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_inclusion_relation_list.txt",
+        "bytes": 207664,
+        "sha256": "26e7d818e03a8c909fe09c561f38d0d513423c87681f9450a803bc38f5b07564"
+      },
+      "isa_element_parts.txt": {
+        "url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_element_parts.txt",
+        "bytes": 1142159,
+        "sha256": "a3de74423f943b0d724ae8f59b3a817f87c423a544f8db98113b1980817cbeaf"
+      }
+    },
+    "modifications": [
+      "Conversión de Wavefront OBJ a glTF binario (GLB), una malla por nodo con el identificador de su archivo (FJxxxx).",
+      "Cambio de ejes (giro de −90° alrededor de X: +Y superior, +Z anterior) y de unidades (milímetros a metros), sin reflexión.",
+      "Tres niveles de detalle: alto con las mallas completas de la Release 4.0 y medio y bajo simplificados con meshoptimizer.",
+      "Compresión de la geometría con Draco (KHR_draco_mesh_compression).",
+      "Materiales propios por tejido (hueso, cartílago costal y disco intervertebral).",
+      "Exclusión de FJ2772, duplicado geométrico exacto de FJ3201 (hueso hioides)."
+    ]
+  },
+  "files": [
+    {
+      "lod": "HIGH",
+      "storage_key": "bodyparts3d/esqueleto/v1/esqueleto-high.glb",
+      "size_bytes": 2144408,
+      "checksum_sha256": "5b28a6b6ac72af5aa8f07db5d6d3d26716266c47d6ef5f7fa126d697307d7f9e",
+      "compression": "draco",
+      "triangles": 581818
+    },
+    {
+      "lod": "MEDIUM",
+      "storage_key": "bodyparts3d/esqueleto/v1/esqueleto-medium.glb",
+      "size_bytes": 1381676,
+      "checksum_sha256": "b802a89ae13e52e9e10cab27649f2cb6b1d7d7f8b34020d9069aa75202015818",
+      "compression": "draco",
+      "triangles": 309304
+    },
+    {
+      "lod": "LOW",
+      "storage_key": "bodyparts3d/esqueleto/v1/esqueleto-low.glb",
+      "size_bytes": 674372,
+      "checksum_sha256": "998f736c0b64df45fb60fed90dec6431c9acd826c1be699c47730556772a99b8",
+      "compression": "draco",
+      "triangles": 105140
+    }
+  ],
+  "nodes": [
+    {
+      "node": "FJ3152",
+      "fma": "FMA16586",
+      "name": "Right hip bone",
+      "generic_fma": "FMA16585",
+      "generic_name": "hip bone",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3153",
+      "fma": "FMA7488",
+      "name": "Xiphoid process",
+      "generic_fma": "FMA7485",
+      "generic_name": "sternum",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3154",
+      "fma": "FMA10037",
+      "name": "Tenth thoracic vertebra",
+      "generic_fma": "FMA10037",
+      "generic_name": "tenth thoracic vertebra",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3155",
+      "fma": "FMA10059",
+      "name": "Eleventh thoracic vertebra",
+      "generic_fma": "FMA10059",
+      "generic_name": "eleventh thoracic vertebra",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3156",
+      "fma": "FMA10081",
+      "name": "Twelfth thoracic vertebra",
+      "generic_fma": "FMA10081",
+      "generic_name": "twelfth thoracic vertebra",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3157",
+      "fma": "FMA13072",
+      "name": "First lumbar vertebra",
+      "generic_fma": "FMA13072",
+      "generic_name": "first lumbar vertebra",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3158",
+      "fma": "FMA9165",
+      "name": "First thoracic vertebra",
+      "generic_fma": "FMA9165",
+      "generic_name": "first thoracic vertebra",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3159",
+      "fma": "FMA13073",
+      "name": "Second lumbar vertebra",
+      "generic_fma": "FMA13073",
+      "generic_name": "second lumbar vertebra",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3160",
+      "fma": "FMA9187",
+      "name": "Second thoracic vertebra",
+      "generic_fma": "FMA9187",
+      "generic_name": "second thoracic vertebra",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3161",
+      "fma": "FMA12521",
+      "name": "Third cervical vertebra",
+      "generic_fma": "FMA12521",
+      "generic_name": "third cervical vertebra",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3162",
+      "fma": "FMA13074",
+      "name": "Third lumbar vertebra",
+      "generic_fma": "FMA13074",
+      "generic_name": "third lumbar vertebra",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3163",
+      "fma": "FMA9209",
+      "name": "Third thoracic vertebra",
+      "generic_fma": "FMA9209",
+      "generic_name": "third thoracic vertebra",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3164",
+      "fma": "FMA12522",
+      "name": "Fourth cervical vertebra",
+      "generic_fma": "FMA12522",
+      "generic_name": "fourth cervical vertebra",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3165",
+      "fma": "FMA13075",
+      "name": "Fourth lumbar vertebra",
+      "generic_fma": "FMA13075",
+      "generic_name": "fourth lumbar vertebra",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3166",
+      "fma": "FMA9248",
+      "name": "Fourth thoracic vertebra",
+      "generic_fma": "FMA9248",
+      "generic_name": "fourth thoracic vertebra",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3167",
+      "fma": "FMA12523",
+      "name": "Fifth cervical vertebra",
+      "generic_fma": "FMA12523",
+      "generic_name": "fifth cervical vertebra",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3168",
+      "fma": "FMA13076",
+      "name": "Fifth lumbar vertebra",
+      "generic_fma": "FMA13076",
+      "generic_name": "fifth lumbar vertebra",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3169",
+      "fma": "FMA9922",
+      "name": "Fifth thoracic vertebra",
+      "generic_fma": "FMA9922",
+      "generic_name": "fifth thoracic vertebra",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3170",
+      "fma": "FMA12524",
+      "name": "Sixth cervical vertebra",
+      "generic_fma": "FMA12524",
+      "generic_name": "sixth cervical vertebra",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3171",
+      "fma": "FMA9945",
+      "name": "Sixth thoracic vertebra",
+      "generic_fma": "FMA9945",
+      "generic_name": "sixth thoracic vertebra",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3172",
+      "fma": "FMA12525",
+      "name": "Seventh cervical vertebra",
+      "generic_fma": "FMA12525",
+      "generic_name": "seventh cervical vertebra",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3173",
+      "fma": "FMA9968",
+      "name": "Seventh thoracic vertebra",
+      "generic_fma": "FMA9968",
+      "generic_name": "seventh thoracic vertebra",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3174",
+      "fma": "FMA9991",
+      "name": "Eighth thoracic vertebra",
+      "generic_fma": "FMA9991",
+      "generic_name": "eighth thoracic vertebra",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3175",
+      "fma": "FMA10014",
+      "name": "Ninth thoracic vertebra",
+      "generic_fma": "FMA10014",
+      "generic_name": "ninth thoracic vertebra",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3176",
+      "fma": "FMA12519",
+      "name": "Atlas",
+      "generic_fma": "FMA12519",
+      "generic_name": "atlas",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3177",
+      "fma": "FMA12520",
+      "name": "Axis",
+      "generic_fma": "FMA12520",
+      "generic_name": "axis",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3178",
+      "fma": "FMA7487",
+      "name": "Body of sternum",
+      "generic_fma": "FMA7485",
+      "generic_name": "sternum",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3179",
+      "fma": "FMA32653",
+      "name": "Distal phalanx of left second toe",
+      "generic_fma": "FMA32628",
+      "generic_name": "distal phalanx of second toe",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3180",
+      "fma": "FMA32655",
+      "name": "Distal phalanx of left third toe",
+      "generic_fma": "FMA32629",
+      "generic_name": "distal phalanx of third toe",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3181",
+      "fma": "FMA32657",
+      "name": "Distal phalanx of left fourth toe",
+      "generic_fma": "FMA32630",
+      "generic_name": "distal phalanx of fourth toe",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3182",
+      "fma": "FMA32651",
+      "name": "Distal phalanx of left big toe",
+      "generic_fma": "FMA32627",
+      "generic_name": "distal phalanx of big toe",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3183",
+      "fma": "FMA23953",
+      "name": "Distal phalanx of left index finger",
+      "generic_fma": "FMA23946",
+      "generic_name": "distal phalanx of index finger",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3184",
+      "fma": "FMA23959",
+      "name": "Distal phalanx of left little finger",
+      "generic_fma": "FMA23949",
+      "generic_name": "distal phalanx of little finger",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3185",
+      "fma": "FMA32659",
+      "name": "Distal phalanx of left little toe",
+      "generic_fma": "FMA32631",
+      "generic_name": "distal phalanx of little toe",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3186",
+      "fma": "FMA23955",
+      "name": "Distal phalanx of left middle finger",
+      "generic_fma": "FMA23947",
+      "generic_name": "distal phalanx of middle finger",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3187",
+      "fma": "FMA23957",
+      "name": "Distal phalanx of left ring finger",
+      "generic_fma": "FMA23948",
+      "generic_name": "distal phalanx of ring finger",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3188",
+      "fma": "FMA23951",
+      "name": "Distal phalanx of left thumb",
+      "generic_fma": "FMA23945",
+      "generic_name": "distal phalanx of thumb",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3189",
+      "fma": "FMA32652",
+      "name": "Distal phalanx of right second toe",
+      "generic_fma": "FMA32628",
+      "generic_name": "distal phalanx of second toe",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3190",
+      "fma": "FMA32654",
+      "name": "Distal phalanx of right third toe",
+      "generic_fma": "FMA32629",
+      "generic_name": "distal phalanx of third toe",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3191",
+      "fma": "FMA32656",
+      "name": "Distal phalanx of right fourth toe",
+      "generic_fma": "FMA32630",
+      "generic_name": "distal phalanx of fourth toe",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3192",
+      "fma": "FMA32650",
+      "name": "Distal phalanx of right big toe",
+      "generic_fma": "FMA32627",
+      "generic_name": "distal phalanx of big toe",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3193",
+      "fma": "FMA24460",
+      "name": "Distal phalanx of right index finger",
+      "generic_fma": "FMA23946",
+      "generic_name": "distal phalanx of index finger",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3194",
+      "fma": "FMA24463",
+      "name": "Distal phalanx of right little finger",
+      "generic_fma": "FMA23949",
+      "generic_name": "distal phalanx of little finger",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3195",
+      "fma": "FMA32658",
+      "name": "Distal phalanx of right little toe",
+      "generic_fma": "FMA32631",
+      "generic_name": "distal phalanx of little toe",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3196",
+      "fma": "FMA24461",
+      "name": "Distal phalanx of right middle finger",
+      "generic_fma": "FMA23947",
+      "generic_name": "distal phalanx of middle finger",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3197",
+      "fma": "FMA24462",
+      "name": "Distal phalanx of right ring finger",
+      "generic_fma": "FMA23948",
+      "generic_name": "distal phalanx of ring finger",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3198",
+      "fma": "FMA24459",
+      "name": "Distal phalanx of right thumb",
+      "generic_fma": "FMA23945",
+      "generic_name": "distal phalanx of thumb",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3199",
+      "fma": "FMA52740",
+      "name": "Ethmoid",
+      "generic_fma": "FMA52740",
+      "generic_name": "ethmoid",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3200",
+      "fma": "FMA52734",
+      "name": "Frontal bone",
+      "generic_fma": "FMA52734",
+      "generic_name": "frontal bone",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3201",
+      "fma": "FMA52749",
+      "name": "Hyoid bone",
+      "generic_fma": "FMA52749",
+      "generic_name": "hyoid bone",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3202",
+      "fma": "FMA25058",
+      "name": "Intervertebral disk of axis",
+      "generic_fma": "FMA25058",
+      "generic_name": "intervertebral disk of axis",
+      "laterality": "MIDLINE",
+      "group": "INTERVERTEBRAL_DISC"
+    },
+    {
+      "node": "FJ3203",
+      "fma": "FMA13501",
+      "name": "Intervertebral disk of fourth thoracic vertebra",
+      "generic_fma": "FMA13501",
+      "generic_name": "intervertebral disk of fourth thoracic vertebra",
+      "laterality": "MIDLINE",
+      "group": "INTERVERTEBRAL_DISC"
+    },
+    {
+      "node": "FJ3204",
+      "fma": "FMA13502",
+      "name": "Intervertebral disk of fifth thoracic vertebra",
+      "generic_fma": "FMA13502",
+      "generic_name": "intervertebral disk of fifth thoracic vertebra",
+      "laterality": "MIDLINE",
+      "group": "INTERVERTEBRAL_DISC"
+    },
+    {
+      "node": "FJ3205",
+      "fma": "FMA13503",
+      "name": "Intervertebral disk of sixth thoracic vertebra",
+      "generic_fma": "FMA13503",
+      "generic_name": "intervertebral disk of sixth thoracic vertebra",
+      "laterality": "MIDLINE",
+      "group": "INTERVERTEBRAL_DISC"
+    },
+    {
+      "node": "FJ3206",
+      "fma": "FMA13504",
+      "name": "Intervertebral disk of seventh thoracic vertebra",
+      "generic_fma": "FMA13504",
+      "generic_name": "intervertebral disk of seventh thoracic vertebra",
+      "laterality": "MIDLINE",
+      "group": "INTERVERTEBRAL_DISC"
+    },
+    {
+      "node": "FJ3207",
+      "fma": "FMA13505",
+      "name": "Intervertebral disk of eighth thoracic vertebra",
+      "generic_fma": "FMA13505",
+      "generic_name": "intervertebral disk of eighth thoracic vertebra",
+      "laterality": "MIDLINE",
+      "group": "INTERVERTEBRAL_DISC"
+    },
+    {
+      "node": "FJ3208",
+      "fma": "FMA13506",
+      "name": "Intervertebral disk of ninth thoracic vertebra",
+      "generic_fma": "FMA13506",
+      "generic_name": "intervertebral disk of ninth thoracic vertebra",
+      "laterality": "MIDLINE",
+      "group": "INTERVERTEBRAL_DISC"
+    },
+    {
+      "node": "FJ3209",
+      "fma": "FMA13507",
+      "name": "Intervertebral disk of tenth thoracic vertebra",
+      "generic_fma": "FMA13507",
+      "generic_name": "intervertebral disk of tenth thoracic vertebra",
+      "laterality": "MIDLINE",
+      "group": "INTERVERTEBRAL_DISC"
+    },
+    {
+      "node": "FJ3210",
+      "fma": "FMA13508",
+      "name": "Intervertebral disk of eleventh thoracic vertebra",
+      "generic_fma": "FMA13508",
+      "generic_name": "intervertebral disk of eleventh thoracic vertebra",
+      "laterality": "MIDLINE",
+      "group": "INTERVERTEBRAL_DISC"
+    },
+    {
+      "node": "FJ3211",
+      "fma": "FMA10446",
+      "name": "Intervertebral disk",
+      "generic_fma": "FMA10446",
+      "generic_name": "intervertebral disk",
+      "laterality": "MIDLINE",
+      "group": "INTERVERTEBRAL_DISC"
+    },
+    {
+      "node": "FJ3212",
+      "fma": "FMA16033",
+      "name": "Intervertebral disk of first lumbar vertebra",
+      "generic_fma": "FMA16033",
+      "generic_name": "intervertebral disk of first lumbar vertebra",
+      "laterality": "MIDLINE",
+      "group": "INTERVERTEBRAL_DISC"
+    },
+    {
+      "node": "FJ3213",
+      "fma": "FMA13896",
+      "name": "Intervertebral disk of third cervical vertebra",
+      "generic_fma": "FMA13896",
+      "generic_name": "intervertebral disk of third cervical vertebra",
+      "laterality": "MIDLINE",
+      "group": "INTERVERTEBRAL_DISC"
+    },
+    {
+      "node": "FJ3214",
+      "fma": "FMA16034",
+      "name": "Intervertebral disk of second lumbar vertebra",
+      "generic_fma": "FMA16034",
+      "generic_name": "intervertebral disk of second lumbar vertebra",
+      "laterality": "MIDLINE",
+      "group": "INTERVERTEBRAL_DISC"
+    },
+    {
+      "node": "FJ3215",
+      "fma": "FMA16035",
+      "name": "Intervertebral disk of third lumbar vertebra",
+      "generic_fma": "FMA16035",
+      "generic_name": "intervertebral disk of third lumbar vertebra",
+      "laterality": "MIDLINE",
+      "group": "INTERVERTEBRAL_DISC"
+    },
+    {
+      "node": "FJ3216",
+      "fma": "FMA16036",
+      "name": "Intervertebral disk of fourth lumbar vertebra",
+      "generic_fma": "FMA16036",
+      "generic_name": "intervertebral disk of fourth lumbar vertebra",
+      "laterality": "MIDLINE",
+      "group": "INTERVERTEBRAL_DISC"
+    },
+    {
+      "node": "FJ3217",
+      "fma": "FMA16037",
+      "name": "Intervertebral disk of fifth lumbar vertebra",
+      "generic_fma": "FMA16037",
+      "generic_name": "intervertebral disk of fifth lumbar vertebra",
+      "laterality": "MIDLINE",
+      "group": "INTERVERTEBRAL_DISC"
+    },
+    {
+      "node": "FJ3218",
+      "fma": "FMA13897",
+      "name": "Intervertebral disk of fourth cervical vertebra",
+      "generic_fma": "FMA13897",
+      "generic_name": "intervertebral disk of fourth cervical vertebra",
+      "laterality": "MIDLINE",
+      "group": "INTERVERTEBRAL_DISC"
+    },
+    {
+      "node": "FJ3219",
+      "fma": "FMA13898",
+      "name": "Intervertebral disk of fifth cervical vertebra",
+      "generic_fma": "FMA13898",
+      "generic_name": "intervertebral disk of fifth cervical vertebra",
+      "laterality": "MIDLINE",
+      "group": "INTERVERTEBRAL_DISC"
+    },
+    {
+      "node": "FJ3220",
+      "fma": "FMA13899",
+      "name": "Intervertebral disk of sixth cervical vertebra",
+      "generic_fma": "FMA13899",
+      "generic_name": "intervertebral disk of sixth cervical vertebra",
+      "laterality": "MIDLINE",
+      "group": "INTERVERTEBRAL_DISC"
+    },
+    {
+      "node": "FJ3221",
+      "fma": "FMA13900",
+      "name": "Intervertebral disk of seventh cervical vertebra",
+      "generic_fma": "FMA13900",
+      "generic_name": "intervertebral disk of seventh cervical vertebra",
+      "laterality": "MIDLINE",
+      "group": "INTERVERTEBRAL_DISC"
+    },
+    {
+      "node": "FJ3222",
+      "fma": "FMA10458",
+      "name": "Intervertebral disk of first thoracic vertebra",
+      "generic_fma": "FMA10458",
+      "generic_name": "intervertebral disk of first thoracic vertebra",
+      "laterality": "MIDLINE",
+      "group": "INTERVERTEBRAL_DISC"
+    },
+    {
+      "node": "FJ3223",
+      "fma": "FMA13495",
+      "name": "Intervertebral disk of second thoracic vertebra",
+      "generic_fma": "FMA13495",
+      "generic_name": "intervertebral disk of second thoracic vertebra",
+      "laterality": "MIDLINE",
+      "group": "INTERVERTEBRAL_DISC"
+    },
+    {
+      "node": "FJ3224",
+      "fma": "FMA13500",
+      "name": "Intervertebral disk of third thoracic vertebra",
+      "generic_fma": "FMA13500",
+      "generic_name": "intervertebral disk of third thoracic vertebra",
+      "laterality": "MIDLINE",
+      "group": "INTERVERTEBRAL_DISC"
+    },
+    {
+      "node": "FJ3225",
+      "fma": "FMA8472",
+      "name": "Left tenth rib",
+      "generic_fma": "FMA8418",
+      "generic_name": "tenth rib",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3226",
+      "fma": "FMA8532",
+      "name": "Left eleventh rib",
+      "generic_fma": "FMA8499",
+      "generic_name": "eleventh rib",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3227",
+      "fma": "FMA8534",
+      "name": "Left twelfth rib",
+      "generic_fma": "FMA8515",
+      "generic_name": "twelfth rib",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3228",
+      "fma": "FMA7987",
+      "name": "Left first rib",
+      "generic_fma": "FMA7597",
+      "generic_name": "first rib",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3229",
+      "fma": "FMA8012",
+      "name": "Left second rib",
+      "generic_fma": "FMA7620",
+      "generic_name": "second rib",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3230",
+      "fma": "FMA8039",
+      "name": "Left third rib",
+      "generic_fma": "FMA7638",
+      "generic_name": "third rib",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3231",
+      "fma": "FMA8148",
+      "name": "Left fourth rib",
+      "generic_fma": "FMA7749",
+      "generic_name": "fourth rib",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3232",
+      "fma": "FMA8093",
+      "name": "Left fifth rib",
+      "generic_fma": "FMA7776",
+      "generic_name": "fifth rib",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3233",
+      "fma": "FMA8202",
+      "name": "Left sixth rib",
+      "generic_fma": "FMA8147",
+      "generic_name": "sixth rib",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3234",
+      "fma": "FMA8256",
+      "name": "Left seventh rib",
+      "generic_fma": "FMA7830",
+      "generic_name": "seventh rib",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3235",
+      "fma": "FMA8310",
+      "name": "Left eighth rib",
+      "generic_fma": "FMA8120",
+      "generic_name": "eighth rib",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3236",
+      "fma": "FMA8391",
+      "name": "Left ninth rib",
+      "generic_fma": "FMA8337",
+      "generic_name": "ninth rib",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3237",
+      "fma": "FMA13323",
+      "name": "Left clavicle",
+      "generic_fma": "FMA13321",
+      "generic_name": "clavicle",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3239",
+      "fma": "FMA8005",
+      "name": "Left first costal cartilage",
+      "generic_fma": "FMA7603",
+      "generic_name": "first costal cartilage",
+      "laterality": "LEFT",
+      "group": "COSTAL_CARTILAGE"
+    },
+    {
+      "node": "FJ3240",
+      "fma": "FMA24465",
+      "name": "Left first metacarpal bone",
+      "generic_fma": "FMA23899",
+      "generic_name": "first metacarpal bone",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3241",
+      "fma": "FMA24508",
+      "name": "Left first metatarsal bone",
+      "generic_fma": "FMA24502",
+      "generic_name": "first metatarsal bone",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3242",
+      "fma": "FMA8031",
+      "name": "Left second costal cartilage",
+      "generic_fma": "FMA7703",
+      "generic_name": "second costal cartilage",
+      "laterality": "LEFT",
+      "group": "COSTAL_CARTILAGE"
+    },
+    {
+      "node": "FJ3243",
+      "fma": "FMA24467",
+      "name": "Left second metacarpal bone",
+      "generic_fma": "FMA23900",
+      "generic_name": "second metacarpal bone",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3244",
+      "fma": "FMA24510",
+      "name": "Left second metatarsal bone",
+      "generic_fma": "FMA24503",
+      "generic_name": "second metatarsal bone",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3245",
+      "fma": "FMA8058",
+      "name": "Left third costal cartilage",
+      "generic_fma": "FMA7741",
+      "generic_name": "third costal cartilage",
+      "laterality": "LEFT",
+      "group": "COSTAL_CARTILAGE"
+    },
+    {
+      "node": "FJ3246",
+      "fma": "FMA24469",
+      "name": "Left third metacarpal bone",
+      "generic_fma": "FMA23901",
+      "generic_name": "third metacarpal bone",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3247",
+      "fma": "FMA24512",
+      "name": "Left third metatarsal bone",
+      "generic_fma": "FMA24504",
+      "generic_name": "third metatarsal bone",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3248",
+      "fma": "FMA8167",
+      "name": "Left fourth costal cartilage",
+      "generic_fma": "FMA7768",
+      "generic_name": "fourth costal cartilage",
+      "laterality": "LEFT",
+      "group": "COSTAL_CARTILAGE"
+    },
+    {
+      "node": "FJ3249",
+      "fma": "FMA24471",
+      "name": "Left fourth metacarpal bone",
+      "generic_fma": "FMA23902",
+      "generic_name": "fourth metacarpal bone",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3250",
+      "fma": "FMA24514",
+      "name": "Left fourth metatarsal bone",
+      "generic_fma": "FMA24505",
+      "generic_name": "fourth metatarsal bone",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3251",
+      "fma": "FMA8112",
+      "name": "Left fifth costal cartilage",
+      "generic_fma": "FMA7795",
+      "generic_name": "fifth costal cartilage",
+      "laterality": "LEFT",
+      "group": "COSTAL_CARTILAGE"
+    },
+    {
+      "node": "FJ3252",
+      "fma": "FMA24473",
+      "name": "Left fifth metacarpal bone",
+      "generic_fma": "FMA23903",
+      "generic_name": "fifth metacarpal bone",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3253",
+      "fma": "FMA24516",
+      "name": "Left fifth metatarsal bone",
+      "generic_fma": "FMA24506",
+      "generic_name": "fifth metatarsal bone",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3254",
+      "fma": "FMA8221",
+      "name": "Left sixth costal cartilage",
+      "generic_fma": "FMA7822",
+      "generic_name": "sixth costal cartilage",
+      "laterality": "LEFT",
+      "group": "COSTAL_CARTILAGE"
+    },
+    {
+      "node": "FJ3255",
+      "fma": "FMA8275",
+      "name": "Left seventh costal cartilage",
+      "generic_fma": "FMA7849",
+      "generic_name": "seventh costal cartilage",
+      "laterality": "LEFT",
+      "group": "COSTAL_CARTILAGE"
+    },
+    {
+      "node": "FJ3256",
+      "fma": "FMA24498",
+      "name": "Left calcaneus",
+      "generic_fma": "FMA24496",
+      "generic_name": "calcaneus",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3257",
+      "fma": "FMA24447",
+      "name": "Left capitate",
+      "generic_fma": "FMA23727",
+      "generic_name": "capitate",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3258",
+      "fma": "FMA24529",
+      "name": "Left cuboid bone",
+      "generic_fma": "FMA24527",
+      "generic_name": "cuboid bone",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3259",
+      "fma": "FMA24475",
+      "name": "Left femur",
+      "generic_fma": "FMA9611",
+      "generic_name": "femur",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3260",
+      "fma": "FMA24481",
+      "name": "Left fibula",
+      "generic_fma": "FMA24479",
+      "generic_name": "fibula",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3261",
+      "fma": "FMA24449",
+      "name": "Left hamate",
+      "generic_fma": "FMA23730",
+      "generic_name": "hamate",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3262",
+      "fma": "FMA23131",
+      "name": "Left humerus",
+      "generic_fma": "FMA13303",
+      "generic_name": "humerus",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3263",
+      "fma": "FMA54738",
+      "name": "Left inferior nasal concha",
+      "generic_fma": "FMA54736",
+      "generic_name": "inferior nasal concha",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3264",
+      "fma": "FMA24524",
+      "name": "Left intermediate cuneiform bone",
+      "generic_fma": "FMA24519",
+      "generic_name": "intermediate cuneiform bone",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3265",
+      "fma": "FMA53646",
+      "name": "Left lacrimal bone",
+      "generic_fma": "FMA52741",
+      "generic_name": "lacrimal bone",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3266",
+      "fma": "FMA45098",
+      "name": "Sesamoid bone of left foot",
+      "generic_fma": "FMA45096",
+      "generic_name": "sesamoid bone of foot",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3267",
+      "fma": "FMA24526",
+      "name": "Left lateral cuneiform bone",
+      "generic_fma": "FMA24520",
+      "generic_name": "lateral cuneiform bone",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3268",
+      "fma": "FMA24438",
+      "name": "Left lunate",
+      "generic_fma": "FMA23712",
+      "generic_name": "lunate",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3269",
+      "fma": "FMA53650",
+      "name": "Left maxilla",
+      "generic_fma": "FMA9711",
+      "generic_name": "maxilla",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3270",
+      "fma": "FMA45098",
+      "name": "Sesamoid bone of left foot",
+      "generic_fma": "FMA45096",
+      "generic_name": "sesamoid bone of foot",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3271",
+      "fma": "FMA24522",
+      "name": "Left medial cuneiform bone",
+      "generic_fma": "FMA24518",
+      "generic_name": "medial cuneiform bone",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3272",
+      "fma": "FMA53648",
+      "name": "Left nasal bone",
+      "generic_fma": "FMA52745",
+      "generic_name": "nasal bone",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3273",
+      "fma": "FMA53656",
+      "name": "Left palatine bone",
+      "generic_fma": "FMA52746",
+      "generic_name": "palatine bone",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3274",
+      "fma": "FMA52789",
+      "name": "Left parietal bone",
+      "generic_fma": "FMA9613",
+      "generic_name": "parietal bone",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3275",
+      "fma": "FMA24487",
+      "name": "Left patella",
+      "generic_fma": "FMA24485",
+      "generic_name": "patella",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3276",
+      "fma": "FMA24442",
+      "name": "Left pisiform",
+      "generic_fma": "FMA23718",
+      "generic_name": "pisiform",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3277",
+      "fma": "FMA23465",
+      "name": "Left radius",
+      "generic_fma": "FMA23463",
+      "generic_name": "radius",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3278",
+      "fma": "FMA24436",
+      "name": "Left scaphoid",
+      "generic_fma": "FMA23709",
+      "generic_name": "scaphoid",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3279",
+      "fma": "FMA13396",
+      "name": "Left scapula",
+      "generic_fma": "FMA13394",
+      "generic_name": "scapula",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3280",
+      "fma": "FMA24483",
+      "name": "Left talus",
+      "generic_fma": "FMA9708",
+      "generic_name": "talus",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3281",
+      "fma": "FMA52739",
+      "name": "Left temporal bone",
+      "generic_fma": "FMA52737",
+      "generic_name": "temporal bone",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3282",
+      "fma": "FMA24478",
+      "name": "Left tibia",
+      "generic_fma": "FMA24476",
+      "generic_name": "tibia",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3283",
+      "fma": "FMA24444",
+      "name": "Left trapezium",
+      "generic_fma": "FMA23721",
+      "generic_name": "trapezium",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3284",
+      "fma": "FMA24445",
+      "name": "Left trapezoid",
+      "generic_fma": "FMA23724",
+      "generic_name": "trapezoid",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3285",
+      "fma": "FMA24440",
+      "name": "Left triquetral",
+      "generic_fma": "FMA23715",
+      "generic_name": "triquetral",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3286",
+      "fma": "FMA23468",
+      "name": "Left ulna",
+      "generic_fma": "FMA23466",
+      "generic_name": "ulna",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3287",
+      "fma": "FMA52893",
+      "name": "Left zygomatic bone",
+      "generic_fma": "FMA52747",
+      "generic_name": "zygomatic bone",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3288",
+      "fma": "FMA16587",
+      "name": "Left hip bone",
+      "generic_fma": "FMA16585",
+      "generic_name": "hip bone",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3289",
+      "fma": "FMA52748",
+      "name": "Mandible",
+      "generic_fma": "FMA52748",
+      "generic_name": "mandible",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3290",
+      "fma": "FMA7486",
+      "name": "Manubrium",
+      "generic_fma": "FMA7485",
+      "generic_name": "sternum",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3291",
+      "fma": "FMA23942",
+      "name": "Middle phalanx of left ring finger",
+      "generic_fma": "FMA23935",
+      "generic_name": "middle phalanx of ring finger",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3292",
+      "fma": "FMA24457",
+      "name": "Middle phalanx of right ring finger",
+      "generic_fma": "FMA23935",
+      "generic_name": "middle phalanx of ring finger",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3293",
+      "fma": "FMA32643",
+      "name": "Middle phalanx of left second toe",
+      "generic_fma": "FMA32623",
+      "generic_name": "middle phalanx of second toe",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3294",
+      "fma": "FMA32645",
+      "name": "Middle phalanx of left third toe",
+      "generic_fma": "FMA32624",
+      "generic_name": "middle phalanx of third toe",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3295",
+      "fma": "FMA32647",
+      "name": "Middle phalanx of left fourth toe",
+      "generic_fma": "FMA32625",
+      "generic_name": "middle phalanx of fourth toe",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3296",
+      "fma": "FMA23938",
+      "name": "Middle phalanx of left index finger",
+      "generic_fma": "FMA23933",
+      "generic_name": "middle phalanx of index finger",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3297",
+      "fma": "FMA23944",
+      "name": "Middle phalanx of left little finger",
+      "generic_fma": "FMA23936",
+      "generic_name": "middle phalanx of little finger",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3298",
+      "fma": "FMA230988",
+      "name": "Middle phalanx of left little toe",
+      "generic_fma": "FMA230984",
+      "generic_name": "middle phalanx of little toe",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3299",
+      "fma": "FMA23940",
+      "name": "Middle phalanx of left middle finger",
+      "generic_fma": "FMA23934",
+      "generic_name": "middle phalanx of middle finger",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3300",
+      "fma": "FMA32642",
+      "name": "Middle phalanx of right second toe",
+      "generic_fma": "FMA32623",
+      "generic_name": "middle phalanx of second toe",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3301",
+      "fma": "FMA32644",
+      "name": "Middle phalanx of right third toe",
+      "generic_fma": "FMA32624",
+      "generic_name": "middle phalanx of third toe",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3302",
+      "fma": "FMA32646",
+      "name": "Middle phalanx of right fourth toe",
+      "generic_fma": "FMA32625",
+      "generic_name": "middle phalanx of fourth toe",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3303",
+      "fma": "FMA24455",
+      "name": "Middle phalanx of right index finger",
+      "generic_fma": "FMA23933",
+      "generic_name": "middle phalanx of index finger",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3304",
+      "fma": "FMA24458",
+      "name": "Middle phalanx of right little finger",
+      "generic_fma": "FMA23936",
+      "generic_name": "middle phalanx of little finger",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3305",
+      "fma": "FMA230986",
+      "name": "Middle phalanx of right little toe",
+      "generic_fma": "FMA230984",
+      "generic_name": "middle phalanx of little toe",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3306",
+      "fma": "FMA24456",
+      "name": "Middle phalanx of right middle finger",
+      "generic_fma": "FMA23934",
+      "generic_name": "middle phalanx of middle finger",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3307",
+      "fma": "FMA24501",
+      "name": "Navicular bone of left foot",
+      "generic_fma": "FMA24499",
+      "generic_name": "navicular bone of foot",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3308",
+      "fma": "FMA24500",
+      "name": "Navicular bone of right foot",
+      "generic_fma": "FMA24499",
+      "generic_name": "navicular bone of foot",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3309",
+      "fma": "FMA52735",
+      "name": "Occipital bone",
+      "generic_fma": "FMA52735",
+      "generic_name": "occipital bone",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3310",
+      "fma": "FMA43253",
+      "name": "Proximal phalanx of right big toe",
+      "generic_fma": "FMA43252",
+      "generic_name": "proximal phalanx of big toe",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3311",
+      "fma": "FMA32637",
+      "name": "Proximal phalanx of left third toe",
+      "generic_fma": "FMA32619",
+      "generic_name": "proximal phalanx of third toe",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3312",
+      "fma": "FMA32639",
+      "name": "Proximal phalanx of left fourth toe",
+      "generic_fma": "FMA32620",
+      "generic_name": "proximal phalanx of fourth toe",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3313",
+      "fma": "FMA71915",
+      "name": "Proximal phalanx of left index finger",
+      "generic_fma": "FMA23919",
+      "generic_name": "proximal phalanx of index finger",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3314",
+      "fma": "FMA66791",
+      "name": "Proximal phalanx of left little finger",
+      "generic_fma": "FMA23922",
+      "generic_name": "proximal phalanx of little finger",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3315",
+      "fma": "FMA32641",
+      "name": "Proximal phalanx of left little toe",
+      "generic_fma": "FMA32621",
+      "generic_name": "proximal phalanx of little toe",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3316",
+      "fma": "FMA71908",
+      "name": "Proximal phalanx of left middle finger",
+      "generic_fma": "FMA23920",
+      "generic_name": "proximal phalanx of middle finger",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3317",
+      "fma": "FMA71916",
+      "name": "Proximal phalanx of left ring finger",
+      "generic_fma": "FMA23921",
+      "generic_name": "proximal phalanx of ring finger",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3318",
+      "fma": "FMA65470",
+      "name": "Proximal phalanx of left thumb",
+      "generic_fma": "FMA23918",
+      "generic_name": "proximal phalanx of thumb",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3319",
+      "fma": "FMA32634",
+      "name": "Proximal phalanx of right second toe",
+      "generic_fma": "FMA32618",
+      "generic_name": "proximal phalanx of second toe",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3320",
+      "fma": "FMA32636",
+      "name": "Proximal phalanx of right third toe",
+      "generic_fma": "FMA32619",
+      "generic_name": "proximal phalanx of third toe",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3321",
+      "fma": "FMA32638",
+      "name": "Proximal phalanx of right fourth toe",
+      "generic_fma": "FMA32620",
+      "generic_name": "proximal phalanx of fourth toe",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3322",
+      "fma": "FMA24451",
+      "name": "Proximal phalanx of right index finger",
+      "generic_fma": "FMA23919",
+      "generic_name": "proximal phalanx of index finger",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3323",
+      "fma": "FMA24454",
+      "name": "Proximal phalanx of right little finger",
+      "generic_fma": "FMA23922",
+      "generic_name": "proximal phalanx of little finger",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3324",
+      "fma": "FMA32640",
+      "name": "Proximal phalanx of right little toe",
+      "generic_fma": "FMA32621",
+      "generic_name": "proximal phalanx of little toe",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3325",
+      "fma": "FMA24452",
+      "name": "Proximal phalanx of right middle finger",
+      "generic_fma": "FMA23920",
+      "generic_name": "proximal phalanx of middle finger",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3326",
+      "fma": "FMA24453",
+      "name": "Proximal phalanx of right ring finger",
+      "generic_fma": "FMA23921",
+      "generic_name": "proximal phalanx of ring finger",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3327",
+      "fma": "FMA24450",
+      "name": "Proximal phalanx of right thumb",
+      "generic_fma": "FMA23918",
+      "generic_name": "proximal phalanx of thumb",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3328",
+      "fma": "FMA32635",
+      "name": "Proximal phalanx of left second toe",
+      "generic_fma": "FMA32618",
+      "generic_name": "proximal phalanx of second toe",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3329",
+      "fma": "FMA43254",
+      "name": "Proximal phalanx of left big toe",
+      "generic_fma": "FMA43252",
+      "generic_name": "proximal phalanx of big toe",
+      "laterality": "LEFT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3330",
+      "fma": "FMA8445",
+      "name": "Right tenth rib",
+      "generic_fma": "FMA8418",
+      "generic_name": "tenth rib",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3331",
+      "fma": "FMA8531",
+      "name": "Right eleventh rib",
+      "generic_fma": "FMA8499",
+      "generic_name": "eleventh rib",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3332",
+      "fma": "FMA8533",
+      "name": "Right twelfth rib",
+      "generic_fma": "FMA8515",
+      "generic_name": "twelfth rib",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3333",
+      "fma": "FMA7875",
+      "name": "Right first costal cartilage",
+      "generic_fma": "FMA7603",
+      "generic_name": "first costal cartilage",
+      "laterality": "RIGHT",
+      "group": "COSTAL_CARTILAGE"
+    },
+    {
+      "node": "FJ3334",
+      "fma": "FMA7857",
+      "name": "Right first rib",
+      "generic_fma": "FMA7597",
+      "generic_name": "first rib",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3335",
+      "fma": "FMA7886",
+      "name": "Right second costal cartilage",
+      "generic_fma": "FMA7703",
+      "generic_name": "second costal cartilage",
+      "laterality": "RIGHT",
+      "group": "COSTAL_CARTILAGE"
+    },
+    {
+      "node": "FJ3336",
+      "fma": "FMA7882",
+      "name": "Right second rib",
+      "generic_fma": "FMA7620",
+      "generic_name": "second rib",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3337",
+      "fma": "FMA7913",
+      "name": "Right third costal cartilage",
+      "generic_fma": "FMA7741",
+      "generic_name": "third costal cartilage",
+      "laterality": "RIGHT",
+      "group": "COSTAL_CARTILAGE"
+    },
+    {
+      "node": "FJ3338",
+      "fma": "FMA7909",
+      "name": "Right third rib",
+      "generic_fma": "FMA7638",
+      "generic_name": "third rib",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3339",
+      "fma": "FMA7976",
+      "name": "Right fourth costal cartilage",
+      "generic_fma": "FMA7768",
+      "generic_name": "fourth costal cartilage",
+      "laterality": "RIGHT",
+      "group": "COSTAL_CARTILAGE"
+    },
+    {
+      "node": "FJ3340",
+      "fma": "FMA7957",
+      "name": "Right fourth rib",
+      "generic_fma": "FMA7749",
+      "generic_name": "fourth rib",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3341",
+      "fma": "FMA8070",
+      "name": "Right fifth costal cartilage",
+      "generic_fma": "FMA7795",
+      "generic_name": "fifth costal cartilage",
+      "laterality": "RIGHT",
+      "group": "COSTAL_CARTILAGE"
+    },
+    {
+      "node": "FJ3342",
+      "fma": "FMA8066",
+      "name": "Right fifth rib",
+      "generic_fma": "FMA7776",
+      "generic_name": "fifth rib",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3343",
+      "fma": "FMA8194",
+      "name": "Right sixth costal cartilage",
+      "generic_fma": "FMA7822",
+      "generic_name": "sixth costal cartilage",
+      "laterality": "RIGHT",
+      "group": "COSTAL_CARTILAGE"
+    },
+    {
+      "node": "FJ3344",
+      "fma": "FMA8175",
+      "name": "Right sixth rib",
+      "generic_fma": "FMA8147",
+      "generic_name": "sixth rib",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3345",
+      "fma": "FMA8248",
+      "name": "Right seventh costal cartilage",
+      "generic_fma": "FMA7849",
+      "generic_name": "seventh costal cartilage",
+      "laterality": "RIGHT",
+      "group": "COSTAL_CARTILAGE"
+    },
+    {
+      "node": "FJ3346",
+      "fma": "FMA8229",
+      "name": "Right seventh rib",
+      "generic_fma": "FMA7830",
+      "generic_name": "seventh rib",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3347",
+      "fma": "FMA8283",
+      "name": "Right eighth rib",
+      "generic_fma": "FMA8120",
+      "generic_name": "eighth rib",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3348",
+      "fma": "FMA8364",
+      "name": "Right ninth rib",
+      "generic_fma": "FMA8337",
+      "generic_name": "ninth rib",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3349",
+      "fma": "FMA23464",
+      "name": "Right radius",
+      "generic_fma": "FMA23463",
+      "generic_name": "radius",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3350",
+      "fma": "FMA24464",
+      "name": "Right first metacarpal bone",
+      "generic_fma": "FMA23899",
+      "generic_name": "first metacarpal bone",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3351",
+      "fma": "FMA24507",
+      "name": "Right first metatarsal bone",
+      "generic_fma": "FMA24502",
+      "generic_name": "first metatarsal bone",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3352",
+      "fma": "FMA24466",
+      "name": "Right second metacarpal bone",
+      "generic_fma": "FMA23900",
+      "generic_name": "second metacarpal bone",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3353",
+      "fma": "FMA24509",
+      "name": "Right second metatarsal bone",
+      "generic_fma": "FMA24503",
+      "generic_name": "second metatarsal bone",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3354",
+      "fma": "FMA24468",
+      "name": "Right third metacarpal bone",
+      "generic_fma": "FMA23901",
+      "generic_name": "third metacarpal bone",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3355",
+      "fma": "FMA24511",
+      "name": "Right third metatarsal bone",
+      "generic_fma": "FMA24504",
+      "generic_name": "third metatarsal bone",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3356",
+      "fma": "FMA24470",
+      "name": "Right fourth metacarpal bone",
+      "generic_fma": "FMA23902",
+      "generic_name": "fourth metacarpal bone",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3357",
+      "fma": "FMA24513",
+      "name": "Right fourth metatarsal bone",
+      "generic_fma": "FMA24505",
+      "generic_name": "fourth metatarsal bone",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3358",
+      "fma": "FMA24472",
+      "name": "Right fifth metacarpal bone",
+      "generic_fma": "FMA23903",
+      "generic_name": "fifth metacarpal bone",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3359",
+      "fma": "FMA24515",
+      "name": "Right fifth metatarsal bone",
+      "generic_fma": "FMA24506",
+      "generic_name": "fifth metatarsal bone",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3360",
+      "fma": "FMA24497",
+      "name": "Right calcaneus",
+      "generic_fma": "FMA24496",
+      "generic_name": "calcaneus",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3361",
+      "fma": "FMA24446",
+      "name": "Right capitate",
+      "generic_fma": "FMA23727",
+      "generic_name": "capitate",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3362",
+      "fma": "FMA13322",
+      "name": "Right clavicle",
+      "generic_fma": "FMA13321",
+      "generic_name": "clavicle",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3364",
+      "fma": "FMA24528",
+      "name": "Right cuboid bone",
+      "generic_fma": "FMA24527",
+      "generic_name": "cuboid bone",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3365",
+      "fma": "FMA24474",
+      "name": "Right femur",
+      "generic_fma": "FMA9611",
+      "generic_name": "femur",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3366",
+      "fma": "FMA24480",
+      "name": "Right fibula",
+      "generic_fma": "FMA24479",
+      "generic_name": "fibula",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3367",
+      "fma": "FMA24448",
+      "name": "Right hamate",
+      "generic_fma": "FMA23730",
+      "generic_name": "hamate",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3368",
+      "fma": "FMA23130",
+      "name": "Right humerus",
+      "generic_fma": "FMA13303",
+      "generic_name": "humerus",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3369",
+      "fma": "FMA54737",
+      "name": "Right inferior nasal concha",
+      "generic_fma": "FMA54736",
+      "generic_name": "inferior nasal concha",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3370",
+      "fma": "FMA24523",
+      "name": "Right intermediate cuneiform bone",
+      "generic_fma": "FMA24519",
+      "generic_name": "intermediate cuneiform bone",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3371",
+      "fma": "FMA53645",
+      "name": "Right lacrimal bone",
+      "generic_fma": "FMA52741",
+      "generic_name": "lacrimal bone",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3372",
+      "fma": "FMA45097",
+      "name": "Sesamoid bone of right foot",
+      "generic_fma": "FMA45096",
+      "generic_name": "sesamoid bone of foot",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3373",
+      "fma": "FMA24525",
+      "name": "Right lateral cuneiform bone",
+      "generic_fma": "FMA24520",
+      "generic_name": "lateral cuneiform bone",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3374",
+      "fma": "FMA24437",
+      "name": "Right lunate",
+      "generic_fma": "FMA23712",
+      "generic_name": "lunate",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3375",
+      "fma": "FMA53649",
+      "name": "Right maxilla",
+      "generic_fma": "FMA9711",
+      "generic_name": "maxilla",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3376",
+      "fma": "FMA45097",
+      "name": "Sesamoid bone of right foot",
+      "generic_fma": "FMA45096",
+      "generic_name": "sesamoid bone of foot",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3377",
+      "fma": "FMA24521",
+      "name": "Right medial cuneiform bone",
+      "generic_fma": "FMA24518",
+      "generic_name": "medial cuneiform bone",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3378",
+      "fma": "FMA53647",
+      "name": "Right nasal bone",
+      "generic_fma": "FMA52745",
+      "generic_name": "nasal bone",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3379",
+      "fma": "FMA53655",
+      "name": "Right palatine bone",
+      "generic_fma": "FMA52746",
+      "generic_name": "palatine bone",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3380",
+      "fma": "FMA52788",
+      "name": "Right parietal bone",
+      "generic_fma": "FMA9613",
+      "generic_name": "parietal bone",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3381",
+      "fma": "FMA24486",
+      "name": "Right patella",
+      "generic_fma": "FMA24485",
+      "generic_name": "patella",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3382",
+      "fma": "FMA24441",
+      "name": "Right pisiform",
+      "generic_fma": "FMA23718",
+      "generic_name": "pisiform",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3383",
+      "fma": "FMA24435",
+      "name": "Right scaphoid",
+      "generic_fma": "FMA23709",
+      "generic_name": "scaphoid",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3384",
+      "fma": "FMA13395",
+      "name": "Right scapula",
+      "generic_fma": "FMA13394",
+      "generic_name": "scapula",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3385",
+      "fma": "FMA24482",
+      "name": "Right talus",
+      "generic_fma": "FMA9708",
+      "generic_name": "talus",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3386",
+      "fma": "FMA52738",
+      "name": "Right temporal bone",
+      "generic_fma": "FMA52737",
+      "generic_name": "temporal bone",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3387",
+      "fma": "FMA24477",
+      "name": "Right tibia",
+      "generic_fma": "FMA24476",
+      "generic_name": "tibia",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3388",
+      "fma": "FMA24443",
+      "name": "Right trapezium",
+      "generic_fma": "FMA23721",
+      "generic_name": "trapezium",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3389",
+      "fma": "FMA23725",
+      "name": "Right trapezoid",
+      "generic_fma": "FMA23724",
+      "generic_name": "trapezoid",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3390",
+      "fma": "FMA24439",
+      "name": "Right triquetral",
+      "generic_fma": "FMA23715",
+      "generic_name": "triquetral",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3391",
+      "fma": "FMA23467",
+      "name": "Right ulna",
+      "generic_fma": "FMA23466",
+      "generic_name": "ulna",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3392",
+      "fma": "FMA52892",
+      "name": "Right zygomatic bone",
+      "generic_fma": "FMA52747",
+      "generic_name": "zygomatic bone",
+      "laterality": "RIGHT",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3393",
+      "fma": "FMA16202",
+      "name": "Sacrum",
+      "generic_fma": "FMA16202",
+      "generic_name": "sacrum",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3394",
+      "fma": "FMA52736",
+      "name": "Sphenoid bone",
+      "generic_fma": "FMA52736",
+      "generic_name": "sphenoid bone",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    },
+    {
+      "node": "FJ3395",
+      "fma": "FMA9710",
+      "name": "Vomer",
+      "generic_fma": "FMA9710",
+      "generic_name": "vomer",
+      "laterality": "MIDLINE",
+      "group": "BONE"
+    }
+  ]
+}

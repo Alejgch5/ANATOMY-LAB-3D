@@ -1,0 +1,18 @@
+ANATOMY LAB 3D: esqueleto humano a partir de BodyParts3D
+
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
+Licencia: Creative Commons Attribution 4.0 International (https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html).
+Fuente: BodyParts3D Release 4.0 (2013-06-19), Database Center for Life Science (DBCLS), Research Organization of Information and Systems.
+Archivo: https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip
+SHA-256: ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793 (obtenido el 2026-12-13).
+Publicación: Mitsuhashi N, Fujieda K, Tamura T, Kawamoto S, Takagi T, Okubo K. BodyParts3D: 3D structure database for anatomical concepts. Nucleic Acids Res. 2008. PMID: 18835852.
+
+Modificaciones realizadas por ANATOMY LAB 3D:
+- Conversión de Wavefront OBJ a glTF binario (GLB), una malla por nodo con el identificador de su archivo (FJxxxx).
+- Cambio de ejes (giro de −90° alrededor de X: +Y superior, +Z anterior) y de unidades (milímetros a metros), sin reflexión.
+- Tres niveles de detalle: alto con las mallas completas de la Release 4.0 y medio y bajo simplificados con meshoptimizer.
+- Compresión de la geometría con Draco (KHR_draco_mesh_compression).
+- Materiales propios por tejido (hueso, cartílago costal y disco intervertebral).
+- Exclusión de FJ2772, duplicado geométrico exacto de FJ3201 (hueso hioides).
+
+Los nombres en inglés son los nombres preferentes de FMA que asigna BodyParts3D.

@@ -7,6 +7,7 @@
   "type": "module",
   "scripts": {
     "generate:fictitious": "node src/generate-fictitious.ts",
+    "generate:skeleton": "node src/generate-skeleton.ts",
     "inspect": "node src/inspect.ts",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit -p tsconfig.json",
@@ -17,6 +18,7 @@
     "@gltf-transform/extensions": "^4.5.1",
     "@gltf-transform/functions": "^4.5.1",
     "draco3dgltf": "^1.5.9",
+    "meshoptimizer": "^1.1.1",
     "three": "^0.187.0"
   },
   "devDependencies": {

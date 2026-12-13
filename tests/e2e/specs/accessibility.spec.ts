@@ -85,6 +85,11 @@ const PUBLIC_PAGES: { path: string; ready: (page: Page) => Promise<void> }[] = [
       expect(page.getByRole('button', { name: 'Cambiar la contraseña' })).toBeVisible(),
   },
   {
+    path: '/settings',
+    ready: (page) =>
+      expect(page.getByRole('heading', { name: 'Configuración', level: 1 })).toBeVisible(),
+  },
+  {
     path: '/viewer',
     ready: (page) => expect(page.getByRole('heading', { level: 1 })).toBeVisible(),
   },
@@ -124,7 +129,9 @@ for (const theme of ['dark', 'light'] as const) {
   });
 }
 
-test('sin infracciones en el panel y en «Mi progreso» (con sesión)', async ({ page }) => {
+test('sin infracciones en el panel, «Mi progreso» y la configuración (con sesión)', async ({
+  page,
+}) => {
   const email = `e2e.accesibilidad.${Date.now()}@example.com`;
   await page.goto('/register');
   await page.getByLabel('Nombre', { exact: true }).fill('Accesible');
@@ -142,4 +149,8 @@ test('sin infracciones en el panel y en «Mi progreso» (con sesión)', async ({
     .click();
   await expect(page.getByRole('heading', { name: 'Te recomendamos' })).toBeVisible();
   await audit(page, 'mi progreso');
+
+  await page.getByRole('link', { name: 'Configuración' }).click();
+  await expect(page.getByRole('heading', { name: 'Cuenta' })).toBeVisible();
+  await audit(page, 'configuración con sesión');
 });

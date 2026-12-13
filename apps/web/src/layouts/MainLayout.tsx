@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet, useNavigate } from 'react-router';
 
+import { SlidersIcon } from '../components/icons';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { Logo } from '../components/Logo';
 import { ThemeToggle } from '../components/ThemeToggle';
@@ -44,6 +45,14 @@ function SiteHeader() {
         <div className="flex items-center gap-1 lg:order-last lg:border-l lg:border-border lg:pl-2">
           <LanguageSwitcher />
           <ThemeToggle />
+          <Link
+            to="/settings"
+            aria-label={t('settings.nav')}
+            title={t('settings.nav')}
+            className="inline-flex size-9 items-center justify-center rounded-lg text-fg-muted transition-colors hover:bg-surface-muted hover:text-fg"
+          >
+            <SlidersIcon />
+          </Link>
         </div>
         <GlobalSearch className="w-full sm:max-w-sm lg:w-64" />
         <nav

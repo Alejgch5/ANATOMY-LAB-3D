@@ -17,6 +17,7 @@ import { ActivityPage } from '../features/learning/ActivityPage';
 import { LearningHomePage } from '../features/learning/LearningHomePage';
 import { ProgressPage } from '../features/learning/ProgressPage';
 import { LibraryPage } from '../features/library/LibraryPage';
+import { SettingsPage } from '../features/settings/SettingsPage';
 import { SystemStatusPage } from '../features/system-status/SystemStatusPage';
 import { AssetListPage } from '../features/viewer/AssetListPage';
 import { LazyViewerPage } from '../features/viewer/LazyViewerPage';
@@ -43,6 +44,8 @@ export const routes: RouteObject[] = [
       { path: 'learning', element: <LearningHomePage /> },
       { path: 'learning/:kind/:slug', element: <ActivityPage /> },
       { path: 'library', element: <LibraryPage /> },
+      // Preferencias del navegador; la sección de la cuenta solo aparece con sesión.
+      { path: 'settings', element: <SettingsPage /> },
       // Enlaces de los correos: funcionan con o sin sesión abierta.
       { path: 'verify-email', element: <VerifyEmailPage /> },
       { path: 'reset-password', element: <ResetPasswordPage /> },

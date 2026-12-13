@@ -27,6 +27,38 @@ export const es = {
     switchToDark: 'Cambiar a tema oscuro',
     language: 'Idioma',
   },
+  settings: {
+    nav: 'Configuración',
+    title: 'Configuración',
+    description:
+      'Apariencia, idioma, visor 3D y cuenta. Las preferencias se guardan en este navegador.',
+    appearance: 'Apariencia',
+    themes: { dark: 'Oscuro', light: 'Claro' },
+    language: 'Idioma',
+    viewer: {
+      title: 'Visor 3D',
+      quality: 'Calidad gráfica',
+      qualityAuto: 'Según el equipo (recomendada)',
+      motion: 'Movimientos de la cámara',
+      motionOptions: {
+        system: 'Según el sistema (sin animación si tu equipo pide reducir el movimiento)',
+        on: 'Animados',
+        off: 'Sin animación',
+      },
+    },
+    account: {
+      title: 'Cuenta',
+      email: 'Correo electrónico',
+      verified: 'Verificado',
+      password: 'Contraseña',
+      passwordHelp:
+        'Te enviaremos un enlace para elegir una nueva. Al cambiarla se cierran todas tus sesiones.',
+      sendLink: 'Enviarme el enlace',
+      sending: 'Enviando…',
+      sent: 'Te hemos enviado el enlace a {email}.',
+      signIn: 'Inicia sesión para gestionar tu cuenta.',
+    },
+  },
   landing: {
     title: 'Anatomía humana en 3D para la universidad',
     description:

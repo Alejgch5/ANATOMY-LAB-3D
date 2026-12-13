@@ -28,6 +28,38 @@ export const en: Messages = {
     switchToDark: 'Switch to dark theme',
     language: 'Language',
   },
+  settings: {
+    nav: 'Settings',
+    title: 'Settings',
+    description:
+      'Appearance, language, 3D viewer and account. Preferences are stored in this browser.',
+    appearance: 'Appearance',
+    themes: { dark: 'Dark', light: 'Light' },
+    language: 'Language',
+    viewer: {
+      title: '3D viewer',
+      quality: 'Graphics quality',
+      qualityAuto: 'Based on this device (recommended)',
+      motion: 'Camera movements',
+      motionOptions: {
+        system: 'Follow the system (no animation if your device asks for reduced motion)',
+        on: 'Animated',
+        off: 'No animation',
+      },
+    },
+    account: {
+      title: 'Account',
+      email: 'Email',
+      verified: 'Verified',
+      password: 'Password',
+      passwordHelp:
+        'We will send you a link to choose a new one. Changing it signs you out everywhere.',
+      sendLink: 'Send me the link',
+      sending: 'Sending…',
+      sent: 'We have sent the link to {email}.',
+      signIn: 'Sign in to manage your account.',
+    },
+  },
   landing: {
     title: '3D human anatomy for universities',
     description:

@@ -11,10 +11,12 @@ interface ViewerPreferencesState {
   labels: LabelsMode;
   /** null = seguir la preferencia del sistema (prefers-reduced-motion). */
   animateCamera: boolean | null;
-  setQuality: (quality: QualityName) => void;
+  /** null vuelve a la calidad que propone el dispositivo. */
+  setQuality: (quality: QualityName | null) => void;
   setAutoQuality: (autoQuality: boolean) => void;
   setLabels: (labels: LabelsMode) => void;
-  setAnimateCamera: (animateCamera: boolean) => void;
+  /** null vuelve a seguir la preferencia del sistema. */
+  setAnimateCamera: (animateCamera: boolean | null) => void;
 }
 
 /** Preferencias del visor persistidas en este navegador. */

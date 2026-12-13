@@ -195,6 +195,37 @@ completas en `/atlas/structures/<id>` y, desde cada ficha, «Ver en el modelo 3D
 visor con la estructura seleccionada (`?estructura=<id>`). El buscador de la cabecera está en
 todas las páginas.
 
+### Aprendizaje y biblioteca (Fase 5)
+
+Con los datos ficticios hay dos lecciones, un recorrido y una disección guiada, todos
+FICTICIOS:
+
+- <http://localhost:5173/learning>: catálogo; cada actividad se lee entera sin 3D y «Empezar en
+  el visor 3D» abre la guía (`/viewer/<id>?leccion=<slug>&paso=2`, o `?recorrido=` y
+  `?diseccion=`).
+- <http://localhost:5173/library>: glosario, imágenes y bibliografía citada.
+- <http://localhost:5173/app/progress>: «Mi progreso» (con sesión).
+
+Las actividades se editan en la administración, como el contenido anatómico
+([guía editorial](../anatomy/EDITORIAL_GUIDE.md#10-actividades-de-aprendizaje)).
+
+### Correos en desarrollo
+
+En desarrollo no se envían correos: Django guarda cada uno como archivo en
+`apps/backend/tmp/emails/` (carpeta ignorada por Git), que el contenedor monta desde el
+repositorio. Para seguir un enlace de verificación o de restablecimiento, abre el último
+archivo y copia la dirección (`http://localhost:5173/verify-email?token=...` o
+`/reset-password?token=...`):
+
+```powershell
+Get-ChildItem apps/backend/tmp/emails | Sort-Object LastWriteTime | Select-Object -Last 1 | Get-Content
+```
+
+Los correos los envía el worker de Celery: si no aparecen, revisa
+`docker compose logs -f worker`. Como máximo se envía uno de cada tipo por cuenta y minuto.
+Las peticiones de cuenta (registro, inicio de sesión y enlaces) admiten 30 por minuto en
+desarrollo y 10 en producción.
+
 ### Visor 3D
 
 Con los datos ficticios creados, abre <http://localhost:5173/viewer> y elige el modelo. La
@@ -297,6 +328,9 @@ El servidor de Vite reenvía `/api` a `API_PROXY_TARGET` (por defecto
 | Administración editorial | <http://localhost:8000/admin/>                     | Por roles (ANATOMY_EDITOR, SYSTEM_ADMIN); ruta configurable con `DJANGO_ADMIN_URL` |
 | API anatómica            | <http://localhost:5173/api/v1/anatomy/structures/> | Lectura pública del contenido publicado                                            |
 | Visor 3D                 | <http://localhost:5173/viewer>                     | Requiere `seed_fictitious_content`; modelo ficticio en `/dev-assets/`              |
+| Aprendizaje              | <http://localhost:5173/learning>                   | Requiere `seed_fictitious_content`; actividades ficticias                          |
+| Biblioteca               | <http://localhost:5173/library>                    | Glosario, imágenes y bibliografía citada                                           |
+| Correos de desarrollo    | `apps/backend/tmp/emails/`                         | Un archivo por envío (verificación y restablecimiento)                             |
 | PostgreSQL               | `localhost:5432`                                   | Usuario y base `anatomy_lab` (solo desarrollo)                                     |
 | Redis                    | `localhost:6379`                                   | DB 0 caché, DB 1 Celery, DB 15 pruebas                                             |
 

@@ -213,8 +213,10 @@ los gestionan en la administración y queda registrado quién los resuelve y cu�
 - `python manage.py seed_fictitious_content` crea una red ficticia publicada: 12 estructuras
   con detalles por tipo (trayectos, acción, articulación con sus superficies, accidentes), 20
   relaciones (inervación motora y sensitiva, irrigación, drenaje, origen e inserción con su
-  accidente, ramas, vecindad...) y un activo con 20 nodos (desde la Fase 4). Solo funciona
-  donde `ANATOMY_ALLOW_FICTITIOUS_CONTENT` está activado; producción lo prohíbe siempre.
+  accidente, ramas, vecindad...) y un activo con 20 nodos (desde la Fase 4). Desde la Fase 5
+  añade una imagen (esquema geométrico con texto alternativo), dos lecciones, un recorrido
+  guiado y una disección guiada que **no es un protocolo de disección**. Solo funciona donde
+  `ANATOMY_ALLOW_FICTITIOUS_CONTENT` está activado; producción lo prohíbe siempre.
 - Las pruebas validan la estructura y las reglas de los datos, no su veracidad anatómica.
 
 ## De los datos a la ficha (Fase 4)
@@ -225,6 +227,16 @@ inserción, inervación, territorios...) y el resto de los detalles por tipo. La
 completa y las secciones propuestas están en el
 [ADR 0022](decisions/0022-ficha-por-tipo-a-partir-de-relaciones-tipadas.md), pendiente, como
 las reglas de este documento, del revisor anatómico.
+
+## Del contenido anatómico al aprendizaje (Fase 5)
+
+Las actividades de aprendizaje (lecciones, recorridos guiados y disecciones guiadas) no
+duplican conocimiento anatómico: enlazan con estructuras publicadas, que aportan sus nombres,
+y con el modelo 3D y su mapeo de nodos, que determina qué puede mostrar cada escena. Al
+publicar una actividad se guardan los nombres vigentes en ese momento
+([ADR 0029](decisions/0029-contenido-de-aprendizaje-y-su-publicacion.md)). El glosario son los
+nombres publicados de las estructuras, y la bibliografía de la biblioteca, las fuentes que cita
+el contenido publicado: ninguno de los dos se edita aparte.
 
 ## Cuestiones abiertas (revisor anatómico)
 

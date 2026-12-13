@@ -2,7 +2,8 @@
 
 > Estado: **no se ha incorporado ningún modelo 3D, imagen, texto ni terminología de
 > terceros.** El único modelo 3D del proyecto es el modelo geométrico FICTICIO que genera
-> el propio proyecto (Fase 3, ampliado con un segundo músculo en la Fase 4). Las fuentes del
+> el propio proyecto (Fase 3, ampliado con un segundo músculo en la Fase 4), y la única
+> imagen, un esquema FICTICIO que también genera el proyecto (Fase 5). Las fuentes del
 > documento maestro están en evaluación. Este documento no es
 > asesoramiento jurídico: las conclusiones marcadas requieren revisión legal antes de
 > incorporar material o de lanzar planes de pago.
@@ -25,7 +26,7 @@ diciembre de 2026) no añadió dependencias: `pnpm licenses list --prod` da las 
 | Web, producción (69 paquetes con el visor 3D)                              | MIT (60), Apache-2.0 (5), ISC (3), BSD-3-Clause (1)                                                                   | React, React Router, TanStack Query, Zustand, openapi-fetch, Three.js, React Three Fiber, Drei y camera-controls son MIT. Los Apache-2.0 (`@mediapipe/tasks-vision`, `hls.js`, `@dimforge/rapier3d-compat`, `draco3d`, `promise-worker-transferable`) son dependencias de Drei o de sus tipos que no entran en el paquete: solo se importan el gizmo y sus piezas |
 | Decodificadores distribuidos (`dist/decoders/`)                            | Apache-2.0                                                                                                            | Draco (Google LLC) y Basis Universal (Binomial LLC), sin modificar. El build incluye `THIRD_PARTY_NOTICES.txt` y `LICENSE-Apache-2.0.txt` junto a ellos (exigencia de la licencia al redistribuir)                                                                                                                                                                |
 | Herramientas de activos (`tools/asset-pipeline`, no se distribuyen)        | MIT, Apache-2.0, LGPL-3.0-or-later                                                                                    | glTF Transform (MIT), `draco3dgltf` (Apache-2.0) y `sharp` (Apache-2.0), que enlaza `libvips` (LGPL-3.0-or-later). Solo se usan en desarrollo para generar e inspeccionar GLB: no forman parte de la web ni del backend                                                                                                                                           |
-| JavaScript, todo el espacio de trabajo (338 paquetes con las herramientas) | MIT, Apache-2.0, ISC, BSD-2/3-Clause, BlueOak-1.0.0, MPL-2.0, Python-2.0, CC-BY-4.0, LGPL-3.0-or-later, MIT o CC0-1.0 | Lo que no es MIT procede de herramientas de compilación, pruebas y activos, que no se distribuyen. MPL-2.0 (`lightningcss`) y CC-BY-4.0 (datos de `caniuse-lite`) no imponen obligaciones al uso como herramienta                                                                                                                                                 |
+| JavaScript, todo el espacio de trabajo (342 paquetes con las herramientas) | MIT, Apache-2.0, ISC, BSD-2/3-Clause, BlueOak-1.0.0, MPL-2.0, Python-2.0, CC-BY-4.0, LGPL-3.0-or-later, MIT o CC0-1.0 | Lo que no es MIT procede de herramientas de compilación, pruebas y activos, que no se distribuyen. MPL-2.0 (`lightningcss` y, desde la Fase 5, `axe-core` y `@axe-core/playwright`, solo en las E2E) y CC-BY-4.0 (datos de `caniuse-lite`) no imponen obligaciones al uso como herramienta                                                                        |
 | Backend (Python)                                                           | BSD, MIT, Apache-2.0, PSF-2.0, LGPL-3.0                                                                               | `psycopg` es LGPL-3.0: compatible con su uso como biblioteca sin modificar. Si se distribuyen imágenes Docker a terceros, incluir su aviso de licencia                                                                                                                                                                                                            |
 | PostgreSQL                                                                 | PostgreSQL License (permisiva)                                                                                        |                                                                                                                                                                                                                                                                                                                                                                   |
 | Redis 7.4 (imagen `redis:7-alpine`)                                        | RSALv2 / SSPLv1 (no OSI)                                                                                              | Permite el uso interno como caché y cola. **Revisión legal** antes de producción; alternativas: Redis administrado o Valkey (BSD), compatibles con el protocolo                                                                                                                                                                                                   |
@@ -113,6 +114,13 @@ fundamental no se bloquea tras una suscripción.
   `tools/asset-pipeline` a partir de primitivas, sin material de terceros. Lleva la marca
   FICTICIO, no representa anatomía real, solo se sirve en desarrollo y pruebas, y nunca se
   aprueba en producción (ADR 0020).
+- **Esquema ficticio** (`apps/web/dev-assets/ficticio/brazo/v1/esquema-anterior.png`, Fase 5):
+  PNG de rectángulos de colores con una leyenda, generado con aritmética exacta por
+  `tools/asset-pipeline` (`fictitiousImage.ts`), sin material de terceros ni fuentes
+  tipográficas. Mismas condiciones que el modelo: marca FICTICIO, solo desarrollo y pruebas.
+- **Textos de las actividades ficticias** (dos lecciones, un recorrido y una disección):
+  redactados para el proyecto y marcados FICTICIO; no son contenido didáctico validado y la
+  disección **no es un protocolo de disección**.
 
 ## Registro central de procedencia
 

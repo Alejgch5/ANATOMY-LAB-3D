@@ -7,13 +7,13 @@
 
 ## Revisor académico
 
-| Campo                  | Valor                                                         |
-| ---------------------- | ------------------------------------------------------------- |
-| Perfil requerido       | Médico anatomista o docente de Anatomía Humana                |
-| Persona                | **Por identificar**                                           |
-| Titulación y centro    | Por registrar                                                 |
-| Fecha de incorporación | Por registrar                                                 |
-| Alcance                | Contenido anatómico, orden de disección y propuestas de abajo |
+| Campo                  | Valor                                                                                     |
+| ---------------------- | ----------------------------------------------------------------------------------------- |
+| Perfil requerido       | Médico anatomista o docente de Anatomía Humana                                            |
+| Persona                | **Por identificar**                                                                       |
+| Titulación y centro    | Por registrar                                                                             |
+| Fecha de incorporación | Por registrar                                                                             |
+| Alcance                | Contenido anatómico, orden de disección, actividades de aprendizaje y propuestas de abajo |
 
 ## Cómo se registra una revisión
 
@@ -35,19 +35,24 @@
 Todos estos elementos son **propuestas generadas con ayuda de IA**. Los datos de desarrollo,
 marcados como FICTICIOS, no se revisan porque no son contenido.
 
-| ID    | Elemento                                                                                                       | Dónde                                                                                | Estado     |
-| ----- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------- |
-| RA-01 | Orden de disección por defecto                                                                                 | ADR 0019; `DEFAULT_DISSECTION_ORDER` en `packages/viewer-core/src/layers.ts`         | Pendiente  |
-| RA-02 | Reglas de dominio de las relaciones (tipos admitidos, calificadores, simetría, familias)                       | ADR 0014; `apps/backend/apps/anatomy/rules.py`                                       | Pendiente  |
-| RA-03 | Interpretación de `SUPPLIES`, de los calificadores y de `ANASTOMOSES_WITH`                                     | [ANATOMY_DATA_MODEL](../ANATOMY_DATA_MODEL.md#cuestiones-abiertas-revisor-anatómico) | Pendiente  |
-| RA-04 | Capa por defecto de cada tipo de estructura                                                                    | `DEFAULT_LAYER_BY_TYPE` en `rules.py`                                                | Pendiente  |
-| RA-05 | Jerarquía provisional de regiones                                                                              | `REGIONS` en `apps/backend/apps/anatomy/migrations/0002_seed_catalogs.py`            | Pendiente  |
-| RA-06 | Catálogos de sistemas, disciplinas y tipos de relación (nombres y etiquetas)                                   | `SYSTEMS`, `DISCIPLINES` y `RELATIONSHIP_TYPES` en la misma migración                | Pendiente  |
-| RA-07 | Significado de «nivel de precisión»                                                                            | `PrecisionLevel` en `apps/backend/apps/anatomy/choices.py`                           | Pendiente  |
-| RA-08 | Correspondencia entre relaciones y secciones de la ficha por tipo, y las secciones añadidas                    | ADR 0022; `apps/web/src/features/atlas/card/sections.ts`                             | Pendiente  |
-| RA-09 | Terminología de la interfaz: tipos, capas, tipos de accidente, subtipos de articulación, fibras, calificadores | `apps/web/src/i18n/messages/atlas.es.ts` y `viewer.es.ts`                            | Pendiente  |
-| RA-10 | Mapeo de nodos de los modelos 3D reales                                                                        | Herramienta editorial (no hay modelos reales todavía)                                | Sin objeto |
-| RA-11 | Todo el contenido anatómico real (estructuras, relaciones, fichas)                                             | Herramienta editorial (no hay contenido real todavía)                                | Sin objeto |
+| ID    | Elemento                                                                                                                      | Dónde                                                                                | Estado     |
+| ----- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------- |
+| RA-01 | Orden de disección por defecto                                                                                                | ADR 0019; `DEFAULT_DISSECTION_ORDER` en `packages/viewer-core/src/layers.ts`         | Pendiente  |
+| RA-02 | Reglas de dominio de las relaciones (tipos admitidos, calificadores, simetría, familias)                                      | ADR 0014; `apps/backend/apps/anatomy/rules.py`                                       | Pendiente  |
+| RA-03 | Interpretación de `SUPPLIES`, de los calificadores y de `ANASTOMOSES_WITH`                                                    | [ANATOMY_DATA_MODEL](../ANATOMY_DATA_MODEL.md#cuestiones-abiertas-revisor-anatómico) | Pendiente  |
+| RA-04 | Capa por defecto de cada tipo de estructura                                                                                   | `DEFAULT_LAYER_BY_TYPE` en `rules.py`                                                | Pendiente  |
+| RA-05 | Jerarquía provisional de regiones                                                                                             | `REGIONS` en `apps/backend/apps/anatomy/migrations/0002_seed_catalogs.py`            | Pendiente  |
+| RA-06 | Catálogos de sistemas, disciplinas y tipos de relación (nombres y etiquetas)                                                  | `SYSTEMS`, `DISCIPLINES` y `RELATIONSHIP_TYPES` en la misma migración                | Pendiente  |
+| RA-07 | Significado de «nivel de precisión»                                                                                           | `PrecisionLevel` en `apps/backend/apps/anatomy/choices.py`                           | Pendiente  |
+| RA-08 | Correspondencia entre relaciones y secciones de la ficha por tipo, y las secciones añadidas                                   | ADR 0022; `apps/web/src/features/atlas/card/sections.ts`                             | Pendiente  |
+| RA-09 | Terminología de la interfaz: tipos, capas, tipos de accidente, subtipos de articulación, fibras, calificadores                | `apps/web/src/i18n/messages/atlas.es.ts` y `viewer.es.ts`                            | Pendiente  |
+| RA-10 | Mapeo de nodos de los modelos 3D reales                                                                                       | Herramienta editorial (no hay modelos reales todavía)                                | Sin objeto |
+| RA-11 | Todo el contenido anatómico real (estructuras, relaciones, fichas)                                                            | Herramienta editorial (no hay contenido real todavía)                                | Sin objeto |
+| RA-12 | Estructura didáctica de las actividades: tipos (lección, recorrido, disección), niveles, objetivos, estructuras clave y pasos | ADR 0029; `apps/backend/apps/learning/models.py`                                     | Pendiente  |
+| RA-13 | Significado de «vista» y «estudiada» en el progreso y criterios de las recomendaciones                                        | ADR 0031; `apps/backend/apps/progress/services.py`                                   | Pendiente  |
+| RA-14 | Escenas de los pasos: qué se muestra, se oculta o se retira y acumulación de lo retirado en las disecciones                   | ADR 0030; `apps/backend/apps/learning/snapshots.py`                                  | Pendiente  |
+| RA-15 | Terminología de la interfaz de aprendizaje y biblioteca (tipos de actividad, niveles, tipos de término del glosario)          | `apps/web/src/i18n/messages/learning.es.ts`                                          | Pendiente  |
+| RA-16 | Actividades, imágenes y órdenes de disección reales                                                                           | Herramienta editorial (solo hay actividades ficticias)                               | Sin objeto |
 
 ## Historial
 

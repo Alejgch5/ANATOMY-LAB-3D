@@ -48,13 +48,14 @@ producción. Detalle en [ARCHITECTURE](ARCHITECTURE.md).
 
 ## Estado actual
 
-| Fase | Nombre                   | Estado                                                                                                    |
-| ---- | ------------------------ | --------------------------------------------------------------------------------------------------------- |
-| 1    | Fundamentos              | **Completada** (pendiente de verificación en Windows 11 por el equipo)                                    |
-| 2    | Modelo anatómico         | **Completada** ([informe](reports/PHASE_2_REPORT.md))                                                     |
-| 3    | Motor 3D                 | **Completada** ([informe](reports/PHASE_3_REPORT.md))                                                     |
-| 4    | Integración              | **Completada** ([informe](reports/PHASE_4_REPORT.md)): primera demostración funcional con datos ficticios |
-| 5-10 | Aprendizaje → Producción | No iniciadas; requieren autorización                                                                      |
+| Fase | Nombre                    | Estado                                                                                                                 |
+| ---- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| 1    | Fundamentos               | **Completada** (pendiente de verificación en Windows 11 por el equipo)                                                 |
+| 2    | Modelo anatómico          | **Completada** ([informe](reports/PHASE_2_REPORT.md))                                                                  |
+| 3    | Motor 3D                  | **Completada** ([informe](reports/PHASE_3_REPORT.md))                                                                  |
+| 4    | Integración               | **Completada** ([informe](reports/PHASE_4_REPORT.md)): primera demostración funcional con datos ficticios              |
+| 5    | Aprendizaje               | **Completada** ([informe](reports/PHASE_5_REPORT.md)): plataforma académica funcional con contenido didáctico ficticio |
+| 6-10 | Evaluaciones → Producción | No iniciadas; requieren autorización                                                                                   |
 
 Lo que existe hoy:
 
@@ -79,10 +80,17 @@ Lo que existe hoy:
   bibliografía y reporte de errores, y enlace con el visor, que muestra la ficha de la selección,
   sus relaciones y el recorrido de nervios y vasos. Cumple la **primera demostración funcional**
   de la sección 25 con datos ficticios (prueba E2E de los 13 pasos).
-- Contrato OpenAPI 1.3.0 con cliente tipado, auditoría, pruebas (unitarias, integración, E2E
-  con WebGL y concurrencia), integración continua y documentación.
+- **Aprendizaje** (Fase 5): lecciones, recorridos guiados y disecciones guiadas con revisión
+  humana, legibles sin 3D y con su guía paso a paso en el visor (`/learning`); **biblioteca**
+  con glosario, imágenes con licencia y bibliografía citada (`/library`); **progreso** del
+  estudiante con estructuras vistas y estudiadas y recomendaciones explicables
+  (`/app/progress`); verificación del correo y restablecimiento de la contraseña.
+- Contrato OpenAPI 1.4.0 con cliente tipado, auditoría, pruebas (unitarias, integración, E2E
+  con WebGL, concurrencia y accesibilidad automática con axe), integración continua y
+  documentación.
 
-**No existe todavía contenido anatómico real ni modelos 3D anatómicos.** Solo están los
+**No existe todavía contenido anatómico real, ni modelos 3D anatómicos, ni actividades
+didácticas reales.** Solo están los
 catálogos de navegación del documento maestro (sistemas, regiones, disciplinas y tipos de
 relación). En desarrollo se puede crear una red de datos **ficticios** con un modelo
 geométrico de prueba, que producción no permite publicar. El contenido real necesita un
@@ -91,20 +99,20 @@ procedencia aprobada.
 
 ## Módulos funcionales
 
-| #   | Módulo                          | Fase prevista                                                       |
-| --- | ------------------------------- | ------------------------------------------------------------------- |
-| 01  | Atlas anatómico                 | 2-4                                                                 |
-| 02  | Disección virtual               | 3 y 5                                                               |
-| 03  | Relaciones anatómicas           | 2-4                                                                 |
-| 04  | Biblioteca anatómica            | 5                                                                   |
-| 05  | Neuroanatomía                   | Sin fase en el documento maestro; **propuesta**: 5                  |
-| 06  | Anatomía radiológica            | Sin fase; **propuesta**: 6                                          |
-| 07  | Anatomía clínica                | 6                                                                   |
-| 08  | Evaluaciones (incluido Spotter) | 6                                                                   |
-| 09  | Aula virtual                    | 8 (las lecciones, en la 5)                                          |
-| 10  | Seguimiento                     | 5 (básico) y 6 (estadísticas)                                       |
-| 11  | Tutor anatómico                 | Sin fase; **propuesta**: tras la 6, con proveedor de IA por decidir |
-| 12  | Contenido offline               | 7 (móvil); web, **propuesta**: 7                                    |
+| #   | Módulo                          | Fase prevista                                                                            |
+| --- | ------------------------------- | ---------------------------------------------------------------------------------------- |
+| 01  | Atlas anatómico                 | 2-4                                                                                      |
+| 02  | Disección virtual               | 3 (visor) y 5 (disección guiada, hecha)                                                  |
+| 03  | Relaciones anatómicas           | 2-4                                                                                      |
+| 04  | Biblioteca anatómica            | 5 (hecho: glosario, imágenes y bibliografía)                                             |
+| 05  | Neuroanatomía                   | Sin fase en el documento maestro; **propuesta** sin aprobar (no se incluyó en la Fase 5) |
+| 06  | Anatomía radiológica            | Sin fase; **propuesta**: 6                                                               |
+| 07  | Anatomía clínica                | 6                                                                                        |
+| 08  | Evaluaciones (incluido Spotter) | 6                                                                                        |
+| 09  | Aula virtual                    | 8 (las lecciones, hechas en la 5; los cursos, en la 8)                                   |
+| 10  | Seguimiento                     | 5 (básico, hecho) y 6 (estadísticas y dominio)                                           |
+| 11  | Tutor anatómico                 | Sin fase; **propuesta**: tras la 6, con proveedor de IA por decidir                      |
+| 12  | Contenido offline               | 7 (móvil); web, **propuesta**: 7                                                         |
 
 Las propuestas están razonadas en [ROADMAP](ROADMAP.md) y requieren aprobación.
 
@@ -130,6 +138,9 @@ Ver [ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md) y [LICENSING](LICENSING.md).
 | Identificar al revisor académico (médico anatomista o docente de Anatomía Humana) y que confirme las propuestas del [registro de revisión](anatomy/ACADEMIC_REVIEW.md)                     | Publicar contenido real                                                      |
 | Revisión legal de la licencia CC BY-SA de los modelos y verificación de la licencia vigente de BodyParts3D ([ADR 0026](decisions/0026-fuentes-de-activos-3d-y-preparacion-con-blender.md)) | Incorporar el primer modelo real                                             |
 | Equipos concretos de cada perfil de referencia y de Android de gama media ([ADR 0027](decisions/0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md))                                | Medir y calibrar los perfiles gráficos                                       |
+| Proveedor de correo de producción y configuración del dominio (SPF, DKIM, DMARC) ([ADR 0028](decisions/0028-correos-de-la-cuenta-verificacion-y-restablecimiento.md))                      | Abrir el registro a usuarios reales                                          |
+| Fase del módulo 05 Neuroanatomía (propuesta sin aprobar)                                                                                                                                   | Planificar la fase en que se incluya                                         |
+| Cuándo exigir el correo verificado (hoy no bloquea nada)                                                                                                                                   | Funciones que lo necesiten (p. ej., cursos, Fase 8)                          |
 | Licencia de la terminología en español                                                                                                                                                     | Cargar terminología (Fase 2)                                                 |
 | Jurisdicción de privacidad y política de datos de estudiantes                                                                                                                              | Datos reales de usuarios (Fase 8)                                            |
 | Proveedor de IA del tutor                                                                                                                                                                  | Módulo 11                                                                    |
@@ -141,13 +152,14 @@ Ver [ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md) y [LICENSING](LICENSING.md).
 
 ## Decisiones del responsable del proyecto
 
-| Fecha      | Decisión                                                                                                                                     | Dónde se documenta                                                                               |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| 2026-12-09 | Verificación del correo y restablecimiento de la contraseña en la Fase 5                                                                     | [ROADMAP](ROADMAP.md), [SECURITY](SECURITY.md#pendientes)                                        |
-| 2026-12-09 | Revisión académica por un médico anatomista o docente de Anatomía Humana; nada generado por IA se considera validado sin revisión            | [ADR 0025](decisions/0025-proceso-de-revision-academica.md)                                      |
-| 2026-12-09 | Z-Anatomy y BodyParts3D como fuentes iniciales, Blender para prepararlas, ficha completa por activo y ningún activo con licencia desconocida | [ADR 0026](decisions/0026-fuentes-de-activos-3d-y-preparacion-con-blender.md)                    |
-| 2026-12-09 | Perfiles de referencia (mínimo, recomendado y alto) y Android de gama media; objetivos iniciales de 30 y 60 FPS, sujetos a mediciones        | [ADR 0027](decisions/0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md)                  |
-| 2026-12-09 | Pull request hacia `main` para ejecutar GitHub Actions, sin fusión automática: revisar, corregir y documentar antes de pedir la aprobación   | [CONTRIBUTING](CONTRIBUTING.md#integración-y-fusión), [TESTING](TESTING.md#integración-continua) |
+| Fecha      | Decisión                                                                                                                                            | Dónde se documenta                                                                                        |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| 2026-12-09 | Verificación del correo y restablecimiento de la contraseña en la Fase 5                                                                            | [ROADMAP](ROADMAP.md), [ADR 0028](decisions/0028-correos-de-la-cuenta-verificacion-y-restablecimiento.md) |
+| 2026-12-09 | Revisión académica por un médico anatomista o docente de Anatomía Humana; nada generado por IA se considera validado sin revisión                   | [ADR 0025](decisions/0025-proceso-de-revision-academica.md)                                               |
+| 2026-12-09 | Z-Anatomy y BodyParts3D como fuentes iniciales, Blender para prepararlas, ficha completa por activo y ningún activo con licencia desconocida        | [ADR 0026](decisions/0026-fuentes-de-activos-3d-y-preparacion-con-blender.md)                             |
+| 2026-12-09 | Perfiles de referencia (mínimo, recomendado y alto) y Android de gama media; objetivos iniciales de 30 y 60 FPS, sujetos a mediciones               | [ADR 0027](decisions/0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md)                           |
+| 2026-12-09 | Pull request hacia `main` para ejecutar GitHub Actions, sin fusión automática: revisar, corregir y documentar antes de pedir la aprobación          | [CONTRIBUTING](CONTRIBUTING.md#integración-y-fusión), [TESTING](TESTING.md#integración-continua)          |
+| 2026-12-09 | Fusionar la pull request de las Fases 1 a 4 en `main` (CI en verde) y desarrollar la Fase 5 en la misma rama, con otra pull request solo para la CI | [TESTING](TESTING.md#pull-request-de-las-fases-1-a-4)                                                     |
 
 Regla general: toda decisión técnica, anatómica, legal o de rendimiento queda documentada y es
 verificable, y la información desconocida no se sustituye por supuestos.

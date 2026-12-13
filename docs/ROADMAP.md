@@ -12,7 +12,7 @@
 | 2    | Modelo anatómico | Base de conocimiento preparada para todos los sistemas           | **Completada** ([informe](reports/PHASE_2_REPORT.md)) |
 | 3    | Motor 3D         | Visor 3D funcional                                               | **Completada** ([informe](reports/PHASE_3_REPORT.md)) |
 | 4    | Integración      | Atlas 3D conectado a la base de datos (**primera demostración**) | **Completada** ([informe](reports/PHASE_4_REPORT.md)) |
-| 5    | Aprendizaje      | Plataforma académica funcional                                   | Pendiente de autorización                             |
+| 5    | Aprendizaje      | Plataforma académica funcional                                   | **Completada** ([informe](reports/PHASE_5_REPORT.md)) |
 | 6    | Evaluaciones     | Laboratorio de evaluación                                        | Pendiente                                             |
 | 7    | Aplicación móvil | Aplicación móvil funcional                                       | Pendiente                                             |
 | 8    | Universidades    | Plataforma universitaria                                         | Pendiente                                             |
@@ -124,6 +124,32 @@ Decisiones del responsable que condicionan esta fase y las siguientes (9-12-2026
 - perfiles de referencia y objetivos de rendimiento
   ([ADR 0027](decisions/0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md)).
 
+**Completada** como plataforma del software ([informe](reports/PHASE_5_REPORT.md)):
+
+- **Lecciones, recorridos guiados y disecciones guiadas** con el flujo editorial y la revisión
+  humana de todo el contenido ([ADR 0029](decisions/0029-contenido-de-aprendizaje-y-su-publicacion.md)).
+  Cada actividad se lee entera sin 3D y tiene su guía paso a paso en el visor
+  ([ADR 0030](decisions/0030-escenas-de-los-pasos-y-guia-en-el-visor.md)).
+- **Biblioteca:** glosario, imágenes con licencia y bibliografía citada.
+- **Progreso:** actividades, estructuras vistas y estudiadas y recomendaciones explicables
+  ([ADR 0031](decisions/0031-progreso-del-estudiante-y-privacidad.md)).
+- **Cuenta:** verificación del correo y restablecimiento de la contraseña
+  ([ADR 0028](decisions/0028-correos-de-la-cuenta-verificacion-y-restablecimiento.md)).
+- **Auditoría automática de accesibilidad** (axe, WCAG 2.1 A y AA) en las E2E.
+
+Todo el contenido didáctico es **ficticio** y está marcado como tal. Criterios de aceptación:
+
+- plataforma académica funcional de principio a fin: **cumplido** y probado con E2E (del
+  catálogo a la guía en el visor y al progreso);
+- ningún contenido generado por IA presentado como validado: **cumplido** (las actividades
+  son ficticias; la estructura didáctica y los niveles de progreso son propuestas en el
+  [registro de revisión](anatomy/ACADEMIC_REVIEW.md));
+- los **cursos** (`GET /learning/courses/`), que el documento maestro situaba aquí, pasan a la
+  Fase 8: son institucionales y agrupan actividades que ya existen.
+
+Para la plataforma con contenido real faltan el revisor académico, el proveedor de correo,
+modelos 3D e imágenes con licencia aprobada y actividades revisadas.
+
 ### Fase 6. Evaluaciones
 
 Spotter, cuestionarios, casos clínicos, resultados y estadísticas.
@@ -149,13 +175,13 @@ documentación final ([DEPLOYMENT](DEPLOYMENT.md)).
 
 ## Módulos sin fase en el documento maestro (propuesta)
 
-| Módulo                     | Fase propuesta | Motivo                                                                                                                |
-| -------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------- |
-| 05 Neuroanatomía           | 5              | Usa el modelo anatómico (Fase 2) y el visor (Fase 3); comparte las fichas y recorridos del aprendizaje                |
-| 06 Anatomía radiológica    | 6              | Necesita imágenes con licencia y anonimizadas, y su correspondencia con estructuras 3D; encaja con los casos clínicos |
-| 11 Tutor anatómico         | Tras la 6      | Solo puede responder con contenido verificado y citado, que antes no existe; proveedor de IA por decidir              |
-| 12 Contenido offline (web) | 7              | Comparte con el móvil la gestión de descargas, versiones y espacio                                                    |
-| Notificaciones             | 8              | Las necesitan sobre todo cursos y grupos                                                                              |
+| Módulo                     | Fase propuesta | Motivo                                                                                                                                                                         |
+| -------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 05 Neuroanatomía           | Por decidir    | Usa el modelo anatómico (Fase 2) y el visor (Fase 3) y comparte las fichas y los recorridos del aprendizaje. Se propuso para la Fase 5, pero no se ha aprobado y no se incluyó |
+| 06 Anatomía radiológica    | 6              | Necesita imágenes con licencia y anonimizadas, y su correspondencia con estructuras 3D; encaja con los casos clínicos                                                          |
+| 11 Tutor anatómico         | Tras la 6      | Solo puede responder con contenido verificado y citado, que antes no existe; proveedor de IA por decidir                                                                       |
+| 12 Contenido offline (web) | 7              | Comparte con el móvil la gestión de descargas, versiones y espacio                                                                                                             |
+| Notificaciones             | 8              | Las necesitan sobre todo cursos y grupos                                                                                                                                       |
 
 ## Criterios de aceptación del producto
 

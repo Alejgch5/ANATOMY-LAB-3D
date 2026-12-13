@@ -28,8 +28,9 @@
 | PRV-0003 | Terminologia Anatomica (TA2)           | FIPAT (por verificar)                                                                         | Por registrar                                                     | Por confirmar                                                                                                       | Traducciones al español con derechos propios                                                                   | Por verificar                                              | Por verificar   | Por registrar                        | `EN EVALUACIÓN` |
 | PRV-0004 | OpenStax Anatomy and Physiology        | OpenStax, Rice University (por verificar)                                                     | <https://openstax.org/>                                           | CC BY 4.0 (libros)                                                                                                  | Figuras de terceros con otras licencias                                                                        | Sí, con atribución (CC BY)                                 | No              | Por registrar                        | `EN EVALUACIÓN` |
 
-El modelo geométrico **ficticio** de desarrollo no figura aquí porque no es material de
-terceros: lo genera el propio proyecto (`tools/asset-pipeline`, ADR 0020). En los datos de
+El modelo geométrico **ficticio** de desarrollo y su esquema PNG (Fase 5) no figuran aquí
+porque no son material de terceros: los genera el propio proyecto (`tools/asset-pipeline`,
+ADR 0020). En los datos de
 desarrollo lo acompaña un registro de procedencia ficticio, marcado `is_fictitious`, que
 producción no permite aprobar.
 

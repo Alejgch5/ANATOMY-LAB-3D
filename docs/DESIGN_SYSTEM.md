@@ -29,67 +29,77 @@ Regla: los componentes usan **solo tokens semánticos**, nunca colores literales
 
 ## Tokens de color
 
-| Token            | Claro     | Oscuro    | Uso                                            |
-| ---------------- | --------- | --------- | ---------------------------------------------- |
-| `surface`        | `#ffffff` | `#0b1220` | Fondo de página                                |
-| `surface-muted`  | `#f3f6fa` | `#0f182a` | Secciones y estados _hover_                    |
-| `surface-raised` | `#ffffff` | `#131e33` | Tarjetas, campos y paneles                     |
-| `border`         | `#d8e1ec` | `#243252` | Bordes **decorativos** (tarjetas, separadores) |
-| `border-strong`  | `#7b8aa0` | `#64748b` | Bordes de **controles** de formulario          |
-| `fg`             | `#0f172a` | `#e6edf7` | Texto principal                                |
-| `fg-muted`       | `#475569` | `#9fb0c8` | Texto secundario                               |
-| `brand`          | `#0f766e` | `#2dd4bf` | Acción principal, enlaces, marca               |
-| `brand-strong`   | `#115e59` | `#5eead4` | _Hover_ de la acción principal                 |
-| `brand-fg`       | `#ffffff` | `#042f2e` | Texto sobre `brand`                            |
-| `accent`         | `#be123c` | `#fb7185` | Acento de marca (logotipo)                     |
-| `success`        | `#166534` | `#4ade80` | Estado correcto                                |
-| `danger`         | `#b91c1c` | `#f87171` | Errores                                        |
-| `warning`        | `#b45309` | `#fbbf24` | Advertencias                                   |
-| `ring`           | `#0d9488` | `#5eead4` | Anillo de foco                                 |
+| Token            | Claro     | Oscuro    | Uso                                                                                      |
+| ---------------- | --------- | --------- | ---------------------------------------------------------------------------------------- |
+| `surface`        | `#ffffff` | `#0b1220` | Fondo de página                                                                          |
+| `surface-muted`  | `#f3f6fa` | `#0f182a` | Secciones y estados _hover_                                                              |
+| `surface-raised` | `#ffffff` | `#131e33` | Tarjetas, campos y paneles                                                               |
+| `border`         | `#d8e1ec` | `#243252` | Bordes **decorativos** (tarjetas, separadores)                                           |
+| `border-strong`  | `#7b8aa0` | `#64748b` | Bordes de **controles** de formulario                                                    |
+| `fg`             | `#0f172a` | `#e6edf7` | Texto principal                                                                          |
+| `fg-muted`       | `#475569` | `#9fb0c8` | Texto secundario                                                                         |
+| `brand`          | `#0f766e` | `#2dd4bf` | Acción principal, enlaces, marca                                                         |
+| `brand-strong`   | `#115e59` | `#5eead4` | _Hover_ de la acción principal y texto de las insignias sobre `brand` al 10 %            |
+| `brand-fg`       | `#ffffff` | `#042f2e` | Texto sobre `brand`                                                                      |
+| `accent`         | `#be123c` | `#fb7185` | Acento de marca (logotipo)                                                               |
+| `success`        | `#166534` | `#4ade80` | Estado correcto                                                                          |
+| `danger`         | `#b91c1c` | `#f87171` | Errores                                                                                  |
+| `warning`        | `#92400e` | `#fbbf24` | Advertencias y marca de contenido ficticio (el tono claro era `#b45309` hasta la Fase 5) |
+| `ring`           | `#0d9488` | `#5eead4` | Anillo de foco                                                                           |
 
 ## Contraste (WCAG 2.x, nivel AA)
 
 Mínimo medido de cada token sobre las tres superficies. Lo comprueba automáticamente
-`apps/web/src/styles/contrast.test.ts` (70 pares); la prueba falla si algún par baja del
+`apps/web/src/styles/contrast.test.ts` (82 pares); la prueba falla si algún par baja del
 mínimo y lo nombra.
 
-| Tipo     | Par                                          | Claro   | Oscuro  | Mínimo exigido |
-| -------- | -------------------------------------------- | ------- | ------- | -------------- |
-| Texto    | `fg`                                         | 16.47:1 | 14.13:1 | 4.5:1          |
-| Texto    | `fg-muted`                                   | 6.99:1  | 7.55:1  | 4.5:1          |
-| Texto    | `brand`                                      | 5.05:1  | 8.94:1  | 4.5:1          |
-| Texto    | `danger`                                     | 5.97:1  | 6.02:1  | 4.5:1          |
-| Texto    | `success`                                    | 6.58:1  | 9.56:1  | 4.5:1          |
-| Texto    | `warning`                                    | 4.63:1  | 9.97:1  | 4.5:1          |
-| Texto    | `accent`                                     | 5.80:1  | 6.19:1  | 4.5:1          |
-| Texto    | `brand-fg` sobre `brand`                     | 5.47:1  | 7.77:1  | 4.5:1          |
-| Texto    | `brand-fg` sobre `brand-strong`              | 7.58:1  | 9.78:1  | 4.5:1          |
-| Texto    | `danger` sobre su fondo al 10 % (avisos)     | 5.05:1  | 5.29:1  | 4.5:1          |
-| Texto    | `success` sobre su fondo al 10 % (insignias) | 5.69:1  | 7.82:1  | 4.5:1          |
-| No texto | `ring` (foco)                                | 3.45:1  | 11.26:1 | 3:1            |
-| No texto | `border-strong` (controles)                  | 3.24:1  | 3.50:1  | 3:1            |
+| Tipo     | Par                                                                 | Claro   | Oscuro  | Mínimo exigido |
+| -------- | ------------------------------------------------------------------- | ------- | ------- | -------------- |
+| Texto    | `fg`                                                                | 16.47:1 | 14.13:1 | 4.5:1          |
+| Texto    | `fg-muted`                                                          | 6.99:1  | 7.55:1  | 4.5:1          |
+| Texto    | `brand`                                                             | 5.05:1  | 8.94:1  | 4.5:1          |
+| Texto    | `danger`                                                            | 5.97:1  | 6.02:1  | 4.5:1          |
+| Texto    | `success`                                                           | 6.58:1  | 9.56:1  | 4.5:1          |
+| Texto    | `warning`                                                           | 6.54:1  | 9.97:1  | 4.5:1          |
+| Texto    | `accent`                                                            | 5.80:1  | 6.19:1  | 4.5:1          |
+| Texto    | `brand-fg` sobre `brand`                                            | 5.47:1  | 7.77:1  | 4.5:1          |
+| Texto    | `brand-fg` sobre `brand-strong`                                     | 7.58:1  | 9.78:1  | 4.5:1          |
+| Texto    | `danger` sobre su fondo al 10 % (avisos)                            | 5.05:1  | 5.29:1  | 4.5:1          |
+| Texto    | `brand-strong` sobre `brand` al 10 % (insignias de rol y de estado) | 6.11:1  | 9.26:1  | 4.5:1          |
+| Texto    | `success` sobre su fondo al 15 % (insignias)                        | 5.24:1  | 6.91:1  | 4.5:1          |
+| Texto    | `warning` sobre su fondo al 15 % (marca FICTICIO y avisos)          | 5.20:1  | 7.28:1  | 4.5:1          |
+| No texto | `ring` (foco)                                                       | 3.45:1  | 11.26:1 | 3:1            |
+| No texto | `border-strong` (controles)                                         | 3.24:1  | 3.50:1  | 3:1            |
 
 `border` no se mide: es decorativo y no identifica ningún control (WCAG 1.4.11 no aplica).
 
+Cada tono se mide sobre su fondo con el tinte más alto que usa la interfaz: a más tinte,
+menos contraste. En la Fase 5, en el tema claro, la auditoría con axe encontró el ámbar a 4,08:1 sobre su tinte al 15 % y la prueba ampliada, el texto de marca a 4,41:1 sobre su tinte al 10 %; de ahí el nuevo `warning` y las insignias con `brand-strong`.
+
 ## Componentes
 
-| Componente         | Archivo                                                         | Notas de uso y accesibilidad                                                                               |
-| ------------------ | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Botón              | `components/ui/buttonStyles.ts`, `Button.tsx`                   | Variantes `primary`, `secondary` y `ghost`; `buttonClasses()` también para enlaces                         |
-| Campo de texto     | `components/ui/TextField.tsx`                                   | Etiqueta asociada; ayuda y error enlazados con `aria-describedby`; `aria-invalid`                          |
-| Aviso              | `components/ui/Alert.tsx`                                       | Tonos `error` (`role="alert"`), `info` y `success` (`role="status"`)                                       |
-| Indicador de carga | `components/ui/Spinner.tsx`                                     | `role="status"` con texto                                                                                  |
-| Estado del sistema | `features/system-status/StatusBadge.tsx`, `StatusIndicator.tsx` | Color y texto (nunca solo color)                                                                           |
-| Tema e idioma      | `components/ThemeToggle.tsx`, `LanguageSwitcher.tsx`            | Etiquetas accesibles; el idioma actualiza `<html lang>`                                                    |
-| Estructura         | `layouts/MainLayout.tsx`                                        | Enlace «Saltar al contenido», cabecera adaptable y pie                                                     |
-| Tarjeta de acceso  | `features/authentication/AuthCard.tsx`                          | Contenedor de registro e inicio de sesión                                                                  |
-| Pestañas           | `features/viewer/ViewerTabs.tsx`                                | Patrón WAI-ARIA: flechas, Inicio y Fin; un solo panel montado a la vez                                     |
-| Controles de panel | `features/viewer/panels/controls.tsx`                           | Deslizadores y casillas con etiqueta visible; botones compactos                                            |
-| Buscador global    | `features/atlas/GlobalSearch.tsx`                               | Combobox WAI-ARIA 1.2: `aria-activedescendant`, flechas, Intro y Escape; anuncio del número de sugerencias |
-| Migas de pan       | `features/atlas/components/Breadcrumbs.tsx`                     | `nav` con etiqueta propia; la página actual lleva `aria-current="page"`                                    |
-| Ficha anatómica    | `features/atlas/card/CardSections.tsx`, `StructureCardView.tsx` | Una sección por atributo del tipo con su título; sin datos, «Sin datos publicados»                         |
-| Marca de ficticio  | `features/atlas/components/FictitiousBadge.tsx`                 | Texto «FICTICIO» siempre visible junto al contenido de prueba (nunca solo color)                           |
-| Barra rápida       | `features/viewer/QuickToolbar.tsx`                              | `role="toolbar"`; botones de icono con nombre accesible y `title`                                          |
+| Componente           | Archivo                                                                          | Notas de uso y accesibilidad                                                                                                                                  |
+| -------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Botón                | `components/ui/buttonStyles.ts`, `Button.tsx`                                    | Variantes `primary`, `secondary` y `ghost`; `buttonClasses()` también para enlaces                                                                            |
+| Campo de texto       | `components/ui/TextField.tsx`                                                    | Etiqueta asociada; ayuda y error enlazados con `aria-describedby`; `aria-invalid`                                                                             |
+| Aviso                | `components/ui/Alert.tsx`                                                        | Tonos `error` (`role="alert"`), `info` y `success` (`role="status"`)                                                                                          |
+| Indicador de carga   | `components/ui/Spinner.tsx`                                                      | `role="status"` con texto                                                                                                                                     |
+| Estado del sistema   | `features/system-status/StatusBadge.tsx`, `StatusIndicator.tsx`                  | Color y texto (nunca solo color)                                                                                                                              |
+| Tema e idioma        | `components/ThemeToggle.tsx`, `LanguageSwitcher.tsx`                             | El idioma actualiza `<html lang>`; cada idioma se nombra en su propio idioma y el nombre accesible empieza por el código visible («ES (Español)», WCAG 2.5.3) |
+| Estructura           | `layouts/MainLayout.tsx`                                                         | Enlace «Saltar al contenido», cabecera adaptable y pie                                                                                                        |
+| Tarjeta de acceso    | `features/authentication/AuthCard.tsx`                                           | Contenedor de registro e inicio de sesión                                                                                                                     |
+| Pestañas             | `features/viewer/ViewerTabs.tsx`, `features/library/LibraryPage.tsx`             | Patrón WAI-ARIA: flechas, Inicio y Fin; un solo panel montado a la vez. En la biblioteca la pestaña se refleja en la dirección (`?seccion=`)                  |
+| Controles de panel   | `features/viewer/panels/controls.tsx`                                            | Deslizadores y casillas con etiqueta visible; botones compactos                                                                                               |
+| Buscador global      | `features/atlas/GlobalSearch.tsx`                                                | Combobox WAI-ARIA 1.2: `aria-activedescendant`, flechas, Intro y Escape; anuncio del número de sugerencias                                                    |
+| Migas de pan         | `features/atlas/components/Breadcrumbs.tsx`                                      | `nav` con etiqueta propia; la página actual lleva `aria-current="page"`                                                                                       |
+| Ficha anatómica      | `features/atlas/card/CardSections.tsx`, `StructureCardView.tsx`                  | Una sección por atributo del tipo con su título; sin datos, «Sin datos publicados»                                                                            |
+| Marca de ficticio    | `features/atlas/components/FictitiousBadge.tsx`                                  | Texto «FICTICIO» siempre visible junto al contenido de prueba (nunca solo color)                                                                              |
+| Barra rápida         | `features/viewer/QuickToolbar.tsx`                                               | `role="toolbar"`; botones de icono con nombre accesible y `title`                                                                                             |
+| Tarjeta de actividad | `features/learning/components/ActivityCard.tsx`                                  | Tipo, nivel, marca FICTICIO, estado del usuario, duración y pasos; el título enlaza con la actividad                                                          |
+| Estado de progreso   | `features/learning/components/ProgressStatus.tsx`                                | «En curso · paso 2 de 4» o «Completada», con texto (nunca solo color)                                                                                         |
+| Imagen con licencia  | `features/learning/components/LessonImage.tsx`, `features/library/ImageCard.tsx` | Texto alternativo obligatorio, pie, licencia y atribución siempre visibles                                                                                    |
+| Guía del visor       | `features/viewer/guide/GuidePanel.tsx`                                           | Barra de progreso con nombre, paso anunciado con `aria-live`, «Anterior» y «Siguiente», volver a mostrar el paso y salir                                      |
+| Opciones             | `features/settings/SettingsPage.tsx`                                             | Grupos de opciones con `fieldset` y `legend`                                                                                                                  |
 
 ## Accesibilidad
 
@@ -104,28 +114,36 @@ mínimo y lo nombra.
 - Atlas: nombres en otros idiomas marcados con `lang` (`en`, `la`), migas de pan y
   encabezados jerárquicos en la ficha; el enlace «Ver en el modelo 3D» empieza por su texto
   visible y nombra el modelo para los lectores de pantalla (WCAG 2.5.3).
-- Pendiente: auditoría automática (p. ej., axe en las pruebas E2E) y revisión con lector de
-  pantalla ([TESTING](TESTING.md)). Siguen sin hacer tras la Fase 4.
+- Aprendizaje (Fase 5): cada actividad se lee entera sin 3D (alternativa al visor); la guía
+  anuncia cada paso y su barra de progreso tiene nombre; los filtros tienen etiquetas visibles
+  que no envuelven el control; los enlaces dentro de un texto van subrayados (WCAG 1.4.1).
+- **Auditoría automática con axe** (Fase 5): las E2E comprueban las reglas de WCAG 2.0 y 2.1
+  de nivel A y AA en las pantallas principales, en los dos temas
+  ([TESTING](TESTING.md#extremo-a-extremo-testse2e)). Pendiente: la revisión con lectores de
+  pantalla y con usuarios.
 
 ## Pantallas
 
 Pantallas principales de la sección 15 del documento maestro:
 
-| Pantalla                                                                        | Estado                                                                      |
-| ------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Landing page, registro, inicio de sesión                                        | Hechas (Fase 1)                                                             |
-| Dashboard                                                                       | Versión inicial: datos de la cuenta y aviso de próximas fases               |
-| Estado del sistema                                                              | Hecha (ampliación de la Fase 1, sin contenido anatómico)                    |
-| Visor 3D con exploración por sistemas y regiones, capas, disección y relaciones | Hecho (Fase 3), con el modelo ficticio                                      |
-| Atlas 3D conectado a la base de datos (pantalla 5)                              | Hecho (Fase 4): ficha compacta, recorridos y enlace profundo en el visor    |
-| Explorador por sistemas y por regiones (pantallas 6 y 7)                        | Hechos (Fase 4): `/atlas`, `/atlas/systems/:code`, `/atlas/regions/:code`   |
-| Ficha anatómica y relaciones anatómicas (pantallas 8 y 10)                      | Hechas (Fase 4): `/atlas/structures/:id`, con datos ficticios               |
-| Disección, biblioteca, neuroanatomía                                            | Fase 5 (neuroanatomía: **propuesta**)                                       |
-| Radiología, anatomía clínica, evaluaciones, Spotter, resultados                 | Fase 6 (radiología: **propuesta**)                                          |
-| Perfil, seguimiento                                                             | Fases 5-6                                                                   |
-| Cursos, panel docente, administración                                           | Fase 8                                                                      |
-| Suscripciones                                                                   | Fase 9                                                                      |
-| Configuración                                                                   | Tema e idioma ya disponibles en la cabecera; pantalla completa en la Fase 5 |
+| Pantalla                                                                        | Estado                                                                                                              |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Landing page, registro, inicio de sesión                                        | Hechas (Fase 1)                                                                                                     |
+| Dashboard                                                                       | Datos de la cuenta, aviso de verificación del correo y accesos al aprendizaje, el progreso y la biblioteca (Fase 5) |
+| Estado del sistema                                                              | Hecha (ampliación de la Fase 1, sin contenido anatómico)                                                            |
+| Visor 3D con exploración por sistemas y regiones, capas, disección y relaciones | Hecho (Fase 3), con el modelo ficticio                                                                              |
+| Atlas 3D conectado a la base de datos (pantalla 5)                              | Hecho (Fase 4): ficha compacta, recorridos y enlace profundo en el visor                                            |
+| Explorador por sistemas y por regiones (pantallas 6 y 7)                        | Hechos (Fase 4): `/atlas`, `/atlas/systems/:code`, `/atlas/regions/:code`                                           |
+| Ficha anatómica y relaciones anatómicas (pantallas 8 y 10)                      | Hechas (Fase 4): `/atlas/structures/:id`, con datos ficticios                                                       |
+| Disección y biblioteca (pantallas 9 y 11)                                       | Hechas (Fase 5): disección guiada en `/learning/dissections/:slug` y en el visor; biblioteca en `/library`          |
+| Lecciones y recorridos (módulo 09, aula virtual)                                | Hechos (Fase 5): `/learning`, `/learning/:tipo/:slug` y la guía en el visor                                         |
+| Neuroanatomía                                                                   | **Propuesta** sin aprobar                                                                                           |
+| Radiología, anatomía clínica, evaluaciones, Spotter, resultados                 | Fase 6 (radiología: **propuesta**)                                                                                  |
+| Seguimiento (pantalla 19)                                                       | Hecho (Fase 5): `/app/progress`                                                                                     |
+| Perfil (pantalla 18)                                                            | Por decidir: hoy los datos de la cuenta están en el panel y en la configuración                                     |
+| Cursos, panel docente, administración                                           | Fase 8                                                                                                              |
+| Suscripciones                                                                   | Fase 9                                                                                                              |
+| Configuración (pantalla 24)                                                     | Hecha (Fase 5): `/settings`, con tema, idioma, visor 3D y cuenta                                                    |
 
 ## Distribución del visor (Fases 3 y 4)
 

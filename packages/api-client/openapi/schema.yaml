@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: ANATOMY LAB 3D API
-  version: 1.3.0
+  version: 1.4.0
   description: 'API REST de ANATOMY LAB 3D. Todas las rutas usan el prefijo /api/v1/.
     Los errores siguen un formato uniforme: {code, detail, errors?}.'
 paths:

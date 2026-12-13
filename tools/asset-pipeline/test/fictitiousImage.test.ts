@@ -41,7 +41,8 @@ function decode(png: Uint8Array) {
 const pixel = (rgb: Uint8Array, x: number, y: number) =>
   Array.from(rgb.subarray((y * IMAGE_WIDTH + x) * 3, (y * IMAGE_WIDTH + x) * 3 + 3));
 
-const hex = (value: string) => [1, 3, 5].map((start) => parseInt(value.slice(start, start + 2), 16));
+const hex = (value: string) =>
+  [1, 3, 5].map((start) => parseInt(value.slice(start, start + 2), 16));
 
 describe('esquema ficticio del brazo', () => {
   const rgb = renderFictitiousDiagram();

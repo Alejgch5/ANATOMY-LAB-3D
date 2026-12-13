@@ -2,15 +2,49 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 [versionado semántico](https://semver.org/lang/es/). La versión del contrato de la API
-(hoy `1.3.0`) se versiona por separado ([API_SPECIFICATION](API_SPECIFICATION.md)).
+(hoy `1.4.0`) se versiona por separado ([API_SPECIFICATION](API_SPECIFICATION.md)).
 
 ## [Sin publicar]
 
-Decisiones del responsable del proyecto del 9 de diciembre de 2026 y primera ejecución de la
-CI en GitHub. La Fase 5 empezará cuando se autorice.
+## [0.5.0] - 2026-12-13
+
+Fase 5 (Aprendizaje): **plataforma académica funcional**. Incluye también las decisiones del
+responsable del 9 de diciembre de 2026 y las correcciones de la primera CI en GitHub, que se
+fusionaron en `main` con las Fases 1 a 4. Contrato de la API 1.4.0, compatible. **Todo el
+contenido anatómico y didáctico sigue siendo FICTICIO** y está marcado como tal.
 
 ### Añadido
 
+- **Lecciones, recorridos guiados y disecciones guiadas** (ADR 0029): modelo con pasos,
+  estructuras clave, imágenes y citas; validación para enviar a revisión; flujo editorial con
+  cuatro ojos; instantáneas y modelo de lectura; API pública `/learning/`.
+- **Guía en el visor 3D** (ADR 0030): escenas declarativas por paso (vista, encuadre,
+  selección, ocultar, aislar, disección y etiquetas), `sanitizeScene` y
+  `AnatomyViewer.applyScene` en el núcleo; pestaña «Guía» con `?leccion=`, `?recorrido=`,
+  `?diseccion=` y `?paso=`, anuncios para lectores de pantalla y guardado del paso.
+- **Web de aprendizaje:** catálogo `/learning` con filtros y estado del usuario, página de
+  cada actividad legible sin 3D, «Aprende más» en la ficha de cada estructura.
+- **Biblioteca** `/library`: glosario con índice alfabético y búsqueda (`/anatomy/terms/`),
+  imágenes con licencia y bibliografía citada con dónde se cita (`/references/sources/`).
+- **Progreso** (ADR 0031): por actividad (paso actual, pasos vistos, finalizaciones), por
+  estructura (vista y estudiada) y recomendaciones explicables; «Mi progreso» en
+  `/app/progress`.
+- **Verificación del correo y restablecimiento de la contraseña** (ADR 0028): enlaces
+  firmados, correos asíncronos con Celery en el idioma de la petición, sin enumeración de
+  cuentas, cierre de todas las sesiones al cambiar la contraseña; páginas `/forgot-password`,
+  `/reset-password` y `/verify-email`, y aviso en el panel. En desarrollo, los correos se
+  guardan en `apps/backend/tmp/emails/`.
+- **Configuración** `/settings`: tema, idioma, preferencias del visor 3D y cuenta.
+- Imágenes como activos de tipo `IMAGE` con texto alternativo y pie bilingües; el texto
+  alternativo en español es obligatorio para aprobarlas.
+- Datos ficticios: un esquema PNG generado por el proyecto, dos lecciones, un recorrido y una
+  disección guiada (que **no es un protocolo de disección**).
+- Plurales en la interfaz («1 paso», «4 pasos») con `Intl.PluralRules` (actualización del
+  ADR 0007).
+- E2E: verificación del correo y contraseña olvidada con los correos reales del entorno de
+  desarrollo, aprendizaje sin sesión y con sesión (guía con WebGL, progreso) y **auditoría de
+  accesibilidad con axe** (WCAG 2.1 A y AA) en las pantallas principales, en los dos temas.
+- ADR 0028 a 0031; propuestas RA-12 a RA-16 en el registro de revisión académica.
 - ADR 0025 (revisión académica), 0026 (fuentes 3D iniciales y Blender) y 0027 (perfiles de
   referencia y objetivos de rendimiento).
 - [Registro de revisión académica](anatomy/ACADEMIC_REVIEW.md) con las propuestas generadas
@@ -23,8 +57,26 @@ CI en GitHub. La Fase 5 empezará cuando se autorice.
 - Pruebas E2E con diagnóstico del navegador, y la CI vuelca los registros de Docker cuando
   algo falla.
 
+### Cambiado
+
+- La navegación incluye «Aprendizaje», «Biblioteca», «Mi progreso» (con sesión) y el acceso a
+  la configuración; «Mi panel» ya no queda marcado dentro de `/app/progress`.
+- El manifiesto del visor y los modelos 3D de una estructura solo sirven activos `MODEL_3D`, y
+  la lista de modelos del visor los pide así: las imágenes nunca llegan al visor.
+- En desarrollo, las peticiones de cuenta admiten 30 por minuto (10 en producción) para poder
+  repetir las E2E.
+- El tono `warning` del tema claro pasa de `#b45309` a `#92400e`.
+- Los cursos (`GET /learning/courses/`) pasan de la Fase 5 a la 8, con las instituciones.
+
 ### Corregido
 
+- **Seguridad:** sin `DJANGO_NUM_PROXIES`, DRF tomaba la IP del cliente de la cabecera
+  `X-Forwarded-For` tal como llegaba y se podían esquivar los límites de peticiones (también
+  el de inicio de sesión). Producción exige ahora un valor explícito.
+- **Accesibilidad** (encontrado por la auditoría con axe): nombres accesibles del logotipo y
+  de los botones de idioma que no contenían su texto visible (WCAG 2.5.3); contraste en el tema claro de la marca FICTICIO (4,08:1) y de las tarjetas del atlas sin contenido (4:1), y, por la prueba de contraste ampliada, de las insignias de marca (4,41:1); enlaces dentro de un texto que solo se distinguían
+  por el color (WCAG 1.4.1); etiquetas de los filtros que envolvían el control.
+- El aviso de restablecimiento de la API trataba de usted; ahora tutea, como la web.
 - La CI de GitHub fallaba porque los GLB ficticios se habían generado con Node 22. Se
   regeneran con Node 24 (`.nvmrc`), y la prueba de regeneración idéntica solo se exige con esa
   versión.

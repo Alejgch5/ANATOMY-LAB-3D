@@ -4,13 +4,15 @@ Plataforma universitaria integral para estudiar anatomía humana con modelos
 tridimensionales interactivos y académicamente fundamentados. Web, Android e iOS.
 _Explora. Comprende. Relaciona. Aprende._
 
-> **Estado: Fase 4 (Integración) completada: primera demostración funcional.** Ya están la
-> infraestructura local, la autenticación, la base de conocimiento anatómico con flujo
-> editorial y API pública, el **visor 3D** con las 20 funciones del documento maestro y el
-> **atlas** conectado a la base de datos (exploradores por sistemas y regiones, buscador,
-> fichas por tipo con relaciones y bibliografía, y enlace con el visor). **Todavía no hay
-> contenido anatómico real:** todo lo publicado es FICTICIO y está marcado como tal. Ver la
-> [hoja de ruta](docs/ROADMAP.md) y el [informe de la Fase 4](docs/reports/PHASE_4_REPORT.md).
+> **Estado: Fase 5 (Aprendizaje) completada: plataforma académica funcional.** Ya están la
+> infraestructura local, la autenticación (con verificación del correo y restablecimiento de
+> la contraseña), la base de conocimiento anatómico con flujo editorial y API pública, el
+> **visor 3D** con las 20 funciones del documento maestro, el **atlas** conectado a la base de
+> datos y el **aprendizaje**: lecciones, recorridos y disecciones guiadas con su guía paso a
+> paso en el visor, la biblioteca (glosario, imágenes y bibliografía) y el progreso del
+> estudiante. **Todavía no hay contenido anatómico ni didáctico real:** todo lo publicado es
+> FICTICIO y está marcado como tal. Ver la [hoja de ruta](docs/ROADMAP.md) y el
+> [informe de la Fase 5](docs/reports/PHASE_5_REPORT.md).
 
 ## Inicio rápido
 
@@ -27,8 +29,10 @@ docker compose up --build -d --wait
 Abre <http://localhost:5173>. La API está en <http://localhost:8000/api/v1/>, su
 documentación interactiva en <http://localhost:8000/api/v1/docs/> y la administración
 editorial en <http://localhost:8000/admin/>. Con los datos ficticios creados (comando
-siguiente), el atlas está en <http://localhost:5173/atlas> y el visor 3D en
-<http://localhost:5173/viewer>.
+siguiente), el atlas está en <http://localhost:5173/atlas>, el visor 3D en
+<http://localhost:5173/viewer>, el aprendizaje en <http://localhost:5173/learning> y la
+biblioteca en <http://localhost:5173/library>. En desarrollo, los correos de la cuenta se
+guardan como archivos en `apps/backend/tmp/emails/`.
 
 ```bash
 docker compose exec backend python manage.py createsuperuser   # administrador
@@ -66,24 +70,24 @@ docs                 Documentación del proyecto
 
 ## Documentación
 
-| Documento                                         | Contenido                                            |
-| ------------------------------------------------- | ---------------------------------------------------- |
-| [PROJECT_MASTER](docs/PROJECT_MASTER.md)          | Visión, principios, estado y decisiones pendientes   |
-| [ARCHITECTURE](docs/ARCHITECTURE.md)              | Componentes, flujos y estructura del monorepositorio |
-| [DATABASE](docs/DATABASE.md)                      | Esquema y convenciones                               |
-| [ANATOMY_DATA_MODEL](docs/ANATOMY_DATA_MODEL.md)  | Modelo de conocimiento anatómico (borrador, Fase 2)  |
-| [3D_ENGINE](docs/3D_ENGINE.md)                    | Motor 3D y visor (Fases 3 y 4)                       |
-| [API_SPECIFICATION](docs/API_SPECIFICATION.md)    | Convenciones y endpoints de la API                   |
-| [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md)            | Tokens, componentes y accesibilidad                  |
-| [LICENSING](docs/LICENSING.md)                    | Licencias y registro de procedencia                  |
-| [SECURITY](docs/SECURITY.md)                      | Controles de seguridad                               |
-| [ROADMAP](docs/ROADMAP.md)                        | Las 10 fases del proyecto                            |
-| [CONTRIBUTING](docs/CONTRIBUTING.md)              | Cómo contribuir                                      |
-| [DEPLOYMENT](docs/DEPLOYMENT.md)                  | Plan de despliegue                                   |
-| [TESTING](docs/TESTING.md)                        | Estrategia de pruebas                                |
-| [CHANGELOG](docs/CHANGELOG.md)                    | Historial de cambios                                 |
-| [Decisiones (ADR)](docs/decisions/README.md)      | Registro de decisiones de arquitectura               |
-| [Guía editorial](docs/anatomy/EDITORIAL_GUIDE.md) | Cómo crear, revisar y publicar contenido anatómico   |
+| Documento                                         | Contenido                                                                       |
+| ------------------------------------------------- | ------------------------------------------------------------------------------- |
+| [PROJECT_MASTER](docs/PROJECT_MASTER.md)          | Visión, principios, estado y decisiones pendientes                              |
+| [ARCHITECTURE](docs/ARCHITECTURE.md)              | Componentes, flujos y estructura del monorepositorio                            |
+| [DATABASE](docs/DATABASE.md)                      | Esquema y convenciones                                                          |
+| [ANATOMY_DATA_MODEL](docs/ANATOMY_DATA_MODEL.md)  | Modelo de conocimiento anatómico (borrador, Fase 2)                             |
+| [3D_ENGINE](docs/3D_ENGINE.md)                    | Motor 3D y visor (Fases 3 y 4)                                                  |
+| [API_SPECIFICATION](docs/API_SPECIFICATION.md)    | Convenciones y endpoints de la API                                              |
+| [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md)            | Tokens, componentes y accesibilidad                                             |
+| [LICENSING](docs/LICENSING.md)                    | Licencias y registro de procedencia                                             |
+| [SECURITY](docs/SECURITY.md)                      | Controles de seguridad                                                          |
+| [ROADMAP](docs/ROADMAP.md)                        | Las 10 fases del proyecto                                                       |
+| [CONTRIBUTING](docs/CONTRIBUTING.md)              | Cómo contribuir                                                                 |
+| [DEPLOYMENT](docs/DEPLOYMENT.md)                  | Plan de despliegue                                                              |
+| [TESTING](docs/TESTING.md)                        | Estrategia de pruebas                                                           |
+| [CHANGELOG](docs/CHANGELOG.md)                    | Historial de cambios                                                            |
+| [Decisiones (ADR)](docs/decisions/README.md)      | Registro de decisiones de arquitectura                                          |
+| [Guía editorial](docs/anatomy/EDITORIAL_GUIDE.md) | Cómo crear, revisar y publicar contenido anatómico y actividades de aprendizaje |
 
 ## Licencia
 

@@ -113,18 +113,69 @@ versión siguiente. El historial completo está en _Versiones del contenido_.
    verificación se pierde.
 4. El visor solo usará nodos verificados de estructuras publicadas.
 
-## 9. Reportes de errores
+## 9. Imágenes
+
+Las imágenes de las lecciones y de la biblioteca son activos de tipo _Imagen_ (PNG, JPEG o
+WebP) con la misma procedencia que los modelos 3D. Para aprobar una imagen hace falta, además,
+el **texto alternativo en español**: describe lo que muestra la imagen para quien no la ve
+(«Esquema de un brazo con…»), no repite el pie. El pie y la versión en inglés son opcionales.
+Una imagen nunca aparece en el visor 3D.
+
+## 10. Actividades de aprendizaje
+
+En _Lecciones_, _Recorridos guiados_ y _Disecciones guiadas_
+([ADR 0029](../decisions/0029-contenido-de-aprendizaje-y-su-publicacion.md)):
+
+1. **Datos comunes:** título, slug (la dirección de la actividad: no lo cambies después de
+   publicar), resumen, nivel, minutos estimados, región y modelo 3D; las estructuras clave (las
+   que la actividad enseña: al completarla pasan a «estudiadas» en el progreso del estudiante)
+   y las citas con su localizador (página, capítulo...).
+2. **Pasos**, en orden:
+   - **lección:** objetivos (uno por línea) y secciones con texto, imagen opcional y escena;
+   - **recorrido:** paradas sobre una estructura, con texto y escena (la estructura de la
+     parada se selecciona y se encuadra sola);
+   - **disección:** pasos con instrucciones, las estructuras que se retiran (se acumulan de un
+     paso al siguiente) y las que hay que identificar.
+3. **Escena** de cada paso: qué muestra el visor, en JSON. Todas las claves son opcionales
+   ([ADR 0030](../decisions/0030-escenas-de-los-pasos-y-guia-en-el-visor.md)):
+
+   ```json
+   {
+     "view": "ANTERIOR",
+     "focus": ["<id>"],
+     "select": ["<id>"],
+     "hide": ["<id>"],
+     "labels": "selection"
+   }
+   ```
+
+   Los identificadores son los UUID de las estructuras (aparecen en la dirección de su
+   ficha, en la administración o en el atlas: `/atlas/structures/<id>`) y tienen que estar en
+   el modelo 3D de la actividad.
+
+4. **Textos sin formato:** un párrafo por bloque, separados por una línea en blanco. No se
+   admite HTML ni Markdown.
+5. **Revisar y publicar** como el resto del contenido (sección 5). Al enviarla a revisión se
+   comprueba que esté completa: estructuras publicadas y en el modelo, imágenes y modelo
+   aprobados, escenas válidas y nada ficticio en una actividad real. **El orden de una
+   disección y la corrección didáctica los decide la revisión humana**
+   ([ADR 0025](../decisions/0025-proceso-de-revision-academica.md)); la validación no los
+   sustituye.
+
+## 11. Reportes de errores
 
 Los usuarios reportan errores del contenido publicado. En _Reportes de contenido_ cambia el
 estado (en revisión, resuelto, rechazado) y escribe la resolución; se registra quién lo
 resolvió. Para corregir el contenido, sigue la sección 6.
 
-## 10. Entorno de desarrollo
+## 12. Entorno de desarrollo
 
 `docker compose exec backend python manage.py seed_fictitious_content` crea:
 
 - tres cuentas de prueba (dos editores y un administrador del sistema), cuyas contraseñas
   muestra en pantalla;
-- una red de contenido **ficticio** publicada.
+- una red de contenido **ficticio** publicada: 12 estructuras, 20 relaciones, el modelo 3D,
+  una imagen, dos lecciones, un recorrido y una disección guiada (que **no es un protocolo de
+  disección**).
 
 Con `--reset` la vuelve a crear. En producción no funciona.

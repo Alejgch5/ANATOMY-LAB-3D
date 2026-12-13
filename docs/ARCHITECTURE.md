@@ -61,20 +61,20 @@ Reglas de diseño de cada módulo:
 
 ### Módulos
 
-| Módulo          | Estado                      | Contenido                                                                                                                                                            |
-| --------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `core`          | Fases 1-2                   | Estado del servicio, formato de errores, paginación, auditoría (`audit_logs`), estados editoriales comunes y piezas de la administración                             |
-| `accounts`      | Fases 1-2                   | Usuarios, roles y JWT con cookie; detección de reutilización de refresh tokens y purga diaria (Celery beat)                                                          |
-| `anatomy`       | Fase 2                      | Catálogos, estructuras, nombres, jerarquía, relaciones, detalles, accidentes, variantes, citas, flujo editorial, modelo de lectura publicado, reportes y API pública |
-| `references`    | Fase 2                      | Fuentes bibliográficas verificables                                                                                                                                  |
-| `assets`        | Fase 2                      | Registro de procedencia, activos 3D, archivos, mapeo nodo ↔ estructura con lateralidad y manifiestos                                                                 |
-| `learning`      | Prevista (5)                | Biblioteca, lecciones, recursos, recorridos guiados                                                                                                                  |
-| `progress`      | Prevista (5-6)              | Progreso, dominio de estructuras, estadísticas                                                                                                                       |
-| `assessments`   | Prevista (6)                | Cuestionarios, preguntas, Spotter, intentos y respuestas                                                                                                             |
-| `clinical`      | Prevista (6)                | Casos y preguntas clínicas                                                                                                                                           |
-| `institutions`  | Prevista (8)                | Instituciones, membresías, cursos, grupos                                                                                                                            |
-| `notifications` | Prevista (**propuesta**: 8) | Notificaciones                                                                                                                                                       |
-| `subscriptions` | Prevista (9)                | Planes, suscripciones, pagos mediante proveedor externo                                                                                                              |
+| Módulo          | Estado                      | Contenido                                                                                                                                                                                                          |
+| --------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `core`          | Fases 1-2                   | Estado del servicio, formato de errores, paginación, auditoría (`audit_logs`), estados editoriales comunes y piezas de la administración                                                                           |
+| `accounts`      | Fases 1-2 y 5               | Usuarios, roles y JWT con cookie; detección de reutilización de refresh tokens y purga diaria (Celery beat); verificación del correo y restablecimiento de la contraseña con correos asíncronos (Fase 5, ADR 0028) |
+| `anatomy`       | Fases 2 y 5                 | Catálogos, estructuras, nombres, jerarquía, relaciones, detalles, accidentes, variantes, citas, flujo editorial, modelo de lectura publicado, reportes y API pública; glosario (`published_terms`, Fase 5)         |
+| `references`    | Fases 2 y 5                 | Fuentes bibliográficas verificables; bibliografía citada por el contenido publicado y su API (Fase 5)                                                                                                              |
+| `assets`        | Fases 2 y 5                 | Registro de procedencia, activos 3D e imágenes (texto alternativo y pie, Fase 5), archivos, mapeo nodo ↔ estructura con lateralidad y manifiestos                                                                  |
+| `learning`      | Fase 5                      | Lecciones, recorridos guiados y disecciones guiadas: modelo, escenas, validación, instantáneas, flujo editorial y API pública (ADR 0029 y 0030)                                                                    |
+| `progress`      | Fase 5 (dominio en la 6)    | Progreso por actividad, estructuras vistas y estudiadas y recomendaciones explicables (ADR 0031); el dominio llegará con las evaluaciones                                                                          |
+| `assessments`   | Prevista (6)                | Cuestionarios, preguntas, Spotter, intentos y respuestas                                                                                                                                                           |
+| `clinical`      | Prevista (6)                | Casos y preguntas clínicas                                                                                                                                                                                         |
+| `institutions`  | Prevista (8)                | Instituciones, membresías, cursos, grupos                                                                                                                                                                          |
+| `notifications` | Prevista (**propuesta**: 8) | Notificaciones                                                                                                                                                                                                     |
+| `subscriptions` | Prevista (9)                | Planes, suscripciones, pagos mediante proveedor externo                                                                                                                                                            |
 
 ### Contenido anatómico: edición y publicación
 
@@ -107,10 +107,11 @@ que nada sin revisar llega a los estudiantes (ADR 0011 y ADR 0012).
 | `src/hooks`, `src/utils`, `src/styles` | Utilidades, validaciones, tokens de diseño                                                        |
 | `src/test`                             | Utilidades de prueba (simulación de la API, renderizado con rutas)                                |
 
-Funcionalidades actuales: `landing`, `authentication`, `dashboard`, `system-status`,
-`atlas` (Fase 4) y `viewer` (visor 3D, Fase 3, cargado bajo demanda). Las demás previstas en
-el documento maestro (`dissection`, `library`, `learning`, `assessments`, `clinical`,
-`radiology`) se crearán en su fase. La disección virtual forma parte del visor.
+Funcionalidades actuales: `landing`, `authentication` (también los correos de la cuenta,
+Fase 5), `dashboard`, `system-status`, `atlas` (Fase 4), `learning` y `library` (Fase 5) y
+`viewer` (visor 3D, Fase 3, cargado bajo demanda, con la guía de actividades de la Fase 5). Las
+demás previstas en el documento maestro (`assessments`, `clinical`, `radiology`) se crearán en
+su fase. La disección virtual y la disección guiada forman parte del visor.
 
 `atlas` agrupa el acceso al contenido anatómico publicado que comparten el atlas y el visor:
 
@@ -129,6 +130,22 @@ sus páginas van en el paquete principal y el visor se sigue descargando solo al
 `buildCardModel` (secciones del tipo, datos de cabecera, relaciones restantes y jerarquía) →
 `StructureCardView` (página `/atlas/structures/:id`) o `CompactCard` (panel derecho del
 visor, donde las estructuras del modelo se seleccionan en 3D).
+
+`learning` y `library` (Fase 5) siguen la misma regla: usan los datos y componentes del atlas,
+nunca Three.js. La guía de cada actividad en el visor vive en `viewer/guide/`:
+
+| Archivo o carpeta                            | Contenido                                                                                                                                     |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `learning/api.ts`, `paths.ts`                | Actividades y progreso (TanStack Query) y rutas, incluida la de la guía en el visor (`?leccion=`, `?recorrido=`, `?diseccion=` y `?paso=`)    |
+| `learning/*Page.tsx`                         | Catálogo (`/learning`), actividad legible sin 3D (`/learning/:tipo/:slug`) y «Mi progreso» (`/app/progress`)                                  |
+| `learning/components/`                       | Tarjeta de actividad, estado, imagen con licencia y «Aprende más» de la ficha                                                                 |
+| `library/`                                   | Biblioteca (`/library`): glosario, imágenes y bibliografía citada                                                                             |
+| `viewer/guide/useGuide.ts`, `GuidePanel.tsx` | Estado de la guía en el espacio de trabajo del visor y pestaña «Guía» ([ADR 0030](decisions/0030-escenas-de-los-pasos-y-guia-en-el-visor.md)) |
+
+**Flujo de un paso guiado:** `GET /learning/{tipo}/{slug}/` → escena efectiva del paso →
+`sanitizeScene` → `AnatomyViewer.applyScene` (parte del estado inicial del modelo) → la
+dirección refleja `?paso=` y, con sesión, `PUT /progress/activities/{tipo}/{slug}/` guarda el
+paso.
 
 `vite-plugins/viewerAssets.ts` sirve los decodificadores del visor (Draco y Basis) desde el
 propio origen y, solo en desarrollo, los modelos de `dev-assets/`

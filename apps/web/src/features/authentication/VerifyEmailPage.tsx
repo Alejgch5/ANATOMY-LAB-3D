@@ -40,9 +40,12 @@ export function VerifyEmailPage() {
       title={t('auth.verify.title')}
       subtitle=""
       footer={
-        <Link to="/app" className="font-semibold text-brand hover:underline">
-          {t('auth.verify.continue')}
-        </Link>
+        // Tras verificar, el botón principal ya lleva al panel: el enlace no se repite.
+        mutation.isSuccess ? null : (
+          <Link to="/app" className="font-semibold text-brand hover:underline">
+            {t('auth.verify.continue')}
+          </Link>
+        )
       }
     >
       {!token ? <Alert tone="error">{t('auth.verify.missingToken')}</Alert> : null}

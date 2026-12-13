@@ -71,8 +71,10 @@ export function LearningHomePage() {
         onSubmit={(event) => event.preventDefault()}
         className="grid gap-3 rounded-xl border border-border bg-surface p-4 sm:grid-cols-2 lg:grid-cols-4"
       >
-        <label htmlFor={`${ids}-kind`} className="text-sm font-medium">
-          {t('learning.home.kind')}
+        <div>
+          <label htmlFor={`${ids}-kind`} className="block text-sm font-medium">
+            {t('learning.home.kind')}
+          </label>
           <select
             id={`${ids}-kind`}
             value={kind}
@@ -86,9 +88,11 @@ export function LearningHomePage() {
               </option>
             ))}
           </select>
-        </label>
-        <label htmlFor={`${ids}-level`} className="text-sm font-medium">
-          {t('learning.home.level')}
+        </div>
+        <div>
+          <label htmlFor={`${ids}-level`} className="block text-sm font-medium">
+            {t('learning.home.level')}
+          </label>
           <select
             id={`${ids}-level`}
             value={level}
@@ -102,9 +106,11 @@ export function LearningHomePage() {
               </option>
             ))}
           </select>
-        </label>
-        <label htmlFor={`${ids}-region`} className="text-sm font-medium">
-          {t('learning.home.region')}
+        </div>
+        <div>
+          <label htmlFor={`${ids}-region`} className="block text-sm font-medium">
+            {t('learning.home.region')}
+          </label>
           <select
             id={`${ids}-region`}
             value={region}
@@ -118,9 +124,11 @@ export function LearningHomePage() {
               </option>
             ))}
           </select>
-        </label>
-        <label htmlFor={`${ids}-search`} className="text-sm font-medium">
-          {t('learning.home.search')}
+        </div>
+        <div>
+          <label htmlFor={`${ids}-search`} className="block text-sm font-medium">
+            {t('learning.home.search')}
+          </label>
           <input
             id={`${ids}-search`}
             type="search"
@@ -129,7 +137,7 @@ export function LearningHomePage() {
             onChange={(event) => setText(event.target.value)}
             className={SELECT}
           />
-        </label>
+        </div>
       </form>
 
       {items.isPending ? <Spinner label={t('common.loading')} /> : null}

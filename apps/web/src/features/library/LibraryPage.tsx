@@ -48,8 +48,10 @@ function Glossary() {
   return (
     <div className="space-y-4">
       <div className="grid gap-3 sm:grid-cols-2">
-        <label htmlFor={`${ids}-search`} className="text-sm font-medium">
-          {t('learning.library.glossary.search')}
+        <div>
+          <label htmlFor={`${ids}-search`} className="block text-sm font-medium">
+            {t('learning.library.glossary.search')}
+          </label>
           <input
             id={`${ids}-search`}
             type="search"
@@ -57,9 +59,11 @@ function Glossary() {
             onChange={(event) => setText(event.target.value)}
             className={INPUT}
           />
-        </label>
-        <label htmlFor={`${ids}-language`} className="text-sm font-medium">
-          {t('learning.library.glossary.language')}
+        </div>
+        <div>
+          <label htmlFor={`${ids}-language`} className="block text-sm font-medium">
+            {t('learning.library.glossary.language')}
+          </label>
           <select
             id={`${ids}-language`}
             value={language}
@@ -73,7 +77,7 @@ function Glossary() {
               </option>
             ))}
           </select>
-        </label>
+        </div>
       </div>
       <nav aria-label={t('learning.library.glossary.letters')}>
         <ul className="flex flex-wrap gap-1">
@@ -286,8 +290,10 @@ function Bibliography() {
   const sources = useCitedSources(search);
   return (
     <div className="space-y-4">
-      <label htmlFor={`${ids}-search`} className="block max-w-md text-sm font-medium">
-        {t('learning.library.bibliography.search')}
+      <div className="max-w-md">
+        <label htmlFor={`${ids}-search`} className="block text-sm font-medium">
+          {t('learning.library.bibliography.search')}
+        </label>
         <input
           id={`${ids}-search`}
           type="search"
@@ -295,7 +301,7 @@ function Bibliography() {
           onChange={(event) => setText(event.target.value)}
           className={INPUT}
         />
-      </label>
+      </div>
       {sources.isError ? (
         <Alert tone="error">
           {t('learning.library.loadError')} {describeError(sources.error, t)}

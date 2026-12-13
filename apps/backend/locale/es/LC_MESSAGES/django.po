@@ -1710,10 +1710,10 @@ msgstr "Te hemos enviado un nuevo enlace de confirmación."
 
 #: apps/accounts/views.py
 msgid ""
-"If an account exists for this address, we have sent it a link to reset the "
+"If an account exists for this address, we have sent you a link to reset your "
 "password."
 msgstr ""
-"Si existe una cuenta con esta dirección, le hemos enviado un enlace para "
+"Si existe una cuenta con esta dirección, te hemos enviado un enlace para "
 "restablecer la contraseña."
 
 msgid "Dissection order"

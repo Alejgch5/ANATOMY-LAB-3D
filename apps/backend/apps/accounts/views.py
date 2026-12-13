@@ -279,8 +279,8 @@ class PasswordResetRequestView(AnonymousAccountView):
         return Response(
             {
                 "detail": _(
-                    "If an account exists for this address, we have sent it a link to reset "
-                    "the password."
+                    "If an account exists for this address, we have sent you a link to reset "
+                    "your password."
                 )
             },
             status=status.HTTP_202_ACCEPTED,

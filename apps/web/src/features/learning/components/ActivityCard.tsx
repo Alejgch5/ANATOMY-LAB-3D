@@ -37,12 +37,7 @@ export function ActivityCard({
           {localName(item.title, locale)}
         </Link>
       </h3>
-      {/* Tres líneas como máximo (text-sm: 1,25 rem por línea). No se usa line-clamp
-          (display: -webkit-box): cerraba el proceso de la página de Firefox al recorrer el
-          DOM con axe (E2E de accesibilidad en la CI, Fase 6). */}
-      <p className="max-h-[3.75rem] overflow-hidden text-sm text-fg-muted">
-        {localName(item.summary, locale)}
-      </p>
+      <p className="line-clamp-3 text-sm text-fg-muted">{localName(item.summary, locale)}</p>
       <p className="mt-auto text-xs text-fg-muted">
         {[
           t('learning.minutes', { count: item.estimated_minutes }),

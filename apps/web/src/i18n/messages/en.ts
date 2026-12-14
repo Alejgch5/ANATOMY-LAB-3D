@@ -125,6 +125,8 @@ export const en: Messages = {
     verification: {
       pending:
         'You have not verified your email yet. Open the link we sent you when you created the account.',
+      required:
+        'Confirm your email to save your progress and report errors: open the link we sent you when you created the account.',
       resend: 'Resend the link',
       resending: 'Sending…',
       sent: 'We have sent you a new confirmation link.',

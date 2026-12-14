@@ -311,10 +311,12 @@ CELERY_BEAT_SCHEDULE = {
 }
 
 # --- Correo y enlaces a la web --------------------------------------------------------------
-# El proveedor de producción está por decidir (SECURITY.md): cualquier servidor SMTP se
-# configura por entorno. En desarrollo los correos se guardan como archivos
-# (development.py) y en las pruebas, en memoria.
+# Proveedor de producción: Resend (decisión del 13-12-2026), con el adaptador
+# apps.core.mail.ResendEmailBackend que production.py usa por defecto. El proveedor se elige
+# solo aquí: en desarrollo los correos se guardan como archivos (development.py) y en las
+# pruebas, en memoria. La clave de Resend llega por entorno y nunca va al repositorio.
 EMAIL_BACKEND = env("EMAIL_BACKEND", default="django.core.mail.backends.smtp.EmailBackend")
+RESEND_API_KEY = env("RESEND_API_KEY", default="")
 EMAIL_HOST = env("EMAIL_HOST", default="localhost")
 EMAIL_PORT = env.int("EMAIL_PORT", default=587)
 EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
@@ -333,6 +335,10 @@ ACCOUNT_EMAIL_VERIFICATION_MAX_AGE = env.int(
 # Como máximo un correo de cada tipo por cuenta en este intervalo (segundos): evita que se
 # use el formulario para inundar un buzón.
 ACCOUNT_EMAIL_COOLDOWN = env.int("ACCOUNT_EMAIL_COOLDOWN", default=60)
+# Con el registro abierto a usuarios reales, guardar el progreso y reportar errores exigen
+# haber confirmado el correo (decisión del 13-12-2026). Desactivado en desarrollo y pruebas
+# internas; production.py lo activa salvo que se indique lo contrario.
+ACCOUNTS_REQUIRE_VERIFIED_EMAIL = env.bool("ACCOUNTS_REQUIRE_VERIFIED_EMAIL", default=False)
 
 # --- Contenido anatómico -------------------------------------------------------------
 # Los datos ficticios (desarrollo y pruebas) solo pueden publicarse si se permite

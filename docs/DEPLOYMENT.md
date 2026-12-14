@@ -49,6 +49,10 @@ flowchart LR
 | `AUTH_REFRESH_COOKIE_DOMAIN`, `AUTH_REFRESH_COOKIE_SAMESITE`                                        | Opcional            | Solo si cambia la topología                                                                                                                                                                                   |
 | `API_DOCS_ENABLED`                                                                                  | Opcional            | Por defecto `false` en producción                                                                                                                                                                             |
 | `CELERY_RESULT_BACKEND`                                                                             | Opcional            | Solo si alguna tarea necesita resultados                                                                                                                                                                      |
+| `RESEND_API_KEY`                                                                                    | Sí (con Resend)     | Clave de la API de Resend, el proveedor de correo de producción (decisión del 13-12-2026). Secreto del entorno; sin ella, producción no arranca                                                               |
+| `DEFAULT_FROM_EMAIL`                                                                                | Sí                  | Remitente con un dominio propio **verificado en Resend** (SPF y DKIM). Producción no arranca con un buzón gratuito (gmail.com...) ni sin dominio                                                              |
+| `EMAIL_BACKEND`                                                                                     | Opcional            | Por defecto `apps.core.mail.ResendEmailBackend`. El proveedor está desacoplado: cualquier backend de correo de Django sirve                                                                                   |
+| `ACCOUNTS_REQUIRE_VERIFIED_EMAIL`                                                                   | Opcional            | Por defecto `true` en producción: guardar el progreso y reportar errores exigen el correo confirmado                                                                                                          |
 | `ANATOMY_ASSETS_BASE_URL`                                                                           | Sí (con activos 3D) | Origen público (CDN) de los archivos de los activos 3D. Nunca `/dev-assets` (solo existe en desarrollo)                                                                                                       |
 | `AUTH_REFRESH_REUSE_LEEWAY_SECONDS`                                                                 | Opcional            | Margen de reutilización de refresh tokens (30 s por defecto; ADR 0017)                                                                                                                                        |
 | `THROTTLE_RATE_REPORTS`                                                                             | Opcional            | Límite de reportes de errores por usuario (20/hora por defecto)                                                                                                                                               |
@@ -56,6 +60,19 @@ flowchart LR
 
 Los secretos se guardan en el gestor del proveedor (o en los secretos de GitHub Actions
 para el despliegue), nunca en el repositorio.
+
+### Correo con Resend (antes de abrir el registro)
+
+Lo hace el responsable del proyecto: el código no crea cuentas, claves ni infraestructura.
+
+1. Crear la cuenta de Resend y **verificar el dominio** del remitente (registros SPF y DKIM
+   que indica Resend; conviene añadir DMARC).
+2. Crear una clave de API con permiso solo de envío y guardarla como secreto
+   `RESEND_API_KEY` en el gestor de la plataforma.
+3. Definir `DEFAULT_FROM_EMAIL` con ese dominio (p. ej., `ANATOMY LAB 3D <no-reply@...>`).
+4. Comprobar con una cuenta de prueba que llegan la verificación y el restablecimiento de la
+   contraseña. Si Resend rechaza un envío, el registro lo explica (dominio sin verificar,
+   límite de envíos...) sin mostrar la clave.
 
 ## Trabajo pendiente para la Fase 10
 

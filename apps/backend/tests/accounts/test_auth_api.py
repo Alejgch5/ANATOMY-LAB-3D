@@ -267,6 +267,7 @@ def test_me_returns_authenticated_user(api_client: APIClient, editor: User) -> N
         "id": str(editor.id),
         "email": editor.email,
         "email_verified": False,
+        "email_verification_required": False,
         "first_name": "Eduardo",
         "last_name": "Prueba",
         "roles": [RoleCode.ANATOMY_EDITOR, RoleCode.STUDENT],

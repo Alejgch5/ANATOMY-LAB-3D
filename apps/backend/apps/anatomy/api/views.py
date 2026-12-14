@@ -16,6 +16,7 @@ from rest_framework import generics
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.throttling import ScopedRateThrottle
 
+from apps.accounts.permissions import HasVerifiedEmailWhenRequired
 from apps.core.exceptions import ErrorResponseSerializer
 
 from ..choices import RelationDirection, RelationshipCategory
@@ -318,7 +319,7 @@ class VariantListView(generics.ListAPIView):
     responses={201: s.ContentReportCreateSerializer, 400: ERROR, 401: ERROR, 429: ERROR},
 )
 class ContentReportCreateView(generics.CreateAPIView):
-    permission_classes = (IsAuthenticated,)
+    permission_classes = (IsAuthenticated, HasVerifiedEmailWhenRequired)
     throttle_classes = (ScopedRateThrottle,)
     throttle_scope = "reports"
     serializer_class = s.ContentReportCreateSerializer

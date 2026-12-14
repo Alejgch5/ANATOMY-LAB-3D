@@ -1894,6 +1894,8 @@ export interface components {
             readonly email: string;
             /** @description El usuario confirmó su correo con el enlace enviado. */
             readonly email_verified: boolean;
+            /** @description Guardar el progreso y reportar errores exigen el correo confirmado (registro abierto a usuarios reales). */
+            readonly email_verification_required: boolean;
             /** Nombre */
             readonly first_name: string;
             /** Apellidos */

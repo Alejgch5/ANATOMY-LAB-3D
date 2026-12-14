@@ -10,6 +10,7 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.accounts.permissions import HasVerifiedEmailWhenRequired
 from apps.core.exceptions import ErrorResponseSerializer
 from apps.learning.choices import LearningKind
 from apps.learning.models import PublishedLearningItem
@@ -26,7 +27,9 @@ from .serializers import (
 
 TAGS = ["progress"]
 ERROR = ErrorResponseSerializer
-PRIVATE = (IsAuthenticated,)
+# Leer el propio progreso basta con la sesión; guardarlo exige el correo confirmado cuando el
+# registro está abierto (HasVerifiedEmailWhenRequired).
+PRIVATE = (IsAuthenticated, HasVerifiedEmailWhenRequired)
 
 
 class DashboardView(APIView):

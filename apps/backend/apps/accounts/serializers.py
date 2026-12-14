@@ -13,6 +13,12 @@ class UserSerializer(serializers.ModelSerializer):
     email_verified = serializers.BooleanField(
         read_only=True, help_text="El usuario confirmó su correo con el enlace enviado."
     )
+    email_verification_required = serializers.SerializerMethodField(
+        help_text=(
+            "Guardar el progreso y reportar errores exigen el correo confirmado (registro abierto "
+            "a usuarios reales)."
+        )
+    )
 
     class Meta:
         model = User
@@ -20,6 +26,7 @@ class UserSerializer(serializers.ModelSerializer):
             "id",
             "email",
             "email_verified",
+            "email_verification_required",
             "first_name",
             "last_name",
             "roles",
@@ -32,6 +39,9 @@ class UserSerializer(serializers.ModelSerializer):
     )
     def get_roles(self, obj: User) -> list[str]:
         return sorted(obj.role_codes)
+
+    def get_email_verification_required(self, obj: User) -> bool:
+        return settings.ACCOUNTS_REQUIRE_VERIFIED_EMAIL
 
 
 class RegisterSerializer(serializers.Serializer):

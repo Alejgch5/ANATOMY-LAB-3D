@@ -109,4 +109,14 @@ describe('configuración (/settings)', () => {
     expect(screen.getByRole('button', { name: 'Reenviar el enlace' })).toBeInTheDocument();
     expect(screen.queryByText('Verificado')).not.toBeInTheDocument();
   });
+
+  it('con la verificación obligatoria explica qué queda limitado', async () => {
+    mockApi(signedIn({ ...testUser, email_verified: false, email_verification_required: true }));
+    renderApp('/settings');
+
+    expect(
+      await screen.findByText(/Confirma tu correo para guardar tu progreso y reportar errores/),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Reenviar el enlace' })).toBeInTheDocument();
+  });
 });

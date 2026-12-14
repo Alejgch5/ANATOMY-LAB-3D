@@ -1,7 +1,8 @@
 """Permisos de la API basados en roles. La autorización se decide en el backend."""
 
+from django.conf import settings
 from django.utils.translation import gettext_lazy as _
-from rest_framework.permissions import BasePermission
+from rest_framework.permissions import SAFE_METHODS, BasePermission
 from rest_framework.request import Request
 from rest_framework.views import APIView
 
@@ -24,6 +25,24 @@ class RequiresCsrfGuardHeader(BasePermission):
 
     def has_permission(self, request: Request, view: APIView) -> bool:
         return request.headers.get(CSRF_GUARD_HEADER) == CSRF_GUARD_VALUE
+
+
+class HasVerifiedEmailWhenRequired(BasePermission):
+    """Con ``ACCOUNTS_REQUIRE_VERIFIED_EMAIL``, escribir datos exige el correo confirmado.
+
+    Decisión del responsable del proyecto del 13-12-2026: la verificación no se exige en
+    desarrollo ni en las pruebas internas, pero sí al abrir el registro a usuarios reales. Las
+    lecturas siguen permitidas; las cuentas sin verificar no guardan progreso ni reportan.
+    """
+
+    message = _("Confirm your email address to use this feature.")
+    code = "email_not_verified"
+
+    def has_permission(self, request: Request, view: APIView) -> bool:
+        if not settings.ACCOUNTS_REQUIRE_VERIFIED_EMAIL or request.method in SAFE_METHODS:
+            return True
+        user = request.user
+        return bool(user and user.is_authenticated and user.email_verified)
 
 
 class HasRole(BasePermission):

@@ -8,7 +8,10 @@ import { describeError } from '../../utils/errors';
 import { resendVerification } from './api';
 import { useCurrentUser } from './hooks';
 
-/** Aviso para quien aún no ha verificado su correo, con el botón para reenviar el enlace. */
+/**
+ * Aviso para quien aún no ha verificado su correo, con el botón para reenviar el enlace. Si el
+ * servidor exige la verificación (registro abierto), explica qué queda limitado hasta entonces.
+ */
 export function EmailVerificationNotice() {
   const t = useT();
   const user = useCurrentUser().data;
@@ -23,7 +26,9 @@ export function EmailVerificationNotice() {
             ? t('auth.verification.sent')
             : already
               ? t('auth.verification.already')
-              : t('auth.verification.pending')}
+              : user.email_verification_required
+                ? t('auth.verification.required')
+                : t('auth.verification.pending')}
         </span>
         {mutation.isSuccess || already ? null : (
           <Button

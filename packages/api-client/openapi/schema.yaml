@@ -4600,6 +4600,11 @@ components:
           type: boolean
           readOnly: true
           description: El usuario confirmó su correo con el enlace enviado.
+        email_verification_required:
+          type: boolean
+          readOnly: true
+          description: Guardar el progreso y reportar errores exigen el correo confirmado
+            (registro abierto a usuarios reales).
         first_name:
           type: string
           readOnly: true
@@ -4622,6 +4627,7 @@ components:
       required:
       - date_joined
       - email
+      - email_verification_required
       - email_verified
       - first_name
       - id

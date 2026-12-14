@@ -125,6 +125,8 @@ export const es = {
     verification: {
       pending:
         'Todavía no has verificado tu correo. Abre el enlace que te enviamos al crear la cuenta.',
+      required:
+        'Confirma tu correo para guardar tu progreso y reportar errores: abre el enlace que te enviamos al crear la cuenta.',
       resend: 'Reenviar el enlace',
       resending: 'Enviando…',
       sent: 'Te hemos enviado un nuevo enlace de confirmación.',

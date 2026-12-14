@@ -4,10 +4,19 @@ Exige que los secretos y hosts lleguen por variables de entorno y activa las
 protecciones HTTPS. Validar con: ``python manage.py check --deploy``.
 """
 
+from email.utils import parseaddr
+
 from django.core.exceptions import ImproperlyConfigured
 
 from .base import *
-from .base import ALLOWED_HOSTS, AUTH_REFRESH_COOKIE, REST_FRAMEWORK, SECRET_KEY, env
+from .base import (
+    ALLOWED_HOSTS,
+    AUTH_REFRESH_COOKIE,
+    DEFAULT_FROM_EMAIL,
+    REST_FRAMEWORK,
+    SECRET_KEY,
+    env,
+)
 
 DEBUG = False
 
@@ -32,6 +41,46 @@ if REST_FRAMEWORK["NUM_PROXIES"] is None:
         "confianza delante de Django (0 si no hay ninguno): de él depende la IP del cliente "
         "que usan los límites de peticiones."
     )
+
+# --- Correo (Resend, decisión del 13-12-2026) ----------------------------------------------
+RESEND_BACKEND = "apps.core.mail.ResendEmailBackend"
+EMAIL_BACKEND = env("EMAIL_BACKEND", default=RESEND_BACKEND)
+if EMAIL_BACKEND == RESEND_BACKEND and not env("RESEND_API_KEY", default=""):
+    raise ImproperlyConfigured(
+        "RESEND_API_KEY debe definirse en producción (secreto del entorno, nunca en el "
+        "repositorio) para enviar los correos de la cuenta con Resend."
+    )
+# El remitente debe ser de un dominio propio verificado en el proveedor: un buzón gratuito
+# (gmail.com...) no se puede verificar y los proveedores rechazan o marcan esos envíos.
+FREE_MAIL_DOMAINS = frozenset(
+    {
+        "gmail.com",
+        "googlemail.com",
+        "hotmail.com",
+        "hotmail.es",
+        "outlook.com",
+        "outlook.es",
+        "live.com",
+        "msn.com",
+        "yahoo.com",
+        "yahoo.es",
+        "icloud.com",
+        "me.com",
+        "aol.com",
+        "gmx.com",
+        "proton.me",
+        "protonmail.com",
+    }
+)
+_sender_domain = parseaddr(DEFAULT_FROM_EMAIL)[1].rpartition("@")[2].lower()
+if not _sender_domain or "." not in _sender_domain or _sender_domain in FREE_MAIL_DOMAINS:
+    raise ImproperlyConfigured(
+        "DEFAULT_FROM_EMAIL debe usar un dominio propio verificado en el proveedor de correo "
+        f"(ahora: «{_sender_domain or DEFAULT_FROM_EMAIL}»), p. ej. "
+        "«ANATOMY LAB 3D <no-reply@tu-dominio>»."
+    )
+# Con usuarios reales, guardar el progreso y reportar exigen el correo confirmado.
+ACCOUNTS_REQUIRE_VERIFIED_EMAIL = env.bool("ACCOUNTS_REQUIRE_VERIFIED_EMAIL", default=True)
 
 # --- HTTPS y cookies ----------------------------------------------------------------
 SECURE_SSL_REDIRECT = env.bool("DJANGO_SECURE_SSL_REDIRECT", default=True)

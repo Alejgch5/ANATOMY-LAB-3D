@@ -220,7 +220,7 @@ def build_manifest(asset: AnatomicalAsset) -> dict[str, Any]:
         },
         "provenance": {
             "code": provenance.code,
-            "license": provenance.license_name,
+            "license": provenance.license_label,
             "license_url": provenance.license_url or None,
             "attribution": provenance.attribution_text,
         },

@@ -71,10 +71,30 @@ def test_initial_3d_sources_keep_their_evaluation_from_official_sources() -> Non
     assert "CC BY-NC-SA 4.0" in z_anatomy.restrictions
     assert "EXCLUIDOS" in z_anatomy.restrictions
     assert z_anatomy.redistribution == TriState.UNKNOWN
+
+
+def test_bodyparts3d_is_verified_but_only_a_system_administrator_approves_it() -> None:
+    # Verificación del 13-12-2026 (migración 0006): completa, pero sigue en evaluación.
     bodyparts = ProvenanceRecord.objects.get(code="PRV-0002")
     assert bodyparts.status == ProvenanceStatus.EVALUATING
-    assert bodyparts.license_name == "Por verificar en la fuente oficial"
-    assert bodyparts.share_alike == TriState.UNKNOWN
+    assert bodyparts.license_label == "CC BY 4.0"
+    assert (bodyparts.commercial_use, bodyparts.share_alike, bodyparts.redistribution) == (
+        TriState.YES,
+        TriState.NO,
+        TriState.YES,
+    )
+    assert bodyparts.checksum_sha256.startswith("ac7d9ab0")
+    assert bodyparts.approval_errors() == []
+
+
+def test_openstax_is_recorded_as_non_commercial_and_closed_to_ai() -> None:
+    # Verificación del 14-12-2026 (migración 0006): la licencia ya no es CC BY 4.0.
+    openstax = ProvenanceRecord.objects.get(code="PRV-0004")
+    assert openstax.status == ProvenanceStatus.EVALUATING
+    assert openstax.license_label == "CC BY-NC-SA 4.0"
+    assert openstax.commercial_use == TriState.NO
+    assert "large language models" in openstax.restrictions
+    assert "NO USAR" in openstax.notes
 
 
 def test_rejection_needs_a_reason(superuser) -> None:

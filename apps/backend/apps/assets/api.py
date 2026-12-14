@@ -34,7 +34,7 @@ class AssetFileSerializer(serializers.Serializer):
 
 class AssetAttributionSerializer(serializers.Serializer):
     code = serializers.CharField()
-    license = serializers.CharField(source="license_name")
+    license = serializers.CharField(source="license_label")
     license_url = serializers.CharField(allow_blank=True)
     attribution = serializers.CharField(source="attribution_text")
 

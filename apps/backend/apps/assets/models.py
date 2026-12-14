@@ -119,6 +119,11 @@ class ProvenanceRecord(TimeStampedModel):
             self.code = next_provenance_code()
         super().save(*args, **kwargs)
 
+    @property
+    def license_label(self) -> str:
+        """Licencia con su versión, p. ej. «CC BY 4.0» (lo que muestran el visor y la web)."""
+        return " ".join(part for part in (self.license_name, self.license_version) if part)
+
     def approval_errors(self) -> list[str]:
         """Pasos del registro sin completar que impiden aprobar el material."""
         errors = []

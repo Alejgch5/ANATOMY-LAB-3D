@@ -1,0 +1,5571 @@
+{
+  "_aviso": "PROPUESTA del proyecto preparada con ayuda de IA, pendiente de revisión académica (ADR 0025 y 0032). Los nombres ingleses y los conceptos FMA proceden de BodyParts3D 4.0 (CC BY 4.0); los nombres en español, la forma, las regiones, los sistemas y las descripciones son curación del proyecto. Sin nombres latinos hasta resolver la licencia de la terminología (docs/ANATOMY_DATA_MODEL.md).",
+  "structures": [
+    {
+      "key": "FMA12519",
+      "fma": "FMA12519",
+      "bodyparts3d_concept": {
+        "id": "FMA12519",
+        "name": "atlas"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Atlas",
+          "synonyms": [
+            "Primera vértebra cervical"
+          ],
+          "abbreviations": [
+            "C1"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Atlas",
+          "synonyms": [],
+          "abbreviations": [
+            "C1"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "neck"
+      ],
+      "description": {
+        "es": "Vértebra cervical (C1): hueso irregular impar de la columna vertebral. Forma parte del esqueleto axial.",
+        "en": "Cervical vertebra (C1): irregular unpaired bone of the vertebral column. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA12520",
+      "fma": "FMA12520",
+      "bodyparts3d_concept": {
+        "id": "FMA12520",
+        "name": "axis"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Axis",
+          "synonyms": [
+            "Segunda vértebra cervical"
+          ],
+          "abbreviations": [
+            "C2"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Axis",
+          "synonyms": [],
+          "abbreviations": [
+            "C2"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "neck"
+      ],
+      "description": {
+        "es": "Vértebra cervical (C2): hueso irregular impar de la columna vertebral. Forma parte del esqueleto axial.",
+        "en": "Cervical vertebra (C2): irregular unpaired bone of the vertebral column. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA24496",
+      "fma": "FMA24496",
+      "bodyparts3d_concept": {
+        "id": "FMA24496",
+        "name": "calcaneus"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "SHORT",
+      "names": {
+        "es": {
+          "preferred": "Calcáneo",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Calcaneus",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso corto par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Short paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA13321",
+      "fma": "FMA13321",
+      "bodyparts3d_concept": {
+        "id": "FMA13321",
+        "name": "clavicle"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Clavícula",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Clavicle",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "shoulder"
+      ],
+      "description": {
+        "es": "Hueso largo par del hombro. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the shoulder. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA54736",
+      "fma": "FMA54736",
+      "bodyparts3d_concept": {
+        "id": "FMA54736",
+        "name": "inferior nasal concha"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Concha nasal inferior",
+          "synonyms": [
+            "Cornete nasal inferior"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Inferior nasal concha",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "face"
+      ],
+      "description": {
+        "es": "Hueso irregular par de la cara. Forma parte del esqueleto axial.",
+        "en": "Irregular paired bone of the face. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA7749",
+      "fma": "FMA7749",
+      "bodyparts3d_concept": {
+        "id": "FMA7749",
+        "name": "fourth rib"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "FLAT",
+      "names": {
+        "es": {
+          "preferred": "Cuarta costilla",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Fourth rib",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "thorax"
+      ],
+      "description": {
+        "es": "Hueso plano par del tórax. Forma parte del esqueleto axial.",
+        "en": "Flat paired bone of the thorax. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA12522",
+      "fma": "FMA12522",
+      "bodyparts3d_concept": {
+        "id": "FMA12522",
+        "name": "fourth cervical vertebra"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Cuarta vértebra cervical",
+          "synonyms": [],
+          "abbreviations": [
+            "C4"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Fourth cervical vertebra",
+          "synonyms": [],
+          "abbreviations": [
+            "C4"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "neck"
+      ],
+      "description": {
+        "es": "Vértebra cervical (C4): hueso irregular impar de la columna vertebral. Forma parte del esqueleto axial.",
+        "en": "Cervical vertebra (C4): irregular unpaired bone of the vertebral column. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA13075",
+      "fma": "FMA13075",
+      "bodyparts3d_concept": {
+        "id": "FMA13075",
+        "name": "fourth lumbar vertebra"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Cuarta vértebra lumbar",
+          "synonyms": [],
+          "abbreviations": [
+            "L4"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Fourth lumbar vertebra",
+          "synonyms": [],
+          "abbreviations": [
+            "L4"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column"
+      ],
+      "description": {
+        "es": "Vértebra lumbar (L4): hueso irregular impar de la columna vertebral. Forma parte del esqueleto axial.",
+        "en": "Lumbar vertebra (L4): irregular unpaired bone of the vertebral column. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA9248",
+      "fma": "FMA9248",
+      "bodyparts3d_concept": {
+        "id": "FMA9248",
+        "name": "fourth thoracic vertebra"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Cuarta vértebra torácica",
+          "synonyms": [
+            "Cuarta vértebra dorsal"
+          ],
+          "abbreviations": [
+            "T4"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Fourth thoracic vertebra",
+          "synonyms": [],
+          "abbreviations": [
+            "T4"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "thorax"
+      ],
+      "description": {
+        "es": "Vértebra torácica (T4): hueso irregular impar de la columna vertebral. Forma parte del esqueleto axial.",
+        "en": "Thoracic vertebra (T4): irregular unpaired bone of the vertebral column. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA7768",
+      "fma": "FMA7768",
+      "bodyparts3d_concept": {
+        "id": "FMA7768",
+        "name": "fourth costal cartilage"
+      },
+      "type": "CARTILAGE",
+      "layer": "BONES",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Cuarto cartílago costal",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Fourth costal cartilage",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "thorax"
+      ],
+      "description": {
+        "es": "Cartílago costal par del tórax que prolonga por delante la cuarta costilla. Forma parte del esqueleto axial.",
+        "en": "Paired costal cartilage of the thorax that continues the fourth rib anteriorly. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA23902",
+      "fma": "FMA23902",
+      "bodyparts3d_concept": {
+        "id": "FMA23902",
+        "name": "fourth metacarpal bone"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Cuarto hueso metacarpiano",
+          "synonyms": [
+            "Cuarto metacarpiano"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Fourth metacarpal bone",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "hand"
+      ],
+      "description": {
+        "es": "Hueso largo par de la mano. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the hand. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA24505",
+      "fma": "FMA24505",
+      "bodyparts3d_concept": {
+        "id": "FMA24505",
+        "name": "fourth metatarsal bone"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Cuarto hueso metatarsiano",
+          "synonyms": [
+            "Cuarto metatarsiano"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Fourth metatarsal bone",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso largo par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA25058",
+      "fma": "FMA25058",
+      "bodyparts3d_concept": {
+        "id": "FMA25058",
+        "name": "intervertebral disk of axis"
+      },
+      "type": "CARTILAGE",
+      "layer": "JOINTS",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Disco intervertebral C2-C3",
+          "synonyms": [],
+          "abbreviations": [
+            "C2-C3"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Intervertebral disk of axis",
+          "synonyms": [
+            "C2-C3 intervertebral disc"
+          ],
+          "abbreviations": [
+            "C2-C3"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "articular",
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "neck"
+      ],
+      "description": {
+        "es": "Disco intervertebral de la columna cervical, situado entre el axis y la tercera vértebra cervical. Forma parte del esqueleto axial.",
+        "en": "Intervertebral disc of the cervical vertebral column, located between the axis and the third cervical vertebra. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA13896",
+      "fma": "FMA13896",
+      "bodyparts3d_concept": {
+        "id": "FMA13896",
+        "name": "intervertebral disk of third cervical vertebra"
+      },
+      "type": "CARTILAGE",
+      "layer": "JOINTS",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Disco intervertebral C3-C4",
+          "synonyms": [],
+          "abbreviations": [
+            "C3-C4"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Intervertebral disk of third cervical vertebra",
+          "synonyms": [
+            "C3-C4 intervertebral disc"
+          ],
+          "abbreviations": [
+            "C3-C4"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "articular",
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "neck"
+      ],
+      "description": {
+        "es": "Disco intervertebral de la columna cervical, situado entre la tercera vértebra cervical y la cuarta vértebra cervical. Forma parte del esqueleto axial.",
+        "en": "Intervertebral disc of the cervical vertebral column, located between the third cervical vertebra and the fourth cervical vertebra. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA13897",
+      "fma": "FMA13897",
+      "bodyparts3d_concept": {
+        "id": "FMA13897",
+        "name": "intervertebral disk of fourth cervical vertebra"
+      },
+      "type": "CARTILAGE",
+      "layer": "JOINTS",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Disco intervertebral C4-C5",
+          "synonyms": [],
+          "abbreviations": [
+            "C4-C5"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Intervertebral disk of fourth cervical vertebra",
+          "synonyms": [
+            "C4-C5 intervertebral disc"
+          ],
+          "abbreviations": [
+            "C4-C5"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "articular",
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "neck"
+      ],
+      "description": {
+        "es": "Disco intervertebral de la columna cervical, situado entre la cuarta vértebra cervical y la quinta vértebra cervical. Forma parte del esqueleto axial.",
+        "en": "Intervertebral disc of the cervical vertebral column, located between the fourth cervical vertebra and the fifth cervical vertebra. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA13898",
+      "fma": "FMA13898",
+      "bodyparts3d_concept": {
+        "id": "FMA13898",
+        "name": "intervertebral disk of fifth cervical vertebra"
+      },
+      "type": "CARTILAGE",
+      "layer": "JOINTS",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Disco intervertebral C5-C6",
+          "synonyms": [],
+          "abbreviations": [
+            "C5-C6"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Intervertebral disk of fifth cervical vertebra",
+          "synonyms": [
+            "C5-C6 intervertebral disc"
+          ],
+          "abbreviations": [
+            "C5-C6"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "articular",
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "neck"
+      ],
+      "description": {
+        "es": "Disco intervertebral de la columna cervical, situado entre la quinta vértebra cervical y la sexta vértebra cervical. Forma parte del esqueleto axial.",
+        "en": "Intervertebral disc of the cervical vertebral column, located between the fifth cervical vertebra and the sixth cervical vertebra. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA13899",
+      "fma": "FMA13899",
+      "bodyparts3d_concept": {
+        "id": "FMA13899",
+        "name": "intervertebral disk of sixth cervical vertebra"
+      },
+      "type": "CARTILAGE",
+      "layer": "JOINTS",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Disco intervertebral C6-C7",
+          "synonyms": [],
+          "abbreviations": [
+            "C6-C7"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Intervertebral disk of sixth cervical vertebra",
+          "synonyms": [
+            "C6-C7 intervertebral disc"
+          ],
+          "abbreviations": [
+            "C6-C7"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "articular",
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "neck"
+      ],
+      "description": {
+        "es": "Disco intervertebral de la columna cervical, situado entre la sexta vértebra cervical y la séptima vértebra cervical. Forma parte del esqueleto axial.",
+        "en": "Intervertebral disc of the cervical vertebral column, located between the sixth cervical vertebra and the seventh cervical vertebra. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA13900",
+      "fma": "FMA13900",
+      "bodyparts3d_concept": {
+        "id": "FMA13900",
+        "name": "intervertebral disk of seventh cervical vertebra"
+      },
+      "type": "CARTILAGE",
+      "layer": "JOINTS",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Disco intervertebral C7-T1",
+          "synonyms": [],
+          "abbreviations": [
+            "C7-T1"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Intervertebral disk of seventh cervical vertebra",
+          "synonyms": [
+            "C7-T1 intervertebral disc"
+          ],
+          "abbreviations": [
+            "C7-T1"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "articular",
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "neck"
+      ],
+      "description": {
+        "es": "Disco intervertebral de la columna cervical, situado entre la séptima vértebra cervical y la primera vértebra torácica. Forma parte del esqueleto axial.",
+        "en": "Intervertebral disc of the cervical vertebral column, located between the seventh cervical vertebra and the first thoracic vertebra. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA16033",
+      "fma": "FMA16033",
+      "bodyparts3d_concept": {
+        "id": "FMA16033",
+        "name": "intervertebral disk of first lumbar vertebra"
+      },
+      "type": "CARTILAGE",
+      "layer": "JOINTS",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Disco intervertebral L1-L2",
+          "synonyms": [],
+          "abbreviations": [
+            "L1-L2"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Intervertebral disk of first lumbar vertebra",
+          "synonyms": [
+            "L1-L2 intervertebral disc"
+          ],
+          "abbreviations": [
+            "L1-L2"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "articular",
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column"
+      ],
+      "description": {
+        "es": "Disco intervertebral de la columna lumbar, situado entre la primera vértebra lumbar y la segunda vértebra lumbar. Forma parte del esqueleto axial.",
+        "en": "Intervertebral disc of the lumbar vertebral column, located between the first lumbar vertebra and the second lumbar vertebra. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA16034",
+      "fma": "FMA16034",
+      "bodyparts3d_concept": {
+        "id": "FMA16034",
+        "name": "intervertebral disk of second lumbar vertebra"
+      },
+      "type": "CARTILAGE",
+      "layer": "JOINTS",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Disco intervertebral L2-L3",
+          "synonyms": [],
+          "abbreviations": [
+            "L2-L3"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Intervertebral disk of second lumbar vertebra",
+          "synonyms": [
+            "L2-L3 intervertebral disc"
+          ],
+          "abbreviations": [
+            "L2-L3"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "articular",
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column"
+      ],
+      "description": {
+        "es": "Disco intervertebral de la columna lumbar, situado entre la segunda vértebra lumbar y la tercera vértebra lumbar. Forma parte del esqueleto axial.",
+        "en": "Intervertebral disc of the lumbar vertebral column, located between the second lumbar vertebra and the third lumbar vertebra. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA16035",
+      "fma": "FMA16035",
+      "bodyparts3d_concept": {
+        "id": "FMA16035",
+        "name": "intervertebral disk of third lumbar vertebra"
+      },
+      "type": "CARTILAGE",
+      "layer": "JOINTS",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Disco intervertebral L3-L4",
+          "synonyms": [],
+          "abbreviations": [
+            "L3-L4"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Intervertebral disk of third lumbar vertebra",
+          "synonyms": [
+            "L3-L4 intervertebral disc"
+          ],
+          "abbreviations": [
+            "L3-L4"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "articular",
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column"
+      ],
+      "description": {
+        "es": "Disco intervertebral de la columna lumbar, situado entre la tercera vértebra lumbar y la cuarta vértebra lumbar. Forma parte del esqueleto axial.",
+        "en": "Intervertebral disc of the lumbar vertebral column, located between the third lumbar vertebra and the fourth lumbar vertebra. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA16036",
+      "fma": "FMA16036",
+      "bodyparts3d_concept": {
+        "id": "FMA16036",
+        "name": "intervertebral disk of fourth lumbar vertebra"
+      },
+      "type": "CARTILAGE",
+      "layer": "JOINTS",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Disco intervertebral L4-L5",
+          "synonyms": [],
+          "abbreviations": [
+            "L4-L5"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Intervertebral disk of fourth lumbar vertebra",
+          "synonyms": [
+            "L4-L5 intervertebral disc"
+          ],
+          "abbreviations": [
+            "L4-L5"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "articular",
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column"
+      ],
+      "description": {
+        "es": "Disco intervertebral de la columna lumbar, situado entre la cuarta vértebra lumbar y la quinta vértebra lumbar. Forma parte del esqueleto axial.",
+        "en": "Intervertebral disc of the lumbar vertebral column, located between the fourth lumbar vertebra and the fifth lumbar vertebra. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA16037",
+      "fma": "FMA16037",
+      "bodyparts3d_concept": {
+        "id": "FMA16037",
+        "name": "intervertebral disk of fifth lumbar vertebra"
+      },
+      "type": "CARTILAGE",
+      "layer": "JOINTS",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Disco intervertebral L5-S1",
+          "synonyms": [],
+          "abbreviations": [
+            "L5-S1"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Intervertebral disk of fifth lumbar vertebra",
+          "synonyms": [
+            "L5-S1 intervertebral disc"
+          ],
+          "abbreviations": [
+            "L5-S1"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "articular",
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column"
+      ],
+      "description": {
+        "es": "Disco intervertebral de la columna lumbar, situado entre la quinta vértebra lumbar y el sacro. Forma parte del esqueleto axial.",
+        "en": "Intervertebral disc of the lumbar vertebral column, located between the fifth lumbar vertebra and the sacrum. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA10458",
+      "fma": "FMA10458",
+      "bodyparts3d_concept": {
+        "id": "FMA10458",
+        "name": "intervertebral disk of first thoracic vertebra"
+      },
+      "type": "CARTILAGE",
+      "layer": "JOINTS",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Disco intervertebral T1-T2",
+          "synonyms": [],
+          "abbreviations": [
+            "T1-T2"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Intervertebral disk of first thoracic vertebra",
+          "synonyms": [
+            "T1-T2 intervertebral disc"
+          ],
+          "abbreviations": [
+            "T1-T2"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "articular",
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "thorax"
+      ],
+      "description": {
+        "es": "Disco intervertebral de la columna torácica, situado entre la primera vértebra torácica y la segunda vértebra torácica. Forma parte del esqueleto axial.",
+        "en": "Intervertebral disc of the thoracic vertebral column, located between the first thoracic vertebra and the second thoracic vertebra. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA13507",
+      "fma": "FMA13507",
+      "bodyparts3d_concept": {
+        "id": "FMA13507",
+        "name": "intervertebral disk of tenth thoracic vertebra"
+      },
+      "type": "CARTILAGE",
+      "layer": "JOINTS",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Disco intervertebral T10-T11",
+          "synonyms": [],
+          "abbreviations": [
+            "T10-T11"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Intervertebral disk of tenth thoracic vertebra",
+          "synonyms": [
+            "T10-T11 intervertebral disc"
+          ],
+          "abbreviations": [
+            "T10-T11"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "articular",
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "thorax"
+      ],
+      "description": {
+        "es": "Disco intervertebral de la columna torácica, situado entre la décima vértebra torácica y la undécima vértebra torácica. Forma parte del esqueleto axial.",
+        "en": "Intervertebral disc of the thoracic vertebral column, located between the tenth thoracic vertebra and the eleventh thoracic vertebra. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA13508",
+      "fma": "FMA13508",
+      "bodyparts3d_concept": {
+        "id": "FMA13508",
+        "name": "intervertebral disk of eleventh thoracic vertebra"
+      },
+      "type": "CARTILAGE",
+      "layer": "JOINTS",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Disco intervertebral T11-T12",
+          "synonyms": [],
+          "abbreviations": [
+            "T11-T12"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Intervertebral disk of eleventh thoracic vertebra",
+          "synonyms": [
+            "T11-T12 intervertebral disc"
+          ],
+          "abbreviations": [
+            "T11-T12"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "articular",
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "thorax"
+      ],
+      "description": {
+        "es": "Disco intervertebral de la columna torácica, situado entre la undécima vértebra torácica y la duodécima vértebra torácica. Forma parte del esqueleto axial.",
+        "en": "Intervertebral disc of the thoracic vertebral column, located between the eleventh thoracic vertebra and the twelfth thoracic vertebra. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA10446",
+      "fma": null,
+      "bodyparts3d_concept": {
+        "id": "FMA10446",
+        "name": "intervertebral disk"
+      },
+      "type": "CARTILAGE",
+      "layer": "JOINTS",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Disco intervertebral T12-L1",
+          "synonyms": [],
+          "abbreviations": [
+            "T12-L1"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "T12-L1 intervertebral disc",
+          "synonyms": [],
+          "abbreviations": [
+            "T12-L1"
+          ],
+          "from_source": false
+        }
+      },
+      "systems": [
+        "articular",
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column"
+      ],
+      "description": {
+        "es": "Disco intervertebral de la columna torácica, situado entre la duodécima vértebra torácica y la primera vértebra lumbar. Forma parte del esqueleto axial. Nivel deducido de la geometría del modelo: BodyParts3D 4.0 asigna este disco al concepto genérico «intervertebral disk» (FMA10446).",
+        "en": "Intervertebral disc of the thoracic vertebral column, located between the twelfth thoracic vertebra and the first lumbar vertebra. Part of the axial skeleton. Level inferred from the model geometry: BodyParts3D 4.0 assigns this disc to the generic concept \"intervertebral disk\" (FMA10446)."
+      }
+    },
+    {
+      "key": "FMA13495",
+      "fma": "FMA13495",
+      "bodyparts3d_concept": {
+        "id": "FMA13495",
+        "name": "intervertebral disk of second thoracic vertebra"
+      },
+      "type": "CARTILAGE",
+      "layer": "JOINTS",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Disco intervertebral T2-T3",
+          "synonyms": [],
+          "abbreviations": [
+            "T2-T3"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Intervertebral disk of second thoracic vertebra",
+          "synonyms": [
+            "T2-T3 intervertebral disc"
+          ],
+          "abbreviations": [
+            "T2-T3"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "articular",
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "thorax"
+      ],
+      "description": {
+        "es": "Disco intervertebral de la columna torácica, situado entre la segunda vértebra torácica y la tercera vértebra torácica. Forma parte del esqueleto axial.",
+        "en": "Intervertebral disc of the thoracic vertebral column, located between the second thoracic vertebra and the third thoracic vertebra. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA13500",
+      "fma": "FMA13500",
+      "bodyparts3d_concept": {
+        "id": "FMA13500",
+        "name": "intervertebral disk of third thoracic vertebra"
+      },
+      "type": "CARTILAGE",
+      "layer": "JOINTS",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Disco intervertebral T3-T4",
+          "synonyms": [],
+          "abbreviations": [
+            "T3-T4"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Intervertebral disk of third thoracic vertebra",
+          "synonyms": [
+            "T3-T4 intervertebral disc"
+          ],
+          "abbreviations": [
+            "T3-T4"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "articular",
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "thorax"
+      ],
+      "description": {
+        "es": "Disco intervertebral de la columna torácica, situado entre la tercera vértebra torácica y la cuarta vértebra torácica. Forma parte del esqueleto axial.",
+        "en": "Intervertebral disc of the thoracic vertebral column, located between the third thoracic vertebra and the fourth thoracic vertebra. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA13501",
+      "fma": "FMA13501",
+      "bodyparts3d_concept": {
+        "id": "FMA13501",
+        "name": "intervertebral disk of fourth thoracic vertebra"
+      },
+      "type": "CARTILAGE",
+      "layer": "JOINTS",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Disco intervertebral T4-T5",
+          "synonyms": [],
+          "abbreviations": [
+            "T4-T5"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Intervertebral disk of fourth thoracic vertebra",
+          "synonyms": [
+            "T4-T5 intervertebral disc"
+          ],
+          "abbreviations": [
+            "T4-T5"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "articular",
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "thorax"
+      ],
+      "description": {
+        "es": "Disco intervertebral de la columna torácica, situado entre la cuarta vértebra torácica y la quinta vértebra torácica. Forma parte del esqueleto axial.",
+        "en": "Intervertebral disc of the thoracic vertebral column, located between the fourth thoracic vertebra and the fifth thoracic vertebra. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA13502",
+      "fma": "FMA13502",
+      "bodyparts3d_concept": {
+        "id": "FMA13502",
+        "name": "intervertebral disk of fifth thoracic vertebra"
+      },
+      "type": "CARTILAGE",
+      "layer": "JOINTS",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Disco intervertebral T5-T6",
+          "synonyms": [],
+          "abbreviations": [
+            "T5-T6"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Intervertebral disk of fifth thoracic vertebra",
+          "synonyms": [
+            "T5-T6 intervertebral disc"
+          ],
+          "abbreviations": [
+            "T5-T6"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "articular",
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "thorax"
+      ],
+      "description": {
+        "es": "Disco intervertebral de la columna torácica, situado entre la quinta vértebra torácica y la sexta vértebra torácica. Forma parte del esqueleto axial.",
+        "en": "Intervertebral disc of the thoracic vertebral column, located between the fifth thoracic vertebra and the sixth thoracic vertebra. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA13503",
+      "fma": "FMA13503",
+      "bodyparts3d_concept": {
+        "id": "FMA13503",
+        "name": "intervertebral disk of sixth thoracic vertebra"
+      },
+      "type": "CARTILAGE",
+      "layer": "JOINTS",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Disco intervertebral T6-T7",
+          "synonyms": [],
+          "abbreviations": [
+            "T6-T7"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Intervertebral disk of sixth thoracic vertebra",
+          "synonyms": [
+            "T6-T7 intervertebral disc"
+          ],
+          "abbreviations": [
+            "T6-T7"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "articular",
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "thorax"
+      ],
+      "description": {
+        "es": "Disco intervertebral de la columna torácica, situado entre la sexta vértebra torácica y la séptima vértebra torácica. Forma parte del esqueleto axial.",
+        "en": "Intervertebral disc of the thoracic vertebral column, located between the sixth thoracic vertebra and the seventh thoracic vertebra. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA13504",
+      "fma": "FMA13504",
+      "bodyparts3d_concept": {
+        "id": "FMA13504",
+        "name": "intervertebral disk of seventh thoracic vertebra"
+      },
+      "type": "CARTILAGE",
+      "layer": "JOINTS",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Disco intervertebral T7-T8",
+          "synonyms": [],
+          "abbreviations": [
+            "T7-T8"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Intervertebral disk of seventh thoracic vertebra",
+          "synonyms": [
+            "T7-T8 intervertebral disc"
+          ],
+          "abbreviations": [
+            "T7-T8"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "articular",
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "thorax"
+      ],
+      "description": {
+        "es": "Disco intervertebral de la columna torácica, situado entre la séptima vértebra torácica y la octava vértebra torácica. Forma parte del esqueleto axial.",
+        "en": "Intervertebral disc of the thoracic vertebral column, located between the seventh thoracic vertebra and the eighth thoracic vertebra. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA13505",
+      "fma": "FMA13505",
+      "bodyparts3d_concept": {
+        "id": "FMA13505",
+        "name": "intervertebral disk of eighth thoracic vertebra"
+      },
+      "type": "CARTILAGE",
+      "layer": "JOINTS",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Disco intervertebral T8-T9",
+          "synonyms": [],
+          "abbreviations": [
+            "T8-T9"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Intervertebral disk of eighth thoracic vertebra",
+          "synonyms": [
+            "T8-T9 intervertebral disc"
+          ],
+          "abbreviations": [
+            "T8-T9"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "articular",
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "thorax"
+      ],
+      "description": {
+        "es": "Disco intervertebral de la columna torácica, situado entre la octava vértebra torácica y la novena vértebra torácica. Forma parte del esqueleto axial.",
+        "en": "Intervertebral disc of the thoracic vertebral column, located between the eighth thoracic vertebra and the ninth thoracic vertebra. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA13506",
+      "fma": "FMA13506",
+      "bodyparts3d_concept": {
+        "id": "FMA13506",
+        "name": "intervertebral disk of ninth thoracic vertebra"
+      },
+      "type": "CARTILAGE",
+      "layer": "JOINTS",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Disco intervertebral T9-T10",
+          "synonyms": [],
+          "abbreviations": [
+            "T9-T10"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Intervertebral disk of ninth thoracic vertebra",
+          "synonyms": [
+            "T9-T10 intervertebral disc"
+          ],
+          "abbreviations": [
+            "T9-T10"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "articular",
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "thorax"
+      ],
+      "description": {
+        "es": "Disco intervertebral de la columna torácica, situado entre la novena vértebra torácica y la décima vértebra torácica. Forma parte del esqueleto axial.",
+        "en": "Intervertebral disc of the thoracic vertebral column, located between the ninth thoracic vertebra and the tenth thoracic vertebra. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA8515",
+      "fma": "FMA8515",
+      "bodyparts3d_concept": {
+        "id": "FMA8515",
+        "name": "twelfth rib"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "FLAT",
+      "names": {
+        "es": {
+          "preferred": "Duodécima costilla",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Twelfth rib",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "thorax"
+      ],
+      "description": {
+        "es": "Hueso plano par del tórax. Forma parte del esqueleto axial.",
+        "en": "Flat paired bone of the thorax. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA10081",
+      "fma": "FMA10081",
+      "bodyparts3d_concept": {
+        "id": "FMA10081",
+        "name": "twelfth thoracic vertebra"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Duodécima vértebra torácica",
+          "synonyms": [
+            "Duodécima vértebra dorsal"
+          ],
+          "abbreviations": [
+            "T12"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Twelfth thoracic vertebra",
+          "synonyms": [],
+          "abbreviations": [
+            "T12"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "thorax"
+      ],
+      "description": {
+        "es": "Vértebra torácica (T12): hueso irregular impar de la columna vertebral. Forma parte del esqueleto axial.",
+        "en": "Thoracic vertebra (T12): irregular unpaired bone of the vertebral column. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA8418",
+      "fma": "FMA8418",
+      "bodyparts3d_concept": {
+        "id": "FMA8418",
+        "name": "tenth rib"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "FLAT",
+      "names": {
+        "es": {
+          "preferred": "Décima costilla",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Tenth rib",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "thorax"
+      ],
+      "description": {
+        "es": "Hueso plano par del tórax. Forma parte del esqueleto axial.",
+        "en": "Flat paired bone of the thorax. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA10037",
+      "fma": "FMA10037",
+      "bodyparts3d_concept": {
+        "id": "FMA10037",
+        "name": "tenth thoracic vertebra"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Décima vértebra torácica",
+          "synonyms": [
+            "Décima vértebra dorsal"
+          ],
+          "abbreviations": [
+            "T10"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Tenth thoracic vertebra",
+          "synonyms": [],
+          "abbreviations": [
+            "T10"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "thorax"
+      ],
+      "description": {
+        "es": "Vértebra torácica (T10): hueso irregular impar de la columna vertebral. Forma parte del esqueleto axial.",
+        "en": "Thoracic vertebra (T10): irregular unpaired bone of the vertebral column. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA13394",
+      "fma": "FMA13394",
+      "bodyparts3d_concept": {
+        "id": "FMA13394",
+        "name": "scapula"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "FLAT",
+      "names": {
+        "es": {
+          "preferred": "Escápula",
+          "synonyms": [
+            "Omóplato"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Scapula",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "shoulder"
+      ],
+      "description": {
+        "es": "Hueso plano par del hombro. Forma parte del esqueleto apendicular.",
+        "en": "Flat paired bone of the shoulder. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA7485",
+      "fma": "FMA7485",
+      "bodyparts3d_concept": {
+        "id": "FMA7485",
+        "name": "sternum"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "FLAT",
+      "names": {
+        "es": {
+          "preferred": "Esternón",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Sternum",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "thorax"
+      ],
+      "description": {
+        "es": "Hueso plano impar del tórax. Forma parte del esqueleto axial.",
+        "en": "Flat unpaired bone of the thorax. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA32630",
+      "fma": "FMA32630",
+      "bodyparts3d_concept": {
+        "id": "FMA32630",
+        "name": "distal phalanx of fourth toe"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange distal del cuarto dedo del pie",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Distal phalanx of fourth toe",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso largo par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA23948",
+      "fma": "FMA23948",
+      "bodyparts3d_concept": {
+        "id": "FMA23948",
+        "name": "distal phalanx of ring finger"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange distal del dedo anular",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Distal phalanx of ring finger",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "hand"
+      ],
+      "description": {
+        "es": "Hueso largo par de la mano. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the hand. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA23947",
+      "fma": "FMA23947",
+      "bodyparts3d_concept": {
+        "id": "FMA23947",
+        "name": "distal phalanx of middle finger"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange distal del dedo medio",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Distal phalanx of middle finger",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "hand"
+      ],
+      "description": {
+        "es": "Hueso largo par de la mano. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the hand. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA23949",
+      "fma": "FMA23949",
+      "bodyparts3d_concept": {
+        "id": "FMA23949",
+        "name": "distal phalanx of little finger"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange distal del dedo meñique",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Distal phalanx of little finger",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "hand"
+      ],
+      "description": {
+        "es": "Hueso largo par de la mano. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the hand. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA23946",
+      "fma": "FMA23946",
+      "bodyparts3d_concept": {
+        "id": "FMA23946",
+        "name": "distal phalanx of index finger"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange distal del dedo índice",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Distal phalanx of index finger",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "hand"
+      ],
+      "description": {
+        "es": "Hueso largo par de la mano. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the hand. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA32627",
+      "fma": "FMA32627",
+      "bodyparts3d_concept": {
+        "id": "FMA32627",
+        "name": "distal phalanx of big toe"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange distal del primer dedo del pie",
+          "synonyms": [
+            "Falange distal del dedo gordo del pie"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Distal phalanx of big toe",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso largo par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA23945",
+      "fma": "FMA23945",
+      "bodyparts3d_concept": {
+        "id": "FMA23945",
+        "name": "distal phalanx of thumb"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange distal del pulgar",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Distal phalanx of thumb",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "hand"
+      ],
+      "description": {
+        "es": "Hueso largo par de la mano. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the hand. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA32631",
+      "fma": "FMA32631",
+      "bodyparts3d_concept": {
+        "id": "FMA32631",
+        "name": "distal phalanx of little toe"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange distal del quinto dedo del pie",
+          "synonyms": [
+            "Falange distal del dedo pequeño del pie"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Distal phalanx of little toe",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso largo par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA32628",
+      "fma": "FMA32628",
+      "bodyparts3d_concept": {
+        "id": "FMA32628",
+        "name": "distal phalanx of second toe"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange distal del segundo dedo del pie",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Distal phalanx of second toe",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso largo par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA32629",
+      "fma": "FMA32629",
+      "bodyparts3d_concept": {
+        "id": "FMA32629",
+        "name": "distal phalanx of third toe"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange distal del tercer dedo del pie",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Distal phalanx of third toe",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso largo par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA32625",
+      "fma": "FMA32625",
+      "bodyparts3d_concept": {
+        "id": "FMA32625",
+        "name": "middle phalanx of fourth toe"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange media del cuarto dedo del pie",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Middle phalanx of fourth toe",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso largo par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA23935",
+      "fma": "FMA23935",
+      "bodyparts3d_concept": {
+        "id": "FMA23935",
+        "name": "middle phalanx of ring finger"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange media del dedo anular",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Middle phalanx of ring finger",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "hand"
+      ],
+      "description": {
+        "es": "Hueso largo par de la mano. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the hand. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA23934",
+      "fma": "FMA23934",
+      "bodyparts3d_concept": {
+        "id": "FMA23934",
+        "name": "middle phalanx of middle finger"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange media del dedo medio",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Middle phalanx of middle finger",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "hand"
+      ],
+      "description": {
+        "es": "Hueso largo par de la mano. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the hand. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA23936",
+      "fma": "FMA23936",
+      "bodyparts3d_concept": {
+        "id": "FMA23936",
+        "name": "middle phalanx of little finger"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange media del dedo meñique",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Middle phalanx of little finger",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "hand"
+      ],
+      "description": {
+        "es": "Hueso largo par de la mano. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the hand. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA23933",
+      "fma": "FMA23933",
+      "bodyparts3d_concept": {
+        "id": "FMA23933",
+        "name": "middle phalanx of index finger"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange media del dedo índice",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Middle phalanx of index finger",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "hand"
+      ],
+      "description": {
+        "es": "Hueso largo par de la mano. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the hand. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA230984",
+      "fma": "FMA230984",
+      "bodyparts3d_concept": {
+        "id": "FMA230984",
+        "name": "middle phalanx of little toe"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange media del quinto dedo del pie",
+          "synonyms": [
+            "Falange media del dedo pequeño del pie"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Middle phalanx of little toe",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso largo par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA32623",
+      "fma": "FMA32623",
+      "bodyparts3d_concept": {
+        "id": "FMA32623",
+        "name": "middle phalanx of second toe"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange media del segundo dedo del pie",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Middle phalanx of second toe",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso largo par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA32624",
+      "fma": "FMA32624",
+      "bodyparts3d_concept": {
+        "id": "FMA32624",
+        "name": "middle phalanx of third toe"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange media del tercer dedo del pie",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Middle phalanx of third toe",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso largo par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA32620",
+      "fma": "FMA32620",
+      "bodyparts3d_concept": {
+        "id": "FMA32620",
+        "name": "proximal phalanx of fourth toe"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange proximal del cuarto dedo del pie",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Proximal phalanx of fourth toe",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso largo par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA23921",
+      "fma": "FMA23921",
+      "bodyparts3d_concept": {
+        "id": "FMA23921",
+        "name": "proximal phalanx of ring finger"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange proximal del dedo anular",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Proximal phalanx of ring finger",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "hand"
+      ],
+      "description": {
+        "es": "Hueso largo par de la mano. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the hand. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA23920",
+      "fma": "FMA23920",
+      "bodyparts3d_concept": {
+        "id": "FMA23920",
+        "name": "proximal phalanx of middle finger"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange proximal del dedo medio",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Proximal phalanx of middle finger",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "hand"
+      ],
+      "description": {
+        "es": "Hueso largo par de la mano. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the hand. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA23922",
+      "fma": "FMA23922",
+      "bodyparts3d_concept": {
+        "id": "FMA23922",
+        "name": "proximal phalanx of little finger"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange proximal del dedo meñique",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Proximal phalanx of little finger",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "hand"
+      ],
+      "description": {
+        "es": "Hueso largo par de la mano. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the hand. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA23919",
+      "fma": "FMA23919",
+      "bodyparts3d_concept": {
+        "id": "FMA23919",
+        "name": "proximal phalanx of index finger"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange proximal del dedo índice",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Proximal phalanx of index finger",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "hand"
+      ],
+      "description": {
+        "es": "Hueso largo par de la mano. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the hand. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA43252",
+      "fma": "FMA43252",
+      "bodyparts3d_concept": {
+        "id": "FMA43252",
+        "name": "proximal phalanx of big toe"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange proximal del primer dedo del pie",
+          "synonyms": [
+            "Falange proximal del dedo gordo del pie"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Proximal phalanx of big toe",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso largo par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA23918",
+      "fma": "FMA23918",
+      "bodyparts3d_concept": {
+        "id": "FMA23918",
+        "name": "proximal phalanx of thumb"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange proximal del pulgar",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Proximal phalanx of thumb",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "hand"
+      ],
+      "description": {
+        "es": "Hueso largo par de la mano. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the hand. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA32621",
+      "fma": "FMA32621",
+      "bodyparts3d_concept": {
+        "id": "FMA32621",
+        "name": "proximal phalanx of little toe"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange proximal del quinto dedo del pie",
+          "synonyms": [
+            "Falange proximal del dedo pequeño del pie"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Proximal phalanx of little toe",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso largo par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA32618",
+      "fma": "FMA32618",
+      "bodyparts3d_concept": {
+        "id": "FMA32618",
+        "name": "proximal phalanx of second toe"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange proximal del segundo dedo del pie",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Proximal phalanx of second toe",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso largo par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA32619",
+      "fma": "FMA32619",
+      "bodyparts3d_concept": {
+        "id": "FMA32619",
+        "name": "proximal phalanx of third toe"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Falange proximal del tercer dedo del pie",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Proximal phalanx of third toe",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso largo par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA9611",
+      "fma": "FMA9611",
+      "bodyparts3d_concept": {
+        "id": "FMA9611",
+        "name": "femur"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Fémur",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Femur",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "thigh"
+      ],
+      "description": {
+        "es": "Hueso largo par del muslo. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the thigh. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA24479",
+      "fma": "FMA24479",
+      "bodyparts3d_concept": {
+        "id": "FMA24479",
+        "name": "fibula"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Fíbula",
+          "synonyms": [
+            "Peroné"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Fibula",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "leg"
+      ],
+      "description": {
+        "es": "Hueso largo par de la pierna. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the leg. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA52747",
+      "fma": "FMA52747",
+      "bodyparts3d_concept": {
+        "id": "FMA52747",
+        "name": "zygomatic bone"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Hueso cigomático",
+          "synonyms": [
+            "Hueso malar"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Zygomatic bone",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "face"
+      ],
+      "description": {
+        "es": "Hueso irregular par de la cara. Forma parte del esqueleto axial.",
+        "en": "Irregular paired bone of the face. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA16585",
+      "fma": "FMA16585",
+      "bodyparts3d_concept": {
+        "id": "FMA16585",
+        "name": "hip bone"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "FLAT",
+      "names": {
+        "es": {
+          "preferred": "Hueso coxal",
+          "synonyms": [
+            "Hueso ilíaco"
+          ],
+          "abbreviations": [],
+          "obsolete": [
+            "Hueso innominado"
+          ]
+        },
+        "en": {
+          "preferred": "Hip bone",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "pelvis",
+        "hip"
+      ],
+      "description": {
+        "es": "Hueso plano par de la pelvis. Forma parte del esqueleto apendicular.",
+        "en": "Flat paired bone of the pelvis. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA24527",
+      "fma": "FMA24527",
+      "bodyparts3d_concept": {
+        "id": "FMA24527",
+        "name": "cuboid bone"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "SHORT",
+      "names": {
+        "es": {
+          "preferred": "Hueso cuboides",
+          "synonyms": [
+            "Cuboides"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Cuboid bone",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso corto par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Short paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA24519",
+      "fma": "FMA24519",
+      "bodyparts3d_concept": {
+        "id": "FMA24519",
+        "name": "intermediate cuneiform bone"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "SHORT",
+      "names": {
+        "es": {
+          "preferred": "Hueso cuneiforme intermedio",
+          "synonyms": [
+            "Segunda cuña"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Intermediate cuneiform bone",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso corto par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Short paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA24520",
+      "fma": "FMA24520",
+      "bodyparts3d_concept": {
+        "id": "FMA24520",
+        "name": "lateral cuneiform bone"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "SHORT",
+      "names": {
+        "es": {
+          "preferred": "Hueso cuneiforme lateral",
+          "synonyms": [
+            "Tercera cuña"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Lateral cuneiform bone",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso corto par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Short paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA24518",
+      "fma": "FMA24518",
+      "bodyparts3d_concept": {
+        "id": "FMA24518",
+        "name": "medial cuneiform bone"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "SHORT",
+      "names": {
+        "es": {
+          "preferred": "Hueso cuneiforme medial",
+          "synonyms": [
+            "Primera cuña"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Medial cuneiform bone",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso corto par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Short paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA23709",
+      "fma": "FMA23709",
+      "bodyparts3d_concept": {
+        "id": "FMA23709",
+        "name": "scaphoid"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "SHORT",
+      "names": {
+        "es": {
+          "preferred": "Hueso escafoides",
+          "synonyms": [
+            "Escafoides"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Scaphoid",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "wrist"
+      ],
+      "description": {
+        "es": "Hueso corto par de la muñeca. Forma parte del esqueleto apendicular.",
+        "en": "Short paired bone of the wrist. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA52736",
+      "fma": "FMA52736",
+      "bodyparts3d_concept": {
+        "id": "FMA52736",
+        "name": "sphenoid bone"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "PNEUMATIC",
+      "names": {
+        "es": {
+          "preferred": "Hueso esfenoides",
+          "synonyms": [
+            "Esfenoides"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Sphenoid bone",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "skull"
+      ],
+      "description": {
+        "es": "Hueso neumático impar del cráneo. Forma parte del esqueleto axial.",
+        "en": "Pneumatic unpaired bone of the skull. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA52740",
+      "fma": "FMA52740",
+      "bodyparts3d_concept": {
+        "id": "FMA52740",
+        "name": "ethmoid"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "PNEUMATIC",
+      "names": {
+        "es": {
+          "preferred": "Hueso etmoides",
+          "synonyms": [
+            "Etmoides"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Ethmoid",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "skull"
+      ],
+      "description": {
+        "es": "Hueso neumático impar del cráneo. Forma parte del esqueleto axial.",
+        "en": "Pneumatic unpaired bone of the skull. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA52734",
+      "fma": "FMA52734",
+      "bodyparts3d_concept": {
+        "id": "FMA52734",
+        "name": "frontal bone"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "PNEUMATIC",
+      "names": {
+        "es": {
+          "preferred": "Hueso frontal",
+          "synonyms": [
+            "Frontal"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Frontal bone",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "skull"
+      ],
+      "description": {
+        "es": "Hueso neumático impar del cráneo. Forma parte del esqueleto axial.",
+        "en": "Pneumatic unpaired bone of the skull. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA23730",
+      "fma": "FMA23730",
+      "bodyparts3d_concept": {
+        "id": "FMA23730",
+        "name": "hamate"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "SHORT",
+      "names": {
+        "es": {
+          "preferred": "Hueso ganchoso",
+          "synonyms": [
+            "Hueso unciforme"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Hamate",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "wrist"
+      ],
+      "description": {
+        "es": "Hueso corto par de la muñeca. Forma parte del esqueleto apendicular.",
+        "en": "Short paired bone of the wrist. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA23727",
+      "fma": "FMA23727",
+      "bodyparts3d_concept": {
+        "id": "FMA23727",
+        "name": "capitate"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "SHORT",
+      "names": {
+        "es": {
+          "preferred": "Hueso grande",
+          "synonyms": [
+            "Hueso capitado"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Capitate",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "wrist"
+      ],
+      "description": {
+        "es": "Hueso corto par de la muñeca. Forma parte del esqueleto apendicular.",
+        "en": "Short paired bone of the wrist. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA52749",
+      "fma": "FMA52749",
+      "bodyparts3d_concept": {
+        "id": "FMA52749",
+        "name": "hyoid bone"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Hueso hioides",
+          "synonyms": [
+            "Hioides"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Hyoid bone",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "neck"
+      ],
+      "description": {
+        "es": "Hueso irregular impar del cuello. Forma parte del esqueleto axial.",
+        "en": "Irregular unpaired bone of the neck. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA52741",
+      "fma": "FMA52741",
+      "bodyparts3d_concept": {
+        "id": "FMA52741",
+        "name": "lacrimal bone"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "FLAT",
+      "names": {
+        "es": {
+          "preferred": "Hueso lagrimal",
+          "synonyms": [
+            "Unguis"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Lacrimal bone",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "face"
+      ],
+      "description": {
+        "es": "Hueso plano par de la cara. Forma parte del esqueleto axial.",
+        "en": "Flat paired bone of the face. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA52745",
+      "fma": "FMA52745",
+      "bodyparts3d_concept": {
+        "id": "FMA52745",
+        "name": "nasal bone"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "FLAT",
+      "names": {
+        "es": {
+          "preferred": "Hueso nasal",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Nasal bone",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "face"
+      ],
+      "description": {
+        "es": "Hueso plano par de la cara. Forma parte del esqueleto axial.",
+        "en": "Flat paired bone of the face. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA24499",
+      "fma": "FMA24499",
+      "bodyparts3d_concept": {
+        "id": "FMA24499",
+        "name": "navicular bone of foot"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "SHORT",
+      "names": {
+        "es": {
+          "preferred": "Hueso navicular",
+          "synonyms": [
+            "Escafoides del pie"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Navicular bone of foot",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso corto par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Short paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA52735",
+      "fma": "FMA52735",
+      "bodyparts3d_concept": {
+        "id": "FMA52735",
+        "name": "occipital bone"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "FLAT",
+      "names": {
+        "es": {
+          "preferred": "Hueso occipital",
+          "synonyms": [
+            "Occipital"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Occipital bone",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "skull"
+      ],
+      "description": {
+        "es": "Hueso plano impar del cráneo. Forma parte del esqueleto axial.",
+        "en": "Flat unpaired bone of the skull. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA52746",
+      "fma": "FMA52746",
+      "bodyparts3d_concept": {
+        "id": "FMA52746",
+        "name": "palatine bone"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Hueso palatino",
+          "synonyms": [
+            "Palatino"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Palatine bone",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "face"
+      ],
+      "description": {
+        "es": "Hueso irregular par de la cara. Forma parte del esqueleto axial.",
+        "en": "Irregular paired bone of the face. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA9613",
+      "fma": "FMA9613",
+      "bodyparts3d_concept": {
+        "id": "FMA9613",
+        "name": "parietal bone"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "FLAT",
+      "names": {
+        "es": {
+          "preferred": "Hueso parietal",
+          "synonyms": [
+            "Parietal"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Parietal bone",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "skull"
+      ],
+      "description": {
+        "es": "Hueso plano par del cráneo. Forma parte del esqueleto axial.",
+        "en": "Flat paired bone of the skull. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA23715",
+      "fma": "FMA23715",
+      "bodyparts3d_concept": {
+        "id": "FMA23715",
+        "name": "triquetral"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "SHORT",
+      "names": {
+        "es": {
+          "preferred": "Hueso piramidal",
+          "synonyms": [
+            "Piramidal"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Triquetral",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "wrist"
+      ],
+      "description": {
+        "es": "Hueso corto par de la muñeca. Forma parte del esqueleto apendicular.",
+        "en": "Short paired bone of the wrist. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA23718",
+      "fma": "FMA23718",
+      "bodyparts3d_concept": {
+        "id": "FMA23718",
+        "name": "pisiform"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "SESAMOID",
+      "names": {
+        "es": {
+          "preferred": "Hueso pisiforme",
+          "synonyms": [
+            "Pisiforme"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Pisiform",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "wrist"
+      ],
+      "description": {
+        "es": "Hueso sesamoideo par de la muñeca. Forma parte del esqueleto apendicular.",
+        "en": "Sesamoid paired bone of the wrist. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA23712",
+      "fma": "FMA23712",
+      "bodyparts3d_concept": {
+        "id": "FMA23712",
+        "name": "lunate"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "SHORT",
+      "names": {
+        "es": {
+          "preferred": "Hueso semilunar",
+          "synonyms": [
+            "Semilunar"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Lunate",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "wrist"
+      ],
+      "description": {
+        "es": "Hueso corto par de la muñeca. Forma parte del esqueleto apendicular.",
+        "en": "Short paired bone of the wrist. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA45096",
+      "fma": "FMA45096",
+      "bodyparts3d_concept": {
+        "id": "FMA45096",
+        "name": "sesamoid bone of foot"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "SESAMOID",
+      "names": {
+        "es": {
+          "preferred": "Hueso sesamoideo del pie",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Sesamoid bone of foot",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso sesamoideo par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Sesamoid paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA52737",
+      "fma": "FMA52737",
+      "bodyparts3d_concept": {
+        "id": "FMA52737",
+        "name": "temporal bone"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "PNEUMATIC",
+      "names": {
+        "es": {
+          "preferred": "Hueso temporal",
+          "synonyms": [
+            "Temporal"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Temporal bone",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "skull"
+      ],
+      "description": {
+        "es": "Hueso neumático par del cráneo. Forma parte del esqueleto axial.",
+        "en": "Pneumatic paired bone of the skull. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA23721",
+      "fma": "FMA23721",
+      "bodyparts3d_concept": {
+        "id": "FMA23721",
+        "name": "trapezium"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "SHORT",
+      "names": {
+        "es": {
+          "preferred": "Hueso trapecio",
+          "synonyms": [
+            "Trapecio"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Trapezium",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "wrist"
+      ],
+      "description": {
+        "es": "Hueso corto par de la muñeca. Forma parte del esqueleto apendicular.",
+        "en": "Short paired bone of the wrist. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA23724",
+      "fma": "FMA23724",
+      "bodyparts3d_concept": {
+        "id": "FMA23724",
+        "name": "trapezoid"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "SHORT",
+      "names": {
+        "es": {
+          "preferred": "Hueso trapezoide",
+          "synonyms": [
+            "Trapezoide"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Trapezoid",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "wrist"
+      ],
+      "description": {
+        "es": "Hueso corto par de la muñeca. Forma parte del esqueleto apendicular.",
+        "en": "Short paired bone of the wrist. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA13303",
+      "fma": "FMA13303",
+      "bodyparts3d_concept": {
+        "id": "FMA13303",
+        "name": "humerus"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Húmero",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Humerus",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "arm"
+      ],
+      "description": {
+        "es": "Hueso largo par del brazo. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the arm. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA52748",
+      "fma": "FMA52748",
+      "bodyparts3d_concept": {
+        "id": "FMA52748",
+        "name": "mandible"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Mandíbula",
+          "synonyms": [
+            "Maxilar inferior"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Mandible",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "face"
+      ],
+      "description": {
+        "es": "Hueso irregular impar de la cara. Forma parte del esqueleto axial.",
+        "en": "Irregular unpaired bone of the face. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA9711",
+      "fma": "FMA9711",
+      "bodyparts3d_concept": {
+        "id": "FMA9711",
+        "name": "maxilla"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "PNEUMATIC",
+      "names": {
+        "es": {
+          "preferred": "Maxilar",
+          "synonyms": [
+            "Maxilar superior"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Maxilla",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "face"
+      ],
+      "description": {
+        "es": "Hueso neumático par de la cara. Forma parte del esqueleto axial.",
+        "en": "Pneumatic paired bone of the face. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA8337",
+      "fma": "FMA8337",
+      "bodyparts3d_concept": {
+        "id": "FMA8337",
+        "name": "ninth rib"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "FLAT",
+      "names": {
+        "es": {
+          "preferred": "Novena costilla",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Ninth rib",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "thorax"
+      ],
+      "description": {
+        "es": "Hueso plano par del tórax. Forma parte del esqueleto axial.",
+        "en": "Flat paired bone of the thorax. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA10014",
+      "fma": "FMA10014",
+      "bodyparts3d_concept": {
+        "id": "FMA10014",
+        "name": "ninth thoracic vertebra"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Novena vértebra torácica",
+          "synonyms": [
+            "Novena vértebra dorsal"
+          ],
+          "abbreviations": [
+            "T9"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Ninth thoracic vertebra",
+          "synonyms": [],
+          "abbreviations": [
+            "T9"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "thorax"
+      ],
+      "description": {
+        "es": "Vértebra torácica (T9): hueso irregular impar de la columna vertebral. Forma parte del esqueleto axial.",
+        "en": "Thoracic vertebra (T9): irregular unpaired bone of the vertebral column. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA8120",
+      "fma": "FMA8120",
+      "bodyparts3d_concept": {
+        "id": "FMA8120",
+        "name": "eighth rib"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "FLAT",
+      "names": {
+        "es": {
+          "preferred": "Octava costilla",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Eighth rib",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "thorax"
+      ],
+      "description": {
+        "es": "Hueso plano par del tórax. Forma parte del esqueleto axial.",
+        "en": "Flat paired bone of the thorax. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA9991",
+      "fma": "FMA9991",
+      "bodyparts3d_concept": {
+        "id": "FMA9991",
+        "name": "eighth thoracic vertebra"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Octava vértebra torácica",
+          "synonyms": [
+            "Octava vértebra dorsal"
+          ],
+          "abbreviations": [
+            "T8"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Eighth thoracic vertebra",
+          "synonyms": [],
+          "abbreviations": [
+            "T8"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "thorax"
+      ],
+      "description": {
+        "es": "Vértebra torácica (T8): hueso irregular impar de la columna vertebral. Forma parte del esqueleto axial.",
+        "en": "Thoracic vertebra (T8): irregular unpaired bone of the vertebral column. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA24485",
+      "fma": "FMA24485",
+      "bodyparts3d_concept": {
+        "id": "FMA24485",
+        "name": "patella"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "SESAMOID",
+      "names": {
+        "es": {
+          "preferred": "Patela",
+          "synonyms": [
+            "Rótula"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Patella",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "knee"
+      ],
+      "description": {
+        "es": "Hueso sesamoideo par de la rodilla. Forma parte del esqueleto apendicular.",
+        "en": "Sesamoid paired bone of the knee. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA7603",
+      "fma": "FMA7603",
+      "bodyparts3d_concept": {
+        "id": "FMA7603",
+        "name": "first costal cartilage"
+      },
+      "type": "CARTILAGE",
+      "layer": "BONES",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Primer cartílago costal",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "First costal cartilage",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "thorax"
+      ],
+      "description": {
+        "es": "Cartílago costal par del tórax que prolonga por delante la primera costilla. Forma parte del esqueleto axial.",
+        "en": "Paired costal cartilage of the thorax that continues the first rib anteriorly. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA23899",
+      "fma": "FMA23899",
+      "bodyparts3d_concept": {
+        "id": "FMA23899",
+        "name": "first metacarpal bone"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Primer hueso metacarpiano",
+          "synonyms": [
+            "Primer metacarpiano"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "First metacarpal bone",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "hand"
+      ],
+      "description": {
+        "es": "Hueso largo par de la mano. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the hand. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA24502",
+      "fma": "FMA24502",
+      "bodyparts3d_concept": {
+        "id": "FMA24502",
+        "name": "first metatarsal bone"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Primer hueso metatarsiano",
+          "synonyms": [
+            "Primer metatarsiano"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "First metatarsal bone",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso largo par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA7597",
+      "fma": "FMA7597",
+      "bodyparts3d_concept": {
+        "id": "FMA7597",
+        "name": "first rib"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "FLAT",
+      "names": {
+        "es": {
+          "preferred": "Primera costilla",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "First rib",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "thorax"
+      ],
+      "description": {
+        "es": "Hueso plano par del tórax. Forma parte del esqueleto axial.",
+        "en": "Flat paired bone of the thorax. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA13072",
+      "fma": "FMA13072",
+      "bodyparts3d_concept": {
+        "id": "FMA13072",
+        "name": "first lumbar vertebra"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Primera vértebra lumbar",
+          "synonyms": [],
+          "abbreviations": [
+            "L1"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "First lumbar vertebra",
+          "synonyms": [],
+          "abbreviations": [
+            "L1"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column"
+      ],
+      "description": {
+        "es": "Vértebra lumbar (L1): hueso irregular impar de la columna vertebral. Forma parte del esqueleto axial.",
+        "en": "Lumbar vertebra (L1): irregular unpaired bone of the vertebral column. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA9165",
+      "fma": "FMA9165",
+      "bodyparts3d_concept": {
+        "id": "FMA9165",
+        "name": "first thoracic vertebra"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Primera vértebra torácica",
+          "synonyms": [
+            "Primera vértebra dorsal"
+          ],
+          "abbreviations": [
+            "T1"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "First thoracic vertebra",
+          "synonyms": [],
+          "abbreviations": [
+            "T1"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "thorax"
+      ],
+      "description": {
+        "es": "Vértebra torácica (T1): hueso irregular impar de la columna vertebral. Forma parte del esqueleto axial.",
+        "en": "Thoracic vertebra (T1): irregular unpaired bone of the vertebral column. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA7776",
+      "fma": "FMA7776",
+      "bodyparts3d_concept": {
+        "id": "FMA7776",
+        "name": "fifth rib"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "FLAT",
+      "names": {
+        "es": {
+          "preferred": "Quinta costilla",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Fifth rib",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "thorax"
+      ],
+      "description": {
+        "es": "Hueso plano par del tórax. Forma parte del esqueleto axial.",
+        "en": "Flat paired bone of the thorax. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA12523",
+      "fma": "FMA12523",
+      "bodyparts3d_concept": {
+        "id": "FMA12523",
+        "name": "fifth cervical vertebra"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Quinta vértebra cervical",
+          "synonyms": [],
+          "abbreviations": [
+            "C5"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Fifth cervical vertebra",
+          "synonyms": [],
+          "abbreviations": [
+            "C5"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "neck"
+      ],
+      "description": {
+        "es": "Vértebra cervical (C5): hueso irregular impar de la columna vertebral. Forma parte del esqueleto axial.",
+        "en": "Cervical vertebra (C5): irregular unpaired bone of the vertebral column. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA13076",
+      "fma": "FMA13076",
+      "bodyparts3d_concept": {
+        "id": "FMA13076",
+        "name": "fifth lumbar vertebra"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Quinta vértebra lumbar",
+          "synonyms": [],
+          "abbreviations": [
+            "L5"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Fifth lumbar vertebra",
+          "synonyms": [],
+          "abbreviations": [
+            "L5"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column"
+      ],
+      "description": {
+        "es": "Vértebra lumbar (L5): hueso irregular impar de la columna vertebral. Forma parte del esqueleto axial.",
+        "en": "Lumbar vertebra (L5): irregular unpaired bone of the vertebral column. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA9922",
+      "fma": "FMA9922",
+      "bodyparts3d_concept": {
+        "id": "FMA9922",
+        "name": "fifth thoracic vertebra"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Quinta vértebra torácica",
+          "synonyms": [
+            "Quinta vértebra dorsal"
+          ],
+          "abbreviations": [
+            "T5"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Fifth thoracic vertebra",
+          "synonyms": [],
+          "abbreviations": [
+            "T5"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "thorax"
+      ],
+      "description": {
+        "es": "Vértebra torácica (T5): hueso irregular impar de la columna vertebral. Forma parte del esqueleto axial.",
+        "en": "Thoracic vertebra (T5): irregular unpaired bone of the vertebral column. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA7795",
+      "fma": "FMA7795",
+      "bodyparts3d_concept": {
+        "id": "FMA7795",
+        "name": "fifth costal cartilage"
+      },
+      "type": "CARTILAGE",
+      "layer": "BONES",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Quinto cartílago costal",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Fifth costal cartilage",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "thorax"
+      ],
+      "description": {
+        "es": "Cartílago costal par del tórax que prolonga por delante la quinta costilla. Forma parte del esqueleto axial.",
+        "en": "Paired costal cartilage of the thorax that continues the fifth rib anteriorly. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA23903",
+      "fma": "FMA23903",
+      "bodyparts3d_concept": {
+        "id": "FMA23903",
+        "name": "fifth metacarpal bone"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Quinto hueso metacarpiano",
+          "synonyms": [
+            "Quinto metacarpiano"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Fifth metacarpal bone",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "hand"
+      ],
+      "description": {
+        "es": "Hueso largo par de la mano. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the hand. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA24506",
+      "fma": "FMA24506",
+      "bodyparts3d_concept": {
+        "id": "FMA24506",
+        "name": "fifth metatarsal bone"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Quinto hueso metatarsiano",
+          "synonyms": [
+            "Quinto metatarsiano"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Fifth metatarsal bone",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso largo par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA23463",
+      "fma": "FMA23463",
+      "bodyparts3d_concept": {
+        "id": "FMA23463",
+        "name": "radius"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Radio",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Radius",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "forearm"
+      ],
+      "description": {
+        "es": "Hueso largo par del antebrazo. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the forearm. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA16202",
+      "fma": "FMA16202",
+      "bodyparts3d_concept": {
+        "id": "FMA16202",
+        "name": "sacrum"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Sacro",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Sacrum",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "pelvis"
+      ],
+      "description": {
+        "es": "Hueso irregular impar de la columna vertebral. Forma parte del esqueleto axial.",
+        "en": "Irregular unpaired bone of the vertebral column. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA7620",
+      "fma": "FMA7620",
+      "bodyparts3d_concept": {
+        "id": "FMA7620",
+        "name": "second rib"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "FLAT",
+      "names": {
+        "es": {
+          "preferred": "Segunda costilla",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Second rib",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "thorax"
+      ],
+      "description": {
+        "es": "Hueso plano par del tórax. Forma parte del esqueleto axial.",
+        "en": "Flat paired bone of the thorax. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA13073",
+      "fma": "FMA13073",
+      "bodyparts3d_concept": {
+        "id": "FMA13073",
+        "name": "second lumbar vertebra"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Segunda vértebra lumbar",
+          "synonyms": [],
+          "abbreviations": [
+            "L2"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Second lumbar vertebra",
+          "synonyms": [],
+          "abbreviations": [
+            "L2"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column"
+      ],
+      "description": {
+        "es": "Vértebra lumbar (L2): hueso irregular impar de la columna vertebral. Forma parte del esqueleto axial.",
+        "en": "Lumbar vertebra (L2): irregular unpaired bone of the vertebral column. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA9187",
+      "fma": "FMA9187",
+      "bodyparts3d_concept": {
+        "id": "FMA9187",
+        "name": "second thoracic vertebra"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Segunda vértebra torácica",
+          "synonyms": [
+            "Segunda vértebra dorsal"
+          ],
+          "abbreviations": [
+            "T2"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Second thoracic vertebra",
+          "synonyms": [],
+          "abbreviations": [
+            "T2"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "thorax"
+      ],
+      "description": {
+        "es": "Vértebra torácica (T2): hueso irregular impar de la columna vertebral. Forma parte del esqueleto axial.",
+        "en": "Thoracic vertebra (T2): irregular unpaired bone of the vertebral column. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA7703",
+      "fma": "FMA7703",
+      "bodyparts3d_concept": {
+        "id": "FMA7703",
+        "name": "second costal cartilage"
+      },
+      "type": "CARTILAGE",
+      "layer": "BONES",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Segundo cartílago costal",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Second costal cartilage",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "thorax"
+      ],
+      "description": {
+        "es": "Cartílago costal par del tórax que prolonga por delante la segunda costilla. Forma parte del esqueleto axial.",
+        "en": "Paired costal cartilage of the thorax that continues the second rib anteriorly. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA23900",
+      "fma": "FMA23900",
+      "bodyparts3d_concept": {
+        "id": "FMA23900",
+        "name": "second metacarpal bone"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Segundo hueso metacarpiano",
+          "synonyms": [
+            "Segundo metacarpiano"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Second metacarpal bone",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "hand"
+      ],
+      "description": {
+        "es": "Hueso largo par de la mano. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the hand. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA24503",
+      "fma": "FMA24503",
+      "bodyparts3d_concept": {
+        "id": "FMA24503",
+        "name": "second metatarsal bone"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Segundo hueso metatarsiano",
+          "synonyms": [
+            "Segundo metatarsiano"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Second metatarsal bone",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso largo par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA8147",
+      "fma": "FMA8147",
+      "bodyparts3d_concept": {
+        "id": "FMA8147",
+        "name": "sixth rib"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "FLAT",
+      "names": {
+        "es": {
+          "preferred": "Sexta costilla",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Sixth rib",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "thorax"
+      ],
+      "description": {
+        "es": "Hueso plano par del tórax. Forma parte del esqueleto axial.",
+        "en": "Flat paired bone of the thorax. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA12524",
+      "fma": "FMA12524",
+      "bodyparts3d_concept": {
+        "id": "FMA12524",
+        "name": "sixth cervical vertebra"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Sexta vértebra cervical",
+          "synonyms": [],
+          "abbreviations": [
+            "C6"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Sixth cervical vertebra",
+          "synonyms": [],
+          "abbreviations": [
+            "C6"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "neck"
+      ],
+      "description": {
+        "es": "Vértebra cervical (C6): hueso irregular impar de la columna vertebral. Forma parte del esqueleto axial.",
+        "en": "Cervical vertebra (C6): irregular unpaired bone of the vertebral column. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA9945",
+      "fma": "FMA9945",
+      "bodyparts3d_concept": {
+        "id": "FMA9945",
+        "name": "sixth thoracic vertebra"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Sexta vértebra torácica",
+          "synonyms": [
+            "Sexta vértebra dorsal"
+          ],
+          "abbreviations": [
+            "T6"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Sixth thoracic vertebra",
+          "synonyms": [],
+          "abbreviations": [
+            "T6"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "thorax"
+      ],
+      "description": {
+        "es": "Vértebra torácica (T6): hueso irregular impar de la columna vertebral. Forma parte del esqueleto axial.",
+        "en": "Thoracic vertebra (T6): irregular unpaired bone of the vertebral column. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA7822",
+      "fma": "FMA7822",
+      "bodyparts3d_concept": {
+        "id": "FMA7822",
+        "name": "sixth costal cartilage"
+      },
+      "type": "CARTILAGE",
+      "layer": "BONES",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Sexto cartílago costal",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Sixth costal cartilage",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "thorax"
+      ],
+      "description": {
+        "es": "Cartílago costal par del tórax que prolonga por delante la sexta costilla. Forma parte del esqueleto axial.",
+        "en": "Paired costal cartilage of the thorax that continues the sixth rib anteriorly. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA7830",
+      "fma": "FMA7830",
+      "bodyparts3d_concept": {
+        "id": "FMA7830",
+        "name": "seventh rib"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "FLAT",
+      "names": {
+        "es": {
+          "preferred": "Séptima costilla",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Seventh rib",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "thorax"
+      ],
+      "description": {
+        "es": "Hueso plano par del tórax. Forma parte del esqueleto axial.",
+        "en": "Flat paired bone of the thorax. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA12525",
+      "fma": "FMA12525",
+      "bodyparts3d_concept": {
+        "id": "FMA12525",
+        "name": "seventh cervical vertebra"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Séptima vértebra cervical",
+          "synonyms": [
+            "Vértebra prominente"
+          ],
+          "abbreviations": [
+            "C7"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Seventh cervical vertebra",
+          "synonyms": [
+            "Vertebra prominens"
+          ],
+          "abbreviations": [
+            "C7"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "neck"
+      ],
+      "description": {
+        "es": "Vértebra cervical (C7): hueso irregular impar de la columna vertebral. Forma parte del esqueleto axial.",
+        "en": "Cervical vertebra (C7): irregular unpaired bone of the vertebral column. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA9968",
+      "fma": "FMA9968",
+      "bodyparts3d_concept": {
+        "id": "FMA9968",
+        "name": "seventh thoracic vertebra"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Séptima vértebra torácica",
+          "synonyms": [
+            "Séptima vértebra dorsal"
+          ],
+          "abbreviations": [
+            "T7"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Seventh thoracic vertebra",
+          "synonyms": [],
+          "abbreviations": [
+            "T7"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "thorax"
+      ],
+      "description": {
+        "es": "Vértebra torácica (T7): hueso irregular impar de la columna vertebral. Forma parte del esqueleto axial.",
+        "en": "Thoracic vertebra (T7): irregular unpaired bone of the vertebral column. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA7849",
+      "fma": "FMA7849",
+      "bodyparts3d_concept": {
+        "id": "FMA7849",
+        "name": "seventh costal cartilage"
+      },
+      "type": "CARTILAGE",
+      "layer": "BONES",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Séptimo cartílago costal",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Seventh costal cartilage",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "thorax"
+      ],
+      "description": {
+        "es": "Cartílago costal par del tórax que prolonga por delante la séptima costilla. Forma parte del esqueleto axial.",
+        "en": "Paired costal cartilage of the thorax that continues the seventh rib anteriorly. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA9708",
+      "fma": "FMA9708",
+      "bodyparts3d_concept": {
+        "id": "FMA9708",
+        "name": "talus"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "SHORT",
+      "names": {
+        "es": {
+          "preferred": "Talus",
+          "synonyms": [
+            "Astrágalo"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Talus",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso corto par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Short paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA7741",
+      "fma": "FMA7741",
+      "bodyparts3d_concept": {
+        "id": "FMA7741",
+        "name": "third costal cartilage"
+      },
+      "type": "CARTILAGE",
+      "layer": "BONES",
+      "bone_shape": null,
+      "names": {
+        "es": {
+          "preferred": "Tercer cartílago costal",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Third costal cartilage",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "thorax"
+      ],
+      "description": {
+        "es": "Cartílago costal par del tórax que prolonga por delante la tercera costilla. Forma parte del esqueleto axial.",
+        "en": "Paired costal cartilage of the thorax that continues the third rib anteriorly. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA23901",
+      "fma": "FMA23901",
+      "bodyparts3d_concept": {
+        "id": "FMA23901",
+        "name": "third metacarpal bone"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Tercer hueso metacarpiano",
+          "synonyms": [
+            "Tercer metacarpiano"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Third metacarpal bone",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "hand"
+      ],
+      "description": {
+        "es": "Hueso largo par de la mano. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the hand. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA24504",
+      "fma": "FMA24504",
+      "bodyparts3d_concept": {
+        "id": "FMA24504",
+        "name": "third metatarsal bone"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Tercer hueso metatarsiano",
+          "synonyms": [
+            "Tercer metatarsiano"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Third metatarsal bone",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "foot"
+      ],
+      "description": {
+        "es": "Hueso largo par del pie. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the foot. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA7638",
+      "fma": "FMA7638",
+      "bodyparts3d_concept": {
+        "id": "FMA7638",
+        "name": "third rib"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "FLAT",
+      "names": {
+        "es": {
+          "preferred": "Tercera costilla",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Third rib",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "thorax"
+      ],
+      "description": {
+        "es": "Hueso plano par del tórax. Forma parte del esqueleto axial.",
+        "en": "Flat paired bone of the thorax. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA12521",
+      "fma": "FMA12521",
+      "bodyparts3d_concept": {
+        "id": "FMA12521",
+        "name": "third cervical vertebra"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Tercera vértebra cervical",
+          "synonyms": [],
+          "abbreviations": [
+            "C3"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Third cervical vertebra",
+          "synonyms": [],
+          "abbreviations": [
+            "C3"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "neck"
+      ],
+      "description": {
+        "es": "Vértebra cervical (C3): hueso irregular impar de la columna vertebral. Forma parte del esqueleto axial.",
+        "en": "Cervical vertebra (C3): irregular unpaired bone of the vertebral column. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA13074",
+      "fma": "FMA13074",
+      "bodyparts3d_concept": {
+        "id": "FMA13074",
+        "name": "third lumbar vertebra"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Tercera vértebra lumbar",
+          "synonyms": [],
+          "abbreviations": [
+            "L3"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Third lumbar vertebra",
+          "synonyms": [],
+          "abbreviations": [
+            "L3"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column"
+      ],
+      "description": {
+        "es": "Vértebra lumbar (L3): hueso irregular impar de la columna vertebral. Forma parte del esqueleto axial.",
+        "en": "Lumbar vertebra (L3): irregular unpaired bone of the vertebral column. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA9209",
+      "fma": "FMA9209",
+      "bodyparts3d_concept": {
+        "id": "FMA9209",
+        "name": "third thoracic vertebra"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Tercera vértebra torácica",
+          "synonyms": [
+            "Tercera vértebra dorsal"
+          ],
+          "abbreviations": [
+            "T3"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Third thoracic vertebra",
+          "synonyms": [],
+          "abbreviations": [
+            "T3"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "thorax"
+      ],
+      "description": {
+        "es": "Vértebra torácica (T3): hueso irregular impar de la columna vertebral. Forma parte del esqueleto axial.",
+        "en": "Thoracic vertebra (T3): irregular unpaired bone of the vertebral column. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA24476",
+      "fma": "FMA24476",
+      "bodyparts3d_concept": {
+        "id": "FMA24476",
+        "name": "tibia"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Tibia",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Tibia",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "leg"
+      ],
+      "description": {
+        "es": "Hueso largo par de la pierna. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the leg. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA23466",
+      "fma": "FMA23466",
+      "bodyparts3d_concept": {
+        "id": "FMA23466",
+        "name": "ulna"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "LONG",
+      "names": {
+        "es": {
+          "preferred": "Ulna",
+          "synonyms": [
+            "Cúbito"
+          ],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Ulna",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "forearm"
+      ],
+      "description": {
+        "es": "Hueso largo par del antebrazo. Forma parte del esqueleto apendicular.",
+        "en": "Long paired bone of the forearm. Part of the appendicular skeleton."
+      }
+    },
+    {
+      "key": "FMA8499",
+      "fma": "FMA8499",
+      "bodyparts3d_concept": {
+        "id": "FMA8499",
+        "name": "eleventh rib"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "FLAT",
+      "names": {
+        "es": {
+          "preferred": "Undécima costilla",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Eleventh rib",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "thorax"
+      ],
+      "description": {
+        "es": "Hueso plano par del tórax. Forma parte del esqueleto axial.",
+        "en": "Flat paired bone of the thorax. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA10059",
+      "fma": "FMA10059",
+      "bodyparts3d_concept": {
+        "id": "FMA10059",
+        "name": "eleventh thoracic vertebra"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "IRREGULAR",
+      "names": {
+        "es": {
+          "preferred": "Undécima vértebra torácica",
+          "synonyms": [
+            "Undécima vértebra dorsal"
+          ],
+          "abbreviations": [
+            "T11"
+          ],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Eleventh thoracic vertebra",
+          "synonyms": [],
+          "abbreviations": [
+            "T11"
+          ],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "vertebral-column",
+        "thorax"
+      ],
+      "description": {
+        "es": "Vértebra torácica (T11): hueso irregular impar de la columna vertebral. Forma parte del esqueleto axial.",
+        "en": "Thoracic vertebra (T11): irregular unpaired bone of the vertebral column. Part of the axial skeleton."
+      }
+    },
+    {
+      "key": "FMA9710",
+      "fma": "FMA9710",
+      "bodyparts3d_concept": {
+        "id": "FMA9710",
+        "name": "vomer"
+      },
+      "type": "BONE",
+      "layer": "BONES",
+      "bone_shape": "FLAT",
+      "names": {
+        "es": {
+          "preferred": "Vómer",
+          "synonyms": [],
+          "abbreviations": [],
+          "obsolete": []
+        },
+        "en": {
+          "preferred": "Vomer",
+          "synonyms": [],
+          "abbreviations": [],
+          "from_source": true
+        }
+      },
+      "systems": [
+        "skeletal"
+      ],
+      "regions": [
+        "face"
+      ],
+      "description": {
+        "es": "Hueso plano impar de la cara. Forma parte del esqueleto axial.",
+        "en": "Flat unpaired bone of the face. Part of the axial skeleton."
+      }
+    }
+  ]
+}

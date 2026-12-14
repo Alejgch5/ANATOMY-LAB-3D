@@ -60,7 +60,7 @@ def _image(asset: Any) -> dict[str, Any] | None:
             for file in asset.files.all()
         ],
         "attribution": {
-            "license": provenance.license_name,
+            "license": provenance.license_label,
             "license_url": provenance.license_url,
             "attribution": provenance.attribution_text,
         },

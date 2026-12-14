@@ -137,7 +137,7 @@ Pantallas principales de la sección 15 del documento maestro:
 | Ficha anatómica y relaciones anatómicas (pantallas 8 y 10)                      | Hechas (Fase 4): `/atlas/structures/:id`, con datos ficticios                                                       |
 | Disección y biblioteca (pantallas 9 y 11)                                       | Hechas (Fase 5): disección guiada en `/learning/dissections/:slug` y en el visor; biblioteca en `/library`          |
 | Lecciones y recorridos (módulo 09, aula virtual)                                | Hechos (Fase 5): `/learning`, `/learning/:tipo/:slug` y la guía en el visor                                         |
-| Neuroanatomía                                                                   | **Propuesta** sin aprobar                                                                                           |
+| Neuroanatomía                                                                   | Aprobada desde la Fase 3; en desarrollo progresivo tras el esqueleto (hecho en la Fase 6) y los músculos            |
 | Radiología, anatomía clínica, evaluaciones, Spotter, resultados                 | Fase 6 (radiología: **propuesta**)                                                                                  |
 | Seguimiento (pantalla 19)                                                       | Hecho (Fase 5): `/app/progress`                                                                                     |
 | Perfil (pantalla 18)                                                            | Por decidir: hoy los datos de la cuenta están en el panel y en la configuración                                     |

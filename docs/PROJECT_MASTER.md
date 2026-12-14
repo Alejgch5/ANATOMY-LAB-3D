@@ -99,20 +99,20 @@ procedencia aprobada.
 
 ## Módulos funcionales
 
-| #   | Módulo                          | Fase prevista                                                                            |
-| --- | ------------------------------- | ---------------------------------------------------------------------------------------- |
-| 01  | Atlas anatómico                 | 2-4                                                                                      |
-| 02  | Disección virtual               | 3 (visor) y 5 (disección guiada, hecha)                                                  |
-| 03  | Relaciones anatómicas           | 2-4                                                                                      |
-| 04  | Biblioteca anatómica            | 5 (hecho: glosario, imágenes y bibliografía)                                             |
-| 05  | Neuroanatomía                   | Sin fase en el documento maestro; **propuesta** sin aprobar (no se incluyó en la Fase 5) |
-| 06  | Anatomía radiológica            | Sin fase; **propuesta**: 6                                                               |
-| 07  | Anatomía clínica                | 6                                                                                        |
-| 08  | Evaluaciones (incluido Spotter) | 6                                                                                        |
-| 09  | Aula virtual                    | 8 (las lecciones, hechas en la 5; los cursos, en la 8)                                   |
-| 10  | Seguimiento                     | 5 (básico, hecho) y 6 (estadísticas y dominio)                                           |
-| 11  | Tutor anatómico                 | Sin fase; **propuesta**: tras la 6, con proveedor de IA por decidir                      |
-| 12  | Contenido offline               | 7 (móvil); web, **propuesta**: 7                                                         |
+| #   | Módulo                          | Fase prevista                                                                                  |
+| --- | ------------------------------- | ---------------------------------------------------------------------------------------------- |
+| 01  | Atlas anatómico                 | 2-4                                                                                            |
+| 02  | Disección virtual               | 3 (visor) y 5 (disección guiada, hecha)                                                        |
+| 03  | Relaciones anatómicas           | 2-4                                                                                            |
+| 04  | Biblioteca anatómica            | 5 (hecho: glosario, imágenes y bibliografía)                                                   |
+| 05  | Neuroanatomía                   | **Aprobada desde la Fase 3** (aclaración del 13-12-2026); progresiva tras esqueleto y músculos |
+| 06  | Anatomía radiológica            | Sin fase; **propuesta**: 6                                                                     |
+| 07  | Anatomía clínica                | 6                                                                                              |
+| 08  | Evaluaciones (incluido Spotter) | 6                                                                                              |
+| 09  | Aula virtual                    | 8 (las lecciones, hechas en la 5; los cursos, en la 8)                                         |
+| 10  | Seguimiento                     | 5 (básico, hecho) y 6 (estadísticas y dominio)                                                 |
+| 11  | Tutor anatómico                 | Sin fase; **propuesta**: tras la 6, con proveedor de IA por decidir                            |
+| 12  | Contenido offline               | 7 (móvil); web, **propuesta**: 7                                                               |
 
 Las propuestas están razonadas en [ROADMAP](ROADMAP.md) y requieren aprobación.
 
@@ -139,7 +139,6 @@ Ver [ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md) y [LICENSING](LICENSING.md).
 | Revisión legal de la licencia CC BY-SA de los modelos y verificación de la licencia vigente de BodyParts3D ([ADR 0026](decisions/0026-fuentes-de-activos-3d-y-preparacion-con-blender.md)) | Incorporar el primer modelo real                                             |
 | Equipos concretos de cada perfil de referencia y de Android de gama media ([ADR 0027](decisions/0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md))                                | Medir y calibrar los perfiles gráficos                                       |
 | Proveedor de correo de producción y configuración del dominio (SPF, DKIM, DMARC) ([ADR 0028](decisions/0028-correos-de-la-cuenta-verificacion-y-restablecimiento.md))                      | Abrir el registro a usuarios reales                                          |
-| Fase del módulo 05 Neuroanatomía (propuesta sin aprobar)                                                                                                                                   | Planificar la fase en que se incluya                                         |
 | Cuándo exigir el correo verificado (hoy no bloquea nada)                                                                                                                                   | Funciones que lo necesiten (p. ej., cursos, Fase 8)                          |
 | Licencia de la terminología en español                                                                                                                                                     | Cargar terminología (Fase 2)                                                 |
 | Jurisdicción de privacidad y política de datos de estudiantes                                                                                                                              | Datos reales de usuarios (Fase 8)                                            |

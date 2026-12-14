@@ -90,3 +90,10 @@ El registro de procedencia (PRV-0001 y PRV-0002) recoge este resultado; ambas fu
   5. pasar la revisión académica del mapeo de nodos (ADR 0025).
 - Con la obligación de compartir igual, la ficha registra dónde se publican las adaptaciones
   (paso 6 de la ficha de incorporación).
+
+## Actualización del 13-12-2026
+
+BodyParts3D quedó verificada de primera mano (Release 4.0, CC BY 4.0, atribución y sumas
+SHA-256) y el responsable autorizó su uso con atribución. El esqueleto es el primer activo real:
+ver [ADR 0033](0033-esqueleto-real-de-bodyparts3d.md). Z-Anatomy y los modelos propios con
+Blender también están autorizados, respetando sus licencias.

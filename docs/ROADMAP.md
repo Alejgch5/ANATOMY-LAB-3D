@@ -173,15 +173,22 @@ legal de las licencias SA ([LICENSING](LICENSING.md#compartir-igual-sa-y-modelo-
 Seguridad, pruebas, rendimiento, despliegue, monitorización, copias de seguridad y
 documentación final ([DEPLOYMENT](DEPLOYMENT.md)).
 
+## Neuroanatomía (módulo 05)
+
+**Aprobada desde la Fase 3** (aclaración del responsable del 13-12-2026): no es una
+funcionalidad pendiente de autorización. Se desarrolla de forma progresiva después del
+esqueleto y de los músculos, que tienen prioridad: encéfalo, médula espinal, nervios
+craneales, sistema nervioso periférico, vías, irrigación y relaciones, y correlaciones
+clínicas. Usa el modelo anatómico, el visor y el aprendizaje ya existentes.
+
 ## Módulos sin fase en el documento maestro (propuesta)
 
-| Módulo                     | Fase propuesta | Motivo                                                                                                                                                                         |
-| -------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 05 Neuroanatomía           | Por decidir    | Usa el modelo anatómico (Fase 2) y el visor (Fase 3) y comparte las fichas y los recorridos del aprendizaje. Se propuso para la Fase 5, pero no se ha aprobado y no se incluyó |
-| 06 Anatomía radiológica    | 6              | Necesita imágenes con licencia y anonimizadas, y su correspondencia con estructuras 3D; encaja con los casos clínicos                                                          |
-| 11 Tutor anatómico         | Tras la 6      | Solo puede responder con contenido verificado y citado, que antes no existe; proveedor de IA por decidir                                                                       |
-| 12 Contenido offline (web) | 7              | Comparte con el móvil la gestión de descargas, versiones y espacio                                                                                                             |
-| Notificaciones             | 8              | Las necesitan sobre todo cursos y grupos                                                                                                                                       |
+| Módulo                     | Fase propuesta | Motivo                                                                                                                |
+| -------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------- |
+| 06 Anatomía radiológica    | 6              | Necesita imágenes con licencia y anonimizadas, y su correspondencia con estructuras 3D; encaja con los casos clínicos |
+| 11 Tutor anatómico         | Tras la 6      | Solo puede responder con contenido verificado y citado, que antes no existe; proveedor de IA por decidir              |
+| 12 Contenido offline (web) | 7              | Comparte con el móvil la gestión de descargas, versiones y espacio                                                    |
+| Notificaciones             | 8              | Las necesitan sobre todo cursos y grupos                                                                              |
 
 ## Criterios de aceptación del producto
 

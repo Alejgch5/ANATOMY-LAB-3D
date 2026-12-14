@@ -77,3 +77,9 @@ probar los enlaces reales de principio a fin sin depender de un servicio externo
   el resto de la interfaz.
 - El límite de las peticiones de cuenta es de 30 por minuto en desarrollo para poder repetir
   las E2E ([SECURITY](../SECURITY.md)).
+
+## Actualización del 13-12-2026
+
+Proveedor de producción: Resend, con un adaptador desacoplado; la verificación del correo se
+exige al abrir el registro a usuarios reales. Ver
+[ADR 0034](0034-correo-con-resend-y-verificacion-obligatoria.md).

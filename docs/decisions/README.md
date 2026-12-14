@@ -32,12 +32,16 @@ anterior.
 | [0023](0023-atlas-rutas-buscador-y-enlace-con-el-visor.md)                | Atlas web: rutas, buscador global y enlace profundo con el visor 3D               | Aceptada                                         |
 | [0024](0024-distribucion-del-visor-ficha-barra-inferior-y-arbol.md)       | Distribución del visor: ficha en columna, barra inferior y árbol anatómico        | Aceptada                                         |
 | [0025](0025-proceso-de-revision-academica.md)                             | Proceso de revisión académica del contenido anatómico                             | Aceptada (revisor por identificar)               |
-| [0026](0026-fuentes-de-activos-3d-y-preparacion-con-blender.md)           | Fuentes iniciales de activos 3D, preparación con Blender y ficha obligatoria      | Aceptada (fuentes en evaluación)                 |
+| [0026](0026-fuentes-de-activos-3d-y-preparacion-con-blender.md)           | Fuentes iniciales de activos 3D, preparación con Blender y ficha obligatoria      | Aceptada (BodyParts3D verificada, ADR 0033)      |
 | [0027](0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md)         | Perfiles de hardware de referencia y objetivos iniciales de rendimiento           | Aceptada (sujeto a mediciones)                   |
-| [0028](0028-correos-de-la-cuenta-verificacion-y-restablecimiento.md)      | Correos de la cuenta: verificación del correo y restablecimiento de la contraseña | Aceptada (proveedor de correo pendiente)         |
+| [0028](0028-correos-de-la-cuenta-verificacion-y-restablecimiento.md)      | Correos de la cuenta: verificación del correo y restablecimiento de la contraseña | Aceptada (proveedor: Resend, ADR 0034)           |
 | [0029](0029-contenido-de-aprendizaje-y-su-publicacion.md)                 | Contenido de aprendizaje (lecciones, recorridos y disecciones) y su publicación   | Aceptada                                         |
 | [0030](0030-escenas-de-los-pasos-y-guia-en-el-visor.md)                   | Escenas de los pasos y guía en el visor 3D                                        | Aceptada                                         |
 | [0031](0031-progreso-del-estudiante-y-privacidad.md)                      | Progreso del estudiante, estructuras estudiadas, recomendaciones y privacidad     | Aceptada                                         |
+| [0032](0032-revision-academica-progresiva.md)                             | Revisión académica progresiva con rol propio de revisor                           | Aceptada                                         |
+| [0033](0033-esqueleto-real-de-bodyparts3d.md)                             | Esqueleto real de BodyParts3D: modelo, importación y límites                      | Aceptada (articulaciones pendientes de fuente)   |
+| [0034](0034-correo-con-resend-y-verificacion-obligatoria.md)              | Correo con Resend y verificación del correo al abrir el registro                  | Aceptada                                         |
+| [0035](0035-e2e-en-tres-navegadores-en-la-ci.md)                          | E2E en Chromium, Firefox y WebKit en la CI                                        | Aceptada                                         |
 
 ## Plantilla
 

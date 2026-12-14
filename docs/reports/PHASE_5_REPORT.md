@@ -264,8 +264,9 @@ fragmento del visor 1,20 MB (329 kB con gzip), que solo se descarga al abrirlo.
     Chromium obliga a generar las referencias en el mismo entorno que la CI;
   - las E2E en Firefox y WebKit no se pudieron preparar, porque la red del entorno de
     desarrollo bloquea la descarga de esos navegadores.
-- **Módulo 05 Neuroanatomía:** propuesto para esta fase pero sin aprobar, así que **no se
-  incluyó**.
+- **Módulo 05 Neuroanatomía:** no se incluyó en esta fase. _Corrección del 13-12-2026: el
+  responsable aclaró que la neuroanatomía está **aprobada desde la Fase 3** y no es una
+  funcionalidad pendiente de autorización; se desarrolla de forma progresiva desde la Fase 6._
 - **Rol de revisor académico:** la propuesta del ADR 0025 de imponerlo en el sistema sigue
   pendiente de autorización y **no se implementó**.
 - **Proveedor de correo:** no se elige. Producción usa SMTP configurable por variables de
@@ -287,7 +288,7 @@ fragmento del visor 1,20 MB (329 kB con gzip), que solo se descarga al abrirlo.
 1. **Proveedor de correo** de producción y configuración del dominio (SPF, DKIM y DMARC), antes
    de abrir el registro a usuarios reales.
 2. **Rol de revisor académico** impuesto por el sistema (propuesta del ADR 0025).
-3. **Fase del módulo 05 Neuroanatomía.**
+3. ~~Fase del módulo 05 Neuroanatomía.~~ Resuelto el 13-12-2026: aprobada desde la Fase 3.
 4. **Licencia vigente de BodyParts3D:** sigue por verificar en la fuente oficial, que no es
    accesible desde el entorno de desarrollo.
 5. **Navegadores de las E2E:** permitir en el entorno la descarga de Firefox y WebKit de

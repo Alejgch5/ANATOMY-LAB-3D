@@ -8,6 +8,7 @@ import { defineConfig, devices, type Project } from '@playwright/test';
  *  - E2E_BASE_URL: URL de la aplicación web (por defecto http://localhost:5173).
  *  - E2E_CHROMIUM_EXECUTABLE: Chromium ya instalado que se usa en lugar del que
  *    descarga `playwright install` (entornos sin acceso a la descarga).
+ *  - E2E_HEADED: abre Firefox con ventana (en la CI, sobre Xvfb) para tener WebGL sin GPU.
  *  - E2E_BROWSERS: navegadores separados por comas (chromium, firefox, webkit). Por defecto,
  *    solo Chromium: en local se prueba con Chromium y la CI de GitHub Actions ejecuta los
  *    tres (decisión del responsable del 13-12-2026).
@@ -36,7 +37,9 @@ const PROJECTS: Record<string, Project> = {
     name: 'firefox',
     use: {
       ...devices['Desktop Firefox'],
-      // WebGL sin GPU (renderizado por software) en lugar de desactivarlo.
+      // Sin interfaz, Firefox no encuentra un controlador GL en una máquina sin GPU: la CI lo
+      // ejecuta con ventana sobre Xvfb (E2E_HEADED=1) y WebGL por software (Mesa).
+      headless: !process.env.E2E_HEADED,
       launchOptions: { firefoxUserPrefs: { 'webgl.force-enabled': true } },
     },
   },

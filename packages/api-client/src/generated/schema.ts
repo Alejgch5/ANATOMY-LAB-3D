@@ -818,6 +818,24 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * @description Revisión académica de la versión publicada (ADR 0032). ``PENDING``: publicada sin
+         *     revisar todavía; ``CHANGES_REQUESTED``: devuelta para corrección; ``NOT_APPLICABLE``:
+         *     datos ficticios.
+         */
+        AcademicReviewState: {
+            status: components["schemas"]["AcademicReviewStateStatusEnum"];
+            /** Format: date-time */
+            reviewed_at: string | null;
+        };
+        /**
+         * @description * `NOT_APPLICABLE` - No aplicable (datos ficticios)
+         *     * `PENDING` - Pendiente de revisión académica
+         *     * `CHANGES_REQUESTED` - Devuelto para corrección
+         *     * `APPROVED` - Aprobado por un revisor académico
+         * @enum {string}
+         */
+        AcademicReviewStateStatusEnum: "NOT_APPLICABLE" | "PENDING" | "CHANGES_REQUESTED" | "APPROVED";
         AccountMessage: {
             /** @description Mensaje para mostrar al usuario. */
             detail: string;
@@ -1224,6 +1242,7 @@ export interface components {
             readonly structures: components["schemas"]["StructureRef"][];
             step_count: number;
             is_fictitious: boolean;
+            readonly academic_review: components["schemas"]["AcademicReviewState"];
             /** Format: date-time */
             published_at: string;
             /** @description Lecciones. */
@@ -1246,6 +1265,7 @@ export interface components {
             readonly structures: components["schemas"]["StructureRef"][];
             step_count: number;
             is_fictitious: boolean;
+            readonly academic_review: components["schemas"]["AcademicReviewState"];
             /** Format: date-time */
             published_at: string;
         };
@@ -1652,11 +1672,12 @@ export interface components {
          * @description * `STUDENT` - Estudiante
          *     * `TEACHER` - Docente
          *     * `ANATOMY_EDITOR` - Editor anatómico
+         *     * `ACADEMIC_REVIEWER` - Revisor académico
          *     * `INSTITUTION_ADMIN` - Administrador institucional
          *     * `SYSTEM_ADMIN` - Administrador del sistema
          * @enum {string}
          */
-        RoleCodeEnum: "STUDENT" | "TEACHER" | "ANATOMY_EDITOR" | "INSTITUTION_ADMIN" | "SYSTEM_ADMIN";
+        RoleCodeEnum: "STUDENT" | "TEACHER" | "ANATOMY_EDITOR" | "ACADEMIC_REVIEWER" | "INSTITUTION_ADMIN" | "SYSTEM_ADMIN";
         /** @description Escena del visor (ADR 0030). Las claves ausentes no cambian nada. */
         Scene: {
             view?: components["schemas"]["CameraViewEnum"];
@@ -1724,6 +1745,7 @@ export interface components {
             external_ids: components["schemas"]["ExternalId"][];
             citations: components["schemas"]["Citation"][];
             is_fictitious: boolean;
+            academic_review: components["schemas"]["AcademicReviewState"];
             /** Format: date-time */
             published_at: string;
         };
@@ -1792,6 +1814,7 @@ export interface components {
             citations: components["schemas"]["Citation"][];
             version: number;
             is_fictitious: boolean;
+            academic_review: components["schemas"]["AcademicReviewState"];
         };
         StructureSummary: {
             /** Format: uuid */
@@ -2293,7 +2316,7 @@ export interface operations {
                  *     * `la` - Latín
                  */
                 language?: "en" | "es" | "la";
-                /** @description Initial letter (a-z) or # for the rest. */
+                /** @description Letra inicial (a-z) o # para el resto. */
                 letter?: string;
                 /** @description Qué campo usar para ordenar los resultados. */
                 ordering?: string;

@@ -31,6 +31,7 @@ export type RelationshipType = Schemas['RelationshipType'];
 export type StructureSummary = Schemas['StructureSummary'];
 export type StructureCard = Schemas['StructureCard'];
 export type StructureRelation = Schemas['StructureRelation'];
+export type AcademicReviewState = Schemas['AcademicReviewState'];
 export type AnatomicalVariant = Schemas['Variant'];
 export type AnatomicalAsset = Schemas['Asset'];
 export type StructureAsset = Schemas['StructureAsset'];

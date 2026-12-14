@@ -181,6 +181,7 @@ export function makeLearningItem(
     structures: [REFS.muscle],
     step_count: STEPS[kind]().length,
     is_fictitious: true,
+    academic_review: { status: 'NOT_APPLICABLE', reviewed_at: null },
     published_at: '2026-12-01T10:00:00Z',
     ...overrides,
   };

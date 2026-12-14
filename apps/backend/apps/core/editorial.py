@@ -6,7 +6,10 @@ publicada) viven en su módulo; aquí solo está lo común. Ver
 docs/decisions/0012-flujo-editorial-y-publicacion-por-instantaneas.md.
 """
 
+from typing import Any
+
 from django.conf import settings
+from django.contrib.postgres.fields import ArrayField
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
@@ -19,6 +22,19 @@ class EditorialStatus(models.TextChoices):
     VERIFIED = "VERIFIED", _("Verified")
     PUBLISHED = "PUBLISHED", _("Published")
     DEPRECATED = "DEPRECATED", _("Deprecated")
+
+
+class AcademicStatus(models.TextChoices):
+    """Estado de la revisión académica de la versión publicada (ADR 0032).
+
+    Independiente del flujo editorial: el contenido real se publica con la revisión pendiente
+    y lo muestra así; el revisor académico lo aprueba o lo devuelve para corrección.
+    """
+
+    NOT_APPLICABLE = "NOT_APPLICABLE", _("Not applicable (fictitious data)")
+    PENDING = "PENDING", _("Pending academic review")
+    CHANGES_REQUESTED = "CHANGES_REQUESTED", _("Returned for correction")
+    APPROVED = "APPROVED", _("Approved by an academic reviewer")
 
 
 class EditorialAction(models.TextChoices):
@@ -130,3 +146,38 @@ class EditorialModel(TimeStampedModel):
     def can_be_deleted(self) -> bool:
         """Solo se borra lo que nunca se publicó; lo publicado se retira."""
         return self.editorial_status == EditorialStatus.DRAFT and self.version == 0
+
+
+class PublishedReviewState(models.Model):
+    """Revisión académica de la versión publicada, en los modelos de lectura (ADR 0032).
+
+    La publicación la pone en «pendiente» (o «no aplicable» si los datos son ficticios); solo
+    ``apps.review`` la cambia al registrar una decisión sobre esa misma versión.
+    """
+
+    academic_status = models.CharField(
+        _("academic review"),
+        max_length=20,
+        choices=AcademicStatus.choices,
+        default=AcademicStatus.PENDING,
+        db_index=True,
+    )
+    academic_reviewed_at = models.DateTimeField(_("academic review date"), null=True, blank=True)
+    # Quién envió y verificó esta versión: no pueden hacer su revisión académica.
+    prepared_by = ArrayField(
+        models.UUIDField(), default=list, blank=True, verbose_name=_("prepared by")
+    )
+
+    class Meta:
+        abstract = True
+
+
+def initial_review_state(unit: Any) -> dict[str, Any]:
+    """Estado de revisión de una versión recién publicada: cada versión se revisa de nuevo."""
+    return {
+        "academic_status": (
+            AcademicStatus.NOT_APPLICABLE if unit.is_fictitious else AcademicStatus.PENDING
+        ),
+        "academic_reviewed_at": None,
+        "prepared_by": [pk for pk in (unit.submitted_by_id, unit.verified_by_id) if pk],
+    }

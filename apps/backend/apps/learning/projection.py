@@ -4,6 +4,7 @@ from datetime import datetime
 from typing import Any
 
 from apps.anatomy.services.text import normalize_search
+from apps.core.editorial import initial_review_state
 from apps.references.usage import project_citations, snapshot_source_ids, unproject_citations
 
 from .models import LearningItem, PublishedLearningItem
@@ -48,6 +49,7 @@ def project_item(item: LearningItem, snapshot: dict[str, Any], published_at: dat
             "data": snapshot,
             "is_fictitious": item.is_fictitious,
             "published_at": published_at,
+            **initial_review_state(item),
         },
     )
     project_citations(item.kind, item.pk, snapshot_source_ids(snapshot))

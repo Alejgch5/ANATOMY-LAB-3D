@@ -182,6 +182,7 @@ class StructureDetailView(generics.RetrieveAPIView):
             **published.card,
             "parents": _neighbours(parents, "parent"),
             "children": _neighbours(children, "child"),
+            "academic_review": s.academic_review(published),
             "published_at": published.published_at,
         }
 
@@ -215,6 +216,7 @@ def _relation_view(relationship: PublishedRelationship, structure_id: UUID, kind
         "citations": data["citations"],
         "version": relationship.version,
         "is_fictitious": relationship.is_fictitious,
+        "academic_review": s.academic_review(relationship),
         "_order": (kind.display_order, related.published.name_es),
     }
 

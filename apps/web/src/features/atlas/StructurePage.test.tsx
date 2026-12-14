@@ -190,6 +190,37 @@ describe('ficha anatómica completa', () => {
     ).toBeInTheDocument();
   });
 
+  it('contenido real: avisa de la revisión académica pendiente y de las relaciones sin revisar', async () => {
+    const pending = { status: 'PENDING', reviewed_at: null } as const;
+    structureApi({
+      [`GET ${BASE}/${ATLAS_IDS.nerve}/` as RouteKey]: () =>
+        json({ ...nerveCard, is_fictitious: false, academic_review: pending }),
+      [`GET ${BASE}/${ATLAS_IDS.nerve}/relations/` as RouteKey]: () =>
+        json(
+          page([
+            { ...nerveRelations[0]!, is_fictitious: false, academic_review: pending },
+            {
+              ...nerveRelations[1]!,
+              is_fictitious: false,
+              academic_review: { status: 'APPROVED', reviewed_at: '2026-12-13T10:00:00Z' },
+            },
+            nerveRelations[2]!,
+          ]),
+        ),
+    });
+    renderApp(`/atlas/structures/${ATLAS_IDS.nerve}`);
+
+    expect(
+      await screen.findByText(
+        'Pendiente de revisión académica: un revisor académico todavía no ha validado esta versión.',
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Contenido FICTICIO de prueba/)).toBeNull();
+    expect(
+      await screen.findByText('Relaciones de esta ficha pendientes de revisión académica: 1 de 2.'),
+    ).toBeInTheDocument();
+  });
+
   it('una estructura no publicada se explica', async () => {
     structureApi({
       [`GET ${BASE}/${ATLAS_IDS.plexus}/` as RouteKey]: () =>

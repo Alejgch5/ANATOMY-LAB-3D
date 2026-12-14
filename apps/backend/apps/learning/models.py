@@ -20,7 +20,7 @@ from django.utils.translation import gettext_lazy as _
 from apps.anatomy.models import AnatomicalRegion, AnatomicalStructure
 from apps.assets.choices import AssetType
 from apps.assets.models import AnatomicalAsset
-from apps.core.editorial import EditorialModel
+from apps.core.editorial import EditorialModel, PublishedReviewState
 from apps.core.models import TimeStampedModel
 
 from .choices import LearningKind, LearningLevel
@@ -307,7 +307,7 @@ class LearningCitation(TimeStampedModel):
         return f"{self.item} · {self.source}"
 
 
-class PublishedLearningItem(models.Model):
+class PublishedLearningItem(PublishedReviewState):
     """Modelo de lectura: la última versión publicada de cada actividad (solo la publicación
     lo escribe; la API pública solo lee de aquí)."""
 

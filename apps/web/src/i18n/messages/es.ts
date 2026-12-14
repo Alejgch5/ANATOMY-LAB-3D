@@ -171,6 +171,7 @@ export const es = {
     STUDENT: 'Estudiante',
     TEACHER: 'Docente',
     ANATOMY_EDITOR: 'Editor anatómico',
+    ACADEMIC_REVIEWER: 'Revisor académico',
     INSTITUTION_ADMIN: 'Administrador institucional',
     SYSTEM_ADMIN: 'Administrador del sistema',
   },

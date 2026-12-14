@@ -10,6 +10,7 @@ import { useLocale, useT } from '../../i18n';
 import { describeError } from '../../utils/errors';
 import { Bibliography } from '../atlas/card/Bibliography';
 import { Breadcrumbs } from '../atlas/components/Breadcrumbs';
+import { AcademicReviewNotice } from '../atlas/components/AcademicReviewNotice';
 import { FictitiousBadge } from '../atlas/components/FictitiousBadge';
 import { atlasPaths } from '../atlas/paths';
 import { localName } from '../atlas/text';
@@ -123,6 +124,7 @@ export function ActivityPage() {
         </div>
         <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
         <p className="text-fg-muted">{localName(data.summary, locale)}</p>
+        <AcademicReviewNotice review={data.academic_review} />
         {data.region ? (
           <p className="text-sm">
             {t('learning.activity.region')}:{' '}

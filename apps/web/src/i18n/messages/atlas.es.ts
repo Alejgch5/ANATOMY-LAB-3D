@@ -2,6 +2,19 @@
 export const atlasEs = {
   nav: 'Atlas',
   fictitious: 'Contenido FICTICIO de prueba: no es anatomía validada.',
+  academicReview: {
+    PENDING:
+      'Pendiente de revisión académica: un revisor académico todavía no ha validado esta versión.',
+    CHANGES_REQUESTED:
+      'Devuelto para corrección en la revisión académica del {date}: el equipo editorial lo está corrigiendo.',
+    APPROVED: 'Aprobado en la revisión académica del {date}.',
+    short: {
+      PENDING: 'Pendiente de revisión',
+      CHANGES_REQUESTED: 'En corrección',
+      APPROVED: 'Revisado',
+    },
+    relations: 'Relaciones de esta ficha pendientes de revisión académica: {count} de {total}.',
+  },
   home: {
     title: 'Atlas anatómico',
     description:

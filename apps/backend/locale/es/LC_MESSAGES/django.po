@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anatomy-lab-backend 0.2.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 03:33+0000\n"
+"POT-Creation-Date: 2026-12-14 03:55+0000\n"
 "PO-Revision-Date: 2026-12-08 00:00+0000\n"
 "Last-Translator: ANATOMY LAB 3D\n"
 "Language-Team: Español\n"
@@ -29,6 +29,20 @@ msgstr "Fechas importantes"
 msgid "Accounts"
 msgstr "Cuentas"
 
+#, python-format
+msgid "%(count)d day"
+msgid_plural "%(count)d days"
+msgstr[0] "%(count)d día"
+msgstr[1] "%(count)d días"
+msgstr[2] "%(count)d días"
+
+#, python-format
+msgid "%(count)d hour"
+msgid_plural "%(count)d hours"
+msgstr[0] "%(count)d hora"
+msgstr[1] "%(count)d horas"
+msgstr[2] "%(count)d horas"
+
 msgid "code"
 msgstr "código"
 
@@ -43,6 +57,16 @@ msgstr "roles"
 
 msgid "email address"
 msgstr "correo electrónico"
+
+msgid "email verified at"
+msgstr "correo verificado el"
+
+msgid ""
+"When the user confirmed the address with the link sent by email. Changing "
+"the address removes the verification."
+msgstr ""
+"Cuándo confirmó el usuario la dirección con el enlace enviado por correo. "
+"Cambiar la dirección anula la verificación."
 
 msgid "user"
 msgstr "usuario"
@@ -74,6 +98,9 @@ msgstr "Docente"
 msgid "Anatomy editor"
 msgstr "Editor anatómico"
 
+msgid "Academic reviewer"
+msgstr "Revisor académico"
+
 msgid "Institution administrator"
 msgstr "Administrador institucional"
 
@@ -83,6 +110,53 @@ msgstr "Administrador del sistema"
 msgid "Invalid email or password."
 msgstr "Correo electrónico o contraseña incorrectos."
 
+#, python-format
+msgid "Reset your password for %(app_name)s"
+msgstr "Restablece tu contraseña de %(app_name)s"
+
+#, python-format
+msgid "Hello %(first_name)s,"
+msgstr "Hola, %(first_name)s:"
+
+msgid ""
+"Someone asked to reset the password of your account. If it was you, open "
+"this link to choose a new one:"
+msgstr ""
+"Alguien ha pedido restablecer la contraseña de tu cuenta. Si has sido tú, "
+"abre este enlace para elegir una nueva:"
+
+msgid "Choose a new password"
+msgstr "Elegir una contraseña nueva"
+
+msgid "If the button does not work, copy this address into your browser:"
+msgstr "Si el botón no funciona, copia esta dirección en el navegador:"
+
+#, python-format
+msgid ""
+"The link is valid for %(valid_for)s and works only once. If you did not ask "
+"for it, ignore this message: your password does not change."
+msgstr ""
+"El enlace es válido durante %(valid_for)s y solo funciona una vez. Si no lo "
+"has pedido, ignora este mensaje: tu contraseña no cambia."
+
+#, python-format
+msgid "Confirm your email address for %(app_name)s"
+msgstr "Confirma tu correo en %(app_name)s"
+
+msgid "Confirm your email address by opening this link:"
+msgstr "Confirma tu dirección de correo abriendo este enlace:"
+
+msgid "Confirm my email address"
+msgstr "Confirmar mi correo"
+
+#, python-format
+msgid ""
+"The link is valid for %(valid_for)s. If you did not create an account, "
+"ignore this message."
+msgstr ""
+"El enlace es válido durante %(valid_for)s. Si no has creado una cuenta, "
+"ignora este mensaje."
+
 msgid "The account is not available."
 msgstr "La cuenta no está disponible."
 
@@ -91,6 +165,22 @@ msgstr "Ya existe una cuenta con este correo electrónico."
 
 msgid "There is no active session."
 msgstr "No hay una sesión activa."
+
+msgid "The link is invalid or has expired."
+msgstr "El enlace no es válido o ha caducado."
+
+msgid "Your email address is already verified."
+msgstr "Tu dirección de correo ya está verificada."
+
+msgid "We have sent you a new confirmation link."
+msgstr "Te hemos enviado un nuevo enlace de confirmación."
+
+msgid ""
+"If an account exists for this address, we have sent you a link to reset your "
+"password."
+msgstr ""
+"Si existe una cuenta con esta dirección, te hemos enviado un enlace para "
+"restablecer la contraseña."
 
 msgid "Editorial workflow"
 msgstr "Flujo editorial"
@@ -160,6 +250,12 @@ msgstr "Código de la región (incluye sus subregiones)."
 
 msgid "Direct children of this structure."
 msgstr "Hijos directos de esta estructura."
+
+msgid "Initial letter (a-z) or # for the rest."
+msgstr "Letra inicial (a-z) o # para el resto."
+
+msgid "Text in the term (accents and case are ignored)."
+msgstr "Texto en el término (no distingue tildes ni mayúsculas)."
 
 msgid "Describe the problem you found."
 msgstr "Describe el problema que has encontrado."
@@ -508,6 +604,15 @@ msgstr "Rechazado"
 
 msgid "Structure"
 msgstr "Estructura"
+
+msgid "Lesson"
+msgstr "Lección"
+
+msgid "Guided tour"
+msgstr "Recorrido guiado"
+
+msgid "Guided dissection"
+msgstr "Disección guiada"
 
 msgid "Published"
 msgstr "Publicado"
@@ -1183,8 +1288,8 @@ msgid ""
 "Whether the license lets us distribute the material or its adaptations to "
 "users (the web and the apps send the files to every device)."
 msgstr ""
-"Si la licencia permite entregar el material o sus adaptaciones a los usuarios "
-"(la web y las aplicaciones envían los archivos a cada dispositivo)."
+"Si la licencia permite entregar el material o sus adaptaciones a los "
+"usuarios (la web y las aplicaciones envían los archivos a cada dispositivo)."
 
 msgid "material version"
 msgstr "versión del material"
@@ -1249,6 +1354,25 @@ msgstr "Registra la versión o la fecha de obtención del material."
 msgid "title"
 msgstr "título"
 
+msgid "alternative text (Spanish)"
+msgstr "texto alternativo (español)"
+
+msgid ""
+"Describes the image for people who cannot see it. Required to approve an "
+"image."
+msgstr ""
+"Describe la imagen para quien no puede verla. Obligatorio para aprobar una "
+"imagen."
+
+msgid "alternative text (English)"
+msgstr "texto alternativo (inglés)"
+
+msgid "caption (Spanish)"
+msgstr "pie de imagen (español)"
+
+msgid "caption (English)"
+msgstr "pie de imagen (inglés)"
+
 msgid "proposed by"
 msgstr "propuesto por"
 
@@ -1269,6 +1393,9 @@ msgstr "La licencia del material debe permitir su redistribución."
 
 msgid "Add at least one file."
 msgstr "Añade al menos un archivo."
+
+msgid "Write the alternative text of the image (Spanish)."
+msgstr "Escribe el texto alternativo de la imagen (español)."
 
 msgid "asset"
 msgstr "activo"
@@ -1377,6 +1504,18 @@ msgstr "Borrador"
 msgid "Under review"
 msgstr "En revisión"
 
+msgid "Not applicable (fictitious data)"
+msgstr "No aplicable (datos ficticios)"
+
+msgid "Pending academic review"
+msgstr "Pendiente de revisión académica"
+
+msgid "Returned for correction"
+msgstr "Devuelto para corrección"
+
+msgid "Approved by an academic reviewer"
+msgstr "Aprobado por un revisor académico"
+
 msgid "Submit for review"
 msgstr "Enviar a revisión"
 
@@ -1435,6 +1574,15 @@ msgstr "publicado el"
 msgid "deprecation reason"
 msgstr "motivo de la retirada"
 
+msgid "academic review"
+msgstr "revisión académica"
+
+msgid "academic review date"
+msgstr "fecha de la revisión académica"
+
+msgid "prepared by"
+msgstr "preparado por"
+
 msgid "The submitted data is not valid."
 msgstr "Los datos enviados no son válidos."
 
@@ -1464,6 +1612,9 @@ msgstr "Rol retirado"
 
 msgid "Security event"
 msgstr "Evento de seguridad"
+
+msgid "Academic review"
+msgstr "Revisión académica"
 
 msgid "target type"
 msgstr "tipo de objeto"
@@ -1508,6 +1659,371 @@ msgstr "No se encontró el recurso solicitado."
 msgid "An unexpected error occurred."
 msgstr "Se produjo un error inesperado."
 
+msgid "Dissection order"
+msgstr "Orden de disección"
+
+msgid ""
+"The order of the steps is anatomical content: the academic reviewer "
+"validates it before publication (ADR 0025)."
+msgstr ""
+"El orden de los pasos es contenido anatómico: lo valida el revisor académico "
+"antes de publicarlo (ADR 0025)."
+
+msgid "Activities that use this structure (key structure or in any step)."
+msgstr ""
+"Actividades que usan esta estructura (como estructura clave o en algún paso)."
+
+msgid "Text in the title, summary or key structures."
+msgstr "Texto en el título, el resumen o las estructuras clave."
+
+msgid "Learning"
+msgstr "Aprendizaje"
+
+msgid "Introductory"
+msgstr "Introductorio"
+
+msgid "Intermediate"
+msgstr "Intermedio"
+
+msgid "Advanced"
+msgstr "Avanzado"
+
+msgid "Anterior"
+msgstr "Anterior"
+
+msgid "Posterior"
+msgstr "Posterior"
+
+msgid "Left lateral"
+msgstr "Lateral izquierda"
+
+msgid "Right lateral"
+msgstr "Lateral derecha"
+
+msgid "Superior"
+msgstr "Superior"
+
+msgid "Inferior"
+msgstr "Inferior"
+
+msgid "3D scene"
+msgstr "Escena 3D"
+
+msgid ""
+"What the viewer shows in this step (optional). Keys: view, focus, select, "
+"hide, isolate {ids, mode}, dissection_level and labels. Structures by "
+"identifier."
+msgstr ""
+"Lo que muestra el visor en este paso (opcional). Claves: view, focus, "
+"select, hide, isolate {ids, mode}, dissection_level y labels. Estructuras "
+"por su identificador."
+
+msgid "kind"
+msgstr "tipo"
+
+msgid "slug"
+msgstr "identificador en la dirección"
+
+msgid "Address of the activity in the web."
+msgstr "Dirección de la actividad en la web."
+
+msgid "summary (Spanish)"
+msgstr "resumen (español)"
+
+msgid "summary (English)"
+msgstr "resumen (inglés)"
+
+msgid "level"
+msgstr "nivel"
+
+msgid "estimated minutes"
+msgstr "minutos estimados"
+
+msgid "Model on which the 3D scenes of the activity are shown."
+msgstr "Modelo en el que se muestran las escenas 3D de la actividad."
+
+msgid "key structures"
+msgstr "estructuras clave"
+
+msgid "learning activity"
+msgstr "actividad de aprendizaje"
+
+msgid "learning activities"
+msgstr "actividades de aprendizaje"
+
+msgid "objectives (Spanish)"
+msgstr "objetivos (español)"
+
+msgid "One learning objective per line."
+msgstr "Un objetivo de aprendizaje por línea."
+
+msgid "objectives (English)"
+msgstr "objetivos (inglés)"
+
+msgid "lesson"
+msgstr "lección"
+
+msgid "lessons"
+msgstr "lecciones"
+
+msgid "order"
+msgstr "orden"
+
+msgid "heading (Spanish)"
+msgstr "encabezado (español)"
+
+msgid "heading (English)"
+msgstr "encabezado (inglés)"
+
+msgid "text (Spanish)"
+msgstr "texto (español)"
+
+msgid "Plain text; a blank line separates paragraphs."
+msgstr "Texto sin formato; una línea en blanco separa los párrafos."
+
+msgid "text (English)"
+msgstr "texto (inglés)"
+
+msgid "image"
+msgstr "imagen"
+
+msgid "lesson section"
+msgstr "sección de lección"
+
+msgid "lesson sections"
+msgstr "secciones de lección"
+
+msgid "guided tour"
+msgstr "recorrido guiado"
+
+msgid "guided tours"
+msgstr "recorridos guiados"
+
+msgid "tour"
+msgstr "recorrido"
+
+msgid "Empty = the name of the structure."
+msgstr "Vacío = el nombre de la estructura."
+
+msgid "tour stop"
+msgstr "parada del recorrido"
+
+msgid "tour stops"
+msgstr "paradas del recorrido"
+
+msgid "guided dissection"
+msgstr "disección guiada"
+
+msgid "guided dissections"
+msgstr "disecciones guiadas"
+
+msgid "instructions (Spanish)"
+msgstr "instrucciones (español)"
+
+msgid "instructions (English)"
+msgstr "instrucciones (inglés)"
+
+msgid "structures removed in this step"
+msgstr "estructuras que se retiran en este paso"
+
+msgid "They stay hidden in the following steps."
+msgstr "Siguen ocultas en los pasos siguientes."
+
+msgid "structures to identify"
+msgstr "estructuras que hay que identificar"
+
+msgid "dissection step"
+msgstr "paso de disección"
+
+msgid "dissection steps"
+msgstr "pasos de disección"
+
+msgid "key structure"
+msgstr "estructura clave"
+
+msgid "Pages, chapter or section."
+msgstr "Páginas, capítulo o apartado."
+
+#, python-format
+msgid "“%(key)s” must be a list of structure identifiers."
+msgstr "«%(key)s» debe ser una lista de identificadores de estructura."
+
+#, python-format
+msgid "“%(key)s” admits at most %(max)d structures."
+msgstr "«%(key)s» admite como máximo %(max)d estructuras."
+
+msgid "The scene must be a JSON object."
+msgstr "La escena debe ser un objeto JSON."
+
+#, python-format
+msgid "Unknown scene keys: %(keys)s."
+msgstr "Claves de escena desconocidas: %(keys)s."
+
+#, python-format
+msgid "Unknown camera view: %(view)s."
+msgstr "Vista de cámara desconocida: %(view)s."
+
+msgid "“isolate” must be an object with “ids” and “mode”."
+msgstr "«isolate» debe ser un objeto con «ids» y «mode»."
+
+msgid "The isolation mode must be “hide” or “ghost”."
+msgstr "El modo de aislamiento debe ser «hide» o «ghost»."
+
+#, python-format
+msgid "“dissection_level” must be a whole number from 0 to %(max)d."
+msgstr "«dissection_level» debe ser un número entero de 0 a %(max)d."
+
+msgid "“labels” must be “none”, “selection” or “all”."
+msgstr "«labels» debe ser «none», «selection» o «all»."
+
+#, python-format
+msgid "the structure “%(name)s” is not published."
+msgstr "la estructura «%(name)s» no está publicada."
+
+#, python-format
+msgid "real content cannot use the fictitious structure “%(name)s”."
+msgstr "el contenido real no puede usar la estructura ficticia «%(name)s»."
+
+#, python-format
+msgid "“%(title)s” is not of the expected type."
+msgstr "«%(title)s» no es del tipo esperado."
+
+#, python-format
+msgid "“%(title)s” is not approved."
+msgstr "«%(title)s» no está aprobado."
+
+#, python-format
+msgid "real content cannot use the fictitious asset “%(title)s”."
+msgstr "el contenido real no puede usar el activo ficticio «%(title)s»."
+
+msgid "a 3D scene needs the 3D model of the activity."
+msgstr "una escena 3D necesita el modelo 3D de la actividad."
+
+msgid "the scene mentions structures that are not in the 3D model."
+msgstr "la escena menciona estructuras que no están en el modelo 3D."
+
+msgid "Write the title in Spanish."
+msgstr "Escribe el título en español."
+
+msgid "Write the summary in Spanish."
+msgstr "Escribe el resumen en español."
+
+msgid "Add at least one key structure."
+msgstr "Añade al menos una estructura clave."
+
+msgid "Key structures"
+msgstr "Estructuras clave"
+
+msgid "Choose the 3D model of the activity."
+msgstr "Elige el modelo 3D de la actividad."
+
+msgid "Add at least one section."
+msgstr "Añade al menos una sección."
+
+#, python-format
+msgid "Section %(number)d"
+msgstr "Sección %(number)d"
+
+msgid "write the heading and the text in Spanish."
+msgstr "escribe el encabezado y el texto en español."
+
+msgid "A guided tour needs at least two stops."
+msgstr "Un recorrido guiado necesita al menos dos paradas."
+
+#, python-format
+msgid "Stop %(number)d"
+msgstr "Parada %(number)d"
+
+msgid "write the text in Spanish."
+msgstr "escribe el texto en español."
+
+msgid "the structure is not in the 3D model."
+msgstr "la estructura no está en el modelo 3D."
+
+msgid "Add at least one step."
+msgstr "Añade al menos un paso."
+
+#, python-format
+msgid "Step %(number)d"
+msgstr "Paso %(number)d"
+
+msgid "write the title and the instructions in Spanish."
+msgstr "escribe el título y las instrucciones en español."
+
+msgid "choose structures to remove or to identify."
+msgstr "elige estructuras para retirar o para identificar."
+
+msgid "some structures are not in the 3D model."
+msgstr "algunas estructuras no están en el modelo 3D."
+
+#, python-format
+msgid "“%(name)s” was already removed in an earlier step."
+msgstr "«%(name)s» ya se retiró en un paso anterior."
+
+#, python-format
+msgid "“%(name)s” cannot be identified once removed."
+msgstr "«%(name)s» no se puede identificar una vez retirada."
+
+msgid "This step does not exist."
+msgstr "Este paso no existe."
+
+msgid "Progress"
+msgstr "Progreso"
+
+msgid "In progress"
+msgstr "En curso"
+
+msgid "Completed"
+msgstr "Completada"
+
+msgid "Seen"
+msgstr "Vista"
+
+msgid "Studied"
+msgstr "Estudiada"
+
+msgid "current step"
+msgstr "paso actual"
+
+msgid "steps done"
+msgstr "pasos hechos"
+
+msgid "version followed"
+msgstr "versión seguida"
+
+msgid "times completed"
+msgstr "veces completada"
+
+msgid "started at"
+msgstr "empezada el"
+
+msgid "last completed at"
+msgstr "completada por última vez el"
+
+msgid "last activity"
+msgstr "última actividad"
+
+msgid "learning progress"
+msgstr "progreso de aprendizaje"
+
+msgid "times studied"
+msgstr "veces estudiada"
+
+msgid "first seen at"
+msgstr "vista por primera vez el"
+
+msgid "last seen at"
+msgstr "vista por última vez el"
+
+msgid "last studied at"
+msgstr "estudiada por última vez el"
+
+msgid "structure studied"
+msgstr "estructura estudiada"
+
+msgid "structures studied"
+msgstr "estructuras estudiadas"
+
 msgid "Publication"
 msgstr "Publicación"
 
@@ -1516,6 +2032,9 @@ msgstr "Identificadores (con uno basta para que sea verificable)"
 
 msgid "verifiable"
 msgstr "verificable"
+
+msgid "Text in the title or the authors."
+msgstr "Texto en el título o en la autoría."
 
 msgid "References"
 msgstr "Referencias"
@@ -1595,6 +2114,182 @@ msgstr "Introduce un ISBN-10 o un ISBN-13."
 msgid "A PMID contains only digits."
 msgstr "Un PMID solo contiene dígitos."
 
+msgid "aspects reviewed"
+msgstr "aspectos revisados"
+
+#, python-format
+msgid "Academic review of version %(version)s"
+msgstr "Revisión académica de la versión %(version)s"
+
+msgid "Academic review recorded."
+msgstr "Revisión académica registrada."
+
+msgid "Approve"
+msgstr "Aprobar"
+
+msgid "Return for correction"
+msgstr "Devolver para corrección"
+
+msgid "Observation only (no decision)"
+msgstr "Solo observación (sin decisión)"
+
+msgid "Nomenclature"
+msgstr "Nomenclatura"
+
+msgid "Location"
+msgstr "Localización"
+
+msgid "Morphology"
+msgstr "Morfología"
+
+msgid "Relationships"
+msgstr "Relaciones"
+
+msgid "Origin"
+msgstr "Origen"
+
+msgid "Insertion"
+msgstr "Inserción"
+
+msgid "Blood supply"
+msgstr "Irrigación"
+
+msgid "Innervation"
+msgstr "Inervación"
+
+msgid "Function"
+msgstr "Función"
+
+msgid "Clinical correlation"
+msgstr "Correlación clínica"
+
+msgid "Didactic adequacy"
+msgstr "Adecuación didáctica"
+
+msgid "3D model and mapping"
+msgstr "Modelo 3D y mapeo"
+
+msgid "Decision"
+msgstr "Decisión"
+
+msgid "Aspects reviewed"
+msgstr "Aspectos revisados"
+
+msgid "Observations"
+msgstr "Observaciones"
+
+msgid "Required when returning for correction or leaving an observation."
+msgstr "Obligatorias al devolver para corrección o al dejar una observación."
+
+msgid "Proposed corrections"
+msgstr "Correcciones propuestas"
+
+msgid "Exact text or data to change. The editors apply them in a new version."
+msgstr "Texto o dato exacto que hay que cambiar. Los editores las aplican en una versión nueva."
+
+msgid "qualification"
+msgstr "titulación"
+
+msgid "institution"
+msgstr "institución"
+
+msgid "specialty"
+msgstr "especialidad"
+
+msgid "reviewer since"
+msgstr "revisor desde"
+
+msgid "academic reviewer profile"
+msgstr "perfil de revisor académico"
+
+msgid "academic reviewer profiles"
+msgstr "perfiles de revisor académico"
+
+msgid "content type"
+msgstr "tipo de contenido"
+
+msgid "content id"
+msgstr "id del contenido"
+
+msgid "reviewed version"
+msgstr "versión revisada"
+
+msgid "content"
+msgstr "contenido"
+
+msgid "reviewer"
+msgstr "revisor"
+
+msgid "decision"
+msgstr "decisión"
+
+msgid "observations"
+msgstr "observaciones"
+
+msgid "proposed corrections"
+msgstr "correcciones propuestas"
+
+msgid "reviewed at"
+msgstr "revisado el"
+
+msgid "academic reviews"
+msgstr "revisiones académicas"
+
+msgid ""
+"Only academic reviewers with a registered qualification can review content."
+msgstr "Solo los revisores académicos con la titulación registrada pueden revisar el contenido."
+
+msgid "Only published content is reviewed."
+msgstr "Solo se revisa el contenido publicado."
+
+msgid "Fictitious data is not reviewed."
+msgstr "Los datos ficticios no se revisan."
+
+msgid ""
+"The academic review must be done by someone who did not prepare this version."
+msgstr "La revisión académica la hace alguien que no preparó esta versión."
+
+msgid "Unknown review decision."
+msgstr "Decisión de revisión desconocida."
+
+msgid "Unknown review aspect."
+msgstr "Aspecto de revisión desconocido."
+
+msgid "Write the observations."
+msgstr "Escribe las observaciones."
+
+msgid "Indicate which aspects need correction."
+msgstr "Indica qué aspectos hay que corregir."
+
+#, python-format
+msgid "Published version %(version)s · academic review: %(status)s"
+msgstr "Versión publicada %(version)s · revisión académica: %(status)s"
+
+msgid "This content has no published version."
+msgstr "Este contenido no tiene ninguna versión publicada."
+
+#, python-format
+msgid "Review of version %(version)s"
+msgstr "Revisión de la versión %(version)s"
+
+msgid "Record review"
+msgstr "Registrar la revisión"
+
+msgid "Review history"
+msgstr "Historial de revisiones"
+
+msgid "Date"
+msgstr "Fecha"
+
+msgid "Version"
+msgstr "Versión"
+
+msgid "Reviewer"
+msgstr "Revisor"
+
+msgid "No academic reviews yet."
+msgstr "Todavía no hay revisiones académicas."
+
 msgid "This account does not have access to the editorial administration."
 msgstr "Esta cuenta no tiene acceso a la administración editorial."
 
@@ -1606,509 +2301,3 @@ msgstr "ANATOMY LAB 3D"
 
 msgid "Content and administration"
 msgstr "Contenido y administración"
-
-#: apps/accounts/models.py
-msgid "email verified at"
-msgstr "correo verificado el"
-
-#: apps/accounts/models.py
-msgid ""
-"When the user confirmed the address with the link sent by email. Changing "
-"the address removes the verification."
-msgstr ""
-"Cuándo confirmó el usuario la dirección con el enlace enviado por correo. "
-"Cambiar la dirección anula la verificación."
-
-#: apps/accounts/emails.py
-#, python-format
-msgid "%(count)d day"
-msgid_plural "%(count)d days"
-msgstr[0] "%(count)d día"
-msgstr[1] "%(count)d días"
-msgstr[2] "%(count)d días"
-
-#: apps/accounts/emails.py
-#, python-format
-msgid "%(count)d hour"
-msgid_plural "%(count)d hours"
-msgstr[0] "%(count)d hora"
-msgstr[1] "%(count)d horas"
-msgstr[2] "%(count)d horas"
-
-#: apps/accounts/templates/accounts/email/verify_email_subject.txt
-#: apps/accounts/templates/accounts/email/verify_email.html
-#, python-format
-msgid "Confirm your email address for %(app_name)s"
-msgstr "Confirma tu correo en %(app_name)s"
-
-#: apps/accounts/templates/accounts/email/verify_email.txt
-#: apps/accounts/templates/accounts/email/password_reset.txt
-#, python-format
-msgid "Hello %(first_name)s,"
-msgstr "Hola, %(first_name)s:"
-
-#: apps/accounts/templates/accounts/email/verify_email.txt
-msgid "Confirm your email address by opening this link:"
-msgstr "Confirma tu dirección de correo abriendo este enlace:"
-
-#: apps/accounts/templates/accounts/email/verify_email.txt
-#, python-format
-msgid ""
-"The link is valid for %(valid_for)s. If you did not create an account, "
-"ignore this message."
-msgstr ""
-"El enlace es válido durante %(valid_for)s. Si no has creado una cuenta, "
-"ignora este mensaje."
-
-#: apps/accounts/templates/accounts/email/verify_email.html
-msgid "Confirm my email address"
-msgstr "Confirmar mi correo"
-
-#: apps/accounts/templates/accounts/email/verify_email.html
-#: apps/accounts/templates/accounts/email/password_reset.html
-msgid "If the button does not work, copy this address into your browser:"
-msgstr "Si el botón no funciona, copia esta dirección en el navegador:"
-
-#: apps/accounts/templates/accounts/email/password_reset_subject.txt
-#: apps/accounts/templates/accounts/email/password_reset.html
-#, python-format
-msgid "Reset your password for %(app_name)s"
-msgstr "Restablece tu contraseña de %(app_name)s"
-
-#: apps/accounts/templates/accounts/email/password_reset.txt
-msgid ""
-"Someone asked to reset the password of your account. If it was you, open "
-"this link to choose a new one:"
-msgstr ""
-"Alguien ha pedido restablecer la contraseña de tu cuenta. Si has sido tú, "
-"abre este enlace para elegir una nueva:"
-
-#: apps/accounts/templates/accounts/email/password_reset.txt
-#, python-format
-msgid ""
-"The link is valid for %(valid_for)s and works only once. If you did not ask "
-"for it, ignore this message: your password does not change."
-msgstr ""
-"El enlace es válido durante %(valid_for)s y solo funciona una vez. Si no lo "
-"has pedido, ignora este mensaje: tu contraseña no cambia."
-
-#: apps/accounts/templates/accounts/email/password_reset.html
-msgid "Choose a new password"
-msgstr "Elegir una contraseña nueva"
-
-#: apps/accounts/views.py
-msgid "The link is invalid or has expired."
-msgstr "El enlace no es válido o ha caducado."
-
-#: apps/accounts/views.py
-msgid "Your email address is already verified."
-msgstr "Tu dirección de correo ya está verificada."
-
-#: apps/accounts/views.py
-msgid "We have sent you a new confirmation link."
-msgstr "Te hemos enviado un nuevo enlace de confirmación."
-
-#: apps/accounts/views.py
-msgid ""
-"If an account exists for this address, we have sent you a link to reset your "
-"password."
-msgstr ""
-"Si existe una cuenta con esta dirección, te hemos enviado un enlace para "
-"restablecer la contraseña."
-
-msgid "Dissection order"
-msgstr "Orden de disección"
-
-msgid ""
-"The order of the steps is anatomical content: the academic reviewer "
-"validates it before publication (ADR 0025)."
-msgstr ""
-"El orden de los pasos es contenido anatómico: lo valida el revisor académico"
-" antes de publicarlo (ADR 0025)."
-
-msgid "Learning"
-msgstr "Aprendizaje"
-
-msgid "Lesson"
-msgstr "Lección"
-
-msgid "Guided tour"
-msgstr "Recorrido guiado"
-
-msgid "Guided dissection"
-msgstr "Disección guiada"
-
-msgid "Introductory"
-msgstr "Introductorio"
-
-msgid "Intermediate"
-msgstr "Intermedio"
-
-msgid "Advanced"
-msgstr "Avanzado"
-
-msgid "Anterior"
-msgstr "Anterior"
-
-msgid "Posterior"
-msgstr "Posterior"
-
-msgid "Left lateral"
-msgstr "Lateral izquierda"
-
-msgid "Right lateral"
-msgstr "Lateral derecha"
-
-msgid "Superior"
-msgstr "Superior"
-
-msgid "Inferior"
-msgstr "Inferior"
-
-msgid "3D scene"
-msgstr "Escena 3D"
-
-msgid "kind"
-msgstr "tipo"
-
-msgid "slug"
-msgstr "identificador en la dirección"
-
-msgid "summary (Spanish)"
-msgstr "resumen (español)"
-
-msgid "summary (English)"
-msgstr "resumen (inglés)"
-
-msgid "level"
-msgstr "nivel"
-
-msgid "estimated minutes"
-msgstr "minutos estimados"
-
-msgid "learning activity"
-msgstr "actividad de aprendizaje"
-
-msgid "learning activities"
-msgstr "actividades de aprendizaje"
-
-msgid "objectives (Spanish)"
-msgstr "objetivos (español)"
-
-msgid "objectives (English)"
-msgstr "objetivos (inglés)"
-
-msgid "lesson"
-msgstr "lección"
-
-msgid "lessons"
-msgstr "lecciones"
-
-msgid "order"
-msgstr "orden"
-
-msgid "heading (Spanish)"
-msgstr "encabezado (español)"
-
-msgid "heading (English)"
-msgstr "encabezado (inglés)"
-
-msgid "text (Spanish)"
-msgstr "texto (español)"
-
-msgid "text (English)"
-msgstr "texto (inglés)"
-
-msgid "lesson section"
-msgstr "sección de lección"
-
-msgid "lesson sections"
-msgstr "secciones de lección"
-
-msgid "guided tour"
-msgstr "recorrido guiado"
-
-msgid "guided tours"
-msgstr "recorridos guiados"
-
-msgid "tour stop"
-msgstr "parada del recorrido"
-
-msgid "tour stops"
-msgstr "paradas del recorrido"
-
-msgid "guided dissection"
-msgstr "disección guiada"
-
-msgid "guided dissections"
-msgstr "disecciones guiadas"
-
-msgid "instructions (Spanish)"
-msgstr "instrucciones (español)"
-
-msgid "instructions (English)"
-msgstr "instrucciones (inglés)"
-
-msgid "dissection step"
-msgstr "paso de disección"
-
-msgid "dissection steps"
-msgstr "pasos de disección"
-
-msgid "key structure"
-msgstr "estructura clave"
-
-msgid "key structures"
-msgstr "estructuras clave"
-
-msgid ""
-"What the viewer shows in this step (optional). Keys: view, focus, select, "
-"hide, isolate {ids, mode}, dissection_level and labels. Structures by "
-"identifier."
-msgstr ""
-"Lo que muestra el visor en este paso (opcional). Claves: view, focus, "
-"select, hide, isolate {ids, mode}, dissection_level y labels. Estructuras "
-"por su identificador."
-
-msgid "Address of the activity in the web."
-msgstr "Dirección de la actividad en la web."
-
-msgid "Model on which the 3D scenes of the activity are shown."
-msgstr "Modelo en el que se muestran las escenas 3D de la actividad."
-
-msgid "One learning objective per line."
-msgstr "Un objetivo de aprendizaje por línea."
-
-msgid "Plain text; a blank line separates paragraphs."
-msgstr "Texto sin formato; una línea en blanco separa los párrafos."
-
-msgid "image"
-msgstr "imagen"
-
-msgid "tour"
-msgstr "recorrido"
-
-msgid "Empty = the name of the structure."
-msgstr "Vacío = el nombre de la estructura."
-
-msgid "structures removed in this step"
-msgstr "estructuras que se retiran en este paso"
-
-msgid "They stay hidden in the following steps."
-msgstr "Siguen ocultas en los pasos siguientes."
-
-msgid "structures to identify"
-msgstr "estructuras que hay que identificar"
-
-msgid "Pages, chapter or section."
-msgstr "Páginas, capítulo o apartado."
-
-msgid "The scene must be a JSON object."
-msgstr "La escena debe ser un objeto JSON."
-
-msgid "“labels” must be “none”, “selection” or “all”."
-msgstr "«labels» debe ser «none», «selection» o «all»."
-
-#, python-format
-msgid "“%(key)s” must be a list of structure identifiers."
-msgstr "«%(key)s» debe ser una lista de identificadores de estructura."
-
-#, python-format
-msgid "“%(key)s” admits at most %(max)d structures."
-msgstr "«%(key)s» admite como máximo %(max)d estructuras."
-
-#, python-format
-msgid "Unknown scene keys: %(keys)s."
-msgstr "Claves de escena desconocidas: %(keys)s."
-
-#, python-format
-msgid "Unknown camera view: %(view)s."
-msgstr "Vista de cámara desconocida: %(view)s."
-
-msgid "“isolate” must be an object with “ids” and “mode”."
-msgstr "«isolate» debe ser un objeto con «ids» y «mode»."
-
-#, python-format
-msgid "“dissection_level” must be a whole number from 0 to %(max)d."
-msgstr "«dissection_level» debe ser un número entero de 0 a %(max)d."
-
-msgid "The isolation mode must be “hide” or “ghost”."
-msgstr "El modo de aislamiento debe ser «hide» o «ghost»."
-
-msgid "Write the title in Spanish."
-msgstr "Escribe el título en español."
-
-msgid "Write the summary in Spanish."
-msgstr "Escribe el resumen en español."
-
-msgid "Add at least one key structure."
-msgstr "Añade al menos una estructura clave."
-
-msgid "Key structures"
-msgstr "Estructuras clave"
-
-msgid "Add at least one section."
-msgstr "Añade al menos una sección."
-
-#, python-format
-msgid "Section %(number)d"
-msgstr "Sección %(number)d"
-
-msgid "A guided tour needs at least two stops."
-msgstr "Un recorrido guiado necesita al menos dos paradas."
-
-#, python-format
-msgid "Stop %(number)d"
-msgstr "Parada %(number)d"
-
-msgid "Add at least one step."
-msgstr "Añade al menos un paso."
-
-#, python-format
-msgid "Step %(number)d"
-msgstr "Paso %(number)d"
-
-msgid "a 3D scene needs the 3D model of the activity."
-msgstr "una escena 3D necesita el modelo 3D de la actividad."
-
-msgid "the scene mentions structures that are not in the 3D model."
-msgstr "la escena menciona estructuras que no están en el modelo 3D."
-
-msgid "Choose the 3D model of the activity."
-msgstr "Elige el modelo 3D de la actividad."
-
-#, python-format
-msgid "“%(title)s” is not of the expected type."
-msgstr "«%(title)s» no es del tipo esperado."
-
-#, python-format
-msgid "“%(title)s” is not approved."
-msgstr "«%(title)s» no está aprobado."
-
-#, python-format
-msgid "real content cannot use the fictitious asset “%(title)s”."
-msgstr "el contenido real no puede usar el activo ficticio «%(title)s»."
-
-msgid "write the heading and the text in Spanish."
-msgstr "escribe el encabezado y el texto en español."
-
-msgid "write the text in Spanish."
-msgstr "escribe el texto en español."
-
-msgid "the structure is not in the 3D model."
-msgstr "la estructura no está en el modelo 3D."
-
-msgid "write the title and the instructions in Spanish."
-msgstr "escribe el título y las instrucciones en español."
-
-msgid "choose structures to remove or to identify."
-msgstr "elige estructuras para retirar o para identificar."
-
-msgid "some structures are not in the 3D model."
-msgstr "algunas estructuras no están en el modelo 3D."
-
-#, python-format
-msgid "the structure “%(name)s” is not published."
-msgstr "la estructura «%(name)s» no está publicada."
-
-#, python-format
-msgid "real content cannot use the fictitious structure “%(name)s”."
-msgstr "el contenido real no puede usar la estructura ficticia «%(name)s»."
-
-#, python-format
-msgid "“%(name)s” was already removed in an earlier step."
-msgstr "«%(name)s» ya se retiró en un paso anterior."
-
-#, python-format
-msgid "“%(name)s” cannot be identified once removed."
-msgstr "«%(name)s» no se puede identificar una vez retirada."
-
-msgid "Activities that use this structure (key structure or in any step)."
-msgstr ""
-"Actividades que usan esta estructura (como estructura clave o en algún "
-"paso)."
-
-msgid "Text in the title, summary or key structures."
-msgstr "Texto en el título, el resumen o las estructuras clave."
-
-msgid "alternative text (Spanish)"
-msgstr "texto alternativo (español)"
-
-msgid "alternative text (English)"
-msgstr "texto alternativo (inglés)"
-
-msgid "caption (Spanish)"
-msgstr "pie de imagen (español)"
-
-msgid "caption (English)"
-msgstr "pie de imagen (inglés)"
-
-msgid ""
-"Describes the image for people who cannot see it. Required to approve an "
-"image."
-msgstr ""
-"Describe la imagen para quien no puede verla. Obligatorio para aprobar una "
-"imagen."
-
-msgid "Write the alternative text of the image (Spanish)."
-msgstr "Escribe el texto alternativo de la imagen (español)."
-
-msgid "Progress"
-msgstr "Progreso"
-
-msgid "In progress"
-msgstr "En curso"
-
-msgid "Completed"
-msgstr "Completada"
-
-msgid "Seen"
-msgstr "Vista"
-
-msgid "Studied"
-msgstr "Estudiada"
-
-msgid "current step"
-msgstr "paso actual"
-
-msgid "version followed"
-msgstr "versión seguida"
-
-msgid "times completed"
-msgstr "veces completada"
-
-msgid "started at"
-msgstr "empezada el"
-
-msgid "last completed at"
-msgstr "completada por última vez el"
-
-msgid "last activity"
-msgstr "última actividad"
-
-msgid "learning progress"
-msgstr "progreso de aprendizaje"
-
-msgid "times studied"
-msgstr "veces estudiada"
-
-msgid "first seen at"
-msgstr "vista por primera vez el"
-
-msgid "last seen at"
-msgstr "vista por última vez el"
-
-msgid "last studied at"
-msgstr "estudiada por última vez el"
-
-msgid "structure studied"
-msgstr "estructura estudiada"
-
-msgid "structures studied"
-msgstr "estructuras estudiadas"
-
-msgid "steps done"
-msgstr "pasos hechos"
-
-msgid "This step does not exist."
-msgstr "Este paso no existe."

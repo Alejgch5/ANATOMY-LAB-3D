@@ -10,6 +10,7 @@ from apps.anatomy.admin.editorial import (
     EditorialAdminMixin,
     EditorialInlineMixin,
 )
+from apps.review.admin_mixins import AcademicStatusFilter
 
 from .models import (
     DissectionGuide,
@@ -88,7 +89,14 @@ class LearningItemAdmin(EditorialAdminMixin, admin.ModelAdmin):
         "is_fictitious",
         "updated_at",
     )
-    list_filter = ("editorial_status", "level", "is_live", "is_fictitious", "region")
+    list_filter = (
+        "editorial_status",
+        "level",
+        "is_live",
+        "is_fictitious",
+        "region",
+        AcademicStatusFilter,
+    )
     search_fields = ("title_es", "title_en", "slug")
     ordering = ("title_es",)
     autocomplete_fields = ("region", "asset")

@@ -1,6 +1,8 @@
 from django.contrib import admin
 from django.utils.translation import gettext_lazy as _
 
+from apps.review.admin_mixins import AcademicStatusFilter
+
 from ..models import AnatomicalCitation, StructureRelationship
 from .editorial import (
     EDITORIAL_FIELDS,
@@ -35,6 +37,7 @@ class StructureRelationshipAdmin(EditorialAdminMixin, admin.ModelAdmin):
         "modality",
         "is_live",
         "is_fictitious",
+        AcademicStatusFilter,
     )
     list_select_related = ("source", "target", "relationship_type")
     search_fields = ("source__code", "target__code", "source__names__text", "target__names__text")

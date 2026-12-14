@@ -5,7 +5,12 @@ from typing import Any
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
-from apps.anatomy.api.serializers import BilingualTextSerializer, SourceReferenceSerializer
+from apps.anatomy.api.serializers import (
+    AcademicReviewStateSerializer,
+    BilingualTextSerializer,
+    SourceReferenceSerializer,
+    academic_review,
+)
 from apps.assets.choices import FileFormat, LevelOfDetail
 from apps.assets.models import asset_file_url
 
@@ -120,6 +125,7 @@ class LearningItemSummarySerializer(serializers.Serializer):
     structures = serializers.SerializerMethodField()
     step_count = serializers.IntegerField()
     is_fictitious = serializers.BooleanField()
+    academic_review = serializers.SerializerMethodField()
     published_at = serializers.DateTimeField()
 
     @extend_schema_field(BilingualTextSerializer)
@@ -141,6 +147,10 @@ class LearningItemSummarySerializer(serializers.Serializer):
     @extend_schema_field(StructureRefSerializer(many=True))
     def get_structures(self, obj: PublishedLearningItem) -> list[dict[str, Any]]:
         return obj.data["structures"]
+
+    @extend_schema_field(AcademicReviewStateSerializer)
+    def get_academic_review(self, obj: PublishedLearningItem) -> dict[str, Any]:
+        return academic_review(obj)
 
 
 class LearningItemDetailSerializer(LearningItemSummarySerializer):

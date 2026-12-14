@@ -13,6 +13,8 @@ from django.core.serializers.json import DjangoJSONEncoder
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
+from apps.core.editorial import PublishedReviewState
+
 from ..choices import HierarchyType, VersionAction, VersionedEntityType
 from .catalogs import RelationshipType
 from .relationships import StructureRelationship
@@ -59,7 +61,7 @@ class ContentVersion(models.Model):
         return f"{self.entity_type} {self.entity_id} v{self.version} ({self.action})"
 
 
-class PublishedStructure(models.Model):
+class PublishedStructure(PublishedReviewState):
     """Versión publicada de una estructura: lo que ve la API pública."""
 
     structure = models.OneToOneField(
@@ -119,7 +121,7 @@ class PublishedHierarchyEdge(models.Model):
         return f"{self.child_id} {self.hierarchy_type} {self.parent_id}"
 
 
-class PublishedRelationship(models.Model):
+class PublishedRelationship(PublishedReviewState):
     """Versión publicada de una relación. Solo es visible si ambos extremos lo son."""
 
     relationship = models.OneToOneField(

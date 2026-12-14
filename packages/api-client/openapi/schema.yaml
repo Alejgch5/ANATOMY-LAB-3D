@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: ANATOMY LAB 3D API
-  version: 1.4.0
+  version: 1.5.0
   description: 'API REST de ANATOMY LAB 3D. Todas las rutas usan el prefijo /api/v1/.
     Los errores siguen un formato uniforme: {code, detail, errors?}.'
 paths:
@@ -537,7 +537,7 @@ paths:
         name: letter
         schema:
           type: string
-        description: 'Initial letter (a-z) or # for the rest.'
+        description: 'Letra inicial (a-z) o # para el resto.'
       - name: ordering
         required: false
         in: query
@@ -2073,6 +2073,34 @@ paths:
           description: ''
 components:
   schemas:
+    AcademicReviewState:
+      type: object
+      description: |-
+        Revisión académica de la versión publicada (ADR 0032). ``PENDING``: publicada sin
+        revisar todavía; ``CHANGES_REQUESTED``: devuelta para corrección; ``NOT_APPLICABLE``:
+        datos ficticios.
+      properties:
+        status:
+          $ref: '#/components/schemas/AcademicReviewStateStatusEnum'
+        reviewed_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - reviewed_at
+      - status
+    AcademicReviewStateStatusEnum:
+      enum:
+      - NOT_APPLICABLE
+      - PENDING
+      - CHANGES_REQUESTED
+      - APPROVED
+      type: string
+      description: |-
+        * `NOT_APPLICABLE` - No aplicable (datos ficticios)
+        * `PENDING` - Pendiente de revisión académica
+        * `CHANGES_REQUESTED` - Devuelto para corrección
+        * `APPROVED` - Aprobado por un revisor académico
     AccountMessage:
       type: object
       properties:
@@ -3019,6 +3047,10 @@ components:
           type: integer
         is_fictitious:
           type: boolean
+        academic_review:
+          allOf:
+          - $ref: '#/components/schemas/AcademicReviewState'
+          readOnly: true
         published_at:
           type: string
           format: date-time
@@ -3039,6 +3071,7 @@ components:
             $ref: '#/components/schemas/LearningCitation'
           readOnly: true
       required:
+      - academic_review
       - asset
       - citations
       - estimated_minutes
@@ -3100,10 +3133,15 @@ components:
           type: integer
         is_fictitious:
           type: boolean
+        academic_review:
+          allOf:
+          - $ref: '#/components/schemas/AcademicReviewState'
+          readOnly: true
         published_at:
           type: string
           format: date-time
       required:
+      - academic_review
       - asset
       - estimated_minutes
       - id
@@ -3979,6 +4017,7 @@ components:
       - STUDENT
       - TEACHER
       - ANATOMY_EDITOR
+      - ACADEMIC_REVIEWER
       - INSTITUTION_ADMIN
       - SYSTEM_ADMIN
       type: string
@@ -3986,6 +4025,7 @@ components:
         * `STUDENT` - Estudiante
         * `TEACHER` - Docente
         * `ANATOMY_EDITOR` - Editor anatómico
+        * `ACADEMIC_REVIEWER` - Revisor académico
         * `INSTITUTION_ADMIN` - Administrador institucional
         * `SYSTEM_ADMIN` - Administrador del sistema
     Scene:
@@ -4163,10 +4203,13 @@ components:
             $ref: '#/components/schemas/Citation'
         is_fictitious:
           type: boolean
+        academic_review:
+          $ref: '#/components/schemas/AcademicReviewState'
         published_at:
           type: string
           format: date-time
       required:
+      - academic_review
       - children
       - citations
       - clinical_notes
@@ -4343,7 +4386,10 @@ components:
           type: integer
         is_fictitious:
           type: boolean
+        academic_review:
+          $ref: '#/components/schemas/AcademicReviewState'
       required:
+      - academic_review
       - canonical_type
       - category
       - citations

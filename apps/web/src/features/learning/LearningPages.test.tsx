@@ -92,6 +92,37 @@ describe('catálogo de actividades (/learning)', () => {
     ).toBeInTheDocument();
   });
 
+  it('las actividades reales muestran el estado de su revisión académica', async () => {
+    catalogApi({
+      [ITEMS]: () =>
+        json(
+          page([
+            {
+              ...lesson,
+              is_fictitious: false,
+              academic_review: { status: 'PENDING', reviewed_at: null },
+            },
+            {
+              ...tour,
+              is_fictitious: false,
+              academic_review: { status: 'APPROVED', reviewed_at: '2026-12-13T10:00:00Z' },
+            },
+          ]),
+        ),
+    });
+    renderApp('/learning');
+
+    expect(await screen.findByText('Pendiente de revisión')).toHaveAttribute(
+      'title',
+      'Pendiente de revisión académica: un revisor académico todavía no ha validado esta versión.',
+    );
+    expect(screen.getByText('Revisado')).toHaveAttribute(
+      'title',
+      'Aprobado en la revisión académica del 13 de diciembre de 2026.',
+    );
+    expect(screen.queryByText('FICTICIO')).toBeNull();
+  });
+
   it('informa si no hay actividades con los filtros elegidos', async () => {
     catalogApi({ [ITEMS]: () => json(page([])) });
     renderApp('/learning');

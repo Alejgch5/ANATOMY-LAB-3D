@@ -5,6 +5,9 @@
   {% for entry in object_actions %}
     <li><a href="{{ entry.url }}" class="anatomy-lab-action{% if entry.action.dangerous %} anatomy-lab-action-danger{% endif %}">{{ entry.action.label }}</a></li>
   {% endfor %}
+  {% for label, url in object_links %}
+    <li><a href="{{ url }}" class="anatomy-lab-action">{{ label }}</a></li>
+  {% endfor %}
   {{ block.super }}
 {% endblock %}
 

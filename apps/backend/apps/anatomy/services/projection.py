@@ -3,6 +3,7 @@
 from datetime import datetime
 from typing import Any
 
+from apps.core.editorial import initial_review_state
 from apps.references.usage import project_citations, snapshot_source_ids, unproject_citations
 
 from ..choices import VersionedEntityType
@@ -46,6 +47,7 @@ def project_structure(
             "card": snapshot,
             "is_fictitious": snapshot["is_fictitious"],
             "published_at": published_at,
+            **initial_review_state(structure),
         },
     )
     PublishedHierarchyEdge.objects.filter(child=structure).delete()
@@ -114,6 +116,7 @@ def project_relationship(
             "data": snapshot,
             "is_fictitious": snapshot["is_fictitious"],
             "published_at": published_at,
+            **initial_review_state(relationship),
         },
     )
     project_citations(

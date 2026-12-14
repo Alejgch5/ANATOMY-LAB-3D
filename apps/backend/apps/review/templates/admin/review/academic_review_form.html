@@ -1,0 +1,99 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">{% translate "Home" %}</a>
+  &rsaquo; <a href="{% url 'admin:app_list' app_label=opts.app_label %}">{{ opts.app_config.verbose_name }}</a>
+  &rsaquo; <a href="{% url opts|admin_urlname:'changelist' %}">{{ opts.verbose_name_plural|capfirst }}</a>
+  &rsaquo; <a href="{{ change_url }}">{{ object|truncatewords:"8" }}</a>
+  &rsaquo; {{ title }}
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+  {% if published %}
+    <p>
+      {% blocktranslate with version=published.version status=published.get_academic_status_display %}Published version {{ version }} · academic review: {{ status }}{% endblocktranslate %}
+    </p>
+  {% else %}
+    <p>{% translate "This content has no published version." %}</p>
+  {% endif %}
+
+  {% if blockers %}
+    <ul class="messagelist">
+      {% for message in blockers %}<li class="info">{{ message }}</li>{% endfor %}
+    </ul>
+  {% else %}
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="errornote">{{ form.non_field_errors }}</div>{% endif %}
+      <fieldset class="module aligned">
+        <h2>{% blocktranslate with version=published.version %}Review of version {{ version }}{% endblocktranslate %}</h2>
+        {% for field in form %}
+          <div class="form-row">
+            {{ field.errors }}
+            {% if field.name == "decision" or field.name == "aspects" %}
+              <fieldset class="anatomy-lab-choices">
+                <legend>{{ field.label }}{% if field.field.required %} *{% endif %}</legend>
+                {{ field }}
+              </fieldset>
+            {% else %}
+              {{ field.label_tag }} {{ field }}
+            {% endif %}
+            {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+          </div>
+        {% endfor %}
+      </fieldset>
+      <div class="submit-row">
+        <input type="submit" value="{% translate 'Record review' %}" class="default">
+        <a href="{{ change_url }}" class="closelink">{% translate "Cancel" %}</a>
+      </div>
+    </form>
+  {% endif %}
+
+  <div class="module">
+    <h2>{% translate "Review history" %}</h2>
+    {% if reviews %}
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{% translate "Date" %}</th>
+            <th scope="col">{% translate "Version" %}</th>
+            <th scope="col">{% translate "Reviewer" %}</th>
+            <th scope="col">{% translate "Decision" %}</th>
+            <th scope="col">{% translate "Aspects reviewed" %}</th>
+            <th scope="col">{% translate "Observations" %}</th>
+            <th scope="col">{% translate "Proposed corrections" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for review in reviews %}
+            <tr>
+              <td>{{ review.created_at|date:"SHORT_DATETIME_FORMAT" }}</td>
+              <td>{{ review.version }}</td>
+              <td>{{ review.reviewer }}</td>
+              <td>{{ review.get_decision_display }}</td>
+              <td>{{ review.aspect_labels|join:", " }}</td>
+              <td>{{ review.observations|linebreaksbr }}</td>
+              <td>{{ review.corrections|linebreaksbr }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>{% translate "No academic reviews yet." %}</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <style>
+    .anatomy-lab-choices { border: 0; margin: 0; padding: 0; }
+    .anatomy-lab-choices legend { font-weight: 600; padding: 0 0 4px; }
+    .anatomy-lab-choices ul { list-style: none; margin: 0; padding: 0; }
+  </style>
+{% endblock %}

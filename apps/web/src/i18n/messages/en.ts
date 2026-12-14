@@ -171,6 +171,7 @@ export const en: Messages = {
     STUDENT: 'Student',
     TEACHER: 'Teacher',
     ANATOMY_EDITOR: 'Anatomy editor',
+    ACADEMIC_REVIEWER: 'Academic reviewer',
     INSTITUTION_ADMIN: 'Institution administrator',
     SYSTEM_ADMIN: 'System administrator',
   },

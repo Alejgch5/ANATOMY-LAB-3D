@@ -2,6 +2,7 @@ import type { ActivityProgress, LearningItemSummary } from '@anatomy-lab/api-cli
 import { Link } from 'react-router';
 
 import { useLocale, useT } from '../../../i18n';
+import { AcademicReviewBadge } from '../../atlas/components/AcademicReviewNotice';
 import { FictitiousBadge } from '../../atlas/components/FictitiousBadge';
 import { localName } from '../../atlas/text';
 import { learningPaths } from '../paths';
@@ -25,6 +26,7 @@ export function ActivityCard({
         <span className="font-semibold text-brand">{t(`learning.kinds.${item.kind}`)}</span>
         <span className="text-fg-muted">{t(`learning.levels.${item.level}`)}</span>
         {item.is_fictitious ? <FictitiousBadge /> : null}
+        <AcademicReviewBadge review={item.academic_review} />
         <ProgressStatus progress={progress} />
       </div>
       <h3 className="text-base font-semibold">

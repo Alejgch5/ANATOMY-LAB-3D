@@ -4,9 +4,13 @@ Los textos se devuelven en todos los idiomas ({"es": ..., "en": ...}); el client
 cuál mostrar. Los datos proceden de las tablas de lectura publicadas (ADR 0012).
 """
 
+from typing import Any
+
 from django.utils.translation import gettext_lazy as _
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
+
+from apps.core.editorial import AcademicStatus
 
 from ..choices import (
     AnatomicalLayer,
@@ -257,6 +261,19 @@ class HierarchyNeighbourSerializer(serializers.Serializer):
     hierarchy_type = serializers.ChoiceField(choices=HierarchyType.choices)
 
 
+class AcademicReviewStateSerializer(serializers.Serializer):
+    """Revisión académica de la versión publicada (ADR 0032). ``PENDING``: publicada sin
+    revisar todavía; ``CHANGES_REQUESTED``: devuelta para corrección; ``NOT_APPLICABLE``:
+    datos ficticios."""
+
+    status = serializers.ChoiceField(choices=AcademicStatus.choices)
+    reviewed_at = serializers.DateTimeField(allow_null=True)
+
+
+def academic_review(published: Any) -> dict[str, Any]:
+    return {"status": published.academic_status, "reviewed_at": published.academic_reviewed_at}
+
+
 class StructureCardSerializer(serializers.Serializer):
     """Ficha anatómica completa de la versión publicada."""
 
@@ -281,6 +298,7 @@ class StructureCardSerializer(serializers.Serializer):
     external_ids = ExternalIdSerializer(many=True)
     citations = CitationSerializer(many=True)
     is_fictitious = serializers.BooleanField()
+    academic_review = AcademicReviewStateSerializer()
     published_at = serializers.DateTimeField()
 
 
@@ -317,6 +335,7 @@ class StructureRelationSerializer(serializers.Serializer):
     citations = CitationSerializer(many=True)
     version = serializers.IntegerField()
     is_fictitious = serializers.BooleanField()
+    academic_review = AcademicReviewStateSerializer()
 
 
 class VariantSerializer(VariantContentSerializer):

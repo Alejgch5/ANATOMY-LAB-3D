@@ -81,11 +81,19 @@ Los botones aparecen arriba a la derecha de cada ficha, solo cuando la acción e
 para ti. Si falta algo, el sistema lo explica y no cambia el estado. Mientras la unidad no
 está en borrador, sus campos se muestran en modo lectura.
 
-**Revisión académica (ADR 0025):** en el contenido real, el paso **Verificar** lo hace el
-revisor académico, un médico anatomista o docente de Anatomía Humana. Mientras no esté
-identificado, no se publica contenido real. Ningún contenido generado o asistido por IA se
-considera validado sin su revisión. El [registro de revisión académica](ACADEMIC_REVIEW.md)
-recoge qué falta por revisar y el historial de revisiones.
+**Revisión académica (ADR 0025 y 0032):** el contenido real se publica por el flujo de cuatro
+ojos y queda **pendiente de revisión académica**, que se muestra en la web. La persona con el
+rol de revisor académico (y su titulación registrada en «Perfiles de revisor académico») abre
+la ficha publicada en la administración, pulsa **Revisión académica** y registra la decisión:
+
+- **Aprobar** la versión publicada;
+- **Devolver para corrección**, con los aspectos y las observaciones (y, si procede, las
+  correcciones exactas que propone): los editores las aplican en una versión nueva, que vuelve
+  a quedar pendiente;
+- **Observación** sin decisión, que no cambia el estado.
+
+Quien envió o verificó una versión no puede hacer su revisión académica. El historial de cada
+unidad está en la misma página y en «Revisiones académicas».
 
 ## 6. Corregir lo publicado
 
@@ -112,6 +120,17 @@ versión siguiente. El historial completo está en _Versiones del contenido_.
    correspondencias seleccionadas**. Si cambias el nodo, la estructura o el lado, la
    verificación se pierde.
 4. El visor solo usará nodos verificados de estructuras publicadas.
+
+### Importar el esqueleto real
+
+El esqueleto de BodyParts3D 4.0 no se carga a mano: `python manage.py
+import_bodyparts3d_skeleton --editor <correo> --verifier <correo> [--approver <correo>]`
+publica sus 147 estructuras por el flujo de cuatro ojos, registra el activo con sus tres
+niveles de detalle y verifica el mapeo de sus 242 nodos. La curación (nombres en español,
+forma, regiones y descripciones) está en
+`apps/backend/apps/anatomy/data/bodyparts3d/skeleton_structures.json` y se revisa como una
+propuesta (ADR 0033). Es idempotente: no toca lo que ya existe, así que las correcciones
+posteriores se hacen en la administración, con una versión nueva.
 
 ## 9. Imágenes
 

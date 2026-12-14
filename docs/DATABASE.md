@@ -74,7 +74,8 @@ mayúsculas) y `users_email_..._like` (búsquedas por prefijo).
 ### `roles`
 
 Catálogo de roles de plataforma, creado por la migración de datos `0002_seed_roles`:
-`STUDENT`, `TEACHER`, `ANATOMY_EDITOR`, `INSTITUTION_ADMIN` y `SYSTEM_ADMIN`. `VISITOR` no
+`STUDENT`, `TEACHER`, `ANATOMY_EDITOR`, `INSTITUTION_ADMIN` y `SYSTEM_ADMIN`; la Fase 6 añade
+`ACADEMIC_REVIEWER` (`accounts.0004`, [ADR 0032](decisions/0032-revision-academica-progresiva.md)). `VISITOR` no
 se guarda: es cualquier petición anónima ([ADR 0005](decisions/0005-roles-en-tablas.md)).
 
 ### `user_roles`
@@ -159,6 +160,24 @@ Correspondencia con la sección 10 del documento maestro: `lessons`, `learning_p
 actividades son `learning_items` (lecciones, recorridos y disecciones comparten sus datos) y
 las imágenes, activos de tipo `IMAGE` con su procedencia, como los modelos 3D. Las tablas de
 pasos, enlaces y lectura son ampliaciones.
+
+## Esquema de la Fase 6: revisión académica y primer contenido real
+
+Detalle en los ADR [0032](decisions/0032-revision-academica-progresiva.md) y
+[0033](decisions/0033-esqueleto-real-de-bodyparts3d.md). Migraciones `review.0001`,
+`accounts.0004`, `core.0002`, `anatomy.0005` y `0006`, `learning.0002` y `0003` y
+`assets.0006`.
+
+| Grupo              | Tablas o columnas                                                                                                                                    | Notas                                                                                                                                                                                                                                                                                     |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Revisión académica | `academic_reviewer_profiles`, `academic_reviews`                                                                                                     | Perfil (titulación, centro, especialidad) 1:1 con el usuario. Historial inmutable por versión publicada (tipo y id de la unidad, versión, revisor, decisión, aspectos `text[]`, observaciones, correcciones); `CHECK`: devolver u observar exige observaciones; índice por unidad y fecha |
+| Lectura publicada  | `published_structures`, `published_relationships` y `published_learning_items`: `academic_status`, `academic_reviewed_at` y `prepared_by` (`uuid[]`) | Estado de la revisión de la versión publicada (con índice) y quién la envió y verificó, que no puede revisarla. Las migraciones de datos dejan lo ficticio como «no aplicable» y lo real como pendiente                                                                                   |
+| Auditoría          | `audit_logs.action`: `ACADEMIC_REVIEW`                                                                                                               | Cada revisión registrada                                                                                                                                                                                                                                                                  |
+| Procedencia        | `provenance_records` (datos)                                                                                                                         | PRV-0002 (BodyParts3D) con los datos verificados el 13-12-2026; PRV-0004 (OpenStax) corregido a CC BY-NC-SA 4.0                                                                                                                                                                           |
+
+El primer contenido real (el esqueleto: 147 estructuras, un activo con tres archivos y 242
+nodos mapeados) no lo crea una migración sino `import_bodyparts3d_skeleton`, que publica por el
+flujo editorial.
 
 ## Tablas previstas
 

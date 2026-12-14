@@ -1,10 +1,11 @@
 # Especificación de la API
 
-> API REST de ANATOMY LAB 3D, versión del contrato **1.4.0** (1.0.0 en la Fase 1; la Fase 2
+> API REST de ANATOMY LAB 3D, versión del contrato **1.5.0** (1.0.0 en la Fase 1; la Fase 2
 > añade el módulo anatómico, la Fase 3 el nombre de la estructura en cada nodo del
 > manifiesto, la Fase 4 el recuento de regiones con sus subregiones y el filtro de activos
-> por región con subregiones, y la Fase 5 los correos de la cuenta, el aprendizaje, el
-> progreso, el glosario, la bibliografía citada y las imágenes, sin cambios incompatibles). La fuente de verdad es el
+> por región con subregiones, la Fase 5 los correos de la cuenta, el aprendizaje, el
+> progreso, el glosario, la bibliografía citada y las imágenes, y la Fase 6 la revisión
+> académica y la verificación obligatoria del correo, sin cambios incompatibles). La fuente de verdad es el
 > esquema OpenAPI que genera el backend: `packages/api-client/openapi/schema.yaml`. Este
 > documento explica las convenciones y resume los endpoints. Los ejemplos son respuestas
 > reales del entorno de desarrollo con datos ficticios.
@@ -154,6 +155,11 @@ sin sesión. Error: `403` sin la cabecera.
 Requiere `Authorization: Bearer`. Devuelve el usuario autenticado (mismo objeto `user` que
 el registro). Error: `401`.
 
+Desde 1.5.0 incluye `email_verification_required`: si es `true` (registro abierto a usuarios
+reales, [ADR 0034](decisions/0034-correo-con-resend-y-verificacion-obligatoria.md)), las
+cuentas con `email_verified: false` pueden leer todo, pero guardar el progreso y crear reportes
+de errores responden `403` con `code: "email_not_verified"`.
+
 ### Verificación del correo y restablecimiento de la contraseña (1.4.0)
 
 Los enlaces de los correos llevan a la web (`WEB_APP_URL`), que llama a estos endpoints
@@ -277,6 +283,21 @@ subregiones. Ejemplo con los datos ficticios:
 
 Del mismo modo, `GET /api/v1/anatomy/assets/?region=upper-limb` devuelve los modelos del
 miembro superior y de todas sus subregiones (el brazo, el antebrazo...).
+
+### Revisión académica (1.5.0)
+
+La ficha (`GET /api/v1/anatomy/structures/{id}/`), cada relación y cada actividad de
+aprendizaje (listado y detalle) llevan el estado de la revisión académica de su versión
+publicada ([ADR 0032](decisions/0032-revision-academica-progresiva.md)):
+
+```json
+"academic_review": { "status": "PENDING", "reviewed_at": null }
+```
+
+`status` vale `PENDING` (publicada sin revisar todavía), `APPROVED`, `CHANGES_REQUESTED`
+(devuelta para corrección) o `NOT_APPLICABLE` (datos ficticios). `reviewed_at` es la fecha de
+la última decisión sobre esa versión. Cada versión nueva vuelve a `PENDING`. La identidad del
+revisor no se publica.
 
 ### Relaciones
 

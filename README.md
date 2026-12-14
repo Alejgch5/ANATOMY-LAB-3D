@@ -4,15 +4,14 @@ Plataforma universitaria integral para estudiar anatomía humana con modelos
 tridimensionales interactivos y académicamente fundamentados. Web, Android e iOS.
 _Explora. Comprende. Relaciona. Aprende._
 
-> **Estado: Fase 5 (Aprendizaje) completada: plataforma académica funcional.** Ya están la
-> infraestructura local, la autenticación (con verificación del correo y restablecimiento de
-> la contraseña), la base de conocimiento anatómico con flujo editorial y API pública, el
-> **visor 3D** con las 20 funciones del documento maestro, el **atlas** conectado a la base de
-> datos y el **aprendizaje**: lecciones, recorridos y disecciones guiadas con su guía paso a
-> paso en el visor, la biblioteca (glosario, imágenes y bibliografía) y el progreso del
-> estudiante. **Todavía no hay contenido anatómico ni didáctico real:** todo lo publicado es
-> FICTICIO y está marcado como tal. Ver la [hoja de ruta](docs/ROADMAP.md) y el
-> [informe de la Fase 5](docs/reports/PHASE_5_REPORT.md).
+> **Estado: Fase 6 en curso — primera entrega anatómica real.** Sobre la plataforma de las
+> Fases 1 a 5 (autenticación, base de conocimiento con flujo editorial, visor 3D, atlas,
+> aprendizaje, biblioteca y progreso) ya está el **esqueleto humano real de BodyParts3D 4.0**
+> (CC BY 4.0): 147 estructuras publicadas con su ficha y un modelo 3D con 242 huesos,
+> cartílagos y discos seleccionables. Es contenido real **pendiente de revisión académica**, y
+> así se muestra; las lecciones y las demás estructuras siguen siendo FICTICIAS de desarrollo.
+> Ver la [hoja de ruta](docs/ROADMAP.md) y el
+> [informe de avance de la Fase 6](docs/reports/PHASE_6_ADVANCE_1_REPORT.md).
 
 ## Inicio rápido
 
@@ -37,6 +36,7 @@ guardan como archivos en `apps/backend/tmp/emails/`.
 ```bash
 docker compose exec backend python manage.py createsuperuser   # administrador
 docker compose exec backend python manage.py seed_fictitious_content  # datos FICTICIOS de ejemplo
+docker compose exec backend python manage.py import_bodyparts3d_skeleton --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com  # esqueleto real
 docker compose exec backend pytest --cov                       # pruebas del backend
 pnpm install && pnpm verify                                    # comprobaciones de JavaScript
 docker compose down                                            # detener
@@ -61,7 +61,7 @@ apps/web             Aplicación web React
 apps/mobile          Aplicación móvil (Fase 7; hoy, su plan)
 packages/api-client  Contrato OpenAPI y cliente TypeScript tipado
 packages/viewer-core Núcleo del visor 3D (Three.js, sin React)
-tools/asset-pipeline Modelo 3D ficticio de desarrollo e inspección de GLB
+tools/asset-pipeline Modelos 3D: ficticio de desarrollo, esqueleto de BodyParts3D e inspección de GLB
 infrastructure       Dockerfiles (y, en la Fase 10, despliegue y monitorización)
 scripts              Verificación del entorno (Windows y Linux/macOS)
 tests/e2e            Pruebas de extremo a extremo con Playwright

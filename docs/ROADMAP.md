@@ -150,9 +150,22 @@ Todo el contenido didáctico es **ficticio** y está marcado como tal. Criterios
 Para la plataforma con contenido real faltan el revisor académico, el proveedor de correo,
 modelos 3D e imágenes con licencia aprobada y actividades revisadas.
 
-### Fase 6. Evaluaciones
+### Fase 6. Evaluaciones y primera anatomía real (en curso)
 
-Spotter, cuestionarios, casos clínicos, resultados y estadísticas.
+Spotter, cuestionarios, casos clínicos, resultados y estadísticas. El responsable autorizó la
+fase el 13-12-2026 con una prioridad previa: **anatomía humana 3D real**, por este orden:
+
+1. **Sistema esquelético — primera entrega hecha** (ADR 0033): esqueleto de BodyParts3D 4.0
+   con 147 estructuras publicadas, huesos seleccionables, fichas, regiones, procedencia y
+   licencia, E2E y mediciones. Pendiente: las **articulaciones**, a falta de una fuente
+   verificable.
+2. **Músculos** (origen, inserción, acción, inervación y relaciones): pendiente; sus relaciones
+   necesitan la misma fuente verificable.
+3. **Neuroanatomía** (aprobada desde la Fase 3): pendiente, después de los músculos.
+
+Hecho además en esta fase: revisión académica progresiva (ADR 0032), correo con Resend y
+verificación obligatoria al abrir el registro (ADR 0034) y E2E en tres navegadores (ADR 0035).
+Los cursos siguen en la Fase 8.
 
 ### Fase 7. Aplicación móvil
 

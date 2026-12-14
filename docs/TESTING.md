@@ -16,14 +16,14 @@
 
 ## Inventario
 
-| Suite             | Herramientas                                         | Pruebas                                        | Cobertura                         | Umbral en la CI                                      |
-| ----------------- | ---------------------------------------------------- | ---------------------------------------------- | --------------------------------- | ---------------------------------------------------- |
-| Backend           | pytest, pytest-django, pytest-cov                    | 230                                            | 97,84 %                           | 90 %                                                 |
-| Web               | Vitest, React Testing Library, jsdom                 | 221                                            | 97,15 % sentencias, 87,76 % ramas | 90 % sentencias, 85 % ramas, 90 % funciones y líneas |
-| Núcleo del visor  | Vitest (Node, sin WebGL)                             | 102                                            | 99,72 % sentencias, 94,02 % ramas | 90 % sentencias, 85 % ramas, 90 % funciones y líneas |
-| Herramientas 3D   | Vitest (Node)                                        | 11 (2 solo con la versión de Node de `.nvmrc`) | —                                 | —                                                    |
-| Cliente de la API | Vitest                                               | 3                                              | —                                 | —                                                    |
-| Extremo a extremo | Playwright (Chromium, WebGL por software) y axe-core | 40 (29 de accesibilidad)                       | —                                 | —                                                    |
+| Suite             | Herramientas                                                         | Pruebas                                                                     | Cobertura                         | Umbral en la CI                                      |
+| ----------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------- | ---------------------------------------------------- |
+| Backend           | pytest, pytest-django, pytest-cov                                    | 272                                                                         | 97,93 %                           | 90 %                                                 |
+| Web               | Vitest, React Testing Library, jsdom                                 | 229                                                                         | 97,19 % sentencias, 88,05 % ramas | 90 % sentencias, 85 % ramas, 90 % funciones y líneas |
+| Núcleo del visor  | Vitest (Node, sin WebGL)                                             | 104                                                                         | 99,72 % sentencias, 93,89 % ramas | 90 % sentencias, 85 % ramas, 90 % funciones y líneas |
+| Herramientas 3D   | Vitest (Node)                                                        | 18 (1 solo con las fuentes de BodyParts3D y la versión de Node de `.nvmrc`) | —                                 | —                                                    |
+| Cliente de la API | Vitest                                                               | 3                                                                           | —                                 | —                                                    |
+| Extremo a extremo | Playwright (Chromium; en la CI, también Firefox y WebKit) y axe-core | 41 (29 de accesibilidad) por navegador                                      | —                                 | —                                                    |
 
 ### Backend (`apps/backend/tests`)
 
@@ -47,7 +47,11 @@
 | `core/test_health.py`                                | Estado con PostgreSQL y Redis reales y respuestas 503 ante fallos                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `core/test_errors.py`                                | Formato uniforme en 404, 405 y 500 (sin detalles internos), límite de paginación                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `core/test_audit.py`                                 | Auditoría: secretos ocultos y valores acotados                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `core/test_infrastructure.py`                        | Ajustes de prueba activos, tarea de Celery, esquema OpenAPI válido y completo, Swagger, administración, validaciones de los ajustes de producción (clave, hosts, `WEB_APP_URL` HTTPS y `DJANGO_NUM_PROXIES`) y `check --deploy`                                                                                                                                                                                                                                                                                   |
+| `core/test_infrastructure.py`                        | Ajustes de prueba activos, tarea de Celery, esquema OpenAPI válido y completo, Swagger, administración, validaciones de los ajustes de producción (clave, hosts, `WEB_APP_URL` HTTPS, `DJANGO_NUM_PROXIES`, clave de Resend y remitente con dominio propio) y `check --deploy`                                                                                                                                                                                                                                    |
+| `core/test_mail.py`                                  | Adaptador de Resend sin red: cuerpo de la API (texto, HTML, copias, respuesta y cabeceras), autorización e `Idempotency-Key`, rechazo y caída de la red, adjuntos, clave y URL HTTPS obligatorias                                                                                                                                                                                                                                                                                                                 |
+| `accounts/test_verified_email_requirement.py`        | Verificación obligatoria al abrir el registro: desactivada en desarrollo, `403 email_not_verified` al guardar el progreso o reportar sin verificar, lectura permitida y cuentas verificadas sin restricciones                                                                                                                                                                                                                                                                                                     |
+| `review/test_review.py`                              | Revisión académica: estado por versión (pendiente, aprobada, devuelta, no aplicable), solo revisores con titulación, independencia de quien preparó la versión, observaciones y aspectos obligatorios, historial y auditoría, restricción de la base de datos, API (ficha, relaciones y actividades) y administración (lectura sin edición, formulario, historial de solo lectura, filtro)                                                                                                                        |
+| `anatomy/test_skeleton_import.py`                    | Esqueleto real de BodyParts3D: la curación cubre los 147 conceptos del modelo, importación por el flujo de cuatro ojos con la procedencia aprobada por un administrador del sistema, fichas, nombres con su fuente, disco T12-L1, activo con tres niveles, 242 nodos verificados con lateralidad, idempotencia y rechazos                                                                                                                                                                                         |
 
 `pyproject.toml` fuerza `--ds=config.settings.test` porque `DJANGO_SETTINGS_MODULE`
 (definida en Docker) tendría prioridad; una prueba lo vigila.
@@ -126,6 +130,12 @@ por detrás del A). El nivel LOW tiene
 menos triángulos y usa Draco. Los GLB versionados coinciden con los metadatos de
 `seed_fictitious_content` y regenerarlos produce los mismos bytes.
 
+Las pruebas del **esqueleto** (Fase 6) comprueban el analizador OBJ (ejes, unidades y errores
+de formato), la lateralidad, el inventario de la fuente (242 mallas en 147 estructuras), los
+nodos con su concepto FMA y los GLB versionados (tamaño, SHA-256, triángulos, atribución,
+altura y lado). La regeneración idéntica solo se ejecuta con las fuentes de BodyParts3D
+(`BP3D_SOURCE_DIR`) y la versión de Node de `.nvmrc`.
+
 ### Extremo a extremo (`tests/e2e`)
 
 1. La portada carga y el estado del sistema consulta el backend real.
@@ -173,6 +183,12 @@ menos triángulos y usa Draco. Los GLB versionados coinciden con los metadatos d
     estructura, el visor con la guía y, con sesión, el panel, «Mi progreso» y la
     configuración, en los temas oscuro y claro (29 pruebas). Una auditoría automática no
     sustituye la revisión con lectores de pantalla.
+13. **Esqueleto real** (`specs/skeleton.spec.ts`): el modelo de BodyParts3D 4.0 se carga con
+    su licencia CC BY 4.0 y sin aviso de datos ficticios; un clic en el hueso frontal lo
+    selecciona y lo resalta; el clic en el coxal izquierdo indica el lado pulsado; la búsqueda
+    selecciona el fémur, que se aísla, se oculta y se vuelve a mostrar; la cámara gira y se
+    acerca con el teclado; no hay errores de renderizado; y la ficha completa muestra la
+    revisión académica pendiente y el identificador FMA.
 
 `tests/e2e/support/viewer.ts` reúne las utilidades del visor que comparten las
 especificaciones: el punto de pantalla de una coordenada del modelo en la vista anterior,
@@ -308,7 +324,9 @@ solo para la CI, sin fusión automática.
 3. **WebGL por software:** las E2E usan SwiftShader. La CI no mide rendimiento: los objetivos
    del [ADR 0027](decisions/0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md) exigen
    dispositivos reales.
-4. **Un solo navegador:** solo Chromium (ver los pendientes).
+4. **Navegadores:** en local solo Chromium (el entorno en la nube no puede descargar Firefox
+   ni WebKit). En la CI, los tres; Firefox se abre con ventana sobre Xvfb porque, sin
+   interfaz, no encuentra un controlador GL en el ejecutor (ADR 0035).
 5. **Modelo ficticio:** con una versión de Node distinta de la de `.nvmrc`, la prueba de
    regeneración idéntica se omite (las demás pruebas del modelo se ejecutan igual).
 6. **Imágenes de desarrollo:** el trabajo E2E construye las imágenes de Docker de desarrollo.
@@ -325,7 +343,6 @@ solo para la CI, sin fusión automática.
 | Regresión visual de escenas 3D con imágenes de referencia: el ruido de composición entre versiones de Chromium (ver arriba) exige generar las referencias en el mismo entorno que la CI | Por decidir (propuesta: con la imagen oficial de Playwright en la CI) |
 | Revisión con lectores de pantalla (NVDA, VoiceOver) y con usuarios; axe ya cubre lo automático (Fase 5)                                                                                 | Antes del lanzamiento                                                 |
 | Mediciones de rendimiento en dispositivos reales ([protocolo](performance/MEASUREMENT_PROTOCOL.md))                                                                                     | Faltan los dispositivos                                               |
-| Pruebas E2E en Firefox y WebKit (hoy solo Chromium). En la Fase 5 no se pudieron preparar: la red del entorno de desarrollo bloquea la descarga de esos navegadores de Playwright       | Por decidir: en la CI o permitiendo la descarga                       |
 | Pruebas en Android e iOS, memoria e interacción táctil                                                                                                                                  | 7                                                                     |
 | Pruebas de carga de la API                                                                                                                                                              | 10                                                                    |
 | Ejecutar `scripts/verify-environment.ps1` en Windows 11                                                                                                                                 | Cierre de la Fase 1 (equipo)                                          |

@@ -21,12 +21,12 @@
 
 ## Registro
 
-| ID       | Material                               | Autor o titular                                                                               | Fuente                                                            | Licencia                                                                                                            | Restricciones                                                                                                  | Uso comercial                                              | Compartir igual | Versión o fecha                      | Estado          |
-| -------- | -------------------------------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | --------------- | ------------------------------------ | --------------- |
-| PRV-0001 | Modelos de anatomía humana (Z-Anatomy) | Gauthier Kervyn, Marcin Zielinski y Lluís Vinent; modelo original BodyParts3D (Kousaku Okubo) | <https://github.com/Z-Anatomy/Models-of-human-anatomy>            | CC BY-SA 4.0 según `License.txt` (consultado el 9-12-2026)                                                          | Excluidos los componentes NC (oído interno, riñón) y los que no declaran licencia («Brainder», «White matter») | Por verificar tras elegir los archivos y la revisión legal | Sí (SA)         | Rama master, consultada el 9-12-2026 | `EN EVALUACIÓN` |
-| PRV-0002 | BodyParts3D                            | DBCLS, según la atribución de Z-Anatomy (por verificar)                                       | <https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html> | **Por verificar** en la fuente oficial: indicios de CC BY 4.0 vigente y de CC BY-SA 2.1 Japón en versiones antiguas | Dominio no accesible desde el entorno de desarrollo: lo verifica una persona                                   | Por verificar                                              | Por verificar   | Por registrar                        | `EN EVALUACIÓN` |
-| PRV-0003 | Terminologia Anatomica (TA2)           | FIPAT (por verificar)                                                                         | Por registrar                                                     | Por confirmar                                                                                                       | Traducciones al español con derechos propios                                                                   | Por verificar                                              | Por verificar   | Por registrar                        | `EN EVALUACIÓN` |
-| PRV-0004 | OpenStax Anatomy and Physiology        | OpenStax, Rice University (por verificar)                                                     | <https://openstax.org/>                                           | CC BY 4.0 (libros)                                                                                                  | Figuras de terceros con otras licencias                                                                        | Sí, con atribución (CC BY)                                 | No              | Por registrar                        | `EN EVALUACIÓN` |
+| ID       | Material                               | Autor o titular                                                                                | Fuente                                                                      | Licencia                                                                                                                                      | Restricciones                                                                                                   | Uso comercial                                              | Compartir igual | Versión o fecha                                    | Estado                                                                                                              |
+| -------- | -------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | --------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| PRV-0001 | Modelos de anatomía humana (Z-Anatomy) | Gauthier Kervyn, Marcin Zielinski y Lluís Vinent; modelo original BodyParts3D (Kousaku Okubo)  | <https://github.com/Z-Anatomy/Models-of-human-anatomy>                      | CC BY-SA 4.0 según `License.txt` (consultado el 9-12-2026)                                                                                    | Excluidos los componentes NC (oído interno, riñón) y los que no declaran licencia («Brainder», «White matter»)  | Por verificar tras elegir los archivos y la revisión legal | Sí (SA)         | Rama master, consultada el 9-12-2026               | `EN EVALUACIÓN`                                                                                                     |
+| PRV-0002 | BodyParts3D                            | The Database Center for Life Science (DBCLS), Research Organization of Information and Systems | <https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html>           | CC BY 4.0, según [lic.html](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) (actualizada el 27-02-2025), verificada el 13-12-2026 | Ninguna adicional; solo la Release 4.0 descargada de LATEST (los README antiguos declaraban CC BY-SA 2.1 Japón) | Sí, con atribución                                         | No              | Release 4.0 (19-06-2013), descargada el 13-12-2026 | `EN EVALUACIÓN` hasta que la apruebe un administrador del sistema (uso autorizado por el responsable el 13-12-2026) |
+| PRV-0003 | Terminologia Anatomica (TA2)           | FIPAT (por verificar)                                                                          | Por registrar                                                               | Por confirmar                                                                                                                                 | Traducciones al español con derechos propios                                                                    | Por verificar                                              | Por verificar   | Por registrar                                      | `EN EVALUACIÓN`                                                                                                     |
+| PRV-0004 | OpenStax Anatomy and Physiology 2e     | OpenStax, Rice University (J. Gordon Betts y otros)                                            | <https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction> | **CC BY-NC-SA 4.0** (verificada el 14-12-2026; no CC BY 4.0, como se anotó al principio)                                                      | No comercial; prohíbe ingerir el libro en modelos de lenguaje o productos de IA generativa sin permiso escrito  | No                                                         | Sí (SA)         | 2e (20-04-2022)                                    | `EN EVALUACIÓN` · **no usar**                                                                                       |
 
 El modelo geométrico **ficticio** de desarrollo y su esquema PNG (Fase 5) no figuran aquí
 porque no son material de terceros: los genera el propio proyecto (`tools/asset-pipeline`,
@@ -56,6 +56,37 @@ literales).
 
   No consta desde qué versión rige cada una. **Pendiente** de que una persona la consulte en
   <https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html>.
+
+## Verificación de BodyParts3D (13 de diciembre de 2026)
+
+Con el dominio permitido en el entorno, se consultaron de primera mano `lic.html`,
+`download.html` y `README_e.html`:
+
+- **Licencia:** CC BY 4.0 (página actualizada el 27-02-2025). Atribución exigida:
+  «BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0
+  International».
+- **Versión:** Release 4.0 (19-06-2013). Archivos usados, con su tamaño y su SHA-256, en
+  `apps/backend/apps/anatomy/data/bodyparts3d/skeleton_model.json`; el ZIP de mallas es
+  `isa_BP3D_4.0_obj_99.zip` (SHA-256 `ac7d9ab0…504793`).
+- **Literatura:** Mitsuhashi N, Fujieda K, Tamura T, Kawamoto S, Takagi T, Okubo K.
+  BodyParts3D: 3D structure database for anatomical concepts. Nucleic Acids Res. 2008, PMID 18835852.
+- **Modificaciones** (esqueleto): conversión a GLB con un nodo por archivo, cambio de ejes y
+  unidades, tres niveles de detalle, compresión Draco, materiales propios y exclusión de un
+  duplicado exacto (ADR 0033).
+- **Decisión del responsable (13-12-2026):** usar los datos CC BY 4.0 con atribución, sin
+  suponer que los archivos antiguos tienen la misma licencia.
+
+La ficha PRV-0002 tiene completos todos los pasos: la aprobación la registra un administrador
+del sistema (en la administración o con `import_bodyparts3d_skeleton --approver`).
+
+## OpenStax Anatomy and Physiology 2e (14 de diciembre de 2026)
+
+La licencia vigente, según los avisos de reutilización de cada página del libro (pie «© Jun 12,
+2026 OpenStax»), es **CC BY-NC-SA 4.0**, y el libro «may not be used in the training of large
+language models or otherwise be ingested into large language models or generative AI
+offerings without OpenStax's prior written permission». Es incompatible con el uso comercial y
+con el trabajo asistido por IA del proyecto: **no se usa**, ni siquiera para verificar citas. Se
+borraron las copias descargadas sin leer su contenido anatómico.
 
 ## Ficha de incorporación
 

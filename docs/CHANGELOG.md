@@ -2,9 +2,49 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 [versionado semántico](https://semver.org/lang/es/). La versión del contrato de la API
-(hoy `1.4.0`) se versiona por separado ([API_SPECIFICATION](API_SPECIFICATION.md)).
+(hoy `1.5.0`) se versiona por separado ([API_SPECIFICATION](API_SPECIFICATION.md)).
 
 ## [Sin publicar]
+
+Fase 6, primera entrega anatómica real (decisiones del responsable del 13-12-2026). Contrato
+de la API 1.5.0, compatible. La fase sigue abierta: faltan los músculos y la neuroanatomía.
+
+### Añadido
+
+- **Esqueleto humano real de BodyParts3D 4.0** (CC BY 4.0; ADR 0033): pipeline OBJ → GLB
+  determinista con 242 nodos y tres niveles de detalle con Draco; 147 estructuras reales
+  publicadas por el flujo de cuatro ojos con `import_bodyparts3d_skeleton` (nombres, forma,
+  regiones, sistemas, FMA y citas verificables), activo aprobado y mapeo verificado con
+  lateralidad. Revisión académica pendiente y visible.
+- **Revisión académica progresiva** (ADR 0032): rol `ACADEMIC_REVIEWER` con perfil y titulación,
+  historial inmutable por versión, decisiones (aprobar, devolver con observaciones y
+  correcciones, observar), independencia respecto a quien preparó la versión, formulario e
+  historial en la administración y estado `academic_review` en la API y la web.
+- **Visor:** al pulsar un hueso par, el panel indica el lado pulsado.
+- **Correo con Resend** (ADR 0034): adaptador desacoplado `apps.core.mail.ResendEmailBackend`
+  (clave por entorno) y verificación del correo obligatoria al abrir el registro
+  (`ACCOUNTS_REQUIRE_VERIFIED_EMAIL`): las cuentas sin verificar no guardan progreso ni
+  reportan.
+- **E2E** del esqueleto real y en **Chromium, Firefox y WebKit** en la CI (ADR 0035).
+- **Mediciones** del esqueleto (docs/performance/SKELETON_MEASUREMENTS.md).
+
+### Cambiado
+
+- La licencia se muestra con su versión («CC BY 4.0») en el manifiesto y la API.
+- Neuroanatomía: aprobada desde la Fase 3 (aclaración del 13-12-2026); se corrigió la
+  documentación que la daba por propuesta.
+- Las E2E existentes ya no suponen que solo hay contenido ficticio.
+
+### Corregido
+
+- Traducciones al español que faltaban en los filtros del glosario y de la bibliografía.
+
+### Seguridad
+
+- Producción no arranca sin `RESEND_API_KEY` ni con un remitente de buzón gratuito o sin
+  dominio.
+- PRV-0004 (OpenStax) corregido: CC BY-NC-SA 4.0 y prohibición de ingerirlo en modelos de
+  lenguaje; no se usa.
 
 ## [0.5.0] - 2026-12-13
 

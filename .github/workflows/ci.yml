@@ -162,9 +162,17 @@ jobs:
       - name: Levantar el stack completo
         run: docker compose up -d --build --wait --wait-timeout 600
 
-      # El visor 3D se prueba con el modelo geométrico FICTICIO (nunca contenido real).
+      # El visor 3D se prueba con el modelo geométrico FICTICIO...
       - name: Datos ficticios para el visor 3D
         run: docker compose exec -T backend python manage.py seed_fictitious_content
+
+      # ...y con el esqueleto REAL de BodyParts3D 4.0 (Fase 6), que publican las cuentas de
+      # desarrollo del paso anterior por el flujo de cuatro ojos (revisión académica pendiente).
+      - name: Esqueleto real de BodyParts3D para el visor 3D
+        run: >-
+          docker compose exec -T backend python manage.py import_bodyparts3d_skeleton
+          --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com
+          --approver sistemas.ficticio@example.com
 
       # Falla pronto y con un mensaje claro si la web no puede servir sus módulos. La
       # cabecera es la de una petición de script del navegador: sin ella, Vite responde

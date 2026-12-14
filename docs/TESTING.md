@@ -182,8 +182,11 @@ unidades por canal, el ruido de composición observado en GitHub. Si la imagen n
 o no cambia, el error describe qué píxeles cambian, si el lienzo cambió de tamaño, si WebGL
 siguió pintando y qué texto había encima.
 
-Las pruebas del visor necesitan los datos ficticios (`seed_fictitious_content`): la CI los
-crea antes de las E2E. Playwright arranca Chromium con WebGL por software (SwiftShader:
+Las pruebas del visor necesitan los datos ficticios (`seed_fictitious_content`) y la del
+esqueleto real (`specs/skeleton.spec.ts`), el esqueleto de BodyParts3D 4.0
+(`import_bodyparts3d_skeleton`): la CI crea ambos antes de las E2E. La prueba del esqueleto
+hace clic en puntos de la superficie calculados con la geometría del nivel HIGH
+(`support/skeleton.ts`); si se regenera el modelo, hay que recalcularlos. Playwright arranca Chromium con WebGL por software (SwiftShader:
 `--use-angle=swiftshader --enable-unsafe-swiftshader`), que funciona en máquinas sin GPU.
 
 ## Cómo ejecutarlas
@@ -203,8 +206,9 @@ pnpm --filter @anatomy-lab/web test:coverage
 pnpm --filter @anatomy-lab/viewer-core test:coverage
 pnpm --filter @anatomy-lab/asset-tools test
 
-# E2E (stack levantado y datos ficticios creados; instalar el navegador una vez)
+# E2E (stack levantado, datos ficticios y esqueleto real creados; instalar el navegador una vez)
 docker compose exec backend python manage.py seed_fictitious_content
+docker compose exec backend python manage.py import_bodyparts3d_skeleton --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
 pnpm --filter @anatomy-lab/e2e browsers:install
 pnpm e2e
 ```

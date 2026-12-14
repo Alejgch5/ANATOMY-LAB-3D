@@ -65,7 +65,8 @@ const PUBLIC_PAGES: { path: string; ready: (page: Page) => Promise<void> }[] = [
   },
   {
     path: '/library?seccion=bibliography',
-    ready: (page) => expect(page.getByRole('button', { name: 'Ver dónde se cita' })).toBeVisible(),
+    ready: (page) =>
+      expect(page.getByRole('button', { name: 'Ver dónde se cita' }).first()).toBeVisible(),
   },
   {
     path: '/login',

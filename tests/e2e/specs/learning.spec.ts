@@ -63,7 +63,8 @@ test('catálogo, actividad legible sin 3D y biblioteca, sin iniciar sesión', as
     await nav(page).getByRole('link', { name: 'Biblioteca' }).click();
     await expect(page.getByRole('heading', { name: 'Biblioteca', level: 1 })).toBeVisible();
     await page.getByRole('button', { name: 'm', exact: true }).click();
-    await expect(page.getByText('5 términos')).toBeVisible();
+    // El recuento depende de si se importó el esqueleto real (Mandíbula, Maxilar...).
+    await expect(page.getByText(/^\d+ términos$/)).toBeVisible();
     await expect(page.getByText('[FICTICIO] Musculus exempli A')).toHaveAttribute('lang', 'la');
 
     await page.getByRole('tab', { name: 'Imágenes' }).click();
@@ -79,7 +80,11 @@ test('catálogo, actividad legible sin 3D y biblioteca, sin iniciar sesión', as
     await expect(
       page.getByText('Citas: 12 en estructuras · 20 en relaciones · 4 en actividades'),
     ).toBeVisible();
-    await page.getByRole('button', { name: 'Ver dónde se cita' }).click();
+    await page
+      .getByRole('listitem')
+      .filter({ hasText: 'Autoría Ficticia' })
+      .getByRole('button', { name: 'Ver dónde se cita' })
+      .click();
     await expect(page.getByRole('link', { name: DISSECTION })).toBeVisible();
   });
 });

@@ -25,6 +25,7 @@ import type {
   CameraView,
   IsolationMode,
   LabelsMode,
+  Laterality,
   Locale,
   ManifestFile,
   PlaneAxis,
@@ -58,8 +59,8 @@ const PLANE_AXES: readonly PlaneAxis[] = ['SAGITTAL', 'CORONAL', 'TRANSVERSE'];
 const MAX_BENCHMARKS = 5;
 
 export interface ViewerEvents extends Record<string, unknown> {
-  /** Estructura pulsada en el modelo (null = clic en el vacío). */
-  pick: { structureId: string | null; additive: boolean };
+  /** Estructura pulsada en el modelo (null = clic en el vacío) y lateralidad del nodo. */
+  pick: { structureId: string | null; additive: boolean; laterality: Laterality | null };
   error: LoadError;
   loaded: { url: string; lod: string; fromCache: boolean };
   /** Hay que pintar otro fotograma (pintado bajo demanda). */
@@ -586,6 +587,7 @@ export class AnatomyViewer {
 
   select(id: string | null, additive = false): void {
     if (id !== null && !this.registry.has(id)) return;
+    this.store.update({ pickedSide: null });
     this.selection.select(id, additive);
   }
 
@@ -606,10 +608,14 @@ export class AnatomyViewer {
   /** Selección desde coordenadas normalizadas (-1 a 1). Devuelve la estructura pulsada. */
   pickAt(ndc: Vector2, additive = false): string | null {
     if (!this.attachment) return null;
-    const id = this.raycast.pick(ndc, this.attachment.camera)?.structureId ?? null;
+    const hit = this.raycast.pick(ndc, this.attachment.camera);
+    const id = hit?.structureId ?? null;
+    const laterality = hit ? this.registry.lateralityOf(hit.mesh) : null;
+    const side = laterality === 'LEFT' || laterality === 'RIGHT' ? laterality : null;
+    this.store.update({ pickedSide: id && side ? { structureId: id, laterality: side } : null });
     if (id) this.selection.select(id, additive);
     else if (!additive) this.selection.clear();
-    this.events.emit('pick', { structureId: id, additive });
+    this.events.emit('pick', { structureId: id, additive, laterality });
     return id;
   }
 

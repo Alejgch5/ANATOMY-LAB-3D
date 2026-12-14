@@ -42,6 +42,13 @@ export interface ViewerState {
   isolated: string[] | null;
   isolationMode: IsolationMode;
   selection: string[];
+  /**
+   * Lado (izquierdo o derecho) de la estructura par que se pulsó en el modelo. Las
+   * estructuras son genéricas y la lateralidad está en los nodos (ADR 0015): seleccionar el
+   * fémur resalta los dos, pero el clic dice cuál era. Null si la selección no vino de un clic
+   * en una instancia lateral.
+   */
+  pickedSide: { structureId: string; laterality: 'LEFT' | 'RIGHT' } | null;
   hovered: string | null;
   dissectionLevel: number;
   dissectionSteps: LayerKey[];
@@ -76,6 +83,7 @@ export function initialState(quality: QualityName): ViewerState {
     isolated: null,
     isolationMode: 'hide',
     selection: [],
+    pickedSide: null,
     hovered: null,
     dissectionLevel: 0,
     dissectionSteps: [],

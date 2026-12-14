@@ -188,6 +188,22 @@ archivo nuevo con los datos antiguos):
 docker compose exec backend python manage.py seed_fictitious_content --reset
 ```
 
+### Esqueleto real (BodyParts3D 4.0)
+
+La primera entrega anatómica **real** (Fase 6): 147 estructuras del esqueleto, el modelo 3D con
+tres niveles de detalle y sus 242 nodos. El comando publica por el flujo de cuatro ojos con dos
+cuentas editoras distintas y, si la procedencia PRV-0002 aún está en evaluación, la aprueba un
+administrador del sistema. En desarrollo sirven las cuentas que crea `seed_fictitious_content`:
+
+```powershell
+docker compose exec backend python manage.py import_bodyparts3d_skeleton --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
+```
+
+Es idempotente (una segunda ejecución no cambia nada). El contenido es real, con la revisión
+académica **pendiente** y visible en la ficha. Los archivos GLB se sirven desde
+`apps/web/dev-assets/bodyparts3d/esqueleto/v1/`. Detalle en
+[apps/backend/apps/anatomy/data/bodyparts3d/README.md](../../apps/backend/apps/anatomy/data/bodyparts3d/README.md).
+
 ### Atlas
 
 Abre <http://localhost:5173/atlas>: buscador, exploración por sistemas y regiones, fichas
@@ -318,21 +334,21 @@ El servidor de Vite reenvía `/api` a `API_PROXY_TARGET` (por defecto
 
 ## 8. Direcciones y servicios
 
-| Servicio                 | Dirección                                          | Notas                                                                              |
-| ------------------------ | -------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Web                      | <http://localhost:5173>                            | React + Vite con recarga en caliente                                               |
-| Estado del sistema       | <http://localhost:5173/status>                     | Consulta `/api/v1/health/`                                                         |
-| API                      | <http://localhost:8000/api/v1/>                    | También accesible a través de la web (`/api`)                                      |
-| Documentación API        | <http://localhost:8000/api/v1/docs/>               | Swagger UI (solo con `API_DOCS_ENABLED=true`)                                      |
-| Esquema OpenAPI          | <http://localhost:8000/api/v1/schema/>             | Ídem                                                                               |
-| Administración editorial | <http://localhost:8000/admin/>                     | Por roles (ANATOMY_EDITOR, SYSTEM_ADMIN); ruta configurable con `DJANGO_ADMIN_URL` |
-| API anatómica            | <http://localhost:5173/api/v1/anatomy/structures/> | Lectura pública del contenido publicado                                            |
-| Visor 3D                 | <http://localhost:5173/viewer>                     | Requiere `seed_fictitious_content`; modelo ficticio en `/dev-assets/`              |
-| Aprendizaje              | <http://localhost:5173/learning>                   | Requiere `seed_fictitious_content`; actividades ficticias                          |
-| Biblioteca               | <http://localhost:5173/library>                    | Glosario, imágenes y bibliografía citada                                           |
-| Correos de desarrollo    | `apps/backend/tmp/emails/`                         | Un archivo por envío (verificación y restablecimiento)                             |
-| PostgreSQL               | `localhost:5432`                                   | Usuario y base `anatomy_lab` (solo desarrollo)                                     |
-| Redis                    | `localhost:6379`                                   | DB 0 caché, DB 1 Celery, DB 15 pruebas                                             |
+| Servicio                 | Dirección                                          | Notas                                                                                        |
+| ------------------------ | -------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Web                      | <http://localhost:5173>                            | React + Vite con recarga en caliente                                                         |
+| Estado del sistema       | <http://localhost:5173/status>                     | Consulta `/api/v1/health/`                                                                   |
+| API                      | <http://localhost:8000/api/v1/>                    | También accesible a través de la web (`/api`)                                                |
+| Documentación API        | <http://localhost:8000/api/v1/docs/>               | Swagger UI (solo con `API_DOCS_ENABLED=true`)                                                |
+| Esquema OpenAPI          | <http://localhost:8000/api/v1/schema/>             | Ídem                                                                                         |
+| Administración editorial | <http://localhost:8000/admin/>                     | Por roles (ANATOMY_EDITOR, SYSTEM_ADMIN); ruta configurable con `DJANGO_ADMIN_URL`           |
+| API anatómica            | <http://localhost:5173/api/v1/anatomy/structures/> | Lectura pública del contenido publicado                                                      |
+| Visor 3D                 | <http://localhost:5173/viewer>                     | `seed_fictitious_content` (modelo ficticio) e `import_bodyparts3d_skeleton` (esqueleto real) |
+| Aprendizaje              | <http://localhost:5173/learning>                   | Requiere `seed_fictitious_content`; actividades ficticias                                    |
+| Biblioteca               | <http://localhost:5173/library>                    | Glosario, imágenes y bibliografía citada                                                     |
+| Correos de desarrollo    | `apps/backend/tmp/emails/`                         | Un archivo por envío (verificación y restablecimiento)                                       |
+| PostgreSQL               | `localhost:5432`                                   | Usuario y base `anatomy_lab` (solo desarrollo)                                               |
+| Redis                    | `localhost:6379`                                   | DB 0 caché, DB 1 Celery, DB 15 pruebas                                                       |
 
 Los puertos publicados se cambian en `.env` (`POSTGRES_HOST_PORT`, `REDIS_HOST_PORT`,
 `BACKEND_HOST_PORT`, `WEB_HOST_PORT`).

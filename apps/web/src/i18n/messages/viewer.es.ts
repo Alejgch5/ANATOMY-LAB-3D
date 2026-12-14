@@ -163,6 +163,7 @@ export const viewerEs = {
     type: 'Tipo',
     layer: 'Capa',
     laterality: 'Lateralidad',
+    pickedSide: 'Lado pulsado',
     systems: 'Sistemas',
     regions: 'Regiones',
     description: 'Descripción',
@@ -208,6 +209,7 @@ export const viewerEs = {
     focus: 'Encuadrar la selección',
     view: 'Vista',
   },
+  sides: { LEFT: 'Izquierdo', RIGHT: 'Derecho' },
   lateralities: {
     LEFT: 'Izquierda',
     RIGHT: 'Derecha',

@@ -132,10 +132,15 @@ jobs:
         run: pnpm build
 
   e2e:
-    name: E2E (Playwright sobre Docker Compose)
+    # Chromium, Firefox y WebKit (decisión del 13-12-2026). En local se prueba con Chromium.
+    name: E2E ${{ matrix.browser }} (Playwright sobre Docker Compose)
     needs: [backend, frontend]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@v5
 
@@ -154,10 +159,10 @@ jobs:
       # reemplaza al no poder escribir en ellos, y el núcleo desmonta esos volúmenes dentro
       # del contenedor web: Vite deja de encontrar sus archivos y responde 404 a
       # /@vite/client. Ver la sección «Integración continua» de docs/TESTING.md.
-      - name: Instalar Playwright y Chromium
+      - name: Instalar Playwright y ${{ matrix.browser }}
         run: |
           pnpm install --frozen-lockfile --filter @anatomy-lab/e2e
-          pnpm --filter @anatomy-lab/e2e exec playwright install --with-deps chromium
+          pnpm --filter @anatomy-lab/e2e exec playwright install --with-deps ${{ matrix.browser }}
 
       - name: Levantar el stack completo
         run: docker compose up -d --build --wait --wait-timeout 600
@@ -186,6 +191,8 @@ jobs:
 
       - name: Pruebas E2E
         run: pnpm e2e
+        env:
+          E2E_BROWSERS: ${{ matrix.browser }}
 
       - name: Registros de Docker Compose
         if: failure()
@@ -198,7 +205,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: e2e-informes
+          name: e2e-informes-${{ matrix.browser }}
           path: |
             tests/e2e/playwright-report/
             tests/e2e/test-results/

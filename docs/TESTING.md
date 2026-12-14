@@ -214,8 +214,16 @@ pnpm e2e
 ```
 
 Variables de las E2E: `E2E_BASE_URL` (por defecto `http://localhost:5173`),
-`E2E_CHROMIUM_EXECUTABLE` (navegador ya instalado, opcional) y `E2E_MAIL_DIR` (buzón de
-desarrollo; por defecto `apps/backend/tmp/emails`). Las E2E de la cuenta hacen seis peticiones
+`E2E_CHROMIUM_EXECUTABLE` (navegador ya instalado, opcional), `E2E_BROWSERS` (navegadores
+separados por comas: `chromium`, `firefox`, `webkit`; por defecto solo `chromium`) y
+`E2E_MAIL_DIR` (buzón de desarrollo; por defecto `apps/backend/tmp/emails`).
+
+**Navegadores** (decisión del responsable del 13-12-2026): en local se prueba con Chromium; la
+CI de GitHub Actions ejecuta las mismas E2E en Chromium, Firefox y WebKit, cada uno en su
+trabajo (`E2E chromium`, `E2E firefox`, `E2E webkit`). Firefox arranca con
+`webgl.force-enabled` para tener WebGL sin GPU. En el entorno de desarrollo en la nube no se
+pueden descargar Firefox ni WebKit (el proxy bloquea la descarga de Playwright): ahí solo se
+prueba Chromium. Las E2E de la cuenta hacen seis peticiones
 de cuenta: en desarrollo el límite es de 30 por minuto, así que se pueden repetir seguidas.
 
 En un clon nuevo, instala las dependencias en el anfitrión (`pnpm install`) **antes** del

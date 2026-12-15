@@ -6,6 +6,7 @@ lector y las reglas; los datos reales son los de apps/anatomy/data/fma/fma_relat
 
 import hashlib
 import json
+from collections import Counter
 from io import StringIO
 from pathlib import Path
 
@@ -25,8 +26,10 @@ from apps.anatomy.management.commands.import_fma_relations import load_relations
 from apps.anatomy.models import (
     AnatomicalStructure,
     PublishedRelationship,
+    StructureExternalId,
     StructureRelationship,
 )
+from apps.anatomy.rules import relationship_errors
 from apps.assets.choices import ProvenanceStatus
 from apps.assets.models import ProvenanceRecord
 from apps.core.editorial import AcademicStatus
@@ -89,6 +92,16 @@ SYNTHETIC_OWL = """<?xml version="1.0"?>
     </owl:Axiom>
 </rdf:RDF>
 """
+
+
+def curated_english_names() -> dict[str, str]:
+    """Nombre inglés preferido de cada concepto FMA curado (esqueleto y cuerpo)."""
+    names: dict[str, str] = {}
+    for path in sorted(extract_command.CURATION_DIR.glob("*_structures.json")):
+        for entry in json.loads(path.read_text(encoding="utf-8"))["structures"]:
+            if entry.get("fma"):
+                names[entry["fma"]] = entry["names"]["en"]["preferred"]
+    return names
 
 
 @pytest.fixture
@@ -158,8 +171,11 @@ def test_lateral_classes_map_to_the_generic_structure_and_reflexive_pairs_are_ex
         ("FMA900004", "FMA900002"),
     ]
     assert relation["evidence"][0]["subject_label"] == "Right test bone"
+    assert relation["modality"] == ""
+    assert document["fma_structures"] == []
     [excluded] = document["excluded"]
-    assert excluded["structure"] == "FMA900001"  # «Left test bone» con «Right test bone»
+    # «Left test bone» con «Right test bone»: reflexiva al quitar el lado.
+    assert (excluded["source"], excluded["target"]) == ("FMA900001", "FMA900001")
     assert [item["subject"] for item in excluded["evidence"]] == ["FMA900005"]
 
 
@@ -186,11 +202,13 @@ def test_the_extract_command_writes_the_versioned_file(
         call_command("extract_fma_relations", source=path, output=output)
 
     monkeypatch.setitem(extract_command.FMA_RELEASE, "sha256", digest)
-    monkeypatch.setattr(extract_command, "curated_concepts", lambda: {"FMA900001", "FMA900003"})
+    monkeypatch.setattr(
+        extract_command, "curated_types", lambda: {"FMA900001": "BONE", "FMA900003": "BONE"}
+    )
     out = StringIO()
     call_command("extract_fma_relations", source=path, output=output, stdout=out)
 
-    assert "1 relaciones entre 2 estructuras (1 excluidas" in out.getvalue()
+    assert "1 relaciones entre 2 estructuras (1 ARTICULATES_WITH); 1 excluidas" in out.getvalue()
     written = json.loads(output.read_text(encoding="utf-8"))
     assert written["source"]["sha256"] == digest
     assert len(written["relationships"]) == 1
@@ -201,38 +219,53 @@ def test_the_extract_command_writes_the_versioned_file(
 
 
 def test_the_extract_command_needs_curated_structures(synthetic_owl, monkeypatch) -> None:
-    monkeypatch.setattr(extract_command, "curated_concepts", set)
+    monkeypatch.setattr(extract_command, "curated_types", dict)
     with pytest.raises(CommandError, match="No hay estructuras curadas"):
         call_command("extract_fma_relations", source=synthetic_owl[0])
 
 
 def test_the_versioned_relations_come_from_the_verified_release() -> None:
     document = load_relations()
-    skeleton = json.loads(
-        (extract_command.CURATION_DIR / "skeleton_structures.json").read_text(encoding="utf-8")
-    )["structures"]
-    types = {entry["fma"]: entry["type"] for entry in skeleton if entry["fma"]}
+    types = extract_command.curated_types()
+    nerves = {entry["fma"]: entry["type"] for entry in document["fma_structures"]}
 
     assert document["source"] == FMA_RELEASE
     assert document["missing_in_fma"] == []
-    assert document["structures"] == len(curated_concepts()) == 146
+    assert document["structures"] == len(types) == len(curated_concepts()) == 1043
+    assert set(nerves.values()) <= {"NERVE", "PLEXUS", "GANGLION"}
+    assert not set(nerves) & set(types)
     relationships = document["relationships"]
-    assert len(relationships) == 172
-    pairs = [(entry["source"], entry["target"]) for entry in relationships]
-    assert len(set(pairs)) == len(pairs)
+    counts = Counter(entry["type"] for entry in relationships)
+    assert counts["ARTICULATES_WITH"] == 173
+    assert counts["INNERVATES"] > 200
+    keys = [(entry["type"], entry["source"], entry["target"]) for entry in relationships]
+    assert len(set(keys)) == len(keys)
     for entry in relationships:
-        assert entry["type"] == "ARTICULATES_WITH"
-        assert entry["source"] < entry["target"]
-        assert {types[entry["source"]], types[entry["target"]]} <= {"BONE", "CARTILAGE"}
-        assert entry["evidence"]
+        source_type = types.get(entry["source"]) or nerves[entry["source"]]
+        target_type = types.get(entry["target"]) or nerves[entry["target"]]
+        assert relationship_errors(entry["type"], source_type, target_type, entry["modality"]) == {}
+        assert entry["source"] != entry["target"]
+        if entry["type"] == "ARTICULATES_WITH":
+            assert entry["source"] < entry["target"]
+        assert entry["modality"] == ("VENOUS" if entry["type"] == "DRAINS_TO" else "")
         for item in entry["evidence"]:
-            assert item["property"] == "articulates_with"
             assert item["subject_label"]
             assert item["object_label"]
-    humerus = {pair for pair in pairs if "FMA13303" in pair}
-    assert humerus == {("FMA13303", "FMA13394"), ("FMA13303", "FMA23463"), ("FMA13303", "FMA23466")}
-    excluded = {entry["structure"] for entry in document["excluded"]}
-    assert len(excluded) == 4  # parietal, nasal, maxilar y palatino: izquierdo con derecho
+    pairs = {(entry["source"], entry["target"]) for entry in relationships}
+    humerus = {pair for pair in pairs if "FMA13303" in pair and pair[0] < pair[1]}
+    assert {("FMA13303", "FMA13394"), ("FMA13303", "FMA23463"), ("FMA13303", "FMA23466")} <= humerus
+    # El nervio mediano, sin malla en BodyParts3D, inerva el oponente del pulgar.
+    names = curated_english_names()
+    opponens = next(key for key, name in names.items() if name == "Opponens pollicis")
+    assert ("INNERVATES", "FMA14385", opponens) in keys
+    assert nerves["FMA14385"] == "NERVE"
+    # Las cuatro suturas entre los huesos izquierdo y derecho no caben en una estructura genérica.
+    reflexive = {
+        names[entry["source"]]
+        for entry in document["excluded"]
+        if entry["type"] == "ARTICULATES_WITH" and entry["source"] == entry["target"]
+    }
+    assert reflexive == {"Parietal bone", "Nasal bone", "Maxilla", "Palatine bone"}
 
 
 def test_a_file_from_another_release_is_rejected(tmp_path) -> None:
@@ -263,10 +296,40 @@ class TestImport:
         call_command("import_fma_relations", stdout=out, **options)
         return out.getvalue()
 
-    def test_without_structures_nothing_is_created(self, editor, reviewer, system_admin) -> None:
+    @staticmethod
+    def expected_between(concepts: set[str]) -> int:
+        """Relaciones del archivo cuyos dos extremos están entre los conceptos dados."""
+        document = load_relations()
+        return sum(
+            1
+            for entry in document["relationships"]
+            if entry["source"] in concepts and entry["target"] in concepts
+        )
+
+    def test_without_structures_only_the_nerves_are_created(
+        self, editor, reviewer, system_admin
+    ) -> None:
+        document = load_relations()
+        nerves = {entry["fma"] for entry in document["fma_structures"]}
+        between = self.expected_between(nerves)
+        omitted = len(document["relationships"]) - between
+
         output = self.run(editor=editor.email, verifier=reviewer.email, approver=system_admin.email)
-        assert "0 relaciones nuevas publicadas (0 ya existían; 172 omitidas" in output
-        assert not StructureRelationship.objects.exists()
+
+        assert f"{len(nerves)} nervios sin modelo 3D nuevos" in output
+        assert (
+            f"{between} relaciones nuevas publicadas (0 ya existían; {omitted} omitidas" in output
+        )
+        assert "0 rechazadas" in output
+        assert StructureRelationship.objects.count() == between
+        median = AnatomicalStructure.objects.get(
+            external_ids__system=ExternalIdSystem.FMA, external_ids__value="FMA14385"
+        )
+        card = median.published.card
+        assert card["names"]["es"]["preferred"] == "Nervio mediano"
+        assert card["names"]["en"]["preferred"] == "Median nerve"
+        assert median.structure_type == "NERVE"
+        assert "no tiene modelo 3D" in card["description"]["es"]
 
     def test_the_provenance_must_be_approved_by_a_system_administrator(
         self, editor, reviewer
@@ -307,14 +370,22 @@ class TestImport:
 
         output = self.run(editor=editor.email, verifier=reviewer.email, approver=system_admin.email)
 
-        assert "172 relaciones nuevas publicadas (0 ya existían; 0 omitidas" in output
+        skeleton = set(
+            StructureExternalId.objects.filter(system=ExternalIdSystem.FMA).values_list(
+                "value", flat=True
+            )
+        )
+        nerves = {entry["fma"] for entry in load_relations()["fma_structures"]}
+        expected = self.expected_between(skeleton | nerves)
+        assert f"{expected} relaciones nuevas publicadas (0 ya existían;" in output
+        assert "0 rechazadas" in output
         provenance = ProvenanceRecord.objects.get(code="PRV-0005")
         assert (provenance.status, provenance.approved_by) == (
             ProvenanceStatus.APPROVED,
             system_admin,
         )
         published = PublishedRelationship.objects.all()
-        assert published.count() == 172
+        assert published.count() == expected
         assert set(published.values_list("academic_status", flat=True)) == {AcademicStatus.PENDING}
         relationship = StructureRelationship.objects.first()
         assert (relationship.submitted_by, relationship.verified_by) == (editor, reviewer)
@@ -339,5 +410,5 @@ class TestImport:
         assert {item["direction"] for item in items} == {"symmetric"}
 
         again = self.run(editor=editor.email, verifier=reviewer.email)
-        assert "0 relaciones nuevas publicadas (172 ya existían; 0 omitidas" in again
-        assert StructureRelationship.objects.count() == 172
+        assert f"0 relaciones nuevas publicadas ({expected} ya existían;" in again
+        assert StructureRelationship.objects.count() == expected

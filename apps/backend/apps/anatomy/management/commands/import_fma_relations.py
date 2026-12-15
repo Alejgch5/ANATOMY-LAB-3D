@@ -10,15 +10,19 @@ Antes, la ficha de procedencia de FMA (PRV-0005 en una base de datos nueva; se b
 fuente) debe estar aprobada por un administrador del sistema (en la administración o con
 ``--approver``) y registrar el mismo archivo de FMA (suma SHA-256).
 
-Solo se importan las relaciones cuyos dos extremos existen ya como estructuras del proyecto
-(identificador externo FMA): las demás se cuentan y se omiten. Es idempotente: una relación
-del mismo tipo entre las mismas estructuras no se vuelve a crear.
+Primero crea y publica los nervios con nombre que la inervación necesita y que BodyParts3D no
+modela («fma_structures»; nombres en español en ``fma_structures_es.json``): son estructuras sin
+modelo 3D. Después, las relaciones cuyos dos extremos existen como estructuras del proyecto
+(identificador externo FMA); las demás se cuentan y se omiten. Una relación que la regla del
+proyecto rechace al validarla se omite y se informa. Es idempotente: lo que ya existe no se
+vuelve a crear.
 """
 
 import json
 from pathlib import Path
 from typing import Any
 
+from django.core.exceptions import ValidationError
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
@@ -28,21 +32,37 @@ from apps.assets.choices import ProvenanceStatus
 from apps.assets.models import ProvenanceRecord
 from apps.assets.services import AssetError, approve_provenance
 from apps.core.editorial import EditorialAction
-from apps.references.models import BibliographicSource, SourceType
+from apps.references.models import BibliographicSource
 
-from ...choices import ExternalIdSystem
-from ...fma.release import FMA_ARTICLE, FMA_RELEASE
+from ...choices import (
+    AnatomicalLayer,
+    ExternalIdSystem,
+    NameLanguage,
+    NameType,
+    PrecisionLevel,
+    StructureType,
+)
+from ...fma.release import FMA_RELEASE
 from ...models import (
     AnatomicalCitation,
     AnatomicalStructure,
     StructureExternalId,
+    StructureName,
     StructureRelationship,
+    StructureSystem,
 )
 from ...rules import SYMMETRIC_RELATIONSHIP_TYPES
 from ...services.editorial import EditorialError, apply_transition, is_editor
+from ...services.sources import fma_sources
 from .extract_fma_relations import RELATIONS_FILE
 
 LOCATOR_MAX = 120
+NAMES_FILE = RELATIONS_FILE.with_name("fma_structures_es.json")
+NERVE_NOUNS = {
+    "NERVE": ("Nervio", "nerve"),
+    "PLEXUS": ("Plexo nervioso", "nerve plexus"),
+    "GANGLION": ("Ganglio", "ganglion"),
+}
 APPROVAL_NOTE = (
     "Decisión del responsable del proyecto del 15-12-2026: usar FMA como fuente de las "
     "relaciones. Licencia (CC BY 4.0), versión (5.1.0) y archivo verificados en el servidor "
@@ -62,12 +82,34 @@ def load_relations(path: Path = RELATIONS_FILE) -> dict[str, Any]:
     return document
 
 
-def evidence_lines(evidence: list[dict[str, str]]) -> str:
-    return "\n".join(
-        f"{item['subject']} «{item['subject_label']}» {item['property']} "
-        f"{item['object']} «{item['object_label']}»"
-        for item in evidence
-    )
+def evidence_lines(evidence: list[dict[str, Any]]) -> str:
+    lines = []
+    for item in evidence:
+        line = (
+            f"{item['subject']} «{item['subject_label']}» {item['property']} "
+            f"{item['object']} «{item['object_label']}»"
+        )
+        if item.get("via"):
+            chain = " → ".join(f"{step['fma']} «{step['label']}»" for step in item["via"])
+            line += f" (por {chain})"
+        lines.append(line)
+    return "\n".join(lines)
+
+
+def nerve_description(type_code: str, paired: bool) -> dict[str, str]:
+    """Plantilla de los nervios sin modelo 3D (solo lo que dicen los datos)."""
+    noun_es, noun_en = NERVE_NOUNS[type_code]
+    pair_es, pair_en = (" par", "Paired ") if paired else ("", "")
+    return {
+        "es": (
+            f"{noun_es}{pair_es} del sistema nervioso periférico. BodyParts3D 4.0 no lo modela: "
+            "no tiene modelo 3D."
+        ),
+        "en": (
+            f"{(pair_en + noun_en).capitalize()} of the peripheral nervous system. BodyParts3D "
+            "4.0 does not model it: it has no 3D model."
+        ),
+    }
 
 
 class Command(BaseCommand):
@@ -105,11 +147,26 @@ class Command(BaseCommand):
                 system=ExternalIdSystem.FMA, structure__is_fictitious=False
             ).select_related("structure")
         }
+        names = json.loads(NAMES_FILE.read_text(encoding="utf-8"))["names"]
+        missing_names = sorted(
+            entry["fma"] for entry in document["fma_structures"] if entry["fma"] not in names
+        )
+        if missing_names:
+            raise CommandError(f"Faltan nombres en español: {', '.join(missing_names)}.")
         created = existing = missing = 0
+        rejected: list[str] = []
+        new_structures = 0
         try:
             with transaction.atomic():
                 self._provenance(approver)
-                sources = self._sources(editor)
+                sources = fma_sources(editor)
+                for entry in document["fma_structures"]:
+                    if entry["fma"] in structures:
+                        continue
+                    structures[entry["fma"]] = self._create_nerve(
+                        entry, names[entry["fma"]], sources, editor, verifier
+                    )
+                    new_structures += 1
                 for entry in document["relationships"]:
                     source = structures.get(entry["source"])
                     target = structures.get(entry["target"])
@@ -119,16 +176,26 @@ class Command(BaseCommand):
                     if self._exists(entry["type"], source, target):
                         existing += 1
                         continue
-                    self._create(entry, source, target, sources, editor, verifier)
+                    try:
+                        with transaction.atomic():
+                            self._create(entry, source, target, sources, editor, verifier)
+                    except ValidationError as exc:
+                        rejected.append(
+                            f"{entry['type']} {entry['source']} → {entry['target']}: {exc}"
+                        )
+                        continue
                     created += 1
         except (EditorialError, AssetError) as exc:
             raise CommandError("; ".join(exc.messages)) from exc
 
+        for line in rejected:
+            self.stderr.write(f"Rechazada por la regla del proyecto: {line}")
         self.stdout.write(
             self.style.SUCCESS(
-                f"FMA {FMA_RELEASE['version']}: {created} relaciones nuevas publicadas "
-                f"({existing} ya existían; {missing} omitidas porque falta alguna estructura). "
-                "Revisión académica: pendiente."
+                f"FMA {FMA_RELEASE['version']}: {new_structures} nervios sin modelo 3D nuevos; "
+                f"{created} relaciones nuevas publicadas ({existing} ya existían; {missing} "
+                f"omitidas porque falta alguna estructura; {len(rejected)} rechazadas por la "
+                "regla del proyecto). Revisión académica: pendiente."
             )
         )
 
@@ -163,44 +230,66 @@ class Command(BaseCommand):
         return approve_provenance(record, approver, note=APPROVAL_NOTE)
 
     @staticmethod
-    def _sources(editor: User) -> dict[str, BibliographicSource]:
-        database = BibliographicSource.objects.filter(
-            url=FMA_RELEASE["url"], is_fictitious=False
-        ).first() or BibliographicSource.objects.create(
-            source_type=SourceType.DATABASE,
-            title=FMA_RELEASE["name"],
-            authors=FMA_RELEASE["holder"],
-            edition=FMA_RELEASE["version"],
-            publisher=FMA_RELEASE["holder"],
-            url=FMA_RELEASE["url"],
-            accessed_at=FMA_RELEASE["retrieved_on"],
-            language="en",
-            notes=(
-                f"Licencia {FMA_RELEASE['license']} (archivo LICENSE de la versión, SHA-256 "
-                f"{FMA_RELEASE['license_file']['sha256']}). Archivos del servidor oficial "
-                f"fechados el {FMA_RELEASE['published_on']}. Atribución: "
-                f"{FMA_RELEASE['attribution']}"
+    def _create_nerve(
+        entry: dict[str, Any],
+        names: dict[str, Any],
+        sources: dict[str, BibliographicSource],
+        editor: User,
+        verifier: User,
+    ) -> AnatomicalStructure:
+        description = nerve_description(entry["type"], entry["paired"])
+        structure = AnatomicalStructure.objects.create(
+            structure_type=StructureType(entry["type"]),
+            layer=AnatomicalLayer.NERVES,
+            precision_level=PrecisionLevel.MAIN,
+            description_es=description["es"],
+            description_en=description["en"],
+            is_fictitious=False,
+            created_by=editor,
+        )
+        rows = [
+            (NameLanguage.ES, NameType.PREFERRED, names["es"], None, ""),
+            *((NameLanguage.ES, NameType.SYNONYM, text, None, "") for text in names["synonyms_es"]),
+            (
+                NameLanguage.EN,
+                NameType.PREFERRED,
+                entry["label"],
+                sources["database"],
+                f"Concepto {entry['fma']}",
             ),
-            created_by=editor,
+        ]
+        StructureName.objects.bulk_create(
+            StructureName(
+                structure=structure,
+                language=language,
+                name_type=name_type,
+                text=text,
+                source=source,
+                source_locator=locator,
+            )
+            for language, name_type, text, source, locator in rows
         )
-        article = BibliographicSource.objects.filter(
-            doi__iexact=FMA_ARTICLE["doi"]
-        ).first() or BibliographicSource.objects.create(
-            source_type=SourceType.JOURNAL_ARTICLE,
-            title=FMA_ARTICLE["title"],
-            authors=FMA_ARTICLE["authors"],
-            journal=FMA_ARTICLE["journal"],
-            year=FMA_ARTICLE["year"],
-            volume=FMA_ARTICLE["volume"],
-            issue=FMA_ARTICLE["issue"],
-            pages=FMA_ARTICLE["pages"],
-            doi=FMA_ARTICLE["doi"],
-            pmid=FMA_ARTICLE["pmid"],
-            language="en",
-            notes="Artículo de referencia del Foundational Model of Anatomy.",
-            created_by=editor,
+        StructureSystem.objects.create(
+            structure=structure, system_id="peripheral-nervous", is_primary=True
         )
-        return {"database": database, "article": article}
+        StructureExternalId.objects.create(
+            structure=structure,
+            system=ExternalIdSystem.FMA,
+            value=entry["fma"],
+            notes="FMA 5.1.0: nervio con nombre de la inervación, sin malla en BodyParts3D 4.0.",
+        )
+        AnatomicalCitation.objects.create(
+            source=sources["database"],
+            structure=structure,
+            scope="Concepto, nombre en inglés e inervación",
+            locator=f"FMA 5.1.0 · {entry['fma']}",
+        )
+        AnatomicalCitation.objects.create(
+            source=sources["article"], structure=structure, scope="Modelo de referencia (FMA)"
+        )
+        structure = apply_transition(structure, EditorialAction.SUBMIT, editor)
+        structure = apply_transition(structure, EditorialAction.VERIFY, verifier)
+        return apply_transition(structure, EditorialAction.PUBLISH, verifier)
 
     @staticmethod
     def _exists(type_code: str, source: AnatomicalStructure, target: AnatomicalStructure) -> bool:
@@ -227,6 +316,7 @@ class Command(BaseCommand):
             source=source,
             relationship_type_id=entry["type"],
             target=target,
+            modality=entry.get("modality", ""),
             is_fictitious=False,
             created_by=editor,
         )
@@ -245,7 +335,8 @@ class Command(BaseCommand):
             note=(
                 "Aserciones de FMA que la respaldan:\n"
                 f"{evidence_lines(entry['evidence'])}\n"
-                "Las clases con lado se asignan a la estructura genérica (ADR 0036)."
+                "Las clases con lado se asignan a la estructura genérica y, si el objeto no es "
+                "una estructura del proyecto, se sigue el camino indicado (ADR 0036)."
             ),
         )
         AnatomicalCitation.objects.create(

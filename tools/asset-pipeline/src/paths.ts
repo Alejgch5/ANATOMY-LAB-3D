@@ -17,3 +17,12 @@ export const SKELETON_STORAGE_PREFIX = 'bodyparts3d/esqueleto/v1';
 
 /** Inventario del esqueleto para import_bodyparts3d_skeleton (archivos, sumas y nodos). */
 export const SKELETON_DATA_FILE = `${REPO_ROOT}apps/backend/apps/anatomy/data/bodyparts3d/skeleton_model.json`;
+
+/** Cuerpo completo de BodyParts3D (CC BY 4.0, ADR 0037): clave de almacenamiento. */
+export const BODY_STORAGE_PREFIX = 'bodyparts3d/cuerpo/v1';
+
+/** Inventario de nodos que genera curate_bodyparts3d_body (entrada de generate:body). */
+export const BODY_NODES_FILE = `${REPO_ROOT}apps/backend/apps/anatomy/data/bodyparts3d/body_nodes.json`;
+
+/** Inventario del cuerpo completo para import_bodyparts3d_body (archivos, sumas y nodos). */
+export const BODY_DATA_FILE = `${REPO_ROOT}apps/backend/apps/anatomy/data/bodyparts3d/body_model.json`;

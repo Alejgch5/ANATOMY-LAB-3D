@@ -52,3 +52,13 @@ export const SKELETON_MODIFICATIONS = [
   'Materiales propios por tejido (hueso, cartílago costal y disco intervertebral).',
   'Exclusión de FJ2772, duplicado geométrico exacto de FJ3201 (hueso hioides).',
 ] as const;
+
+/** Modificaciones del cuerpo completo (ADR 0037). */
+export const BODY_MODIFICATIONS = [
+  'Conversión de Wavefront OBJ a glTF binario (GLB), una malla por nodo con el identificador de su archivo (FJxxxx).',
+  'Cambio de ejes (giro de −90° alrededor de X: +Y superior, +Z anterior) y de unidades (milímetros a metros), sin reflexión.',
+  'Tres niveles de detalle: alto con las mallas completas de la Release 4.0 y medio y bajo simplificados con meshoptimizer.',
+  'Compresión de la geometría con Draco (KHR_draco_mesh_compression).',
+  'Materiales propios por grupo anatómico (hueso, músculo, arteria, vena, nervio, órganos...).',
+  'Exclusión de cinco archivos que duplican exactamente la geometría de otro del mismo concepto (FJ2772, FJ2013, FJ2386, FJ2394 y FJ2769; detalle en body_model.json).',
+] as const;

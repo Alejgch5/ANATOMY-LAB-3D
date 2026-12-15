@@ -1,0 +1,109 @@
+{
+  "_aviso": "Nombres en español PROPUESTOS por el proyecto (preparados con ayuda de IA) para las estructuras de Z-Anatomy sin traducción española en su TA2. Pendientes de revisión académica (ADR 0038).",
+  "names": {
+    "FMA8139": {
+      "es": "Octavo cartílago costal",
+      "synonyms_es": []
+    },
+    "FMA8356": {
+      "es": "Noveno cartílago costal",
+      "synonyms_es": []
+    },
+    "FMA8437": {
+      "es": "Décimo cartílago costal",
+      "synonyms_es": []
+    },
+    "FMA34990": {
+      "es": "Bolsa subcutánea acromial",
+      "synonyms_es": []
+    },
+    "FMA37026": {
+      "es": "Bolsa del músculo coracobraquial",
+      "synonyms_es": []
+    },
+    "FMA38887": {
+      "es": "Cápsula articular de la articulación del codo",
+      "synonyms_es": []
+    },
+    "FMA40036": {
+      "es": "Cápsula articular de la articulación de la muñeca",
+      "synonyms_es": []
+    },
+    "FMA42728": {
+      "es": "Porción cruciforme de la vaina fibrosa del dedo de la mano",
+      "synonyms_es": []
+    },
+    "FMA43606": {
+      "es": "Cápsula articular de la articulación de la rodilla",
+      "synonyms_es": []
+    },
+    "FMA44303": {
+      "es": "Nódulo linfático inguinal profundo proximal",
+      "synonyms_es": []
+    },
+    "FMA44304": {
+      "es": "Nódulo linfático inguinal profundo intermedio",
+      "synonyms_es": []
+    },
+    "FMA44307": {
+      "es": "Nódulo linfático tibial posterior",
+      "synonyms_es": []
+    },
+    "FMA44308": {
+      "es": "Nódulo linfático tibial anterior",
+      "synonyms_es": []
+    },
+    "FMA44309": {
+      "es": "Nódulo linfático fibular",
+      "synonyms_es": [
+        "Nódulo linfático peroneo"
+      ]
+    },
+    "FMA45072": {
+      "es": "Bolsa trocantérea del músculo glúteo medio",
+      "synonyms_es": []
+    },
+    "FMA50079": {
+      "es": "Arteria cerebral media",
+      "synonyms_es": []
+    },
+    "FMA59823": {
+      "es": "Glándula parótida accesoria",
+      "synonyms_es": []
+    },
+    "FMA66183": {
+      "es": "Nódulo linfático suprapilórico",
+      "synonyms_es": []
+    },
+    "FMA71791": {
+      "es": "Nódulos linfáticos subpilóricos",
+      "synonyms_es": []
+    },
+    "FMA71792": {
+      "es": "Nódulos linfáticos retropilóricos",
+      "synonyms_es": []
+    },
+    "FMA74033": {
+      "es": "Nódulo linfático del ligamento arterioso",
+      "synonyms_es": []
+    },
+    "FMA75385": {
+      "es": "Bolsa iliopectínea",
+      "synonyms_es": []
+    },
+    "FMA76843": {
+      "es": "Nódulo linfático del arco de la vena ácigos",
+      "synonyms_es": []
+    },
+    "FMA77140": {
+      "es": "Arteria recurrente cubital",
+      "synonyms_es": [
+        "Arteria recurrente ulnar"
+      ]
+    },
+    "FMA77165": {
+      "es": "Nódulo linfático lacunar medial",
+      "synonyms_es": []
+    }
+  }
+}

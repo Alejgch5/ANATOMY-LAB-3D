@@ -51,6 +51,16 @@
       "es": "Octavo nervio cervical",
       "synonyms_es": []
     },
+    "FMA6467": {
+      "en": "Superior cervical ganglion",
+      "es": "Ganglio cervical superior",
+      "synonyms_es": []
+    },
+    "FMA6468": {
+      "en": "Middle cervical ganglion",
+      "es": "Ganglio cervical medio",
+      "synonyms_es": []
+    },
     "FMA6630": {
       "en": "Celiac nerve plexus",
       "es": "Plexo celíaco",
@@ -91,6 +101,16 @@
       "es": "Plexo prostático",
       "synonyms_es": []
     },
+    "FMA6649": {
+      "en": "Superficial cardiac nerve plexus",
+      "es": "Plexo cardíaco superficial",
+      "synonyms_es": []
+    },
+    "FMA6650": {
+      "en": "Deep cardiac nerve plexus",
+      "es": "Plexo cardíaco profundo",
+      "synonyms_es": []
+    },
     "FMA6720": {
       "en": "Spinal accessory nerve",
       "es": "Nervio accesorio espinal",
@@ -101,6 +121,11 @@
     "FMA6722": {
       "en": "Ureteric nerve plexus",
       "es": "Plexo ureteral",
+      "synonyms_es": []
+    },
+    "FMA6961": {
+      "en": "Inferior cervical ganglion",
+      "es": "Ganglio cervical inferior",
       "synonyms_es": []
     },
     "FMA7054": {
@@ -295,6 +320,26 @@
       "es": "Nervio mandibular",
       "synonyms_es": []
     },
+    "FMA53000": {
+      "en": "Auriculotemporal nerve",
+      "es": "Nervio auriculotemporal",
+      "synonyms_es": []
+    },
+    "FMA53056": {
+      "en": "Medial pterygoid nerve",
+      "es": "Nervio pterigoideo medial",
+      "synonyms_es": []
+    },
+    "FMA53112": {
+      "en": "Anterior deep temporal nerve",
+      "es": "Nervio temporal profundo anterior",
+      "synonyms_es": []
+    },
+    "FMA53113": {
+      "en": "Posterior deep temporal nerve",
+      "es": "Nervio temporal profundo posterior",
+      "synonyms_es": []
+    },
     "FMA53218": {
       "en": "Lingual nerve",
       "es": "Nervio lingual",
@@ -363,6 +408,11 @@
     "FMA65567": {
       "en": "Subcostal nerve",
       "es": "Nervio subcostal",
+      "synonyms_es": []
+    },
+    "FMA67532": {
+      "en": "External carotid nerve plexus",
+      "es": "Plexo carotídeo externo",
       "synonyms_es": []
     },
     "FMA77559": {

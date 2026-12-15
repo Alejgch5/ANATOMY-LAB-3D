@@ -66,14 +66,22 @@ def test_only_system_admins_approve_and_every_step_is_required(editor, superuser
     assert record.approved_by == superuser
 
 
-def test_initial_3d_sources_keep_their_evaluation_from_official_sources() -> None:
-    # Evaluación del 9-12-2026 (migración 0004): nada aprobado y lo no verificado, como tal.
+def test_z_anatomy_is_verified_but_only_a_system_administrator_approves_it() -> None:
+    # Verificación del 15-12-2026 (migración 0009, ADR 0038): la revisión anterior a 2027, con lo
+    # excluido y lo que su licencia de referencia exige; sigue en evaluación.
     z_anatomy = ProvenanceRecord.objects.get(code="PRV-0001")
     assert z_anatomy.status == ProvenanceStatus.EVALUATING
     assert (z_anatomy.license_name, z_anatomy.license_version) == ("CC BY-SA", "4.0")
     assert "CC BY-NC-SA 4.0" in z_anatomy.restrictions
     assert "EXCLUIDOS" in z_anatomy.restrictions
-    assert z_anatomy.redistribution == TriState.UNKNOWN
+    assert "código de la aplicación" in z_anatomy.restrictions
+    assert (z_anatomy.commercial_use, z_anatomy.share_alike, z_anatomy.redistribution) == (
+        TriState.YES,
+        TriState.YES,
+        TriState.YES,
+    )
+    assert z_anatomy.checksum_sha256.startswith("e0296885")
+    assert z_anatomy.approval_errors() == []
 
 
 def test_bodyparts3d_is_verified_but_only_a_system_administrator_approves_it() -> None:

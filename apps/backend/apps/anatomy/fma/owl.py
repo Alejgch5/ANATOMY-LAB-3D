@@ -1,7 +1,8 @@
 """Lectura en flujo del OWL de FMA (RDF/XML de unos 200 MB).
 
-Solo se guarda lo que usa el proyecto: la etiqueta, los padres IS-A (``rdfs:subClassOf`` con
-recurso) y las restricciones existenciales (``owl:someValuesFrom``) de las propiedades pedidas.
+Solo se guarda lo que usa el proyecto: la etiqueta, los sinónimos en inglés (``fma:synonym``),
+los padres IS-A (``rdfs:subClassOf`` con recurso) y las restricciones existenciales
+(``owl:someValuesFrom``) de las propiedades pedidas.
 El archivo se comprueba con su suma SHA-256 antes de analizarlo: nunca se analiza un archivo
 distinto del verificado.
 """
@@ -16,6 +17,7 @@ RDF = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}"
 RDFS = "{http://www.w3.org/2000/01/rdf-schema#}"
 OWL = "{http://www.w3.org/2002/07/owl#}"
 FMA_NS = "http://purl.org/sig/ont/fma/"
+FMA = "{" + FMA_NS + "}"
 
 
 class OntologyError(Exception):
@@ -27,6 +29,7 @@ class FmaClass:
     label: str
     parents: tuple[str, ...] = ()
     relations: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    synonyms: tuple[str, ...] = ()
 
 
 @dataclass
@@ -45,6 +48,10 @@ class Ontology:
     def related(self, concept: str, prop: str) -> tuple[str, ...]:
         found = self.classes.get(concept)
         return found.relations.get(prop, ()) if found else ()
+
+    def synonyms(self, concept: str) -> tuple[str, ...]:
+        found = self.classes.get(concept)
+        return found.synonyms if found else ()
 
 
 def concept_id(iri: str) -> str | None:
@@ -107,10 +114,15 @@ def read_ontology(path: Path, expected_sha256: str, properties: Iterable[str]) -
 def _read_class(element: ET.Element, wanted: frozenset[str]) -> FmaClass:
     label = ""
     parents: list[str] = []
+    synonyms: list[str] = []
     relations: dict[str, list[str]] = {}
     for child in element:
         if child.tag == RDFS + "label":
             label = (child.text or "").strip()
+        elif child.tag == FMA + "synonym":
+            synonym = (child.text or "").strip()
+            if synonym:
+                synonyms.append(synonym)
         elif child.tag == RDFS + "subClassOf":
             resource = child.get(RDF + "resource")
             if resource is not None:
@@ -133,4 +145,5 @@ def _read_class(element: ET.Element, wanted: frozenset[str]) -> FmaClass:
         label=label,
         parents=tuple(parents),
         relations={name: tuple(targets) for name, targets in relations.items()},
+        synonyms=tuple(synonyms),
     )

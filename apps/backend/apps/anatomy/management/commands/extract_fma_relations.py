@@ -25,21 +25,24 @@ from ...rules import relationship_errors
 
 DATA = Path(__file__).resolve().parents[2] / "data"
 CURATION_DIR = DATA / "bodyparts3d"
+# Curación de las estructuras de cada fuente: BodyParts3D (ADR 0037) y Z-Anatomy (ADR 0038).
+CURATION_DIRS = (CURATION_DIR, DATA / "z_anatomy")
 RELATIONS_FILE = DATA / "fma" / "fma_relations.json"
 
 
-def curated_types(directory: Path = CURATION_DIR) -> dict[str, str]:
+def curated_types(directories: tuple[Path, ...] = CURATION_DIRS) -> dict[str, str]:
     """Tipo de estructura de cada concepto FMA curado (los que no tienen concepto propio, fuera)."""
     types: dict[str, str] = {}
-    for path in sorted(directory.glob("*_structures.json")):
-        for entry in json.loads(path.read_text(encoding="utf-8"))["structures"]:
-            if entry.get("fma"):
-                types[entry["fma"]] = entry["type"]
+    for directory in directories:
+        for path in sorted(directory.glob("*_structures.json")):
+            for entry in json.loads(path.read_text(encoding="utf-8"))["structures"]:
+                if entry.get("fma"):
+                    types.setdefault(entry["fma"], entry["type"])
     return types
 
 
-def curated_concepts(directory: Path = CURATION_DIR) -> set[str]:
-    return set(curated_types(directory))
+def curated_concepts(directories: tuple[Path, ...] = CURATION_DIRS) -> set[str]:
+    return set(curated_types(directories))
 
 
 def nerve_type(label: str) -> str:

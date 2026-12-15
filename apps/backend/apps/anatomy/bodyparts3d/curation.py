@@ -137,6 +137,13 @@ TYPE_NOUN = {
     "NUCLEUS": ("Núcleo", "nucleus"),
     "GANGLION": ("Ganglio", "ganglion"),
     "TISSUE": ("Formación", "structure"),
+    # Tipos de lo que BodyParts3D no tenía (Z-Anatomy, ADR 0038).
+    "BONE": ("Hueso", "bone"),
+    "PLEXUS": ("Plexo nervioso", "nerve plexus"),
+    "LYMPH_NODE": ("Nódulo linfático", "lymph node"),
+    "VESSEL": ("Vaso", "vessel"),
+    "JOINT": ("Articulación", "joint"),
+    "COMPARTMENT": ("Compartimento", "compartment"),
 }
 SET_NOUN = {
     "MUSCLE": ("músculos", "muscles"),
@@ -167,6 +174,7 @@ REGION_PHRASE = {
     "foot": ("del pie", "of the foot"),
 }
 SYSTEM_PHRASE = {
+    "skeletal": ("del sistema óseo", "the skeletal system"),
     "integumentary": ("del sistema tegumentario", "the integumentary system"),
     "cardiovascular": ("del sistema cardiovascular", "the cardiovascular system"),
     "muscular": ("del sistema muscular", "the muscular system"),

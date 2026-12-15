@@ -95,12 +95,13 @@ SYNTHETIC_OWL = """<?xml version="1.0"?>
 
 
 def curated_english_names() -> dict[str, str]:
-    """Nombre inglés preferido de cada concepto FMA curado (esqueleto y cuerpo)."""
+    """Nombre inglés preferido de cada concepto FMA curado (BodyParts3D y Z-Anatomy)."""
     names: dict[str, str] = {}
-    for path in sorted(extract_command.CURATION_DIR.glob("*_structures.json")):
-        for entry in json.loads(path.read_text(encoding="utf-8"))["structures"]:
-            if entry.get("fma"):
-                names[entry["fma"]] = entry["names"]["en"]["preferred"]
+    for directory in extract_command.CURATION_DIRS:
+        for path in sorted(directory.glob("*_structures.json")):
+            for entry in json.loads(path.read_text(encoding="utf-8"))["structures"]:
+                if entry.get("fma"):
+                    names.setdefault(entry["fma"], entry["names"]["en"]["preferred"])
     return names
 
 
@@ -231,12 +232,13 @@ def test_the_versioned_relations_come_from_the_verified_release() -> None:
 
     assert document["source"] == FMA_RELEASE
     assert document["missing_in_fma"] == []
-    assert document["structures"] == len(types) == len(curated_concepts()) == 1043
+    # 1043 conceptos de BodyParts3D 4.0 y 692 de Z-Anatomy con concepto de FMA (ADR 0038).
+    assert document["structures"] == len(types) == len(curated_concepts()) == 1735
     assert set(nerves.values()) <= {"NERVE", "PLEXUS", "GANGLION"}
     assert not set(nerves) & set(types)
     relationships = document["relationships"]
     counts = Counter(entry["type"] for entry in relationships)
-    assert counts["ARTICULATES_WITH"] == 173
+    assert counts["ARTICULATES_WITH"] == 177
     assert counts["INNERVATES"] > 200
     keys = [(entry["type"], entry["source"], entry["target"]) for entry in relationships]
     assert len(set(keys)) == len(keys)
@@ -254,11 +256,13 @@ def test_the_versioned_relations_come_from_the_verified_release() -> None:
     pairs = {(entry["source"], entry["target"]) for entry in relationships}
     humerus = {pair for pair in pairs if "FMA13303" in pair and pair[0] < pair[1]}
     assert {("FMA13303", "FMA13394"), ("FMA13303", "FMA23463"), ("FMA13303", "FMA23466")} <= humerus
-    # El nervio mediano, sin malla en BodyParts3D, inerva el oponente del pulgar.
+    # El nervio mediano (sin malla en BodyParts3D, con modelo en Z-Anatomy) inerva el oponente
+    # del pulgar; los nervios que no modela ninguna fuente siguen sin modelo 3D.
     names = curated_english_names()
     opponens = next(key for key, name in names.items() if name == "Opponens pollicis")
     assert ("INNERVATES", "FMA14385", opponens) in keys
-    assert nerves["FMA14385"] == "NERVE"
+    assert types["FMA14385"] == "NERVE"
+    assert "FMA14385" not in nerves
     # Las cuatro suturas entre los huesos izquierdo y derecho no caben en una estructura genérica.
     reflexive = {
         names[entry["source"]]
@@ -322,13 +326,14 @@ class TestImport:
         )
         assert "0 rechazadas" in output
         assert StructureRelationship.objects.count() == between
-        median = AnatomicalStructure.objects.get(
-            external_ids__system=ExternalIdSystem.FMA, external_ids__value="FMA14385"
+        # Un nervio que no modela ninguna fuente (el nervio mediano ya lo modela Z-Anatomy).
+        phrenic = AnatomicalStructure.objects.get(
+            external_ids__system=ExternalIdSystem.FMA, external_ids__value="FMA6191"
         )
-        card = median.published.card
-        assert card["names"]["es"]["preferred"] == "Nervio mediano"
-        assert card["names"]["en"]["preferred"] == "Median nerve"
-        assert median.structure_type == "NERVE"
+        card = phrenic.published.card
+        assert card["names"]["es"]["preferred"] == "Nervio frénico"
+        assert card["names"]["en"]["preferred"] == "Phrenic nerve"
+        assert phrenic.structure_type == "NERVE"
         assert "no tiene modelo 3D" in card["description"]["es"]
 
     def test_the_provenance_must_be_approved_by_a_system_administrator(

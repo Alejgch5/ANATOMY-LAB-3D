@@ -1,4 +1,4 @@
-"""Fuentes bibliográficas de los datos importados: BodyParts3D 4.0 y FMA 5.1.0.
+"""Fuentes bibliográficas de los datos importados: BodyParts3D 4.0, FMA 5.1.0 y Z-Anatomy.
 
 Las comparten las importaciones del esqueleto, del cuerpo completo y de las relaciones: cada
 fuente se crea una sola vez (se busca por su URL o su identificador) y nunca es ficticia.
@@ -89,3 +89,27 @@ def fma_sources(editor) -> dict[str, BibliographicSource]:
         created_by=editor,
     )
     return {"database": database, "article": article}
+
+
+def z_anatomy_sources(source: dict[str, Any], editor) -> dict[str, BibliographicSource]:
+    """Z-Anatomy (``source``: el bloque «source» del inventario), con su revisión y licencia."""
+    database = BibliographicSource.objects.filter(
+        url=source["repository"], is_fictitious=False
+    ).first() or BibliographicSource.objects.create(
+        source_type=SourceType.DATABASE,
+        title=source["title"],
+        authors=source["authors"],
+        edition=f"Revisión {source['commit'][:12]} ({source['committed_on']})",
+        year=int(source["committed_on"][:4]),
+        publisher=source["holder"],
+        url=source["repository"],
+        accessed_at=source["retrieved_on"],
+        language="en",
+        notes=(
+            f"Licencia {source['license']} (según {source['license_reference']['name']}, para lo "
+            f"publicado antes de 2027). Atribución: {source['attribution']}. "
+            f"{source['translation']}."
+        ),
+        created_by=editor,
+    )
+    return {"database": database}

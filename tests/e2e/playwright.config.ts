@@ -41,6 +41,11 @@ const PROJECTS: Record<string, Project> = {
       // ejecuta con ventana sobre Xvfb (E2E_HEADED=1) y WebGL por software (Mesa).
       headless: !process.env.E2E_HEADED,
       launchOptions: { firefoxUserPrefs: { 'webgl.force-enabled': true } },
+      // Las instantáneas del DOM de la traza cierran el proceso de contenido de Firefox
+      // (SIGSEGV) en la auditoría de axe de /learning y de la ficha, con cualquier regla; un
+      // Firefox lanzado sin la instrumentación del ejecutor la supera (diagnóstico del
+      // 15-12-2026). Se conserva la traza (acciones, red, capturas) sin instantáneas.
+      trace: { mode: 'retain-on-failure', snapshots: false },
     },
   },
   webkit: { name: 'webkit', use: { ...devices['Desktop Safari'] } },

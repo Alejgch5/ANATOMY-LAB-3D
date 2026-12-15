@@ -32,7 +32,7 @@ from apps.assets.choices import AssetStatus, Laterality, MappingStatus, Provenan
 from apps.assets.models import AnatomicalAsset, AssetFile, AssetStructureMapping, ProvenanceRecord
 from apps.assets.services import AssetError, approve_asset, approve_provenance, set_mapping_status
 from apps.core.editorial import EditorialAction
-from apps.references.models import BibliographicSource, SourceType
+from apps.references.models import BibliographicSource
 
 from ...choices import (
     AnatomicalLayer,
@@ -55,6 +55,7 @@ from ...models import (
     StructureSystem,
 )
 from ...services.editorial import EditorialError, apply_transition, is_editor
+from ...services.sources import bodyparts3d_sources
 
 DATA = Path(__file__).resolve().parents[2] / "data" / "bodyparts3d"
 MODEL_FILE = DATA / "skeleton_model.json"
@@ -63,8 +64,6 @@ CURATION_FILE = DATA / "skeleton_structures.json"
 PROVENANCE_CODE = "PRV-0002"
 ASSET_TITLE = "Esqueleto humano (BodyParts3D 4.0)"
 ASSET_VERSION = "1.0.0"
-DATABASE_URL = "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html"
-ARTICLE_PMID = "18835852"
 APPROVAL_NOTE = (
     "Decisión del responsable del proyecto del 13-12-2026: usar BodyParts3D (CC BY 4.0) con "
     "atribución. Licencia, versión y atribución verificadas en la fuente oficial el 13-12-2026."
@@ -123,7 +122,7 @@ class Command(BaseCommand):
         try:
             with transaction.atomic():
                 provenance = self._provenance(model["source"], approver)
-                sources = self._sources(model["source"], editor)
+                sources = bodyparts3d_sources(model["source"], editor)
                 structures, created = self._structures(curation, sources, editor, verifier)
                 asset, mapped = self._asset(model, provenance, structures, editor, verifier)
         except (EditorialError, AssetError) as exc:
@@ -166,43 +165,6 @@ class Command(BaseCommand):
         if not approver.has_role(RoleCode.SYSTEM_ADMIN):
             raise CommandError("--approver: solo un administrador del sistema aprueba material.")
         return approve_provenance(record, approver, note=APPROVAL_NOTE)
-
-    # --- Fuentes bibliográficas -----------------------------------------------------------------
-
-    @staticmethod
-    def _sources(source: dict[str, Any], editor: User) -> dict[str, BibliographicSource]:
-        database = BibliographicSource.objects.filter(
-            url=DATABASE_URL, is_fictitious=False
-        ).first() or BibliographicSource.objects.create(
-            source_type=SourceType.DATABASE,
-            title="BodyParts3D",
-            authors="The Database Center for Life Science (DBCLS)",
-            edition=f"Release {source['release']}",
-            year=int(source["released_on"][:4]),
-            publisher=source["holder"],
-            url=DATABASE_URL,
-            accessed_at=source["retrieved_on"],
-            language="en",
-            notes=f"Licencia {source['license']}. Atribución: {source['attribution']}",
-            created_by=editor,
-        )
-        article = BibliographicSource.objects.filter(
-            pmid=ARTICLE_PMID
-        ).first() or BibliographicSource.objects.create(
-            source_type=SourceType.JOURNAL_ARTICLE,
-            title="BodyParts3D: 3D structure database for anatomical concepts",
-            authors="Mitsuhashi N, Fujieda K, Tamura T, Kawamoto S, Takagi T, Okubo K",
-            journal="Nucleic Acids Research",
-            year=2008,
-            pmid=ARTICLE_PMID,
-            language="en",
-            notes=(
-                "Cita de la página oficial de BodyParts3D (README_e.html): «Nucleic Acids Res. "
-                "2008 Oct 3. PMID: 18835852»."
-            ),
-            created_by=editor,
-        )
-        return {"database": database, "article": article}
 
     # --- Estructuras ---------------------------------------------------------------------------
 

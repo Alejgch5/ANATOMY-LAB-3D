@@ -1,6 +1,7 @@
-# Datos del esqueleto real (BodyParts3D 4.0)
+# Datos de la anatomía real (BodyParts3D 4.0)
 
-Los usa `python manage.py import_bodyparts3d_skeleton` (ADR 0033). Material de terceros:
+Los usan `python manage.py import_bodyparts3d_skeleton` (esqueleto, ADR 0033) e
+`import_bodyparts3d_body` (cuerpo completo, ADR 0037). Material de terceros:
 BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0
 International. Procedencia: PRV-0002 en el
 [registro de procedencia](../../../../../../docs/licensing/PROVENANCE_REGISTER.md).
@@ -37,7 +38,28 @@ Plantillas con los datos anteriores, sin afirmaciones que no estén en ellos:
   superior} y {vértebra inferior}», según la convención de FMA (el disco toma el nombre de la
   vértebra superior: «intervertebral disk of axis» es el disco C2-C3).
 
+## Cuerpo completo (ADR 0037)
+
+| Archivo                | Qué es                                                                                                                                       | Quién lo edita                                                                       |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `body_nodes.json`      | Las 2229 mallas con su concepto, su estructura genérica, su lado y su grupo (5 duplicados exactos excluidos).                                | Nadie a mano: `curate_bodyparts3d_body` (con FMA 5.1.0).                             |
+| `body_structures.json` | Las 897 estructuras que no son del esqueleto: tipo, capa, sistemas, regiones, nombres y descripción.                                          | Nadie a mano: `curate_bodyparts3d_body` a partir de las reglas y de los nombres.     |
+| `body_names_es.json`   | Los nombres en español de esas 897 estructuras (y sinónimos), por concepto FMA, con la etiqueta de FMA como referencia.                       | El equipo editorial, con la revisión académica; después, regenerar la curación.     |
+| `body_model.json`      | Archivos GLB del activo «Cuerpo humano» (tamaños y sumas) y los nodos.                                                                      | Nadie a mano: `pnpm --filter @anatomy-lab/asset-tools generate:body`.                |
+
+Orden para regenerar: `curate_bodyparts3d_body --source <carpeta> --fma <fma.owl>`, después
+`generate:body --source <carpeta>`, después `extract_fma_relations --source <fma.owl>`.
+
+- **De las fuentes:** el concepto y la geometría de cada malla (BodyParts3D 4.0) y el nombre
+  inglés (FMA 5.1.0).
+- **Reglas del proyecto** (`apps/anatomy/bodyparts3d`): estructura genérica (lado en el mapeo
+  salvo que forme parte del nombre), grupo por los antepasados IS-A en FMA, tipo y sistemas
+  afinados por el nombre, regiones de las categorías de FMA o del nombre del órgano.
+- **Propuesta con ayuda de IA, pendiente de revisión académica:** los nombres en español y las
+  descripciones de plantilla («Músculo par del brazo. Forma parte del sistema muscular.»).
+
 ## Relaciones
 
-Las **articulaciones** (`ARTICULATES_WITH`) no están aquí: salen de FMA 5.1.0
-(`../fma/fma_relations.json`, ADR 0036) y las publica `import_fma_relations`.
+Las relaciones (articulaciones, origen, inserción, inervación, irrigación, ramas, drenaje) no
+están aquí: salen de FMA 5.1.0 (`../fma/fma_relations.json`, ADR 0036) y las publica
+`import_fma_relations`.

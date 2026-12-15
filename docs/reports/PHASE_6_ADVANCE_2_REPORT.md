@@ -178,11 +178,29 @@ de FMA del cuerpo completo y reglas de correspondencia).
 
 ## Decisiones pendientes del responsable del proyecto
 
-- **Fuente para las acciones musculares** (FMA no las describe): sigue sin una fuente verificable
-  compatible con el uso comercial y el trabajo asistido por IA.
+- **Fuente para las acciones musculares** (FMA no las describe). La búsqueda del 15-12-2026 no
+  encontró un conjunto de datos abierto y estructurado con las acciones. Opciones, sin verificar
+  de primera mano:
+  - _Anatomy of the Human Body_ de Gray, 20.ª edición (1918): dominio público en Estados Unidos;
+    fuera de allí es dudoso, porque su editor (W. H. Lewis) murió en 1964 según fuentes
+    secundarias;
+  - el campo «Action» de las fichas de Wikipedia: CC BY-SA, redactado por la comunidad;
+  - redactarlas desde los manuales de referencia con la revisión académica, que exige antes a
+    la persona revisora.
 - **Anatomía que BodyParts3D 4.0 no cubre** (nervios periféricos con modelo 3D, anatomía femenina,
-  músculos que faltan): Z-Anatomy (CC BY-SA 4.0, PRV-0001) o modelos propios en Blender.
-- Si se quiere quitar `openstax.org` de la red del entorno (ya no se usa).
+  músculos que faltan). El responsable pidió el 15-12-2026 cubrirla ahora («anatomía que
+  falta»). Z-Anatomy (CC BY-SA 4.0, PRV-0001) está autorizado desde el 13-12-2026, respetando su
+  licencia, pero leer su repositorio oficial necesita un permiso que esta sesión todavía no
+  tiene. Otra candidata para la anatomía femenina, sin verificar de primera mano: los órganos de
+  referencia 3D del Human Reference Atlas (HuBMAP), en GLB, de los cuerpos femenino y masculino
+  del Visible Human y, según su página, con licencia CC BY 4.0; sería una fuente nueva, con su
+  autorización y su ficha de procedencia.
+
+## Entorno
+
+`openstax.org` se retiró de la red del entorno el 15-12-2026, a petición del responsable: ya no
+se usa. Siguen permitidos los servidores de BodyParts3D y FMA, necesarios para regenerar los
+datos.
 
 ## Limitaciones de la verificación
 

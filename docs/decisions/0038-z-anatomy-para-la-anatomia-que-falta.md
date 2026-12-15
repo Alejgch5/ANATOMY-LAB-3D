@@ -57,3 +57,35 @@ de vista antes de distribuir o comercializar la aplicación.
 - El contenido derivado queda pendiente de revisión académica (ADR 0032), como el resto de la
   anatomía real.
 - La anatomía femenina sigue sin fuente: Z-Anatomy no la tiene.
+
+## Actualización del 15-12-2026: cómo se incorpora
+
+**Un modelo propio, no piezas sobre el cuerpo de BodyParts3D.** Z-Anatomy deriva de una versión
+anterior de BodyParts3D y su geometría no coincide con la de la Release 4.0: tras el mejor ajuste
+de semejanza (escala, giro y traslación) entre los centros de 26 huesos de los dos modelos, cada
+hueso sigue desplazado entre 8 y 24 mm, y las longitudes no cambian en la misma proporción (el
+fémur mide 454 mm en Z-Anatomy y 466 mm en la Release 4.0; el húmero, 318 y 307 mm). Unos nervios
+colocados sobre el cuerpo de BodyParts3D atravesarían huesos y músculos. Por eso Z-Anatomy entra
+como un modelo completo y coherente consigo mismo, «Cuerpo humano (Z-Anatomy)»:
+
+- **Estructuras:** solo se crean las que BodyParts3D 4.0 no tiene (997: músculos, nervios y sus
+  ramos, plexos, arterias y venas, ligamentos y cápsulas, nódulos linfáticos...); las 495 que ya
+  existen se mapean también a los nodos de este modelo, sin modificarlas. Los 31 nervios de FMA que
+  no tenían modelo 3D y ahora lo tienen quedan con la descripción y las regiones de la curación.
+- **Correspondencia:** el nombre de cada objeto con el concepto de FMA 5.1.0 (etiqueta o sinónimo,
+  con equivalencias explícitas para falanges, cartílagos costales, dientes, vértebras y partes del
+  esternón) o, si no lo hay, con el propio nombre del objeto si es un término de la TA2 de
+  Z-Anatomy; el lado, por el sufijo del objeto.
+- **Nombres:** el español, de la TA2 de Z-Anatomy (traducción de Carlos Torres Villar); 25
+  propuestos por el proyecto donde no la hay; el inglés, de FMA o del objeto. No se usan los
+  términos latinos ni los códigos de TA2, cuya reutilización sigue por confirmar (PRV-0003): sin
+  concepto de FMA, la estructura se identifica por el nombre del objeto.
+- **Excluido** (además de lo que ya excluía la decisión): todo el sistema nervioso central, porque
+  no se puede separar lo que procede de «Brainder» y «White matter»; las etiquetas, regiones de
+  superficie, áreas de inserción y referencias; y 57 objetos sin concepto ni término. El cerebro
+  sigue en el modelo de BodyParts3D.
+- **Relaciones:** `extract_fma_relations` incluye las estructuras nuevas: 1263 relaciones de FMA
+  (antes 909) y 56 nervios que siguen sin modelo 3D.
+- **Herramientas:** exportación con Blender 4.0.2 sin ejecutar los scripts del archivo
+  (`tools/asset-pipeline/blender/export_z_anatomy.py`), `curate_z_anatomy`, `generate:zanatomy` e
+  `import_z_anatomy` ([datos](../../apps/backend/apps/anatomy/data/z_anatomy/README.md)).

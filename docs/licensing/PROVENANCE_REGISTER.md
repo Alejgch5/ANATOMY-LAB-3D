@@ -174,6 +174,16 @@ repositorio.
 ahora es meramente academico lo que necesito es ya la anatomia». Se incorpora para uso académico,
 con las condiciones y consecuencias del [ADR 0038](../decisions/0038-z-anatomy-para-la-anatomia-que-falta.md).
 
+**Incorporación (15-12-2026):** «Cuerpo humano (Z-Anatomy)» v1.0.0, generado con
+`tools/asset-pipeline/blender/export_z_anatomy.py` (Blender 4.0.2, sin ejecutar los scripts del
+archivo), `curate_z_anatomy` y `generate:zanatomy`: 2583 objetos de los sistemas anatómicos (1353
+fuera: etiquetas, regiones, inserciones, referencias, sistema nervioso central, oído interno,
+riñón y objetos sin correspondencia), 997 estructuras nuevas y 495 de BodyParts3D mapeadas también
+a él. Las modificaciones constan en la ficha (migración `assets` 0009) y en `ATRIBUCION.txt` junto
+a los GLB. De la TA2 de Z-Anatomy solo se usa la traducción española (contenido de Z-Anatomy con
+CC BY-SA 4.0); no sus términos latinos ni sus códigos, cuya reutilización sigue por confirmar
+(PRV-0003).
+
 ## Ficha de incorporación
 
 Cada entrada aprobada tendrá una ficha con:

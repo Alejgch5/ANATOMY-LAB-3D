@@ -33,18 +33,26 @@ abierta para las funcionalidades (evaluaciones).
   órganos de los sentidos y piel), curadas de forma reproducible (`curate_bodyparts3d_body`) y
   publicadas por el flujo de cuatro ojos (`import_bodyparts3d_body`), con su revisión académica
   pendiente.
-- **Relaciones de FMA en todo el cuerpo:** 909 relaciones (articulaciones, origen, inserción,
-  uniones, inervación, irrigación, ramas, drenaje venoso y continuidad) y 77 nervios con nombre
-  sin modelo 3D; la ficha muestra las uniones y la inervación que FMA no precisa.
+- **Relaciones de FMA en todo el cuerpo:** 1263 relaciones (articulaciones, origen, inserción,
+  uniones, inervación, irrigación, ramas, drenaje venoso y continuidad), también entre las
+  estructuras de Z-Anatomy, y 56 nervios con nombre que siguen sin modelo 3D; la ficha muestra las
+  uniones y la inervación que FMA no precisa.
+- **Cuerpo humano de Z-Anatomy** (CC BY-SA 4.0, uso académico; ADR 0038): un segundo modelo
+  completo con la anatomía que BodyParts3D 4.0 no tiene (nervios periféricos y sus ramos, plexos,
+  músculos como el dorsal ancho, el recto del abdomen, el masetero o el temporal, arterias, venas,
+  ligamentos y nódulos linfáticos): 2583 nodos, 997 estructuras nuevas con nombres de la TA2 de
+  Z-Anatomy y las 495 de BodyParts3D mapeadas también a él. Exportación con Blender
+  (`blender/export_z_anatomy.py`), `curate_z_anatomy`, `generate:zanatomy` e `import_z_anatomy`,
+  por el flujo de cuatro ojos y con la revisión académica pendiente.
 - **Visor:** al pulsar un hueso par, el panel indica el lado pulsado.
 - **Correo con Resend** (ADR 0034): adaptador desacoplado `apps.core.mail.ResendEmailBackend`
   (clave por entorno) y verificación del correo obligatoria al abrir el registro
   (`ACCOUNTS_REQUIRE_VERIFIED_EMAIL`): las cuentas sin verificar no guardan progreso ni
   reportan.
-- **E2E** del esqueleto real y del cuerpo completo, y en **Chromium, Firefox y WebKit** en la CI
-  (ADR 0035).
-- **Mediciones** del esqueleto y del cuerpo completo (docs/performance/SKELETON_MEASUREMENTS.md y
-  BODY_MEASUREMENTS.md).
+- **E2E** del esqueleto real, del cuerpo completo y del cuerpo de Z-Anatomy, y en **Chromium,
+  Firefox y WebKit** en la CI (ADR 0035).
+- **Mediciones** del esqueleto, del cuerpo completo y del cuerpo de Z-Anatomy
+  (docs/performance/SKELETON_MEASUREMENTS.md, BODY_MEASUREMENTS.md y Z_ANATOMY_MEASUREMENTS.md).
 
 ### Cambiado
 
@@ -60,6 +68,10 @@ abierta para las funcionalidades (evaluaciones).
 - La auditoría de accesibilidad cerraba Firefox 159 en la CI (SIGSEGV del proceso de contenido)
   al resolver axe las referencias ARIA con la API de reflexión de elementos; en Firefox se
   audita sin esa API, que la aplicación no usa (docs/TESTING.md, limitación 4).
+
+### Retirado
+
+- `openstax.org` de la red del entorno de desarrollo (15-12-2026): OpenStax no se usa.
 
 ### Seguridad
 

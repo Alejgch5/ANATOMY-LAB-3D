@@ -211,6 +211,14 @@ sus estructuras) y tarda alrededor de un minuto:
 docker compose exec backend python manage.py import_bodyparts3d_body --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
 ```
 
+La anatomía que BodyParts3D no tiene (nervios periféricos, músculos, vasos...) está en el cuerpo
+de Z-Anatomy (CC BY-SA 4.0, uso académico; ADR 0038), que se importa después del cuerpo de
+BodyParts3D (reutiliza sus estructuras) y tarda alrededor de un minuto:
+
+```powershell
+docker compose exec backend python manage.py import_z_anatomy --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
+```
+
 Las relaciones (articulaciones, origen, inserción, inervación, irrigación, ramas...) son de FMA
 5.1.0 (ADR 0036). Se publican al final, con los nervios sin modelo 3D que necesita la
 inervación (la ficha de procedencia de FMA, PRV-0005, la aprueba un administrador del sistema):

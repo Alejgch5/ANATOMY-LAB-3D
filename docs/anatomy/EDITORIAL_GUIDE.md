@@ -141,12 +141,24 @@ nombres en español se corrigen en `apps/backend/apps/anatomy/data/bodyparts3d/b
 y se regenera la curación con `curate_bodyparts3d_body` (ADR 0037); lo ya publicado se corrige en
 la administración, con una versión nueva.
 
+### Importar el cuerpo de Z-Anatomy
+
+`python manage.py import_z_anatomy --editor <correo> --verifier <correo> [--approver <correo>]`
+publica las 997 estructuras que BodyParts3D 4.0 no tiene (nervios periféricos y sus ramos,
+plexos, músculos, vasos, ligamentos, nódulos linfáticos...), registra el activo «Cuerpo humano
+(Z-Anatomy)» (CC BY-SA 4.0, uso académico; ADR 0038) y verifica el mapeo de sus 2583 nodos,
+también hacia las estructuras de BodyParts3D, que deben existir antes. La procedencia PRV-0001
+la aprueba un administrador del sistema. Los nombres en español vienen de la TA2 de Z-Anatomy;
+los que no trae se corrigen en `apps/backend/apps/anatomy/data/z_anatomy/z_anatomy_names_es.json`
+y se regenera la curación con `curate_z_anatomy`. Si un nervio de FMA ya estaba publicado sin
+modelo 3D, la importación lo revisa: su descripción y sus regiones pasan a ser las de la curación.
+
 ### Importar las relaciones de FMA
 
 Las relaciones reales salen de FMA 5.1.0 (ADR 0036). `python manage.py import_fma_relations
 --editor <correo> --verifier <correo> [--approver <correo>]` publica, por el mismo flujo, las
 relaciones de `apps/backend/apps/anatomy/data/fma/fma_relations.json` entre estructuras que ya
-existen (hoy, las 172 articulaciones del esqueleto). Cada relación cita la base de datos FMA,
+existen (1263 en todo el cuerpo, con las estructuras de Z-Anatomy). Cada relación cita la base de datos FMA,
 con las aserciones que la respaldan en la nota de la cita, y el artículo de referencia. Para
 revisar una relación, compara esas aserciones con la ficha: si FMA no la respalda o la
 correspondencia con la estructura genérica es incorrecta, devuélvela con una observación. El

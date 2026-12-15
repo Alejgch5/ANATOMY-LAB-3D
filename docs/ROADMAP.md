@@ -158,15 +158,19 @@ fase el 13-12-2026 con una prioridad previa: **anatomía humana 3D real**, por e
 1. **Sistema esquelético — hecho** (ADR 0033 y 0036): esqueleto de BodyParts3D 4.0 con 147
    estructuras publicadas, huesos seleccionables, fichas, regiones, procedencia y licencia, E2E
    y mediciones, y sus **172 articulaciones** de FMA 5.1.0.
-2. **Músculos — hecho con lo que hay en las fuentes** (ADR 0037): las 208 piezas musculares de
-   BodyParts3D 4.0 con origen, inserción, uniones, inervación e irrigación de FMA cuando FMA las
-   declara. FMA no describe acciones: quedan pendientes de una fuente verificable.
+2. **Músculos — hecho con lo que hay en las fuentes** (ADR 0037 y 0038): las 208 piezas
+   musculares de BodyParts3D 4.0 y los músculos que le faltaban, de Z-Anatomy (dorsal ancho,
+   recto del abdomen, masetero, temporal...), con origen, inserción, uniones, inervación e
+   irrigación de FMA cuando FMA las declara. FMA no describe acciones: quedan pendientes de una
+   fuente verificable.
 3. **Neuroanatomía — hecho con lo que hay en las fuentes:** 63 estructuras del sistema nervioso
-   central y los nervios de la órbita de BodyParts3D, y 77 nervios periféricos de FMA sin modelo
-   3D (BodyParts3D no los modela).
-4. **Resto de sistemas — hecho:** vasos (283 arterias y 149 venas), corazón, aparatos respiratorio,
-   digestivo, urinario y genital masculino, glándulas, órganos de los sentidos y piel. Límites:
-   los de BodyParts3D 4.0 (modelo masculino, músculos y nervios incompletos).
+   central y los nervios de la órbita de BodyParts3D; los nervios periféricos, sus ramos y sus
+   plexos, con modelo 3D, de Z-Anatomy (ADR 0038); y 56 nervios de FMA que siguen sin modelo 3D.
+4. **Resto de sistemas — hecho:** vasos, corazón, aparatos respiratorio, digestivo, urinario y
+   genital masculino, glándulas, ligamentos, nódulos linfáticos, órganos de los sentidos y piel,
+   en el cuerpo de BodyParts3D 4.0 y en el de Z-Anatomy. **Falta la anatomía femenina:** ninguna
+   de las dos fuentes la tiene (candidata, por autorizar: los órganos de referencia del Human
+   Reference Atlas, CC BY 4.0).
 
 Hecho además en esta fase: revisión académica progresiva (ADR 0032), correo con Resend y
 verificación obligatoria al abrir el registro (ADR 0034) y E2E en tres navegadores (ADR 0035).

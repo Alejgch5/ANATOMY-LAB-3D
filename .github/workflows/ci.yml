@@ -186,6 +186,13 @@ jobs:
           --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com
           --approver sistemas.ficticio@example.com
 
+      # ...con la anatomía que BodyParts3D no tiene, en el cuerpo de Z-Anatomy (ADR 0038)...
+      - name: Cuerpo humano de Z-Anatomy
+        run: >-
+          docker compose exec -T backend python manage.py import_z_anatomy
+          --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com
+          --approver sistemas.ficticio@example.com
+
       # ...y con las relaciones de FMA 5.1.0 (ADR 0036) entre todas ellas, publicadas igual.
       - name: Relaciones de FMA entre las estructuras reales
         run: >-

@@ -10,8 +10,9 @@ import {
 
 /**
  * Anatomía completa (Fase 6): el cuerpo humano de BodyParts3D 4.0 en el visor, con sus capas,
- * y las relaciones de FMA 5.1.0 en las fichas, también hacia estructuras sin modelo 3D (los
- * nervios). Requiere `import_bodyparts3d_body` e `import_fma_relations` (la CI los ejecuta).
+ * y las relaciones de FMA 5.1.0 en las fichas, también hacia estructuras que este modelo no
+ * tiene (el nervio mediano, que modela Z-Anatomy). Requiere `import_bodyparts3d_body`,
+ * `import_z_anatomy` e `import_fma_relations` (la CI los ejecuta).
  */
 const BODY = 'Cuerpo humano (BodyParts3D 4.0)';
 
@@ -23,7 +24,7 @@ const selection = (page: Page) =>
     .last();
 
 test.describe('cuerpo humano completo (BodyParts3D 4.0 y FMA 5.1.0)', () => {
-  test('capas, un músculo con su inervación y el nervio sin modelo 3D', async ({ page }) => {
+  test('capas, un músculo con su inervación y el nervio que la da', async ({ page }) => {
     test.setTimeout(180_000);
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
@@ -61,9 +62,10 @@ test.describe('cuerpo humano completo (BodyParts3D 4.0 y FMA 5.1.0)', () => {
       await innervation.getByRole('link', { name: 'Nervio mediano', exact: true }).click();
     });
 
-    await test.step('el nervio, sin modelo 3D, enlaza con lo que inerva', async () => {
+    await test.step('el nervio enlaza con lo que inerva', async () => {
+      // BodyParts3D 4.0 no modela el nervio mediano: su modelo 3D es el de Z-Anatomy (ADR 0038).
       await expect(page.getByRole('heading', { name: 'Nervio mediano', level: 1 })).toBeVisible();
-      await expect(page.getByText('no tiene modelo 3D', { exact: false })).toBeVisible();
+      await expect(page.getByText('Nervio par del miembro superior.')).toBeVisible();
       const territory = page.locator('[data-section="innervatedTerritory"]');
       await expect(
         territory.getByRole('link', { name: 'Oponente del pulgar', exact: true }),

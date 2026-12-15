@@ -204,6 +204,14 @@ académica **pendiente** y visible en la ficha. Los archivos GLB se sirven desde
 `apps/web/dev-assets/bodyparts3d/esqueleto/v1/`. Detalle en
 [apps/backend/apps/anatomy/data/bodyparts3d/README.md](../../apps/backend/apps/anatomy/data/bodyparts3d/README.md).
 
+Las articulaciones del esqueleto son relaciones de FMA 5.1.0 (ADR 0036). Se publican igual,
+después del esqueleto (la ficha de procedencia de FMA, PRV-0005, la aprueba un administrador del
+sistema):
+
+```powershell
+docker compose exec backend python manage.py import_fma_relations --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
+```
+
 ### Atlas
 
 Abre <http://localhost:5173/atlas>: buscador, exploración por sistemas y regiones, fichas

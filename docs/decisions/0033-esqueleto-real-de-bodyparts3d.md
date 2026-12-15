@@ -1,6 +1,6 @@
 # 0033. Esqueleto real de BodyParts3D: modelo, importación y límites
 
-- Estado: Aceptada (articulaciones pendientes de una fuente verificable)
+- Estado: Aceptada (articulaciones de FMA 5.1.0 desde el 15-12-2026, ADR 0036)
 - Fecha: 2026-12-14
 
 ## Problema
@@ -60,6 +60,8 @@ paralelo.
   anotó en el registro preliminar) y prohíbe ingerirla en modelos de lenguaje sin permiso
   escrito (comprobado el 14-12-2026 en sus avisos de licencia). No se usó y se borraron las
   copias descargadas. La fuente queda pendiente de decisión del responsable.
+  **Actualización (15-12-2026):** el responsable eligió FMA; las articulaciones salen de FMA
+  5.1.0 (ADR 0036).
 - Los datos «parte de» de BodyParts3D 4.0 son regionales y tienen incoherencias (el temporal
   figura en el viscerocráneo; la falange proximal del anular izquierdo, en el meñique): solo se
   usaron para contrastar las regiones.

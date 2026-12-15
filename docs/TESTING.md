@@ -52,6 +52,7 @@
 | `accounts/test_verified_email_requirement.py`        | Verificación obligatoria al abrir el registro: desactivada en desarrollo, `403 email_not_verified` al guardar el progreso o reportar sin verificar, lectura permitida y cuentas verificadas sin restricciones                                                                                                                                                                                                                                                                                                     |
 | `review/test_review.py`                              | Revisión académica: estado por versión (pendiente, aprobada, devuelta, no aplicable), solo revisores con titulación, independencia de quien preparó la versión, observaciones y aspectos obligatorios, historial y auditoría, restricción de la base de datos, API (ficha, relaciones y actividades) y administración (lectura sin edición, formulario, historial de solo lectura, filtro)                                                                                                                        |
 | `anatomy/test_skeleton_import.py`                    | Esqueleto real de BodyParts3D: la curación cubre los 147 conceptos del modelo, importación por el flujo de cuatro ojos con la procedencia aprobada por un administrador del sistema, fichas, nombres con su fuente, disco T12-L1, activo con tres niveles, 242 nodos verificados con lateralidad, idempotencia y rechazos                                                                                                                                                                                         |
+| `anatomy/test_fma_relations.py`                      | Relaciones de FMA (ADR 0036): el lector solo analiza el archivo verificado por su SHA-256, correspondencia de las clases con lado con la estructura genérica más cercana, exclusión de las reflexivas, archivo versionado coherente con la versión verificada (172 articulaciones), importación por el flujo de cuatro ojos con la procedencia aprobada, citas con las aserciones, relaciones en la API, idempotencia y rechazos                                                                                  |
 
 `pyproject.toml` fuerza `--ds=config.settings.test` porque `DJANGO_SETTINGS_MODULE`
 (definida en Docker) tendría prioridad; una prueba lo vigila.
@@ -200,7 +201,8 @@ siguió pintando y qué texto había encima.
 
 Las pruebas del visor necesitan los datos ficticios (`seed_fictitious_content`) y la del
 esqueleto real (`specs/skeleton.spec.ts`), el esqueleto de BodyParts3D 4.0
-(`import_bodyparts3d_skeleton`): la CI crea ambos antes de las E2E. La prueba del esqueleto
+(`import_bodyparts3d_skeleton`), con sus articulaciones de FMA (`import_fma_relations`): la CI
+crea todo antes de las E2E. La prueba del esqueleto
 hace clic en puntos de la superficie calculados con la geometría del nivel HIGH
 (`support/skeleton.ts`); si se regenera el modelo, hay que recalcularlos. Playwright arranca Chromium con WebGL por software (SwiftShader:
 `--use-angle=swiftshader --enable-unsafe-swiftshader`), que funciona en máquinas sin GPU.
@@ -225,6 +227,7 @@ pnpm --filter @anatomy-lab/asset-tools test
 # E2E (stack levantado, datos ficticios y esqueleto real creados; instalar el navegador una vez)
 docker compose exec backend python manage.py seed_fictitious_content
 docker compose exec backend python manage.py import_bodyparts3d_skeleton --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
+docker compose exec backend python manage.py import_fma_relations --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
 pnpm --filter @anatomy-lab/e2e browsers:install
 pnpm e2e
 ```

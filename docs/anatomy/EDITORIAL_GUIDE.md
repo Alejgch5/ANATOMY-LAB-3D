@@ -132,6 +132,17 @@ forma, regiones y descripciones) está en
 propuesta (ADR 0033). Es idempotente: no toca lo que ya existe, así que las correcciones
 posteriores se hacen en la administración, con una versión nueva.
 
+### Importar las relaciones de FMA
+
+Las relaciones reales salen de FMA 5.1.0 (ADR 0036). `python manage.py import_fma_relations
+--editor <correo> --verifier <correo> [--approver <correo>]` publica, por el mismo flujo, las
+relaciones de `apps/backend/apps/anatomy/data/fma/fma_relations.json` entre estructuras que ya
+existen (hoy, las 172 articulaciones del esqueleto). Cada relación cita la base de datos FMA,
+con las aserciones que la respaldan en la nota de la cita, y el artículo de referencia. Para
+revisar una relación, compara esas aserciones con la ficha: si FMA no la respalda o la
+correspondencia con la estructura genérica es incorrecta, devuélvela con una observación. El
+archivo no se edita a mano: se regenera con `extract_fma_relations` desde el OWL oficial.
+
 ## 9. Imágenes
 
 Las imágenes de las lecciones y de la biblioteca son activos de tipo _Imagen_ (PNG, JPEG o

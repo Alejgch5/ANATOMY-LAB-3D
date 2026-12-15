@@ -6,8 +6,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 
 ## [Sin publicar]
 
-Fase 6, primera entrega anatómica real (decisiones del responsable del 13-12-2026). Contrato
-de la API 1.5.0, compatible. La fase sigue abierta: faltan los músculos y la neuroanatomía.
+Fase 6, anatomía real (decisiones del responsable del 13-12-2026 y del 15-12-2026: FMA como
+fuente de las relaciones y toda la anatomía en esta fase). Contrato de la API 1.5.0,
+compatible. La fase sigue abierta: faltan los demás sistemas.
 
 ### Añadido
 
@@ -20,6 +21,11 @@ de la API 1.5.0, compatible. La fase sigue abierta: faltan los músculos y la ne
   historial inmutable por versión, decisiones (aprobar, devolver con observaciones y
   correcciones, observar), independencia respecto a quien preparó la versión, formulario e
   historial en la administración y estado `academic_review` en la API y la web.
+- **Relaciones de FMA 5.1.0** (CC BY 4.0, PRV-0005; ADR 0036): extractor reproducible desde el
+  OWL oficial (`extract_fma_relations`, solo tras comprobar su SHA-256) e importación por el
+  flujo de cuatro ojos (`import_fma_relations`), con las aserciones de FMA en cada cita. Primeras
+  relaciones: 172 articulaciones del esqueleto, visibles en la ficha («Articulaciones») y en el
+  visor.
 - **Visor:** al pulsar un hueso par, el panel indica el lado pulsado.
 - **Correo con Resend** (ADR 0034): adaptador desacoplado `apps.core.mail.ResendEmailBackend`
   (clave por entorno) y verificación del correo obligatoria al abrir el registro
@@ -34,6 +40,7 @@ de la API 1.5.0, compatible. La fase sigue abierta: faltan los músculos y la ne
 - Neuroanatomía: aprobada desde la Fase 3 (aclaración del 13-12-2026); se corrigió la
   documentación que la daba por propuesta.
 - Las E2E existentes ya no suponen que solo hay contenido ficticio.
+- La auditoría de accesibilidad de las E2E espera a que la página no tenga peticiones en curso.
 
 ### Corregido
 

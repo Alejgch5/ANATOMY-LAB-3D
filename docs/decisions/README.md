@@ -39,9 +39,10 @@ anterior.
 | [0030](0030-escenas-de-los-pasos-y-guia-en-el-visor.md)                   | Escenas de los pasos y guía en el visor 3D                                        | Aceptada                                         |
 | [0031](0031-progreso-del-estudiante-y-privacidad.md)                      | Progreso del estudiante, estructuras estudiadas, recomendaciones y privacidad     | Aceptada                                         |
 | [0032](0032-revision-academica-progresiva.md)                             | Revisión académica progresiva con rol propio de revisor                           | Aceptada                                         |
-| [0033](0033-esqueleto-real-de-bodyparts3d.md)                             | Esqueleto real de BodyParts3D: modelo, importación y límites                      | Aceptada (articulaciones pendientes de fuente)   |
+| [0033](0033-esqueleto-real-de-bodyparts3d.md)                             | Esqueleto real de BodyParts3D: modelo, importación y límites                      | Aceptada (articulaciones de FMA, ADR 0036)       |
 | [0034](0034-correo-con-resend-y-verificacion-obligatoria.md)              | Correo con Resend y verificación del correo al abrir el registro                  | Aceptada                                         |
 | [0035](0035-e2e-en-tres-navegadores-en-la-ci.md)                          | E2E en Chromium, Firefox y WebKit en la CI                                        | Aceptada                                         |
+| [0036](0036-fma-como-fuente-de-las-relaciones.md)                         | FMA 5.1.0 como fuente verificable de las relaciones anatómicas                    | Aceptada                                         |
 
 ## Plantilla
 

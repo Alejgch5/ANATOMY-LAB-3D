@@ -155,13 +155,15 @@ modelos 3D e imágenes con licencia aprobada y actividades revisadas.
 Spotter, cuestionarios, casos clínicos, resultados y estadísticas. El responsable autorizó la
 fase el 13-12-2026 con una prioridad previa: **anatomía humana 3D real**, por este orden:
 
-1. **Sistema esquelético — primera entrega hecha** (ADR 0033): esqueleto de BodyParts3D 4.0
-   con 147 estructuras publicadas, huesos seleccionables, fichas, regiones, procedencia y
-   licencia, E2E y mediciones. Pendiente: las **articulaciones**, a falta de una fuente
-   verificable.
-2. **Músculos** (origen, inserción, acción, inervación y relaciones): pendiente; sus relaciones
-   necesitan la misma fuente verificable.
+1. **Sistema esquelético — hecho** (ADR 0033 y 0036): esqueleto de BodyParts3D 4.0 con 147
+   estructuras publicadas, huesos seleccionables, fichas, regiones, procedencia y licencia, E2E
+   y mediciones, y sus **172 articulaciones** de FMA 5.1.0.
+2. **Músculos** (origen, inserción, acción, inervación y relaciones): en curso, con las
+   relaciones de FMA (decisión del responsable del 15-12-2026). FMA no describe acciones.
 3. **Neuroanatomía** (aprobada desde la Fase 3): pendiente, después de los músculos.
+4. **Resto de sistemas de BodyParts3D 4.0** (vasos, vísceras, órganos de los sentidos): el
+   responsable pidió el 15-12-2026 terminar toda la anatomía en esta fase, antes de las
+   funcionalidades.
 
 Hecho además en esta fase: revisión académica progresiva (ADR 0032), correo con Resend y
 verificación obligatoria al abrir el registro (ADR 0034) y E2E en tres navegadores (ADR 0035).

@@ -37,9 +37,7 @@ Plantillas con los datos anteriores, sin afirmaciones que no estén en ellos:
   superior} y {vértebra inferior}», según la convención de FMA (el disco toma el nombre de la
   vértebra superior: «intervertebral disk of axis» es el disco C2-C3).
 
-## Qué no incluye todavía
+## Relaciones
 
-Las **articulaciones** (`ARTICULATES_WITH`): toda relación real exige una fuente verificable. La
-prevista, OpenStax Anatomy and Physiology 2e, tiene hoy licencia CC BY-NC-SA 4.0 y prohíbe
-ingerirla en modelos de lenguaje sin permiso, así que no se ha usado. La fuente queda pendiente
-de decisión del responsable del proyecto.
+Las **articulaciones** (`ARTICULATES_WITH`) no están aquí: salen de FMA 5.1.0
+(`../fma/fma_relations.json`, ADR 0036) y las publica `import_fma_relations`.

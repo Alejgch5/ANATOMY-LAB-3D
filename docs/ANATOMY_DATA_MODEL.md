@@ -134,8 +134,14 @@ vistas inversas. Las relaciones pueden precisar el **accidente** de cada extremo
 **región de contexto** y una **nota de contexto** (las relaciones espaciales dependen del
 nivel). Las simétricas se guardan una sola vez.
 
+**Fuente de las relaciones reales:** FMA 5.1.0 (ADR 0036). Cada relación importada cita la
+base de datos FMA con las aserciones que la respaldan; las clases con lado de FMA se asignan a
+la estructura genérica y las que quedarían reflexivas (izquierda con derecha) no se guardan.
+Por ahora: `articulates_with` → `ARTICULATES_WITH` (172 en el esqueleto).
+
 **Pendiente del revisor:**
 
+- las relaciones importadas de FMA y su correspondencia con las estructuras genéricas;
 - la interpretación de `SUPPLIES` como irrigación;
 - los calificadores;
 - `ANASTOMOSES_WITH`;

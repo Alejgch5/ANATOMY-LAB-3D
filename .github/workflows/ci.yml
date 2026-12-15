@@ -179,6 +179,13 @@ jobs:
           --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com
           --approver sistemas.ficticio@example.com
 
+      # ...y con sus articulaciones, relaciones de FMA 5.1.0 (ADR 0036) publicadas igual.
+      - name: Relaciones de FMA entre las estructuras reales
+        run: >-
+          docker compose exec -T backend python manage.py import_fma_relations
+          --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com
+          --approver sistemas.ficticio@example.com
+
       # Falla pronto y con un mensaje claro si la web no puede servir sus módulos. La
       # cabecera es la de una petición de script del navegador: sin ella, Vite responde
       # con index.html (200) a cualquier ruta que no encuentra.

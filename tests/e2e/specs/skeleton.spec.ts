@@ -13,8 +13,8 @@ import {
 
 /**
  * Primera entrega anatómica real (Fase 6): el esqueleto de BodyParts3D 4.0 en el visor 3D,
- * con WebGL real (SwiftShader en CI). Requiere `python manage.py import_bodyparts3d_skeleton`
- * (el flujo de CI lo ejecuta después de los datos ficticios).
+ * con WebGL real (SwiftShader en CI). Requiere `python manage.py import_bodyparts3d_skeleton` e
+ * `import_fma_relations` (el flujo de CI los ejecuta después de los datos ficticios).
  */
 
 async function openSkeleton(page: Page) {
@@ -73,7 +73,8 @@ test.describe('esqueleto real (BodyParts3D 4.0)', () => {
     await test.step('búsqueda en la lista, aislamiento y vuelta a todo el esqueleto', async () => {
       await page.getByLabel('Buscar estructura').fill('fémur');
       await expect(page.getByText('1 de 147 estructuras')).toBeVisible();
-      await structureButton(page, 'Fémur').click();
+      // En la lista (la ficha abierta del coxal también enlaza con el fémur, su articulación).
+      await structureButton(page.getByRole('tabpanel', { name: 'Estructuras' }), 'Fémur').click();
       await expect(selectedHeading(page, 'Fémur')).toBeVisible();
       await expect(selection(page).getByText('Izquierda, Derecha', { exact: true })).toBeVisible();
       await expect(selection(page).getByText('Largo', { exact: true })).toBeVisible();
@@ -125,6 +126,20 @@ test.describe('esqueleto real (BodyParts3D 4.0)', () => {
       await expect(page.getByText('Hueso largo par del muslo.', { exact: false })).toBeVisible();
       await expect(page.getByRole('link', { name: 'Muslo' }).first()).toBeVisible();
       await expect(page.getByText('FMA FMA9611')).toBeVisible();
+    });
+
+    await test.step('sus articulaciones (FMA 5.1.0) enlazan con las fichas de los otros huesos', async () => {
+      const joints = page.locator('[data-section="joints"]');
+      await expect(joints.getByRole('heading', { name: 'Articulaciones' })).toBeVisible();
+      for (const name of ['Hueso coxal', 'Patela', 'Tibia']) {
+        await expect(joints.getByRole('link', { name, exact: true })).toBeVisible();
+      }
+      await joints.getByRole('link', { name: 'Tibia', exact: true }).click();
+      await expect(page.getByRole('heading', { name: 'Tibia', level: 1 })).toBeVisible();
+      const tibia = page.locator('[data-section="joints"]');
+      for (const name of ['Fémur', 'Fíbula', 'Talus']) {
+        await expect(tibia.getByRole('link', { name, exact: true })).toBeVisible();
+      }
     });
 
     expect(errors).toEqual([]);

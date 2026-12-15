@@ -31,14 +31,17 @@ from .factories import make_asset, make_provenance
 pytestmark = pytest.mark.django_db
 
 
-def test_the_phase_one_register_is_seeded_and_nothing_is_approved() -> None:
-    codes = list(ProvenanceRecord.objects.values_list("code", "status"))
+def test_the_register_is_seeded_and_nothing_is_approved() -> None:
+    records = list(ProvenanceRecord.objects.values_list("code", "material", "status"))
 
-    assert codes == [(f"PRV-000{n}", ProvenanceStatus.EVALUATING) for n in range(1, 5)]
+    # Las cuatro fuentes de la Fase 1 y FMA (Fase 6, ADR 0036): nada aprobado de antemano.
+    assert [code for code, _, _ in records[:4]] == [f"PRV-000{n}" for n in range(1, 5)]
+    assert [material for _, material, _ in records[4:]] == ["Foundational Model of Anatomy (FMA)"]
+    assert {status for _, _, status in records} == {ProvenanceStatus.EVALUATING}
     # La secuencia no se deshace entre pruebas: solo se comprueba que sigue a las semillas.
     code = make_provenance().code
     assert re.fullmatch(r"PRV-\d{4}", code)
-    assert code > "PRV-0004"
+    assert code > records[-1][0]
 
 
 def test_only_system_admins_approve_and_every_step_is_required(editor, superuser) -> None:

@@ -1,0 +1,5869 @@
+{
+  "_aviso": "Generado por «python manage.py extract_fma_relations» desde FMA 5.1.0 (CC BY 4.0). No editar a mano. Cada relación conserva las aserciones de FMA que la respaldan; la correspondencia con las estructuras genéricas del proyecto sigue las reglas del ADR 0036 y está pendiente de revisión académica (ADR 0032).",
+  "source": {
+    "name": "Foundational Model of Anatomy (FMA)",
+    "version": "5.1.0",
+    "version_iri": "http://purl.org/sig/ont/fma_5.1.0.owl",
+    "file": "fma.owl",
+    "url": "http://sig.biostr.washington.edu/share/downloads/fma/release/latest/fma.owl",
+    "sha256": "beb3dc47979ad5434ef70fd02af4307f147f2023f7d8c2c57103b995191194c3",
+    "size_bytes": 208047132,
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license_file": {
+      "url": "http://sig.biostr.washington.edu/share/downloads/fma/release/latest/LICENSE",
+      "sha256": "7e7170e3cebf88a9f60c7b8421418323c09304da1af4d5e90f4da1dc1c8a2661"
+    },
+    "release_commit": "c6f70808ba2859b88cb0b8362c34fa9017c6f96a",
+    "published_on": "2026-05-22",
+    "retrieved_on": "2026-12-15",
+    "holder": "Structural Informatics Group, University of Washington",
+    "creator": "Cornelius Rosse, MD DSc",
+    "primary_author": "Jose Leonardo V. Mejino Jr. MD",
+    "attribution": "Foundational Model of Anatomy (FMA) 5.1.0, Structural Informatics Group, University of Washington (creador: Cornelius Rosse; autor principal y curador: Jose Leonardo V. Mejino Jr.), con licencia CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Relaciones extraídas y adaptadas por ANATOMY LAB 3D: las clases con lado se asignan a las estructuras genéricas del proyecto."
+  },
+  "structures": 146,
+  "missing_in_fma": [],
+  "relationships": [
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA10014",
+      "target": "FMA10037",
+      "evidence": [
+        {
+          "subject": "FMA10014",
+          "subject_label": "Ninth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA10037",
+          "object_label": "Tenth thoracic vertebra"
+        },
+        {
+          "subject": "FMA10037",
+          "subject_label": "Tenth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA10014",
+          "object_label": "Ninth thoracic vertebra"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA10014",
+      "target": "FMA8337",
+      "evidence": [
+        {
+          "subject": "FMA10014",
+          "subject_label": "Ninth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA8364",
+          "object_label": "Right ninth rib"
+        },
+        {
+          "subject": "FMA10014",
+          "subject_label": "Ninth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA8391",
+          "object_label": "Left ninth rib"
+        },
+        {
+          "subject": "FMA8364",
+          "subject_label": "Right ninth rib",
+          "property": "articulates_with",
+          "object": "FMA10014",
+          "object_label": "Ninth thoracic vertebra"
+        },
+        {
+          "subject": "FMA8391",
+          "subject_label": "Left ninth rib",
+          "property": "articulates_with",
+          "object": "FMA10014",
+          "object_label": "Ninth thoracic vertebra"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA10014",
+      "target": "FMA9991",
+      "evidence": [
+        {
+          "subject": "FMA10014",
+          "subject_label": "Ninth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA9991",
+          "object_label": "Eighth thoracic vertebra"
+        },
+        {
+          "subject": "FMA9991",
+          "subject_label": "Eighth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA10014",
+          "object_label": "Ninth thoracic vertebra"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA10037",
+      "target": "FMA10059",
+      "evidence": [
+        {
+          "subject": "FMA10037",
+          "subject_label": "Tenth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA10059",
+          "object_label": "Eleventh thoracic vertebra"
+        },
+        {
+          "subject": "FMA10059",
+          "subject_label": "Eleventh thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA10037",
+          "object_label": "Tenth thoracic vertebra"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA10037",
+      "target": "FMA8418",
+      "evidence": [
+        {
+          "subject": "FMA10037",
+          "subject_label": "Tenth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA8445",
+          "object_label": "Right tenth rib"
+        },
+        {
+          "subject": "FMA10037",
+          "subject_label": "Tenth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA8472",
+          "object_label": "Left tenth rib"
+        },
+        {
+          "subject": "FMA8445",
+          "subject_label": "Right tenth rib",
+          "property": "articulates_with",
+          "object": "FMA10037",
+          "object_label": "Tenth thoracic vertebra"
+        },
+        {
+          "subject": "FMA8472",
+          "subject_label": "Left tenth rib",
+          "property": "articulates_with",
+          "object": "FMA10037",
+          "object_label": "Tenth thoracic vertebra"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA10059",
+      "target": "FMA10081",
+      "evidence": [
+        {
+          "subject": "FMA10059",
+          "subject_label": "Eleventh thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA10081",
+          "object_label": "Twelfth thoracic vertebra"
+        },
+        {
+          "subject": "FMA10081",
+          "subject_label": "Twelfth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA10059",
+          "object_label": "Eleventh thoracic vertebra"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA10059",
+      "target": "FMA8499",
+      "evidence": [
+        {
+          "subject": "FMA10059",
+          "subject_label": "Eleventh thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA8531",
+          "object_label": "Right eleventh rib"
+        },
+        {
+          "subject": "FMA10059",
+          "subject_label": "Eleventh thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA8532",
+          "object_label": "Left eleventh rib"
+        },
+        {
+          "subject": "FMA8531",
+          "subject_label": "Right eleventh rib",
+          "property": "articulates_with",
+          "object": "FMA10059",
+          "object_label": "Eleventh thoracic vertebra"
+        },
+        {
+          "subject": "FMA8532",
+          "subject_label": "Left eleventh rib",
+          "property": "articulates_with",
+          "object": "FMA10059",
+          "object_label": "Eleventh thoracic vertebra"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA10081",
+      "target": "FMA13072",
+      "evidence": [
+        {
+          "subject": "FMA10081",
+          "subject_label": "Twelfth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA13072",
+          "object_label": "First lumbar vertebra"
+        },
+        {
+          "subject": "FMA13072",
+          "subject_label": "First lumbar vertebra",
+          "property": "articulates_with",
+          "object": "FMA10081",
+          "object_label": "Twelfth thoracic vertebra"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA10081",
+      "target": "FMA8515",
+      "evidence": [
+        {
+          "subject": "FMA10081",
+          "subject_label": "Twelfth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA8533",
+          "object_label": "Right twelfth rib"
+        },
+        {
+          "subject": "FMA10081",
+          "subject_label": "Twelfth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA8534",
+          "object_label": "Left twelfth rib"
+        },
+        {
+          "subject": "FMA8533",
+          "subject_label": "Right twelfth rib",
+          "property": "articulates_with",
+          "object": "FMA10081",
+          "object_label": "Twelfth thoracic vertebra"
+        },
+        {
+          "subject": "FMA8534",
+          "subject_label": "Left twelfth rib",
+          "property": "articulates_with",
+          "object": "FMA10081",
+          "object_label": "Twelfth thoracic vertebra"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA12519",
+      "target": "FMA12520",
+      "evidence": [
+        {
+          "subject": "FMA12519",
+          "subject_label": "Atlas",
+          "property": "articulates_with",
+          "object": "FMA12520",
+          "object_label": "Axis"
+        },
+        {
+          "subject": "FMA12520",
+          "subject_label": "Axis",
+          "property": "articulates_with",
+          "object": "FMA12519",
+          "object_label": "Atlas"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA12519",
+      "target": "FMA52735",
+      "evidence": [
+        {
+          "subject": "FMA12519",
+          "subject_label": "Atlas",
+          "property": "articulates_with",
+          "object": "FMA52735",
+          "object_label": "Occipital bone"
+        },
+        {
+          "subject": "FMA52735",
+          "subject_label": "Occipital bone",
+          "property": "articulates_with",
+          "object": "FMA12519",
+          "object_label": "Atlas"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA12520",
+      "target": "FMA12521",
+      "evidence": [
+        {
+          "subject": "FMA12520",
+          "subject_label": "Axis",
+          "property": "articulates_with",
+          "object": "FMA12521",
+          "object_label": "Third cervical vertebra"
+        },
+        {
+          "subject": "FMA12521",
+          "subject_label": "Third cervical vertebra",
+          "property": "articulates_with",
+          "object": "FMA12520",
+          "object_label": "Axis"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA12521",
+      "target": "FMA12522",
+      "evidence": [
+        {
+          "subject": "FMA12521",
+          "subject_label": "Third cervical vertebra",
+          "property": "articulates_with",
+          "object": "FMA12522",
+          "object_label": "Fourth cervical vertebra"
+        },
+        {
+          "subject": "FMA12522",
+          "subject_label": "Fourth cervical vertebra",
+          "property": "articulates_with",
+          "object": "FMA12521",
+          "object_label": "Third cervical vertebra"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA12522",
+      "target": "FMA12523",
+      "evidence": [
+        {
+          "subject": "FMA12522",
+          "subject_label": "Fourth cervical vertebra",
+          "property": "articulates_with",
+          "object": "FMA12523",
+          "object_label": "Fifth cervical vertebra"
+        },
+        {
+          "subject": "FMA12523",
+          "subject_label": "Fifth cervical vertebra",
+          "property": "articulates_with",
+          "object": "FMA12522",
+          "object_label": "Fourth cervical vertebra"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA12523",
+      "target": "FMA12524",
+      "evidence": [
+        {
+          "subject": "FMA12523",
+          "subject_label": "Fifth cervical vertebra",
+          "property": "articulates_with",
+          "object": "FMA12524",
+          "object_label": "Sixth cervical vertebra"
+        },
+        {
+          "subject": "FMA12524",
+          "subject_label": "Sixth cervical vertebra",
+          "property": "articulates_with",
+          "object": "FMA12523",
+          "object_label": "Fifth cervical vertebra"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA12524",
+      "target": "FMA12525",
+      "evidence": [
+        {
+          "subject": "FMA12524",
+          "subject_label": "Sixth cervical vertebra",
+          "property": "articulates_with",
+          "object": "FMA12525",
+          "object_label": "Seventh cervical vertebra"
+        },
+        {
+          "subject": "FMA12525",
+          "subject_label": "Seventh cervical vertebra",
+          "property": "articulates_with",
+          "object": "FMA12524",
+          "object_label": "Sixth cervical vertebra"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA12525",
+      "target": "FMA9165",
+      "evidence": [
+        {
+          "subject": "FMA12525",
+          "subject_label": "Seventh cervical vertebra",
+          "property": "articulates_with",
+          "object": "FMA9165",
+          "object_label": "First thoracic vertebra"
+        },
+        {
+          "subject": "FMA9165",
+          "subject_label": "First thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA12525",
+          "object_label": "Seventh cervical vertebra"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA13072",
+      "target": "FMA13073",
+      "evidence": [
+        {
+          "subject": "FMA13072",
+          "subject_label": "First lumbar vertebra",
+          "property": "articulates_with",
+          "object": "FMA13073",
+          "object_label": "Second lumbar vertebra"
+        },
+        {
+          "subject": "FMA13073",
+          "subject_label": "Second lumbar vertebra",
+          "property": "articulates_with",
+          "object": "FMA13072",
+          "object_label": "First lumbar vertebra"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA13073",
+      "target": "FMA13074",
+      "evidence": [
+        {
+          "subject": "FMA13073",
+          "subject_label": "Second lumbar vertebra",
+          "property": "articulates_with",
+          "object": "FMA13074",
+          "object_label": "Third lumbar vertebra"
+        },
+        {
+          "subject": "FMA13074",
+          "subject_label": "Third lumbar vertebra",
+          "property": "articulates_with",
+          "object": "FMA13073",
+          "object_label": "Second lumbar vertebra"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA13074",
+      "target": "FMA13075",
+      "evidence": [
+        {
+          "subject": "FMA13074",
+          "subject_label": "Third lumbar vertebra",
+          "property": "articulates_with",
+          "object": "FMA13075",
+          "object_label": "Fourth lumbar vertebra"
+        },
+        {
+          "subject": "FMA13075",
+          "subject_label": "Fourth lumbar vertebra",
+          "property": "articulates_with",
+          "object": "FMA13074",
+          "object_label": "Third lumbar vertebra"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA13075",
+      "target": "FMA13076",
+      "evidence": [
+        {
+          "subject": "FMA13075",
+          "subject_label": "Fourth lumbar vertebra",
+          "property": "articulates_with",
+          "object": "FMA13076",
+          "object_label": "Fifth lumbar vertebra"
+        },
+        {
+          "subject": "FMA13076",
+          "subject_label": "Fifth lumbar vertebra",
+          "property": "articulates_with",
+          "object": "FMA13075",
+          "object_label": "Fourth lumbar vertebra"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA13076",
+      "target": "FMA16202",
+      "evidence": [
+        {
+          "subject": "FMA13076",
+          "subject_label": "Fifth lumbar vertebra",
+          "property": "articulates_with",
+          "object": "FMA16202",
+          "object_label": "Sacrum"
+        },
+        {
+          "subject": "FMA16202",
+          "subject_label": "Sacrum",
+          "property": "articulates_with",
+          "object": "FMA13076",
+          "object_label": "Fifth lumbar vertebra"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA13303",
+      "target": "FMA13394",
+      "evidence": [
+        {
+          "subject": "FMA13303",
+          "subject_label": "Humerus",
+          "property": "articulates_with",
+          "object": "FMA13394",
+          "object_label": "Scapula"
+        },
+        {
+          "subject": "FMA13394",
+          "subject_label": "Scapula",
+          "property": "articulates_with",
+          "object": "FMA13303",
+          "object_label": "Humerus"
+        },
+        {
+          "subject": "FMA13395",
+          "subject_label": "Right scapula",
+          "property": "articulates_with",
+          "object": "FMA23130",
+          "object_label": "Right humerus"
+        },
+        {
+          "subject": "FMA13396",
+          "subject_label": "Left scapula",
+          "property": "articulates_with",
+          "object": "FMA23131",
+          "object_label": "Left humerus"
+        },
+        {
+          "subject": "FMA23130",
+          "subject_label": "Right humerus",
+          "property": "articulates_with",
+          "object": "FMA13395",
+          "object_label": "Right scapula"
+        },
+        {
+          "subject": "FMA23131",
+          "subject_label": "Left humerus",
+          "property": "articulates_with",
+          "object": "FMA13396",
+          "object_label": "Left scapula"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA13303",
+      "target": "FMA23463",
+      "evidence": [
+        {
+          "subject": "FMA13303",
+          "subject_label": "Humerus",
+          "property": "articulates_with",
+          "object": "FMA23463",
+          "object_label": "Radius"
+        },
+        {
+          "subject": "FMA23130",
+          "subject_label": "Right humerus",
+          "property": "articulates_with",
+          "object": "FMA23464",
+          "object_label": "Right radius"
+        },
+        {
+          "subject": "FMA23131",
+          "subject_label": "Left humerus",
+          "property": "articulates_with",
+          "object": "FMA23465",
+          "object_label": "Left radius"
+        },
+        {
+          "subject": "FMA23463",
+          "subject_label": "Radius",
+          "property": "articulates_with",
+          "object": "FMA13303",
+          "object_label": "Humerus"
+        },
+        {
+          "subject": "FMA23464",
+          "subject_label": "Right radius",
+          "property": "articulates_with",
+          "object": "FMA23130",
+          "object_label": "Right humerus"
+        },
+        {
+          "subject": "FMA23465",
+          "subject_label": "Left radius",
+          "property": "articulates_with",
+          "object": "FMA23131",
+          "object_label": "Left humerus"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA13303",
+      "target": "FMA23466",
+      "evidence": [
+        {
+          "subject": "FMA13303",
+          "subject_label": "Humerus",
+          "property": "articulates_with",
+          "object": "FMA23466",
+          "object_label": "Ulna"
+        },
+        {
+          "subject": "FMA23130",
+          "subject_label": "Right humerus",
+          "property": "articulates_with",
+          "object": "FMA23467",
+          "object_label": "Right ulna"
+        },
+        {
+          "subject": "FMA23131",
+          "subject_label": "Left humerus",
+          "property": "articulates_with",
+          "object": "FMA23468",
+          "object_label": "Left ulna"
+        },
+        {
+          "subject": "FMA23466",
+          "subject_label": "Ulna",
+          "property": "articulates_with",
+          "object": "FMA13303",
+          "object_label": "Humerus"
+        },
+        {
+          "subject": "FMA23467",
+          "subject_label": "Right ulna",
+          "property": "articulates_with",
+          "object": "FMA23130",
+          "object_label": "Right humerus"
+        },
+        {
+          "subject": "FMA23468",
+          "subject_label": "Left ulna",
+          "property": "articulates_with",
+          "object": "FMA23131",
+          "object_label": "Left humerus"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA13321",
+      "target": "FMA13394",
+      "evidence": [
+        {
+          "subject": "FMA13322",
+          "subject_label": "Right clavicle",
+          "property": "articulates_with",
+          "object": "FMA13395",
+          "object_label": "Right scapula"
+        },
+        {
+          "subject": "FMA13323",
+          "subject_label": "Left clavicle",
+          "property": "articulates_with",
+          "object": "FMA13396",
+          "object_label": "Left scapula"
+        },
+        {
+          "subject": "FMA13395",
+          "subject_label": "Right scapula",
+          "property": "articulates_with",
+          "object": "FMA13322",
+          "object_label": "Right clavicle"
+        },
+        {
+          "subject": "FMA13396",
+          "subject_label": "Left scapula",
+          "property": "articulates_with",
+          "object": "FMA13323",
+          "object_label": "Left clavicle"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA13321",
+      "target": "FMA7485",
+      "evidence": [
+        {
+          "subject": "FMA13322",
+          "subject_label": "Right clavicle",
+          "property": "articulates_with",
+          "object": "FMA7485",
+          "object_label": "Sternum"
+        },
+        {
+          "subject": "FMA13323",
+          "subject_label": "Left clavicle",
+          "property": "articulates_with",
+          "object": "FMA7485",
+          "object_label": "Sternum"
+        },
+        {
+          "subject": "FMA7485",
+          "subject_label": "Sternum",
+          "property": "articulates_with",
+          "object": "FMA13322",
+          "object_label": "Right clavicle"
+        },
+        {
+          "subject": "FMA7485",
+          "subject_label": "Sternum",
+          "property": "articulates_with",
+          "object": "FMA13323",
+          "object_label": "Left clavicle"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA16202",
+      "target": "FMA16585",
+      "evidence": [
+        {
+          "subject": "FMA16202",
+          "subject_label": "Sacrum",
+          "property": "articulates_with",
+          "object": "FMA16586",
+          "object_label": "Right hip bone"
+        },
+        {
+          "subject": "FMA16202",
+          "subject_label": "Sacrum",
+          "property": "articulates_with",
+          "object": "FMA16587",
+          "object_label": "Left hip bone"
+        },
+        {
+          "subject": "FMA16586",
+          "subject_label": "Right hip bone",
+          "property": "articulates_with",
+          "object": "FMA16202",
+          "object_label": "Sacrum"
+        },
+        {
+          "subject": "FMA16587",
+          "subject_label": "Left hip bone",
+          "property": "articulates_with",
+          "object": "FMA16202",
+          "object_label": "Sacrum"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA16585",
+      "target": "FMA9611",
+      "evidence": [
+        {
+          "subject": "FMA16585",
+          "subject_label": "Hip bone",
+          "property": "articulates_with",
+          "object": "FMA9611",
+          "object_label": "Femur"
+        },
+        {
+          "subject": "FMA16586",
+          "subject_label": "Right hip bone",
+          "property": "articulates_with",
+          "object": "FMA24474",
+          "object_label": "Right femur"
+        },
+        {
+          "subject": "FMA16587",
+          "subject_label": "Left hip bone",
+          "property": "articulates_with",
+          "object": "FMA24475",
+          "object_label": "Left femur"
+        },
+        {
+          "subject": "FMA24474",
+          "subject_label": "Right femur",
+          "property": "articulates_with",
+          "object": "FMA16586",
+          "object_label": "Right hip bone"
+        },
+        {
+          "subject": "FMA24475",
+          "subject_label": "Left femur",
+          "property": "articulates_with",
+          "object": "FMA16587",
+          "object_label": "Left hip bone"
+        },
+        {
+          "subject": "FMA9611",
+          "subject_label": "Femur",
+          "property": "articulates_with",
+          "object": "FMA16585",
+          "object_label": "Hip bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA230984",
+      "target": "FMA32621",
+      "evidence": [
+        {
+          "subject": "FMA230986",
+          "subject_label": "Middle phalanx of right little toe",
+          "property": "articulates_with",
+          "object": "FMA32640",
+          "object_label": "Proximal phalanx of right little toe"
+        },
+        {
+          "subject": "FMA230988",
+          "subject_label": "Middle phalanx of left little toe",
+          "property": "articulates_with",
+          "object": "FMA32641",
+          "object_label": "Proximal phalanx of left little toe"
+        },
+        {
+          "subject": "FMA32640",
+          "subject_label": "Proximal phalanx of right little toe",
+          "property": "articulates_with",
+          "object": "FMA230986",
+          "object_label": "Middle phalanx of right little toe"
+        },
+        {
+          "subject": "FMA32641",
+          "subject_label": "Proximal phalanx of left little toe",
+          "property": "articulates_with",
+          "object": "FMA230988",
+          "object_label": "Middle phalanx of left little toe"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA230984",
+      "target": "FMA32631",
+      "evidence": [
+        {
+          "subject": "FMA230986",
+          "subject_label": "Middle phalanx of right little toe",
+          "property": "articulates_with",
+          "object": "FMA32658",
+          "object_label": "Distal phalanx of right little toe"
+        },
+        {
+          "subject": "FMA230988",
+          "subject_label": "Middle phalanx of left little toe",
+          "property": "articulates_with",
+          "object": "FMA32659",
+          "object_label": "Distal phalanx of left little toe"
+        },
+        {
+          "subject": "FMA32658",
+          "subject_label": "Distal phalanx of right little toe",
+          "property": "articulates_with",
+          "object": "FMA230986",
+          "object_label": "Middle phalanx of right little toe"
+        },
+        {
+          "subject": "FMA32659",
+          "subject_label": "Distal phalanx of left little toe",
+          "property": "articulates_with",
+          "object": "FMA230988",
+          "object_label": "Middle phalanx of left little toe"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23463",
+      "target": "FMA23466",
+      "evidence": [
+        {
+          "subject": "FMA23463",
+          "subject_label": "Radius",
+          "property": "articulates_with",
+          "object": "FMA23466",
+          "object_label": "Ulna"
+        },
+        {
+          "subject": "FMA23464",
+          "subject_label": "Right radius",
+          "property": "articulates_with",
+          "object": "FMA23467",
+          "object_label": "Right ulna"
+        },
+        {
+          "subject": "FMA23465",
+          "subject_label": "Left radius",
+          "property": "articulates_with",
+          "object": "FMA23468",
+          "object_label": "Left ulna"
+        },
+        {
+          "subject": "FMA23466",
+          "subject_label": "Ulna",
+          "property": "articulates_with",
+          "object": "FMA23463",
+          "object_label": "Radius"
+        },
+        {
+          "subject": "FMA23467",
+          "subject_label": "Right ulna",
+          "property": "articulates_with",
+          "object": "FMA23464",
+          "object_label": "Right radius"
+        },
+        {
+          "subject": "FMA23468",
+          "subject_label": "Left ulna",
+          "property": "articulates_with",
+          "object": "FMA23465",
+          "object_label": "Left radius"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23463",
+      "target": "FMA23709",
+      "evidence": [
+        {
+          "subject": "FMA23463",
+          "subject_label": "Radius",
+          "property": "articulates_with",
+          "object": "FMA23709",
+          "object_label": "Scaphoid"
+        },
+        {
+          "subject": "FMA23464",
+          "subject_label": "Right radius",
+          "property": "articulates_with",
+          "object": "FMA24435",
+          "object_label": "Right scaphoid"
+        },
+        {
+          "subject": "FMA23465",
+          "subject_label": "Left radius",
+          "property": "articulates_with",
+          "object": "FMA24436",
+          "object_label": "Left scaphoid"
+        },
+        {
+          "subject": "FMA23709",
+          "subject_label": "Scaphoid",
+          "property": "articulates_with",
+          "object": "FMA23463",
+          "object_label": "Radius"
+        },
+        {
+          "subject": "FMA24435",
+          "subject_label": "Right scaphoid",
+          "property": "articulates_with",
+          "object": "FMA23464",
+          "object_label": "Right radius"
+        },
+        {
+          "subject": "FMA24436",
+          "subject_label": "Left scaphoid",
+          "property": "articulates_with",
+          "object": "FMA23465",
+          "object_label": "Left radius"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23463",
+      "target": "FMA23712",
+      "evidence": [
+        {
+          "subject": "FMA23463",
+          "subject_label": "Radius",
+          "property": "articulates_with",
+          "object": "FMA23712",
+          "object_label": "Lunate"
+        },
+        {
+          "subject": "FMA23464",
+          "subject_label": "Right radius",
+          "property": "articulates_with",
+          "object": "FMA24437",
+          "object_label": "Right lunate"
+        },
+        {
+          "subject": "FMA23465",
+          "subject_label": "Left radius",
+          "property": "articulates_with",
+          "object": "FMA24438",
+          "object_label": "Left lunate"
+        },
+        {
+          "subject": "FMA23712",
+          "subject_label": "Lunate",
+          "property": "articulates_with",
+          "object": "FMA23463",
+          "object_label": "Radius"
+        },
+        {
+          "subject": "FMA24437",
+          "subject_label": "Right lunate",
+          "property": "articulates_with",
+          "object": "FMA23464",
+          "object_label": "Right radius"
+        },
+        {
+          "subject": "FMA24438",
+          "subject_label": "Left lunate",
+          "property": "articulates_with",
+          "object": "FMA23465",
+          "object_label": "Left radius"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23709",
+      "target": "FMA23712",
+      "evidence": [
+        {
+          "subject": "FMA24435",
+          "subject_label": "Right scaphoid",
+          "property": "articulates_with",
+          "object": "FMA24437",
+          "object_label": "Right lunate"
+        },
+        {
+          "subject": "FMA24436",
+          "subject_label": "Left scaphoid",
+          "property": "articulates_with",
+          "object": "FMA24438",
+          "object_label": "Left lunate"
+        },
+        {
+          "subject": "FMA24437",
+          "subject_label": "Right lunate",
+          "property": "articulates_with",
+          "object": "FMA24435",
+          "object_label": "Right scaphoid"
+        },
+        {
+          "subject": "FMA24438",
+          "subject_label": "Left lunate",
+          "property": "articulates_with",
+          "object": "FMA24436",
+          "object_label": "Left scaphoid"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23709",
+      "target": "FMA23721",
+      "evidence": [
+        {
+          "subject": "FMA24435",
+          "subject_label": "Right scaphoid",
+          "property": "articulates_with",
+          "object": "FMA24443",
+          "object_label": "Right trapezium"
+        },
+        {
+          "subject": "FMA24436",
+          "subject_label": "Left scaphoid",
+          "property": "articulates_with",
+          "object": "FMA24444",
+          "object_label": "Left trapezium"
+        },
+        {
+          "subject": "FMA24443",
+          "subject_label": "Right trapezium",
+          "property": "articulates_with",
+          "object": "FMA24435",
+          "object_label": "Right scaphoid"
+        },
+        {
+          "subject": "FMA24444",
+          "subject_label": "Left trapezium",
+          "property": "articulates_with",
+          "object": "FMA24436",
+          "object_label": "Left scaphoid"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23709",
+      "target": "FMA23724",
+      "evidence": [
+        {
+          "subject": "FMA23725",
+          "subject_label": "Right trapezoid",
+          "property": "articulates_with",
+          "object": "FMA24435",
+          "object_label": "Right scaphoid"
+        },
+        {
+          "subject": "FMA24435",
+          "subject_label": "Right scaphoid",
+          "property": "articulates_with",
+          "object": "FMA23725",
+          "object_label": "Right trapezoid"
+        },
+        {
+          "subject": "FMA24436",
+          "subject_label": "Left scaphoid",
+          "property": "articulates_with",
+          "object": "FMA24445",
+          "object_label": "Left trapezoid"
+        },
+        {
+          "subject": "FMA24445",
+          "subject_label": "Left trapezoid",
+          "property": "articulates_with",
+          "object": "FMA24436",
+          "object_label": "Left scaphoid"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23709",
+      "target": "FMA23727",
+      "evidence": [
+        {
+          "subject": "FMA24435",
+          "subject_label": "Right scaphoid",
+          "property": "articulates_with",
+          "object": "FMA24446",
+          "object_label": "Right capitate"
+        },
+        {
+          "subject": "FMA24436",
+          "subject_label": "Left scaphoid",
+          "property": "articulates_with",
+          "object": "FMA24447",
+          "object_label": "Left capitate"
+        },
+        {
+          "subject": "FMA24446",
+          "subject_label": "Right capitate",
+          "property": "articulates_with",
+          "object": "FMA24435",
+          "object_label": "Right scaphoid"
+        },
+        {
+          "subject": "FMA24447",
+          "subject_label": "Left capitate",
+          "property": "articulates_with",
+          "object": "FMA24436",
+          "object_label": "Left scaphoid"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23712",
+      "target": "FMA23715",
+      "evidence": [
+        {
+          "subject": "FMA24437",
+          "subject_label": "Right lunate",
+          "property": "articulates_with",
+          "object": "FMA24439",
+          "object_label": "Right triquetral"
+        },
+        {
+          "subject": "FMA24438",
+          "subject_label": "Left lunate",
+          "property": "articulates_with",
+          "object": "FMA24440",
+          "object_label": "Left triquetral"
+        },
+        {
+          "subject": "FMA24439",
+          "subject_label": "Right triquetral",
+          "property": "articulates_with",
+          "object": "FMA24437",
+          "object_label": "Right lunate"
+        },
+        {
+          "subject": "FMA24440",
+          "subject_label": "Left triquetral",
+          "property": "articulates_with",
+          "object": "FMA24438",
+          "object_label": "Left lunate"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23712",
+      "target": "FMA23727",
+      "evidence": [
+        {
+          "subject": "FMA24437",
+          "subject_label": "Right lunate",
+          "property": "articulates_with",
+          "object": "FMA24446",
+          "object_label": "Right capitate"
+        },
+        {
+          "subject": "FMA24438",
+          "subject_label": "Left lunate",
+          "property": "articulates_with",
+          "object": "FMA24447",
+          "object_label": "Left capitate"
+        },
+        {
+          "subject": "FMA24446",
+          "subject_label": "Right capitate",
+          "property": "articulates_with",
+          "object": "FMA24437",
+          "object_label": "Right lunate"
+        },
+        {
+          "subject": "FMA24447",
+          "subject_label": "Left capitate",
+          "property": "articulates_with",
+          "object": "FMA24438",
+          "object_label": "Left lunate"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23712",
+      "target": "FMA23730",
+      "evidence": [
+        {
+          "subject": "FMA24437",
+          "subject_label": "Right lunate",
+          "property": "articulates_with",
+          "object": "FMA24448",
+          "object_label": "Right hamate"
+        },
+        {
+          "subject": "FMA24438",
+          "subject_label": "Left lunate",
+          "property": "articulates_with",
+          "object": "FMA24449",
+          "object_label": "Left hamate"
+        },
+        {
+          "subject": "FMA24448",
+          "subject_label": "Right hamate",
+          "property": "articulates_with",
+          "object": "FMA24437",
+          "object_label": "Right lunate"
+        },
+        {
+          "subject": "FMA24449",
+          "subject_label": "Left hamate",
+          "property": "articulates_with",
+          "object": "FMA24438",
+          "object_label": "Left lunate"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23715",
+      "target": "FMA23718",
+      "evidence": [
+        {
+          "subject": "FMA24439",
+          "subject_label": "Right triquetral",
+          "property": "articulates_with",
+          "object": "FMA24441",
+          "object_label": "Right pisiform"
+        },
+        {
+          "subject": "FMA24440",
+          "subject_label": "Left triquetral",
+          "property": "articulates_with",
+          "object": "FMA24442",
+          "object_label": "Left pisiform"
+        },
+        {
+          "subject": "FMA24441",
+          "subject_label": "Right pisiform",
+          "property": "articulates_with",
+          "object": "FMA24439",
+          "object_label": "Right triquetral"
+        },
+        {
+          "subject": "FMA24442",
+          "subject_label": "Left pisiform",
+          "property": "articulates_with",
+          "object": "FMA24440",
+          "object_label": "Left triquetral"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23715",
+      "target": "FMA23730",
+      "evidence": [
+        {
+          "subject": "FMA24439",
+          "subject_label": "Right triquetral",
+          "property": "articulates_with",
+          "object": "FMA24448",
+          "object_label": "Right hamate"
+        },
+        {
+          "subject": "FMA24440",
+          "subject_label": "Left triquetral",
+          "property": "articulates_with",
+          "object": "FMA24449",
+          "object_label": "Left hamate"
+        },
+        {
+          "subject": "FMA24448",
+          "subject_label": "Right hamate",
+          "property": "articulates_with",
+          "object": "FMA24439",
+          "object_label": "Right triquetral"
+        },
+        {
+          "subject": "FMA24449",
+          "subject_label": "Left hamate",
+          "property": "articulates_with",
+          "object": "FMA24440",
+          "object_label": "Left triquetral"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23721",
+      "target": "FMA23724",
+      "evidence": [
+        {
+          "subject": "FMA23725",
+          "subject_label": "Right trapezoid",
+          "property": "articulates_with",
+          "object": "FMA24443",
+          "object_label": "Right trapezium"
+        },
+        {
+          "subject": "FMA24443",
+          "subject_label": "Right trapezium",
+          "property": "articulates_with",
+          "object": "FMA23725",
+          "object_label": "Right trapezoid"
+        },
+        {
+          "subject": "FMA24444",
+          "subject_label": "Left trapezium",
+          "property": "articulates_with",
+          "object": "FMA24445",
+          "object_label": "Left trapezoid"
+        },
+        {
+          "subject": "FMA24445",
+          "subject_label": "Left trapezoid",
+          "property": "articulates_with",
+          "object": "FMA24444",
+          "object_label": "Left trapezium"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23721",
+      "target": "FMA23899",
+      "evidence": [
+        {
+          "subject": "FMA24443",
+          "subject_label": "Right trapezium",
+          "property": "articulates_with",
+          "object": "FMA24464",
+          "object_label": "Right first metacarpal bone"
+        },
+        {
+          "subject": "FMA24444",
+          "subject_label": "Left trapezium",
+          "property": "articulates_with",
+          "object": "FMA24465",
+          "object_label": "Left first metacarpal bone"
+        },
+        {
+          "subject": "FMA24464",
+          "subject_label": "Right first metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24443",
+          "object_label": "Right trapezium"
+        },
+        {
+          "subject": "FMA24465",
+          "subject_label": "Left first metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24444",
+          "object_label": "Left trapezium"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23721",
+      "target": "FMA23900",
+      "evidence": [
+        {
+          "subject": "FMA24443",
+          "subject_label": "Right trapezium",
+          "property": "articulates_with",
+          "object": "FMA24466",
+          "object_label": "Right second metacarpal bone"
+        },
+        {
+          "subject": "FMA24444",
+          "subject_label": "Left trapezium",
+          "property": "articulates_with",
+          "object": "FMA24467",
+          "object_label": "Left second metacarpal bone"
+        },
+        {
+          "subject": "FMA24466",
+          "subject_label": "Right second metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24443",
+          "object_label": "Right trapezium"
+        },
+        {
+          "subject": "FMA24467",
+          "subject_label": "Left second metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24444",
+          "object_label": "Left trapezium"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23724",
+      "target": "FMA23727",
+      "evidence": [
+        {
+          "subject": "FMA23725",
+          "subject_label": "Right trapezoid",
+          "property": "articulates_with",
+          "object": "FMA24446",
+          "object_label": "Right capitate"
+        },
+        {
+          "subject": "FMA24445",
+          "subject_label": "Left trapezoid",
+          "property": "articulates_with",
+          "object": "FMA24447",
+          "object_label": "Left capitate"
+        },
+        {
+          "subject": "FMA24446",
+          "subject_label": "Right capitate",
+          "property": "articulates_with",
+          "object": "FMA23725",
+          "object_label": "Right trapezoid"
+        },
+        {
+          "subject": "FMA24447",
+          "subject_label": "Left capitate",
+          "property": "articulates_with",
+          "object": "FMA24445",
+          "object_label": "Left trapezoid"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23724",
+      "target": "FMA23900",
+      "evidence": [
+        {
+          "subject": "FMA23725",
+          "subject_label": "Right trapezoid",
+          "property": "articulates_with",
+          "object": "FMA24466",
+          "object_label": "Right second metacarpal bone"
+        },
+        {
+          "subject": "FMA24445",
+          "subject_label": "Left trapezoid",
+          "property": "articulates_with",
+          "object": "FMA24467",
+          "object_label": "Left second metacarpal bone"
+        },
+        {
+          "subject": "FMA24466",
+          "subject_label": "Right second metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA23725",
+          "object_label": "Right trapezoid"
+        },
+        {
+          "subject": "FMA24467",
+          "subject_label": "Left second metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24445",
+          "object_label": "Left trapezoid"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23727",
+      "target": "FMA23730",
+      "evidence": [
+        {
+          "subject": "FMA24446",
+          "subject_label": "Right capitate",
+          "property": "articulates_with",
+          "object": "FMA24448",
+          "object_label": "Right hamate"
+        },
+        {
+          "subject": "FMA24447",
+          "subject_label": "Left capitate",
+          "property": "articulates_with",
+          "object": "FMA24449",
+          "object_label": "Left hamate"
+        },
+        {
+          "subject": "FMA24448",
+          "subject_label": "Right hamate",
+          "property": "articulates_with",
+          "object": "FMA24446",
+          "object_label": "Right capitate"
+        },
+        {
+          "subject": "FMA24449",
+          "subject_label": "Left hamate",
+          "property": "articulates_with",
+          "object": "FMA24447",
+          "object_label": "Left capitate"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23727",
+      "target": "FMA23900",
+      "evidence": [
+        {
+          "subject": "FMA24446",
+          "subject_label": "Right capitate",
+          "property": "articulates_with",
+          "object": "FMA24466",
+          "object_label": "Right second metacarpal bone"
+        },
+        {
+          "subject": "FMA24447",
+          "subject_label": "Left capitate",
+          "property": "articulates_with",
+          "object": "FMA24467",
+          "object_label": "Left second metacarpal bone"
+        },
+        {
+          "subject": "FMA24466",
+          "subject_label": "Right second metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24446",
+          "object_label": "Right capitate"
+        },
+        {
+          "subject": "FMA24467",
+          "subject_label": "Left second metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24447",
+          "object_label": "Left capitate"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23727",
+      "target": "FMA23901",
+      "evidence": [
+        {
+          "subject": "FMA24446",
+          "subject_label": "Right capitate",
+          "property": "articulates_with",
+          "object": "FMA24468",
+          "object_label": "Right third metacarpal bone"
+        },
+        {
+          "subject": "FMA24447",
+          "subject_label": "Left capitate",
+          "property": "articulates_with",
+          "object": "FMA24469",
+          "object_label": "Left third metacarpal bone"
+        },
+        {
+          "subject": "FMA24468",
+          "subject_label": "Right third metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24446",
+          "object_label": "Right capitate"
+        },
+        {
+          "subject": "FMA24469",
+          "subject_label": "Left third metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24447",
+          "object_label": "Left capitate"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23727",
+      "target": "FMA23902",
+      "evidence": [
+        {
+          "subject": "FMA24446",
+          "subject_label": "Right capitate",
+          "property": "articulates_with",
+          "object": "FMA24470",
+          "object_label": "Right fourth metacarpal bone"
+        },
+        {
+          "subject": "FMA24447",
+          "subject_label": "Left capitate",
+          "property": "articulates_with",
+          "object": "FMA24471",
+          "object_label": "Left fourth metacarpal bone"
+        },
+        {
+          "subject": "FMA24470",
+          "subject_label": "Right fourth metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24446",
+          "object_label": "Right capitate"
+        },
+        {
+          "subject": "FMA24471",
+          "subject_label": "Left fourth metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24447",
+          "object_label": "Left capitate"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23730",
+      "target": "FMA23902",
+      "evidence": [
+        {
+          "subject": "FMA24448",
+          "subject_label": "Right hamate",
+          "property": "articulates_with",
+          "object": "FMA24470",
+          "object_label": "Right fourth metacarpal bone"
+        },
+        {
+          "subject": "FMA24449",
+          "subject_label": "Left hamate",
+          "property": "articulates_with",
+          "object": "FMA24471",
+          "object_label": "Left fourth metacarpal bone"
+        },
+        {
+          "subject": "FMA24470",
+          "subject_label": "Right fourth metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24448",
+          "object_label": "Right hamate"
+        },
+        {
+          "subject": "FMA24471",
+          "subject_label": "Left fourth metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24449",
+          "object_label": "Left hamate"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23730",
+      "target": "FMA23903",
+      "evidence": [
+        {
+          "subject": "FMA24448",
+          "subject_label": "Right hamate",
+          "property": "articulates_with",
+          "object": "FMA24472",
+          "object_label": "Right fifth metacarpal bone"
+        },
+        {
+          "subject": "FMA24449",
+          "subject_label": "Left hamate",
+          "property": "articulates_with",
+          "object": "FMA24473",
+          "object_label": "Left fifth metacarpal bone"
+        },
+        {
+          "subject": "FMA24472",
+          "subject_label": "Right fifth metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24448",
+          "object_label": "Right hamate"
+        },
+        {
+          "subject": "FMA24473",
+          "subject_label": "Left fifth metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24449",
+          "object_label": "Left hamate"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23899",
+      "target": "FMA23918",
+      "evidence": [
+        {
+          "subject": "FMA24450",
+          "subject_label": "Proximal phalanx of right thumb",
+          "property": "articulates_with",
+          "object": "FMA24464",
+          "object_label": "Right first metacarpal bone"
+        },
+        {
+          "subject": "FMA24464",
+          "subject_label": "Right first metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24450",
+          "object_label": "Proximal phalanx of right thumb"
+        },
+        {
+          "subject": "FMA24465",
+          "subject_label": "Left first metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA65470",
+          "object_label": "Proximal phalanx of left thumb"
+        },
+        {
+          "subject": "FMA65470",
+          "subject_label": "Proximal phalanx of left thumb",
+          "property": "articulates_with",
+          "object": "FMA24465",
+          "object_label": "Left first metacarpal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23900",
+      "target": "FMA23901",
+      "evidence": [
+        {
+          "subject": "FMA24466",
+          "subject_label": "Right second metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24468",
+          "object_label": "Right third metacarpal bone"
+        },
+        {
+          "subject": "FMA24467",
+          "subject_label": "Left second metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24469",
+          "object_label": "Left third metacarpal bone"
+        },
+        {
+          "subject": "FMA24468",
+          "subject_label": "Right third metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24466",
+          "object_label": "Right second metacarpal bone"
+        },
+        {
+          "subject": "FMA24469",
+          "subject_label": "Left third metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24467",
+          "object_label": "Left second metacarpal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23900",
+      "target": "FMA23919",
+      "evidence": [
+        {
+          "subject": "FMA24451",
+          "subject_label": "Proximal phalanx of right index finger",
+          "property": "articulates_with",
+          "object": "FMA24466",
+          "object_label": "Right second metacarpal bone"
+        },
+        {
+          "subject": "FMA24466",
+          "subject_label": "Right second metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24451",
+          "object_label": "Proximal phalanx of right index finger"
+        },
+        {
+          "subject": "FMA24467",
+          "subject_label": "Left second metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA71915",
+          "object_label": "Proximal phalanx of left index finger"
+        },
+        {
+          "subject": "FMA71915",
+          "subject_label": "Proximal phalanx of left index finger",
+          "property": "articulates_with",
+          "object": "FMA24467",
+          "object_label": "Left second metacarpal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23901",
+      "target": "FMA23902",
+      "evidence": [
+        {
+          "subject": "FMA24468",
+          "subject_label": "Right third metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24470",
+          "object_label": "Right fourth metacarpal bone"
+        },
+        {
+          "subject": "FMA24469",
+          "subject_label": "Left third metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24471",
+          "object_label": "Left fourth metacarpal bone"
+        },
+        {
+          "subject": "FMA24470",
+          "subject_label": "Right fourth metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24468",
+          "object_label": "Right third metacarpal bone"
+        },
+        {
+          "subject": "FMA24471",
+          "subject_label": "Left fourth metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24469",
+          "object_label": "Left third metacarpal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23901",
+      "target": "FMA23920",
+      "evidence": [
+        {
+          "subject": "FMA24452",
+          "subject_label": "Proximal phalanx of right middle finger",
+          "property": "articulates_with",
+          "object": "FMA24468",
+          "object_label": "Right third metacarpal bone"
+        },
+        {
+          "subject": "FMA24468",
+          "subject_label": "Right third metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24452",
+          "object_label": "Proximal phalanx of right middle finger"
+        },
+        {
+          "subject": "FMA24469",
+          "subject_label": "Left third metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA71908",
+          "object_label": "Proximal phalanx of left middle finger"
+        },
+        {
+          "subject": "FMA71908",
+          "subject_label": "Proximal phalanx of left middle finger",
+          "property": "articulates_with",
+          "object": "FMA24469",
+          "object_label": "Left third metacarpal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23902",
+      "target": "FMA23903",
+      "evidence": [
+        {
+          "subject": "FMA24470",
+          "subject_label": "Right fourth metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24472",
+          "object_label": "Right fifth metacarpal bone"
+        },
+        {
+          "subject": "FMA24471",
+          "subject_label": "Left fourth metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24473",
+          "object_label": "Left fifth metacarpal bone"
+        },
+        {
+          "subject": "FMA24472",
+          "subject_label": "Right fifth metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24470",
+          "object_label": "Right fourth metacarpal bone"
+        },
+        {
+          "subject": "FMA24473",
+          "subject_label": "Left fifth metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24471",
+          "object_label": "Left fourth metacarpal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23902",
+      "target": "FMA23921",
+      "evidence": [
+        {
+          "subject": "FMA24453",
+          "subject_label": "Proximal phalanx of right ring finger",
+          "property": "articulates_with",
+          "object": "FMA24470",
+          "object_label": "Right fourth metacarpal bone"
+        },
+        {
+          "subject": "FMA24470",
+          "subject_label": "Right fourth metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24453",
+          "object_label": "Proximal phalanx of right ring finger"
+        },
+        {
+          "subject": "FMA24471",
+          "subject_label": "Left fourth metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA71916",
+          "object_label": "Proximal phalanx of left ring finger"
+        },
+        {
+          "subject": "FMA71916",
+          "subject_label": "Proximal phalanx of left ring finger",
+          "property": "articulates_with",
+          "object": "FMA24471",
+          "object_label": "Left fourth metacarpal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23903",
+      "target": "FMA23922",
+      "evidence": [
+        {
+          "subject": "FMA24454",
+          "subject_label": "Proximal phalanx of right little finger",
+          "property": "articulates_with",
+          "object": "FMA24472",
+          "object_label": "Right fifth metacarpal bone"
+        },
+        {
+          "subject": "FMA24472",
+          "subject_label": "Right fifth metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA24454",
+          "object_label": "Proximal phalanx of right little finger"
+        },
+        {
+          "subject": "FMA24473",
+          "subject_label": "Left fifth metacarpal bone",
+          "property": "articulates_with",
+          "object": "FMA66791",
+          "object_label": "Proximal phalanx of left little finger"
+        },
+        {
+          "subject": "FMA66791",
+          "subject_label": "Proximal phalanx of left little finger",
+          "property": "articulates_with",
+          "object": "FMA24473",
+          "object_label": "Left fifth metacarpal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23918",
+      "target": "FMA23945",
+      "evidence": [
+        {
+          "subject": "FMA23951",
+          "subject_label": "Distal phalanx of left thumb",
+          "property": "articulates_with",
+          "object": "FMA65470",
+          "object_label": "Proximal phalanx of left thumb"
+        },
+        {
+          "subject": "FMA24450",
+          "subject_label": "Proximal phalanx of right thumb",
+          "property": "articulates_with",
+          "object": "FMA24459",
+          "object_label": "Distal phalanx of right thumb"
+        },
+        {
+          "subject": "FMA24459",
+          "subject_label": "Distal phalanx of right thumb",
+          "property": "articulates_with",
+          "object": "FMA24450",
+          "object_label": "Proximal phalanx of right thumb"
+        },
+        {
+          "subject": "FMA65470",
+          "subject_label": "Proximal phalanx of left thumb",
+          "property": "articulates_with",
+          "object": "FMA23951",
+          "object_label": "Distal phalanx of left thumb"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23919",
+      "target": "FMA23933",
+      "evidence": [
+        {
+          "subject": "FMA23938",
+          "subject_label": "Middle phalanx of left index finger",
+          "property": "articulates_with",
+          "object": "FMA71915",
+          "object_label": "Proximal phalanx of left index finger"
+        },
+        {
+          "subject": "FMA24451",
+          "subject_label": "Proximal phalanx of right index finger",
+          "property": "articulates_with",
+          "object": "FMA24455",
+          "object_label": "Middle phalanx of right index finger"
+        },
+        {
+          "subject": "FMA24455",
+          "subject_label": "Middle phalanx of right index finger",
+          "property": "articulates_with",
+          "object": "FMA24451",
+          "object_label": "Proximal phalanx of right index finger"
+        },
+        {
+          "subject": "FMA71915",
+          "subject_label": "Proximal phalanx of left index finger",
+          "property": "articulates_with",
+          "object": "FMA23938",
+          "object_label": "Middle phalanx of left index finger"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23920",
+      "target": "FMA23934",
+      "evidence": [
+        {
+          "subject": "FMA23940",
+          "subject_label": "Middle phalanx of left middle finger",
+          "property": "articulates_with",
+          "object": "FMA71908",
+          "object_label": "Proximal phalanx of left middle finger"
+        },
+        {
+          "subject": "FMA24452",
+          "subject_label": "Proximal phalanx of right middle finger",
+          "property": "articulates_with",
+          "object": "FMA24456",
+          "object_label": "Middle phalanx of right middle finger"
+        },
+        {
+          "subject": "FMA24456",
+          "subject_label": "Middle phalanx of right middle finger",
+          "property": "articulates_with",
+          "object": "FMA24452",
+          "object_label": "Proximal phalanx of right middle finger"
+        },
+        {
+          "subject": "FMA71908",
+          "subject_label": "Proximal phalanx of left middle finger",
+          "property": "articulates_with",
+          "object": "FMA23940",
+          "object_label": "Middle phalanx of left middle finger"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23921",
+      "target": "FMA23935",
+      "evidence": [
+        {
+          "subject": "FMA23942",
+          "subject_label": "Middle phalanx of left ring finger",
+          "property": "articulates_with",
+          "object": "FMA71916",
+          "object_label": "Proximal phalanx of left ring finger"
+        },
+        {
+          "subject": "FMA24453",
+          "subject_label": "Proximal phalanx of right ring finger",
+          "property": "articulates_with",
+          "object": "FMA24457",
+          "object_label": "Middle phalanx of right ring finger"
+        },
+        {
+          "subject": "FMA24457",
+          "subject_label": "Middle phalanx of right ring finger",
+          "property": "articulates_with",
+          "object": "FMA24453",
+          "object_label": "Proximal phalanx of right ring finger"
+        },
+        {
+          "subject": "FMA71916",
+          "subject_label": "Proximal phalanx of left ring finger",
+          "property": "articulates_with",
+          "object": "FMA23942",
+          "object_label": "Middle phalanx of left ring finger"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23922",
+      "target": "FMA23936",
+      "evidence": [
+        {
+          "subject": "FMA23944",
+          "subject_label": "Middle phalanx of left little finger",
+          "property": "articulates_with",
+          "object": "FMA66791",
+          "object_label": "Proximal phalanx of left little finger"
+        },
+        {
+          "subject": "FMA24454",
+          "subject_label": "Proximal phalanx of right little finger",
+          "property": "articulates_with",
+          "object": "FMA24458",
+          "object_label": "Middle phalanx of right little finger"
+        },
+        {
+          "subject": "FMA24458",
+          "subject_label": "Middle phalanx of right little finger",
+          "property": "articulates_with",
+          "object": "FMA24454",
+          "object_label": "Proximal phalanx of right little finger"
+        },
+        {
+          "subject": "FMA66791",
+          "subject_label": "Proximal phalanx of left little finger",
+          "property": "articulates_with",
+          "object": "FMA23944",
+          "object_label": "Middle phalanx of left little finger"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23933",
+      "target": "FMA23946",
+      "evidence": [
+        {
+          "subject": "FMA23938",
+          "subject_label": "Middle phalanx of left index finger",
+          "property": "articulates_with",
+          "object": "FMA23953",
+          "object_label": "Distal phalanx of left index finger"
+        },
+        {
+          "subject": "FMA23953",
+          "subject_label": "Distal phalanx of left index finger",
+          "property": "articulates_with",
+          "object": "FMA23938",
+          "object_label": "Middle phalanx of left index finger"
+        },
+        {
+          "subject": "FMA24455",
+          "subject_label": "Middle phalanx of right index finger",
+          "property": "articulates_with",
+          "object": "FMA24460",
+          "object_label": "Distal phalanx of right index finger"
+        },
+        {
+          "subject": "FMA24460",
+          "subject_label": "Distal phalanx of right index finger",
+          "property": "articulates_with",
+          "object": "FMA24455",
+          "object_label": "Middle phalanx of right index finger"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23934",
+      "target": "FMA23947",
+      "evidence": [
+        {
+          "subject": "FMA23940",
+          "subject_label": "Middle phalanx of left middle finger",
+          "property": "articulates_with",
+          "object": "FMA23955",
+          "object_label": "Distal phalanx of left middle finger"
+        },
+        {
+          "subject": "FMA23955",
+          "subject_label": "Distal phalanx of left middle finger",
+          "property": "articulates_with",
+          "object": "FMA23940",
+          "object_label": "Middle phalanx of left middle finger"
+        },
+        {
+          "subject": "FMA24456",
+          "subject_label": "Middle phalanx of right middle finger",
+          "property": "articulates_with",
+          "object": "FMA24461",
+          "object_label": "Distal phalanx of right middle finger"
+        },
+        {
+          "subject": "FMA24461",
+          "subject_label": "Distal phalanx of right middle finger",
+          "property": "articulates_with",
+          "object": "FMA24456",
+          "object_label": "Middle phalanx of right middle finger"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23935",
+      "target": "FMA23948",
+      "evidence": [
+        {
+          "subject": "FMA23942",
+          "subject_label": "Middle phalanx of left ring finger",
+          "property": "articulates_with",
+          "object": "FMA23957",
+          "object_label": "Distal phalanx of left ring finger"
+        },
+        {
+          "subject": "FMA23957",
+          "subject_label": "Distal phalanx of left ring finger",
+          "property": "articulates_with",
+          "object": "FMA23942",
+          "object_label": "Middle phalanx of left ring finger"
+        },
+        {
+          "subject": "FMA24457",
+          "subject_label": "Middle phalanx of right ring finger",
+          "property": "articulates_with",
+          "object": "FMA24462",
+          "object_label": "Distal phalanx of right ring finger"
+        },
+        {
+          "subject": "FMA24462",
+          "subject_label": "Distal phalanx of right ring finger",
+          "property": "articulates_with",
+          "object": "FMA24457",
+          "object_label": "Middle phalanx of right ring finger"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA23936",
+      "target": "FMA23949",
+      "evidence": [
+        {
+          "subject": "FMA23944",
+          "subject_label": "Middle phalanx of left little finger",
+          "property": "articulates_with",
+          "object": "FMA23959",
+          "object_label": "Distal phalanx of left little finger"
+        },
+        {
+          "subject": "FMA23959",
+          "subject_label": "Distal phalanx of left little finger",
+          "property": "articulates_with",
+          "object": "FMA23944",
+          "object_label": "Middle phalanx of left little finger"
+        },
+        {
+          "subject": "FMA24458",
+          "subject_label": "Middle phalanx of right little finger",
+          "property": "articulates_with",
+          "object": "FMA24463",
+          "object_label": "Distal phalanx of right little finger"
+        },
+        {
+          "subject": "FMA24463",
+          "subject_label": "Distal phalanx of right little finger",
+          "property": "articulates_with",
+          "object": "FMA24458",
+          "object_label": "Middle phalanx of right little finger"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24476",
+      "target": "FMA24479",
+      "evidence": [
+        {
+          "subject": "FMA24476",
+          "subject_label": "Tibia",
+          "property": "articulates_with",
+          "object": "FMA24479",
+          "object_label": "Fibula"
+        },
+        {
+          "subject": "FMA24477",
+          "subject_label": "Right tibia",
+          "property": "articulates_with",
+          "object": "FMA24480",
+          "object_label": "Right fibula"
+        },
+        {
+          "subject": "FMA24478",
+          "subject_label": "Left tibia",
+          "property": "articulates_with",
+          "object": "FMA24481",
+          "object_label": "Left fibula"
+        },
+        {
+          "subject": "FMA24479",
+          "subject_label": "Fibula",
+          "property": "articulates_with",
+          "object": "FMA24476",
+          "object_label": "Tibia"
+        },
+        {
+          "subject": "FMA24480",
+          "subject_label": "Right fibula",
+          "property": "articulates_with",
+          "object": "FMA24477",
+          "object_label": "Right tibia"
+        },
+        {
+          "subject": "FMA24481",
+          "subject_label": "Left fibula",
+          "property": "articulates_with",
+          "object": "FMA24478",
+          "object_label": "Left tibia"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24476",
+      "target": "FMA9611",
+      "evidence": [
+        {
+          "subject": "FMA24474",
+          "subject_label": "Right femur",
+          "property": "articulates_with",
+          "object": "FMA24477",
+          "object_label": "Right tibia"
+        },
+        {
+          "subject": "FMA24475",
+          "subject_label": "Left femur",
+          "property": "articulates_with",
+          "object": "FMA24478",
+          "object_label": "Left tibia"
+        },
+        {
+          "subject": "FMA24476",
+          "subject_label": "Tibia",
+          "property": "articulates_with",
+          "object": "FMA9611",
+          "object_label": "Femur"
+        },
+        {
+          "subject": "FMA24477",
+          "subject_label": "Right tibia",
+          "property": "articulates_with",
+          "object": "FMA24474",
+          "object_label": "Right femur"
+        },
+        {
+          "subject": "FMA24478",
+          "subject_label": "Left tibia",
+          "property": "articulates_with",
+          "object": "FMA24475",
+          "object_label": "Left femur"
+        },
+        {
+          "subject": "FMA9611",
+          "subject_label": "Femur",
+          "property": "articulates_with",
+          "object": "FMA24476",
+          "object_label": "Tibia"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24476",
+      "target": "FMA9708",
+      "evidence": [
+        {
+          "subject": "FMA24476",
+          "subject_label": "Tibia",
+          "property": "articulates_with",
+          "object": "FMA9708",
+          "object_label": "Talus"
+        },
+        {
+          "subject": "FMA24477",
+          "subject_label": "Right tibia",
+          "property": "articulates_with",
+          "object": "FMA24482",
+          "object_label": "Right talus"
+        },
+        {
+          "subject": "FMA24478",
+          "subject_label": "Left tibia",
+          "property": "articulates_with",
+          "object": "FMA24483",
+          "object_label": "Left talus"
+        },
+        {
+          "subject": "FMA24482",
+          "subject_label": "Right talus",
+          "property": "articulates_with",
+          "object": "FMA24477",
+          "object_label": "Right tibia"
+        },
+        {
+          "subject": "FMA24483",
+          "subject_label": "Left talus",
+          "property": "articulates_with",
+          "object": "FMA24478",
+          "object_label": "Left tibia"
+        },
+        {
+          "subject": "FMA9708",
+          "subject_label": "Talus",
+          "property": "articulates_with",
+          "object": "FMA24476",
+          "object_label": "Tibia"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24479",
+      "target": "FMA9708",
+      "evidence": [
+        {
+          "subject": "FMA24479",
+          "subject_label": "Fibula",
+          "property": "articulates_with",
+          "object": "FMA9708",
+          "object_label": "Talus"
+        },
+        {
+          "subject": "FMA24480",
+          "subject_label": "Right fibula",
+          "property": "articulates_with",
+          "object": "FMA24482",
+          "object_label": "Right talus"
+        },
+        {
+          "subject": "FMA24481",
+          "subject_label": "Left fibula",
+          "property": "articulates_with",
+          "object": "FMA24483",
+          "object_label": "Left talus"
+        },
+        {
+          "subject": "FMA24482",
+          "subject_label": "Right talus",
+          "property": "articulates_with",
+          "object": "FMA24480",
+          "object_label": "Right fibula"
+        },
+        {
+          "subject": "FMA24483",
+          "subject_label": "Left talus",
+          "property": "articulates_with",
+          "object": "FMA24481",
+          "object_label": "Left fibula"
+        },
+        {
+          "subject": "FMA9708",
+          "subject_label": "Talus",
+          "property": "articulates_with",
+          "object": "FMA24479",
+          "object_label": "Fibula"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24485",
+      "target": "FMA9611",
+      "evidence": [
+        {
+          "subject": "FMA24474",
+          "subject_label": "Right femur",
+          "property": "articulates_with",
+          "object": "FMA24486",
+          "object_label": "Right patella"
+        },
+        {
+          "subject": "FMA24475",
+          "subject_label": "Left femur",
+          "property": "articulates_with",
+          "object": "FMA24487",
+          "object_label": "Left patella"
+        },
+        {
+          "subject": "FMA24485",
+          "subject_label": "Patella",
+          "property": "articulates_with",
+          "object": "FMA9611",
+          "object_label": "Femur"
+        },
+        {
+          "subject": "FMA24486",
+          "subject_label": "Right patella",
+          "property": "articulates_with",
+          "object": "FMA24474",
+          "object_label": "Right femur"
+        },
+        {
+          "subject": "FMA24487",
+          "subject_label": "Left patella",
+          "property": "articulates_with",
+          "object": "FMA24475",
+          "object_label": "Left femur"
+        },
+        {
+          "subject": "FMA9611",
+          "subject_label": "Femur",
+          "property": "articulates_with",
+          "object": "FMA24485",
+          "object_label": "Patella"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24496",
+      "target": "FMA24527",
+      "evidence": [
+        {
+          "subject": "FMA24497",
+          "subject_label": "Right calcaneus",
+          "property": "articulates_with",
+          "object": "FMA24528",
+          "object_label": "Right cuboid bone"
+        },
+        {
+          "subject": "FMA24498",
+          "subject_label": "Left calcaneus",
+          "property": "articulates_with",
+          "object": "FMA24529",
+          "object_label": "Left cuboid bone"
+        },
+        {
+          "subject": "FMA24528",
+          "subject_label": "Right cuboid bone",
+          "property": "articulates_with",
+          "object": "FMA24497",
+          "object_label": "Right calcaneus"
+        },
+        {
+          "subject": "FMA24529",
+          "subject_label": "Left cuboid bone",
+          "property": "articulates_with",
+          "object": "FMA24498",
+          "object_label": "Left calcaneus"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24496",
+      "target": "FMA9708",
+      "evidence": [
+        {
+          "subject": "FMA24482",
+          "subject_label": "Right talus",
+          "property": "articulates_with",
+          "object": "FMA24497",
+          "object_label": "Right calcaneus"
+        },
+        {
+          "subject": "FMA24483",
+          "subject_label": "Left talus",
+          "property": "articulates_with",
+          "object": "FMA24498",
+          "object_label": "Left calcaneus"
+        },
+        {
+          "subject": "FMA24497",
+          "subject_label": "Right calcaneus",
+          "property": "articulates_with",
+          "object": "FMA24482",
+          "object_label": "Right talus"
+        },
+        {
+          "subject": "FMA24498",
+          "subject_label": "Left calcaneus",
+          "property": "articulates_with",
+          "object": "FMA24483",
+          "object_label": "Left talus"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24499",
+      "target": "FMA24518",
+      "evidence": [
+        {
+          "subject": "FMA24500",
+          "subject_label": "Navicular bone of right foot",
+          "property": "articulates_with",
+          "object": "FMA24521",
+          "object_label": "Right medial cuneiform bone"
+        },
+        {
+          "subject": "FMA24501",
+          "subject_label": "Navicular bone of left foot",
+          "property": "articulates_with",
+          "object": "FMA24522",
+          "object_label": "Left medial cuneiform bone"
+        },
+        {
+          "subject": "FMA24521",
+          "subject_label": "Right medial cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24500",
+          "object_label": "Navicular bone of right foot"
+        },
+        {
+          "subject": "FMA24522",
+          "subject_label": "Left medial cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24501",
+          "object_label": "Navicular bone of left foot"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24499",
+      "target": "FMA24519",
+      "evidence": [
+        {
+          "subject": "FMA24500",
+          "subject_label": "Navicular bone of right foot",
+          "property": "articulates_with",
+          "object": "FMA24523",
+          "object_label": "Right intermediate cuneiform bone"
+        },
+        {
+          "subject": "FMA24501",
+          "subject_label": "Navicular bone of left foot",
+          "property": "articulates_with",
+          "object": "FMA24524",
+          "object_label": "Left intermediate cuneiform bone"
+        },
+        {
+          "subject": "FMA24523",
+          "subject_label": "Right intermediate cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24500",
+          "object_label": "Navicular bone of right foot"
+        },
+        {
+          "subject": "FMA24524",
+          "subject_label": "Left intermediate cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24501",
+          "object_label": "Navicular bone of left foot"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24499",
+      "target": "FMA24520",
+      "evidence": [
+        {
+          "subject": "FMA24500",
+          "subject_label": "Navicular bone of right foot",
+          "property": "articulates_with",
+          "object": "FMA24525",
+          "object_label": "Right lateral cuneiform bone"
+        },
+        {
+          "subject": "FMA24501",
+          "subject_label": "Navicular bone of left foot",
+          "property": "articulates_with",
+          "object": "FMA24526",
+          "object_label": "Left lateral cuneiform bone"
+        },
+        {
+          "subject": "FMA24525",
+          "subject_label": "Right lateral cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24500",
+          "object_label": "Navicular bone of right foot"
+        },
+        {
+          "subject": "FMA24526",
+          "subject_label": "Left lateral cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24501",
+          "object_label": "Navicular bone of left foot"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24499",
+      "target": "FMA24527",
+      "evidence": [
+        {
+          "subject": "FMA24500",
+          "subject_label": "Navicular bone of right foot",
+          "property": "articulates_with",
+          "object": "FMA24528",
+          "object_label": "Right cuboid bone"
+        },
+        {
+          "subject": "FMA24501",
+          "subject_label": "Navicular bone of left foot",
+          "property": "articulates_with",
+          "object": "FMA24529",
+          "object_label": "Left cuboid bone"
+        },
+        {
+          "subject": "FMA24528",
+          "subject_label": "Right cuboid bone",
+          "property": "articulates_with",
+          "object": "FMA24500",
+          "object_label": "Navicular bone of right foot"
+        },
+        {
+          "subject": "FMA24529",
+          "subject_label": "Left cuboid bone",
+          "property": "articulates_with",
+          "object": "FMA24501",
+          "object_label": "Navicular bone of left foot"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24499",
+      "target": "FMA9708",
+      "evidence": [
+        {
+          "subject": "FMA24482",
+          "subject_label": "Right talus",
+          "property": "articulates_with",
+          "object": "FMA24500",
+          "object_label": "Navicular bone of right foot"
+        },
+        {
+          "subject": "FMA24483",
+          "subject_label": "Left talus",
+          "property": "articulates_with",
+          "object": "FMA24501",
+          "object_label": "Navicular bone of left foot"
+        },
+        {
+          "subject": "FMA24500",
+          "subject_label": "Navicular bone of right foot",
+          "property": "articulates_with",
+          "object": "FMA24482",
+          "object_label": "Right talus"
+        },
+        {
+          "subject": "FMA24501",
+          "subject_label": "Navicular bone of left foot",
+          "property": "articulates_with",
+          "object": "FMA24483",
+          "object_label": "Left talus"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24502",
+      "target": "FMA24503",
+      "evidence": [
+        {
+          "subject": "FMA24507",
+          "subject_label": "Right first metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24509",
+          "object_label": "Right second metatarsal bone"
+        },
+        {
+          "subject": "FMA24508",
+          "subject_label": "Left first metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24510",
+          "object_label": "Left second metatarsal bone"
+        },
+        {
+          "subject": "FMA24509",
+          "subject_label": "Right second metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24507",
+          "object_label": "Right first metatarsal bone"
+        },
+        {
+          "subject": "FMA24510",
+          "subject_label": "Left second metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24508",
+          "object_label": "Left first metatarsal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24502",
+      "target": "FMA24518",
+      "evidence": [
+        {
+          "subject": "FMA24507",
+          "subject_label": "Right first metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24521",
+          "object_label": "Right medial cuneiform bone"
+        },
+        {
+          "subject": "FMA24508",
+          "subject_label": "Left first metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24522",
+          "object_label": "Left medial cuneiform bone"
+        },
+        {
+          "subject": "FMA24521",
+          "subject_label": "Right medial cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24507",
+          "object_label": "Right first metatarsal bone"
+        },
+        {
+          "subject": "FMA24522",
+          "subject_label": "Left medial cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24508",
+          "object_label": "Left first metatarsal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24502",
+      "target": "FMA43252",
+      "evidence": [
+        {
+          "subject": "FMA24507",
+          "subject_label": "Right first metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA43253",
+          "object_label": "Proximal phalanx of right big toe"
+        },
+        {
+          "subject": "FMA24508",
+          "subject_label": "Left first metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA43254",
+          "object_label": "Proximal phalanx of left big toe"
+        },
+        {
+          "subject": "FMA43253",
+          "subject_label": "Proximal phalanx of right big toe",
+          "property": "articulates_with",
+          "object": "FMA24507",
+          "object_label": "Right first metatarsal bone"
+        },
+        {
+          "subject": "FMA43254",
+          "subject_label": "Proximal phalanx of left big toe",
+          "property": "articulates_with",
+          "object": "FMA24508",
+          "object_label": "Left first metatarsal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24503",
+      "target": "FMA24504",
+      "evidence": [
+        {
+          "subject": "FMA24509",
+          "subject_label": "Right second metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24511",
+          "object_label": "Right third metatarsal bone"
+        },
+        {
+          "subject": "FMA24510",
+          "subject_label": "Left second metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24512",
+          "object_label": "Left third metatarsal bone"
+        },
+        {
+          "subject": "FMA24511",
+          "subject_label": "Right third metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24509",
+          "object_label": "Right second metatarsal bone"
+        },
+        {
+          "subject": "FMA24512",
+          "subject_label": "Left third metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24510",
+          "object_label": "Left second metatarsal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24503",
+      "target": "FMA24518",
+      "evidence": [
+        {
+          "subject": "FMA24509",
+          "subject_label": "Right second metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24521",
+          "object_label": "Right medial cuneiform bone"
+        },
+        {
+          "subject": "FMA24510",
+          "subject_label": "Left second metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24522",
+          "object_label": "Left medial cuneiform bone"
+        },
+        {
+          "subject": "FMA24521",
+          "subject_label": "Right medial cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24509",
+          "object_label": "Right second metatarsal bone"
+        },
+        {
+          "subject": "FMA24522",
+          "subject_label": "Left medial cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24510",
+          "object_label": "Left second metatarsal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24503",
+      "target": "FMA24519",
+      "evidence": [
+        {
+          "subject": "FMA24509",
+          "subject_label": "Right second metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24523",
+          "object_label": "Right intermediate cuneiform bone"
+        },
+        {
+          "subject": "FMA24510",
+          "subject_label": "Left second metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24524",
+          "object_label": "Left intermediate cuneiform bone"
+        },
+        {
+          "subject": "FMA24523",
+          "subject_label": "Right intermediate cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24509",
+          "object_label": "Right second metatarsal bone"
+        },
+        {
+          "subject": "FMA24524",
+          "subject_label": "Left intermediate cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24510",
+          "object_label": "Left second metatarsal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24503",
+      "target": "FMA24520",
+      "evidence": [
+        {
+          "subject": "FMA24509",
+          "subject_label": "Right second metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24525",
+          "object_label": "Right lateral cuneiform bone"
+        },
+        {
+          "subject": "FMA24510",
+          "subject_label": "Left second metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24526",
+          "object_label": "Left lateral cuneiform bone"
+        },
+        {
+          "subject": "FMA24525",
+          "subject_label": "Right lateral cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24509",
+          "object_label": "Right second metatarsal bone"
+        },
+        {
+          "subject": "FMA24526",
+          "subject_label": "Left lateral cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24510",
+          "object_label": "Left second metatarsal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24503",
+      "target": "FMA32618",
+      "evidence": [
+        {
+          "subject": "FMA24509",
+          "subject_label": "Right second metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA32634",
+          "object_label": "Proximal phalanx of right second toe"
+        },
+        {
+          "subject": "FMA24510",
+          "subject_label": "Left second metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA32635",
+          "object_label": "Proximal phalanx of left second toe"
+        },
+        {
+          "subject": "FMA32634",
+          "subject_label": "Proximal phalanx of right second toe",
+          "property": "articulates_with",
+          "object": "FMA24509",
+          "object_label": "Right second metatarsal bone"
+        },
+        {
+          "subject": "FMA32635",
+          "subject_label": "Proximal phalanx of left second toe",
+          "property": "articulates_with",
+          "object": "FMA24510",
+          "object_label": "Left second metatarsal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24504",
+      "target": "FMA24505",
+      "evidence": [
+        {
+          "subject": "FMA24511",
+          "subject_label": "Right third metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24513",
+          "object_label": "Right fourth metatarsal bone"
+        },
+        {
+          "subject": "FMA24512",
+          "subject_label": "Left third metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24514",
+          "object_label": "Left fourth metatarsal bone"
+        },
+        {
+          "subject": "FMA24513",
+          "subject_label": "Right fourth metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24511",
+          "object_label": "Right third metatarsal bone"
+        },
+        {
+          "subject": "FMA24514",
+          "subject_label": "Left fourth metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24512",
+          "object_label": "Left third metatarsal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24504",
+      "target": "FMA24520",
+      "evidence": [
+        {
+          "subject": "FMA24511",
+          "subject_label": "Right third metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24525",
+          "object_label": "Right lateral cuneiform bone"
+        },
+        {
+          "subject": "FMA24512",
+          "subject_label": "Left third metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24526",
+          "object_label": "Left lateral cuneiform bone"
+        },
+        {
+          "subject": "FMA24525",
+          "subject_label": "Right lateral cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24511",
+          "object_label": "Right third metatarsal bone"
+        },
+        {
+          "subject": "FMA24526",
+          "subject_label": "Left lateral cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24512",
+          "object_label": "Left third metatarsal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24504",
+      "target": "FMA32619",
+      "evidence": [
+        {
+          "subject": "FMA24511",
+          "subject_label": "Right third metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA32636",
+          "object_label": "Proximal phalanx of right third toe"
+        },
+        {
+          "subject": "FMA24512",
+          "subject_label": "Left third metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA32637",
+          "object_label": "Proximal phalanx of left third toe"
+        },
+        {
+          "subject": "FMA32636",
+          "subject_label": "Proximal phalanx of right third toe",
+          "property": "articulates_with",
+          "object": "FMA24511",
+          "object_label": "Right third metatarsal bone"
+        },
+        {
+          "subject": "FMA32637",
+          "subject_label": "Proximal phalanx of left third toe",
+          "property": "articulates_with",
+          "object": "FMA24512",
+          "object_label": "Left third metatarsal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24505",
+      "target": "FMA24506",
+      "evidence": [
+        {
+          "subject": "FMA24513",
+          "subject_label": "Right fourth metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24515",
+          "object_label": "Right fifth metatarsal bone"
+        },
+        {
+          "subject": "FMA24514",
+          "subject_label": "Left fourth metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24516",
+          "object_label": "Left fifth metatarsal bone"
+        },
+        {
+          "subject": "FMA24515",
+          "subject_label": "Right fifth metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24513",
+          "object_label": "Right fourth metatarsal bone"
+        },
+        {
+          "subject": "FMA24516",
+          "subject_label": "Left fifth metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24514",
+          "object_label": "Left fourth metatarsal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24505",
+      "target": "FMA24527",
+      "evidence": [
+        {
+          "subject": "FMA24513",
+          "subject_label": "Right fourth metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24528",
+          "object_label": "Right cuboid bone"
+        },
+        {
+          "subject": "FMA24514",
+          "subject_label": "Left fourth metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24529",
+          "object_label": "Left cuboid bone"
+        },
+        {
+          "subject": "FMA24528",
+          "subject_label": "Right cuboid bone",
+          "property": "articulates_with",
+          "object": "FMA24513",
+          "object_label": "Right fourth metatarsal bone"
+        },
+        {
+          "subject": "FMA24529",
+          "subject_label": "Left cuboid bone",
+          "property": "articulates_with",
+          "object": "FMA24514",
+          "object_label": "Left fourth metatarsal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24505",
+      "target": "FMA32620",
+      "evidence": [
+        {
+          "subject": "FMA24513",
+          "subject_label": "Right fourth metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA32638",
+          "object_label": "Proximal phalanx of right fourth toe"
+        },
+        {
+          "subject": "FMA24514",
+          "subject_label": "Left fourth metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA32639",
+          "object_label": "Proximal phalanx of left fourth toe"
+        },
+        {
+          "subject": "FMA32638",
+          "subject_label": "Proximal phalanx of right fourth toe",
+          "property": "articulates_with",
+          "object": "FMA24513",
+          "object_label": "Right fourth metatarsal bone"
+        },
+        {
+          "subject": "FMA32639",
+          "subject_label": "Proximal phalanx of left fourth toe",
+          "property": "articulates_with",
+          "object": "FMA24514",
+          "object_label": "Left fourth metatarsal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24506",
+      "target": "FMA24527",
+      "evidence": [
+        {
+          "subject": "FMA24515",
+          "subject_label": "Right fifth metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24528",
+          "object_label": "Right cuboid bone"
+        },
+        {
+          "subject": "FMA24516",
+          "subject_label": "Left fifth metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA24529",
+          "object_label": "Left cuboid bone"
+        },
+        {
+          "subject": "FMA24528",
+          "subject_label": "Right cuboid bone",
+          "property": "articulates_with",
+          "object": "FMA24515",
+          "object_label": "Right fifth metatarsal bone"
+        },
+        {
+          "subject": "FMA24529",
+          "subject_label": "Left cuboid bone",
+          "property": "articulates_with",
+          "object": "FMA24516",
+          "object_label": "Left fifth metatarsal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24506",
+      "target": "FMA32621",
+      "evidence": [
+        {
+          "subject": "FMA24515",
+          "subject_label": "Right fifth metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA32640",
+          "object_label": "Proximal phalanx of right little toe"
+        },
+        {
+          "subject": "FMA24516",
+          "subject_label": "Left fifth metatarsal bone",
+          "property": "articulates_with",
+          "object": "FMA32641",
+          "object_label": "Proximal phalanx of left little toe"
+        },
+        {
+          "subject": "FMA32640",
+          "subject_label": "Proximal phalanx of right little toe",
+          "property": "articulates_with",
+          "object": "FMA24515",
+          "object_label": "Right fifth metatarsal bone"
+        },
+        {
+          "subject": "FMA32641",
+          "subject_label": "Proximal phalanx of left little toe",
+          "property": "articulates_with",
+          "object": "FMA24516",
+          "object_label": "Left fifth metatarsal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24518",
+      "target": "FMA24519",
+      "evidence": [
+        {
+          "subject": "FMA24521",
+          "subject_label": "Right medial cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24523",
+          "object_label": "Right intermediate cuneiform bone"
+        },
+        {
+          "subject": "FMA24522",
+          "subject_label": "Left medial cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24524",
+          "object_label": "Left intermediate cuneiform bone"
+        },
+        {
+          "subject": "FMA24523",
+          "subject_label": "Right intermediate cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24521",
+          "object_label": "Right medial cuneiform bone"
+        },
+        {
+          "subject": "FMA24524",
+          "subject_label": "Left intermediate cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24522",
+          "object_label": "Left medial cuneiform bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24519",
+      "target": "FMA24520",
+      "evidence": [
+        {
+          "subject": "FMA24523",
+          "subject_label": "Right intermediate cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24525",
+          "object_label": "Right lateral cuneiform bone"
+        },
+        {
+          "subject": "FMA24524",
+          "subject_label": "Left intermediate cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24526",
+          "object_label": "Left lateral cuneiform bone"
+        },
+        {
+          "subject": "FMA24525",
+          "subject_label": "Right lateral cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24523",
+          "object_label": "Right intermediate cuneiform bone"
+        },
+        {
+          "subject": "FMA24526",
+          "subject_label": "Left lateral cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24524",
+          "object_label": "Left intermediate cuneiform bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA24520",
+      "target": "FMA24527",
+      "evidence": [
+        {
+          "subject": "FMA24525",
+          "subject_label": "Right lateral cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24528",
+          "object_label": "Right cuboid bone"
+        },
+        {
+          "subject": "FMA24526",
+          "subject_label": "Left lateral cuneiform bone",
+          "property": "articulates_with",
+          "object": "FMA24529",
+          "object_label": "Left cuboid bone"
+        },
+        {
+          "subject": "FMA24528",
+          "subject_label": "Right cuboid bone",
+          "property": "articulates_with",
+          "object": "FMA24525",
+          "object_label": "Right lateral cuneiform bone"
+        },
+        {
+          "subject": "FMA24529",
+          "subject_label": "Left cuboid bone",
+          "property": "articulates_with",
+          "object": "FMA24526",
+          "object_label": "Left lateral cuneiform bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA32618",
+      "target": "FMA32623",
+      "evidence": [
+        {
+          "subject": "FMA32634",
+          "subject_label": "Proximal phalanx of right second toe",
+          "property": "articulates_with",
+          "object": "FMA32642",
+          "object_label": "Middle phalanx of right second toe"
+        },
+        {
+          "subject": "FMA32635",
+          "subject_label": "Proximal phalanx of left second toe",
+          "property": "articulates_with",
+          "object": "FMA32643",
+          "object_label": "Middle phalanx of left second toe"
+        },
+        {
+          "subject": "FMA32642",
+          "subject_label": "Middle phalanx of right second toe",
+          "property": "articulates_with",
+          "object": "FMA32634",
+          "object_label": "Proximal phalanx of right second toe"
+        },
+        {
+          "subject": "FMA32643",
+          "subject_label": "Middle phalanx of left second toe",
+          "property": "articulates_with",
+          "object": "FMA32635",
+          "object_label": "Proximal phalanx of left second toe"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA32619",
+      "target": "FMA32624",
+      "evidence": [
+        {
+          "subject": "FMA32636",
+          "subject_label": "Proximal phalanx of right third toe",
+          "property": "articulates_with",
+          "object": "FMA32644",
+          "object_label": "Middle phalanx of right third toe"
+        },
+        {
+          "subject": "FMA32637",
+          "subject_label": "Proximal phalanx of left third toe",
+          "property": "articulates_with",
+          "object": "FMA32645",
+          "object_label": "Middle phalanx of left third toe"
+        },
+        {
+          "subject": "FMA32644",
+          "subject_label": "Middle phalanx of right third toe",
+          "property": "articulates_with",
+          "object": "FMA32636",
+          "object_label": "Proximal phalanx of right third toe"
+        },
+        {
+          "subject": "FMA32645",
+          "subject_label": "Middle phalanx of left third toe",
+          "property": "articulates_with",
+          "object": "FMA32637",
+          "object_label": "Proximal phalanx of left third toe"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA32620",
+      "target": "FMA32625",
+      "evidence": [
+        {
+          "subject": "FMA32638",
+          "subject_label": "Proximal phalanx of right fourth toe",
+          "property": "articulates_with",
+          "object": "FMA32646",
+          "object_label": "Middle phalanx of right fourth toe"
+        },
+        {
+          "subject": "FMA32639",
+          "subject_label": "Proximal phalanx of left fourth toe",
+          "property": "articulates_with",
+          "object": "FMA32647",
+          "object_label": "Middle phalanx of left fourth toe"
+        },
+        {
+          "subject": "FMA32646",
+          "subject_label": "Middle phalanx of right fourth toe",
+          "property": "articulates_with",
+          "object": "FMA32638",
+          "object_label": "Proximal phalanx of right fourth toe"
+        },
+        {
+          "subject": "FMA32647",
+          "subject_label": "Middle phalanx of left fourth toe",
+          "property": "articulates_with",
+          "object": "FMA32639",
+          "object_label": "Proximal phalanx of left fourth toe"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA32623",
+      "target": "FMA32628",
+      "evidence": [
+        {
+          "subject": "FMA32642",
+          "subject_label": "Middle phalanx of right second toe",
+          "property": "articulates_with",
+          "object": "FMA32652",
+          "object_label": "Distal phalanx of right second toe"
+        },
+        {
+          "subject": "FMA32643",
+          "subject_label": "Middle phalanx of left second toe",
+          "property": "articulates_with",
+          "object": "FMA32653",
+          "object_label": "Distal phalanx of left second toe"
+        },
+        {
+          "subject": "FMA32652",
+          "subject_label": "Distal phalanx of right second toe",
+          "property": "articulates_with",
+          "object": "FMA32642",
+          "object_label": "Middle phalanx of right second toe"
+        },
+        {
+          "subject": "FMA32653",
+          "subject_label": "Distal phalanx of left second toe",
+          "property": "articulates_with",
+          "object": "FMA32643",
+          "object_label": "Middle phalanx of left second toe"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA32624",
+      "target": "FMA32629",
+      "evidence": [
+        {
+          "subject": "FMA32644",
+          "subject_label": "Middle phalanx of right third toe",
+          "property": "articulates_with",
+          "object": "FMA32654",
+          "object_label": "Distal phalanx of right third toe"
+        },
+        {
+          "subject": "FMA32645",
+          "subject_label": "Middle phalanx of left third toe",
+          "property": "articulates_with",
+          "object": "FMA32655",
+          "object_label": "Distal phalanx of left third toe"
+        },
+        {
+          "subject": "FMA32654",
+          "subject_label": "Distal phalanx of right third toe",
+          "property": "articulates_with",
+          "object": "FMA32644",
+          "object_label": "Middle phalanx of right third toe"
+        },
+        {
+          "subject": "FMA32655",
+          "subject_label": "Distal phalanx of left third toe",
+          "property": "articulates_with",
+          "object": "FMA32645",
+          "object_label": "Middle phalanx of left third toe"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA32625",
+      "target": "FMA32630",
+      "evidence": [
+        {
+          "subject": "FMA32646",
+          "subject_label": "Middle phalanx of right fourth toe",
+          "property": "articulates_with",
+          "object": "FMA32656",
+          "object_label": "Distal phalanx of right fourth toe"
+        },
+        {
+          "subject": "FMA32647",
+          "subject_label": "Middle phalanx of left fourth toe",
+          "property": "articulates_with",
+          "object": "FMA32657",
+          "object_label": "Distal phalanx of left fourth toe"
+        },
+        {
+          "subject": "FMA32656",
+          "subject_label": "Distal phalanx of right fourth toe",
+          "property": "articulates_with",
+          "object": "FMA32646",
+          "object_label": "Middle phalanx of right fourth toe"
+        },
+        {
+          "subject": "FMA32657",
+          "subject_label": "Distal phalanx of left fourth toe",
+          "property": "articulates_with",
+          "object": "FMA32647",
+          "object_label": "Middle phalanx of left fourth toe"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA32627",
+      "target": "FMA43252",
+      "evidence": [
+        {
+          "subject": "FMA32650",
+          "subject_label": "Distal phalanx of right big toe",
+          "property": "articulates_with",
+          "object": "FMA43253",
+          "object_label": "Proximal phalanx of right big toe"
+        },
+        {
+          "subject": "FMA32651",
+          "subject_label": "Distal phalanx of left big toe",
+          "property": "articulates_with",
+          "object": "FMA43254",
+          "object_label": "Proximal phalanx of left big toe"
+        },
+        {
+          "subject": "FMA43253",
+          "subject_label": "Proximal phalanx of right big toe",
+          "property": "articulates_with",
+          "object": "FMA32650",
+          "object_label": "Distal phalanx of right big toe"
+        },
+        {
+          "subject": "FMA43254",
+          "subject_label": "Proximal phalanx of left big toe",
+          "property": "articulates_with",
+          "object": "FMA32651",
+          "object_label": "Distal phalanx of left big toe"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52734",
+      "target": "FMA52736",
+      "evidence": [
+        {
+          "subject": "FMA52734",
+          "subject_label": "Frontal bone",
+          "property": "articulates_with",
+          "object": "FMA52736",
+          "object_label": "Sphenoid bone"
+        },
+        {
+          "subject": "FMA52736",
+          "subject_label": "Sphenoid bone",
+          "property": "articulates_with",
+          "object": "FMA52734",
+          "object_label": "Frontal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52734",
+      "target": "FMA52740",
+      "evidence": [
+        {
+          "subject": "FMA52734",
+          "subject_label": "Frontal bone",
+          "property": "articulates_with",
+          "object": "FMA52740",
+          "object_label": "Ethmoid"
+        },
+        {
+          "subject": "FMA52740",
+          "subject_label": "Ethmoid",
+          "property": "articulates_with",
+          "object": "FMA52734",
+          "object_label": "Frontal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52734",
+      "target": "FMA52741",
+      "evidence": [
+        {
+          "subject": "FMA52734",
+          "subject_label": "Frontal bone",
+          "property": "articulates_with",
+          "object": "FMA53645",
+          "object_label": "Right lacrimal bone"
+        },
+        {
+          "subject": "FMA52734",
+          "subject_label": "Frontal bone",
+          "property": "articulates_with",
+          "object": "FMA53646",
+          "object_label": "Left lacrimal bone"
+        },
+        {
+          "subject": "FMA53645",
+          "subject_label": "Right lacrimal bone",
+          "property": "articulates_with",
+          "object": "FMA52734",
+          "object_label": "Frontal bone"
+        },
+        {
+          "subject": "FMA53646",
+          "subject_label": "Left lacrimal bone",
+          "property": "articulates_with",
+          "object": "FMA52734",
+          "object_label": "Frontal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52734",
+      "target": "FMA52745",
+      "evidence": [
+        {
+          "subject": "FMA52734",
+          "subject_label": "Frontal bone",
+          "property": "articulates_with",
+          "object": "FMA53647",
+          "object_label": "Right nasal bone"
+        },
+        {
+          "subject": "FMA52734",
+          "subject_label": "Frontal bone",
+          "property": "articulates_with",
+          "object": "FMA53648",
+          "object_label": "Left nasal bone"
+        },
+        {
+          "subject": "FMA53647",
+          "subject_label": "Right nasal bone",
+          "property": "articulates_with",
+          "object": "FMA52734",
+          "object_label": "Frontal bone"
+        },
+        {
+          "subject": "FMA53648",
+          "subject_label": "Left nasal bone",
+          "property": "articulates_with",
+          "object": "FMA52734",
+          "object_label": "Frontal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52734",
+      "target": "FMA52747",
+      "evidence": [
+        {
+          "subject": "FMA52734",
+          "subject_label": "Frontal bone",
+          "property": "articulates_with",
+          "object": "FMA52892",
+          "object_label": "Right zygomatic bone"
+        },
+        {
+          "subject": "FMA52734",
+          "subject_label": "Frontal bone",
+          "property": "articulates_with",
+          "object": "FMA52893",
+          "object_label": "Left zygomatic bone"
+        },
+        {
+          "subject": "FMA52892",
+          "subject_label": "Right zygomatic bone",
+          "property": "articulates_with",
+          "object": "FMA52734",
+          "object_label": "Frontal bone"
+        },
+        {
+          "subject": "FMA52893",
+          "subject_label": "Left zygomatic bone",
+          "property": "articulates_with",
+          "object": "FMA52734",
+          "object_label": "Frontal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52734",
+      "target": "FMA9613",
+      "evidence": [
+        {
+          "subject": "FMA52734",
+          "subject_label": "Frontal bone",
+          "property": "articulates_with",
+          "object": "FMA52788",
+          "object_label": "Right parietal bone"
+        },
+        {
+          "subject": "FMA52734",
+          "subject_label": "Frontal bone",
+          "property": "articulates_with",
+          "object": "FMA52789",
+          "object_label": "Left parietal bone"
+        },
+        {
+          "subject": "FMA52788",
+          "subject_label": "Right parietal bone",
+          "property": "articulates_with",
+          "object": "FMA52734",
+          "object_label": "Frontal bone"
+        },
+        {
+          "subject": "FMA52789",
+          "subject_label": "Left parietal bone",
+          "property": "articulates_with",
+          "object": "FMA52734",
+          "object_label": "Frontal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52734",
+      "target": "FMA9711",
+      "evidence": [
+        {
+          "subject": "FMA52734",
+          "subject_label": "Frontal bone",
+          "property": "articulates_with",
+          "object": "FMA53649",
+          "object_label": "Right maxilla"
+        },
+        {
+          "subject": "FMA52734",
+          "subject_label": "Frontal bone",
+          "property": "articulates_with",
+          "object": "FMA53650",
+          "object_label": "Left maxilla"
+        },
+        {
+          "subject": "FMA53649",
+          "subject_label": "Right maxilla",
+          "property": "articulates_with",
+          "object": "FMA52734",
+          "object_label": "Frontal bone"
+        },
+        {
+          "subject": "FMA53650",
+          "subject_label": "Left maxilla",
+          "property": "articulates_with",
+          "object": "FMA52734",
+          "object_label": "Frontal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52735",
+      "target": "FMA52736",
+      "evidence": [
+        {
+          "subject": "FMA52735",
+          "subject_label": "Occipital bone",
+          "property": "articulates_with",
+          "object": "FMA52736",
+          "object_label": "Sphenoid bone"
+        },
+        {
+          "subject": "FMA52736",
+          "subject_label": "Sphenoid bone",
+          "property": "articulates_with",
+          "object": "FMA52735",
+          "object_label": "Occipital bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52735",
+      "target": "FMA52737",
+      "evidence": [
+        {
+          "subject": "FMA52735",
+          "subject_label": "Occipital bone",
+          "property": "articulates_with",
+          "object": "FMA52738",
+          "object_label": "Right temporal bone"
+        },
+        {
+          "subject": "FMA52735",
+          "subject_label": "Occipital bone",
+          "property": "articulates_with",
+          "object": "FMA52739",
+          "object_label": "Left temporal bone"
+        },
+        {
+          "subject": "FMA52738",
+          "subject_label": "Right temporal bone",
+          "property": "articulates_with",
+          "object": "FMA52735",
+          "object_label": "Occipital bone"
+        },
+        {
+          "subject": "FMA52739",
+          "subject_label": "Left temporal bone",
+          "property": "articulates_with",
+          "object": "FMA52735",
+          "object_label": "Occipital bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52735",
+      "target": "FMA9613",
+      "evidence": [
+        {
+          "subject": "FMA52735",
+          "subject_label": "Occipital bone",
+          "property": "articulates_with",
+          "object": "FMA52788",
+          "object_label": "Right parietal bone"
+        },
+        {
+          "subject": "FMA52735",
+          "subject_label": "Occipital bone",
+          "property": "articulates_with",
+          "object": "FMA52789",
+          "object_label": "Left parietal bone"
+        },
+        {
+          "subject": "FMA52788",
+          "subject_label": "Right parietal bone",
+          "property": "articulates_with",
+          "object": "FMA52735",
+          "object_label": "Occipital bone"
+        },
+        {
+          "subject": "FMA52789",
+          "subject_label": "Left parietal bone",
+          "property": "articulates_with",
+          "object": "FMA52735",
+          "object_label": "Occipital bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52736",
+      "target": "FMA52737",
+      "evidence": [
+        {
+          "subject": "FMA52736",
+          "subject_label": "Sphenoid bone",
+          "property": "articulates_with",
+          "object": "FMA52738",
+          "object_label": "Right temporal bone"
+        },
+        {
+          "subject": "FMA52736",
+          "subject_label": "Sphenoid bone",
+          "property": "articulates_with",
+          "object": "FMA52739",
+          "object_label": "Left temporal bone"
+        },
+        {
+          "subject": "FMA52738",
+          "subject_label": "Right temporal bone",
+          "property": "articulates_with",
+          "object": "FMA52736",
+          "object_label": "Sphenoid bone"
+        },
+        {
+          "subject": "FMA52739",
+          "subject_label": "Left temporal bone",
+          "property": "articulates_with",
+          "object": "FMA52736",
+          "object_label": "Sphenoid bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52736",
+      "target": "FMA52740",
+      "evidence": [
+        {
+          "subject": "FMA52736",
+          "subject_label": "Sphenoid bone",
+          "property": "articulates_with",
+          "object": "FMA52740",
+          "object_label": "Ethmoid"
+        },
+        {
+          "subject": "FMA52740",
+          "subject_label": "Ethmoid",
+          "property": "articulates_with",
+          "object": "FMA52736",
+          "object_label": "Sphenoid bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52736",
+      "target": "FMA52746",
+      "evidence": [
+        {
+          "subject": "FMA52736",
+          "subject_label": "Sphenoid bone",
+          "property": "articulates_with",
+          "object": "FMA53655",
+          "object_label": "Right palatine bone"
+        },
+        {
+          "subject": "FMA52736",
+          "subject_label": "Sphenoid bone",
+          "property": "articulates_with",
+          "object": "FMA53656",
+          "object_label": "Left palatine bone"
+        },
+        {
+          "subject": "FMA53655",
+          "subject_label": "Right palatine bone",
+          "property": "articulates_with",
+          "object": "FMA52736",
+          "object_label": "Sphenoid bone"
+        },
+        {
+          "subject": "FMA53656",
+          "subject_label": "Left palatine bone",
+          "property": "articulates_with",
+          "object": "FMA52736",
+          "object_label": "Sphenoid bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52736",
+      "target": "FMA52747",
+      "evidence": [
+        {
+          "subject": "FMA52736",
+          "subject_label": "Sphenoid bone",
+          "property": "articulates_with",
+          "object": "FMA52892",
+          "object_label": "Right zygomatic bone"
+        },
+        {
+          "subject": "FMA52736",
+          "subject_label": "Sphenoid bone",
+          "property": "articulates_with",
+          "object": "FMA52893",
+          "object_label": "Left zygomatic bone"
+        },
+        {
+          "subject": "FMA52892",
+          "subject_label": "Right zygomatic bone",
+          "property": "articulates_with",
+          "object": "FMA52736",
+          "object_label": "Sphenoid bone"
+        },
+        {
+          "subject": "FMA52893",
+          "subject_label": "Left zygomatic bone",
+          "property": "articulates_with",
+          "object": "FMA52736",
+          "object_label": "Sphenoid bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52736",
+      "target": "FMA9613",
+      "evidence": [
+        {
+          "subject": "FMA52736",
+          "subject_label": "Sphenoid bone",
+          "property": "articulates_with",
+          "object": "FMA52788",
+          "object_label": "Right parietal bone"
+        },
+        {
+          "subject": "FMA52736",
+          "subject_label": "Sphenoid bone",
+          "property": "articulates_with",
+          "object": "FMA52789",
+          "object_label": "Left parietal bone"
+        },
+        {
+          "subject": "FMA52788",
+          "subject_label": "Right parietal bone",
+          "property": "articulates_with",
+          "object": "FMA52736",
+          "object_label": "Sphenoid bone"
+        },
+        {
+          "subject": "FMA52789",
+          "subject_label": "Left parietal bone",
+          "property": "articulates_with",
+          "object": "FMA52736",
+          "object_label": "Sphenoid bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52736",
+      "target": "FMA9710",
+      "evidence": [
+        {
+          "subject": "FMA52736",
+          "subject_label": "Sphenoid bone",
+          "property": "articulates_with",
+          "object": "FMA9710",
+          "object_label": "Vomer"
+        },
+        {
+          "subject": "FMA9710",
+          "subject_label": "Vomer",
+          "property": "articulates_with",
+          "object": "FMA52736",
+          "object_label": "Sphenoid bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52737",
+      "target": "FMA52747",
+      "evidence": [
+        {
+          "subject": "FMA52738",
+          "subject_label": "Right temporal bone",
+          "property": "articulates_with",
+          "object": "FMA52892",
+          "object_label": "Right zygomatic bone"
+        },
+        {
+          "subject": "FMA52739",
+          "subject_label": "Left temporal bone",
+          "property": "articulates_with",
+          "object": "FMA52893",
+          "object_label": "Left zygomatic bone"
+        },
+        {
+          "subject": "FMA52892",
+          "subject_label": "Right zygomatic bone",
+          "property": "articulates_with",
+          "object": "FMA52738",
+          "object_label": "Right temporal bone"
+        },
+        {
+          "subject": "FMA52893",
+          "subject_label": "Left zygomatic bone",
+          "property": "articulates_with",
+          "object": "FMA52739",
+          "object_label": "Left temporal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52737",
+      "target": "FMA52748",
+      "evidence": [
+        {
+          "subject": "FMA52738",
+          "subject_label": "Right temporal bone",
+          "property": "articulates_with",
+          "object": "FMA52748",
+          "object_label": "Mandible"
+        },
+        {
+          "subject": "FMA52739",
+          "subject_label": "Left temporal bone",
+          "property": "articulates_with",
+          "object": "FMA52748",
+          "object_label": "Mandible"
+        },
+        {
+          "subject": "FMA52748",
+          "subject_label": "Mandible",
+          "property": "articulates_with",
+          "object": "FMA52738",
+          "object_label": "Right temporal bone"
+        },
+        {
+          "subject": "FMA52748",
+          "subject_label": "Mandible",
+          "property": "articulates_with",
+          "object": "FMA52739",
+          "object_label": "Left temporal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52737",
+      "target": "FMA9613",
+      "evidence": [
+        {
+          "subject": "FMA52738",
+          "subject_label": "Right temporal bone",
+          "property": "articulates_with",
+          "object": "FMA52788",
+          "object_label": "Right parietal bone"
+        },
+        {
+          "subject": "FMA52739",
+          "subject_label": "Left temporal bone",
+          "property": "articulates_with",
+          "object": "FMA52789",
+          "object_label": "Left parietal bone"
+        },
+        {
+          "subject": "FMA52788",
+          "subject_label": "Right parietal bone",
+          "property": "articulates_with",
+          "object": "FMA52738",
+          "object_label": "Right temporal bone"
+        },
+        {
+          "subject": "FMA52789",
+          "subject_label": "Left parietal bone",
+          "property": "articulates_with",
+          "object": "FMA52739",
+          "object_label": "Left temporal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52740",
+      "target": "FMA52741",
+      "evidence": [
+        {
+          "subject": "FMA52740",
+          "subject_label": "Ethmoid",
+          "property": "articulates_with",
+          "object": "FMA53645",
+          "object_label": "Right lacrimal bone"
+        },
+        {
+          "subject": "FMA52740",
+          "subject_label": "Ethmoid",
+          "property": "articulates_with",
+          "object": "FMA53646",
+          "object_label": "Left lacrimal bone"
+        },
+        {
+          "subject": "FMA53645",
+          "subject_label": "Right lacrimal bone",
+          "property": "articulates_with",
+          "object": "FMA52740",
+          "object_label": "Ethmoid"
+        },
+        {
+          "subject": "FMA53646",
+          "subject_label": "Left lacrimal bone",
+          "property": "articulates_with",
+          "object": "FMA52740",
+          "object_label": "Ethmoid"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52740",
+      "target": "FMA52745",
+      "evidence": [
+        {
+          "subject": "FMA52740",
+          "subject_label": "Ethmoid",
+          "property": "articulates_with",
+          "object": "FMA53647",
+          "object_label": "Right nasal bone"
+        },
+        {
+          "subject": "FMA52740",
+          "subject_label": "Ethmoid",
+          "property": "articulates_with",
+          "object": "FMA53648",
+          "object_label": "Left nasal bone"
+        },
+        {
+          "subject": "FMA53647",
+          "subject_label": "Right nasal bone",
+          "property": "articulates_with",
+          "object": "FMA52740",
+          "object_label": "Ethmoid"
+        },
+        {
+          "subject": "FMA53648",
+          "subject_label": "Left nasal bone",
+          "property": "articulates_with",
+          "object": "FMA52740",
+          "object_label": "Ethmoid"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52740",
+      "target": "FMA52746",
+      "evidence": [
+        {
+          "subject": "FMA52740",
+          "subject_label": "Ethmoid",
+          "property": "articulates_with",
+          "object": "FMA53655",
+          "object_label": "Right palatine bone"
+        },
+        {
+          "subject": "FMA52740",
+          "subject_label": "Ethmoid",
+          "property": "articulates_with",
+          "object": "FMA53656",
+          "object_label": "Left palatine bone"
+        },
+        {
+          "subject": "FMA53655",
+          "subject_label": "Right palatine bone",
+          "property": "articulates_with",
+          "object": "FMA52740",
+          "object_label": "Ethmoid"
+        },
+        {
+          "subject": "FMA53656",
+          "subject_label": "Left palatine bone",
+          "property": "articulates_with",
+          "object": "FMA52740",
+          "object_label": "Ethmoid"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52740",
+      "target": "FMA54736",
+      "evidence": [
+        {
+          "subject": "FMA52740",
+          "subject_label": "Ethmoid",
+          "property": "articulates_with",
+          "object": "FMA54737",
+          "object_label": "Right inferior nasal concha"
+        },
+        {
+          "subject": "FMA52740",
+          "subject_label": "Ethmoid",
+          "property": "articulates_with",
+          "object": "FMA54738",
+          "object_label": "Left inferior nasal concha"
+        },
+        {
+          "subject": "FMA54737",
+          "subject_label": "Right inferior nasal concha",
+          "property": "articulates_with",
+          "object": "FMA52740",
+          "object_label": "Ethmoid"
+        },
+        {
+          "subject": "FMA54738",
+          "subject_label": "Left inferior nasal concha",
+          "property": "articulates_with",
+          "object": "FMA52740",
+          "object_label": "Ethmoid"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52740",
+      "target": "FMA9710",
+      "evidence": [
+        {
+          "subject": "FMA52740",
+          "subject_label": "Ethmoid",
+          "property": "articulates_with",
+          "object": "FMA9710",
+          "object_label": "Vomer"
+        },
+        {
+          "subject": "FMA9710",
+          "subject_label": "Vomer",
+          "property": "articulates_with",
+          "object": "FMA52740",
+          "object_label": "Ethmoid"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52740",
+      "target": "FMA9711",
+      "evidence": [
+        {
+          "subject": "FMA52740",
+          "subject_label": "Ethmoid",
+          "property": "articulates_with",
+          "object": "FMA53649",
+          "object_label": "Right maxilla"
+        },
+        {
+          "subject": "FMA52740",
+          "subject_label": "Ethmoid",
+          "property": "articulates_with",
+          "object": "FMA53650",
+          "object_label": "Left maxilla"
+        },
+        {
+          "subject": "FMA53649",
+          "subject_label": "Right maxilla",
+          "property": "articulates_with",
+          "object": "FMA52740",
+          "object_label": "Ethmoid"
+        },
+        {
+          "subject": "FMA53650",
+          "subject_label": "Left maxilla",
+          "property": "articulates_with",
+          "object": "FMA52740",
+          "object_label": "Ethmoid"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52741",
+      "target": "FMA54736",
+      "evidence": [
+        {
+          "subject": "FMA53645",
+          "subject_label": "Right lacrimal bone",
+          "property": "articulates_with",
+          "object": "FMA54737",
+          "object_label": "Right inferior nasal concha"
+        },
+        {
+          "subject": "FMA53646",
+          "subject_label": "Left lacrimal bone",
+          "property": "articulates_with",
+          "object": "FMA54738",
+          "object_label": "Left inferior nasal concha"
+        },
+        {
+          "subject": "FMA54737",
+          "subject_label": "Right inferior nasal concha",
+          "property": "articulates_with",
+          "object": "FMA53645",
+          "object_label": "Right lacrimal bone"
+        },
+        {
+          "subject": "FMA54738",
+          "subject_label": "Left inferior nasal concha",
+          "property": "articulates_with",
+          "object": "FMA53646",
+          "object_label": "Left lacrimal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52741",
+      "target": "FMA9711",
+      "evidence": [
+        {
+          "subject": "FMA53645",
+          "subject_label": "Right lacrimal bone",
+          "property": "articulates_with",
+          "object": "FMA53649",
+          "object_label": "Right maxilla"
+        },
+        {
+          "subject": "FMA53646",
+          "subject_label": "Left lacrimal bone",
+          "property": "articulates_with",
+          "object": "FMA53650",
+          "object_label": "Left maxilla"
+        },
+        {
+          "subject": "FMA53649",
+          "subject_label": "Right maxilla",
+          "property": "articulates_with",
+          "object": "FMA53645",
+          "object_label": "Right lacrimal bone"
+        },
+        {
+          "subject": "FMA53650",
+          "subject_label": "Left maxilla",
+          "property": "articulates_with",
+          "object": "FMA53646",
+          "object_label": "Left lacrimal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52745",
+      "target": "FMA9711",
+      "evidence": [
+        {
+          "subject": "FMA53647",
+          "subject_label": "Right nasal bone",
+          "property": "articulates_with",
+          "object": "FMA53649",
+          "object_label": "Right maxilla"
+        },
+        {
+          "subject": "FMA53648",
+          "subject_label": "Left nasal bone",
+          "property": "articulates_with",
+          "object": "FMA53650",
+          "object_label": "Left maxilla"
+        },
+        {
+          "subject": "FMA53649",
+          "subject_label": "Right maxilla",
+          "property": "articulates_with",
+          "object": "FMA53647",
+          "object_label": "Right nasal bone"
+        },
+        {
+          "subject": "FMA53650",
+          "subject_label": "Left maxilla",
+          "property": "articulates_with",
+          "object": "FMA53648",
+          "object_label": "Left nasal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52746",
+      "target": "FMA54736",
+      "evidence": [
+        {
+          "subject": "FMA53655",
+          "subject_label": "Right palatine bone",
+          "property": "articulates_with",
+          "object": "FMA54737",
+          "object_label": "Right inferior nasal concha"
+        },
+        {
+          "subject": "FMA53656",
+          "subject_label": "Left palatine bone",
+          "property": "articulates_with",
+          "object": "FMA54738",
+          "object_label": "Left inferior nasal concha"
+        },
+        {
+          "subject": "FMA54737",
+          "subject_label": "Right inferior nasal concha",
+          "property": "articulates_with",
+          "object": "FMA53655",
+          "object_label": "Right palatine bone"
+        },
+        {
+          "subject": "FMA54738",
+          "subject_label": "Left inferior nasal concha",
+          "property": "articulates_with",
+          "object": "FMA53656",
+          "object_label": "Left palatine bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52746",
+      "target": "FMA9710",
+      "evidence": [
+        {
+          "subject": "FMA53655",
+          "subject_label": "Right palatine bone",
+          "property": "articulates_with",
+          "object": "FMA9710",
+          "object_label": "Vomer"
+        },
+        {
+          "subject": "FMA53656",
+          "subject_label": "Left palatine bone",
+          "property": "articulates_with",
+          "object": "FMA9710",
+          "object_label": "Vomer"
+        },
+        {
+          "subject": "FMA9710",
+          "subject_label": "Vomer",
+          "property": "articulates_with",
+          "object": "FMA53655",
+          "object_label": "Right palatine bone"
+        },
+        {
+          "subject": "FMA9710",
+          "subject_label": "Vomer",
+          "property": "articulates_with",
+          "object": "FMA53656",
+          "object_label": "Left palatine bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52746",
+      "target": "FMA9711",
+      "evidence": [
+        {
+          "subject": "FMA53649",
+          "subject_label": "Right maxilla",
+          "property": "articulates_with",
+          "object": "FMA53655",
+          "object_label": "Right palatine bone"
+        },
+        {
+          "subject": "FMA53650",
+          "subject_label": "Left maxilla",
+          "property": "articulates_with",
+          "object": "FMA53656",
+          "object_label": "Left palatine bone"
+        },
+        {
+          "subject": "FMA53655",
+          "subject_label": "Right palatine bone",
+          "property": "articulates_with",
+          "object": "FMA53649",
+          "object_label": "Right maxilla"
+        },
+        {
+          "subject": "FMA53656",
+          "subject_label": "Left palatine bone",
+          "property": "articulates_with",
+          "object": "FMA53650",
+          "object_label": "Left maxilla"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA52747",
+      "target": "FMA9711",
+      "evidence": [
+        {
+          "subject": "FMA52892",
+          "subject_label": "Right zygomatic bone",
+          "property": "articulates_with",
+          "object": "FMA53649",
+          "object_label": "Right maxilla"
+        },
+        {
+          "subject": "FMA52893",
+          "subject_label": "Left zygomatic bone",
+          "property": "articulates_with",
+          "object": "FMA53650",
+          "object_label": "Left maxilla"
+        },
+        {
+          "subject": "FMA53649",
+          "subject_label": "Right maxilla",
+          "property": "articulates_with",
+          "object": "FMA52892",
+          "object_label": "Right zygomatic bone"
+        },
+        {
+          "subject": "FMA53650",
+          "subject_label": "Left maxilla",
+          "property": "articulates_with",
+          "object": "FMA52893",
+          "object_label": "Left zygomatic bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA54736",
+      "target": "FMA9711",
+      "evidence": [
+        {
+          "subject": "FMA53649",
+          "subject_label": "Right maxilla",
+          "property": "articulates_with",
+          "object": "FMA54737",
+          "object_label": "Right inferior nasal concha"
+        },
+        {
+          "subject": "FMA53650",
+          "subject_label": "Left maxilla",
+          "property": "articulates_with",
+          "object": "FMA54738",
+          "object_label": "Left inferior nasal concha"
+        },
+        {
+          "subject": "FMA54737",
+          "subject_label": "Right inferior nasal concha",
+          "property": "articulates_with",
+          "object": "FMA53649",
+          "object_label": "Right maxilla"
+        },
+        {
+          "subject": "FMA54738",
+          "subject_label": "Left inferior nasal concha",
+          "property": "articulates_with",
+          "object": "FMA53650",
+          "object_label": "Left maxilla"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA7485",
+      "target": "FMA7603",
+      "evidence": [
+        {
+          "subject": "FMA7485",
+          "subject_label": "Sternum",
+          "property": "articulates_with",
+          "object": "FMA7875",
+          "object_label": "Right first costal cartilage"
+        },
+        {
+          "subject": "FMA7485",
+          "subject_label": "Sternum",
+          "property": "articulates_with",
+          "object": "FMA8005",
+          "object_label": "Left first costal cartilage"
+        },
+        {
+          "subject": "FMA7875",
+          "subject_label": "Right first costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA7485",
+          "object_label": "Sternum"
+        },
+        {
+          "subject": "FMA8005",
+          "subject_label": "Left first costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA7485",
+          "object_label": "Sternum"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA7485",
+      "target": "FMA7703",
+      "evidence": [
+        {
+          "subject": "FMA7485",
+          "subject_label": "Sternum",
+          "property": "articulates_with",
+          "object": "FMA7886",
+          "object_label": "Right second costal cartilage"
+        },
+        {
+          "subject": "FMA7485",
+          "subject_label": "Sternum",
+          "property": "articulates_with",
+          "object": "FMA8031",
+          "object_label": "Left second costal cartilage"
+        },
+        {
+          "subject": "FMA7886",
+          "subject_label": "Right second costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA7485",
+          "object_label": "Sternum"
+        },
+        {
+          "subject": "FMA8031",
+          "subject_label": "Left second costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA7485",
+          "object_label": "Sternum"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA7485",
+      "target": "FMA7741",
+      "evidence": [
+        {
+          "subject": "FMA7485",
+          "subject_label": "Sternum",
+          "property": "articulates_with",
+          "object": "FMA7913",
+          "object_label": "Right third costal cartilage"
+        },
+        {
+          "subject": "FMA7485",
+          "subject_label": "Sternum",
+          "property": "articulates_with",
+          "object": "FMA8058",
+          "object_label": "Left third costal cartilage"
+        },
+        {
+          "subject": "FMA7913",
+          "subject_label": "Right third costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA7485",
+          "object_label": "Sternum"
+        },
+        {
+          "subject": "FMA8058",
+          "subject_label": "Left third costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA7485",
+          "object_label": "Sternum"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA7485",
+      "target": "FMA7768",
+      "evidence": [
+        {
+          "subject": "FMA7485",
+          "subject_label": "Sternum",
+          "property": "articulates_with",
+          "object": "FMA7976",
+          "object_label": "Right fourth costal cartilage"
+        },
+        {
+          "subject": "FMA7485",
+          "subject_label": "Sternum",
+          "property": "articulates_with",
+          "object": "FMA8167",
+          "object_label": "Left fourth costal cartilage"
+        },
+        {
+          "subject": "FMA7976",
+          "subject_label": "Right fourth costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA7485",
+          "object_label": "Sternum"
+        },
+        {
+          "subject": "FMA8167",
+          "subject_label": "Left fourth costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA7485",
+          "object_label": "Sternum"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA7485",
+      "target": "FMA7795",
+      "evidence": [
+        {
+          "subject": "FMA7485",
+          "subject_label": "Sternum",
+          "property": "articulates_with",
+          "object": "FMA8070",
+          "object_label": "Right fifth costal cartilage"
+        },
+        {
+          "subject": "FMA7485",
+          "subject_label": "Sternum",
+          "property": "articulates_with",
+          "object": "FMA8112",
+          "object_label": "Left fifth costal cartilage"
+        },
+        {
+          "subject": "FMA8070",
+          "subject_label": "Right fifth costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA7485",
+          "object_label": "Sternum"
+        },
+        {
+          "subject": "FMA8112",
+          "subject_label": "Left fifth costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA7485",
+          "object_label": "Sternum"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA7485",
+      "target": "FMA7822",
+      "evidence": [
+        {
+          "subject": "FMA7485",
+          "subject_label": "Sternum",
+          "property": "articulates_with",
+          "object": "FMA8194",
+          "object_label": "Right sixth costal cartilage"
+        },
+        {
+          "subject": "FMA7485",
+          "subject_label": "Sternum",
+          "property": "articulates_with",
+          "object": "FMA8221",
+          "object_label": "Left sixth costal cartilage"
+        },
+        {
+          "subject": "FMA8194",
+          "subject_label": "Right sixth costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA7485",
+          "object_label": "Sternum"
+        },
+        {
+          "subject": "FMA8221",
+          "subject_label": "Left sixth costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA7485",
+          "object_label": "Sternum"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA7485",
+      "target": "FMA7849",
+      "evidence": [
+        {
+          "subject": "FMA7485",
+          "subject_label": "Sternum",
+          "property": "articulates_with",
+          "object": "FMA8248",
+          "object_label": "Right seventh costal cartilage"
+        },
+        {
+          "subject": "FMA7485",
+          "subject_label": "Sternum",
+          "property": "articulates_with",
+          "object": "FMA8275",
+          "object_label": "Left seventh costal cartilage"
+        },
+        {
+          "subject": "FMA8248",
+          "subject_label": "Right seventh costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA7485",
+          "object_label": "Sternum"
+        },
+        {
+          "subject": "FMA8275",
+          "subject_label": "Left seventh costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA7485",
+          "object_label": "Sternum"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA7597",
+      "target": "FMA7603",
+      "evidence": [
+        {
+          "subject": "FMA7857",
+          "subject_label": "Right first rib",
+          "property": "articulates_with",
+          "object": "FMA7875",
+          "object_label": "Right first costal cartilage"
+        },
+        {
+          "subject": "FMA7875",
+          "subject_label": "Right first costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA7857",
+          "object_label": "Right first rib"
+        },
+        {
+          "subject": "FMA7987",
+          "subject_label": "Left first rib",
+          "property": "articulates_with",
+          "object": "FMA8005",
+          "object_label": "Left first costal cartilage"
+        },
+        {
+          "subject": "FMA8005",
+          "subject_label": "Left first costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA7987",
+          "object_label": "Left first rib"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA7597",
+      "target": "FMA9165",
+      "evidence": [
+        {
+          "subject": "FMA7857",
+          "subject_label": "Right first rib",
+          "property": "articulates_with",
+          "object": "FMA9165",
+          "object_label": "First thoracic vertebra"
+        },
+        {
+          "subject": "FMA7987",
+          "subject_label": "Left first rib",
+          "property": "articulates_with",
+          "object": "FMA9165",
+          "object_label": "First thoracic vertebra"
+        },
+        {
+          "subject": "FMA9165",
+          "subject_label": "First thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA7857",
+          "object_label": "Right first rib"
+        },
+        {
+          "subject": "FMA9165",
+          "subject_label": "First thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA7987",
+          "object_label": "Left first rib"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA7620",
+      "target": "FMA7703",
+      "evidence": [
+        {
+          "subject": "FMA7882",
+          "subject_label": "Right second rib",
+          "property": "articulates_with",
+          "object": "FMA7886",
+          "object_label": "Right second costal cartilage"
+        },
+        {
+          "subject": "FMA7886",
+          "subject_label": "Right second costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA7882",
+          "object_label": "Right second rib"
+        },
+        {
+          "subject": "FMA8012",
+          "subject_label": "Left second rib",
+          "property": "articulates_with",
+          "object": "FMA8031",
+          "object_label": "Left second costal cartilage"
+        },
+        {
+          "subject": "FMA8031",
+          "subject_label": "Left second costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA8012",
+          "object_label": "Left second rib"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA7620",
+      "target": "FMA9187",
+      "evidence": [
+        {
+          "subject": "FMA7882",
+          "subject_label": "Right second rib",
+          "property": "articulates_with",
+          "object": "FMA9187",
+          "object_label": "Second thoracic vertebra"
+        },
+        {
+          "subject": "FMA8012",
+          "subject_label": "Left second rib",
+          "property": "articulates_with",
+          "object": "FMA9187",
+          "object_label": "Second thoracic vertebra"
+        },
+        {
+          "subject": "FMA9187",
+          "subject_label": "Second thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA7882",
+          "object_label": "Right second rib"
+        },
+        {
+          "subject": "FMA9187",
+          "subject_label": "Second thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA8012",
+          "object_label": "Left second rib"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA7638",
+      "target": "FMA7741",
+      "evidence": [
+        {
+          "subject": "FMA7909",
+          "subject_label": "Right third rib",
+          "property": "articulates_with",
+          "object": "FMA7913",
+          "object_label": "Right third costal cartilage"
+        },
+        {
+          "subject": "FMA7913",
+          "subject_label": "Right third costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA7909",
+          "object_label": "Right third rib"
+        },
+        {
+          "subject": "FMA8039",
+          "subject_label": "Left third rib",
+          "property": "articulates_with",
+          "object": "FMA8058",
+          "object_label": "Left third costal cartilage"
+        },
+        {
+          "subject": "FMA8058",
+          "subject_label": "Left third costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA8039",
+          "object_label": "Left third rib"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA7638",
+      "target": "FMA9209",
+      "evidence": [
+        {
+          "subject": "FMA7909",
+          "subject_label": "Right third rib",
+          "property": "articulates_with",
+          "object": "FMA9209",
+          "object_label": "Third thoracic vertebra"
+        },
+        {
+          "subject": "FMA8039",
+          "subject_label": "Left third rib",
+          "property": "articulates_with",
+          "object": "FMA9209",
+          "object_label": "Third thoracic vertebra"
+        },
+        {
+          "subject": "FMA9209",
+          "subject_label": "Third thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA7909",
+          "object_label": "Right third rib"
+        },
+        {
+          "subject": "FMA9209",
+          "subject_label": "Third thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA8039",
+          "object_label": "Left third rib"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA7749",
+      "target": "FMA7768",
+      "evidence": [
+        {
+          "subject": "FMA7957",
+          "subject_label": "Right fourth rib",
+          "property": "articulates_with",
+          "object": "FMA7976",
+          "object_label": "Right fourth costal cartilage"
+        },
+        {
+          "subject": "FMA7976",
+          "subject_label": "Right fourth costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA7957",
+          "object_label": "Right fourth rib"
+        },
+        {
+          "subject": "FMA8148",
+          "subject_label": "Left fourth rib",
+          "property": "articulates_with",
+          "object": "FMA8167",
+          "object_label": "Left fourth costal cartilage"
+        },
+        {
+          "subject": "FMA8167",
+          "subject_label": "Left fourth costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA8148",
+          "object_label": "Left fourth rib"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA7749",
+      "target": "FMA9248",
+      "evidence": [
+        {
+          "subject": "FMA7957",
+          "subject_label": "Right fourth rib",
+          "property": "articulates_with",
+          "object": "FMA9248",
+          "object_label": "Fourth thoracic vertebra"
+        },
+        {
+          "subject": "FMA8148",
+          "subject_label": "Left fourth rib",
+          "property": "articulates_with",
+          "object": "FMA9248",
+          "object_label": "Fourth thoracic vertebra"
+        },
+        {
+          "subject": "FMA9248",
+          "subject_label": "Fourth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA7957",
+          "object_label": "Right fourth rib"
+        },
+        {
+          "subject": "FMA9248",
+          "subject_label": "Fourth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA8148",
+          "object_label": "Left fourth rib"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA7776",
+      "target": "FMA7795",
+      "evidence": [
+        {
+          "subject": "FMA8066",
+          "subject_label": "Right fifth rib",
+          "property": "articulates_with",
+          "object": "FMA8070",
+          "object_label": "Right fifth costal cartilage"
+        },
+        {
+          "subject": "FMA8070",
+          "subject_label": "Right fifth costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA8066",
+          "object_label": "Right fifth rib"
+        },
+        {
+          "subject": "FMA8093",
+          "subject_label": "Left fifth rib",
+          "property": "articulates_with",
+          "object": "FMA8112",
+          "object_label": "Left fifth costal cartilage"
+        },
+        {
+          "subject": "FMA8112",
+          "subject_label": "Left fifth costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA8093",
+          "object_label": "Left fifth rib"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA7776",
+      "target": "FMA9922",
+      "evidence": [
+        {
+          "subject": "FMA8066",
+          "subject_label": "Right fifth rib",
+          "property": "articulates_with",
+          "object": "FMA9922",
+          "object_label": "Fifth thoracic vertebra"
+        },
+        {
+          "subject": "FMA8093",
+          "subject_label": "Left fifth rib",
+          "property": "articulates_with",
+          "object": "FMA9922",
+          "object_label": "Fifth thoracic vertebra"
+        },
+        {
+          "subject": "FMA9922",
+          "subject_label": "Fifth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA8066",
+          "object_label": "Right fifth rib"
+        },
+        {
+          "subject": "FMA9922",
+          "subject_label": "Fifth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA8093",
+          "object_label": "Left fifth rib"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA7822",
+      "target": "FMA8147",
+      "evidence": [
+        {
+          "subject": "FMA8175",
+          "subject_label": "Right sixth rib",
+          "property": "articulates_with",
+          "object": "FMA8194",
+          "object_label": "Right sixth costal cartilage"
+        },
+        {
+          "subject": "FMA8194",
+          "subject_label": "Right sixth costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA8175",
+          "object_label": "Right sixth rib"
+        },
+        {
+          "subject": "FMA8202",
+          "subject_label": "Left sixth rib",
+          "property": "articulates_with",
+          "object": "FMA8221",
+          "object_label": "Left sixth costal cartilage"
+        },
+        {
+          "subject": "FMA8221",
+          "subject_label": "Left sixth costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA8202",
+          "object_label": "Left sixth rib"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA7830",
+      "target": "FMA7849",
+      "evidence": [
+        {
+          "subject": "FMA8229",
+          "subject_label": "Right seventh rib",
+          "property": "articulates_with",
+          "object": "FMA8248",
+          "object_label": "Right seventh costal cartilage"
+        },
+        {
+          "subject": "FMA8248",
+          "subject_label": "Right seventh costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA8229",
+          "object_label": "Right seventh rib"
+        },
+        {
+          "subject": "FMA8256",
+          "subject_label": "Left seventh rib",
+          "property": "articulates_with",
+          "object": "FMA8275",
+          "object_label": "Left seventh costal cartilage"
+        },
+        {
+          "subject": "FMA8275",
+          "subject_label": "Left seventh costal cartilage",
+          "property": "articulates_with",
+          "object": "FMA8256",
+          "object_label": "Left seventh rib"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA7830",
+      "target": "FMA9968",
+      "evidence": [
+        {
+          "subject": "FMA8229",
+          "subject_label": "Right seventh rib",
+          "property": "articulates_with",
+          "object": "FMA9968",
+          "object_label": "Seventh thoracic vertebra"
+        },
+        {
+          "subject": "FMA8256",
+          "subject_label": "Left seventh rib",
+          "property": "articulates_with",
+          "object": "FMA9968",
+          "object_label": "Seventh thoracic vertebra"
+        },
+        {
+          "subject": "FMA9968",
+          "subject_label": "Seventh thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA8229",
+          "object_label": "Right seventh rib"
+        },
+        {
+          "subject": "FMA9968",
+          "subject_label": "Seventh thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA8256",
+          "object_label": "Left seventh rib"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA8120",
+      "target": "FMA9991",
+      "evidence": [
+        {
+          "subject": "FMA8283",
+          "subject_label": "Right eighth rib",
+          "property": "articulates_with",
+          "object": "FMA9991",
+          "object_label": "Eighth thoracic vertebra"
+        },
+        {
+          "subject": "FMA8310",
+          "subject_label": "Left eighth rib",
+          "property": "articulates_with",
+          "object": "FMA9991",
+          "object_label": "Eighth thoracic vertebra"
+        },
+        {
+          "subject": "FMA9991",
+          "subject_label": "Eighth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA8283",
+          "object_label": "Right eighth rib"
+        },
+        {
+          "subject": "FMA9991",
+          "subject_label": "Eighth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA8310",
+          "object_label": "Left eighth rib"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA8147",
+      "target": "FMA9945",
+      "evidence": [
+        {
+          "subject": "FMA8175",
+          "subject_label": "Right sixth rib",
+          "property": "articulates_with",
+          "object": "FMA9945",
+          "object_label": "Sixth thoracic vertebra"
+        },
+        {
+          "subject": "FMA8202",
+          "subject_label": "Left sixth rib",
+          "property": "articulates_with",
+          "object": "FMA9945",
+          "object_label": "Sixth thoracic vertebra"
+        },
+        {
+          "subject": "FMA9945",
+          "subject_label": "Sixth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA8175",
+          "object_label": "Right sixth rib"
+        },
+        {
+          "subject": "FMA9945",
+          "subject_label": "Sixth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA8202",
+          "object_label": "Left sixth rib"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA9165",
+      "target": "FMA9187",
+      "evidence": [
+        {
+          "subject": "FMA9165",
+          "subject_label": "First thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA9187",
+          "object_label": "Second thoracic vertebra"
+        },
+        {
+          "subject": "FMA9187",
+          "subject_label": "Second thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA9165",
+          "object_label": "First thoracic vertebra"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA9187",
+      "target": "FMA9209",
+      "evidence": [
+        {
+          "subject": "FMA9187",
+          "subject_label": "Second thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA9209",
+          "object_label": "Third thoracic vertebra"
+        },
+        {
+          "subject": "FMA9209",
+          "subject_label": "Third thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA9187",
+          "object_label": "Second thoracic vertebra"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA9209",
+      "target": "FMA9248",
+      "evidence": [
+        {
+          "subject": "FMA9209",
+          "subject_label": "Third thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA9248",
+          "object_label": "Fourth thoracic vertebra"
+        },
+        {
+          "subject": "FMA9248",
+          "subject_label": "Fourth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA9209",
+          "object_label": "Third thoracic vertebra"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA9248",
+      "target": "FMA9922",
+      "evidence": [
+        {
+          "subject": "FMA9248",
+          "subject_label": "Fourth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA9922",
+          "object_label": "Fifth thoracic vertebra"
+        },
+        {
+          "subject": "FMA9922",
+          "subject_label": "Fifth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA9248",
+          "object_label": "Fourth thoracic vertebra"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA9710",
+      "target": "FMA9711",
+      "evidence": [
+        {
+          "subject": "FMA53649",
+          "subject_label": "Right maxilla",
+          "property": "articulates_with",
+          "object": "FMA9710",
+          "object_label": "Vomer"
+        },
+        {
+          "subject": "FMA53650",
+          "subject_label": "Left maxilla",
+          "property": "articulates_with",
+          "object": "FMA9710",
+          "object_label": "Vomer"
+        },
+        {
+          "subject": "FMA9710",
+          "subject_label": "Vomer",
+          "property": "articulates_with",
+          "object": "FMA53649",
+          "object_label": "Right maxilla"
+        },
+        {
+          "subject": "FMA9710",
+          "subject_label": "Vomer",
+          "property": "articulates_with",
+          "object": "FMA53650",
+          "object_label": "Left maxilla"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA9922",
+      "target": "FMA9945",
+      "evidence": [
+        {
+          "subject": "FMA9922",
+          "subject_label": "Fifth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA9945",
+          "object_label": "Sixth thoracic vertebra"
+        },
+        {
+          "subject": "FMA9945",
+          "subject_label": "Sixth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA9922",
+          "object_label": "Fifth thoracic vertebra"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA9945",
+      "target": "FMA9968",
+      "evidence": [
+        {
+          "subject": "FMA9945",
+          "subject_label": "Sixth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA9968",
+          "object_label": "Seventh thoracic vertebra"
+        },
+        {
+          "subject": "FMA9968",
+          "subject_label": "Seventh thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA9945",
+          "object_label": "Sixth thoracic vertebra"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "source": "FMA9968",
+      "target": "FMA9991",
+      "evidence": [
+        {
+          "subject": "FMA9968",
+          "subject_label": "Seventh thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA9991",
+          "object_label": "Eighth thoracic vertebra"
+        },
+        {
+          "subject": "FMA9991",
+          "subject_label": "Eighth thoracic vertebra",
+          "property": "articulates_with",
+          "object": "FMA9968",
+          "object_label": "Seventh thoracic vertebra"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "type": "ARTICULATES_WITH",
+      "structure": "FMA52745",
+      "reason": "Reflexiva al quitar el lado: une la estructura izquierda y la derecha.",
+      "evidence": [
+        {
+          "subject": "FMA53647",
+          "subject_label": "Right nasal bone",
+          "property": "articulates_with",
+          "object": "FMA53648",
+          "object_label": "Left nasal bone"
+        },
+        {
+          "subject": "FMA53648",
+          "subject_label": "Left nasal bone",
+          "property": "articulates_with",
+          "object": "FMA53647",
+          "object_label": "Right nasal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "structure": "FMA52746",
+      "reason": "Reflexiva al quitar el lado: une la estructura izquierda y la derecha.",
+      "evidence": [
+        {
+          "subject": "FMA53655",
+          "subject_label": "Right palatine bone",
+          "property": "articulates_with",
+          "object": "FMA53656",
+          "object_label": "Left palatine bone"
+        },
+        {
+          "subject": "FMA53656",
+          "subject_label": "Left palatine bone",
+          "property": "articulates_with",
+          "object": "FMA53655",
+          "object_label": "Right palatine bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "structure": "FMA9613",
+      "reason": "Reflexiva al quitar el lado: une la estructura izquierda y la derecha.",
+      "evidence": [
+        {
+          "subject": "FMA52788",
+          "subject_label": "Right parietal bone",
+          "property": "articulates_with",
+          "object": "FMA52789",
+          "object_label": "Left parietal bone"
+        },
+        {
+          "subject": "FMA52789",
+          "subject_label": "Left parietal bone",
+          "property": "articulates_with",
+          "object": "FMA52788",
+          "object_label": "Right parietal bone"
+        }
+      ]
+    },
+    {
+      "type": "ARTICULATES_WITH",
+      "structure": "FMA9711",
+      "reason": "Reflexiva al quitar el lado: une la estructura izquierda y la derecha.",
+      "evidence": [
+        {
+          "subject": "FMA53649",
+          "subject_label": "Right maxilla",
+          "property": "articulates_with",
+          "object": "FMA53650",
+          "object_label": "Left maxilla"
+        },
+        {
+          "subject": "FMA53650",
+          "subject_label": "Left maxilla",
+          "property": "articulates_with",
+          "object": "FMA53649",
+          "object_label": "Right maxilla"
+        }
+      ]
+    }
+  ]
+}

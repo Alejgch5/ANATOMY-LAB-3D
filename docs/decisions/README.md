@@ -43,6 +43,7 @@ anterior.
 | [0034](0034-correo-con-resend-y-verificacion-obligatoria.md)              | Correo con Resend y verificación del correo al abrir el registro                  | Aceptada                                         |
 | [0035](0035-e2e-en-tres-navegadores-en-la-ci.md)                          | E2E en Chromium, Firefox y WebKit en la CI                                        | Aceptada                                         |
 | [0036](0036-fma-como-fuente-de-las-relaciones.md)                         | FMA 5.1.0 como fuente verificable de las relaciones anatómicas                    | Aceptada                                         |
+| [0037](0037-cuerpo-completo-de-bodyparts3d.md)                            | Cuerpo humano completo de BodyParts3D: inventario, curación, modelo y relaciones  | Aceptada                                         |
 
 ## Plantilla
 

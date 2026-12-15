@@ -62,9 +62,11 @@ suposiciones.
 
 `import_bodyparts3d_skeleton` (fuentes comunes), `tests/assets/test_assets.py`, la ficha por tipo
 (`sections.ts` y sus traducciones), las E2E existentes (buscan lo ficticio por su nombre, ahora que
-hay más de mil estructuras reales), la CI (importa el cuerpo completo y las relaciones), y la
-documentación: README, LOCAL_DEVELOPMENT, TESTING, EDITORIAL_GUIDE, ANATOMY_DATA_MODEL, LICENSING,
-PROVENANCE_REGISTER, ACADEMIC_REVIEW (RA-21 a RA-23), ROADMAP y CHANGELOG.
+hay más de mil estructuras reales), la CI (importa el cuerpo completo y las relaciones), la
+auditoría de accesibilidad en Firefox (`accessibility.spec.ts`, sin la API de reflexión de
+elementos ARIA) y la documentación: README, LOCAL_DEVELOPMENT, TESTING, EDITORIAL_GUIDE,
+ANATOMY_DATA_MODEL, LICENSING, PROVENANCE_REGISTER, ACADEMIC_REVIEW (RA-21 a RA-23), ADR 0035,
+ROADMAP y CHANGELOG.
 
 ## 5. Dependencias
 
@@ -102,10 +104,12 @@ modelo 3D, lo que inerva; la de un hueso, sus articulaciones y los músculos que
 - `pnpm verify`: formato, lint, tipos, pruebas (web 230, núcleo 104, activos 20 + 1 omitida,
   cliente 3) y build.
 - E2E local en Chromium con toda la anatomía importada: 42 pruebas superadas, incluida la del
-  cuerpo completo (la 43.ª, el diagnóstico temporal de Firefox, se omite en Chromium).
-- CI de la PR #2 (commit `9ab74fe`, ejecución 49520180533): Backend, Frontend y las E2E de
-  Chromium y WebKit superadas con toda la anatomía importada; en Firefox, 41 superadas y 2
-  fallidas (la auditoría de `/learning` en los dos temas, ver «Hallazgos»).
+  cuerpo completo.
+- CI de la PR #2: con toda la anatomía importada (147 + 897 estructuras, 242 + 2229 nodos
+  verificados, 77 nervios y 909 relaciones de FMA, ninguna omitida ni rechazada), Backend,
+  Frontend y las E2E de Chromium y WebKit pasan desde `9ab74fe`; Firefox, desde `d3d32bf` (43 de
+  43, con el diagnóstico temporal, ya retirado), tras corregir el cierre de su proceso de
+  contenido (ver «Hallazgos»).
 
 ## 10. Resultado esperado
 
@@ -131,9 +135,9 @@ académica pendiente y visible.
 
 ## 13. Documentación actualizada
 
-ADR 0036 y 0037, registro de procedencia (PRV-0002 y PRV-0005), README de los datos, LICENSING,
-modelo de datos, guía editorial, desarrollo local, pruebas, revisión académica, hoja de ruta,
-registro de cambios y mediciones.
+ADR 0036 y 0037, actualización del ADR 0035 (Firefox), registro de procedencia (PRV-0002 y
+PRV-0005), README de los datos, LICENSING, modelo de datos, guía editorial, desarrollo local,
+pruebas, revisión académica, hoja de ruta, registro de cambios y mediciones.
 
 ## Hallazgos
 
@@ -146,14 +150,16 @@ registro de cambios y mediciones.
 - **BodyParts3D 4.0 es incompleta:** faltan músculos (dorsal ancho, abdominales anteriores,
   masticadores...), casi todos los nervios periféricos y la anatomía femenina; varios músculos
   vienen por cabezas o porciones.
-- **Firefox en la CI:** el cierre del proceso de contenido al auditar `/learning` y la ficha con
-  axe sigue sin resolverse. El diagnóstico descartó las instantáneas y las capturas de la traza, el
-  momento de la auditoría, las opciones de emulación, el modo con o sin ventana, WebRender por
-  software, la aceleración de capas y el motor de accesibilidad. El diagnóstico por etapas mostró
-  que la inyección de axe y una regla suelta (con y sin precarga de las hojas de estilo)
-  funcionan y que la auditoría completa cierra el proceso de contenido (SIGSEGV): lo provoca una
-  regla concreta. En esa ejecución la auditoría de la ficha sí pasó; solo falló `/learning`. El
-  diagnóstico siguiente ejecuta cada regla por separado y localiza el elemento.
+- **Firefox en la CI (resuelto):** Firefox 159 cerraba su proceso de contenido (SIGSEGV) al
+  auditar `/learning` (y, a veces, la ficha). Tras descartar la traza, el momento de la
+  auditoría, la emulación, el modo con o sin ventana y las opciones de pintado, un diagnóstico
+  en la CI ejecutó cada regla de axe por separado, bajó por el DOM y aisló la causa: leer
+  `element.ariaLabelledByElements` de la `<section aria-labelledby>` de `/learning` basta para
+  cerrarlo (la misma lectura en el atlas, la biblioteca o secciones nuevas funciona), y axe-core
+  4.14 resuelve las referencias ARIA con esa API de reflexión de elementos. Solo en Firefox, la
+  auditoría quita esa API de la página, que la aplicación no usa: axe resuelve las mismas
+  referencias desde los atributos y `/learning` pasa con 0 infracciones. No se desactiva
+  ninguna prueba ni ninguna regla (ADR 0035, TESTING limitación 4).
 
 ## Cambios de plan y decisiones
 
@@ -161,6 +167,9 @@ registro de cambios y mediciones.
   ya tiene el visor (ADR 0037, alternativa 1 queda como mejora de rendimiento).
 - Los **nervios sin malla** entran como estructuras sin modelo 3D para que la inervación sea
   consultable.
+- **Firefox:** se corrige el cierre en la configuración de la auditoría (sin la API de reflexión
+  de elementos ARIA, solo en Firefox) en lugar de cambiar el marcado accesible de la aplicación,
+  que es correcto y funciona en los otros dos navegadores.
 
 ## Propuestas pendientes de confirmación por el revisor académico
 
@@ -177,12 +186,12 @@ de FMA del cuerpo completo y reglas de correspondencia).
 
 ## Limitaciones de la verificación
 
-- Firefox no se puede ejecutar en el entorno de desarrollo (descarga bloqueada): su diagnóstico
-  depende de la CI.
+- Firefox y WebKit no se pueden ejecutar en el entorno de desarrollo (descarga bloqueada): se
+  prueban en la CI. No se sabe qué estado concreto de la sección de `/learning` desencadena el
+  fallo de Firefox; se volverá a comprobar al actualizar Playwright o axe.
 - Los FPS se midieron con WebGL por software; las mediciones en equipos de referencia siguen
   pendientes.
 
 ## Siguiente paso
 
-Resolver el cierre de Firefox con el resultado del diagnóstico por etapas, actualizar la PR #2 y
-seguir con las funcionalidades de la Fase 6 (evaluaciones), como pidió el responsable.
+Seguir con las funcionalidades de la Fase 6 (evaluaciones), como pidió el responsable.

@@ -18,12 +18,12 @@
 
 | Suite             | Herramientas                                                         | Pruebas                                                                     | Cobertura                         | Umbral en la CI                                      |
 | ----------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------- | ---------------------------------------------------- |
-| Backend           | pytest, pytest-django, pytest-cov                                    | 272                                                                         | 97,93 %                           | 90 %                                                 |
-| Web               | Vitest, React Testing Library, jsdom                                 | 229                                                                         | 97,19 % sentencias, 88,05 % ramas | 90 % sentencias, 85 % ramas, 90 % funciones y líneas |
+| Backend           | pytest, pytest-django, pytest-cov                                    | 299                                                                         | 97,60 %                           | 90 %                                                 |
+| Web               | Vitest, React Testing Library, jsdom                                 | 230                                                                         | 97,19 % sentencias, 88,06 % ramas | 90 % sentencias, 85 % ramas, 90 % funciones y líneas |
 | Núcleo del visor  | Vitest (Node, sin WebGL)                                             | 104                                                                         | 99,72 % sentencias, 93,89 % ramas | 90 % sentencias, 85 % ramas, 90 % funciones y líneas |
-| Herramientas 3D   | Vitest (Node)                                                        | 18 (1 solo con las fuentes de BodyParts3D y la versión de Node de `.nvmrc`) | —                                 | —                                                    |
+| Herramientas 3D   | Vitest (Node)                                                        | 21 (1 solo con las fuentes de BodyParts3D y la versión de Node de `.nvmrc`) | —                                 | —                                                    |
 | Cliente de la API | Vitest                                                               | 3                                                                           | —                                 | —                                                    |
-| Extremo a extremo | Playwright (Chromium; en la CI, también Firefox y WebKit) y axe-core | 41 (29 de accesibilidad) por navegador                                      | —                                 | —                                                    |
+| Extremo a extremo | Playwright (Chromium; en la CI, también Firefox y WebKit) y axe-core | 42 (29 de accesibilidad) por navegador                                      | —                                 | —                                                    |
 
 ### Backend (`apps/backend/tests`)
 
@@ -190,7 +190,13 @@ altura y lado). La regeneración idéntica solo se ejecuta con las fuentes de Bo
     selecciona y lo resalta; el clic en el coxal izquierdo indica el lado pulsado; la búsqueda
     selecciona el fémur, que se aísla, se oculta y se vuelve a mostrar; la cámara gira y se
     acerca con el teclado; no hay errores de renderizado; y la ficha completa muestra la
-    revisión académica pendiente y el identificador FMA.
+    revisión académica pendiente y el identificador FMA; las articulaciones de FMA del fémur
+    (coxal, patela y tibia) y de la tibia (fémur, fíbula y talus) aparecen en sus fichas.
+14. **Cuerpo completo** (`specs/body.spec.ts`): el modelo «Cuerpo humano (BodyParts3D 4.0)»
+    se carga con calidad baja con sus 1044 estructuras; al quitar la capa «Piel» cambia la
+    imagen; la búsqueda abre la ficha completa del oponente del pulgar, cuya inervación (de
+    FMA) enlaza con el nervio mediano, un nervio sin modelo 3D cuya ficha lo dice y muestra
+    lo que inerva.
 
 `tests/e2e/support/viewer.ts` reúne las utilidades del visor que comparten las
 especificaciones: el punto de pantalla de una coordenada del modelo en la vista anterior,
@@ -200,9 +206,10 @@ unidades por canal, el ruido de composición observado en GitHub. Si la imagen n
 o no cambia, el error describe qué píxeles cambian, si el lienzo cambió de tamaño, si WebGL
 siguió pintando y qué texto había encima.
 
-Las pruebas del visor necesitan los datos ficticios (`seed_fictitious_content`) y la del
+Las pruebas del visor necesitan los datos ficticios (`seed_fictitious_content`); la del
 esqueleto real (`specs/skeleton.spec.ts`), el esqueleto de BodyParts3D 4.0
-(`import_bodyparts3d_skeleton`), con sus articulaciones de FMA (`import_fma_relations`): la CI
+(`import_bodyparts3d_skeleton`); la del cuerpo completo (`specs/body.spec.ts`), el cuerpo
+(`import_bodyparts3d_body`); y las dos, las relaciones de FMA (`import_fma_relations`): la CI
 crea todo antes de las E2E. La prueba del esqueleto
 hace clic en puntos de la superficie calculados con la geometría del nivel HIGH
 (`support/skeleton.ts`); si se regenera el modelo, hay que recalcularlos. Playwright arranca Chromium con WebGL por software (SwiftShader:
@@ -332,6 +339,18 @@ solo para la CI, sin fusión automática.
 4. **Navegadores:** en local solo Chromium (el entorno en la nube no puede descargar Firefox
    ni WebKit). En la CI, los tres; Firefox se abre con ventana sobre Xvfb porque, sin
    interfaz, no encuentra un controlador GL en el ejecutor (ADR 0035).
+   **Firefox y axe:** Firefox 159 (el de Playwright 1.65) cierra su proceso de contenido
+   (SIGSEGV) al leer `element.ariaLabelledByElements` de la `<section aria-labelledby>` de
+   `/learning`, y axe-core 4.14 resuelve las referencias ARIA con esa API de reflexión de
+   elementos. Un diagnóstico en la CI lo localizó: ejecutó cada regla por separado y bajó por
+   el DOM (lo provocan las cinco reglas que calculan el nombre accesible de esa sección) y
+   después leyó la propiedad sola, que también lo cierra; la misma lectura en el atlas, en la
+   biblioteca o en secciones nuevas funciona. Solo en Firefox, `accessibility.spec.ts` quita
+   esa API de la página antes de cargarla: la aplicación no la usa y axe resuelve las mismas
+   referencias desde los atributos, como en los navegadores que no la tienen, así que la
+   auditoría comprueba lo mismo (sin la API, `/learning` pasa con 0 infracciones). No se
+   desactiva ninguna prueba ni ninguna regla; se puede retirar cuando una versión de Firefox o
+   de axe lo corrija.
 5. **Modelo ficticio:** con una versión de Node distinta de la de `.nvmrc`, la prueba de
    regeneración idéntica se omite (las demás pruebas del modelo se ejecutan igual).
 6. **Imágenes de desarrollo:** el trabajo E2E construye las imágenes de Docker de desarrollo.

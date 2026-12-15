@@ -8,7 +8,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 
 Fase 6, anatomía real (decisiones del responsable del 13-12-2026 y del 15-12-2026: FMA como
 fuente de las relaciones y toda la anatomía en esta fase). Contrato de la API 1.5.0,
-compatible. La fase sigue abierta: faltan los demás sistemas.
+compatible. La anatomía disponible en las fuentes verificadas está completa; la fase sigue
+abierta para las funcionalidades (evaluaciones).
 
 ### Añadido
 
@@ -24,8 +25,8 @@ compatible. La fase sigue abierta: faltan los demás sistemas.
 - **Relaciones de FMA 5.1.0** (CC BY 4.0, PRV-0005; ADR 0036): extractor reproducible desde el
   OWL oficial (`extract_fma_relations`, solo tras comprobar su SHA-256) e importación por el
   flujo de cuatro ojos (`import_fma_relations`), con las aserciones de FMA en cada cita. Primeras
-  relaciones: 172 articulaciones del esqueleto, visibles en la ficha («Articulaciones») y en el
-  visor.
+  relaciones: las articulaciones del esqueleto (173 con el cuerpo completo), visibles en la ficha
+  («Articulaciones») y en el visor.
 - **Cuerpo humano completo de BodyParts3D 4.0** (ADR 0037): 2229 mallas en un activo con
   capas (piel, músculos, tendones, fascias, ligamentos, huesos, arterias, venas, nervios, órganos
   y linfáticos) y 897 estructuras nuevas (músculos, vasos, sistema nervioso central, vísceras,
@@ -40,8 +41,10 @@ compatible. La fase sigue abierta: faltan los demás sistemas.
   (clave por entorno) y verificación del correo obligatoria al abrir el registro
   (`ACCOUNTS_REQUIRE_VERIFIED_EMAIL`): las cuentas sin verificar no guardan progreso ni
   reportan.
-- **E2E** del esqueleto real y en **Chromium, Firefox y WebKit** en la CI (ADR 0035).
-- **Mediciones** del esqueleto (docs/performance/SKELETON_MEASUREMENTS.md).
+- **E2E** del esqueleto real y del cuerpo completo, y en **Chromium, Firefox y WebKit** en la CI
+  (ADR 0035).
+- **Mediciones** del esqueleto y del cuerpo completo (docs/performance/SKELETON_MEASUREMENTS.md y
+  BODY_MEASUREMENTS.md).
 
 ### Cambiado
 
@@ -54,6 +57,9 @@ compatible. La fase sigue abierta: faltan los demás sistemas.
 ### Corregido
 
 - Traducciones al español que faltaban en los filtros del glosario y de la bibliografía.
+- La auditoría de accesibilidad cerraba Firefox 159 en la CI (SIGSEGV del proceso de contenido)
+  al resolver axe las referencias ARIA con la API de reflexión de elementos; en Firefox se
+  audita sin esa API, que la aplicación no usa (docs/TESTING.md, limitación 4).
 
 ### Seguridad
 

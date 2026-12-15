@@ -22,3 +22,15 @@ bloqueadas, documentando las limitaciones reales.
 - Las diferencias entre navegadores solo se ven en la CI: se corrigen allí, sin desactivar
   pruebas.
 - WebGL por software en la CI no mide el rendimiento real (ADR 0027).
+
+## Actualización del 15-12-2026
+
+- Firefox se abre con ventana sobre Xvfb (`E2E_HEADED=1`) y WebGL por software (Mesa) porque,
+  sin interfaz, no encuentra un controlador GL en el ejecutor.
+- La auditoría de accesibilidad cerraba el proceso de contenido de Firefox 159 (SIGSEGV). Un
+  diagnóstico en la CI ejecutó cada regla de axe por separado, bajó por el DOM y aisló la causa:
+  leer `element.ariaLabelledByElements` de la `<section aria-labelledby>` de `/learning` basta
+  para cerrarlo, y axe-core 4.14 resuelve las referencias ARIA con esa API de reflexión de
+  elementos. Solo en Firefox, la auditoría quita esa API de la página, que la aplicación no usa:
+  axe resuelve las mismas referencias desde los atributos y comprueba lo mismo. No se desactiva
+  ninguna prueba ni ninguna regla ([TESTING](../TESTING.md#limitaciones-conocidas), limitación 4).

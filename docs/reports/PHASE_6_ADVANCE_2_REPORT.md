@@ -194,9 +194,8 @@ de FMA del cuerpo completo y reglas de correspondencia).
   referencia (Z-LICENSE, consultada el 15-12-2026) dice que lo publicado antes de 2027 es
   CC BY-SA 4.0 y lo publicado desde 2027, CC BY-NC-SA 4.0, y que integrar el modelo en una
   aplicación obliga a compartir el modelo modificado y el código de la aplicación. Eso va más
-  allá de lo autorizado el 13-12-2026, así que la incorporación se detiene hasta que el
-  responsable decida: aceptar publicar el código con CC BY-SA 4.0, pedir otras condiciones a
-  Z-Anatomy o descartarlo (registro de procedencia, PRV-0001). Para la anatomía femenina, otra
+  allá de lo autorizado el 13-12-2026. El responsable decidió el mismo día incorporarlo para uso
+  académico («agrégala igual… es meramente académico»), con las condiciones del ADR 0038. Para la anatomía femenina, otra
   candidata sin verificar de primera mano: los órganos de referencia 3D del Human Reference
   Atlas (HuBMAP), en GLB, de los cuerpos femenino y masculino del Visible Human y, según su
   página, con licencia CC BY 4.0; sería una fuente nueva, con su autorización y su ficha de

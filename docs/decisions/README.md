@@ -44,6 +44,7 @@ anterior.
 | [0035](0035-e2e-en-tres-navegadores-en-la-ci.md)                          | E2E en Chromium, Firefox y WebKit en la CI                                        | Aceptada                                         |
 | [0036](0036-fma-como-fuente-de-las-relaciones.md)                         | FMA 5.1.0 como fuente verificable de las relaciones anatómicas                    | Aceptada                                         |
 | [0037](0037-cuerpo-completo-de-bodyparts3d.md)                            | Cuerpo humano completo de BodyParts3D: inventario, curación, modelo y relaciones  | Aceptada                                         |
+| [0038](0038-z-anatomy-para-la-anatomia-que-falta.md)                      | Z-Anatomy (CC BY-SA 4.0) para la anatomía que BodyParts3D no tiene, uso académico | Aceptada                                         |
 
 ## Plantilla
 

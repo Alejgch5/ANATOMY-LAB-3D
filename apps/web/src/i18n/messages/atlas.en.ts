@@ -119,6 +119,7 @@ export const atlasEn: Messages['atlas'] = {
     sections: {
       origin: 'Origin',
       insertion: 'Insertion',
+      muscleAttachments: 'Attachments (origin or insertion not specified)',
       action: 'Action',
       innervation: 'Innervation',
       supply: 'Blood supply',
@@ -130,6 +131,7 @@ export const atlasEn: Messages['atlas'] = {
       plexuses: 'Plexuses',
       motorTerritory: 'Motor territory',
       sensoryTerritory: 'Sensory territory',
+      innervatedTerritory: 'Innervated territory (fibres not specified)',
       lesions: 'Related injuries',
       faces: 'Surfaces',
       borders: 'Borders',

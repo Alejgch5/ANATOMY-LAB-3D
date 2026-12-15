@@ -119,6 +119,7 @@ export const atlasEs = {
     sections: {
       origin: 'Origen',
       insertion: 'Inserción',
+      muscleAttachments: 'Uniones (origen o inserción sin precisar)',
       action: 'Acción',
       innervation: 'Inervación',
       supply: 'Irrigación',
@@ -130,6 +131,7 @@ export const atlasEs = {
       plexuses: 'Plexos',
       motorTerritory: 'Territorio motor',
       sensoryTerritory: 'Territorio sensitivo',
+      innervatedTerritory: 'Territorio de inervación (fibras sin precisar)',
       lesions: 'Lesiones relacionadas',
       faces: 'Caras',
       borders: 'Bordes',

@@ -13,6 +13,8 @@ import { expect, test } from '../support/fixtures';
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
 async function audit(page: Page, label: string) {
+  // Se audita la página ya asentada: sin peticiones en curso (consultas de datos, progreso).
+  await page.waitForLoadState('networkidle');
   const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
   const violations = results.violations.map((violation) => ({
     regla: violation.id,

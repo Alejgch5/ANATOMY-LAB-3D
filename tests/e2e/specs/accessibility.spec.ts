@@ -12,6 +12,33 @@ import { expect, test } from '../support/fixtures';
 
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
+/**
+ * Firefox 159 (el de Playwright 1.65) cierra el proceso de contenido (SIGSEGV) cuando axe-core
+ * 4.14 resuelve las referencias ARIA de algunas páginas (la <section aria-labelledby> de
+ * /learning) con la API de reflexión de elementos: element.ariaLabelledByElements y similares
+ * (ver docs/TESTING.md). La aplicación no usa esa API; sin ella, axe resuelve las mismas
+ * referencias desde los atributos (aria-labelledby, aria-controls...), como en los navegadores que
+ * no la tienen, y la auditoría comprueba lo mismo. Solo en Firefox.
+ */
+const ARIA_ELEMENT_REFLECTION = [
+  'ariaActionsElements',
+  'ariaActiveDescendantElement',
+  'ariaControlsElements',
+  'ariaDescribedByElements',
+  'ariaDetailsElements',
+  'ariaErrorMessageElements',
+  'ariaFlowToElements',
+  'ariaLabelledByElements',
+  'ariaOwnsElements',
+];
+
+test.beforeEach(async ({ page, browserName }) => {
+  if (browserName !== 'firefox') return;
+  await page.addInitScript((properties) => {
+    for (const property of properties) Reflect.deleteProperty(Element.prototype, property);
+  }, ARIA_ELEMENT_REFLECTION);
+});
+
 async function audit(page: Page, label: string) {
   // Se audita la página ya asentada: sin peticiones en curso (consultas de datos, progreso).
   await page.waitForLoadState('networkidle');

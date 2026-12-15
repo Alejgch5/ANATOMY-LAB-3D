@@ -26,3 +26,12 @@ export const BODY_NODES_FILE = `${REPO_ROOT}apps/backend/apps/anatomy/data/bodyp
 
 /** Inventario del cuerpo completo para import_bodyparts3d_body (archivos, sumas y nodos). */
 export const BODY_DATA_FILE = `${REPO_ROOT}apps/backend/apps/anatomy/data/bodyparts3d/body_model.json`;
+
+/** Cuerpo humano de Z-Anatomy (CC BY-SA 4.0, ADR 0038): clave de almacenamiento. */
+export const Z_ANATOMY_STORAGE_PREFIX = 'z-anatomy/cuerpo/v1';
+
+/** Inventario de nodos que genera curate_z_anatomy (entrada de generate:zanatomy). */
+export const Z_ANATOMY_NODES_FILE = `${REPO_ROOT}apps/backend/apps/anatomy/data/z_anatomy/z_anatomy_nodes.json`;
+
+/** Inventario del modelo de Z-Anatomy para import_z_anatomy (archivos, sumas y nodos). */
+export const Z_ANATOMY_DATA_FILE = `${REPO_ROOT}apps/backend/apps/anatomy/data/z_anatomy/z_anatomy_model.json`;

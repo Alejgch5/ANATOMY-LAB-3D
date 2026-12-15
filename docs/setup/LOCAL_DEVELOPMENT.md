@@ -204,9 +204,16 @@ académica **pendiente** y visible en la ficha. Los archivos GLB se sirven desde
 `apps/web/dev-assets/bodyparts3d/esqueleto/v1/`. Detalle en
 [apps/backend/apps/anatomy/data/bodyparts3d/README.md](../../apps/backend/apps/anatomy/data/bodyparts3d/README.md).
 
-Las articulaciones del esqueleto son relaciones de FMA 5.1.0 (ADR 0036). Se publican igual,
-después del esqueleto (la ficha de procedencia de FMA, PRV-0005, la aprueba un administrador del
-sistema):
+El cuerpo completo (todos los sistemas, ADR 0037) se importa después del esqueleto (reutiliza
+sus estructuras) y tarda alrededor de un minuto:
+
+```powershell
+docker compose exec backend python manage.py import_bodyparts3d_body --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
+```
+
+Las relaciones (articulaciones, origen, inserción, inervación, irrigación, ramas...) son de FMA
+5.1.0 (ADR 0036). Se publican al final, con los nervios sin modelo 3D que necesita la
+inervación (la ficha de procedencia de FMA, PRV-0005, la aprueba un administrador del sistema):
 
 ```powershell
 docker compose exec backend python manage.py import_fma_relations --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com

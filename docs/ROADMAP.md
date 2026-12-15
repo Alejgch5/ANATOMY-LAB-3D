@@ -158,12 +158,15 @@ fase el 13-12-2026 con una prioridad previa: **anatomía humana 3D real**, por e
 1. **Sistema esquelético — hecho** (ADR 0033 y 0036): esqueleto de BodyParts3D 4.0 con 147
    estructuras publicadas, huesos seleccionables, fichas, regiones, procedencia y licencia, E2E
    y mediciones, y sus **172 articulaciones** de FMA 5.1.0.
-2. **Músculos** (origen, inserción, acción, inervación y relaciones): en curso, con las
-   relaciones de FMA (decisión del responsable del 15-12-2026). FMA no describe acciones.
-3. **Neuroanatomía** (aprobada desde la Fase 3): pendiente, después de los músculos.
-4. **Resto de sistemas de BodyParts3D 4.0** (vasos, vísceras, órganos de los sentidos): el
-   responsable pidió el 15-12-2026 terminar toda la anatomía en esta fase, antes de las
-   funcionalidades.
+2. **Músculos — hecho con lo que hay en las fuentes** (ADR 0037): las 208 piezas musculares de
+   BodyParts3D 4.0 con origen, inserción, uniones, inervación e irrigación de FMA cuando FMA las
+   declara. FMA no describe acciones: quedan pendientes de una fuente verificable.
+3. **Neuroanatomía — hecho con lo que hay en las fuentes:** 63 estructuras del sistema nervioso
+   central y los nervios de la órbita de BodyParts3D, y 77 nervios periféricos de FMA sin modelo
+   3D (BodyParts3D no los modela).
+4. **Resto de sistemas — hecho:** vasos (283 arterias y 149 venas), corazón, aparatos respiratorio,
+   digestivo, urinario y genital masculino, glándulas, órganos de los sentidos y piel. Límites:
+   los de BodyParts3D 4.0 (modelo masculino, músculos y nervios incompletos).
 
 Hecho además en esta fase: revisión académica progresiva (ADR 0032), correo con Resend y
 verificación obligatoria al abrir el registro (ADR 0034) y E2E en tres navegadores (ADR 0035).

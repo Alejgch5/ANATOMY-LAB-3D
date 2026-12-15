@@ -137,7 +137,14 @@ nivel). Las simétricas se guardan una sola vez.
 **Fuente de las relaciones reales:** FMA 5.1.0 (ADR 0036). Cada relación importada cita la
 base de datos FMA con las aserciones que la respaldan; las clases con lado de FMA se asignan a
 la estructura genérica y las que quedarían reflexivas (izquierda con derecha) no se guardan.
-Por ahora: `articulates_with` → `ARTICULATES_WITH` (172 en el esqueleto).
+Hoy, 909 relaciones en todo el cuerpo: `articulates_with` → `ARTICULATES_WITH`,
+`has_origin` → `ORIGINATES_FROM`, `has_insertion` → `INSERTS_INTO`, `attaches_to` →
+`ATTACHED_TO`, `nerve_supply` → `INNERVATES` (sin calificador: FMA no distingue fibras),
+`arterial_supply` → `SUPPLIES`, `venous_drainage` y `tributary_of` → `DRAINS_TO` (venoso),
+`branch_of` → `BRANCH_OF` y `continuous_distally_with` → `CONTINUES_AS`. La ficha agrupa las
+uniones sin origen ni inserción precisados y la inervación sin calificar en secciones propias.
+Los nervios con nombre que la inervación necesita y que BodyParts3D no modela son estructuras
+sin modelo 3D (sin mapeo en ningún activo).
 
 **Pendiente del revisor:**
 

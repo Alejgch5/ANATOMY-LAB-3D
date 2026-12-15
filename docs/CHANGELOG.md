@@ -26,6 +26,15 @@ compatible. La fase sigue abierta: faltan los demás sistemas.
   flujo de cuatro ojos (`import_fma_relations`), con las aserciones de FMA en cada cita. Primeras
   relaciones: 172 articulaciones del esqueleto, visibles en la ficha («Articulaciones») y en el
   visor.
+- **Cuerpo humano completo de BodyParts3D 4.0** (ADR 0037): 2229 mallas en un activo con
+  capas (piel, músculos, tendones, fascias, ligamentos, huesos, arterias, venas, nervios, órganos
+  y linfáticos) y 897 estructuras nuevas (músculos, vasos, sistema nervioso central, vísceras,
+  órganos de los sentidos y piel), curadas de forma reproducible (`curate_bodyparts3d_body`) y
+  publicadas por el flujo de cuatro ojos (`import_bodyparts3d_body`), con su revisión académica
+  pendiente.
+- **Relaciones de FMA en todo el cuerpo:** 909 relaciones (articulaciones, origen, inserción,
+  uniones, inervación, irrigación, ramas, drenaje venoso y continuidad) y 77 nervios con nombre
+  sin modelo 3D; la ficha muestra las uniones y la inervación que FMA no precisa.
 - **Visor:** al pulsar un hueso par, el panel indica el lado pulsado.
 - **Correo con Resend** (ADR 0034): adaptador desacoplado `apps.core.mail.ResendEmailBackend`
   (clave por entorno) y verificación del correo obligatoria al abrir el registro

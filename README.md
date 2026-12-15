@@ -37,6 +37,7 @@ guardan como archivos en `apps/backend/tmp/emails/`.
 docker compose exec backend python manage.py createsuperuser   # administrador
 docker compose exec backend python manage.py seed_fictitious_content  # datos FICTICIOS de ejemplo
 docker compose exec backend python manage.py import_bodyparts3d_skeleton --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com  # esqueleto real
+docker compose exec backend python manage.py import_bodyparts3d_body --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com  # cuerpo completo
 docker compose exec backend python manage.py import_fma_relations --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com  # relaciones de FMA
 docker compose exec backend pytest --cov                       # pruebas del backend
 pnpm install && pnpm verify                                    # comprobaciones de JavaScript

@@ -77,8 +77,14 @@ Con el dominio permitido en el entorno, se consultaron de primera mano `lic.html
 - **Decisión del responsable (13-12-2026):** usar los datos CC BY 4.0 con atribución, sin
   suponer que los archivos antiguos tienen la misma licencia.
 
+- **Modificaciones** (cuerpo completo, 15-12-2026; ADR 0037): las 2229 mallas que no duplican a
+  otra, con la misma conversión, tres niveles, Draco y materiales por grupo anatómico; se
+  excluyen además FJ2013, FJ2386, FJ2394 y FJ2769, duplicados exactos de otro archivo del mismo
+  concepto (migración `assets` 0008).
+
 La ficha PRV-0002 tiene completos todos los pasos: la aprobación la registra un administrador
-del sistema (en la administración o con `import_bodyparts3d_skeleton --approver`).
+del sistema (en la administración o con `import_bodyparts3d_skeleton --approver` o
+`import_bodyparts3d_body --approver`).
 
 ## OpenStax Anatomy and Physiology 2e (14 de diciembre de 2026)
 
@@ -112,9 +118,12 @@ consultaron de primera mano los archivos del directorio de la versión:
 - **Literatura:** Rosse C, Mejino JLV Jr. A reference ontology for biomedical informatics: the
   Foundational Model of Anatomy. J Biomed Inform. 2003;36(6):478-500. DOI
   10.1016/j.jbi.2003.11.007.
-- **Modificaciones:** extracción de las relaciones usadas entre las estructuras del proyecto,
-  con las clases con lado asignadas a la estructura genérica y las aserciones originales
-  conservadas (`apps/anatomy/data/fma/fma_relations.json`).
+- **Modificaciones:** extracción de las relaciones usadas entre las estructuras del proyecto
+  (articulaciones, origen, inserción, uniones, inervación, irrigación, ramas, drenaje y
+  continuidad), con las reglas de correspondencia del ADR 0036 y las aserciones originales y el
+  camino recorrido conservados (`apps/anatomy/data/fma/fma_relations.json`); nervios con nombre
+  publicados como estructuras sin modelo 3D; nombres ingleses de las estructuras del cuerpo
+  completo (ADR 0037).
 
 La ficha PRV-0005 (migración `assets` 0007) tiene completos todos los pasos: la aprobación la
 registra un administrador del sistema (en la administración o con

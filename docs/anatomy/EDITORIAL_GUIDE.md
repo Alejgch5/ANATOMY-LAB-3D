@@ -132,6 +132,15 @@ forma, regiones y descripciones) está en
 propuesta (ADR 0033). Es idempotente: no toca lo que ya existe, así que las correcciones
 posteriores se hacen en la administración, con una versión nueva.
 
+### Importar el cuerpo completo
+
+`python manage.py import_bodyparts3d_body --editor <correo> --verifier <correo> [--approver
+<correo>]` publica las 897 estructuras de los demás sistemas (reutiliza las del esqueleto),
+registra el activo «Cuerpo humano (BodyParts3D 4.0)» y verifica el mapeo de sus 2229 nodos. Los
+nombres en español se corrigen en `apps/backend/apps/anatomy/data/bodyparts3d/body_names_es.json`
+y se regenera la curación con `curate_bodyparts3d_body` (ADR 0037); lo ya publicado se corrige en
+la administración, con una versión nueva.
+
 ### Importar las relaciones de FMA
 
 Las relaciones reales salen de FMA 5.1.0 (ADR 0036). `python manage.py import_fma_relations

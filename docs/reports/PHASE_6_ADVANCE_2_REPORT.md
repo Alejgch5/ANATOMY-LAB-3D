@@ -189,18 +189,25 @@ de FMA del cuerpo completo y reglas de correspondencia).
     la persona revisora.
 - **Anatomía que BodyParts3D 4.0 no cubre** (nervios periféricos con modelo 3D, anatomía femenina,
   músculos que faltan). El responsable pidió el 15-12-2026 cubrirla ahora («anatomía que
-  falta»). Z-Anatomy (CC BY-SA 4.0, PRV-0001) está autorizado desde el 13-12-2026, respetando su
-  licencia, pero leer su repositorio oficial necesita un permiso que esta sesión todavía no
-  tiene. Otra candidata para la anatomía femenina, sin verificar de primera mano: los órganos de
-  referencia 3D del Human Reference Atlas (HuBMAP), en GLB, de los cuerpos femenino y masculino
-  del Visible Human y, según su página, con licencia CC BY 4.0; sería una fuente nueva, con su
-  autorización y su ficha de procedencia.
+  falta»). Z-Anatomy tiene músculos que faltan (dorsal ancho, recto del abdomen, masetero,
+  temporal) y unos 258 objetos de nervios periféricos, pero no anatomía femenina. Su licencia de
+  referencia (Z-LICENSE, consultada el 15-12-2026) dice que lo publicado antes de 2027 es
+  CC BY-SA 4.0 y lo publicado desde 2027, CC BY-NC-SA 4.0, y que integrar el modelo en una
+  aplicación obliga a compartir el modelo modificado y el código de la aplicación. Eso va más
+  allá de lo autorizado el 13-12-2026, así que la incorporación se detiene hasta que el
+  responsable decida: aceptar publicar el código con CC BY-SA 4.0, pedir otras condiciones a
+  Z-Anatomy o descartarlo (registro de procedencia, PRV-0001). Para la anatomía femenina, otra
+  candidata sin verificar de primera mano: los órganos de referencia 3D del Human Reference
+  Atlas (HuBMAP), en GLB, de los cuerpos femenino y masculino del Visible Human y, según su
+  página, con licencia CC BY 4.0; sería una fuente nueva, con su autorización y su ficha de
+  procedencia.
 
 ## Entorno
 
 `openstax.org` se retiró de la red del entorno el 15-12-2026, a petición del responsable: ya no
 se usa. Siguen permitidos los servidores de BodyParts3D y FMA, necesarios para regenerar los
-datos.
+datos, y se añadió `docs.google.com` (con la aprobación del responsable) para leer la licencia
+de referencia de Z-Anatomy.
 
 ## Limitaciones de la verificación
 

@@ -412,3 +412,103 @@ class TestImport:
         again = self.run(editor=editor.email, verifier=reviewer.email)
         assert f"0 relaciones nuevas publicadas ({expected} ya existían;" in again
         assert StructureRelationship.objects.count() == expected
+
+
+def directional_ontology() -> Ontology:
+    """Ontología sintética para las reglas dirigidas (conceptos FMA9100xx inventados)."""
+    return Ontology(
+        version="5.1.0",
+        classes={
+            # Hueso con una parte; músculo con origen en la parte e inserción directa.
+            "FMA910001": FmaClass("Test bone"),
+            "FMA910002": FmaClass(
+                "Tubercle of test bone", relations={"regional_part_of": ("FMA910001",)}
+            ),
+            "FMA910003": FmaClass(
+                "Test muscle",
+                relations={
+                    "has_origin": ("FMA910002",),
+                    "has_insertion": ("FMA910001",),
+                    "nerve_supply": ("FMA910020",),
+                    "arterial_supply": ("FMA910031",),
+                    "attaches_to": ("FMA910003",),
+                },
+            ),
+            # Nervio: rama → segmento periférico → nervio con lado → nervio genérico.
+            "FMA910010": FmaClass("Test nerve"),
+            "FMA910011": FmaClass("Right test nerve", parents=("FMA910010",)),
+            "FMA910012": FmaClass(
+                "Peripheral segment of right test nerve",
+                relations={"regional_part_of": ("FMA910011",)},
+            ),
+            "FMA910020": FmaClass(
+                "Test muscle branch of right test nerve", relations={"branch_of": ("FMA910012",)}
+            ),
+            # Arteria: la rama que irriga no es una estructura; su tronco, sí.
+            "FMA910030": FmaClass("Test artery"),
+            "FMA910031": FmaClass(
+                "Muscular branch of test artery", relations={"branch_of": ("FMA910030",)}
+            ),
+            # Vena tributaria de una vena que no es estructura: no se sube por las tributarias.
+            "FMA910040": FmaClass("Test vein", relations={"tributary_of": ("FMA910041",)}),
+            "FMA910041": FmaClass("Unmodelled vein"),
+        },
+    )
+
+
+def test_directional_relations_follow_the_documented_rules() -> None:
+    ontology = directional_ontology()
+    structures = {"FMA910001", "FMA910003", "FMA910030", "FMA910040"}
+
+    document = relations_document(ontology, structures, {})
+
+    keys = {(r["type"], r["source"], r["target"]) for r in document["relationships"]}
+    assert ("ORIGINATES_FROM", "FMA910003", "FMA910001") in keys  # por la parte del hueso
+    assert ("INSERTS_INTO", "FMA910003", "FMA910001") in keys
+    assert ("SUPPLIES", "FMA910030", "FMA910003") in keys  # por la rama hasta la arteria
+    assert ("INNERVATES", "FMA910010", "FMA910003") in keys  # hasta el nervio con nombre
+    assert not any(key[0] == "DRAINS_TO" for key in keys)  # tributarias: solo directas
+    [nerve] = document["fma_structures"]
+    assert nerve == {"fma": "FMA910010", "label": "Test nerve", "paired": True}
+    origin = next(r for r in document["relationships"] if r["type"] == "ORIGINATES_FROM")
+    assert [step["fma"] for step in origin["evidence"][0]["via"]] == ["FMA910002", "FMA910001"]
+    innervation = next(r for r in document["relationships"] if r["type"] == "INNERVATES")
+    assert [step["label"] for step in innervation["evidence"][0]["via"]] == [
+        "Test muscle branch of right test nerve",
+        "Peripheral segment of right test nerve",
+        "Right test nerve",
+        "Test nerve",
+    ]
+    # La unión consigo mismo es reflexiva y se excluye con su motivo.
+    [excluded] = document["excluded"]
+    assert (excluded["type"], excluded["source"], excluded["target"]) == (
+        "ATTACHED_TO",
+        "FMA910003",
+        "FMA910003",
+    )
+
+
+def test_relations_that_the_project_rules_reject_are_excluded() -> None:
+    ontology = directional_ontology()
+
+    def reject_supplies(type_code: str, source: str, target: str) -> str:
+        return "Tipos incompatibles." if type_code == "SUPPLIES" else ""
+
+    document = relations_document(
+        ontology, {"FMA910001", "FMA910003", "FMA910030"}, {}, reject_supplies
+    )
+
+    assert not any(r["type"] == "SUPPLIES" for r in document["relationships"])
+    assert any(
+        e["type"] == "SUPPLIES" and e["reason"] == "Tipos incompatibles."
+        for e in document["excluded"]
+    )
+
+
+def test_the_nerve_types_follow_their_labels() -> None:
+    assert extract_command.nerve_type("Celiac nerve plexus") == "PLEXUS"
+    assert extract_command.nerve_type("Ciliary ganglion") == "GANGLION"
+    assert extract_command.nerve_type("Median nerve") == "NERVE"
+    check = extract_command.type_checker({"FMA1": "MUSCLE"}, directional_ontology())
+    assert check("INNERVATES", "FMA1", "FMA1")  # un músculo no inerva
+    assert check("INNERVATES", "FMA910010", "FMA1") == ""  # el nervio, por su etiqueta

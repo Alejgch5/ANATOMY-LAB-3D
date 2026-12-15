@@ -277,3 +277,148 @@ class TestImport:
         path.write_text(json.dumps(body), encoding="utf-8")
         with pytest.raises(CommandError, match="El modelo y la curación no coinciden"):
             body_command.load_data(body_file=path)
+
+
+SYNTHETIC_FMA = """<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://purl.org/sig/ont/fma.owl">
+        <owl:versionInfo>5.1.0</owl:versionInfo>
+    </owl:Ontology>
+    <owl:Class rdf:about="http://purl.org/sig/ont/fma/fma900010">
+        <rdfs:label>Artery</rdfs:label>
+    </owl:Class>
+    <owl:Class rdf:about="http://purl.org/sig/ont/fma/fma900011">
+        <rdfs:label>Test artery</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://purl.org/sig/ont/fma/fma900010"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://purl.org/sig/ont/fma/fma900013">
+        <rdfs:label>Left colic test artery</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://purl.org/sig/ont/fma/fma900010"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://purl.org/sig/ont/fma/fma900031">
+        <rdfs:label>Skeletal muscle organ</rdfs:label>
+    </owl:Class>
+    <owl:Class rdf:about="http://purl.org/sig/ont/fma/fma900030">
+        <rdfs:label>Test muscle</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://purl.org/sig/ont/fma/fma900031"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://purl.org/sig/ont/fma/fma900021">
+        <rdfs:label>Zone of test organ</rdfs:label>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.org/sig/ont/fma/regional_part_of"/>
+                <owl:someValuesFrom rdf:resource="http://purl.org/sig/ont/fma/fma900030"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+</rdf:RDF>
+"""
+
+
+def obj_text(file_id: str, name: str = "") -> str:
+    """OBJ mínimo con la cabecera de BodyParts3D (un triángulo de prueba)."""
+    return (
+        f"# File ID : {file_id}\n# English name : {name}\n"
+        "v 0 0 0\nv 1 0 0\nv 0 1 0\nvn 0 0 1\nvn 0 0 1\nvn 0 0 1\nf 1//1 2//2 3//3\n"
+    )
+
+
+def test_the_curation_command_writes_inventory_and_curation(tmp_path, monkeypatch) -> None:
+    import hashlib
+    import zipfile
+
+    from apps.anatomy.management.commands import curate_bodyparts3d_body as curate
+
+    source = tmp_path / "bp3d"
+    source.mkdir()
+    with zipfile.ZipFile(source / "isa_BP3D_4.0_obj_99.zip", "w") as archive:
+        archive.writestr("isa_BP3D_4.0_obj_99/FJ9001.obj", obj_text("FJ9001", "Left test artery"))
+        archive.writestr("isa_BP3D_4.0_obj_99/FJ9002.obj", obj_text("FJ9002"))
+        archive.writestr("isa_BP3D_4.0_obj_99/FJ9003.obj", obj_text("FJ9003"))
+    (source / "isa_inclusion_relation_list.txt").write_text(INCLUSION, encoding="utf-8")
+    (source / "isa_element_parts.txt").write_text(ELEMENTS, encoding="utf-8")
+    owl = tmp_path / "fma.owl"
+    owl.write_text(SYNTHETIC_FMA, encoding="utf-8")
+
+    def digest(path: Path) -> str:
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+
+    files = {
+        name: {"sha256": digest(source / name)}
+        for name in (
+            "isa_BP3D_4.0_obj_99.zip",
+            "isa_inclusion_relation_list.txt",
+            "isa_element_parts.txt",
+        )
+    }
+    model = tmp_path / "skeleton_model.json"
+    model.write_text(
+        json.dumps(
+            {
+                "source": {
+                    "name": "BodyParts3D",
+                    "release": "4.0",
+                    "license": "CC BY 4.0",
+                    "attribution": "Atribución de prueba",
+                    "files": files,
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    names = tmp_path / "body_names_es.json"
+    names.write_text(
+        json.dumps(
+            {
+                "names": {
+                    "FMA900011": {"es": "Arteria de prueba", "synonyms_es": []},
+                    "FMA900013": {"es": "Arteria cólica izquierda de prueba", "synonyms_es": []},
+                    "FMA900021": {"es": "Zona de prueba", "synonyms_es": ["Zona"]},
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(curate, "SKELETON_MODEL", model)
+    monkeypatch.setattr(curate, "NAMES_FILE", names)
+    monkeypatch.setattr(curate, "NODES_FILE", tmp_path / "body_nodes.json")
+    monkeypatch.setattr(curate, "STRUCTURES_FILE", tmp_path / "body_structures.json")
+    monkeypatch.setitem(curate.FMA_RELEASE, "sha256", digest(owl))
+    out = StringIO()
+
+    call_command("curate_bodyparts3d_body", source=source, fma=owl, stdout=out)
+
+    assert "3 mallas" in out.getvalue()
+    nodes = json.loads((tmp_path / "body_nodes.json").read_text(encoding="utf-8"))["nodes"]
+    assert [(n["node"], n["generic_fma"], n["laterality"], n["group"]) for n in nodes] == [
+        ("FJ9001", "FMA900011", "LEFT", "ARTERY"),
+        ("FJ9002", "FMA900013", "MIDLINE", "ARTERY"),
+        ("FJ9003", "FMA900021", "MIDLINE", "MUSCLE"),
+    ]
+    entries = {
+        entry["key"]: entry
+        for entry in json.loads((tmp_path / "body_structures.json").read_text(encoding="utf-8"))[
+            "structures"
+        ]
+    }
+    artery = entries["FMA900011"]
+    assert artery["names"]["en"] == {
+        "preferred": "Test artery",
+        "synonyms": [],
+        "abbreviations": [],
+        "source": "FMA",
+    }
+    assert artery["description"]["es"] == "Arteria par. Forma parte del sistema cardiovascular."
+    # El lado forma parte del nombre: no se dice si es par o impar.
+    assert entries["FMA900013"]["description"]["es"] == (
+        "Arteria. Forma parte del sistema cardiovascular."
+    )
+    zone = entries["FMA900021"]
+    assert (zone["type"], zone["layer"], zone["systems"]) == ("MUSCLE", "MUSCLES", ["muscular"])
+    assert zone["names"]["es"]["synonyms"] == ["Zona"]
+
+    names.write_text(json.dumps({"names": {}}), encoding="utf-8")
+    with pytest.raises(CommandError, match="Faltan nombres en español"):
+        call_command("curate_bodyparts3d_body", source=source, fma=owl)

@@ -179,7 +179,14 @@ jobs:
           --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com
           --approver sistemas.ficticio@example.com
 
-      # ...y con sus articulaciones, relaciones de FMA 5.1.0 (ADR 0036) publicadas igual.
+      # ...con el cuerpo completo (todos los sistemas; ADR 0037), publicado igual...
+      - name: Cuerpo humano completo de BodyParts3D
+        run: >-
+          docker compose exec -T backend python manage.py import_bodyparts3d_body
+          --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com
+          --approver sistemas.ficticio@example.com
+
+      # ...y con las relaciones de FMA 5.1.0 (ADR 0036) entre todas ellas, publicadas igual.
       - name: Relaciones de FMA entre las estructuras reales
         run: >-
           docker compose exec -T backend python manage.py import_fma_relations

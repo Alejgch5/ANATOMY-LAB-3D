@@ -112,7 +112,7 @@ for (const theme of ['dark', 'light'] as const) {
       page,
       request,
     }) => {
-      const search = await request.get('/api/v1/anatomy/structures/?search=nervio');
+      const search = await request.get('/api/v1/anatomy/structures/?search=nervio%20de%20ejemplo');
       const [nerve] = (await search.json()).results as { id: string }[];
       if (!nerve) throw new Error('Faltan los datos ficticios (seed_fictitious_content)');
       await open(page, `/atlas/structures/${nerve.id}`, theme);

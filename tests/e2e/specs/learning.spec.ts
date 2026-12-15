@@ -63,8 +63,10 @@ test('catálogo, actividad legible sin 3D y biblioteca, sin iniciar sesión', as
     await nav(page).getByRole('link', { name: 'Biblioteca' }).click();
     await expect(page.getByRole('heading', { name: 'Biblioteca', level: 1 })).toBeVisible();
     await page.getByRole('button', { name: 'm', exact: true }).click();
-    // El recuento depende de si se importó el esqueleto real (Mandíbula, Maxilar...).
+    // El recuento depende de la anatomía real importada (Mandíbula, Maxilar, Músculos...).
     await expect(page.getByText(/^\d+ términos$/)).toBeVisible();
+    // Con tantos términos reales, el ficticio se busca por su nombre.
+    await page.getByLabel('Buscar un término').fill('exempli');
     await expect(page.getByText('[FICTICIO] Musculus exempli A')).toHaveAttribute('lang', 'la');
 
     await page.getByRole('tab', { name: 'Imágenes' }).click();

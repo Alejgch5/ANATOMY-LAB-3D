@@ -6,8 +6,9 @@
 (http://sig.biostr.washington.edu/share/downloads/fma/release/latest/fma.owl). No se versiona
 (208 MB): se comprueba con su suma SHA-256 antes de leerlo. Escribe
 ``apps/anatomy/data/fma/fma_relations.json``, que versiona el resultado y lo usa
-``import_fma_relations``. Las estructuras son las de los archivos de curación de
-``apps/anatomy/data/bodyparts3d/*_structures.json`` que tienen concepto FMA.
+``import_fma_relations``. Las estructuras son las de los archivos de curación
+(``*_structures.json``) de BodyParts3D, Z-Anatomy y el Human Reference Atlas que tienen concepto
+FMA.
 """
 
 import json
@@ -25,8 +26,9 @@ from ...rules import relationship_errors
 
 DATA = Path(__file__).resolve().parents[2] / "data"
 CURATION_DIR = DATA / "bodyparts3d"
-# Curación de las estructuras de cada fuente: BodyParts3D (ADR 0037) y Z-Anatomy (ADR 0038).
-CURATION_DIRS = (CURATION_DIR, DATA / "z_anatomy")
+# Curación de las estructuras de cada fuente: BodyParts3D (ADR 0037), Z-Anatomy (ADR 0038) y
+# el Human Reference Atlas (ADR 0039).
+CURATION_DIRS = (CURATION_DIR, DATA / "z_anatomy", DATA / "hra")
 RELATIONS_FILE = DATA / "fma" / "fma_relations.json"
 
 

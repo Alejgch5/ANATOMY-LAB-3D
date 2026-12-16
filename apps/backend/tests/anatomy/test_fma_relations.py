@@ -232,8 +232,9 @@ def test_the_versioned_relations_come_from_the_verified_release() -> None:
 
     assert document["source"] == FMA_RELEASE
     assert document["missing_in_fma"] == []
-    # 1043 conceptos de BodyParts3D 4.0 y 692 de Z-Anatomy con concepto de FMA (ADR 0038).
-    assert document["structures"] == len(types) == len(curated_concepts()) == 1735
+    # 1043 conceptos de BodyParts3D 4.0, 692 de Z-Anatomy (ADR 0038) y 311 del Human Reference
+    # Atlas (ADR 0039; sus 4 estructuras identificadas solo por Uberon no tienen concepto).
+    assert document["structures"] == len(types) == len(curated_concepts()) == 2046
     assert set(nerves.values()) <= {"NERVE", "PLEXUS", "GANGLION"}
     assert not set(nerves) & set(types)
     relationships = document["relationships"]

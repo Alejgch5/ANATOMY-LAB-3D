@@ -1,4 +1,5 @@
-"""Fuentes bibliográficas de los datos importados: BodyParts3D 4.0, FMA 5.1.0 y Z-Anatomy.
+"""Fuentes bibliográficas de los datos importados: BodyParts3D 4.0, FMA 5.1.0, Z-Anatomy y el
+Human Reference Atlas (con su copia de Uberon).
 
 Las comparten las importaciones del esqueleto, del cuerpo completo y de las relaciones: cada
 fuente se crea una sola vez (se busca por su URL o su identificador) y nunca es ficticia.
@@ -113,3 +114,43 @@ def z_anatomy_sources(source: dict[str, Any], editor) -> dict[str, Bibliographic
         created_by=editor,
     )
     return {"database": database}
+
+
+def hra_sources(source: dict[str, Any], editor) -> dict[str, BibliographicSource]:
+    """El conjunto femenino del Human Reference Atlas y la copia de Uberon que publica el HRA
+    (``source``: el bloque «source» del inventario)."""
+    database = BibliographicSource.objects.filter(
+        url=source["doi"], is_fictitious=False
+    ).first() or BibliographicSource.objects.create(
+        source_type=SourceType.DATABASE,
+        title=source["title"],
+        authors=source["authors"],
+        edition=source["version"],
+        year=int(source["created_on"][:4]),
+        publisher=source["publisher"],
+        url=source["doi"],
+        accessed_at=source["retrieved_on"],
+        language="en",
+        notes=(
+            f"{source['name']}. Licencia {source['license']}. Atribución: "
+            f"{source['attribution']}. Cita: {source['citation']}"
+        ),
+        created_by=editor,
+    )
+    uberon = source["uberon"]
+    ontology = BibliographicSource.objects.filter(
+        url=uberon["landing"], is_fictitious=False
+    ).first() or BibliographicSource.objects.create(
+        source_type=SourceType.DATABASE,
+        title=uberon["title"],
+        authors="Mungall CJ, Torniai C, Gkoutos GV, Lewis SE, Haendel MA",
+        edition=uberon["version"],
+        year=2026,
+        publisher="Human Reference Atlas (copia de Uberon)",
+        url=uberon["landing"],
+        accessed_at=source["retrieved_on"],
+        language="en",
+        notes=f"Licencia {uberon['license']}. Artículo: {uberon['citation']}",
+        created_by=editor,
+    )
+    return {"database": database, "uberon": ontology}

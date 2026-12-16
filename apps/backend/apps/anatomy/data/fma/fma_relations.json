@@ -22,12 +22,18 @@
     "primary_author": "Jose Leonardo V. Mejino Jr. MD",
     "attribution": "Foundational Model of Anatomy (FMA) 5.1.0, Structural Informatics Group, University of Washington (creador: Cornelius Rosse; autor principal y curador: Jose Leonardo V. Mejino Jr.), con licencia CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Relaciones extraídas y adaptadas por ANATOMY LAB 3D: las clases con lado se asignan a las estructuras genéricas del proyecto."
   },
-  "structures": 1735,
+  "structures": 2046,
   "missing_in_fma": [],
   "fma_structures": [
     {
       "fma": "FMA16511",
       "label": "Inferior gluteal nerve",
+      "paired": false,
+      "type": "NERVE"
+    },
+    {
+      "fma": "FMA16901",
+      "label": "Pelvic splanchnic nerve",
       "paired": false,
       "type": "NERVE"
     },
@@ -206,6 +212,12 @@
       "type": "PLEXUS"
     },
     {
+      "fma": "FMA6638",
+      "label": "Ovarian nerve plexus",
+      "paired": true,
+      "type": "PLEXUS"
+    },
+    {
       "fma": "FMA6643",
       "label": "Inferior hypogastric nerve plexus",
       "paired": false,
@@ -281,6 +293,12 @@
       "fma": "FMA78579",
       "label": "Phrenic nerve plexus",
       "paired": true,
+      "type": "PLEXUS"
+    },
+    {
+      "fma": "FMA79185",
+      "label": "Vaginal nerve plexus",
+      "paired": false,
       "type": "PLEXUS"
     },
     {
@@ -6797,7 +6815,7 @@
     {
       "type": "ATTACHED_TO",
       "source": "FMA44614",
-      "target": "FMA9611",
+      "target": "FMA32859",
       "modality": "",
       "evidence": [
         {
@@ -6822,14 +6840,6 @@
             {
               "fma": "FMA32859",
               "label": "Lateral condyle of femur"
-            },
-            {
-              "fma": "FMA32844",
-              "label": "Distal epiphysis of femur"
-            },
-            {
-              "fma": "FMA9611",
-              "label": "Femur"
             }
           ]
         },
@@ -6859,14 +6869,6 @@
             {
               "fma": "FMA32859",
               "label": "Lateral condyle of femur"
-            },
-            {
-              "fma": "FMA32844",
-              "label": "Distal epiphysis of femur"
-            },
-            {
-              "fma": "FMA9611",
-              "label": "Femur"
             }
           ]
         },
@@ -6896,14 +6898,6 @@
             {
               "fma": "FMA32859",
               "label": "Lateral condyle of femur"
-            },
-            {
-              "fma": "FMA32844",
-              "label": "Distal epiphysis of femur"
-            },
-            {
-              "fma": "FMA9611",
-              "label": "Femur"
             }
           ]
         }
@@ -7171,32 +7165,24 @@
     },
     {
       "type": "ATTACHED_TO",
-      "source": "FMA7242",
-      "target": "FMA13884",
+      "source": "FMA7234",
+      "target": "FMA7096",
       "modality": "",
       "evidence": [
         {
-          "subject": "FMA7242",
-          "subject_label": "Anterior leaflet of mitral valve",
+          "subject": "FMA7234",
+          "subject_label": "Tricuspid valve",
           "property": "attaches_to",
-          "object": "FMA9349",
-          "object_label": "Chorda tendinea of left ventricle",
+          "object": "FMA9500",
+          "object_label": "Fibrous ring of tricuspid valve",
           "via": [
             {
-              "fma": "FMA9349",
-              "label": "Chorda tendinea of left ventricle"
+              "fma": "FMA9500",
+              "label": "Fibrous ring of tricuspid valve"
             },
             {
-              "fma": "FMA49214",
-              "label": "Wall of inflow part of left ventricle"
-            },
-            {
-              "fma": "FMA9556",
-              "label": "Wall of left ventricle"
-            },
-            {
-              "fma": "FMA13884",
-              "label": "Wall of ventricle"
+              "fma": "FMA7096",
+              "label": "Right atrium"
             }
           ]
         }
@@ -7204,278 +7190,20 @@
     },
     {
       "type": "ATTACHED_TO",
-      "source": "FMA7242",
-      "target": "FMA7097",
-      "modality": "",
-      "evidence": [
-        {
-          "subject": "FMA7242",
-          "subject_label": "Anterior leaflet of mitral valve",
-          "property": "attaches_to",
-          "object": "FMA9498",
-          "object_label": "Fibrous ring of mitral valve",
-          "via": [
-            {
-              "fma": "FMA9498",
-              "label": "Fibrous ring of mitral valve"
-            },
-            {
-              "fma": "FMA7097",
-              "label": "Left atrium"
-            }
-          ]
-        },
-        {
-          "subject": "FMA7242",
-          "subject_label": "Anterior leaflet of mitral valve",
-          "property": "attaches_to",
-          "object": "FMA9508",
-          "object_label": "Left fibrous trigone of heart",
-          "via": [
-            {
-              "fma": "FMA9508",
-              "label": "Left fibrous trigone of heart"
-            },
-            {
-              "fma": "FMA9498",
-              "label": "Fibrous ring of mitral valve"
-            },
-            {
-              "fma": "FMA7097",
-              "label": "Left atrium"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "ATTACHED_TO",
-      "source": "FMA7242",
-      "target": "FMA7101",
-      "modality": "",
-      "evidence": [
-        {
-          "subject": "FMA7242",
-          "subject_label": "Anterior leaflet of mitral valve",
-          "property": "attaches_to",
-          "object": "FMA9349",
-          "object_label": "Chorda tendinea of left ventricle",
-          "via": [
-            {
-              "fma": "FMA9349",
-              "label": "Chorda tendinea of left ventricle"
-            },
-            {
-              "fma": "FMA49214",
-              "label": "Wall of inflow part of left ventricle"
-            },
-            {
-              "fma": "FMA9556",
-              "label": "Wall of left ventricle"
-            },
-            {
-              "fma": "FMA7101",
-              "label": "Left ventricle"
-            }
-          ]
-        },
-        {
-          "subject": "FMA7242",
-          "subject_label": "Anterior leaflet of mitral valve",
-          "property": "attaches_to",
-          "object": "FMA9498",
-          "object_label": "Fibrous ring of mitral valve",
-          "via": [
-            {
-              "fma": "FMA9498",
-              "label": "Fibrous ring of mitral valve"
-            },
-            {
-              "fma": "FMA7101",
-              "label": "Left ventricle"
-            }
-          ]
-        },
-        {
-          "subject": "FMA7242",
-          "subject_label": "Anterior leaflet of mitral valve",
-          "property": "attaches_to",
-          "object": "FMA9508",
-          "object_label": "Left fibrous trigone of heart",
-          "via": [
-            {
-              "fma": "FMA9508",
-              "label": "Left fibrous trigone of heart"
-            },
-            {
-              "fma": "FMA9498",
-              "label": "Fibrous ring of mitral valve"
-            },
-            {
-              "fma": "FMA7101",
-              "label": "Left ventricle"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "ATTACHED_TO",
-      "source": "FMA7243",
-      "target": "FMA13884",
-      "modality": "",
-      "evidence": [
-        {
-          "subject": "FMA7243",
-          "subject_label": "Posterior leaflet of mitral valve",
-          "property": "attaches_to",
-          "object": "FMA9349",
-          "object_label": "Chorda tendinea of left ventricle",
-          "via": [
-            {
-              "fma": "FMA9349",
-              "label": "Chorda tendinea of left ventricle"
-            },
-            {
-              "fma": "FMA49214",
-              "label": "Wall of inflow part of left ventricle"
-            },
-            {
-              "fma": "FMA9556",
-              "label": "Wall of left ventricle"
-            },
-            {
-              "fma": "FMA13884",
-              "label": "Wall of ventricle"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "ATTACHED_TO",
-      "source": "FMA7243",
-      "target": "FMA7097",
-      "modality": "",
-      "evidence": [
-        {
-          "subject": "FMA7243",
-          "subject_label": "Posterior leaflet of mitral valve",
-          "property": "attaches_to",
-          "object": "FMA9498",
-          "object_label": "Fibrous ring of mitral valve",
-          "via": [
-            {
-              "fma": "FMA9498",
-              "label": "Fibrous ring of mitral valve"
-            },
-            {
-              "fma": "FMA7097",
-              "label": "Left atrium"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "ATTACHED_TO",
-      "source": "FMA7243",
-      "target": "FMA7101",
-      "modality": "",
-      "evidence": [
-        {
-          "subject": "FMA7243",
-          "subject_label": "Posterior leaflet of mitral valve",
-          "property": "attaches_to",
-          "object": "FMA9349",
-          "object_label": "Chorda tendinea of left ventricle",
-          "via": [
-            {
-              "fma": "FMA9349",
-              "label": "Chorda tendinea of left ventricle"
-            },
-            {
-              "fma": "FMA49214",
-              "label": "Wall of inflow part of left ventricle"
-            },
-            {
-              "fma": "FMA9556",
-              "label": "Wall of left ventricle"
-            },
-            {
-              "fma": "FMA7101",
-              "label": "Left ventricle"
-            }
-          ]
-        },
-        {
-          "subject": "FMA7243",
-          "subject_label": "Posterior leaflet of mitral valve",
-          "property": "attaches_to",
-          "object": "FMA9498",
-          "object_label": "Fibrous ring of mitral valve",
-          "via": [
-            {
-              "fma": "FMA9498",
-              "label": "Fibrous ring of mitral valve"
-            },
-            {
-              "fma": "FMA7101",
-              "label": "Left ventricle"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "ATTACHED_TO",
-      "source": "FMA7252",
-      "target": "FMA7097",
-      "modality": "",
-      "evidence": [
-        {
-          "subject": "FMA7252",
-          "subject_label": "Right posterior cusp of aortic valve",
-          "property": "attaches_to",
-          "object": "FMA9508",
-          "object_label": "Left fibrous trigone of heart",
-          "via": [
-            {
-              "fma": "FMA9508",
-              "label": "Left fibrous trigone of heart"
-            },
-            {
-              "fma": "FMA9498",
-              "label": "Fibrous ring of mitral valve"
-            },
-            {
-              "fma": "FMA7097",
-              "label": "Left atrium"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "ATTACHED_TO",
-      "source": "FMA7252",
+      "source": "FMA7234",
       "target": "FMA7098",
       "modality": "",
       "evidence": [
         {
-          "subject": "FMA7252",
-          "subject_label": "Right posterior cusp of aortic valve",
+          "subject": "FMA7234",
+          "subject_label": "Tricuspid valve",
           "property": "attaches_to",
-          "object": "FMA7135",
-          "object_label": "Membranous part of interventricular septum",
+          "object": "FMA9500",
+          "object_label": "Fibrous ring of tricuspid valve",
           "via": [
             {
-              "fma": "FMA7135",
-              "label": "Membranous part of interventricular septum"
-            },
-            {
-              "fma": "FMA7133",
-              "label": "Interventricular septum"
+              "fma": "FMA9500",
+              "label": "Fibrous ring of tricuspid valve"
             },
             {
               "fma": "FMA7098",
@@ -7487,24 +7215,157 @@
     },
     {
       "type": "ATTACHED_TO",
-      "source": "FMA7252",
+      "source": "FMA7235",
+      "target": "FMA7097",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA7235",
+          "subject_label": "Mitral valve",
+          "property": "attaches_to",
+          "object": "FMA9498",
+          "object_label": "Fibrous ring of mitral valve",
+          "via": [
+            {
+              "fma": "FMA9498",
+              "label": "Fibrous ring of mitral valve"
+            },
+            {
+              "fma": "FMA7097",
+              "label": "Left atrium"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ATTACHED_TO",
+      "source": "FMA7235",
       "target": "FMA7101",
       "modality": "",
       "evidence": [
         {
-          "subject": "FMA7252",
-          "subject_label": "Right posterior cusp of aortic valve",
+          "subject": "FMA7235",
+          "subject_label": "Mitral valve",
           "property": "attaches_to",
-          "object": "FMA7135",
-          "object_label": "Membranous part of interventricular septum",
+          "object": "FMA9498",
+          "object_label": "Fibrous ring of mitral valve",
           "via": [
             {
-              "fma": "FMA7135",
-              "label": "Membranous part of interventricular septum"
+              "fma": "FMA9498",
+              "label": "Fibrous ring of mitral valve"
             },
             {
-              "fma": "FMA7133",
-              "label": "Interventricular septum"
+              "fma": "FMA7101",
+              "label": "Left ventricle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ATTACHED_TO",
+      "source": "FMA7242",
+      "target": "FMA13884",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA7242",
+          "subject_label": "Anterior leaflet of mitral valve",
+          "property": "attaches_to",
+          "object": "FMA9349",
+          "object_label": "Chorda tendinea of left ventricle",
+          "via": [
+            {
+              "fma": "FMA9349",
+              "label": "Chorda tendinea of left ventricle"
+            },
+            {
+              "fma": "FMA49214",
+              "label": "Wall of inflow part of left ventricle"
+            },
+            {
+              "fma": "FMA9556",
+              "label": "Wall of left ventricle"
+            },
+            {
+              "fma": "FMA13884",
+              "label": "Wall of ventricle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ATTACHED_TO",
+      "source": "FMA7242",
+      "target": "FMA7097",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA7242",
+          "subject_label": "Anterior leaflet of mitral valve",
+          "property": "attaches_to",
+          "object": "FMA9498",
+          "object_label": "Fibrous ring of mitral valve",
+          "via": [
+            {
+              "fma": "FMA9498",
+              "label": "Fibrous ring of mitral valve"
+            },
+            {
+              "fma": "FMA7097",
+              "label": "Left atrium"
+            }
+          ]
+        },
+        {
+          "subject": "FMA7242",
+          "subject_label": "Anterior leaflet of mitral valve",
+          "property": "attaches_to",
+          "object": "FMA9508",
+          "object_label": "Left fibrous trigone of heart",
+          "via": [
+            {
+              "fma": "FMA9508",
+              "label": "Left fibrous trigone of heart"
+            },
+            {
+              "fma": "FMA9498",
+              "label": "Fibrous ring of mitral valve"
+            },
+            {
+              "fma": "FMA7097",
+              "label": "Left atrium"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ATTACHED_TO",
+      "source": "FMA7242",
+      "target": "FMA7101",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA7242",
+          "subject_label": "Anterior leaflet of mitral valve",
+          "property": "attaches_to",
+          "object": "FMA9349",
+          "object_label": "Chorda tendinea of left ventricle",
+          "via": [
+            {
+              "fma": "FMA9349",
+              "label": "Chorda tendinea of left ventricle"
+            },
+            {
+              "fma": "FMA49214",
+              "label": "Wall of inflow part of left ventricle"
+            },
+            {
+              "fma": "FMA9556",
+              "label": "Wall of left ventricle"
             },
             {
               "fma": "FMA7101",
@@ -7512,6 +7373,260 @@
             }
           ]
         },
+        {
+          "subject": "FMA7242",
+          "subject_label": "Anterior leaflet of mitral valve",
+          "property": "attaches_to",
+          "object": "FMA9498",
+          "object_label": "Fibrous ring of mitral valve",
+          "via": [
+            {
+              "fma": "FMA9498",
+              "label": "Fibrous ring of mitral valve"
+            },
+            {
+              "fma": "FMA7101",
+              "label": "Left ventricle"
+            }
+          ]
+        },
+        {
+          "subject": "FMA7242",
+          "subject_label": "Anterior leaflet of mitral valve",
+          "property": "attaches_to",
+          "object": "FMA9508",
+          "object_label": "Left fibrous trigone of heart",
+          "via": [
+            {
+              "fma": "FMA9508",
+              "label": "Left fibrous trigone of heart"
+            },
+            {
+              "fma": "FMA9498",
+              "label": "Fibrous ring of mitral valve"
+            },
+            {
+              "fma": "FMA7101",
+              "label": "Left ventricle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ATTACHED_TO",
+      "source": "FMA7242",
+      "target": "FMA7235",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA7242",
+          "subject_label": "Anterior leaflet of mitral valve",
+          "property": "attaches_to",
+          "object": "FMA9498",
+          "object_label": "Fibrous ring of mitral valve",
+          "via": [
+            {
+              "fma": "FMA9498",
+              "label": "Fibrous ring of mitral valve"
+            },
+            {
+              "fma": "FMA7235",
+              "label": "Mitral valve"
+            }
+          ]
+        },
+        {
+          "subject": "FMA7242",
+          "subject_label": "Anterior leaflet of mitral valve",
+          "property": "attaches_to",
+          "object": "FMA9508",
+          "object_label": "Left fibrous trigone of heart",
+          "via": [
+            {
+              "fma": "FMA9508",
+              "label": "Left fibrous trigone of heart"
+            },
+            {
+              "fma": "FMA9498",
+              "label": "Fibrous ring of mitral valve"
+            },
+            {
+              "fma": "FMA7235",
+              "label": "Mitral valve"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ATTACHED_TO",
+      "source": "FMA7243",
+      "target": "FMA13884",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA7243",
+          "subject_label": "Posterior leaflet of mitral valve",
+          "property": "attaches_to",
+          "object": "FMA9349",
+          "object_label": "Chorda tendinea of left ventricle",
+          "via": [
+            {
+              "fma": "FMA9349",
+              "label": "Chorda tendinea of left ventricle"
+            },
+            {
+              "fma": "FMA49214",
+              "label": "Wall of inflow part of left ventricle"
+            },
+            {
+              "fma": "FMA9556",
+              "label": "Wall of left ventricle"
+            },
+            {
+              "fma": "FMA13884",
+              "label": "Wall of ventricle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ATTACHED_TO",
+      "source": "FMA7243",
+      "target": "FMA7097",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA7243",
+          "subject_label": "Posterior leaflet of mitral valve",
+          "property": "attaches_to",
+          "object": "FMA9498",
+          "object_label": "Fibrous ring of mitral valve",
+          "via": [
+            {
+              "fma": "FMA9498",
+              "label": "Fibrous ring of mitral valve"
+            },
+            {
+              "fma": "FMA7097",
+              "label": "Left atrium"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ATTACHED_TO",
+      "source": "FMA7243",
+      "target": "FMA7101",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA7243",
+          "subject_label": "Posterior leaflet of mitral valve",
+          "property": "attaches_to",
+          "object": "FMA9349",
+          "object_label": "Chorda tendinea of left ventricle",
+          "via": [
+            {
+              "fma": "FMA9349",
+              "label": "Chorda tendinea of left ventricle"
+            },
+            {
+              "fma": "FMA49214",
+              "label": "Wall of inflow part of left ventricle"
+            },
+            {
+              "fma": "FMA9556",
+              "label": "Wall of left ventricle"
+            },
+            {
+              "fma": "FMA7101",
+              "label": "Left ventricle"
+            }
+          ]
+        },
+        {
+          "subject": "FMA7243",
+          "subject_label": "Posterior leaflet of mitral valve",
+          "property": "attaches_to",
+          "object": "FMA9498",
+          "object_label": "Fibrous ring of mitral valve",
+          "via": [
+            {
+              "fma": "FMA9498",
+              "label": "Fibrous ring of mitral valve"
+            },
+            {
+              "fma": "FMA7101",
+              "label": "Left ventricle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ATTACHED_TO",
+      "source": "FMA7243",
+      "target": "FMA7235",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA7243",
+          "subject_label": "Posterior leaflet of mitral valve",
+          "property": "attaches_to",
+          "object": "FMA9498",
+          "object_label": "Fibrous ring of mitral valve",
+          "via": [
+            {
+              "fma": "FMA9498",
+              "label": "Fibrous ring of mitral valve"
+            },
+            {
+              "fma": "FMA7235",
+              "label": "Mitral valve"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ATTACHED_TO",
+      "source": "FMA7252",
+      "target": "FMA7097",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA7252",
+          "subject_label": "Right posterior cusp of aortic valve",
+          "property": "attaches_to",
+          "object": "FMA9508",
+          "object_label": "Left fibrous trigone of heart",
+          "via": [
+            {
+              "fma": "FMA9508",
+              "label": "Left fibrous trigone of heart"
+            },
+            {
+              "fma": "FMA9498",
+              "label": "Fibrous ring of mitral valve"
+            },
+            {
+              "fma": "FMA7097",
+              "label": "Left atrium"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ATTACHED_TO",
+      "source": "FMA7252",
+      "target": "FMA7101",
+      "modality": "",
+      "evidence": [
         {
           "subject": "FMA7252",
           "subject_label": "Right posterior cusp of aortic valve",
@@ -7530,6 +7645,60 @@
             {
               "fma": "FMA7101",
               "label": "Left ventricle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ATTACHED_TO",
+      "source": "FMA7252",
+      "target": "FMA7133",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA7252",
+          "subject_label": "Right posterior cusp of aortic valve",
+          "property": "attaches_to",
+          "object": "FMA7135",
+          "object_label": "Membranous part of interventricular septum",
+          "via": [
+            {
+              "fma": "FMA7135",
+              "label": "Membranous part of interventricular septum"
+            },
+            {
+              "fma": "FMA7133",
+              "label": "Interventricular septum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ATTACHED_TO",
+      "source": "FMA7252",
+      "target": "FMA7235",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA7252",
+          "subject_label": "Right posterior cusp of aortic valve",
+          "property": "attaches_to",
+          "object": "FMA9508",
+          "object_label": "Left fibrous trigone of heart",
+          "via": [
+            {
+              "fma": "FMA9508",
+              "label": "Left fibrous trigone of heart"
+            },
+            {
+              "fma": "FMA9498",
+              "label": "Fibrous ring of mitral valve"
+            },
+            {
+              "fma": "FMA7235",
+              "label": "Mitral valve"
             }
           ]
         }
@@ -7588,6 +7757,35 @@
             {
               "fma": "FMA7101",
               "label": "Left ventricle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ATTACHED_TO",
+      "source": "FMA7254",
+      "target": "FMA7235",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA7254",
+          "subject_label": "Left posterior cusp of aortic valve",
+          "property": "attaches_to",
+          "object": "FMA9508",
+          "object_label": "Left fibrous trigone of heart",
+          "via": [
+            {
+              "fma": "FMA9508",
+              "label": "Left fibrous trigone of heart"
+            },
+            {
+              "fma": "FMA9498",
+              "label": "Fibrous ring of mitral valve"
+            },
+            {
+              "fma": "FMA7235",
+              "label": "Mitral valve"
             }
           ]
         }
@@ -7679,7 +7877,7 @@
     {
       "type": "ATTACHED_TO",
       "source": "FMA9580",
-      "target": "FMA7206",
+      "target": "FMA14926",
       "modality": "",
       "evidence": [
         {
@@ -7694,12 +7892,8 @@
               "label": "Wall of superior part of duodenum"
             },
             {
-              "fma": "FMA14616",
-              "label": "Wall of duodenum"
-            },
-            {
-              "fma": "FMA7206",
-              "label": "Duodenum"
+              "fma": "FMA14926",
+              "label": "Superior part of duodenum"
             }
           ]
         }
@@ -7936,6 +8130,42 @@
     },
     {
       "type": "BRANCH_OF",
+      "source": "FMA13905",
+      "target": "FMA3895",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA13905",
+          "subject_label": "Posterior ventricular branch of circumflex coronary artery",
+          "property": "branch_of",
+          "object": "FMA3895",
+          "object_label": "Circumflex branch of left coronary artery"
+        },
+        {
+          "subject": "FMA3914",
+          "subject_label": "First posterior ventricular branch of circumflex coronary artery",
+          "property": "branch_of",
+          "object": "FMA3895",
+          "object_label": "Circumflex branch of left coronary artery"
+        },
+        {
+          "subject": "FMA3916",
+          "subject_label": "Second posterior ventricular branch of circumflex coronary artery",
+          "property": "branch_of",
+          "object": "FMA3895",
+          "object_label": "Circumflex branch of left coronary artery"
+        },
+        {
+          "subject": "FMA3917",
+          "subject_label": "Third posterior ventricular branch of circumflex coronary artery",
+          "property": "branch_of",
+          "object": "FMA3895",
+          "object_label": "Circumflex branch of left coronary artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
       "source": "FMA13912",
       "target": "FMA50039",
       "modality": "",
@@ -8040,6 +8270,72 @@
           "property": "branch_of",
           "object": "FMA50737",
           "object_label": "Celiac artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA14769",
+      "target": "FMA14772",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA14778",
+          "subject_label": "Right hepatic artery",
+          "property": "branch_of",
+          "object": "FMA14772",
+          "object_label": "Hepatic artery proper"
+        },
+        {
+          "subject": "FMA14779",
+          "subject_label": "Left hepatic artery",
+          "property": "branch_of",
+          "object": "FMA14772",
+          "object_label": "Hepatic artery proper"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA14769",
+      "target": "FMA14835",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA70461",
+          "subject_label": "Superficial branch of cystic artery",
+          "property": "branch_of",
+          "object": "FMA14835",
+          "object_label": "Cystic artery"
+        },
+        {
+          "subject": "FMA70462",
+          "subject_label": "Deep branch of cystic artery",
+          "property": "branch_of",
+          "object": "FMA14835",
+          "object_label": "Cystic artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA14769",
+      "target": "FMA71710",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA70448",
+          "subject_label": "Medial segmental hepatic artery",
+          "property": "branch_of",
+          "object": "FMA71710",
+          "object_label": "Left lobe branch of left hepatic artery"
+        },
+        {
+          "subject": "FMA70451",
+          "subject_label": "Lateral segmental hepatic artery",
+          "property": "branch_of",
+          "object": "FMA71710",
+          "object_label": "Left lobe branch of left hepatic artery"
         }
       ]
     },
@@ -8405,6 +8701,21 @@
     },
     {
       "type": "BRANCH_OF",
+      "source": "FMA14835",
+      "target": "FMA14769",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA14835",
+          "subject_label": "Cystic artery",
+          "property": "branch_of",
+          "object": "FMA14778",
+          "object_label": "Right hepatic artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
       "source": "FMA15414",
       "target": "FMA50735",
       "modality": "",
@@ -8657,6 +8968,35 @@
           "property": "branch_of",
           "object": "FMA14766",
           "object_label": "Left common iliac artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA18829",
+      "target": "FMA69797",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA18829",
+          "subject_label": "Uterine artery",
+          "property": "branch_of",
+          "object": "FMA69797",
+          "object_label": "Anterior division of internal iliac artery"
+        },
+        {
+          "subject": "FMA18830",
+          "subject_label": "Right uterine artery",
+          "property": "branch_of",
+          "object": "FMA69799",
+          "object_label": "Anterior division of right internal iliac artery"
+        },
+        {
+          "subject": "FMA18831",
+          "subject_label": "Left uterine artery",
+          "property": "branch_of",
+          "object": "FMA69800",
+          "object_label": "Anterior division of left internal iliac artery"
         }
       ]
     },
@@ -10598,6 +10938,125 @@
     },
     {
       "type": "BRANCH_OF",
+      "source": "FMA3860",
+      "target": "FMA3862",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA3860",
+          "subject_label": "Diagonal branch of anterior descending branch of left coronary artery",
+          "property": "branch_of",
+          "object": "FMA3862",
+          "object_label": "Anterior interventricular branch of left coronary artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA3862",
+      "target": "FMA50040",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA3862",
+          "subject_label": "Anterior interventricular branch of left coronary artery",
+          "property": "branch_of",
+          "object": "FMA50040",
+          "object_label": "Left coronary artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA3868",
+      "target": "FMA3862",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA3868",
+          "subject_label": "Conus branch of anterior interventricular branch of left coronary artery",
+          "property": "branch_of",
+          "object": "FMA3862",
+          "object_label": "Anterior interventricular branch of left coronary artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA3872",
+      "target": "FMA3862",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA3872",
+          "subject_label": "First right anterior branch of anterior interventricular branch of left coronary artery",
+          "property": "branch_of",
+          "object": "FMA3862",
+          "object_label": "Anterior interventricular branch of left coronary artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA3874",
+      "target": "FMA3862",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA3874",
+          "subject_label": "Second right anterior branch of anterior interventricular branch of left coronary artery",
+          "property": "branch_of",
+          "object": "FMA3862",
+          "object_label": "Anterior interventricular branch of left coronary artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA3876",
+      "target": "FMA3862",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA3876",
+          "subject_label": "Third right anterior branch of anterior interventricular branch of left coronary artery",
+          "property": "branch_of",
+          "object": "FMA3862",
+          "object_label": "Anterior interventricular branch of left coronary artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA3892",
+      "target": "FMA3862",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA3892",
+          "subject_label": "Septal branch of anterior interventricular artery",
+          "property": "branch_of",
+          "object": "FMA3862",
+          "object_label": "Anterior interventricular branch of left coronary artery"
+        },
+        {
+          "subject": "FMA3893",
+          "subject_label": "Anterior septal branch of anterior interventricular artery",
+          "property": "branch_of",
+          "object": "FMA3862",
+          "object_label": "Anterior interventricular branch of left coronary artery"
+        },
+        {
+          "subject": "FMA3894",
+          "subject_label": "Posterior septal branch of anterior interventricular artery",
+          "property": "branch_of",
+          "object": "FMA3862",
+          "object_label": "Anterior interventricular branch of left coronary artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
       "source": "FMA3895",
       "target": "FMA50040",
       "modality": "",
@@ -10608,6 +11067,21 @@
           "property": "branch_of",
           "object": "FMA50040",
           "object_label": "Left coronary artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA3902",
+      "target": "FMA3895",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA3902",
+          "subject_label": "Left marginal artery",
+          "property": "branch_of",
+          "object": "FMA3895",
+          "object_label": "Circumflex branch of left coronary artery"
         }
       ]
     },
@@ -11876,6 +12350,28 @@
         {
           "subject": "FMA49929",
           "subject_label": "Left lacrimal artery",
+          "property": "branch_of",
+          "object": "FMA49870",
+          "object_label": "Left ophthalmic artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA49955",
+      "target": "FMA49868",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA49957",
+          "subject_label": "Right long posterior ciliary artery",
+          "property": "branch_of",
+          "object": "FMA49869",
+          "object_label": "Right ophthalmic artery"
+        },
+        {
+          "subject": "FMA49958",
+          "subject_label": "Left long posterior ciliary artery",
           "property": "branch_of",
           "object": "FMA49870",
           "object_label": "Left ophthalmic artery"
@@ -15544,6 +16040,186 @@
     },
     {
       "type": "BRANCH_OF",
+      "source": "FMA70441",
+      "target": "FMA71708",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA70441",
+          "subject_label": "Anterior segmental hepatic artery",
+          "property": "branch_of",
+          "object": "FMA71708",
+          "object_label": "Right lobe branch of right hepatic artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA70442",
+      "target": "FMA70441",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA70442",
+          "subject_label": "Anterior superior segmental hepatic artery",
+          "property": "branch_of",
+          "object": "FMA70441",
+          "object_label": "Anterior segmental hepatic artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA70443",
+      "target": "FMA70441",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA70443",
+          "subject_label": "Anterior inferior segmental hepatic artery",
+          "property": "branch_of",
+          "object": "FMA70441",
+          "object_label": "Anterior segmental hepatic artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA70444",
+      "target": "FMA71708",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA70444",
+          "subject_label": "Posterior segmental hepatic artery",
+          "property": "branch_of",
+          "object": "FMA71708",
+          "object_label": "Right lobe branch of right hepatic artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA70445",
+      "target": "FMA70444",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA70445",
+          "subject_label": "Posterior superior segmental hepatic artery",
+          "property": "branch_of",
+          "object": "FMA70444",
+          "object_label": "Posterior segmental hepatic artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA70446",
+      "target": "FMA70444",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA70446",
+          "subject_label": "Posterior inferior segmental hepatic artery",
+          "property": "branch_of",
+          "object": "FMA70444",
+          "object_label": "Posterior segmental hepatic artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA70447",
+      "target": "FMA14769",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA70447",
+          "subject_label": "Caudate lobe branch of right hepatic artery",
+          "property": "branch_of",
+          "object": "FMA14778",
+          "object_label": "Right hepatic artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA70449",
+      "target": "FMA14769",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA70449",
+          "subject_label": "Medial superior segmental hepatic artery",
+          "property": "branch_of",
+          "object": "FMA70448",
+          "object_label": "Medial segmental hepatic artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA70450",
+      "target": "FMA14769",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA70450",
+          "subject_label": "Medial inferior segmental hepatic artery",
+          "property": "branch_of",
+          "object": "FMA70448",
+          "object_label": "Medial segmental hepatic artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA70452",
+      "target": "FMA14769",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA70452",
+          "subject_label": "Lateral superior segmental hepatic artery",
+          "property": "branch_of",
+          "object": "FMA70451",
+          "object_label": "Lateral segmental hepatic artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA70453",
+      "target": "FMA14769",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA70453",
+          "subject_label": "Lateral inferior segmental hepatic artery",
+          "property": "branch_of",
+          "object": "FMA70451",
+          "object_label": "Lateral segmental hepatic artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA70455",
+      "target": "FMA14769",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA70455",
+          "subject_label": "Caudate lobe branch of left hepatic artery",
+          "property": "branch_of",
+          "object": "FMA14779",
+          "object_label": "Left hepatic artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
       "source": "FMA70479",
       "target": "FMA14805",
       "modality": "",
@@ -15629,6 +16305,36 @@
           "property": "branch_of",
           "object": "FMA14753",
           "object_label": "Left renal artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA71708",
+      "target": "FMA14769",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA71708",
+          "subject_label": "Right lobe branch of right hepatic artery",
+          "property": "branch_of",
+          "object": "FMA14778",
+          "object_label": "Right hepatic artery"
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA71710",
+      "target": "FMA14769",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA71710",
+          "subject_label": "Left lobe branch of left hepatic artery",
+          "property": "branch_of",
+          "object": "FMA14779",
+          "object_label": "Left hepatic artery"
         }
       ]
     },
@@ -16177,6 +16883,36 @@
           "property": "continuous_distally_with",
           "object": "FMA77168",
           "object_label": "Median sacral vein"
+        }
+      ]
+    },
+    {
+      "type": "CONTINUES_AS",
+      "source": "FMA18884",
+      "target": "FMA18893",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA18884",
+          "subject_label": "Internal iliac vein",
+          "property": "continuous_distally_with",
+          "object": "FMA18893",
+          "object_label": "Middle rectal vein"
+        }
+      ]
+    },
+    {
+      "type": "CONTINUES_AS",
+      "source": "FMA18884",
+      "target": "FMA18896",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA18884",
+          "subject_label": "Internal iliac vein",
+          "property": "continuous_distally_with",
+          "object": "FMA18896",
+          "object_label": "Uterine vein"
         }
       ]
     },
@@ -16937,6 +17673,21 @@
     },
     {
       "type": "DRAINS_TO",
+      "source": "FMA15403",
+      "target": "FMA14332",
+      "modality": "VENOUS",
+      "evidence": [
+        {
+          "subject": "FMA15403",
+          "subject_label": "Cystic vein",
+          "property": "tributary_of",
+          "object": "FMA14332",
+          "object_label": "Superior mesenteric vein"
+        }
+      ]
+    },
+    {
+      "type": "DRAINS_TO",
       "source": "FMA15405",
       "target": "FMA14332",
       "modality": "VENOUS",
@@ -17175,6 +17926,64 @@
     },
     {
       "type": "DRAINS_TO",
+      "source": "FMA18893",
+      "target": "FMA18884",
+      "modality": "VENOUS",
+      "evidence": [
+        {
+          "subject": "FMA18893",
+          "subject_label": "Middle rectal vein",
+          "property": "tributary_of",
+          "object": "FMA18884",
+          "object_label": "Internal iliac vein"
+        },
+        {
+          "subject": "FMA18894",
+          "subject_label": "Right middle rectal vein",
+          "property": "tributary_of",
+          "object": "FMA18887",
+          "object_label": "Right internal iliac vein"
+        },
+        {
+          "subject": "FMA18895",
+          "subject_label": "Left middle rectal vein",
+          "property": "tributary_of",
+          "object": "FMA18888",
+          "object_label": "Left internal iliac vein"
+        }
+      ]
+    },
+    {
+      "type": "DRAINS_TO",
+      "source": "FMA18896",
+      "target": "FMA18884",
+      "modality": "VENOUS",
+      "evidence": [
+        {
+          "subject": "FMA18896",
+          "subject_label": "Uterine vein",
+          "property": "tributary_of",
+          "object": "FMA18884",
+          "object_label": "Internal iliac vein"
+        },
+        {
+          "subject": "FMA18897",
+          "subject_label": "Right uterine vein",
+          "property": "tributary_of",
+          "object": "FMA18887",
+          "object_label": "Right internal iliac vein"
+        },
+        {
+          "subject": "FMA18898",
+          "subject_label": "Left uterine vein",
+          "property": "tributary_of",
+          "object": "FMA18888",
+          "object_label": "Left internal iliac vein"
+        }
+      ]
+    },
+    {
+      "type": "DRAINS_TO",
       "source": "FMA18902",
       "target": "FMA18884",
       "modality": "VENOUS",
@@ -17402,6 +18211,35 @@
           "property": "tributary_of",
           "object": "FMA18886",
           "object_label": "Left external iliac vein"
+        }
+      ]
+    },
+    {
+      "type": "DRAINS_TO",
+      "source": "FMA21242",
+      "target": "FMA18917",
+      "modality": "VENOUS",
+      "evidence": [
+        {
+          "subject": "FMA21242",
+          "subject_label": "Inferior rectal vein",
+          "property": "tributary_of",
+          "object": "FMA18917",
+          "object_label": "Internal pudendal vein"
+        },
+        {
+          "subject": "FMA21313",
+          "subject_label": "Right inferior rectal vein",
+          "property": "tributary_of",
+          "object": "FMA18918",
+          "object_label": "Right internal pudendal vein"
+        },
+        {
+          "subject": "FMA21314",
+          "subject_label": "Left inferior rectal vein",
+          "property": "tributary_of",
+          "object": "FMA18919",
+          "object_label": "Left internal pudendal vein"
         }
       ]
     },
@@ -18344,6 +19182,21 @@
     },
     {
       "type": "DRAINS_TO",
+      "source": "FMA4715",
+      "target": "FMA4706",
+      "modality": "VENOUS",
+      "evidence": [
+        {
+          "subject": "FMA4715",
+          "subject_label": "Oblique vein of left atrium",
+          "property": "tributary_of",
+          "object": "FMA4706",
+          "object_label": "Coronary sinus"
+        }
+      ]
+    },
+    {
+      "type": "DRAINS_TO",
       "source": "FMA4716",
       "target": "FMA76767",
       "modality": "VENOUS",
@@ -19162,6 +20015,35 @@
     },
     {
       "type": "DRAINS_TO",
+      "source": "FMA51799",
+      "target": "FMA51246",
+      "modality": "VENOUS",
+      "evidence": [
+        {
+          "subject": "FMA51799",
+          "subject_label": "Central retinal vein",
+          "property": "tributary_of",
+          "object": "FMA51246",
+          "object_label": "Superior ophthalmic vein"
+        },
+        {
+          "subject": "FMA51884",
+          "subject_label": "Right central retinal vein",
+          "property": "tributary_of",
+          "object": "FMA51248",
+          "object_label": "Right superior ophthalmic vein"
+        },
+        {
+          "subject": "FMA51885",
+          "subject_label": "Left central retinal vein",
+          "property": "tributary_of",
+          "object": "FMA51249",
+          "object_label": "Left superior ophthalmic vein"
+        }
+      ]
+    },
+    {
+      "type": "DRAINS_TO",
       "source": "FMA68068",
       "target": "FMA10951",
       "modality": "VENOUS",
@@ -19239,6 +20121,21 @@
           "property": "venous_drainage",
           "object": "FMA4707",
           "object_label": "Great cardiac vein"
+        }
+      ]
+    },
+    {
+      "type": "DRAINS_TO",
+      "source": "FMA7097",
+      "target": "FMA4715",
+      "modality": "VENOUS",
+      "evidence": [
+        {
+          "subject": "FMA7097",
+          "subject_label": "Left atrium",
+          "property": "venous_drainage",
+          "object": "FMA4715",
+          "object_label": "Oblique vein of left atrium"
         }
       ]
     },
@@ -19426,6 +20323,21 @@
           "property": "venous_drainage",
           "object": "FMA15398",
           "object_label": "Pancreaticoduodenal vein"
+        }
+      ]
+    },
+    {
+      "type": "DRAINS_TO",
+      "source": "FMA7202",
+      "target": "FMA15403",
+      "modality": "VENOUS",
+      "evidence": [
+        {
+          "subject": "FMA7202",
+          "subject_label": "Gallbladder",
+          "property": "venous_drainage",
+          "object": "FMA15403",
+          "object_label": "Cystic vein"
         }
       ]
     },
@@ -20414,6 +21326,27 @@
     },
     {
       "type": "INNERVATES",
+      "source": "FMA16901",
+      "target": "FMA19949",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA19949",
+          "subject_label": "Vagina",
+          "property": "nerve_supply",
+          "object": "FMA16901",
+          "object_label": "Pelvic splanchnic nerve",
+          "via": [
+            {
+              "fma": "FMA16901",
+              "label": "Pelvic splanchnic nerve"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "INNERVATES",
       "source": "FMA19035",
       "target": "FMA22357",
       "modality": "",
@@ -21300,6 +22233,28 @@
         {
           "subject": "FMA19668",
           "subject_label": "Male urethra",
+          "property": "nerve_supply",
+          "object": "FMA21864",
+          "object_label": "Left pudendal nerve"
+        }
+      ]
+    },
+    {
+      "type": "INNERVATES",
+      "source": "FMA19037",
+      "target": "FMA19949",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA19949",
+          "subject_label": "Vagina",
+          "property": "nerve_supply",
+          "object": "FMA21863",
+          "object_label": "Right pudendal nerve"
+        },
+        {
+          "subject": "FMA19949",
+          "subject_label": "Vagina",
           "property": "nerve_supply",
           "object": "FMA21864",
           "object_label": "Left pudendal nerve"
@@ -29916,6 +30871,38 @@
     },
     {
       "type": "INNERVATES",
+      "source": "FMA6638",
+      "target": "FMA7209",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA7213",
+          "subject_label": "Right ovary",
+          "property": "nerve_supply",
+          "object": "FMA78426",
+          "object_label": "Right ovarian nerve plexus",
+          "via": [
+            {
+              "fma": "FMA78426",
+              "label": "Right ovarian nerve plexus"
+            },
+            {
+              "fma": "FMA6638",
+              "label": "Ovarian nerve plexus"
+            }
+          ]
+        },
+        {
+          "subject": "FMA7214",
+          "subject_label": "Left ovary",
+          "property": "nerve_supply",
+          "object": "FMA78427",
+          "object_label": "Left ovarian nerve plexus"
+        }
+      ]
+    },
+    {
+      "type": "INNERVATES",
       "source": "FMA6643",
       "target": "FMA15900",
       "modality": "",
@@ -31258,6 +32245,27 @@
             {
               "fma": "FMA78579",
               "label": "Phrenic nerve plexus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "INNERVATES",
+      "source": "FMA79185",
+      "target": "FMA19949",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA19949",
+          "subject_label": "Vagina",
+          "property": "nerve_supply",
+          "object": "FMA79185",
+          "object_label": "Vaginal nerve plexus",
+          "via": [
+            {
+              "fma": "FMA79185",
+              "label": "Vaginal nerve plexus"
             }
           ]
         }
@@ -34747,7 +35755,7 @@
     {
       "type": "INSERTS_INTO",
       "source": "FMA22438",
-      "target": "FMA9611",
+      "target": "FMA32859",
       "modality": "",
       "evidence": [
         {
@@ -34755,21 +35763,7 @@
           "subject_label": "Semimembranosus",
           "property": "has_insertion",
           "object": "FMA32859",
-          "object_label": "Lateral condyle of femur",
-          "via": [
-            {
-              "fma": "FMA32859",
-              "label": "Lateral condyle of femur"
-            },
-            {
-              "fma": "FMA32844",
-              "label": "Distal epiphysis of femur"
-            },
-            {
-              "fma": "FMA9611",
-              "label": "Femur"
-            }
-          ]
+          "object_label": "Lateral condyle of femur"
         }
       ]
     },
@@ -35523,6 +36517,188 @@
     },
     {
       "type": "INSERTS_INTO",
+      "source": "FMA44581",
+      "target": "FMA24476",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA44581",
+          "subject_label": "Patellar ligament",
+          "property": "has_insertion",
+          "object": "FMA35463",
+          "object_label": "Tibial tuberosity",
+          "via": [
+            {
+              "fma": "FMA35463",
+              "label": "Tibial tuberosity"
+            },
+            {
+              "fma": "FMA33113",
+              "label": "Proximal epiphysis of tibia"
+            },
+            {
+              "fma": "FMA24476",
+              "label": "Tibia"
+            }
+          ]
+        },
+        {
+          "subject": "FMA44585",
+          "subject_label": "Right patellar ligament",
+          "property": "has_insertion",
+          "object": "FMA35464",
+          "object_label": "Right tibial tuberosity",
+          "via": [
+            {
+              "fma": "FMA35464",
+              "label": "Right tibial tuberosity"
+            },
+            {
+              "fma": "FMA35463",
+              "label": "Tibial tuberosity"
+            },
+            {
+              "fma": "FMA33113",
+              "label": "Proximal epiphysis of tibia"
+            },
+            {
+              "fma": "FMA24476",
+              "label": "Tibia"
+            }
+          ]
+        },
+        {
+          "subject": "FMA44586",
+          "subject_label": "Left patellar ligament",
+          "property": "has_insertion",
+          "object": "FMA35465",
+          "object_label": "Left tibial tuberosity",
+          "via": [
+            {
+              "fma": "FMA35465",
+              "label": "Left tibial tuberosity"
+            },
+            {
+              "fma": "FMA35463",
+              "label": "Tibial tuberosity"
+            },
+            {
+              "fma": "FMA33113",
+              "label": "Proximal epiphysis of tibia"
+            },
+            {
+              "fma": "FMA24476",
+              "label": "Tibia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "INSERTS_INTO",
+      "source": "FMA44600",
+      "target": "FMA24476",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA44600",
+          "subject_label": "Tibial collateral ligament",
+          "property": "has_insertion",
+          "object": "FMA305565",
+          "object_label": "Area of insertion of tibial collateral ligament",
+          "via": [
+            {
+              "fma": "FMA305565",
+              "label": "Area of insertion of tibial collateral ligament"
+            },
+            {
+              "fma": "FMA305578",
+              "label": "Medial region of medial condyle of tibia"
+            },
+            {
+              "fma": "FMA35445",
+              "label": "Medial condyle of tibia"
+            },
+            {
+              "fma": "FMA33113",
+              "label": "Proximal epiphysis of tibia"
+            },
+            {
+              "fma": "FMA24476",
+              "label": "Tibia"
+            }
+          ]
+        },
+        {
+          "subject": "FMA44601",
+          "subject_label": "Right tibial collateral ligament",
+          "property": "has_insertion",
+          "object": "FMA305567",
+          "object_label": "Area of insertion of right tibial collateral ligament",
+          "via": [
+            {
+              "fma": "FMA305567",
+              "label": "Area of insertion of right tibial collateral ligament"
+            },
+            {
+              "fma": "FMA305565",
+              "label": "Area of insertion of tibial collateral ligament"
+            },
+            {
+              "fma": "FMA305578",
+              "label": "Medial region of medial condyle of tibia"
+            },
+            {
+              "fma": "FMA35445",
+              "label": "Medial condyle of tibia"
+            },
+            {
+              "fma": "FMA33113",
+              "label": "Proximal epiphysis of tibia"
+            },
+            {
+              "fma": "FMA24476",
+              "label": "Tibia"
+            }
+          ]
+        },
+        {
+          "subject": "FMA44602",
+          "subject_label": "Left tibial collateral ligament",
+          "property": "has_insertion",
+          "object": "FMA305569",
+          "object_label": "Area of insertion of left tibial collateral ligament",
+          "via": [
+            {
+              "fma": "FMA305569",
+              "label": "Area of insertion of left tibial collateral ligament"
+            },
+            {
+              "fma": "FMA305565",
+              "label": "Area of insertion of tibial collateral ligament"
+            },
+            {
+              "fma": "FMA305578",
+              "label": "Medial region of medial condyle of tibia"
+            },
+            {
+              "fma": "FMA35445",
+              "label": "Medial condyle of tibia"
+            },
+            {
+              "fma": "FMA33113",
+              "label": "Proximal epiphysis of tibia"
+            },
+            {
+              "fma": "FMA24476",
+              "label": "Tibia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "INSERTS_INTO",
       "source": "FMA44614",
       "target": "FMA24476",
       "modality": "",
@@ -35756,6 +36932,73 @@
           "property": "has_insertion",
           "object": "FMA46768",
           "object_label": "Aponeurosis of epicranius"
+        }
+      ]
+    },
+    {
+      "type": "INSERTS_INTO",
+      "source": "FMA46900",
+      "target": "FMA24485",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA46900",
+          "subject_label": "Common tendon of quadriceps femoris",
+          "property": "has_insertion",
+          "object": "FMA43671",
+          "object_label": "Base of patella",
+          "via": [
+            {
+              "fma": "FMA43671",
+              "label": "Base of patella"
+            },
+            {
+              "fma": "FMA24485",
+              "label": "Patella"
+            }
+          ]
+        },
+        {
+          "subject": "FMA46901",
+          "subject_label": "Common tendon of right quadriceps femoris",
+          "property": "has_insertion",
+          "object": "FMA43674",
+          "object_label": "Base of right patella",
+          "via": [
+            {
+              "fma": "FMA43674",
+              "label": "Base of right patella"
+            },
+            {
+              "fma": "FMA43671",
+              "label": "Base of patella"
+            },
+            {
+              "fma": "FMA24485",
+              "label": "Patella"
+            }
+          ]
+        },
+        {
+          "subject": "FMA46902",
+          "subject_label": "Common tendon of left quadriceps femoris",
+          "property": "has_insertion",
+          "object": "FMA43675",
+          "object_label": "Base of left patella",
+          "via": [
+            {
+              "fma": "FMA43675",
+              "label": "Base of left patella"
+            },
+            {
+              "fma": "FMA43671",
+              "label": "Base of patella"
+            },
+            {
+              "fma": "FMA24485",
+              "label": "Patella"
+            }
+          ]
         }
       ]
     },
@@ -37826,8 +39069,332 @@
     },
     {
       "type": "ORIGINATES_FROM",
-      "source": "FMA44614",
+      "source": "FMA44600",
+      "target": "FMA32858",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA44600",
+          "subject_label": "Tibial collateral ligament",
+          "property": "has_origin",
+          "object": "FMA305594",
+          "object_label": "Area of origin of tibial collateral ligament",
+          "via": [
+            {
+              "fma": "FMA305594",
+              "label": "Area of origin of tibial collateral ligament"
+            },
+            {
+              "fma": "FMA32864",
+              "label": "Medial epicondyle of femur"
+            },
+            {
+              "fma": "FMA305626",
+              "label": "Medial condyle proper of femur"
+            },
+            {
+              "fma": "FMA32858",
+              "label": "Medial condyle of femur"
+            }
+          ]
+        },
+        {
+          "subject": "FMA44600",
+          "subject_label": "Tibial collateral ligament",
+          "property": "has_origin",
+          "object": "FMA32864",
+          "object_label": "Medial epicondyle of femur",
+          "via": [
+            {
+              "fma": "FMA32864",
+              "label": "Medial epicondyle of femur"
+            },
+            {
+              "fma": "FMA305626",
+              "label": "Medial condyle proper of femur"
+            },
+            {
+              "fma": "FMA32858",
+              "label": "Medial condyle of femur"
+            }
+          ]
+        },
+        {
+          "subject": "FMA44601",
+          "subject_label": "Right tibial collateral ligament",
+          "property": "has_origin",
+          "object": "FMA305596",
+          "object_label": "Area of origin of right tibial collateral ligament",
+          "via": [
+            {
+              "fma": "FMA305596",
+              "label": "Area of origin of right tibial collateral ligament"
+            },
+            {
+              "fma": "FMA305594",
+              "label": "Area of origin of tibial collateral ligament"
+            },
+            {
+              "fma": "FMA32864",
+              "label": "Medial epicondyle of femur"
+            },
+            {
+              "fma": "FMA305626",
+              "label": "Medial condyle proper of femur"
+            },
+            {
+              "fma": "FMA32858",
+              "label": "Medial condyle of femur"
+            }
+          ]
+        },
+        {
+          "subject": "FMA44601",
+          "subject_label": "Right tibial collateral ligament",
+          "property": "has_origin",
+          "object": "FMA32865",
+          "object_label": "Medial epicondyle of right femur",
+          "via": [
+            {
+              "fma": "FMA32865",
+              "label": "Medial epicondyle of right femur"
+            },
+            {
+              "fma": "FMA32864",
+              "label": "Medial epicondyle of femur"
+            },
+            {
+              "fma": "FMA305626",
+              "label": "Medial condyle proper of femur"
+            },
+            {
+              "fma": "FMA32858",
+              "label": "Medial condyle of femur"
+            }
+          ]
+        },
+        {
+          "subject": "FMA44602",
+          "subject_label": "Left tibial collateral ligament",
+          "property": "has_origin",
+          "object": "FMA305598",
+          "object_label": "Area of origin of left tibial collateral ligament",
+          "via": [
+            {
+              "fma": "FMA305598",
+              "label": "Area of origin of left tibial collateral ligament"
+            },
+            {
+              "fma": "FMA305594",
+              "label": "Area of origin of tibial collateral ligament"
+            },
+            {
+              "fma": "FMA32864",
+              "label": "Medial epicondyle of femur"
+            },
+            {
+              "fma": "FMA305626",
+              "label": "Medial condyle proper of femur"
+            },
+            {
+              "fma": "FMA32858",
+              "label": "Medial condyle of femur"
+            }
+          ]
+        },
+        {
+          "subject": "FMA44602",
+          "subject_label": "Left tibial collateral ligament",
+          "property": "has_origin",
+          "object": "FMA32866",
+          "object_label": "Medial epicondyle of left femur",
+          "via": [
+            {
+              "fma": "FMA32866",
+              "label": "Medial epicondyle of left femur"
+            },
+            {
+              "fma": "FMA32864",
+              "label": "Medial epicondyle of femur"
+            },
+            {
+              "fma": "FMA305626",
+              "label": "Medial condyle proper of femur"
+            },
+            {
+              "fma": "FMA32858",
+              "label": "Medial condyle of femur"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ORIGINATES_FROM",
+      "source": "FMA44600",
       "target": "FMA9611",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA44600",
+          "subject_label": "Tibial collateral ligament",
+          "property": "has_origin",
+          "object": "FMA305594",
+          "object_label": "Area of origin of tibial collateral ligament",
+          "via": [
+            {
+              "fma": "FMA305594",
+              "label": "Area of origin of tibial collateral ligament"
+            },
+            {
+              "fma": "FMA32864",
+              "label": "Medial epicondyle of femur"
+            },
+            {
+              "fma": "FMA32844",
+              "label": "Distal epiphysis of femur"
+            },
+            {
+              "fma": "FMA9611",
+              "label": "Femur"
+            }
+          ]
+        },
+        {
+          "subject": "FMA44600",
+          "subject_label": "Tibial collateral ligament",
+          "property": "has_origin",
+          "object": "FMA32864",
+          "object_label": "Medial epicondyle of femur",
+          "via": [
+            {
+              "fma": "FMA32864",
+              "label": "Medial epicondyle of femur"
+            },
+            {
+              "fma": "FMA32844",
+              "label": "Distal epiphysis of femur"
+            },
+            {
+              "fma": "FMA9611",
+              "label": "Femur"
+            }
+          ]
+        },
+        {
+          "subject": "FMA44601",
+          "subject_label": "Right tibial collateral ligament",
+          "property": "has_origin",
+          "object": "FMA305596",
+          "object_label": "Area of origin of right tibial collateral ligament",
+          "via": [
+            {
+              "fma": "FMA305596",
+              "label": "Area of origin of right tibial collateral ligament"
+            },
+            {
+              "fma": "FMA305594",
+              "label": "Area of origin of tibial collateral ligament"
+            },
+            {
+              "fma": "FMA32864",
+              "label": "Medial epicondyle of femur"
+            },
+            {
+              "fma": "FMA32844",
+              "label": "Distal epiphysis of femur"
+            },
+            {
+              "fma": "FMA9611",
+              "label": "Femur"
+            }
+          ]
+        },
+        {
+          "subject": "FMA44601",
+          "subject_label": "Right tibial collateral ligament",
+          "property": "has_origin",
+          "object": "FMA32865",
+          "object_label": "Medial epicondyle of right femur",
+          "via": [
+            {
+              "fma": "FMA32865",
+              "label": "Medial epicondyle of right femur"
+            },
+            {
+              "fma": "FMA32864",
+              "label": "Medial epicondyle of femur"
+            },
+            {
+              "fma": "FMA32844",
+              "label": "Distal epiphysis of femur"
+            },
+            {
+              "fma": "FMA9611",
+              "label": "Femur"
+            }
+          ]
+        },
+        {
+          "subject": "FMA44602",
+          "subject_label": "Left tibial collateral ligament",
+          "property": "has_origin",
+          "object": "FMA305598",
+          "object_label": "Area of origin of left tibial collateral ligament",
+          "via": [
+            {
+              "fma": "FMA305598",
+              "label": "Area of origin of left tibial collateral ligament"
+            },
+            {
+              "fma": "FMA305594",
+              "label": "Area of origin of tibial collateral ligament"
+            },
+            {
+              "fma": "FMA32864",
+              "label": "Medial epicondyle of femur"
+            },
+            {
+              "fma": "FMA32844",
+              "label": "Distal epiphysis of femur"
+            },
+            {
+              "fma": "FMA9611",
+              "label": "Femur"
+            }
+          ]
+        },
+        {
+          "subject": "FMA44602",
+          "subject_label": "Left tibial collateral ligament",
+          "property": "has_origin",
+          "object": "FMA32866",
+          "object_label": "Medial epicondyle of left femur",
+          "via": [
+            {
+              "fma": "FMA32866",
+              "label": "Medial epicondyle of left femur"
+            },
+            {
+              "fma": "FMA32864",
+              "label": "Medial epicondyle of femur"
+            },
+            {
+              "fma": "FMA32844",
+              "label": "Distal epiphysis of femur"
+            },
+            {
+              "fma": "FMA9611",
+              "label": "Femur"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ORIGINATES_FROM",
+      "source": "FMA44614",
+      "target": "FMA32859",
       "modality": "",
       "evidence": [
         {
@@ -37852,14 +39419,6 @@
             {
               "fma": "FMA32859",
               "label": "Lateral condyle of femur"
-            },
-            {
-              "fma": "FMA32844",
-              "label": "Distal epiphysis of femur"
-            },
-            {
-              "fma": "FMA9611",
-              "label": "Femur"
             }
           ]
         },
@@ -37889,14 +39448,6 @@
             {
               "fma": "FMA32859",
               "label": "Lateral condyle of femur"
-            },
-            {
-              "fma": "FMA32844",
-              "label": "Distal epiphysis of femur"
-            },
-            {
-              "fma": "FMA9611",
-              "label": "Femur"
             }
           ]
         },
@@ -37926,14 +39477,97 @@
             {
               "fma": "FMA32859",
               "label": "Lateral condyle of femur"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ORIGINATES_FROM",
+      "source": "FMA44617",
+      "target": "FMA32858",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA44617",
+          "subject_label": "Posterior cruciate ligament",
+          "property": "has_origin",
+          "object": "FMA310877",
+          "object_label": "Area of origin of posterior cruciate ligament",
+          "via": [
+            {
+              "fma": "FMA310877",
+              "label": "Area of origin of posterior cruciate ligament"
             },
             {
-              "fma": "FMA32844",
-              "label": "Distal epiphysis of femur"
+              "fma": "FMA32864",
+              "label": "Medial epicondyle of femur"
             },
             {
-              "fma": "FMA9611",
-              "label": "Femur"
+              "fma": "FMA305626",
+              "label": "Medial condyle proper of femur"
+            },
+            {
+              "fma": "FMA32858",
+              "label": "Medial condyle of femur"
+            }
+          ]
+        },
+        {
+          "subject": "FMA44618",
+          "subject_label": "Right posterior cruciate ligament",
+          "property": "has_origin",
+          "object": "FMA310879",
+          "object_label": "Area of origin of right posterior cruciate ligament",
+          "via": [
+            {
+              "fma": "FMA310879",
+              "label": "Area of origin of right posterior cruciate ligament"
+            },
+            {
+              "fma": "FMA310877",
+              "label": "Area of origin of posterior cruciate ligament"
+            },
+            {
+              "fma": "FMA32864",
+              "label": "Medial epicondyle of femur"
+            },
+            {
+              "fma": "FMA305626",
+              "label": "Medial condyle proper of femur"
+            },
+            {
+              "fma": "FMA32858",
+              "label": "Medial condyle of femur"
+            }
+          ]
+        },
+        {
+          "subject": "FMA44619",
+          "subject_label": "Left posterior cruciate ligament",
+          "property": "has_origin",
+          "object": "FMA310881",
+          "object_label": "Area of origin of left posterior cruciate ligament",
+          "via": [
+            {
+              "fma": "FMA310881",
+              "label": "Area of origin of left posterior cruciate ligament"
+            },
+            {
+              "fma": "FMA310877",
+              "label": "Area of origin of posterior cruciate ligament"
+            },
+            {
+              "fma": "FMA32864",
+              "label": "Medial epicondyle of femur"
+            },
+            {
+              "fma": "FMA305626",
+              "label": "Medial condyle proper of femur"
+            },
+            {
+              "fma": "FMA32858",
+              "label": "Medial condyle of femur"
             }
           ]
         }
@@ -38136,7 +39770,7 @@
     {
       "type": "ORIGINATES_FROM",
       "source": "FMA45956",
-      "target": "FMA9611",
+      "target": "FMA32858",
       "modality": "",
       "evidence": [
         {
@@ -38161,14 +39795,6 @@
             {
               "fma": "FMA32858",
               "label": "Medial condyle of femur"
-            },
-            {
-              "fma": "FMA32844",
-              "label": "Distal epiphysis of femur"
-            },
-            {
-              "fma": "FMA9611",
-              "label": "Femur"
             }
           ]
         },
@@ -38194,14 +39820,6 @@
             {
               "fma": "FMA32858",
               "label": "Medial condyle of femur"
-            },
-            {
-              "fma": "FMA32844",
-              "label": "Distal epiphysis of femur"
-            },
-            {
-              "fma": "FMA9611",
-              "label": "Femur"
             }
           ]
         },
@@ -38227,14 +39845,6 @@
             {
               "fma": "FMA32858",
               "label": "Medial condyle of femur"
-            },
-            {
-              "fma": "FMA32844",
-              "label": "Distal epiphysis of femur"
-            },
-            {
-              "fma": "FMA9611",
-              "label": "Femur"
             }
           ]
         }
@@ -38243,7 +39853,7 @@
     {
       "type": "ORIGINATES_FROM",
       "source": "FMA45959",
-      "target": "FMA9611",
+      "target": "FMA32859",
       "modality": "",
       "evidence": [
         {
@@ -38264,14 +39874,6 @@
             {
               "fma": "FMA32859",
               "label": "Lateral condyle of femur"
-            },
-            {
-              "fma": "FMA32844",
-              "label": "Distal epiphysis of femur"
-            },
-            {
-              "fma": "FMA9611",
-              "label": "Femur"
             }
           ]
         },
@@ -38297,14 +39899,6 @@
             {
               "fma": "FMA32859",
               "label": "Lateral condyle of femur"
-            },
-            {
-              "fma": "FMA32844",
-              "label": "Distal epiphysis of femur"
-            },
-            {
-              "fma": "FMA9611",
-              "label": "Femur"
             }
           ]
         },
@@ -38330,14 +39924,6 @@
             {
               "fma": "FMA32859",
               "label": "Lateral condyle of femur"
-            },
-            {
-              "fma": "FMA32844",
-              "label": "Distal epiphysis of femur"
-            },
-            {
-              "fma": "FMA9611",
-              "label": "Femur"
             }
           ]
         }
@@ -38661,7 +40247,7 @@
     {
       "type": "ORIGINATES_FROM",
       "source": "FMA9660",
-      "target": "FMA9611",
+      "target": "FMA32859",
       "modality": "",
       "evidence": [
         {
@@ -38690,14 +40276,6 @@
             {
               "fma": "FMA32859",
               "label": "Lateral condyle of femur"
-            },
-            {
-              "fma": "FMA32844",
-              "label": "Distal epiphysis of femur"
-            },
-            {
-              "fma": "FMA9611",
-              "label": "Femur"
             }
           ]
         },
@@ -38727,14 +40305,6 @@
             {
               "fma": "FMA32859",
               "label": "Lateral condyle of femur"
-            },
-            {
-              "fma": "FMA32844",
-              "label": "Distal epiphysis of femur"
-            },
-            {
-              "fma": "FMA9611",
-              "label": "Femur"
             }
           ]
         },
@@ -38760,14 +40330,6 @@
             {
               "fma": "FMA32859",
               "label": "Lateral condyle of femur"
-            },
-            {
-              "fma": "FMA32844",
-              "label": "Distal epiphysis of femur"
-            },
-            {
-              "fma": "FMA9611",
-              "label": "Femur"
             }
           ]
         }
@@ -39212,6 +40774,21 @@
     },
     {
       "type": "SUPPLIES",
+      "source": "FMA13905",
+      "target": "FMA7101",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA7101",
+          "subject_label": "Left ventricle",
+          "property": "arterial_supply",
+          "object": "FMA13905",
+          "object_label": "Posterior ventricular branch of circumflex coronary artery"
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
       "source": "FMA13912",
       "target": "FMA7098",
       "modality": "",
@@ -39452,6 +41029,28 @@
     },
     {
       "type": "SUPPLIES",
+      "source": "FMA14769",
+      "target": "FMA7202",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA7202",
+          "subject_label": "Gallbladder",
+          "property": "arterial_supply",
+          "object": "FMA70461",
+          "object_label": "Superficial branch of cystic artery"
+        },
+        {
+          "subject": "FMA7202",
+          "subject_label": "Gallbladder",
+          "property": "arterial_supply",
+          "object": "FMA70462",
+          "object_label": "Deep branch of cystic artery"
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
       "source": "FMA14772",
       "target": "FMA7197",
       "modality": "",
@@ -39462,64 +41061,6 @@
           "property": "arterial_supply",
           "object": "FMA14772",
           "object_label": "Hepatic artery proper"
-        }
-      ]
-    },
-    {
-      "type": "SUPPLIES",
-      "source": "FMA14772",
-      "target": "FMA7202",
-      "modality": "",
-      "evidence": [
-        {
-          "subject": "FMA7202",
-          "subject_label": "Gallbladder",
-          "property": "arterial_supply",
-          "object": "FMA70461",
-          "object_label": "Superficial branch of cystic artery",
-          "via": [
-            {
-              "fma": "FMA70461",
-              "label": "Superficial branch of cystic artery"
-            },
-            {
-              "fma": "FMA14835",
-              "label": "Cystic artery"
-            },
-            {
-              "fma": "FMA14778",
-              "label": "Right hepatic artery"
-            },
-            {
-              "fma": "FMA14772",
-              "label": "Hepatic artery proper"
-            }
-          ]
-        },
-        {
-          "subject": "FMA7202",
-          "subject_label": "Gallbladder",
-          "property": "arterial_supply",
-          "object": "FMA70462",
-          "object_label": "Deep branch of cystic artery",
-          "via": [
-            {
-              "fma": "FMA70462",
-              "label": "Deep branch of cystic artery"
-            },
-            {
-              "fma": "FMA14835",
-              "label": "Cystic artery"
-            },
-            {
-              "fma": "FMA14778",
-              "label": "Right hepatic artery"
-            },
-            {
-              "fma": "FMA14772",
-              "label": "Hepatic artery proper"
-            }
-          ]
         }
       ]
     },
@@ -39789,6 +41330,106 @@
     },
     {
       "type": "SUPPLIES",
+      "source": "FMA18829",
+      "target": "FMA19949",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA19949",
+          "subject_label": "Vagina",
+          "property": "arterial_supply",
+          "object": "FMA18880",
+          "object_label": "Vaginal part of right uterine artery",
+          "via": [
+            {
+              "fma": "FMA18880",
+              "label": "Vaginal part of right uterine artery"
+            },
+            {
+              "fma": "FMA18876",
+              "label": "Vaginal part of uterine artery"
+            },
+            {
+              "fma": "FMA18829",
+              "label": "Uterine artery"
+            }
+          ]
+        },
+        {
+          "subject": "FMA19949",
+          "subject_label": "Vagina",
+          "property": "arterial_supply",
+          "object": "FMA18881",
+          "object_label": "Vaginal part of left uterine artery",
+          "via": [
+            {
+              "fma": "FMA18881",
+              "label": "Vaginal part of left uterine artery"
+            },
+            {
+              "fma": "FMA18876",
+              "label": "Vaginal part of uterine artery"
+            },
+            {
+              "fma": "FMA18829",
+              "label": "Uterine artery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA18829",
+      "target": "FMA9704",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA15571",
+          "subject_label": "Right ureter",
+          "property": "arterial_supply",
+          "object": "FMA20937",
+          "object_label": "Ureteral part of right uterine artery",
+          "via": [
+            {
+              "fma": "FMA20937",
+              "label": "Ureteral part of right uterine artery"
+            },
+            {
+              "fma": "FMA20936",
+              "label": "Ureteral part of uterine artery"
+            },
+            {
+              "fma": "FMA18829",
+              "label": "Uterine artery"
+            }
+          ]
+        },
+        {
+          "subject": "FMA15572",
+          "subject_label": "Left ureter",
+          "property": "arterial_supply",
+          "object": "FMA20938",
+          "object_label": "Ureteral part of left uterine artery",
+          "via": [
+            {
+              "fma": "FMA20938",
+              "label": "Ureteral part of left uterine artery"
+            },
+            {
+              "fma": "FMA20936",
+              "label": "Ureteral part of uterine artery"
+            },
+            {
+              "fma": "FMA18829",
+              "label": "Uterine artery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
       "source": "FMA18835",
       "target": "FMA19667",
       "modality": "",
@@ -39870,6 +41511,56 @@
             {
               "fma": "FMA20903",
               "label": "Urethral artery"
+            },
+            {
+              "fma": "FMA18835",
+              "label": "Internal pudendal artery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA18835",
+      "target": "FMA19949",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA19949",
+          "subject_label": "Vagina",
+          "property": "arterial_supply",
+          "object": "FMA20901",
+          "object_label": "Right vestibular bulb artery",
+          "via": [
+            {
+              "fma": "FMA20901",
+              "label": "Right vestibular bulb artery"
+            },
+            {
+              "fma": "FMA20900",
+              "label": "Vestibular bulb artery"
+            },
+            {
+              "fma": "FMA18835",
+              "label": "Internal pudendal artery"
+            }
+          ]
+        },
+        {
+          "subject": "FMA19949",
+          "subject_label": "Vagina",
+          "property": "arterial_supply",
+          "object": "FMA20902",
+          "object_label": "Left vestibular bulb artery",
+          "via": [
+            {
+              "fma": "FMA20902",
+              "label": "Left vestibular bulb artery"
+            },
+            {
+              "fma": "FMA20900",
+              "label": "Vestibular bulb artery"
             },
             {
               "fma": "FMA18835",
@@ -40285,6 +41976,137 @@
     },
     {
       "type": "SUPPLIES",
+      "source": "FMA3862",
+      "target": "FMA7098",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA7098",
+          "subject_label": "Right ventricle",
+          "property": "arterial_supply",
+          "object": "FMA13914",
+          "object_label": "Anterior branch of anterior interventricular branch of left coronary artery",
+          "via": [
+            {
+              "fma": "FMA13914",
+              "label": "Anterior branch of anterior interventricular branch of left coronary artery"
+            },
+            {
+              "fma": "FMA3862",
+              "label": "Anterior interventricular branch of left coronary artery"
+            }
+          ]
+        },
+        {
+          "subject": "FMA7098",
+          "subject_label": "Right ventricle",
+          "property": "arterial_supply",
+          "object": "FMA3862",
+          "object_label": "Anterior interventricular branch of left coronary artery"
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA3862",
+      "target": "FMA7101",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA7101",
+          "subject_label": "Left ventricle",
+          "property": "arterial_supply",
+          "object": "FMA13914",
+          "object_label": "Anterior branch of anterior interventricular branch of left coronary artery",
+          "via": [
+            {
+              "fma": "FMA13914",
+              "label": "Anterior branch of anterior interventricular branch of left coronary artery"
+            },
+            {
+              "fma": "FMA3862",
+              "label": "Anterior interventricular branch of left coronary artery"
+            }
+          ]
+        },
+        {
+          "subject": "FMA7101",
+          "subject_label": "Left ventricle",
+          "property": "arterial_supply",
+          "object": "FMA3862",
+          "object_label": "Anterior interventricular branch of left coronary artery"
+        },
+        {
+          "subject": "FMA7101",
+          "subject_label": "Left ventricle",
+          "property": "arterial_supply",
+          "object": "FMA3878",
+          "object_label": "Left anterior branch of anterior interventricular branch of left coronary artery",
+          "via": [
+            {
+              "fma": "FMA3878",
+              "label": "Left anterior branch of anterior interventricular branch of left coronary artery"
+            },
+            {
+              "fma": "FMA3862",
+              "label": "Anterior interventricular branch of left coronary artery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA3862",
+      "target": "FMA7133",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA7133",
+          "subject_label": "Interventricular septum",
+          "property": "arterial_supply",
+          "object": "FMA13914",
+          "object_label": "Anterior branch of anterior interventricular branch of left coronary artery",
+          "via": [
+            {
+              "fma": "FMA13914",
+              "label": "Anterior branch of anterior interventricular branch of left coronary artery"
+            },
+            {
+              "fma": "FMA3862",
+              "label": "Anterior interventricular branch of left coronary artery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA3862",
+      "target": "FMA7260",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA7260",
+          "subject_label": "Anterior papillary muscle of right ventricle",
+          "property": "arterial_supply",
+          "object": "FMA3870",
+          "object_label": "Right anterior branch of anterior interventricular branch of left coronary artery",
+          "via": [
+            {
+              "fma": "FMA3870",
+              "label": "Right anterior branch of anterior interventricular branch of left coronary artery"
+            },
+            {
+              "fma": "FMA3862",
+              "label": "Anterior interventricular branch of left coronary artery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
       "source": "FMA3895",
       "target": "FMA7097",
       "modality": "",
@@ -40350,42 +42172,8 @@
           "subject": "FMA7101",
           "subject_label": "Left ventricle",
           "property": "arterial_supply",
-          "object": "FMA13905",
-          "object_label": "Posterior ventricular branch of circumflex coronary artery",
-          "via": [
-            {
-              "fma": "FMA13905",
-              "label": "Posterior ventricular branch of circumflex coronary artery"
-            },
-            {
-              "fma": "FMA3895",
-              "label": "Circumflex branch of left coronary artery"
-            }
-          ]
-        },
-        {
-          "subject": "FMA7101",
-          "subject_label": "Left ventricle",
-          "property": "arterial_supply",
           "object": "FMA3895",
           "object_label": "Circumflex branch of left coronary artery"
-        },
-        {
-          "subject": "FMA7101",
-          "subject_label": "Left ventricle",
-          "property": "arterial_supply",
-          "object": "FMA3902",
-          "object_label": "Left marginal artery",
-          "via": [
-            {
-              "fma": "FMA3902",
-              "label": "Left marginal artery"
-            },
-            {
-              "fma": "FMA3895",
-              "label": "Circumflex branch of left coronary artery"
-            }
-          ]
         },
         {
           "subject": "FMA7101",
@@ -40420,6 +42208,21 @@
               "label": "Circumflex branch of left coronary artery"
             }
           ]
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA3902",
+      "target": "FMA7101",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA7101",
+          "subject_label": "Left ventricle",
+          "property": "arterial_supply",
+          "object": "FMA3902",
+          "object_label": "Left marginal artery"
         }
       ]
     },
@@ -41355,6 +43158,21 @@
     },
     {
       "type": "SUPPLIES",
+      "source": "FMA49795",
+      "target": "FMA55023",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA55023",
+          "subject_label": "Hard palate",
+          "property": "arterial_supply",
+          "object": "FMA49795",
+          "object_label": "Greater palatine artery"
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
       "source": "FMA49927",
       "target": "FMA59101",
       "modality": "",
@@ -41483,6 +43301,31 @@
             {
               "fma": "FMA50329",
               "label": "Polar frontal artery"
+            },
+            {
+              "fma": "FMA50028",
+              "label": "Anterior cerebral artery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50028",
+      "target": "FMA61889",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA61889",
+          "subject_label": "Nucleus accumbens",
+          "property": "arterial_supply",
+          "object": "FMA50311",
+          "object_label": "Proximal medial striate artery",
+          "via": [
+            {
+              "fma": "FMA50311",
+              "label": "Proximal medial striate artery"
             },
             {
               "fma": "FMA50028",
@@ -41747,141 +43590,24 @@
     },
     {
       "type": "SUPPLIES",
-      "source": "FMA50040",
-      "target": "FMA7098",
+      "source": "FMA50079",
+      "target": "FMA61905",
       "modality": "",
       "evidence": [
         {
-          "subject": "FMA7098",
-          "subject_label": "Right ventricle",
+          "subject": "FMA61905",
+          "subject_label": "Superior temporal gyrus",
           "property": "arterial_supply",
-          "object": "FMA13914",
-          "object_label": "Anterior branch of anterior interventricular branch of left coronary artery",
+          "object": "FMA50458",
+          "object_label": "Posterior temporal artery",
           "via": [
             {
-              "fma": "FMA13914",
-              "label": "Anterior branch of anterior interventricular branch of left coronary artery"
+              "fma": "FMA50458",
+              "label": "Posterior temporal artery"
             },
             {
-              "fma": "FMA3862",
-              "label": "Anterior interventricular branch of left coronary artery"
-            },
-            {
-              "fma": "FMA50040",
-              "label": "Left coronary artery"
-            }
-          ]
-        },
-        {
-          "subject": "FMA7098",
-          "subject_label": "Right ventricle",
-          "property": "arterial_supply",
-          "object": "FMA3862",
-          "object_label": "Anterior interventricular branch of left coronary artery",
-          "via": [
-            {
-              "fma": "FMA3862",
-              "label": "Anterior interventricular branch of left coronary artery"
-            },
-            {
-              "fma": "FMA50040",
-              "label": "Left coronary artery"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "SUPPLIES",
-      "source": "FMA50040",
-      "target": "FMA7101",
-      "modality": "",
-      "evidence": [
-        {
-          "subject": "FMA7101",
-          "subject_label": "Left ventricle",
-          "property": "arterial_supply",
-          "object": "FMA13914",
-          "object_label": "Anterior branch of anterior interventricular branch of left coronary artery",
-          "via": [
-            {
-              "fma": "FMA13914",
-              "label": "Anterior branch of anterior interventricular branch of left coronary artery"
-            },
-            {
-              "fma": "FMA3862",
-              "label": "Anterior interventricular branch of left coronary artery"
-            },
-            {
-              "fma": "FMA50040",
-              "label": "Left coronary artery"
-            }
-          ]
-        },
-        {
-          "subject": "FMA7101",
-          "subject_label": "Left ventricle",
-          "property": "arterial_supply",
-          "object": "FMA3862",
-          "object_label": "Anterior interventricular branch of left coronary artery",
-          "via": [
-            {
-              "fma": "FMA3862",
-              "label": "Anterior interventricular branch of left coronary artery"
-            },
-            {
-              "fma": "FMA50040",
-              "label": "Left coronary artery"
-            }
-          ]
-        },
-        {
-          "subject": "FMA7101",
-          "subject_label": "Left ventricle",
-          "property": "arterial_supply",
-          "object": "FMA3878",
-          "object_label": "Left anterior branch of anterior interventricular branch of left coronary artery",
-          "via": [
-            {
-              "fma": "FMA3878",
-              "label": "Left anterior branch of anterior interventricular branch of left coronary artery"
-            },
-            {
-              "fma": "FMA3862",
-              "label": "Anterior interventricular branch of left coronary artery"
-            },
-            {
-              "fma": "FMA50040",
-              "label": "Left coronary artery"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "SUPPLIES",
-      "source": "FMA50040",
-      "target": "FMA7260",
-      "modality": "",
-      "evidence": [
-        {
-          "subject": "FMA7260",
-          "subject_label": "Anterior papillary muscle of right ventricle",
-          "property": "arterial_supply",
-          "object": "FMA3870",
-          "object_label": "Right anterior branch of anterior interventricular branch of left coronary artery",
-          "via": [
-            {
-              "fma": "FMA3870",
-              "label": "Right anterior branch of anterior interventricular branch of left coronary artery"
-            },
-            {
-              "fma": "FMA3862",
-              "label": "Anterior interventricular branch of left coronary artery"
-            },
-            {
-              "fma": "FMA50040",
-              "label": "Left coronary artery"
+              "fma": "FMA50079",
+              "label": "Middle cerebral artery"
             }
           ]
         }
@@ -41971,6 +43697,56 @@
         {
           "subject": "FMA61918",
           "subject_label": "Parahippocampal gyrus",
+          "property": "arterial_supply",
+          "object": "FMA50458",
+          "object_label": "Posterior temporal artery",
+          "via": [
+            {
+              "fma": "FMA50458",
+              "label": "Posterior temporal artery"
+            },
+            {
+              "fma": "FMA50079",
+              "label": "Middle cerebral artery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50079",
+      "target": "FMA67555",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA67555",
+          "subject_label": "Long insular gyrus",
+          "property": "arterial_supply",
+          "object": "FMA50434",
+          "object_label": "Insular artery",
+          "via": [
+            {
+              "fma": "FMA50434",
+              "label": "Insular artery"
+            },
+            {
+              "fma": "FMA50079",
+              "label": "Middle cerebral artery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50079",
+      "target": "FMA67966",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA67966",
+          "subject_label": "Posterior segment of parahippocampal gyrus",
           "property": "arterial_supply",
           "object": "FMA50458",
           "object_label": "Posterior temporal artery",
@@ -42140,6 +43916,31 @@
     {
       "type": "SUPPLIES",
       "source": "FMA50087",
+      "target": "FMA61941",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA61941",
+          "subject_label": "Optic radiation",
+          "property": "arterial_supply",
+          "object": "FMA50133",
+          "object_label": "Branch of anterior choroidal artery to optic radiation",
+          "via": [
+            {
+              "fma": "FMA50133",
+              "label": "Branch of anterior choroidal artery to optic radiation"
+            },
+            {
+              "fma": "FMA50087",
+              "label": "Anterior choroidal artery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50087",
       "target": "FMA62008",
       "modality": "",
       "evidence": [
@@ -42265,6 +44066,31 @@
     {
       "type": "SUPPLIES",
       "source": "FMA50087",
+      "target": "FMA62407",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA62407",
+          "subject_label": "Red nucleus",
+          "property": "arterial_supply",
+          "object": "FMA50126",
+          "object_label": "Branch of anterior choroidal artery to red nucleus",
+          "via": [
+            {
+              "fma": "FMA50126",
+              "label": "Branch of anterior choroidal artery to red nucleus"
+            },
+            {
+              "fma": "FMA50087",
+              "label": "Anterior choroidal artery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50087",
       "target": "FMA62493",
       "modality": "",
       "evidence": [
@@ -42278,6 +44104,31 @@
             {
               "fma": "FMA50123",
               "label": "Branch of anterior choroidal artery to hippocampus"
+            },
+            {
+              "fma": "FMA50087",
+              "label": "Anterior choroidal artery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50087",
+      "target": "FMA67947",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA67947",
+          "subject_label": "Substantia nigra",
+          "property": "arterial_supply",
+          "object": "FMA50125",
+          "object_label": "Branch of anterior choroidal artery to substantia nigra",
+          "via": [
+            {
+              "fma": "FMA50125",
+              "label": "Branch of anterior choroidal artery to substantia nigra"
             },
             {
               "fma": "FMA50087",
@@ -42344,22 +44195,53 @@
       "modality": "",
       "evidence": [
         {
+          "subject": "FMA80184",
+          "subject_label": "Posterior orbital gyrus",
+          "property": "arterial_supply",
+          "object": "FMA50328",
+          "object_label": "Medial frontobasal artery"
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50328",
+      "target": "FMA62418",
+      "modality": "",
+      "evidence": [
+        {
           "subject": "FMA62418",
           "subject_label": "Lateral orbital gyrus",
           "property": "arterial_supply",
           "object": "FMA50328",
           "object_label": "Medial frontobasal artery"
-        },
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50328",
+      "target": "FMA62419",
+      "modality": "",
+      "evidence": [
         {
           "subject": "FMA62419",
           "subject_label": "Medial orbital gyrus",
           "property": "arterial_supply",
           "object": "FMA50328",
           "object_label": "Medial frontobasal artery"
-        },
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50328",
+      "target": "FMA80183",
+      "modality": "",
+      "evidence": [
         {
-          "subject": "FMA80184",
-          "subject_label": "Posterior orbital gyrus",
+          "subject": "FMA80183",
+          "subject_label": "Intermediate orbital gyrus",
           "property": "arterial_supply",
           "object": "FMA50328",
           "object_label": "Medial frontobasal artery"
@@ -42378,6 +44260,31 @@
           "property": "arterial_supply",
           "object": "FMA50330",
           "object_label": "Callosomarginal artery"
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50330",
+      "target": "FMA61893",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA61893",
+          "subject_label": "Straight gyrus",
+          "property": "arterial_supply",
+          "object": "FMA50332",
+          "object_label": "Anteromedial frontal branch of callosomarginal artery",
+          "via": [
+            {
+              "fma": "FMA50332",
+              "label": "Anteromedial frontal branch of callosomarginal artery"
+            },
+            {
+              "fma": "FMA50330",
+              "label": "Callosomarginal artery"
+            }
+          ]
         }
       ]
     },
@@ -42408,6 +44315,106 @@
           "property": "arterial_supply",
           "object": "FMA50330",
           "object_label": "Callosomarginal artery"
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50330",
+      "target": "FMA61924",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA61924",
+          "subject_label": "Posterior cingulate gyrus",
+          "property": "arterial_supply",
+          "object": "FMA50330",
+          "object_label": "Callosomarginal artery"
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50337",
+      "target": "FMA61900",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA61900",
+          "subject_label": "Precuneus",
+          "property": "arterial_supply",
+          "object": "FMA50337",
+          "object_label": "Pericallosal artery"
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50337",
+      "target": "FMA61901",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA61901",
+          "subject_label": "Superior occipital gyrus",
+          "property": "arterial_supply",
+          "object": "FMA50337",
+          "object_label": "Pericallosal artery"
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50337",
+      "target": "FMA61903",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA61903",
+          "subject_label": "Cuneus",
+          "property": "arterial_supply",
+          "object": "FMA50337",
+          "object_label": "Pericallosal artery"
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50337",
+      "target": "FMA61924",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA61924",
+          "subject_label": "Posterior cingulate gyrus",
+          "property": "arterial_supply",
+          "object": "FMA50337",
+          "object_label": "Pericallosal artery"
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50368",
+      "target": "FMA67555",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA67555",
+          "subject_label": "Long insular gyrus",
+          "property": "arterial_supply",
+          "object": "FMA50434",
+          "object_label": "Insular artery",
+          "via": [
+            {
+              "fma": "FMA50434",
+              "label": "Insular artery"
+            },
+            {
+              "fma": "FMA50368",
+              "label": "Insular part of middle cerebral artery"
+            }
+          ]
         }
       ]
     },
@@ -42502,6 +44509,21 @@
     {
       "type": "SUPPLIES",
       "source": "FMA50379",
+      "target": "FMA61905",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA61905",
+          "subject_label": "Superior temporal gyrus",
+          "property": "arterial_supply",
+          "object": "FMA50379",
+          "object_label": "Polar temporal artery"
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50379",
       "target": "FMA61906",
       "modality": "",
       "evidence": [
@@ -42562,6 +44584,21 @@
     {
       "type": "SUPPLIES",
       "source": "FMA50382",
+      "target": "FMA61905",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA61905",
+          "subject_label": "Superior temporal gyrus",
+          "property": "arterial_supply",
+          "object": "FMA50382",
+          "object_label": "Anterior temporal artery"
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50382",
       "target": "FMA61906",
       "modality": "",
       "evidence": [
@@ -42613,6 +44650,21 @@
         {
           "subject": "FMA61918",
           "subject_label": "Parahippocampal gyrus",
+          "property": "arterial_supply",
+          "object": "FMA50382",
+          "object_label": "Anterior temporal artery"
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50382",
+      "target": "FMA67966",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA67966",
+          "subject_label": "Posterior segment of parahippocampal gyrus",
           "property": "arterial_supply",
           "object": "FMA50382",
           "object_label": "Anterior temporal artery"
@@ -42641,15 +44693,38 @@
       "modality": "",
       "evidence": [
         {
+          "subject": "FMA80184",
+          "subject_label": "Posterior orbital gyrus",
+          "property": "arterial_supply",
+          "object": "FMA50442",
+          "object_label": "Lateral frontobasal artery"
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50442",
+      "target": "FMA62418",
+      "modality": "",
+      "evidence": [
+        {
           "subject": "FMA62418",
           "subject_label": "Lateral orbital gyrus",
           "property": "arterial_supply",
           "object": "FMA50442",
           "object_label": "Lateral frontobasal artery"
-        },
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50442",
+      "target": "FMA80183",
+      "modality": "",
+      "evidence": [
         {
-          "subject": "FMA80184",
-          "subject_label": "Posterior orbital gyrus",
+          "subject": "FMA80183",
+          "subject_label": "Intermediate orbital gyrus",
           "property": "arterial_supply",
           "object": "FMA50442",
           "object_label": "Lateral frontobasal artery"
@@ -42800,6 +44875,21 @@
         {
           "subject": "FMA61898",
           "subject_label": "Angular gyrus",
+          "property": "arterial_supply",
+          "object": "FMA50488",
+          "object_label": "Posterior parietal artery"
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50488",
+      "target": "FMA61901",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA61901",
+          "subject_label": "Superior occipital gyrus",
           "property": "arterial_supply",
           "object": "FMA50488",
           "object_label": "Posterior parietal artery"
@@ -43016,6 +45106,31 @@
     {
       "type": "SUPPLIES",
       "source": "FMA50583",
+      "target": "FMA62393",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA62393",
+          "subject_label": "Midbrain tegmentum",
+          "property": "arterial_supply",
+          "object": "FMA50632",
+          "object_label": "Peduncular branch of posterior cerebral artery",
+          "via": [
+            {
+              "fma": "FMA50632",
+              "label": "Peduncular branch of posterior cerebral artery"
+            },
+            {
+              "fma": "FMA50583",
+              "label": "Posterior cerebral artery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50583",
       "target": "FMA62394",
       "modality": "",
       "evidence": [
@@ -43090,6 +45205,31 @@
     },
     {
       "type": "SUPPLIES",
+      "source": "FMA50583",
+      "target": "FMA67947",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA67947",
+          "subject_label": "Substantia nigra",
+          "property": "arterial_supply",
+          "object": "FMA50632",
+          "object_label": "Peduncular branch of posterior cerebral artery",
+          "via": [
+            {
+              "fma": "FMA50632",
+              "label": "Peduncular branch of posterior cerebral artery"
+            },
+            {
+              "fma": "FMA50583",
+              "label": "Posterior cerebral artery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
       "source": "FMA50624",
       "target": "FMA62007",
       "modality": "",
@@ -43120,6 +45260,51 @@
     },
     {
       "type": "SUPPLIES",
+      "source": "FMA50624",
+      "target": "FMA62176",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA62176",
+          "subject_label": "Lateral dorsal nucleus",
+          "property": "arterial_supply",
+          "object": "FMA50624",
+          "object_label": "Thalamoperforating artery"
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50624",
+      "target": "FMA62177",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA62177",
+          "subject_label": "Lateral posterior nucleus",
+          "property": "arterial_supply",
+          "object": "FMA50624",
+          "object_label": "Thalamoperforating artery"
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50624",
+      "target": "FMA62407",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA62407",
+          "subject_label": "Red nucleus",
+          "property": "arterial_supply",
+          "object": "FMA50624",
+          "object_label": "Thalamoperforating artery"
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
       "source": "FMA50629",
       "target": "FMA62007",
       "modality": "",
@@ -43127,6 +45312,66 @@
         {
           "subject": "FMA62007",
           "subject_label": "Thalamus",
+          "property": "arterial_supply",
+          "object": "FMA50629",
+          "object_label": "Thalamogeniculate artery"
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50629",
+      "target": "FMA62165",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA62165",
+          "subject_label": "Centromedian nucleus",
+          "property": "arterial_supply",
+          "object": "FMA50629",
+          "object_label": "Thalamogeniculate artery"
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50629",
+      "target": "FMA62166",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA62166",
+          "subject_label": "Parafascicular nucleus",
+          "property": "arterial_supply",
+          "object": "FMA50629",
+          "object_label": "Thalamogeniculate artery"
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50629",
+      "target": "FMA62177",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA62177",
+          "subject_label": "Lateral posterior nucleus",
+          "property": "arterial_supply",
+          "object": "FMA50629",
+          "object_label": "Thalamogeniculate artery"
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50629",
+      "target": "FMA62186",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA62186",
+          "subject_label": "Ventral lateral nucleus",
           "property": "arterial_supply",
           "object": "FMA50629",
           "object_label": "Thalamogeniculate artery"
@@ -43210,6 +45455,21 @@
     },
     {
       "type": "SUPPLIES",
+      "source": "FMA50633",
+      "target": "FMA61901",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA61901",
+          "subject_label": "Superior occipital gyrus",
+          "property": "arterial_supply",
+          "object": "FMA50633",
+          "object_label": "Lateral occipital artery"
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
       "source": "FMA50638",
       "target": "FMA61899",
       "modality": "",
@@ -43224,6 +45484,130 @@
             {
               "fma": "FMA50654",
               "label": "Parietal occipital artery"
+            },
+            {
+              "fma": "FMA50638",
+              "label": "Medial occipital artery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50638",
+      "target": "FMA61900",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA61900",
+          "subject_label": "Precuneus",
+          "property": "arterial_supply",
+          "object": "FMA50654",
+          "object_label": "Parietal occipital artery",
+          "via": [
+            {
+              "fma": "FMA50654",
+              "label": "Parietal occipital artery"
+            },
+            {
+              "fma": "FMA50638",
+              "label": "Medial occipital artery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50638",
+      "target": "FMA61901",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA61901",
+          "subject_label": "Superior occipital gyrus",
+          "property": "arterial_supply",
+          "object": "FMA50638",
+          "object_label": "Medial occipital artery"
+        },
+        {
+          "subject": "FMA61901",
+          "subject_label": "Superior occipital gyrus",
+          "property": "arterial_supply",
+          "object": "FMA50654",
+          "object_label": "Parietal occipital artery",
+          "via": [
+            {
+              "fma": "FMA50654",
+              "label": "Parietal occipital artery"
+            },
+            {
+              "fma": "FMA50638",
+              "label": "Medial occipital artery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50638",
+      "target": "FMA61903",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA61903",
+          "subject_label": "Cuneus",
+          "property": "arterial_supply",
+          "object": "FMA50654",
+          "object_label": "Parietal occipital artery",
+          "via": [
+            {
+              "fma": "FMA50654",
+              "label": "Parietal occipital artery"
+            },
+            {
+              "fma": "FMA50638",
+              "label": "Medial occipital artery"
+            }
+          ]
+        },
+        {
+          "subject": "FMA61903",
+          "subject_label": "Cuneus",
+          "property": "arterial_supply",
+          "object": "FMA50655",
+          "object_label": "Calcarine artery",
+          "via": [
+            {
+              "fma": "FMA50655",
+              "label": "Calcarine artery"
+            },
+            {
+              "fma": "FMA50638",
+              "label": "Medial occipital artery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA50638",
+      "target": "FMA61904",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA61904",
+          "subject_label": "Lingual gyrus",
+          "property": "arterial_supply",
+          "object": "FMA50655",
+          "object_label": "Calcarine artery",
+          "via": [
+            {
+              "fma": "FMA50655",
+              "label": "Calcarine artery"
             },
             {
               "fma": "FMA50638",
@@ -43413,6 +45797,144 @@
             {
               "fma": "FMA18832",
               "label": "Vaginal artery"
+            },
+            {
+              "fma": "FMA69797",
+              "label": "Anterior division of internal iliac artery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA69797",
+      "target": "FMA15908",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA15908",
+          "subject_label": "Fundus of urinary bladder",
+          "property": "arterial_supply",
+          "object": "FMA18823",
+          "object_label": "Inferior vesical artery",
+          "via": [
+            {
+              "fma": "FMA18823",
+              "label": "Inferior vesical artery"
+            },
+            {
+              "fma": "FMA69797",
+              "label": "Anterior division of internal iliac artery"
+            }
+          ]
+        },
+        {
+          "subject": "FMA15908",
+          "subject_label": "Fundus of urinary bladder",
+          "property": "arterial_supply",
+          "object": "FMA18824",
+          "object_label": "Right inferior vesical artery",
+          "via": [
+            {
+              "fma": "FMA18824",
+              "label": "Right inferior vesical artery"
+            },
+            {
+              "fma": "FMA18823",
+              "label": "Inferior vesical artery"
+            },
+            {
+              "fma": "FMA69797",
+              "label": "Anterior division of internal iliac artery"
+            }
+          ]
+        },
+        {
+          "subject": "FMA15908",
+          "subject_label": "Fundus of urinary bladder",
+          "property": "arterial_supply",
+          "object": "FMA18825",
+          "object_label": "Left inferior vesical artery",
+          "via": [
+            {
+              "fma": "FMA18825",
+              "label": "Left inferior vesical artery"
+            },
+            {
+              "fma": "FMA18823",
+              "label": "Inferior vesical artery"
+            },
+            {
+              "fma": "FMA69797",
+              "label": "Anterior division of internal iliac artery"
+            }
+          ]
+        },
+        {
+          "subject": "FMA15908",
+          "subject_label": "Fundus of urinary bladder",
+          "property": "arterial_supply",
+          "object": "FMA20963",
+          "object_label": "Fundal part of inferior vesical artery",
+          "via": [
+            {
+              "fma": "FMA20963",
+              "label": "Fundal part of inferior vesical artery"
+            },
+            {
+              "fma": "FMA18823",
+              "label": "Inferior vesical artery"
+            },
+            {
+              "fma": "FMA69797",
+              "label": "Anterior division of internal iliac artery"
+            }
+          ]
+        },
+        {
+          "subject": "FMA15908",
+          "subject_label": "Fundus of urinary bladder",
+          "property": "arterial_supply",
+          "object": "FMA20964",
+          "object_label": "Fundal part of right inferior vesical artery",
+          "via": [
+            {
+              "fma": "FMA20964",
+              "label": "Fundal part of right inferior vesical artery"
+            },
+            {
+              "fma": "FMA20963",
+              "label": "Fundal part of inferior vesical artery"
+            },
+            {
+              "fma": "FMA18823",
+              "label": "Inferior vesical artery"
+            },
+            {
+              "fma": "FMA69797",
+              "label": "Anterior division of internal iliac artery"
+            }
+          ]
+        },
+        {
+          "subject": "FMA15908",
+          "subject_label": "Fundus of urinary bladder",
+          "property": "arterial_supply",
+          "object": "FMA20965",
+          "object_label": "Fundal part of left inferior vesical artery",
+          "via": [
+            {
+              "fma": "FMA20965",
+              "label": "Fundal part of left inferior vesical artery"
+            },
+            {
+              "fma": "FMA20963",
+              "label": "Fundal part of inferior vesical artery"
+            },
+            {
+              "fma": "FMA18823",
+              "label": "Inferior vesical artery"
             },
             {
               "fma": "FMA69797",
@@ -43701,6 +46223,106 @@
     {
       "type": "SUPPLIES",
       "source": "FMA69797",
+      "target": "FMA19949",
+      "modality": "",
+      "evidence": [
+        {
+          "subject": "FMA19949",
+          "subject_label": "Vagina",
+          "property": "arterial_supply",
+          "object": "FMA18833",
+          "object_label": "Right vaginal artery",
+          "via": [
+            {
+              "fma": "FMA18833",
+              "label": "Right vaginal artery"
+            },
+            {
+              "fma": "FMA18832",
+              "label": "Vaginal artery"
+            },
+            {
+              "fma": "FMA69797",
+              "label": "Anterior division of internal iliac artery"
+            }
+          ]
+        },
+        {
+          "subject": "FMA19949",
+          "subject_label": "Vagina",
+          "property": "arterial_supply",
+          "object": "FMA18834",
+          "object_label": "Left vaginal artery",
+          "via": [
+            {
+              "fma": "FMA18834",
+              "label": "Left vaginal artery"
+            },
+            {
+              "fma": "FMA18832",
+              "label": "Vaginal artery"
+            },
+            {
+              "fma": "FMA69797",
+              "label": "Anterior division of internal iliac artery"
+            }
+          ]
+        },
+        {
+          "subject": "FMA19949",
+          "subject_label": "Vagina",
+          "property": "arterial_supply",
+          "object": "FMA21111",
+          "object_label": "Vaginal branch of right middle rectal artery",
+          "via": [
+            {
+              "fma": "FMA21111",
+              "label": "Vaginal branch of right middle rectal artery"
+            },
+            {
+              "fma": "FMA21110",
+              "label": "Vaginal part of middle rectal artery"
+            },
+            {
+              "fma": "FMA18826",
+              "label": "Middle rectal artery"
+            },
+            {
+              "fma": "FMA69797",
+              "label": "Anterior division of internal iliac artery"
+            }
+          ]
+        },
+        {
+          "subject": "FMA19949",
+          "subject_label": "Vagina",
+          "property": "arterial_supply",
+          "object": "FMA21112",
+          "object_label": "Vaginal branch of left middle rectal artery",
+          "via": [
+            {
+              "fma": "FMA21112",
+              "label": "Vaginal branch of left middle rectal artery"
+            },
+            {
+              "fma": "FMA21110",
+              "label": "Vaginal part of middle rectal artery"
+            },
+            {
+              "fma": "FMA18826",
+              "label": "Middle rectal artery"
+            },
+            {
+              "fma": "FMA69797",
+              "label": "Anterior division of internal iliac artery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "FMA69797",
       "target": "FMA9600",
       "modality": "",
       "evidence": [
@@ -43837,31 +46459,6 @@
           "subject": "FMA15571",
           "subject_label": "Right ureter",
           "property": "arterial_supply",
-          "object": "FMA20937",
-          "object_label": "Ureteral part of right uterine artery",
-          "via": [
-            {
-              "fma": "FMA20937",
-              "label": "Ureteral part of right uterine artery"
-            },
-            {
-              "fma": "FMA20936",
-              "label": "Ureteral part of uterine artery"
-            },
-            {
-              "fma": "FMA18829",
-              "label": "Uterine artery"
-            },
-            {
-              "fma": "FMA69797",
-              "label": "Anterior division of internal iliac artery"
-            }
-          ]
-        },
-        {
-          "subject": "FMA15571",
-          "subject_label": "Right ureter",
-          "property": "arterial_supply",
           "object": "FMA20961",
           "object_label": "Ureteral part of right inferior vesical artery",
           "via": [
@@ -43897,31 +46494,6 @@
             {
               "fma": "FMA18823",
               "label": "Inferior vesical artery"
-            },
-            {
-              "fma": "FMA69797",
-              "label": "Anterior division of internal iliac artery"
-            }
-          ]
-        },
-        {
-          "subject": "FMA15572",
-          "subject_label": "Left ureter",
-          "property": "arterial_supply",
-          "object": "FMA20938",
-          "object_label": "Ureteral part of left uterine artery",
-          "via": [
-            {
-              "fma": "FMA20938",
-              "label": "Ureteral part of left uterine artery"
-            },
-            {
-              "fma": "FMA20936",
-              "label": "Ureteral part of uterine artery"
-            },
-            {
-              "fma": "FMA18829",
-              "label": "Uterine artery"
             },
             {
               "fma": "FMA69797",
@@ -44162,6 +46734,121 @@
       ]
     },
     {
+      "type": "ATTACHED_TO",
+      "source": "FMA7234",
+      "target": "FMA7234",
+      "reason": "Reflexiva: el objeto corresponde a la misma estructura.",
+      "evidence": [
+        {
+          "subject": "FMA7234",
+          "subject_label": "Tricuspid valve",
+          "property": "attaches_to",
+          "object": "FMA9500",
+          "object_label": "Fibrous ring of tricuspid valve",
+          "via": [
+            {
+              "fma": "FMA9500",
+              "label": "Fibrous ring of tricuspid valve"
+            },
+            {
+              "fma": "FMA7234",
+              "label": "Tricuspid valve"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ATTACHED_TO",
+      "source": "FMA7235",
+      "target": "FMA7235",
+      "reason": "Reflexiva: el objeto corresponde a la misma estructura.",
+      "evidence": [
+        {
+          "subject": "FMA7235",
+          "subject_label": "Mitral valve",
+          "property": "attaches_to",
+          "object": "FMA9498",
+          "object_label": "Fibrous ring of mitral valve",
+          "via": [
+            {
+              "fma": "FMA9498",
+              "label": "Fibrous ring of mitral valve"
+            },
+            {
+              "fma": "FMA7235",
+              "label": "Mitral valve"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ATTACHED_TO",
+      "source": "FMA7236",
+      "target": "FMA7236",
+      "reason": "Reflexiva: el objeto corresponde a la misma estructura.",
+      "evidence": [
+        {
+          "subject": "FMA7236",
+          "subject_label": "Aortic valve",
+          "property": "attaches_to",
+          "object": "FMA9502",
+          "object_label": "Fibrous ring of aortic valve",
+          "via": [
+            {
+              "fma": "FMA9502",
+              "label": "Fibrous ring of aortic valve"
+            },
+            {
+              "fma": "FMA7236",
+              "label": "Aortic valve"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ATTACHED_TO",
+      "source": "FMA7246",
+      "target": "FMA7246",
+      "reason": "Reflexiva: el objeto corresponde a la misma estructura.",
+      "evidence": [
+        {
+          "subject": "FMA7246",
+          "subject_label": "Pulmonary valve",
+          "property": "attaches_to",
+          "object": "FMA9503",
+          "object_label": "Fibrous ring of pulmonary valve",
+          "via": [
+            {
+              "fma": "FMA9503",
+              "label": "Fibrous ring of pulmonary valve"
+            },
+            {
+              "fma": "FMA7246",
+              "label": "Pulmonary valve"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "BRANCH_OF",
+      "source": "FMA14769",
+      "target": "FMA14769",
+      "reason": "Reflexiva: el objeto corresponde a la misma estructura.",
+      "evidence": [
+        {
+          "subject": "FMA14834",
+          "subject_label": "Accessory left gastric artery",
+          "property": "branch_of",
+          "object": "FMA14779",
+          "object_label": "Left hepatic artery"
+        }
+      ]
+    },
+    {
       "type": "BRANCH_OF",
       "source": "FMA292885",
       "target": "FMA22730",
@@ -44272,6 +46959,156 @@
           "property": "branch_of",
           "object": "FMA8755",
           "object_label": "Segmental pulmonary artery"
+        }
+      ]
+    },
+    {
+      "type": "CONTINUES_AS",
+      "source": "FMA15575",
+      "target": "FMA9704",
+      "reason": "Ambas estructuras deben ser de la misma familia (nervios o vasos).",
+      "evidence": [
+        {
+          "subject": "FMA15575",
+          "subject_label": "Renal pelvis",
+          "property": "continuous_distally_with",
+          "object": "FMA9704",
+          "object_label": "Ureter"
+        },
+        {
+          "subject": "FMA15578",
+          "subject_label": "Right renal pelvis",
+          "property": "continuous_distally_with",
+          "object": "FMA15571",
+          "object_label": "Right ureter"
+        },
+        {
+          "subject": "FMA15579",
+          "subject_label": "Left renal pelvis",
+          "property": "continuous_distally_with",
+          "object": "FMA15572",
+          "object_label": "Left ureter"
+        }
+      ]
+    },
+    {
+      "type": "CONTINUES_AS",
+      "source": "FMA15613",
+      "target": "FMA15575",
+      "reason": "Ambas estructuras deben ser de la misma familia (nervios o vasos).",
+      "evidence": [
+        {
+          "subject": "FMA18676",
+          "subject_label": "Superior major calyx",
+          "property": "continuous_distally_with",
+          "object": "FMA15575",
+          "object_label": "Renal pelvis"
+        },
+        {
+          "subject": "FMA18677",
+          "subject_label": "Intermediate major calyx",
+          "property": "continuous_distally_with",
+          "object": "FMA15575",
+          "object_label": "Renal pelvis"
+        },
+        {
+          "subject": "FMA18678",
+          "subject_label": "Inferior major calyx",
+          "property": "continuous_distally_with",
+          "object": "FMA15575",
+          "object_label": "Renal pelvis"
+        },
+        {
+          "subject": "FMA18679",
+          "subject_label": "Right superior major calyx",
+          "property": "continuous_distally_with",
+          "object": "FMA15578",
+          "object_label": "Right renal pelvis"
+        },
+        {
+          "subject": "FMA18680",
+          "subject_label": "Left superior major calyx",
+          "property": "continuous_distally_with",
+          "object": "FMA15579",
+          "object_label": "Left renal pelvis"
+        },
+        {
+          "subject": "FMA18681",
+          "subject_label": "Right intermediate major calyx",
+          "property": "continuous_distally_with",
+          "object": "FMA15578",
+          "object_label": "Right renal pelvis"
+        },
+        {
+          "subject": "FMA18682",
+          "subject_label": "Left intermediate major calyx",
+          "property": "continuous_distally_with",
+          "object": "FMA15579",
+          "object_label": "Left renal pelvis"
+        },
+        {
+          "subject": "FMA18683",
+          "subject_label": "Right inferior major calyx",
+          "property": "continuous_distally_with",
+          "object": "FMA15578",
+          "object_label": "Right renal pelvis"
+        },
+        {
+          "subject": "FMA18684",
+          "subject_label": "Left inferior major calyx",
+          "property": "continuous_distally_with",
+          "object": "FMA15579",
+          "object_label": "Left renal pelvis"
+        }
+      ]
+    },
+    {
+      "type": "CONTINUES_AS",
+      "source": "FMA15614",
+      "target": "FMA15613",
+      "reason": "Ambas estructuras deben ser de la misma familia (nervios o vasos).",
+      "evidence": [
+        {
+          "subject": "FMA18725",
+          "subject_label": "Anterior superior minor calyx",
+          "property": "continuous_distally_with",
+          "object": "FMA18676",
+          "object_label": "Superior major calyx"
+        },
+        {
+          "subject": "FMA21606",
+          "subject_label": "Posterior superior minor calyx",
+          "property": "continuous_distally_with",
+          "object": "FMA18676",
+          "object_label": "Superior major calyx"
+        },
+        {
+          "subject": "FMA21607",
+          "subject_label": "Anterior intermediate minor calyx",
+          "property": "continuous_distally_with",
+          "object": "FMA18677",
+          "object_label": "Intermediate major calyx"
+        },
+        {
+          "subject": "FMA21609",
+          "subject_label": "Posterior intermediate minor calyx",
+          "property": "continuous_distally_with",
+          "object": "FMA18677",
+          "object_label": "Intermediate major calyx"
+        },
+        {
+          "subject": "FMA21611",
+          "subject_label": "Anterior inferior minor calyx",
+          "property": "continuous_distally_with",
+          "object": "FMA18678",
+          "object_label": "Inferior major calyx"
+        },
+        {
+          "subject": "FMA21612",
+          "subject_label": "Posterior inferior minor calyx",
+          "property": "continuous_distally_with",
+          "object": "FMA18678",
+          "object_label": "Inferior major calyx"
         }
       ]
     },
@@ -44437,6 +47274,276 @@
           "property": "continuous_distally_with",
           "object": "FMA7432",
           "object_label": "Left inferior lobar bronchus"
+        }
+      ]
+    },
+    {
+      "type": "CONTINUES_AS",
+      "source": "FMA7397",
+      "target": "FMA13270",
+      "reason": "Ambas estructuras deben ser de la misma familia (nervios o vasos).",
+      "evidence": [
+        {
+          "subject": "FMA7397",
+          "subject_label": "Right superior lobar bronchus",
+          "property": "continuous_distally_with",
+          "object": "FMA7398",
+          "object_label": "Right apical segmental bronchus"
+        }
+      ]
+    },
+    {
+      "type": "CONTINUES_AS",
+      "source": "FMA7397",
+      "target": "FMA13271",
+      "reason": "Ambas estructuras deben ser de la misma familia (nervios o vasos).",
+      "evidence": [
+        {
+          "subject": "FMA7397",
+          "subject_label": "Right superior lobar bronchus",
+          "property": "continuous_distally_with",
+          "object": "FMA7400",
+          "object_label": "Right anterior segmental bronchus"
+        }
+      ]
+    },
+    {
+      "type": "CONTINUES_AS",
+      "source": "FMA7397",
+      "target": "FMA13272",
+      "reason": "Ambas estructuras deben ser de la misma familia (nervios o vasos).",
+      "evidence": [
+        {
+          "subject": "FMA7397",
+          "subject_label": "Right superior lobar bronchus",
+          "property": "continuous_distally_with",
+          "object": "FMA7399",
+          "object_label": "Right posterior segmental bronchus"
+        }
+      ]
+    },
+    {
+      "type": "CONTINUES_AS",
+      "source": "FMA7401",
+      "target": "FMA7402",
+      "reason": "Ambas estructuras deben ser de la misma familia (nervios o vasos).",
+      "evidence": [
+        {
+          "subject": "FMA7401",
+          "subject_label": "Middle lobar bronchus",
+          "property": "continuous_distally_with",
+          "object": "FMA7402",
+          "object_label": "Lateral segmental bronchus"
+        }
+      ]
+    },
+    {
+      "type": "CONTINUES_AS",
+      "source": "FMA7401",
+      "target": "FMA7403",
+      "reason": "Ambas estructuras deben ser de la misma familia (nervios o vasos).",
+      "evidence": [
+        {
+          "subject": "FMA7401",
+          "subject_label": "Middle lobar bronchus",
+          "property": "continuous_distally_with",
+          "object": "FMA7403",
+          "object_label": "Medial segmental bronchus"
+        }
+      ]
+    },
+    {
+      "type": "CONTINUES_AS",
+      "source": "FMA7404",
+      "target": "FMA13268",
+      "reason": "Ambas estructuras deben ser de la misma familia (nervios o vasos).",
+      "evidence": [
+        {
+          "subject": "FMA7404",
+          "subject_label": "Right inferior lobar bronchus",
+          "property": "continuous_distally_with",
+          "object": "FMA7420",
+          "object_label": "Right posterior basal segmental bronchus"
+        }
+      ]
+    },
+    {
+      "type": "CONTINUES_AS",
+      "source": "FMA7404",
+      "target": "FMA13269",
+      "reason": "Ambas estructuras deben ser de la misma familia (nervios o vasos).",
+      "evidence": [
+        {
+          "subject": "FMA7404",
+          "subject_label": "Right inferior lobar bronchus",
+          "property": "continuous_distally_with",
+          "object": "FMA7419",
+          "object_label": "Right lateral basal segmental bronchus"
+        }
+      ]
+    },
+    {
+      "type": "CONTINUES_AS",
+      "source": "FMA7404",
+      "target": "FMA13273",
+      "reason": "Ambas estructuras deben ser de la misma familia (nervios o vasos).",
+      "evidence": [
+        {
+          "subject": "FMA7404",
+          "subject_label": "Right inferior lobar bronchus",
+          "property": "continuous_distally_with",
+          "object": "FMA7416",
+          "object_label": "Right superior segmental bronchus"
+        }
+      ]
+    },
+    {
+      "type": "CONTINUES_AS",
+      "source": "FMA7404",
+      "target": "FMA13275",
+      "reason": "Ambas estructuras deben ser de la misma familia (nervios o vasos).",
+      "evidence": [
+        {
+          "subject": "FMA7404",
+          "subject_label": "Right inferior lobar bronchus",
+          "property": "continuous_distally_with",
+          "object": "FMA7417",
+          "object_label": "Right medial basal segmental bronchus"
+        }
+      ]
+    },
+    {
+      "type": "CONTINUES_AS",
+      "source": "FMA7404",
+      "target": "FMA13276",
+      "reason": "Ambas estructuras deben ser de la misma familia (nervios o vasos).",
+      "evidence": [
+        {
+          "subject": "FMA7404",
+          "subject_label": "Right inferior lobar bronchus",
+          "property": "continuous_distally_with",
+          "object": "FMA7418",
+          "object_label": "Right anterior basal segmental bronchus"
+        }
+      ]
+    },
+    {
+      "type": "CONTINUES_AS",
+      "source": "FMA7423",
+      "target": "FMA13270",
+      "reason": "Ambas estructuras deben ser de la misma familia (nervios o vasos).",
+      "evidence": [
+        {
+          "subject": "FMA7423",
+          "subject_label": "Left superior lobar bronchus",
+          "property": "continuous_distally_with",
+          "object": "FMA7426",
+          "object_label": "Left apical segmental bronchus"
+        }
+      ]
+    },
+    {
+      "type": "CONTINUES_AS",
+      "source": "FMA7423",
+      "target": "FMA13271",
+      "reason": "Ambas estructuras deben ser de la misma familia (nervios o vasos).",
+      "evidence": [
+        {
+          "subject": "FMA7423",
+          "subject_label": "Left superior lobar bronchus",
+          "property": "continuous_distally_with",
+          "object": "FMA7428",
+          "object_label": "Left anterior segmental bronchus"
+        }
+      ]
+    },
+    {
+      "type": "CONTINUES_AS",
+      "source": "FMA7423",
+      "target": "FMA13272",
+      "reason": "Ambas estructuras deben ser de la misma familia (nervios o vasos).",
+      "evidence": [
+        {
+          "subject": "FMA7423",
+          "subject_label": "Left superior lobar bronchus",
+          "property": "continuous_distally_with",
+          "object": "FMA7427",
+          "object_label": "Left posterior segmental bronchus"
+        }
+      ]
+    },
+    {
+      "type": "CONTINUES_AS",
+      "source": "FMA7432",
+      "target": "FMA13268",
+      "reason": "Ambas estructuras deben ser de la misma familia (nervios o vasos).",
+      "evidence": [
+        {
+          "subject": "FMA7432",
+          "subject_label": "Left inferior lobar bronchus",
+          "property": "continuous_distally_with",
+          "object": "FMA7508",
+          "object_label": "Left posterior basal segmental bronchus"
+        }
+      ]
+    },
+    {
+      "type": "CONTINUES_AS",
+      "source": "FMA7432",
+      "target": "FMA13269",
+      "reason": "Ambas estructuras deben ser de la misma familia (nervios o vasos).",
+      "evidence": [
+        {
+          "subject": "FMA7432",
+          "subject_label": "Left inferior lobar bronchus",
+          "property": "continuous_distally_with",
+          "object": "FMA7507",
+          "object_label": "Left lateral basal segmental bronchus"
+        }
+      ]
+    },
+    {
+      "type": "CONTINUES_AS",
+      "source": "FMA7432",
+      "target": "FMA13273",
+      "reason": "Ambas estructuras deben ser de la misma familia (nervios o vasos).",
+      "evidence": [
+        {
+          "subject": "FMA7432",
+          "subject_label": "Left inferior lobar bronchus",
+          "property": "continuous_distally_with",
+          "object": "FMA7504",
+          "object_label": "Left superior segmental bronchus"
+        }
+      ]
+    },
+    {
+      "type": "CONTINUES_AS",
+      "source": "FMA7432",
+      "target": "FMA13275",
+      "reason": "Ambas estructuras deben ser de la misma familia (nervios o vasos).",
+      "evidence": [
+        {
+          "subject": "FMA7432",
+          "subject_label": "Left inferior lobar bronchus",
+          "property": "continuous_distally_with",
+          "object": "FMA7505",
+          "object_label": "Left medial basal segmental bronchus"
+        }
+      ]
+    },
+    {
+      "type": "CONTINUES_AS",
+      "source": "FMA7432",
+      "target": "FMA13276",
+      "reason": "Ambas estructuras deben ser de la misma familia (nervios o vasos).",
+      "evidence": [
+        {
+          "subject": "FMA7432",
+          "subject_label": "Left inferior lobar bronchus",
+          "property": "continuous_distally_with",
+          "object": "FMA7506",
+          "object_label": "Left anterior basal segmental bronchus"
         }
       ]
     },

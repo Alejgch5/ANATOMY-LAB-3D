@@ -86,6 +86,11 @@
       "es": "Plexo testicular",
       "synonyms_es": []
     },
+    "FMA6638": {
+      "en": "Ovarian nerve plexus",
+      "es": "Plexo ovárico",
+      "synonyms_es": []
+    },
     "FMA6643": {
       "en": "Inferior hypogastric nerve plexus",
       "es": "Plexo hipogástrico inferior",
@@ -202,6 +207,13 @@
       "en": "Inferior gluteal nerve",
       "es": "Nervio glúteo inferior",
       "synonyms_es": []
+    },
+    "FMA16901": {
+      "en": "Pelvic splanchnic nerve",
+      "es": "Nervio esplácnico pélvico",
+      "synonyms_es": [
+        "Nervio erector"
+      ]
     },
     "FMA19035": {
       "en": "Tibial nerve",
@@ -433,6 +445,11 @@
     "FMA78579": {
       "en": "Phrenic nerve plexus",
       "es": "Plexo frénico",
+      "synonyms_es": []
+    },
+    "FMA79185": {
+      "en": "Vaginal nerve plexus",
+      "es": "Plexo vaginal",
       "synonyms_es": []
     },
     "FMA81195": {

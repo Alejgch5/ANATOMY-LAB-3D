@@ -34,9 +34,13 @@ pytestmark = pytest.mark.django_db
 def test_the_register_is_seeded_and_nothing_is_approved() -> None:
     records = list(ProvenanceRecord.objects.values_list("code", "material", "status"))
 
-    # Las cuatro fuentes de la Fase 1 y FMA (Fase 6, ADR 0036): nada aprobado de antemano.
+    # Las cuatro fuentes de la Fase 1, FMA (ADR 0036) y el Human Reference Atlas (ADR 0039):
+    # nada aprobado de antemano.
     assert [code for code, _, _ in records[:4]] == [f"PRV-000{n}" for n in range(1, 5)]
-    assert [material for _, material, _ in records[4:]] == ["Foundational Model of Anatomy (FMA)"]
+    assert [material for _, material, _ in records[4:]] == [
+        "Foundational Model of Anatomy (FMA)",
+        "Human Reference Atlas: 3D Reference Organ Set for United, Female (v1.10)",
+    ]
     assert {status for _, _, status in records} == {ProvenanceStatus.EVALUATING}
     # La secuencia no se deshace entre pruebas: solo se comprueba que sigue a las semillas.
     code = make_provenance().code
@@ -82,6 +86,29 @@ def test_z_anatomy_is_verified_but_only_a_system_administrator_approves_it() -> 
     )
     assert z_anatomy.checksum_sha256.startswith("e0296885")
     assert z_anatomy.approval_errors() == []
+
+
+def test_the_human_reference_atlas_is_verified_but_only_a_system_administrator_approves_it() -> (
+    None
+):
+    # Verificación del 16-12-2026 (migración 0010, ADR 0039): CC BY 4.0, con los componentes de
+    # otro origen y lo que no se usa; sigue en evaluación.
+    hra = ProvenanceRecord.objects.get(
+        source_url="https://lod.humanatlas.io/ref-organ/united-female/v1.10"
+    )
+    assert hra.code == "PRV-0006"
+    assert hra.status == ProvenanceStatus.EVALUATING
+    assert hra.license_label == "CC BY 4.0"
+    assert (hra.commercial_use, hra.share_alike, hra.redistribution) == (
+        TriState.YES,
+        TriState.NO,
+        TriState.YES,
+    )
+    assert "NO SE USAN" in hra.restrictions
+    assert "datos de ratón" in hra.restrictions
+    assert hra.checksum_sha256.startswith("95f0c3d2")
+    assert "10.48539/HBM637.DWBM.744" in hra.attribution_text
+    assert hra.approval_errors() == []
 
 
 def test_bodyparts3d_is_verified_but_only_a_system_administrator_approves_it() -> None:

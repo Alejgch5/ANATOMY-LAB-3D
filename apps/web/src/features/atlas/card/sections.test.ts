@@ -33,6 +33,7 @@ describe('ficha por tipo (sección 7.4)', () => {
     expect(profileOf('MUSCLE')).toEqual([
       'origin',
       'insertion',
+      'muscleAttachments',
       'action',
       'innervation',
       'supply',
@@ -47,6 +48,7 @@ describe('ficha por tipo (sección 7.4)', () => {
       'plexuses',
       'motorTerritory',
       'sensoryTerritory',
+      'innervatedTerritory',
       'lesions',
     ]);
     expect(profileOf('BONE')).toEqual([
@@ -167,6 +169,18 @@ describe('ficha por tipo (sección 7.4)', () => {
     expect(section(model, 'lesions').text?.es).toBe('[FICTICIO] Aplicación clínica de ejemplo.');
     expect(model.clinicalInSection).toBe(true);
     expect(model.remaining).toEqual([autonomic]);
+  });
+
+  it('nervio y músculo: inervación y uniones sin calificar (como las de FMA)', () => {
+    const unqualified = makeRelation('INNERVATES', ATLAS_IDS.muscle);
+    const nerve = buildCardModel(makeCard(ATLAS_IDS.nerve), [unqualified]);
+    expect(section(nerve, 'innervatedTerritory').relations).toEqual([unqualified]);
+    expect(section(nerve, 'motorTerritory').relations).toEqual([]);
+
+    const attached = makeRelation('ATTACHED_TO', ATLAS_IDS.boneA, { category: 'STRUCTURAL' });
+    const muscle = buildCardModel(makeCard(ATLAS_IDS.muscle), [attached]);
+    expect(section(muscle, 'muscleAttachments').relations).toEqual([attached]);
+    expect(muscle.remaining).toEqual([]);
   });
 
   it('hueso: caras, bordes, accidentes, articulaciones e inserciones', () => {

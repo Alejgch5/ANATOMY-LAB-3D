@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet, useNavigate } from 'react-router';
 
+import { SlidersIcon } from '../components/icons';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { Logo } from '../components/Logo';
 import { ThemeToggle } from '../components/ThemeToggle';
@@ -36,12 +37,22 @@ function SiteHeader() {
       {/* Móvil: logo y preferencias, después el buscador y la navegación (una fila cada uno).
           Desde lg: una sola fila (logo, buscador, navegación, preferencias). */}
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3">
-        <Link to="/" aria-label={t('nav.home')} className="rounded-lg">
+        <Link to="/" className="rounded-lg">
           <Logo />
+          {/* El nombre accesible empieza por el texto visible (WCAG 2.5.3). */}
+          <span className="sr-only">: {t('nav.home')}</span>
         </Link>
         <div className="flex items-center gap-1 lg:order-last lg:border-l lg:border-border lg:pl-2">
           <LanguageSwitcher />
           <ThemeToggle />
+          <Link
+            to="/settings"
+            aria-label={t('settings.nav')}
+            title={t('settings.nav')}
+            className="inline-flex size-9 items-center justify-center rounded-lg text-fg-muted transition-colors hover:bg-surface-muted hover:text-fg"
+          >
+            <SlidersIcon />
+          </Link>
         </div>
         <GlobalSearch className="w-full sm:max-w-sm lg:w-64" />
         <nav
@@ -54,10 +65,19 @@ function SiteHeader() {
           <NavLink to="/viewer" className={navLinkClasses}>
             {t('viewer.nav')}
           </NavLink>
+          <NavLink to="/learning" className={navLinkClasses}>
+            {t('learning.nav')}
+          </NavLink>
+          <NavLink to="/library" className={navLinkClasses}>
+            {t('learning.library.nav')}
+          </NavLink>
           {isAuthenticated ? (
             <>
-              <NavLink to="/app" className={navLinkClasses}>
+              <NavLink to="/app" end className={navLinkClasses}>
                 {t('nav.dashboard')}
+              </NavLink>
+              <NavLink to="/app/progress" className={navLinkClasses}>
+                {t('nav.progress')}
               </NavLink>
               {user ? (
                 <span className="sr-only">{t('nav.signedInAs', { email: user.email })}</span>

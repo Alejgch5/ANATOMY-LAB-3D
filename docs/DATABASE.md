@@ -1,8 +1,8 @@
 # Base de datos
 
-> PostgreSQL 17. Esquema actual: Fase 1 (cuentas y roles) y Fase 2 (conocimiento anatómico,
-> referencias, activos 3D y auditoría). Las tablas de fases posteriores figuran como
-> **previstas**.
+> PostgreSQL 17. Esquema actual: Fase 1 (cuentas y roles), Fase 2 (conocimiento anatómico,
+> referencias, activos 3D y auditoría) y Fase 5 (aprendizaje, progreso, glosario y
+> bibliografía citada). Las tablas de fases posteriores figuran como **previstas**.
 
 ## Convenciones
 
@@ -57,14 +57,15 @@ erDiagram
 
 Modelo `apps.accounts.User` (hereda de `AbstractUser` sin `username`).
 
-| Columna                                 | Tipo           | Notas                                                                                          |
-| --------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------- |
-| `id`                                    | `uuid` PK      | Generado por la aplicación (`uuid4`)                                                           |
-| `email`                                 | `varchar(254)` | Identificador de acceso; se guarda en minúsculas                                               |
-| `password`                              | `varchar(128)` | Hash Argon2id (PBKDF2 solo para verificar hashes antiguos)                                     |
-| `first_name`, `last_name`               | `varchar(150)` | Obligatorios en el registro                                                                    |
-| `is_active`, `is_staff`, `is_superuser` | `boolean`      | Estado y acceso a la administración                                                            |
-| `date_joined`, `last_login`             | `timestamptz`  | `last_login` se actualiza en cada inicio de sesión (señal `user_logged_in`), no al registrarse |
+| Columna                                 | Tipo                | Notas                                                                                          |
+| --------------------------------------- | ------------------- | ---------------------------------------------------------------------------------------------- |
+| `id`                                    | `uuid` PK           | Generado por la aplicación (`uuid4`)                                                           |
+| `email`                                 | `varchar(254)`      | Identificador de acceso; se guarda en minúsculas                                               |
+| `password`                              | `varchar(128)`      | Hash Argon2id (PBKDF2 solo para verificar hashes antiguos)                                     |
+| `first_name`, `last_name`               | `varchar(150)`      | Obligatorios en el registro                                                                    |
+| `is_active`, `is_staff`, `is_superuser` | `boolean`           | Estado y acceso a la administración                                                            |
+| `date_joined`, `last_login`             | `timestamptz`       | `last_login` se actualiza en cada inicio de sesión (señal `user_logged_in`), no al registrarse |
+| `email_verified_at`                     | `timestamptz`, nulo | Cuándo se verificó el correo (Fase 5, ADR 0028); se vacía si cambia la dirección               |
 
 Restricciones e índices: `users_pkey`, `users_email_key` (`UNIQUE (email)`),
 `users_email_ci_unique` (`UNIQUE (lower(email))`, evita duplicados que solo difieren en
@@ -73,7 +74,8 @@ mayúsculas) y `users_email_..._like` (búsquedas por prefijo).
 ### `roles`
 
 Catálogo de roles de plataforma, creado por la migración de datos `0002_seed_roles`:
-`STUDENT`, `TEACHER`, `ANATOMY_EDITOR`, `INSTITUTION_ADMIN` y `SYSTEM_ADMIN`. `VISITOR` no
+`STUDENT`, `TEACHER`, `ANATOMY_EDITOR`, `INSTITUTION_ADMIN` y `SYSTEM_ADMIN`; la Fase 6 añade
+`ACADEMIC_REVIEWER` (`accounts.0004`, [ADR 0032](decisions/0032-revision-academica-progresiva.md)). `VISITOR` no
 se guarda: es cualquier petición anónima ([ADR 0005](decisions/0005-roles-en-tablas.md)).
 
 ### `user_roles`
@@ -137,18 +139,58 @@ relaciones o hijos, fuentes citadas, procedencias con activos); `CASCADE` en las
 una unidad. La regla «solo se borra lo nunca publicado» la aplican los servicios y la
 administración.
 
+## Esquema de la Fase 5: aprendizaje y progreso
+
+Detalle en los ADR [0029](decisions/0029-contenido-de-aprendizaje-y-su-publicacion.md),
+[0030](decisions/0030-escenas-de-los-pasos-y-guia-en-el-visor.md) y
+[0031](decisions/0031-progreso-del-estudiante-y-privacidad.md). Migraciones `learning.0001`,
+`progress.0001`, `anatomy.0003` y `0004`, `references.0002`, `assets.0005` y `accounts.0003`;
+las de las tablas de lectura rellenan los datos ya publicados.
+
+| Grupo       | Tablas                                                                                                                                                                                             | Notas                                                                                                                                                                                                              |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Actividades | `learning_items` (común), `lessons` + `lesson_sections`, `guided_tours` + `tour_stops`, `dissection_guides` + `dissection_steps` (+ `dissection_step_removals`, `dissection_step_identifications`) | Herencia multitabla: cada tipo comparte la clave primaria de `learning_items`. Slug único; los pasos se ordenan por `order`. Las escenas son `jsonb` validado por la aplicación (ADR 0030)                         |
+| Enlaces     | `learning_item_structures`, `learning_citations`                                                                                                                                                   | Estructuras clave ordenadas (`UNIQUE (item, structure)`) y citas con localizador                                                                                                                                   |
+| Lectura     | `published_learning_items`, `published_terms`, `published_citations`                                                                                                                               | Solo las escribe la publicación. `published_learning_items` tiene índices GIN en `structure_ids` y de trigramas en `search_text`; `published_terms` es el glosario y `published_citations`, quién cita cada fuente |
+| Progreso    | `learning_progress`, `structure_mastery`                                                                                                                                                           | `UNIQUE (user, item)` y `UNIQUE (user, structure)`; índice por usuario y última actividad. `CASCADE` al borrar el usuario (ADR 0031)                                                                               |
+| Imágenes    | `anatomical_assets`: columnas `alt_text_es`, `alt_text_en`, `caption_es` y `caption_en`                                                                                                            | Las imágenes son activos de tipo `IMAGE`; para aprobarlas se exige `alt_text_es`                                                                                                                                   |
+
+Correspondencia con la sección 10 del documento maestro: `lessons`, `learning_progress` y
+`structure_mastery` existen con ese nombre. `learning_resources` no es una tabla aparte: las
+actividades son `learning_items` (lecciones, recorridos y disecciones comparten sus datos) y
+las imágenes, activos de tipo `IMAGE` con su procedencia, como los modelos 3D. Las tablas de
+pasos, enlaces y lectura son ampliaciones.
+
+## Esquema de la Fase 6: revisión académica y primer contenido real
+
+Detalle en los ADR [0032](decisions/0032-revision-academica-progresiva.md) y
+[0033](decisions/0033-esqueleto-real-de-bodyparts3d.md). Migraciones `review.0001`,
+`accounts.0004`, `core.0002`, `anatomy.0005` y `0006`, `learning.0002` y `0003` y
+`assets.0006`.
+
+| Grupo              | Tablas o columnas                                                                                                                                    | Notas                                                                                                                                                                                                                                                                                     |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Revisión académica | `academic_reviewer_profiles`, `academic_reviews`                                                                                                     | Perfil (titulación, centro, especialidad) 1:1 con el usuario. Historial inmutable por versión publicada (tipo y id de la unidad, versión, revisor, decisión, aspectos `text[]`, observaciones, correcciones); `CHECK`: devolver u observar exige observaciones; índice por unidad y fecha |
+| Lectura publicada  | `published_structures`, `published_relationships` y `published_learning_items`: `academic_status`, `academic_reviewed_at` y `prepared_by` (`uuid[]`) | Estado de la revisión de la versión publicada (con índice) y quién la envió y verificó, que no puede revisarla. Las migraciones de datos dejan lo ficticio como «no aplicable» y lo real como pendiente                                                                                   |
+| Auditoría          | `audit_logs.action`: `ACADEMIC_REVIEW`                                                                                                               | Cada revisión registrada                                                                                                                                                                                                                                                                  |
+| Procedencia        | `provenance_records` (datos)                                                                                                                         | PRV-0002 (BodyParts3D) con los datos verificados el 13-12-2026; PRV-0004 (OpenStax) corregido a CC BY-NC-SA 4.0                                                                                                                                                                           |
+
+El primer contenido real (el esqueleto: 147 estructuras, un activo con tres archivos y 242
+nodos mapeados) no lo crea una migración sino `import_bodyparts3d_skeleton`, que publica por el
+flujo editorial.
+
 ## Tablas previstas
 
 ### Educativas (Fases 5, 6 y 8)
 
-| Tablas                                                                                                 | Fase | Módulo                 |
-| ------------------------------------------------------------------------------------------------------ | ---- | ---------------------- |
-| `users`, `roles` (+ `user_roles`)                                                                      | 1    | `accounts` (hecho)     |
-| `profiles`                                                                                             | 5    | `accounts`             |
-| `learning_resources`, `lessons`, `learning_progress`, `structure_mastery`                              | 5    | `learning`, `progress` |
-| `quizzes`, `questions`, `answers`, `spotter_exams`, `spotter_items`, `attempts`, `responses`, `grades` | 6    | `assessments`          |
-| `clinical_cases`, `clinical_questions`                                                                 | 6    | `clinical`             |
-| `institutions`, `memberships`, `courses`, `course_modules`, `enrollments`                              | 8    | `institutions`         |
+| Tablas                                                                                                 | Fase                                                     | Módulo                         |
+| ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- | ------------------------------ |
+| `users`, `roles` (+ `user_roles`)                                                                      | 1                                                        | `accounts` (hecho)             |
+| `lessons`, `learning_progress`, `structure_mastery` (y `learning_resources`, ver la Fase 5)            | 5                                                        | `learning`, `progress` (hecho) |
+| `profiles`                                                                                             | Por decidir: hoy no hay datos de perfil fuera de `users` | `accounts`                     |
+| `quizzes`, `questions`, `answers`, `spotter_exams`, `spotter_items`, `attempts`, `responses`, `grades` | 6                                                        | `assessments`                  |
+| `clinical_cases`, `clinical_questions`                                                                 | 6                                                        | `clinical`                     |
+| `institutions`, `memberships`, `courses`, `course_modules`, `enrollments`                              | 8                                                        | `institutions`                 |
 
 Fases y módulos **propuestos**.
 

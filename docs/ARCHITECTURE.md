@@ -61,20 +61,21 @@ Reglas de diseño de cada módulo:
 
 ### Módulos
 
-| Módulo          | Estado                      | Contenido                                                                                                                                                            |
-| --------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `core`          | Fases 1-2                   | Estado del servicio, formato de errores, paginación, auditoría (`audit_logs`), estados editoriales comunes y piezas de la administración                             |
-| `accounts`      | Fases 1-2                   | Usuarios, roles y JWT con cookie; detección de reutilización de refresh tokens y purga diaria (Celery beat)                                                          |
-| `anatomy`       | Fase 2                      | Catálogos, estructuras, nombres, jerarquía, relaciones, detalles, accidentes, variantes, citas, flujo editorial, modelo de lectura publicado, reportes y API pública |
-| `references`    | Fase 2                      | Fuentes bibliográficas verificables                                                                                                                                  |
-| `assets`        | Fase 2                      | Registro de procedencia, activos 3D, archivos, mapeo nodo ↔ estructura con lateralidad y manifiestos                                                                 |
-| `learning`      | Prevista (5)                | Biblioteca, lecciones, recursos, recorridos guiados                                                                                                                  |
-| `progress`      | Prevista (5-6)              | Progreso, dominio de estructuras, estadísticas                                                                                                                       |
-| `assessments`   | Prevista (6)                | Cuestionarios, preguntas, Spotter, intentos y respuestas                                                                                                             |
-| `clinical`      | Prevista (6)                | Casos y preguntas clínicas                                                                                                                                           |
-| `institutions`  | Prevista (8)                | Instituciones, membresías, cursos, grupos                                                                                                                            |
-| `notifications` | Prevista (**propuesta**: 8) | Notificaciones                                                                                                                                                       |
-| `subscriptions` | Prevista (9)                | Planes, suscripciones, pagos mediante proveedor externo                                                                                                              |
+| Módulo          | Estado                      | Contenido                                                                                                                                                                                                                                                     |
+| --------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `core`          | Fases 1-2 y 6               | Estado del servicio, formato de errores, paginación, auditoría (`audit_logs`), estados editoriales comunes, piezas de la administración y adaptador de correo de Resend (Fase 6, ADR 0034)                                                                    |
+| `accounts`      | Fases 1-2, 5 y 6            | Usuarios, roles y JWT con cookie; detección de reutilización de refresh tokens y purga diaria (Celery beat); verificación del correo y restablecimiento de la contraseña (Fase 5, ADR 0028); verificación obligatoria al abrir el registro (Fase 6, ADR 0034) |
+| `anatomy`       | Fases 2, 5 y 6              | Catálogos, estructuras, nombres, jerarquía, relaciones, detalles, accidentes, variantes, citas, flujo editorial, modelo de lectura publicado, reportes y API pública; glosario (Fase 5); importación del esqueleto real de BodyParts3D (Fase 6, ADR 0033)     |
+| `review`        | Fase 6                      | Revisión académica: perfiles de revisor, historial inmutable por versión publicada, estado visible y formulario en la administración (ADR 0032)                                                                                                               |
+| `references`    | Fases 2 y 5                 | Fuentes bibliográficas verificables; bibliografía citada por el contenido publicado y su API (Fase 5)                                                                                                                                                         |
+| `assets`        | Fases 2 y 5                 | Registro de procedencia, activos 3D e imágenes (texto alternativo y pie, Fase 5), archivos, mapeo nodo ↔ estructura con lateralidad y manifiestos                                                                                                             |
+| `learning`      | Fase 5                      | Lecciones, recorridos guiados y disecciones guiadas: modelo, escenas, validación, instantáneas, flujo editorial y API pública (ADR 0029 y 0030)                                                                                                               |
+| `progress`      | Fase 5 (dominio en la 6)    | Progreso por actividad, estructuras vistas y estudiadas y recomendaciones explicables (ADR 0031); el dominio llegará con las evaluaciones                                                                                                                     |
+| `assessments`   | Prevista (6)                | Cuestionarios, preguntas, Spotter, intentos y respuestas                                                                                                                                                                                                      |
+| `clinical`      | Prevista (6)                | Casos y preguntas clínicas                                                                                                                                                                                                                                    |
+| `institutions`  | Prevista (8)                | Instituciones, membresías, cursos, grupos                                                                                                                                                                                                                     |
+| `notifications` | Prevista (**propuesta**: 8) | Notificaciones                                                                                                                                                                                                                                                |
+| `subscriptions` | Prevista (9)                | Planes, suscripciones, pagos mediante proveedor externo                                                                                                                                                                                                       |
 
 ### Contenido anatómico: edición y publicación
 
@@ -93,6 +94,12 @@ Las tablas vivas solo las edita la administración, siempre a través de los ser
 tablas de lectura solo las escribe la publicación. La API pública solo lee estas últimas, así
 que nada sin revisar llega a los estudiantes (ADR 0011 y ADR 0012).
 
+Desde la Fase 6, la **revisión académica** va en paralelo: el revisor académico consulta el
+contenido publicado y registra su decisión sobre cada versión (`academic_reviews`); el estado
+(pendiente, aprobado o devuelto) se guarda en las tablas de lectura y la API y la web lo
+muestran. No bloquea la publicación (ADR 0032). El contenido real importado
+(`import_bodyparts3d_skeleton`) pasa por los mismos servicios editoriales.
+
 ## Web (`apps/web`)
 
 | Carpeta                                | Contenido                                                                                         |
@@ -107,10 +114,11 @@ que nada sin revisar llega a los estudiantes (ADR 0011 y ADR 0012).
 | `src/hooks`, `src/utils`, `src/styles` | Utilidades, validaciones, tokens de diseño                                                        |
 | `src/test`                             | Utilidades de prueba (simulación de la API, renderizado con rutas)                                |
 
-Funcionalidades actuales: `landing`, `authentication`, `dashboard`, `system-status`,
-`atlas` (Fase 4) y `viewer` (visor 3D, Fase 3, cargado bajo demanda). Las demás previstas en
-el documento maestro (`dissection`, `library`, `learning`, `assessments`, `clinical`,
-`radiology`) se crearán en su fase. La disección virtual forma parte del visor.
+Funcionalidades actuales: `landing`, `authentication` (también los correos de la cuenta,
+Fase 5), `dashboard`, `system-status`, `atlas` (Fase 4), `learning` y `library` (Fase 5) y
+`viewer` (visor 3D, Fase 3, cargado bajo demanda, con la guía de actividades de la Fase 5). Las
+demás previstas en el documento maestro (`assessments`, `clinical`, `radiology`) se crearán en
+su fase. La disección virtual y la disección guiada forman parte del visor.
 
 `atlas` agrupa el acceso al contenido anatómico publicado que comparten el atlas y el visor:
 
@@ -129,6 +137,22 @@ sus páginas van en el paquete principal y el visor se sigue descargando solo al
 `buildCardModel` (secciones del tipo, datos de cabecera, relaciones restantes y jerarquía) →
 `StructureCardView` (página `/atlas/structures/:id`) o `CompactCard` (panel derecho del
 visor, donde las estructuras del modelo se seleccionan en 3D).
+
+`learning` y `library` (Fase 5) siguen la misma regla: usan los datos y componentes del atlas,
+nunca Three.js. La guía de cada actividad en el visor vive en `viewer/guide/`:
+
+| Archivo o carpeta                            | Contenido                                                                                                                                     |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `learning/api.ts`, `paths.ts`                | Actividades y progreso (TanStack Query) y rutas, incluida la de la guía en el visor (`?leccion=`, `?recorrido=`, `?diseccion=` y `?paso=`)    |
+| `learning/*Page.tsx`                         | Catálogo (`/learning`), actividad legible sin 3D (`/learning/:tipo/:slug`) y «Mi progreso» (`/app/progress`)                                  |
+| `learning/components/`                       | Tarjeta de actividad, estado, imagen con licencia y «Aprende más» de la ficha                                                                 |
+| `library/`                                   | Biblioteca (`/library`): glosario, imágenes y bibliografía citada                                                                             |
+| `viewer/guide/useGuide.ts`, `GuidePanel.tsx` | Estado de la guía en el espacio de trabajo del visor y pestaña «Guía» ([ADR 0030](decisions/0030-escenas-de-los-pasos-y-guia-en-el-visor.md)) |
+
+**Flujo de un paso guiado:** `GET /learning/{tipo}/{slug}/` → escena efectiva del paso →
+`sanitizeScene` → `AnatomyViewer.applyScene` (parte del estado inicial del modelo) → la
+dirección refleja `?paso=` y, con sesión, `PUT /progress/activities/{tipo}/{slug}/` guarda el
+paso.
 
 `vite-plugins/viewerAssets.ts` sirve los decodificadores del visor (Draco y Basis) desde el
 propio origen y, solo en desarrollo, los modelos de `dev-assets/`
@@ -225,18 +249,19 @@ ANATOMY-LAB-3D/
 └── README.md
 ```
 
-| Ampliación respecto al documento maestro          | Motivo                                                                               |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| `apps/backend/apps/core/`                         | Piezas transversales (salud, errores, paginación) que no pertenecen a ningún dominio |
-| `apps/backend/config/settings/` por entorno       | Separar desarrollo, pruebas y producción (sección 4.5)                               |
-| `apps/backend/locale/`                            | Mensajes de la API en español                                                        |
-| `apps/web/src/i18n/` y `src/test/`                | Textos bilingües tipados y utilidades de prueba                                      |
-| `packages/viewer-core/`                           | Visor testeable y separado de React (sección 8.4, ADR 0018)                          |
-| `tools/asset-pipeline/`                           | Generar e inspeccionar activos 3D sin mezclarlo con el código distribuido (ADR 0020) |
-| `apps/web/dev-assets/` y `apps/web/vite-plugins/` | Modelo ficticio solo en desarrollo y decodificadores desde el propio origen          |
-| `docs/setup/` y `docs/reports/`                   | Guía de instalación e informes de fase                                               |
-| `tests/e2e/` como paquete del espacio de trabajo  | Playwright con sus propias dependencias                                              |
-| `.github/workflows/`                              | Integración continua (sección 4.5)                                                   |
+| Ampliación respecto al documento maestro          | Motivo                                                                                |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `apps/backend/apps/core/`                         | Piezas transversales (salud, errores, paginación) que no pertenecen a ningún dominio  |
+| `apps/backend/config/settings/` por entorno       | Separar desarrollo, pruebas y producción (sección 4.5)                                |
+| `apps/backend/locale/`                            | Mensajes de la API en español                                                         |
+| `apps/web/src/i18n/` y `src/test/`                | Textos bilingües tipados y utilidades de prueba                                       |
+| `packages/viewer-core/`                           | Visor testeable y separado de React (sección 8.4, ADR 0018)                           |
+| `tools/asset-pipeline/`                           | Generar e inspeccionar activos 3D sin mezclarlo con el código distribuido (ADR 0020)  |
+| `apps/web/dev-assets/` y `apps/web/vite-plugins/` | Modelos de desarrollo (ficticio y esqueleto real) y decodificadores del propio origen |
+| `apps/backend/apps/anatomy/data/bodyparts3d/`     | Datos del esqueleto real: modelo generado y curación versionada (ADR 0033)            |
+| `docs/setup/` y `docs/reports/`                   | Guía de instalación e informes de fase                                                |
+| `tests/e2e/` como paquete del espacio de trabajo  | Playwright con sus propias dependencias                                               |
+| `.github/workflows/`                              | Integración continua (sección 4.5)                                                    |
 
 ## Versiones de referencia
 

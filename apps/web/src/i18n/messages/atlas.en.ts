@@ -4,6 +4,18 @@ import type { Messages } from './es';
 export const atlasEn: Messages['atlas'] = {
   nav: 'Atlas',
   fictitious: 'FICTITIOUS test content: this is not validated anatomy.',
+  academicReview: {
+    PENDING: 'Pending academic review: an academic reviewer has not validated this version yet.',
+    CHANGES_REQUESTED:
+      'Returned for correction in the academic review of {date}: the editorial team is correcting it.',
+    APPROVED: 'Approved in the academic review of {date}.',
+    short: {
+      PENDING: 'Pending review',
+      CHANGES_REQUESTED: 'Being corrected',
+      APPROVED: 'Reviewed',
+    },
+    relations: 'Relationships of this card pending academic review: {count} of {total}.',
+  },
   home: {
     title: 'Anatomy atlas',
     description:
@@ -107,6 +119,7 @@ export const atlasEn: Messages['atlas'] = {
     sections: {
       origin: 'Origin',
       insertion: 'Insertion',
+      muscleAttachments: 'Attachments (origin or insertion not specified)',
       action: 'Action',
       innervation: 'Innervation',
       supply: 'Blood supply',
@@ -118,6 +131,7 @@ export const atlasEn: Messages['atlas'] = {
       plexuses: 'Plexuses',
       motorTerritory: 'Motor territory',
       sensoryTerritory: 'Sensory territory',
+      innervatedTerritory: 'Innervated territory (fibres not specified)',
       lesions: 'Related injuries',
       faces: 'Surfaces',
       borders: 'Borders',

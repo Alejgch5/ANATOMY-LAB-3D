@@ -2,13 +2,20 @@ import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { usePreferencesStore } from '../stores/preferencesStore';
-import { catalogs, translate, useT, type MessageKey } from '.';
+import { catalogs, isPluralText, type PluralText, translate, useT, type MessageKey } from '.';
 
-function leafKeys(tree: object, prefix = ''): string[] {
-  return Object.entries(tree).flatMap(([key, value]: [string, unknown]) =>
-    typeof value === 'string' ? [`${prefix}${key}`] : leafKeys(value as object, `${prefix}${key}.`),
+type Leaf = [key: string, text: string | PluralText];
+
+/** Textos de un catálogo con su clave; un texto con plural es una sola hoja. */
+function leaves(tree: object, prefix = ''): Leaf[] {
+  return Object.entries(tree).flatMap(([key, value]: [string, unknown]): Leaf[] =>
+    typeof value === 'string' || isPluralText(value)
+      ? [[`${prefix}${key}`, value]]
+      : leaves(value as object, `${prefix}${key}.`),
   );
 }
+
+const leafKeys = (tree: object) => leaves(tree).map(([key]) => key);
 
 function placeholders(text: string): string[] {
   return [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1] ?? '').sort();
@@ -30,6 +37,24 @@ describe('catálogos de idioma', () => {
       expect(placeholders(english), key).toEqual(placeholders(spanish));
     }
   });
+
+  it('los textos con plural tienen las dos formas, con los mismos marcadores, en ambos idiomas', () => {
+    const english = new Map(leaves(catalogs.en));
+    const plurals = leaves(catalogs.es).filter((leaf): leaf is [string, PluralText] =>
+      isPluralText(leaf[1]),
+    );
+    expect(plurals.map(([key]) => key)).toContain('learning.steps');
+    for (const [key, spanish] of plurals) {
+      const translation = english.get(key);
+      expect(isPluralText(translation), key).toBe(true);
+      const expected = placeholders(spanish.one);
+      expect(expected, key).toContain('count');
+      const { one, other } = translation as PluralText;
+      for (const text of [spanish.other, one, other]) {
+        expect(placeholders(text), key).toEqual(expected);
+      }
+    }
+  });
 });
 
 describe('translate', () => {
@@ -38,6 +63,15 @@ describe('translate', () => {
     expect(translate('en', 'auth.validation.passwordLength', { min: 10 })).toBe(
       'The password must be at least 10 characters long.',
     );
+  });
+
+  it('elige la forma del plural según count', () => {
+    expect(translate('es', 'learning.steps', { count: 1 })).toBe('1 paso');
+    expect(translate('es', 'learning.steps', { count: 4 })).toBe('4 pasos');
+    expect(translate('es', 'learning.steps', { count: 0 })).toBe('0 pasos');
+    expect(translate('en', 'learning.steps', { count: 1 })).toBe('1 step');
+    expect(translate('es', 'learning.progress.timesStudied', { count: 1 })).toBe('1 vez');
+    expect(translate('en', 'learning.progress.timesStudied', { count: 3 })).toBe('3 times');
   });
 
   it('deja intactos los marcadores sin valor', () => {

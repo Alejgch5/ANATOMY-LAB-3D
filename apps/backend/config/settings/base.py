@@ -27,9 +27,9 @@ if _ENV_FILE.is_file():
 
 # --- Identidad del servicio ----------------------------------------------------
 APP_NAME = "ANATOMY LAB 3D"
-APP_VERSION = "0.4.0"
+APP_VERSION = "0.5.0"
 # Versión del contrato OpenAPI de /api/v1/ (independiente de la versión de la app).
-API_CONTRACT_VERSION = "1.3.0"
+API_CONTRACT_VERSION = "1.5.0"
 
 # --- Núcleo --------------------------------------------------------------------
 DEBUG = env.bool("DJANGO_DEBUG", default=False)
@@ -59,6 +59,9 @@ INSTALLED_APPS = [
     "apps.references",
     "apps.anatomy",
     "apps.assets",
+    "apps.learning",
+    "apps.progress",
+    "apps.review",
 ]
 
 MIDDLEWARE = [
@@ -283,6 +286,10 @@ SPECTACULAR_SETTINGS = {
         "LevelOfDetailEnum": "apps.assets.choices.LevelOfDetail",
         "FileFormatEnum": "apps.assets.choices.FileFormat",
         "LateralityEnum": "apps.assets.choices.Laterality",
+        "LearningKindEnum": "apps.learning.choices.LearningKind",
+        "LearningLevelEnum": "apps.learning.choices.LearningLevel",
+        "CameraViewEnum": "apps.learning.choices.CameraView",
+        "SourceTypeEnum": "apps.references.models.SourceType",
     },
 }
 
@@ -302,6 +309,36 @@ CELERY_BEAT_SCHEDULE = {
         "schedule": crontab(hour=3, minute=17),
     },
 }
+
+# --- Correo y enlaces a la web --------------------------------------------------------------
+# Proveedor de producción: Resend (decisión del 13-12-2026), con el adaptador
+# apps.core.mail.ResendEmailBackend que production.py usa por defecto. El proveedor se elige
+# solo aquí: en desarrollo los correos se guardan como archivos (development.py) y en las
+# pruebas, en memoria. La clave de Resend llega por entorno y nunca va al repositorio.
+EMAIL_BACKEND = env("EMAIL_BACKEND", default="django.core.mail.backends.smtp.EmailBackend")
+RESEND_API_KEY = env("RESEND_API_KEY", default="")
+EMAIL_HOST = env("EMAIL_HOST", default="localhost")
+EMAIL_PORT = env.int("EMAIL_PORT", default=587)
+EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
+EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
+EMAIL_USE_TLS = env.bool("EMAIL_USE_TLS", default=True)
+EMAIL_TIMEOUT = env.int("EMAIL_TIMEOUT", default=10)
+EMAIL_FILE_PATH = env("EMAIL_FILE_PATH", default=str(BASE_DIR / "tmp" / "emails"))
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="ANATOMY LAB 3D <no-reply@localhost>")
+# Origen de la web: los enlaces de los correos llevan a sus páginas.
+WEB_APP_URL = env("WEB_APP_URL", default="http://localhost:5173").rstrip("/")
+# Validez de los enlaces (segundos). PASSWORD_RESET_TIMEOUT es el ajuste de Django.
+PASSWORD_RESET_TIMEOUT = env.int("PASSWORD_RESET_TIMEOUT", default=60 * 60)
+ACCOUNT_EMAIL_VERIFICATION_MAX_AGE = env.int(
+    "ACCOUNT_EMAIL_VERIFICATION_MAX_AGE", default=3 * 24 * 60 * 60
+)
+# Como máximo un correo de cada tipo por cuenta en este intervalo (segundos): evita que se
+# use el formulario para inundar un buzón.
+ACCOUNT_EMAIL_COOLDOWN = env.int("ACCOUNT_EMAIL_COOLDOWN", default=60)
+# Con el registro abierto a usuarios reales, guardar el progreso y reportar errores exigen
+# haber confirmado el correo (decisión del 13-12-2026). Desactivado en desarrollo y pruebas
+# internas; production.py lo activa salvo que se indique lo contrario.
+ACCOUNTS_REQUIRE_VERIFIED_EMAIL = env.bool("ACCOUNTS_REQUIRE_VERIFIED_EMAIL", default=False)
 
 # --- Contenido anatómico -------------------------------------------------------------
 # Los datos ficticios (desarrollo y pruebas) solo pueden publicarse si se permite

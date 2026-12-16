@@ -107,6 +107,15 @@ function Details({
     [t('viewer.selection.type'), typeName(t, entry.type)],
     [t('viewer.selection.layer'), layerName(t, entry.layer)],
     [t('viewer.selection.laterality'), lateralities(t, entry)],
+    // Estructura par pulsada en el modelo: qué lado era (ADR 0015).
+    ...(state.pickedSide?.structureId === entry.id && entry.lateralities.length > 1
+      ? [
+          [t('viewer.selection.pickedSide'), t(`viewer.sides.${state.pickedSide.laterality}`)] as [
+            string,
+            string,
+          ],
+        ]
+      : []),
     [
       t('viewer.selection.systems'),
       entry.systems.map((code) => catalogName(systems, code, locale)).join(', '),

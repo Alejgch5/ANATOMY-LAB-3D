@@ -1,9 +1,11 @@
 # Especificación de la API
 
-> API REST de ANATOMY LAB 3D, versión del contrato **1.3.0** (1.0.0 en la Fase 1; la Fase 2
+> API REST de ANATOMY LAB 3D, versión del contrato **1.5.0** (1.0.0 en la Fase 1; la Fase 2
 > añade el módulo anatómico, la Fase 3 el nombre de la estructura en cada nodo del
-> manifiesto y la Fase 4 el recuento de regiones con sus subregiones y el filtro de activos
-> por región con subregiones, sin cambios incompatibles). La fuente de verdad es el
+> manifiesto, la Fase 4 el recuento de regiones con sus subregiones y el filtro de activos
+> por región con subregiones, la Fase 5 los correos de la cuenta, el aprendizaje, el
+> progreso, el glosario, la bibliografía citada y las imágenes, y la Fase 6 la revisión
+> académica y la verificación obligatoria del correo, sin cambios incompatibles). La fuente de verdad es el
 > esquema OpenAPI que genera el backend: `packages/api-client/openapi/schema.yaml`. Este
 > documento explica las convenciones y resume los endpoints. Los ejemplos son respuestas
 > reales del entorno de desarrollo con datos ficticios.
@@ -118,11 +120,15 @@ Set-Cookie: alab_refresh=eyJ...; expires=...; HttpOnly; Max-Age=604800; Path=/ap
     "email": "doc.1796699397@example.com",
     "first_name": "Ana",
     "last_name": "Ficticia",
+    "email_verified": false,
     "roles": ["STUDENT"],
     "date_joined": "2026-12-08T03:09:57.642466Z"
   }
 }
 ```
+
+El registro envía el correo de verificación (desde 1.4.0; `email_verified` también es de
+1.4.0).
 
 Errores: `400` (datos no válidos, contraseña débil o correo ya registrado), `403`, `429`.
 La contraseña necesita al menos 10 caracteres, no puede ser común, solo numérica ni
@@ -149,6 +155,46 @@ sin sesión. Error: `403` sin la cabecera.
 Requiere `Authorization: Bearer`. Devuelve el usuario autenticado (mismo objeto `user` que
 el registro). Error: `401`.
 
+Desde 1.5.0 incluye `email_verification_required`: si es `true` (registro abierto a usuarios
+reales, [ADR 0034](decisions/0034-correo-con-resend-y-verificacion-obligatoria.md)), las
+cuentas con `email_verified: false` pueden leer todo, pero guardar el progreso y crear reportes
+de errores responden `403` con `code: "email_not_verified"`.
+
+### Verificación del correo y restablecimiento de la contraseña (1.4.0)
+
+Los enlaces de los correos llevan a la web (`WEB_APP_URL`), que llama a estos endpoints
+([ADR 0028](decisions/0028-correos-de-la-cuenta-verificacion-y-restablecimiento.md)). Todos
+exigen la cabecera `X-Requested-With` y comparten el límite de 10 peticiones por minuto del
+registro y el inicio de sesión. Los correos salen en el idioma de la petición.
+
+| Método y ruta                               | Cuerpo                    | Respuesta                                                                                |
+| ------------------------------------------- | ------------------------- | ---------------------------------------------------------------------------------------- |
+| `POST /api/v1/auth/email/verify/`           | `{ "token" }`             | `200 { "email_verified": true }`. Idempotente                                            |
+| `POST /api/v1/auth/email/verification/`     | —                         | `202`: reenvía el enlace (requiere sesión). `409 already_verified` si ya está verificado |
+| `POST /api/v1/auth/password/reset/`         | `{ "email" }`             | `202` con el mismo mensaje exista o no la cuenta                                         |
+| `POST /api/v1/auth/password/reset/confirm/` | `{ "token", "password" }` | `204`: cambia la contraseña, cierra todas las sesiones y verifica el correo              |
+
+```json
+{
+  "detail": "Si existe una cuenta con esta dirección, te hemos enviado un enlace para restablecer la contraseña."
+}
+```
+
+Un enlace no válido, caducado o ya usado responde `400` con el error en `token`:
+
+```json
+{
+  "code": "validation_error",
+  "detail": "Los datos enviados no son válidos.",
+  "errors": { "token": ["El enlace no es válido o ha caducado."] }
+}
+```
+
+La contraseña nueva sigue las reglas del registro (errores en `password`). El enlace de
+verificación caduca a los 3 días y deja de valer si cambia el correo; el de restablecimiento,
+a la hora, y es de un solo uso. Como máximo se envía un correo de cada tipo por cuenta y
+minuto, sin que cambie la respuesta.
+
 ## Módulo anatómico (Fase 2)
 
 Lectura **pública** (también para visitantes, ADR 0016). Solo se sirve contenido publicado:
@@ -156,20 +202,22 @@ los borradores y las revisiones en curso nunca aparecen (ADR 0012). Los textos s
 devuelven en todos los idiomas (`{"es": ..., "en": ...}`; los nombres, también `la`). Los
 datos de desarrollo llevan `"is_fictitious": true`.
 
-| Método y ruta                                    | Contenido                                                                                                              | Paginado |
-| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- | -------- |
-| `GET /api/v1/anatomy/systems/`                   | Sistemas con `structure_count` (estructuras publicadas)                                                                | No       |
-| `GET /api/v1/anatomy/regions/`                   | Regiones con `parent`, `structure_count` y, desde 1.3.0, `total_structure_count` (con sus subregiones, sin repetir)    | No       |
-| `GET /api/v1/anatomy/disciplines/`               | Disciplinas                                                                                                            | No       |
-| `GET /api/v1/anatomy/relationship-types/`        | Tipos de relación con inverso, categoría y `allowed_modalities`                                                        | No       |
-| `GET /api/v1/anatomy/structures/`                | Listado de estructuras publicadas                                                                                      | Sí       |
-| `GET /api/v1/anatomy/structures/{id}/`           | Ficha completa (nombres, textos, detalle, accidentes, variantes, citas, padres e hijos)                                | —        |
-| `GET /api/v1/anatomy/structures/{id}/relations/` | Relaciones vistas desde la estructura                                                                                  | Sí       |
-| `GET /api/v1/anatomy/structures/{id}/assets/`    | Activos 3D aprobados con sus nodos verificados y su lateralidad                                                        | No       |
-| `GET /api/v1/anatomy/assets/`                    | Activos 3D aprobados (`?region=`, que desde 1.3.0 incluye las subregiones, y `?layer=`)                                | Sí       |
-| `GET /api/v1/anatomy/assets/{id}/manifest/`      | Manifiesto del visor ([3D_ENGINE](3D_ENGINE.md#manifiestos)). Desde 1.2.0, cada nodo incluye `name` (`es`, `en`, `la`) | —        |
-| `GET /api/v1/anatomy/variants/`                  | Variantes publicadas (`?structure=`) con sus citas                                                                     | Sí       |
-| `POST /api/v1/anatomy/reports/`                  | Reporte de un error (requiere sesión; 20 por hora)                                                                     | —        |
+| Método y ruta                                    | Contenido                                                                                                                   | Paginado |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- | -------- |
+| `GET /api/v1/anatomy/systems/`                   | Sistemas con `structure_count` (estructuras publicadas)                                                                     | No       |
+| `GET /api/v1/anatomy/regions/`                   | Regiones con `parent`, `structure_count` y, desde 1.3.0, `total_structure_count` (con sus subregiones, sin repetir)         | No       |
+| `GET /api/v1/anatomy/disciplines/`               | Disciplinas                                                                                                                 | No       |
+| `GET /api/v1/anatomy/relationship-types/`        | Tipos de relación con inverso, categoría y `allowed_modalities`                                                             | No       |
+| `GET /api/v1/anatomy/structures/`                | Listado de estructuras publicadas                                                                                           | Sí       |
+| `GET /api/v1/anatomy/structures/{id}/`           | Ficha completa (nombres, textos, detalle, accidentes, variantes, citas, padres e hijos)                                     | —        |
+| `GET /api/v1/anatomy/structures/{id}/relations/` | Relaciones vistas desde la estructura                                                                                       | Sí       |
+| `GET /api/v1/anatomy/structures/{id}/assets/`    | Activos 3D aprobados con sus nodos verificados y su lateralidad                                                             | No       |
+| `GET /api/v1/anatomy/assets/`                    | Activos aprobados (`?region=`, que desde 1.3.0 incluye las subregiones, `?layer=` y, desde 1.4.0, `?type=` y `?structure=`) | Sí       |
+| `GET /api/v1/anatomy/assets/{id}/manifest/`      | Manifiesto del visor ([3D_ENGINE](3D_ENGINE.md#manifiestos)). Desde 1.2.0, cada nodo incluye `name` (`es`, `en`, `la`)      | —        |
+| `GET /api/v1/anatomy/variants/`                  | Variantes publicadas (`?structure=`) con sus citas                                                                          | Sí       |
+| `GET /api/v1/anatomy/terms/`                     | Glosario: nombres publicados (`?letter=`, `?language=`, `?type=`, `?search=`; 1.4.0)                                        | Sí       |
+| `GET /api/v1/anatomy/terms/index/`               | Índice alfabético del glosario con el número de términos por letra (`?language=`; 1.4.0)                                    | No       |
+| `POST /api/v1/anatomy/reports/`                  | Reporte de un error (requiere sesión; 20 por hora)                                                                          | —        |
 
 ### Filtros del listado de estructuras
 
@@ -236,6 +284,21 @@ subregiones. Ejemplo con los datos ficticios:
 Del mismo modo, `GET /api/v1/anatomy/assets/?region=upper-limb` devuelve los modelos del
 miembro superior y de todas sus subregiones (el brazo, el antebrazo...).
 
+### Revisión académica (1.5.0)
+
+La ficha (`GET /api/v1/anatomy/structures/{id}/`), cada relación y cada actividad de
+aprendizaje (listado y detalle) llevan el estado de la revisión académica de su versión
+publicada ([ADR 0032](decisions/0032-revision-academica-progresiva.md)):
+
+```json
+"academic_review": { "status": "PENDING", "reviewed_at": null }
+```
+
+`status` vale `PENDING` (publicada sin revisar todavía), `APPROVED`, `CHANGES_REQUESTED`
+(devuelta para corrección) o `NOT_APPLICABLE` (datos ficticios). `reviewed_at` es la fecha de
+la última decisión sobre esa versión. Cada versión nueva vuelve a `PENDING`. La identidad del
+revisor no se publica.
+
 ### Relaciones
 
 Cada relación se guarda en un solo sentido y la API la muestra desde la estructura
@@ -291,17 +354,180 @@ Respuesta `201` con `id`, `category`, `message`, `status` (`OPEN`) y `created_at
 admite contenido publicado (`400` en otro caso). Las categorías son `TERMINOLOGY`,
 `CONTENT`, `RELATIONSHIP`, `REFERENCE`, `MODEL_3D` y `OTHER`.
 
+## Aprendizaje (Fase 5)
+
+Lectura **pública**, como el atlas: lecciones, recorridos guiados y disecciones guiadas
+publicados ([ADR 0029](decisions/0029-contenido-de-aprendizaje-y-su-publicacion.md)). Solo se
+sirven versiones publicadas, con la escena efectiva de cada paso
+([ADR 0030](decisions/0030-escenas-de-los-pasos-y-guia-en-el-visor.md)).
+
+| Método y ruta                                                                  | Contenido                                  | Paginado |
+| ------------------------------------------------------------------------------ | ------------------------------------------ | -------- |
+| `GET /api/v1/learning/items/`                                                  | Todas las actividades publicadas (resumen) | Sí       |
+| `GET /api/v1/learning/lessons/`, `tours/`, `dissections/`                      | Las de un tipo (resumen)                   | Sí       |
+| `GET /api/v1/learning/lessons/{slug}/`, `tours/{slug}/`, `dissections/{slug}/` | Detalle con objetivos, pasos y citas       | —        |
+
+Filtros de los listados: `?kind=` y `?level=` (repetibles), `?region=` (con sus subregiones),
+`?structure=<uuid>` (como estructura clave o en algún paso) y `?search=` (título, resumen y
+estructuras clave, sin tildes). Orden por título (`?ordering=` admite `title_es`,
+`published_at` y `estimated_minutes`). Resumen (recorte de una respuesta real):
+
+```json
+{
+  "id": "032a54fb-fd52-402c-87b2-06cf7e76fe40",
+  "kind": "TOUR",
+  "slug": "ficticio-recorrido-nervio",
+  "version": 1,
+  "title": {
+    "es": "[FICTICIO] Recorrido de ejemplo del nervio",
+    "en": "[FICTITIOUS] Example nerve tour"
+  },
+  "summary": {
+    "es": "[FICTICIO] Sigue el nervio de ejemplo hasta los músculos y la piel que inerva.",
+    "en": "..."
+  },
+  "level": "INTRODUCTORY",
+  "estimated_minutes": 5,
+  "region": { "code": "arm", "name": { "es": "Brazo", "en": "Arm" } },
+  "asset": {
+    "id": "366655f6-8ae8-481b-bc0b-8317661d0ff1",
+    "title": "[FICTICIO] Modelo de ejemplo del brazo"
+  },
+  "structures": [
+    {
+      "id": "199426cd-...",
+      "code": "AL-000055",
+      "name": { "es": "[FICTICIO] Nervio de ejemplo", "en": "..." }
+    }
+  ],
+  "step_count": 4,
+  "is_fictitious": true,
+  "published_at": "2026-12-13T20:12:57.548344Z"
+}
+```
+
+El detalle añade `objectives` (`{ "es": [...], "en": [...] }`, solo en las lecciones),
+`citations` (fuente y localizador) y `steps`. Cada paso tiene `title`, `body` y `scene`, y
+según el tipo `image` (lección), `structure` (recorrido) o `remove` e `identify` (disección):
+
+```json
+{
+  "title": { "es": "", "en": "" },
+  "body": { "es": "[FICTICIO] Punto de partida del nervio de ejemplo.", "en": "" },
+  "scene": { "view": "ANTERIOR", "focus": ["199426cd-..."], "select": ["199426cd-..."] },
+  "structure": {
+    "id": "199426cd-...",
+    "code": "AL-000055",
+    "name": { "es": "[FICTICIO] Nervio de ejemplo", "en": "..." }
+  }
+}
+```
+
+Las claves de la escena (`view`, `focus`, `select`, `hide`, `isolate`, `dissection_level` y
+`labels`) son opcionales: las ausentes no cambian nada (ADR 0030).
+
+## Progreso (Fase 5)
+
+Requiere sesión y cada usuario solo ve sus datos
+([ADR 0031](decisions/0031-progreso-del-estudiante-y-privacidad.md)). `{tipo}` es `lessons`,
+`tours` o `dissections`.
+
+| Método y ruta                                              | Uso                                                                           |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `GET /api/v1/progress/dashboard/`                          | Resumen: en curso, totales por tipo, estructuras, recientes y recomendaciones |
+| `GET /api/v1/progress/activities/`                         | Historial paginado, de lo más reciente a lo más antiguo                       |
+| `GET /api/v1/progress/structures/`                         | Estructuras vistas o estudiadas (`?level=SEEN\|STUDIED`), paginado            |
+| `GET /api/v1/progress/activities/{tipo}/{slug}/`           | Progreso en una actividad (`NOT_STARTED` si no la ha empezado)                |
+| `PUT /api/v1/progress/activities/{tipo}/{slug}/`           | `{ "position": n }`: paso actual (desde 0), que queda como visto              |
+| `DELETE /api/v1/progress/activities/{tipo}/{slug}/`        | Volver a empezar (conserva cuántas veces se completó)                         |
+| `POST /api/v1/progress/activities/{tipo}/{slug}/complete/` | Completar; las estructuras clave pasan a «estudiadas». Idempotente            |
+
+Progreso en una actividad (`item` es el resumen de la actividad, o `null` si se retiró):
+
+```json
+{
+  "item": { "...": "..." },
+  "status": "IN_PROGRESS",
+  "position": 1,
+  "completed_steps": [1],
+  "step_count": 4,
+  "completion_count": 0,
+  "item_version": 1,
+  "outdated": false,
+  "started_at": "2026-12-13T20:17:53.294578Z",
+  "completed_at": null,
+  "last_activity_at": "2026-12-13T20:17:53.294578Z"
+}
+```
+
+Un paso que no existe responde `400` con el error en `position`. El resumen
+(`/progress/dashboard/`) tiene `continue` (hasta 5 en curso), `totals` por tipo
+(`available`, `in_progress`, `completed`), `structures` (`seen`, `studied`), `recent` (hasta 5
+completadas) y `recommendations`, cada una con su `item` y su motivo (`SAME_REGION`,
+`RELATED_STRUCTURES` o `NEW`).
+
+## Biblioteca: glosario, imágenes y bibliografía (Fase 5)
+
+Lectura pública. El glosario son los nombres publicados de las estructuras en los tres
+idiomas; la inicial de cada término ignora tildes y marcas como «[FICTICIO]» (`#` para lo que
+no empieza por una letra):
+
+```json
+{
+  "text": "[FICTICIO] Nervio de ejemplo",
+  "language": "es",
+  "type": "PREFERRED",
+  "structure": {
+    "id": "199426cd-...",
+    "code": "AL-000055",
+    "name": { "es": "[FICTICIO] Nervio de ejemplo", "en": "..." }
+  },
+  "is_fictitious": true
+}
+```
+
+Las imágenes son activos aprobados de tipo `IMAGE` (`GET /api/v1/anatomy/assets/?type=IMAGE`,
+con `?structure=` para las de una estructura). Desde 1.4.0 todo activo lleva `alt_text` y
+`caption` (`{ "es", "en" }`). El manifiesto del visor y `GET /structures/{id}/assets/` solo
+sirven modelos 3D (`MODEL_3D`).
+
+| Método y ruta                          | Contenido                                                                                                         | Paginado |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | -------- |
+| `GET /api/v1/references/sources/`      | Fuentes citadas por contenido publicado, con cuántas estructuras, relaciones y actividades las citan (`?search=`) | Sí       |
+| `GET /api/v1/references/sources/{id}/` | Lo mismo y `cited_by`: las estructuras y actividades que la citan                                                 | —        |
+
+```json
+{
+  "id": "68c77d2a-1213-4e42-8d32-e0e2527b2d53",
+  "type": "BOOK",
+  "citation": "Autoría Ficticia. [FICTICIO] Manual de ejemplo para desarrollo (2026)",
+  "title": "[FICTICIO] Manual de ejemplo para desarrollo",
+  "authors": "Autoría Ficticia",
+  "year": 2026,
+  "doi": "",
+  "pmid": "",
+  "isbn": "",
+  "url": "https://example.com/manual-ficticio",
+  "is_fictitious": true,
+  "structure_count": 12,
+  "relationship_count": 20,
+  "activity_count": 4
+}
+```
+
 ## Endpoints previstos
 
-| Endpoint                                                                                              | Fase                               |
-| ----------------------------------------------------------------------------------------------------- | ---------------------------------- |
-| `GET /learning/courses/`, `GET /learning/lessons/`                                                    | 5 (cursos institucionales en la 8) |
-| `GET /progress/dashboard/`, `GET /progress/structures/`                                               | 5                                  |
-| `GET /assessments/quizzes/`, `POST /assessments/attempts/`, `POST /assessments/attempts/{id}/submit/` | 6                                  |
-| `GET /clinical/cases/`                                                                                | 6                                  |
-| `GET /institutions/`, `GET /institutions/{id}/members/`                                               | 8                                  |
+| Endpoint                                                                                              | Fase |
+| ----------------------------------------------------------------------------------------------------- | ---- |
+| `GET /learning/courses/` (cursos institucionales que agrupan actividades)                             | 8    |
+| `GET /assessments/quizzes/`, `POST /assessments/attempts/`, `POST /assessments/attempts/{id}/submit/` | 6    |
+| `GET /clinical/cases/`                                                                                | 6    |
+| `GET /institutions/`, `GET /institutions/{id}/members/`                                               | 8    |
 
-Todos los endpoints anatómicos de la sección 11 del documento maestro están implementados.
+Todos los endpoints anatómicos de la sección 11 del documento maestro están implementados,
+y desde la Fase 5 también los de lecciones y progreso. El documento maestro situaba
+`GET /learning/courses/` en la Fase 5, pero los cursos son institucionales y pasan a la Fase 8,
+con las instituciones.
 La edición de contenido se hace en la herramienta editorial (ADR 0011). Una API de
 escritura para editores se especificará cuando exista un editor web.
 

@@ -2,15 +2,136 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 [versionado semántico](https://semver.org/lang/es/). La versión del contrato de la API
-(hoy `1.3.0`) se versiona por separado ([API_SPECIFICATION](API_SPECIFICATION.md)).
+(hoy `1.5.0`) se versiona por separado ([API_SPECIFICATION](API_SPECIFICATION.md)).
 
 ## [Sin publicar]
 
-Decisiones del responsable del proyecto del 9 de diciembre de 2026 y primera ejecución de la
-CI en GitHub. La Fase 5 empezará cuando se autorice.
+Fase 6, anatomía real (decisiones del responsable del 13-12-2026, del 15-12-2026 y del
+16-12-2026: FMA como fuente de las relaciones, toda la anatomía en esta fase y la anatomía
+femenina con el Human Reference Atlas). Contrato de la API 1.5.0,
+compatible. La anatomía disponible en las fuentes verificadas está completa; la fase sigue
+abierta para las funcionalidades (evaluaciones).
 
 ### Añadido
 
+- **Esqueleto humano real de BodyParts3D 4.0** (CC BY 4.0; ADR 0033): pipeline OBJ → GLB
+  determinista con 242 nodos y tres niveles de detalle con Draco; 147 estructuras reales
+  publicadas por el flujo de cuatro ojos con `import_bodyparts3d_skeleton` (nombres, forma,
+  regiones, sistemas, FMA y citas verificables), activo aprobado y mapeo verificado con
+  lateralidad. Revisión académica pendiente y visible.
+- **Revisión académica progresiva** (ADR 0032): rol `ACADEMIC_REVIEWER` con perfil y titulación,
+  historial inmutable por versión, decisiones (aprobar, devolver con observaciones y
+  correcciones, observar), independencia respecto a quien preparó la versión, formulario e
+  historial en la administración y estado `academic_review` en la API y la web.
+- **Relaciones de FMA 5.1.0** (CC BY 4.0, PRV-0005; ADR 0036): extractor reproducible desde el
+  OWL oficial (`extract_fma_relations`, solo tras comprobar su SHA-256) e importación por el
+  flujo de cuatro ojos (`import_fma_relations`), con las aserciones de FMA en cada cita. Primeras
+  relaciones: las articulaciones del esqueleto (173 con el cuerpo completo), visibles en la ficha
+  («Articulaciones») y en el visor.
+- **Cuerpo humano completo de BodyParts3D 4.0** (ADR 0037): 2229 mallas en un activo con
+  capas (piel, músculos, tendones, fascias, ligamentos, huesos, arterias, venas, nervios, órganos
+  y linfáticos) y 897 estructuras nuevas (músculos, vasos, sistema nervioso central, vísceras,
+  órganos de los sentidos y piel), curadas de forma reproducible (`curate_bodyparts3d_body`) y
+  publicadas por el flujo de cuatro ojos (`import_bodyparts3d_body`), con su revisión académica
+  pendiente.
+- **Relaciones de FMA en todo el cuerpo:** 1366 relaciones (articulaciones, origen, inserción,
+  uniones, inervación, irrigación, ramas, drenaje venoso y continuidad), también entre las
+  estructuras de Z-Anatomy y del Human Reference Atlas, y 59 nervios con nombre que siguen sin
+  modelo 3D; la ficha muestra las
+  uniones y la inervación que FMA no precisa.
+- **Cuerpo humano de Z-Anatomy** (CC BY-SA 4.0, uso académico; ADR 0038): un segundo modelo
+  completo con la anatomía que BodyParts3D 4.0 no tiene (nervios periféricos y sus ramos, plexos,
+  músculos como el dorsal ancho, el recto del abdomen, el masetero o el temporal, arterias, venas,
+  ligamentos y nódulos linfáticos): 2583 nodos, 997 estructuras nuevas con nombres de la TA2 de
+  Z-Anatomy y las 495 de BodyParts3D mapeadas también a él. Exportación con Blender
+  (`blender/export_z_anatomy.py`), `curate_z_anatomy`, `generate:zanatomy` e `import_z_anatomy`,
+  por el flujo de cuatro ojos y con la revisión académica pendiente.
+- **Cuerpo femenino del Human Reference Atlas** (CC BY 4.0; ADR 0039): un tercer modelo, el
+  cuerpo de la mujer del Visible Human, con el aparato reproductor femenino (útero y sus partes,
+  ovarios, tubas uterinas, vagina, ligamentos del útero y del ovario), la mama, los vasos
+  uterinos, el encéfalo (atlas de Allen), la médula espinal por segmentos, las vísceras, la
+  columna, la pelvis y las rodillas: 832 nodos mapeados a 523 estructuras (315 nuevas y 208 de
+  BodyParts3D y Z-Anatomy) y 95 mallas de contexto sin identidad. Correspondencia por el
+  crosswalk del HRA, Uberon (copia del HRA) y FMA 5.1.0, con seis correcciones documentadas del
+  crosswalk y el lado por la posición; `curate_hra`, `generate:hra` e `import_hra`, por el flujo
+  de cuatro ojos y con la revisión académica pendiente.
+- **Visor:** al pulsar un hueso par, el panel indica el lado pulsado.
+- **Correo con Resend** (ADR 0034): adaptador desacoplado `apps.core.mail.ResendEmailBackend`
+  (clave por entorno) y verificación del correo obligatoria al abrir el registro
+  (`ACCOUNTS_REQUIRE_VERIFIED_EMAIL`): las cuentas sin verificar no guardan progreso ni
+  reportan.
+- **E2E** del esqueleto real, del cuerpo completo, del cuerpo de Z-Anatomy y del cuerpo femenino
+  del HRA, y en **Chromium,
+  Firefox y WebKit** en la CI (ADR 0035).
+- **Mediciones** del esqueleto, del cuerpo completo, del cuerpo de Z-Anatomy y del cuerpo
+  femenino del HRA (docs/performance/SKELETON_MEASUREMENTS.md, BODY_MEASUREMENTS.md,
+  Z_ANATOMY_MEASUREMENTS.md y HRA_MEASUREMENTS.md).
+
+### Cambiado
+
+- La licencia se muestra con su versión («CC BY 4.0») en el manifiesto y la API.
+- Neuroanatomía: aprobada desde la Fase 3 (aclaración del 13-12-2026); se corrigió la
+  documentación que la daba por propuesta.
+- Las E2E existentes ya no suponen que solo hay contenido ficticio.
+- La auditoría de accesibilidad de las E2E espera a que la página no tenga peticiones en curso.
+
+### Corregido
+
+- Traducciones al español que faltaban en los filtros del glosario y de la bibliografía.
+- La auditoría de accesibilidad cerraba Firefox 159 en la CI (SIGSEGV del proceso de contenido)
+  al resolver axe las referencias ARIA con la API de reflexión de elementos; en Firefox se
+  audita sin esa API, que la aplicación no usa (docs/TESTING.md, limitación 4).
+
+### Retirado
+
+- `openstax.org` de la red del entorno de desarrollo (15-12-2026): OpenStax no se usa.
+
+### Seguridad
+
+- Producción no arranca sin `RESEND_API_KEY` ni con un remitente de buzón gratuito o sin
+  dominio.
+- PRV-0004 (OpenStax) corregido: CC BY-NC-SA 4.0 y prohibición de ingerirlo en modelos de
+  lenguaje; no se usa.
+
+## [0.5.0] - 2026-12-13
+
+Fase 5 (Aprendizaje): **plataforma académica funcional**. Incluye también las decisiones del
+responsable del 9 de diciembre de 2026 y las correcciones de la primera CI en GitHub, que se
+fusionaron en `main` con las Fases 1 a 4. Contrato de la API 1.4.0, compatible. **Todo el
+contenido anatómico y didáctico sigue siendo FICTICIO** y está marcado como tal.
+
+### Añadido
+
+- **Lecciones, recorridos guiados y disecciones guiadas** (ADR 0029): modelo con pasos,
+  estructuras clave, imágenes y citas; validación para enviar a revisión; flujo editorial con
+  cuatro ojos; instantáneas y modelo de lectura; API pública `/learning/`.
+- **Guía en el visor 3D** (ADR 0030): escenas declarativas por paso (vista, encuadre,
+  selección, ocultar, aislar, disección y etiquetas), `sanitizeScene` y
+  `AnatomyViewer.applyScene` en el núcleo; pestaña «Guía» con `?leccion=`, `?recorrido=`,
+  `?diseccion=` y `?paso=`, anuncios para lectores de pantalla y guardado del paso.
+- **Web de aprendizaje:** catálogo `/learning` con filtros y estado del usuario, página de
+  cada actividad legible sin 3D, «Aprende más» en la ficha de cada estructura.
+- **Biblioteca** `/library`: glosario con índice alfabético y búsqueda (`/anatomy/terms/`),
+  imágenes con licencia y bibliografía citada con dónde se cita (`/references/sources/`).
+- **Progreso** (ADR 0031): por actividad (paso actual, pasos vistos, finalizaciones), por
+  estructura (vista y estudiada) y recomendaciones explicables; «Mi progreso» en
+  `/app/progress`.
+- **Verificación del correo y restablecimiento de la contraseña** (ADR 0028): enlaces
+  firmados, correos asíncronos con Celery en el idioma de la petición, sin enumeración de
+  cuentas, cierre de todas las sesiones al cambiar la contraseña; páginas `/forgot-password`,
+  `/reset-password` y `/verify-email`, y aviso en el panel. En desarrollo, los correos se
+  guardan en `apps/backend/tmp/emails/`.
+- **Configuración** `/settings`: tema, idioma, preferencias del visor 3D y cuenta.
+- Imágenes como activos de tipo `IMAGE` con texto alternativo y pie bilingües; el texto
+  alternativo en español es obligatorio para aprobarlas.
+- Datos ficticios: un esquema PNG generado por el proyecto, dos lecciones, un recorrido y una
+  disección guiada (que **no es un protocolo de disección**).
+- Plurales en la interfaz («1 paso», «4 pasos») con `Intl.PluralRules` (actualización del
+  ADR 0007).
+- E2E: verificación del correo y contraseña olvidada con los correos reales del entorno de
+  desarrollo, aprendizaje sin sesión y con sesión (guía con WebGL, progreso) y **auditoría de
+  accesibilidad con axe** (WCAG 2.1 A y AA) en las pantallas principales, en los dos temas.
+- ADR 0028 a 0031; propuestas RA-12 a RA-16 en el registro de revisión académica.
 - ADR 0025 (revisión académica), 0026 (fuentes 3D iniciales y Blender) y 0027 (perfiles de
   referencia y objetivos de rendimiento).
 - [Registro de revisión académica](anatomy/ACADEMIC_REVIEW.md) con las propuestas generadas
@@ -23,8 +144,26 @@ CI en GitHub. La Fase 5 empezará cuando se autorice.
 - Pruebas E2E con diagnóstico del navegador, y la CI vuelca los registros de Docker cuando
   algo falla.
 
+### Cambiado
+
+- La navegación incluye «Aprendizaje», «Biblioteca», «Mi progreso» (con sesión) y el acceso a
+  la configuración; «Mi panel» ya no queda marcado dentro de `/app/progress`.
+- El manifiesto del visor y los modelos 3D de una estructura solo sirven activos `MODEL_3D`, y
+  la lista de modelos del visor los pide así: las imágenes nunca llegan al visor.
+- En desarrollo, las peticiones de cuenta admiten 30 por minuto (10 en producción) para poder
+  repetir las E2E.
+- El tono `warning` del tema claro pasa de `#b45309` a `#92400e`.
+- Los cursos (`GET /learning/courses/`) pasan de la Fase 5 a la 8, con las instituciones.
+
 ### Corregido
 
+- **Seguridad:** sin `DJANGO_NUM_PROXIES`, DRF tomaba la IP del cliente de la cabecera
+  `X-Forwarded-For` tal como llegaba y se podían esquivar los límites de peticiones (también
+  el de inicio de sesión). Producción exige ahora un valor explícito.
+- **Accesibilidad** (encontrado por la auditoría con axe): nombres accesibles del logotipo y
+  de los botones de idioma que no contenían su texto visible (WCAG 2.5.3); contraste en el tema claro de la marca FICTICIO (4,08:1) y de las tarjetas del atlas sin contenido (4:1), y, por la prueba de contraste ampliada, de las insignias de marca (4,41:1); enlaces dentro de un texto que solo se distinguían
+  por el color (WCAG 1.4.1); etiquetas de los filtros que envolvían el control.
+- El aviso de restablecimiento de la API trataba de usted; ahora tutea, como la web.
 - La CI de GitHub fallaba porque los GLB ficticios se habían generado con Node 22. Se
   regeneran con Node 24 (`.nvmrc`), y la prueba de regeneración idéntica solo se exige con esa
   versión.

@@ -31,7 +31,7 @@ export function Bibliography({ citations }: { citations: readonly StructureCitat
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-brand hover:underline"
+                  className="text-brand underline underline-offset-2 hover:no-underline"
                 >
                   {t('atlas.card.sourceLink')}
                 </a>

@@ -14,7 +14,7 @@ test('la portada carga y el estado del sistema consulta el backend real', async 
   for (const label of ['API (Django)', 'Base de datos (PostgreSQL)', 'Caché y colas (Redis)']) {
     await expect(page.getByRole('listitem').filter({ hasText: label })).toContainText('Operativo');
   }
-  await expect(page.getByText('0.4.0', { exact: true })).toBeVisible();
+  await expect(page.getByText('0.5.0', { exact: true })).toBeVisible();
 });
 
 test('el tema y el idioma se aplican y se recuerdan al recargar', async ({ page }) => {
@@ -23,7 +23,7 @@ test('el tema y el idioma se aplican y se recuerdan al recargar', async ({ page 
   await expect(html).toHaveClass(/\bdark\b/);
 
   await page.getByRole('button', { name: 'Cambiar a tema claro' }).click();
-  await page.getByRole('button', { name: 'Inglés' }).click();
+  await page.getByRole('button', { name: /^EN/ }).click();
   await expect(html).not.toHaveClass(/\bdark\b/);
   await expect(html).toHaveAttribute('lang', 'en');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(

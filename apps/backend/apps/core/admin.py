@@ -152,6 +152,10 @@ class ObjectActionsAdminMixin:
     def get_status_summary(self, request: HttpRequest, obj: Any) -> list[tuple[str, str]]:
         return []
 
+    def get_object_links(self, request: HttpRequest, obj: Any) -> list[tuple[str, str]]:
+        """Enlaces de la ficha que llevan a otra vista (etiqueta, URL)."""
+        return []
+
     def get_urls(self) -> list:
         info = self.opts.app_label, self.opts.model_name
         custom = [
@@ -183,6 +187,7 @@ class ObjectActionsAdminMixin:
                     for action in self.get_object_actions(request, obj)
                 ]
                 extra_context["status_summary"] = self.get_status_summary(request, obj)
+                extra_context["object_links"] = self.get_object_links(request, obj)
         return super().changeform_view(request, object_id, form_url, extra_context)
 
     def object_action_view(self, request: HttpRequest, object_id: str, action: str) -> HttpResponse:

@@ -140,6 +140,27 @@ def test_login_is_rate_limited(api_client: APIClient, student: User) -> None:
     assert statuses == [401, 401, 401, 429]
 
 
+@pytest.mark.parametrize("num_proxies", [0, 1])
+def test_login_rate_limit_cannot_be_evaded_with_a_forged_forwarded_for(
+    api_client: APIClient, student: User, settings, num_proxies: int
+) -> None:
+    # Con el número de proxies configurado (obligatorio en producción), la IP del cliente es
+    # la que añade el último proxy de confianza: la que invente el cliente no cuenta.
+    settings.REST_FRAMEWORK = {**settings.REST_FRAMEWORK, "NUM_PROXIES": num_proxies}
+    rates = {**settings.REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"], "auth": "3/minute"}
+    with mock.patch.object(ScopedRateThrottle, "THROTTLE_RATES", rates):
+        statuses = [
+            api_client.post(
+                LOGIN_URL,
+                {"email": student.email, "password": "mala"},
+                HTTP_X_FORWARDED_FOR=f"203.0.113.{attempt}, 198.51.100.7",
+            ).status_code
+            for attempt in range(4)
+        ]
+
+    assert statuses == [401, 401, 401, 429]
+
+
 def test_login_messages_follow_accept_language(api_client: APIClient, student: User) -> None:
     spanish = api_client.post(
         LOGIN_URL,
@@ -245,6 +266,8 @@ def test_me_returns_authenticated_user(api_client: APIClient, editor: User) -> N
     assert response.json() == {
         "id": str(editor.id),
         "email": editor.email,
+        "email_verified": False,
+        "email_verification_required": False,
         "first_name": "Eduardo",
         "last_name": "Prueba",
         "roles": [RoleCode.ANATOMY_EDITOR, RoleCode.STUDENT],

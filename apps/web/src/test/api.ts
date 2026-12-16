@@ -31,6 +31,8 @@ export function apiError(
 export const testUser: User = {
   id: '00000000-0000-4000-8000-000000000001',
   email: 'estudiante.ficticia@example.com',
+  email_verified: true,
+  email_verification_required: false,
   first_name: 'Ana',
   last_name: 'Ficticia',
   roles: ['STUDENT'],

@@ -1,12 +1,16 @@
 {
   "name": "@anatomy-lab/asset-tools",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
-  "description": "Herramientas de activos 3D de ANATOMY LAB 3D: modelo geométrico FICTICIO de desarrollo e inspección de archivos GLB.",
+  "description": "Herramientas de activos 3D de ANATOMY LAB 3D: modelo geométrico FICTICIO de desarrollo, esqueleto y cuerpo completo de BodyParts3D, cuerpo de Z-Anatomy, cuerpo femenino del Human Reference Atlas e inspección de archivos GLB.",
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
     "generate:fictitious": "node src/generate-fictitious.ts",
+    "generate:skeleton": "node src/generate-skeleton.ts",
+    "generate:body": "node src/generate-body.ts",
+    "generate:zanatomy": "node src/generate-zanatomy.ts",
+    "generate:hra": "node src/generate-hra.ts",
     "inspect": "node src/inspect.ts",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit -p tsconfig.json",
@@ -17,6 +21,7 @@
     "@gltf-transform/extensions": "^4.5.1",
     "@gltf-transform/functions": "^4.5.1",
     "draco3dgltf": "^1.5.9",
+    "meshoptimizer": "^1.1.1",
     "three": "^0.187.0"
   },
   "devDependencies": {

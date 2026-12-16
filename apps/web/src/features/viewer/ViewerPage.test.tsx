@@ -245,6 +245,42 @@ describe('ViewerPage', () => {
     expect(click).toHaveBeenCalled();
   });
 
+  it('al pulsar un lado de una estructura par, la ficha dice cuál', async () => {
+    // El nodo del nervio hace de instancia derecha del músculo (estructura par).
+    const base = viewerManifest();
+    const muscle = base.nodes.find((item) => item.node === 'muscle_example_L');
+    if (!muscle) throw new Error('falta el músculo de prueba');
+    mockViewerApi(
+      viewerManifest({
+        nodes: [
+          ...base.nodes.filter((item) => item.node !== 'nerve_example_L'),
+          { ...muscle, node: 'nerve_example_L', laterality: 'RIGHT' },
+        ],
+      }),
+    );
+    const { user } = await openViewer();
+    // La piel envuelve todo el modelo de prueba: se oculta para llegar al músculo.
+    await user.click(structureButton('[FICTICIO] Piel de ejemplo'));
+    await user.click(screen.getByRole('button', { name: 'Ocultar' }));
+    const canvas = screen.getByTestId('fake-canvas');
+    vi.spyOn(canvas, 'getBoundingClientRect').mockReturnValue(
+      DOMRect.fromRect({ x: 0, y: 0, width: 100, height: 100 }),
+    );
+    // Cámara en z = 5 y 45°: x = +0,4 m cae en el píxel 60 y x = −0,4 m, en el 40.
+    const clickAt = (clientX: number) => {
+      fireEvent.pointerDown(canvas, { pointerId: 1, button: 0, clientX, clientY: 50 });
+      fireEvent.pointerUp(canvas, { pointerId: 1, button: 0, clientX, clientY: 50 });
+    };
+
+    act(() => clickAt(60));
+    expect(await screen.findByText('Lado pulsado')).toBeInTheDocument();
+    expect(screen.getByText('Izquierdo')).toBeInTheDocument();
+    act(() => clickAt(40));
+    expect(await screen.findByText('Derecho')).toBeInTheDocument();
+    await user.click(structureButton('[FICTICIO] Músculo de ejemplo'));
+    expect(screen.queryByText('Lado pulsado')).not.toBeInTheDocument();
+  });
+
   it('el teclado del lienzo quita la selección con Escape', async () => {
     mockViewerApi();
     const { user } = await openViewer();

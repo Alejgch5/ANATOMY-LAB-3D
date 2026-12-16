@@ -163,6 +163,7 @@ export const viewerEn: Messages['viewer'] = {
     type: 'Type',
     layer: 'Layer',
     laterality: 'Laterality',
+    pickedSide: 'Side clicked',
     systems: 'Systems',
     regions: 'Regions',
     description: 'Description',
@@ -208,6 +209,7 @@ export const viewerEn: Messages['viewer'] = {
     focus: 'Frame the selection',
     view: 'View',
   },
+  sides: { LEFT: 'Left', RIGHT: 'Right' },
   lateralities: {
     LEFT: 'Left',
     RIGHT: 'Right',

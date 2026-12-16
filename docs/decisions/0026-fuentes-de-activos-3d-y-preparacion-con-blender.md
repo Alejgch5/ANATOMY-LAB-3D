@@ -90,3 +90,20 @@ El registro de procedencia (PRV-0001 y PRV-0002) recoge este resultado; ambas fu
   5. pasar la revisión académica del mapeo de nodos (ADR 0025).
 - Con la obligación de compartir igual, la ficha registra dónde se publican las adaptaciones
   (paso 6 de la ficha de incorporación).
+
+## Actualización del 13-12-2026
+
+BodyParts3D quedó verificada de primera mano (Release 4.0, CC BY 4.0, atribución y sumas
+SHA-256) y el responsable autorizó su uso con atribución. El esqueleto es el primer activo real:
+ver [ADR 0033](0033-esqueleto-real-de-bodyparts3d.md). Z-Anatomy y los modelos propios con
+Blender también están autorizados, respetando sus licencias.
+
+## Actualización del 15-12-2026
+
+Al ir a incorporar la anatomía que BodyParts3D no tiene, se comprobó que `License.txt` de
+Z-Anatomy remite ahora a un documento de referencia (Z-LICENSE). Según ese documento, lo publicado
+antes de 2027 es CC BY-SA 4.0 y lo publicado desde 2027, CC BY-NC-SA 4.0, y el licenciante
+entiende que integrar el modelo en una aplicación obliga a compartir el modelo modificado y el
+código de la aplicación. Como eso va más allá de lo autorizado el 13-12-2026, la incorporación de
+Z-Anatomy se detiene a la espera del responsable (detalle y citas en el
+[registro de procedencia](../licensing/PROVENANCE_REGISTER.md)).

@@ -119,6 +119,11 @@ class ProvenanceRecord(TimeStampedModel):
             self.code = next_provenance_code()
         super().save(*args, **kwargs)
 
+    @property
+    def license_label(self) -> str:
+        """Licencia con su versión, p. ej. «CC BY 4.0» (lo que muestran el visor y la web)."""
+        return " ".join(part for part in (self.license_name, self.license_version) if part)
+
     def approval_errors(self) -> list[str]:
         """Pasos del registro sin completar que impiden aprobar el material."""
         errors = []
@@ -160,6 +165,18 @@ class AnatomicalAsset(TimeStampedModel):
     layer = models.CharField(
         _("3D layer"), max_length=24, choices=AnatomicalLayer.choices, blank=True
     )
+    # Imágenes (Fase 5): texto alternativo obligatorio para aprobarlas (accesibilidad).
+    alt_text_es = models.CharField(
+        _("alternative text (Spanish)"),
+        max_length=300,
+        blank=True,
+        help_text=_(
+            "Describes the image for people who cannot see it. Required to approve an image."
+        ),
+    )
+    alt_text_en = models.CharField(_("alternative text (English)"), max_length=300, blank=True)
+    caption_es = models.TextField(_("caption (Spanish)"), blank=True)
+    caption_en = models.TextField(_("caption (English)"), blank=True)
     version = models.CharField(_("version"), max_length=40, default="1.0.0")
     status = models.CharField(
         _("status"), max_length=10, choices=AssetStatus.choices, default=AssetStatus.PROPOSED
@@ -212,6 +229,8 @@ class AnatomicalAsset(TimeStampedModel):
             errors.append(gettext("The license of the material must allow redistribution."))
         if not self.files.exists():
             errors.append(gettext("Add at least one file."))
+        if self.asset_type == AssetType.IMAGE and not self.alt_text_es.strip():
+            errors.append(gettext("Write the alternative text of the image (Spanish)."))
         return errors
 
 
@@ -255,8 +274,13 @@ class AssetFile(TimeStampedModel):
 
     @property
     def url(self) -> str | None:
-        base = settings.ANATOMY_ASSETS_BASE_URL.rstrip("/")
-        return f"{base}/{self.storage_key.lstrip('/')}" if base else None
+        return asset_file_url(self.storage_key)
+
+
+def asset_file_url(storage_key: str) -> str | None:
+    """URL pública de un archivo (ANATOMY_ASSETS_BASE_URL + clave); None sin origen."""
+    base = settings.ANATOMY_ASSETS_BASE_URL.rstrip("/")
+    return f"{base}/{storage_key.lstrip('/')}" if base else None
 
 
 class AssetStructureMapping(TimeStampedModel):

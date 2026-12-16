@@ -25,6 +25,7 @@ export type SectionId =
   // Músculos
   | 'origin'
   | 'insertion'
+  | 'muscleAttachments'
   | 'action'
   | 'innervation'
   | 'supply'
@@ -37,6 +38,7 @@ export type SectionId =
   | 'plexuses'
   | 'motorTerritory'
   | 'sensoryTerritory'
+  | 'innervatedTerritory'
   | 'lesions'
   // Huesos
   | 'faces'
@@ -170,6 +172,8 @@ const NERVE: readonly SectionSpec[] = [
   },
   { id: 'motorTerritory', relations: [rel('INNERVATES', { modality: 'MOTOR' })] },
   { id: 'sensoryTerritory', relations: [rel('INNERVATES', { modality: 'SENSORY' })] },
+  // Inervación sin calificador de fibras (FMA no lo distingue): lo que no es motor ni sensitivo.
+  { id: 'innervatedTerritory', relations: [rel('INNERVATES', { modality: '' })] },
   { id: 'lesions', text: (card) => card.clinical_notes, clinical: true },
 ];
 
@@ -213,6 +217,8 @@ const PROFILES: Partial<Record<StructureType, readonly SectionSpec[]>> = {
   MUSCLE: [
     { id: 'origin', relations: [rel('ORIGINATES_FROM')] },
     { id: 'insertion', relations: [rel('INSERTS_INTO')] },
+    // Uniones sin precisar si son origen o inserción (attaches_to de FMA no lo distingue).
+    { id: 'muscleAttachments', relations: [rel('ATTACHED_TO')] },
     { id: 'action', text: detailText('action') },
     innervation,
     supply,
@@ -297,7 +303,7 @@ function matches(rule: RelationRule, relation: StructureRelation): boolean {
   const relatedType = relation.related_structure.type;
   return (
     rule.type === relation.type &&
-    (rule.modality === undefined || rule.modality === relation.modality) &&
+    (rule.modality === undefined || rule.modality === (relation.modality ?? '')) &&
     (rule.relatedTypes === undefined || rule.relatedTypes.includes(relatedType)) &&
     !rule.excludeRelatedTypes?.includes(relatedType)
   );

@@ -81,6 +81,7 @@ export function makeRelation(
     citations: [],
     version: 1,
     is_fictitious: true,
+    academic_review: { status: 'NOT_APPLICABLE', reviewed_at: null },
     ...overrides,
   };
 }
@@ -133,6 +134,7 @@ export function makeCard(id: string, overrides: Partial<StructureCard> = {}): St
       { source, scope: 'structure', locator: 'p. 1', landmark_id: null, variant_id: null },
     ],
     is_fictitious: true,
+    academic_review: { status: 'NOT_APPLICABLE', reviewed_at: null },
     published_at: '2026-12-08T10:00:00Z',
     ...overrides,
   } satisfies StructureCard;
@@ -191,6 +193,8 @@ export function makeAsset(overrides: Partial<AnatomicalAsset> = {}): AnatomicalA
     id: ATLAS_IDS.asset,
     title: '[FICTICIO] Modelo de ejemplo del brazo',
     type: 'MODEL_3D',
+    alt_text: { es: '', en: '' },
+    caption: { es: '', en: '' },
     region: 'arm',
     layer: null,
     version: '1.0.0',

@@ -1,15 +1,18 @@
 # Motor 3D anatómico
 
-> **Implementado en la Fase 3 (versión 0.3.0) e integrado con el atlas en la Fase 4 (versión
-> 0.4.0).** El visor funciona con WebGL real y cubre las 20 funciones obligatorias de la
-> sección 8.2; desde la Fase 4 muestra la ficha de cada estructura, sus relaciones y su
-> recorrido, y se abre desde el atlas con una estructura seleccionada. Hoy solo muestra un
+> **Implementado en la Fase 3 (versión 0.3.0), integrado con el atlas en la Fase 4 (versión
+> 0.4.0) y con el aprendizaje en la Fase 5 (versión 0.5.0).** El visor funciona con WebGL real
+> y cubre las 20 funciones obligatorias de la sección 8.2; desde la Fase 4 muestra la ficha de
+> cada estructura, sus relaciones y su recorrido, y se abre desde el atlas con una estructura
+> seleccionada; desde la Fase 5 reproduce las escenas de lecciones, recorridos y disecciones
+> guiadas. Hoy solo muestra un
 > **modelo geométrico FICTICIO** de prueba: no hay modelos anatómicos con licencia aprobada
 > ([LICENSING](LICENSING.md)). Decisiones: ADR [0018](decisions/0018-nucleo-del-visor-independiente-de-react.md),
 > [0019](decisions/0019-convencion-de-ejes-y-orden-de-diseccion.md),
 > [0020](decisions/0020-modelo-ficticio-herramientas-de-activos-y-decodificadores.md),
-> [0021](decisions/0021-pintado-bajo-demanda-calidad-adaptativa-y-metricas.md) y
-> [0024](decisions/0024-distribucion-del-visor-ficha-barra-inferior-y-arbol.md).
+> [0021](decisions/0021-pintado-bajo-demanda-calidad-adaptativa-y-metricas.md),
+> [0024](decisions/0024-distribucion-del-visor-ficha-barra-inferior-y-arbol.md) y
+> [0030](decisions/0030-escenas-de-los-pasos-y-guia-en-el-visor.md).
 
 ## Requisitos y dónde se cumplen
 
@@ -273,6 +276,22 @@ con un enlace a la ficha completa.
 - **Árbol anatómico:** la pestaña «Estructuras» ofrece la vista Lista o Árbol (regiones del
   catálogo con las estructuras del modelo según su región principal).
 
+## Escenas guiadas (Fase 5)
+
+Cada paso de una lección, un recorrido o una disección guiada trae una **escena**: qué vista,
+qué estructuras se encuadran, seleccionan, ocultan o aíslan, cuántas capas se retiran y qué
+etiquetas se muestran ([ADR 0030](decisions/0030-escenas-de-los-pasos-y-guia-en-el-visor.md)).
+
+- `sanitizeScene(valor)` (`src/scene.ts`) convierte lo recibido de la red en un `SceneState`
+  válido: descarta claves desconocidas, identificadores mal formados y valores fuera de rango.
+- `AnatomyViewer.applyScene(escena)` restablece el estado inicial del modelo (no parte del
+  paso anterior), aplica la escena y devuelve las estructuras que no están en el modelo, para
+  avisar de ello. Encuadra lo indicado en `focus` aunque esté oculto (encuadrar lo que se acaba
+  de retirar tiene sentido) y respeta la preferencia de menos movimiento.
+- La web (`apps/web/src/features/viewer/guide/`) mantiene la guía en el espacio de trabajo del
+  visor: la pestaña «Guía» muestra el paso (texto, lo que se retira y se identifica, imagen),
+  la dirección refleja `?paso=` y, con sesión, cada paso se guarda en el progreso.
+
 ## Cámara y teclado
 
 camera-controls aporta rotación, zoom hacia el cursor y desplazamiento, con amortiguación. Al
@@ -373,7 +392,9 @@ aprobar un activo real.
 ## Cadena de producción de activos reales (pendiente de modelos con licencia)
 
 Fuentes iniciales en evaluación: Z-Anatomy y BodyParts3D
-([ADR 0026](decisions/0026-fuentes-de-activos-3d-y-preparacion-con-blender.md)).
+([ADR 0026](decisions/0026-fuentes-de-activos-3d-y-preparacion-con-blender.md)). Incorporadas
+después: BodyParts3D 4.0 (ADR 0033 y 0037), Z-Anatomy (ADR 0038) y el cuerpo femenino del Human
+Reference Atlas (ADR 0039), cada una con su generador en `tools/asset-pipeline`.
 
 1. Registro de procedencia aprobado ([LICENSING](LICENSING.md)), con las modificaciones y los
    permisos de redistribución: sin él no se importa nada.
@@ -416,13 +437,13 @@ Fuentes iniciales en evaluación: Z-Anatomy y BodyParts3D
 
 ## Pruebas
 
-| Nivel       | Herramienta                        | Qué se prueba                                                                                                                                                                                                                    |
-| ----------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Unitario    | Vitest (Node)                      | Los 18 componentes y la fachada sobre objetos reales de Three.js, sin WebGL (96 pruebas, 99 % de sentencias)                                                                                                                     |
-| Componente  | Vitest + Testing Library (jsdom)   | Página del visor con el núcleo real y un lienzo simulado: paneles, selección, ficha compacta, enlace profundo, recorrido, árbol, barra rápida, capas, cortes, calidad, exportación, teclado y errores                            |
-| Activos     | Vitest (Node)                      | Modelo ficticio: nodos, convención de ejes, Draco, GLB versionados y metadatos coincidentes, regeneración idéntica                                                                                                               |
-| E2E         | Playwright con WebGL (SwiftShader) | Carga progresiva con Draco, clic en el modelo, disección, relaciones, plano, etiquetas, búsqueda y métricas; calidad baja solo con LOW; primera demostración (13 pasos de la sección 25) y del atlas al visor con `?estructura=` |
-| Rendimiento | Protocolo en dispositivos reales   | [MEASUREMENT_PROTOCOL](performance/MEASUREMENT_PROTOCOL.md)                                                                                                                                                                      |
+| Nivel       | Herramienta                        | Qué se prueba                                                                                                                                                                                                                                                                                                                                |
+| ----------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unitario    | Vitest (Node)                      | Los 18 componentes y la fachada sobre objetos reales de Three.js, sin WebGL y las escenas guiadas (102 pruebas, 99 % de sentencias)                                                                                                                                                                                                          |
+| Componente  | Vitest + Testing Library (jsdom)   | Página del visor con el núcleo real y un lienzo simulado: paneles, selección, ficha compacta, enlace profundo, recorrido, árbol, barra rápida, guía de actividades (escena aplicada, paso en la dirección, progreso), capas, cortes, calidad, exportación, teclado y errores                                                                 |
+| Activos     | Vitest (Node)                      | Modelo ficticio: nodos, convención de ejes, Draco, GLB versionados y metadatos coincidentes, regeneración idéntica                                                                                                                                                                                                                           |
+| E2E         | Playwright con WebGL (SwiftShader) | Carga progresiva con Draco, clic en el modelo, disección, relaciones, plano, etiquetas, búsqueda y métricas; calidad baja solo con LOW; primera demostración (13 pasos de la sección 25) del atlas al visor con `?estructura=`, guía de una disección (la escena retira la piel y la imagen cambia) y recorrido retomado en el paso guardado |
+| Rendimiento | Protocolo en dispositivos reales   | [MEASUREMENT_PROTOCOL](performance/MEASUREMENT_PROTOCOL.md)                                                                                                                                                                                                                                                                                  |
 
 ## Limitaciones conocidas
 

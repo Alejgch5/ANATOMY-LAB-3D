@@ -31,6 +31,7 @@ export type RelationshipType = Schemas['RelationshipType'];
 export type StructureSummary = Schemas['StructureSummary'];
 export type StructureCard = Schemas['StructureCard'];
 export type StructureRelation = Schemas['StructureRelation'];
+export type AcademicReviewState = Schemas['AcademicReviewState'];
 export type AnatomicalVariant = Schemas['Variant'];
 export type AnatomicalAsset = Schemas['Asset'];
 export type StructureAsset = Schemas['StructureAsset'];
@@ -46,6 +47,24 @@ export type StructureCitation = Schemas['Citation'];
 export type HierarchyNeighbour = Schemas['HierarchyNeighbour'];
 export type RelatedStructure = Schemas['RelatedStructure'];
 export type VariantContent = Schemas['VariantContent'];
+
+// Aprendizaje, progreso y biblioteca (Fase 5).
+export type LearningKind = Schemas['LearningKindEnum'];
+export type LearningLevel = Schemas['LearningLevelEnum'];
+export type LearningItemSummary = Schemas['LearningItemSummary'];
+export type LearningItemDetail = Schemas['LearningItemDetail'];
+export type LearningStep = Schemas['LearningStep'];
+export type LearningScene = Schemas['Scene'];
+export type LessonImage = Schemas['LessonImage'];
+export type LearningCitation = Schemas['LearningCitation'];
+export type ActivityProgress = Schemas['Progress'];
+export type ProgressDashboard = Schemas['Dashboard'];
+export type ProgressRecommendation = Schemas['Recommendation'];
+export type StructureProgress = Schemas['StructureProgress'];
+export type GlossaryTerm = Schemas['GlossaryTerm'];
+export type GlossaryLetter = Schemas['GlossaryLetter'];
+export type CitedSource = Schemas['CitedSource'];
+export type CitedSourceDetail = Schemas['CitedSourceDetail'];
 
 /** Cabecera anti-CSRF obligatoria en los endpoints de /api/v1/auth/. */
 export const CSRF_GUARD_HEADERS = { 'X-Requested-With': 'XMLHttpRequest' } as const;

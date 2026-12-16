@@ -149,7 +149,7 @@ export function useRegionAssets(code: string) {
     queryFn: async () => {
       const page = await unwrap(
         apiClient.GET('/api/v1/anatomy/assets/', {
-          params: { query: { region: code, page_size: 50 } },
+          params: { query: { region: code, type: 'MODEL_3D', page_size: 50 } },
         }),
       );
       return page.results;

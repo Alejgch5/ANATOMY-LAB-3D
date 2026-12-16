@@ -1,4 +1,4 @@
-import { type Object3D, Vector3 } from 'three';
+import { type Object3D, Vector2, Vector3 } from 'three';
 import { describe, expect, it, vi } from 'vitest';
 
 import { AnatomyViewer, type AnatomyViewerOptions } from '../src/AnatomyViewer';
@@ -246,7 +246,11 @@ describe('AnatomyViewer: lienzo e interacción', () => {
     viewer.events.on('pick', picks);
     element.click();
     expect(viewer.state.selection).toEqual([IDS.skin]);
-    expect(picks).toHaveBeenCalledWith({ structureId: IDS.skin, additive: false });
+    expect(picks).toHaveBeenCalledWith({
+      structureId: IDS.skin,
+      additive: false,
+      laterality: 'NOT_APPLICABLE',
+    });
     viewer.hide([IDS.skin]);
     element.click({ ctrlKey: true });
     expect(viewer.state.selection).toEqual([IDS.skin, IDS.bone]);
@@ -254,7 +258,11 @@ describe('AnatomyViewer: lienzo e interacción', () => {
     expect(viewer.state.selection).toEqual([IDS.skin, IDS.bone]);
     element.click({ clientX: 1, clientY: 1 });
     expect(viewer.state.selection).toEqual([]);
-    expect(picks).toHaveBeenLastCalledWith({ structureId: null, additive: false });
+    expect(picks).toHaveBeenLastCalledWith({
+      structureId: null,
+      additive: false,
+      laterality: null,
+    });
   });
 
   it('carga con el lienzo ya conectado y encuadra el modelo', async () => {
@@ -300,6 +308,34 @@ describe('AnatomyViewer: lienzo e interacción', () => {
     controls.moving = true;
     expect(viewer.update(0.016)).toBe(true);
     expect(invalidate).toHaveBeenCalledTimes(2);
+  });
+
+  it('el clic en una instancia lateral recuerda el lado; la lista no', async () => {
+    const { viewer, manifest } = createViewer();
+    await viewer.loadManifest(manifest);
+    const { camera } = attach(viewer);
+    camera.updateMatrixWorld(true);
+    viewer.hide([IDS.skin]);
+    const at = (x: number) => {
+      const point = new Vector3(x, 0, 0).project(camera);
+      return new Vector2(point.x, point.y);
+    };
+    const pick = vi.fn();
+    viewer.events.on('pick', pick);
+
+    expect(viewer.pickAt(at(0.5))).toBe(IDS.muscle);
+    expect(viewer.state.pickedSide).toEqual({ structureId: IDS.muscle, laterality: 'LEFT' });
+    expect(pick).toHaveBeenLastCalledWith({
+      structureId: IDS.muscle,
+      additive: false,
+      laterality: 'LEFT',
+    });
+    viewer.pickAt(at(-0.5));
+    expect(viewer.state.pickedSide).toEqual({ structureId: IDS.muscle, laterality: 'RIGHT' });
+    viewer.select(IDS.muscle); // desde la lista: no se sabe el lado
+    expect(viewer.state.pickedSide).toBeNull();
+    expect(viewer.pickAt(at(0))).toBe(IDS.bone); // impar: sin lado
+    expect(viewer.state.pickedSide).toBeNull();
   });
 
   it('al volver a conectar el lienzo conserva modelo, estado y vista', async () => {

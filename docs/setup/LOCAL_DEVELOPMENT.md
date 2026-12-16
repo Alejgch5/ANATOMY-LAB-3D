@@ -188,12 +188,90 @@ archivo nuevo con los datos antiguos):
 docker compose exec backend python manage.py seed_fictitious_content --reset
 ```
 
+### Esqueleto real (BodyParts3D 4.0)
+
+La primera entrega anatómica **real** (Fase 6): 147 estructuras del esqueleto, el modelo 3D con
+tres niveles de detalle y sus 242 nodos. El comando publica por el flujo de cuatro ojos con dos
+cuentas editoras distintas y, si la procedencia PRV-0002 aún está en evaluación, la aprueba un
+administrador del sistema. En desarrollo sirven las cuentas que crea `seed_fictitious_content`:
+
+```powershell
+docker compose exec backend python manage.py import_bodyparts3d_skeleton --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
+```
+
+Es idempotente (una segunda ejecución no cambia nada). El contenido es real, con la revisión
+académica **pendiente** y visible en la ficha. Los archivos GLB se sirven desde
+`apps/web/dev-assets/bodyparts3d/esqueleto/v1/`. Detalle en
+[apps/backend/apps/anatomy/data/bodyparts3d/README.md](../../apps/backend/apps/anatomy/data/bodyparts3d/README.md).
+
+El cuerpo completo (todos los sistemas, ADR 0037) se importa después del esqueleto (reutiliza
+sus estructuras) y tarda alrededor de un minuto:
+
+```powershell
+docker compose exec backend python manage.py import_bodyparts3d_body --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
+```
+
+La anatomía que BodyParts3D no tiene (nervios periféricos, músculos, vasos...) está en el cuerpo
+de Z-Anatomy (CC BY-SA 4.0, uso académico; ADR 0038), que se importa después del cuerpo de
+BodyParts3D (reutiliza sus estructuras) y tarda alrededor de un minuto:
+
+```powershell
+docker compose exec backend python manage.py import_z_anatomy --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
+```
+
+La anatomía femenina está en el cuerpo femenino del Human Reference Atlas (CC BY 4.0; ADR 0039),
+que se importa después de Z-Anatomy (reutiliza estructuras de BodyParts3D y de Z-Anatomy) y tarda
+menos de un minuto (su ficha de procedencia la aprueba un administrador del sistema):
+
+```powershell
+docker compose exec backend python manage.py import_hra --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
+```
+
+Las relaciones (articulaciones, origen, inserción, inervación, irrigación, ramas...) son de FMA
+5.1.0 (ADR 0036). Se publican al final, con los nervios sin modelo 3D que necesita la
+inervación (la ficha de procedencia de FMA, PRV-0005, la aprueba un administrador del sistema):
+
+```powershell
+docker compose exec backend python manage.py import_fma_relations --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
+```
+
 ### Atlas
 
 Abre <http://localhost:5173/atlas>: buscador, exploración por sistemas y regiones, fichas
 completas en `/atlas/structures/<id>` y, desde cada ficha, «Ver en el modelo 3D», que abre el
 visor con la estructura seleccionada (`?estructura=<id>`). El buscador de la cabecera está en
 todas las páginas.
+
+### Aprendizaje y biblioteca (Fase 5)
+
+Con los datos ficticios hay dos lecciones, un recorrido y una disección guiada, todos
+FICTICIOS:
+
+- <http://localhost:5173/learning>: catálogo; cada actividad se lee entera sin 3D y «Empezar en
+  el visor 3D» abre la guía (`/viewer/<id>?leccion=<slug>&paso=2`, o `?recorrido=` y
+  `?diseccion=`).
+- <http://localhost:5173/library>: glosario, imágenes y bibliografía citada.
+- <http://localhost:5173/app/progress>: «Mi progreso» (con sesión).
+
+Las actividades se editan en la administración, como el contenido anatómico
+([guía editorial](../anatomy/EDITORIAL_GUIDE.md#10-actividades-de-aprendizaje)).
+
+### Correos en desarrollo
+
+En desarrollo no se envían correos: Django guarda cada uno como archivo en
+`apps/backend/tmp/emails/` (carpeta ignorada por Git), que el contenedor monta desde el
+repositorio. Para seguir un enlace de verificación o de restablecimiento, abre el último
+archivo y copia la dirección (`http://localhost:5173/verify-email?token=...` o
+`/reset-password?token=...`):
+
+```powershell
+Get-ChildItem apps/backend/tmp/emails | Sort-Object LastWriteTime | Select-Object -Last 1 | Get-Content
+```
+
+Los correos los envía el worker de Celery: si no aparecen, revisa
+`docker compose logs -f worker`. Como máximo se envía uno de cada tipo por cuenta y minuto.
+Las peticiones de cuenta (registro, inicio de sesión y enlaces) admiten 30 por minuto en
+desarrollo y 10 en producción.
 
 ### Visor 3D
 
@@ -287,18 +365,21 @@ El servidor de Vite reenvía `/api` a `API_PROXY_TARGET` (por defecto
 
 ## 8. Direcciones y servicios
 
-| Servicio                 | Dirección                                          | Notas                                                                              |
-| ------------------------ | -------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Web                      | <http://localhost:5173>                            | React + Vite con recarga en caliente                                               |
-| Estado del sistema       | <http://localhost:5173/status>                     | Consulta `/api/v1/health/`                                                         |
-| API                      | <http://localhost:8000/api/v1/>                    | También accesible a través de la web (`/api`)                                      |
-| Documentación API        | <http://localhost:8000/api/v1/docs/>               | Swagger UI (solo con `API_DOCS_ENABLED=true`)                                      |
-| Esquema OpenAPI          | <http://localhost:8000/api/v1/schema/>             | Ídem                                                                               |
-| Administración editorial | <http://localhost:8000/admin/>                     | Por roles (ANATOMY_EDITOR, SYSTEM_ADMIN); ruta configurable con `DJANGO_ADMIN_URL` |
-| API anatómica            | <http://localhost:5173/api/v1/anatomy/structures/> | Lectura pública del contenido publicado                                            |
-| Visor 3D                 | <http://localhost:5173/viewer>                     | Requiere `seed_fictitious_content`; modelo ficticio en `/dev-assets/`              |
-| PostgreSQL               | `localhost:5432`                                   | Usuario y base `anatomy_lab` (solo desarrollo)                                     |
-| Redis                    | `localhost:6379`                                   | DB 0 caché, DB 1 Celery, DB 15 pruebas                                             |
+| Servicio                 | Dirección                                          | Notas                                                                                        |
+| ------------------------ | -------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Web                      | <http://localhost:5173>                            | React + Vite con recarga en caliente                                                         |
+| Estado del sistema       | <http://localhost:5173/status>                     | Consulta `/api/v1/health/`                                                                   |
+| API                      | <http://localhost:8000/api/v1/>                    | También accesible a través de la web (`/api`)                                                |
+| Documentación API        | <http://localhost:8000/api/v1/docs/>               | Swagger UI (solo con `API_DOCS_ENABLED=true`)                                                |
+| Esquema OpenAPI          | <http://localhost:8000/api/v1/schema/>             | Ídem                                                                                         |
+| Administración editorial | <http://localhost:8000/admin/>                     | Por roles (ANATOMY_EDITOR, SYSTEM_ADMIN); ruta configurable con `DJANGO_ADMIN_URL`           |
+| API anatómica            | <http://localhost:5173/api/v1/anatomy/structures/> | Lectura pública del contenido publicado                                                      |
+| Visor 3D                 | <http://localhost:5173/viewer>                     | `seed_fictitious_content` (modelo ficticio) e `import_bodyparts3d_skeleton` (esqueleto real) |
+| Aprendizaje              | <http://localhost:5173/learning>                   | Requiere `seed_fictitious_content`; actividades ficticias                                    |
+| Biblioteca               | <http://localhost:5173/library>                    | Glosario, imágenes y bibliografía citada                                                     |
+| Correos de desarrollo    | `apps/backend/tmp/emails/`                         | Un archivo por envío (verificación y restablecimiento)                                       |
+| PostgreSQL               | `localhost:5432`                                   | Usuario y base `anatomy_lab` (solo desarrollo)                                               |
+| Redis                    | `localhost:6379`                                   | DB 0 caché, DB 1 Celery, DB 15 pruebas                                                       |
 
 Los puertos publicados se cambian en `.env` (`POSTGRES_HOST_PORT`, `REDIS_HOST_PORT`,
 `BACKEND_HOST_PORT`, `WEB_HOST_PORT`).

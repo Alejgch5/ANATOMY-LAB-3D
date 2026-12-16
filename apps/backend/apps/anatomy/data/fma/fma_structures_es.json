@@ -1,0 +1,471 @@
+{
+  "_aviso": "PROPUESTA del proyecto preparada con ayuda de IA, pendiente de revisión académica (ADR 0025, 0032 y 0036): nombres en español de los nervios con nombre que la inervación de FMA 5.1.0 necesita y que BodyParts3D 4.0 no modela (estructuras sin modelo 3D), por concepto FMA. «en» es la etiqueta de FMA 5.1.0, como referencia.",
+  "names": {
+    "FMA5908": {
+      "en": "Lumbar nerve plexus",
+      "es": "Plexo lumbar",
+      "synonyms_es": []
+    },
+    "FMA5909": {
+      "en": "Sacral nerve plexus",
+      "es": "Plexo sacro",
+      "synonyms_es": []
+    },
+    "FMA6191": {
+      "en": "Phrenic nerve",
+      "es": "Nervio frénico",
+      "synonyms_es": []
+    },
+    "FMA6243": {
+      "en": "External laryngeal nerve",
+      "es": "Nervio laríngeo externo",
+      "synonyms_es": []
+    },
+    "FMA6246": {
+      "en": "Recurrent laryngeal nerve",
+      "es": "Nervio laríngeo recurrente",
+      "synonyms_es": []
+    },
+    "FMA6424": {
+      "en": "Second sacral nerve",
+      "es": "Segundo nervio sacro",
+      "synonyms_es": []
+    },
+    "FMA6425": {
+      "en": "Third sacral nerve",
+      "es": "Tercer nervio sacro",
+      "synonyms_es": []
+    },
+    "FMA6426": {
+      "en": "Fourth sacral nerve",
+      "es": "Cuarto nervio sacro",
+      "synonyms_es": []
+    },
+    "FMA6446": {
+      "en": "Fifth cervical nerve",
+      "es": "Quinto nervio cervical",
+      "synonyms_es": []
+    },
+    "FMA6449": {
+      "en": "Eighth cervical nerve",
+      "es": "Octavo nervio cervical",
+      "synonyms_es": []
+    },
+    "FMA6467": {
+      "en": "Superior cervical ganglion",
+      "es": "Ganglio cervical superior",
+      "synonyms_es": []
+    },
+    "FMA6468": {
+      "en": "Middle cervical ganglion",
+      "es": "Ganglio cervical medio",
+      "synonyms_es": []
+    },
+    "FMA6630": {
+      "en": "Celiac nerve plexus",
+      "es": "Plexo celíaco",
+      "synonyms_es": []
+    },
+    "FMA6632": {
+      "en": "Hepatic nerve plexus",
+      "es": "Plexo hepático",
+      "synonyms_es": []
+    },
+    "FMA6635": {
+      "en": "Suprarenal nerve plexus",
+      "es": "Plexo suprarrenal",
+      "synonyms_es": []
+    },
+    "FMA6636": {
+      "en": "Renal nerve plexus",
+      "es": "Plexo renal",
+      "synonyms_es": []
+    },
+    "FMA6637": {
+      "en": "Testicular nerve plexus",
+      "es": "Plexo testicular",
+      "synonyms_es": []
+    },
+    "FMA6638": {
+      "en": "Ovarian nerve plexus",
+      "es": "Plexo ovárico",
+      "synonyms_es": []
+    },
+    "FMA6643": {
+      "en": "Inferior hypogastric nerve plexus",
+      "es": "Plexo hipogástrico inferior",
+      "synonyms_es": []
+    },
+    "FMA6646": {
+      "en": "Vesical nerve plexus",
+      "es": "Plexo vesical",
+      "synonyms_es": []
+    },
+    "FMA6647": {
+      "en": "Prostatic nerve plexus",
+      "es": "Plexo prostático",
+      "synonyms_es": []
+    },
+    "FMA6649": {
+      "en": "Superficial cardiac nerve plexus",
+      "es": "Plexo cardíaco superficial",
+      "synonyms_es": []
+    },
+    "FMA6650": {
+      "en": "Deep cardiac nerve plexus",
+      "es": "Plexo cardíaco profundo",
+      "synonyms_es": []
+    },
+    "FMA6720": {
+      "en": "Spinal accessory nerve",
+      "es": "Nervio accesorio espinal",
+      "synonyms_es": [
+        "Nervio espinal"
+      ]
+    },
+    "FMA6722": {
+      "en": "Ureteric nerve plexus",
+      "es": "Plexo ureteral",
+      "synonyms_es": []
+    },
+    "FMA6961": {
+      "en": "Inferior cervical ganglion",
+      "es": "Ganglio cervical inferior",
+      "synonyms_es": []
+    },
+    "FMA7054": {
+      "en": "Suboccipital nerve",
+      "es": "Nervio suboccipital",
+      "synonyms_es": []
+    },
+    "FMA7645": {
+      "en": "First intercostal nerve",
+      "es": "Primer nervio intercostal",
+      "synonyms_es": []
+    },
+    "FMA8602": {
+      "en": "Second intercostal nerve",
+      "es": "Segundo nervio intercostal",
+      "synonyms_es": []
+    },
+    "FMA8603": {
+      "en": "Third intercostal nerve",
+      "es": "Tercer nervio intercostal",
+      "synonyms_es": []
+    },
+    "FMA8604": {
+      "en": "Fourth intercostal nerve",
+      "es": "Cuarto nervio intercostal",
+      "synonyms_es": []
+    },
+    "FMA8605": {
+      "en": "Fifth intercostal nerve",
+      "es": "Quinto nervio intercostal",
+      "synonyms_es": []
+    },
+    "FMA8606": {
+      "en": "Sixth intercostal nerve",
+      "es": "Sexto nervio intercostal",
+      "synonyms_es": []
+    },
+    "FMA8607": {
+      "en": "Seventh intercostal nerve",
+      "es": "Séptimo nervio intercostal",
+      "synonyms_es": []
+    },
+    "FMA8608": {
+      "en": "Eighth intercostal nerve",
+      "es": "Octavo nervio intercostal",
+      "synonyms_es": []
+    },
+    "FMA8609": {
+      "en": "Ninth intercostal nerve",
+      "es": "Noveno nervio intercostal",
+      "synonyms_es": []
+    },
+    "FMA8610": {
+      "en": "Tenth intercostal nerve",
+      "es": "Décimo nervio intercostal",
+      "synonyms_es": []
+    },
+    "FMA8611": {
+      "en": "Eleventh intercostal nerve",
+      "es": "Undécimo nervio intercostal",
+      "synonyms_es": []
+    },
+    "FMA14385": {
+      "en": "Median nerve",
+      "es": "Nervio mediano",
+      "synonyms_es": []
+    },
+    "FMA16510": {
+      "en": "Superior gluteal nerve",
+      "es": "Nervio glúteo superior",
+      "synonyms_es": []
+    },
+    "FMA16511": {
+      "en": "Inferior gluteal nerve",
+      "es": "Nervio glúteo inferior",
+      "synonyms_es": []
+    },
+    "FMA16901": {
+      "en": "Pelvic splanchnic nerve",
+      "es": "Nervio esplácnico pélvico",
+      "synonyms_es": [
+        "Nervio erector"
+      ]
+    },
+    "FMA19035": {
+      "en": "Tibial nerve",
+      "es": "Nervio tibial",
+      "synonyms_es": []
+    },
+    "FMA19037": {
+      "en": "Pudendal nerve",
+      "es": "Nervio pudendo",
+      "synonyms_es": []
+    },
+    "FMA19039": {
+      "en": "Common fibular nerve",
+      "es": "Nervio fibular común",
+      "synonyms_es": [
+        "Nervio peroneo común"
+      ]
+    },
+    "FMA21865": {
+      "en": "Inferior rectal nerve",
+      "es": "Nervio rectal inferior",
+      "synonyms_es": []
+    },
+    "FMA37025": {
+      "en": "Suprascapular nerve",
+      "es": "Nervio supraescapular",
+      "synonyms_es": []
+    },
+    "FMA37064": {
+      "en": "Musculocutaneous nerve",
+      "es": "Nervio musculocutáneo",
+      "synonyms_es": []
+    },
+    "FMA37069": {
+      "en": "Radial nerve",
+      "es": "Nervio radial",
+      "synonyms_es": []
+    },
+    "FMA37072": {
+      "en": "Axillary nerve",
+      "es": "Nervio axilar",
+      "synonyms_es": []
+    },
+    "FMA37319": {
+      "en": "Ulnar nerve",
+      "es": "Nervio ulnar",
+      "synonyms_es": [
+        "Nervio cubital"
+      ]
+    },
+    "FMA44699": {
+      "en": "Superficial fibular nerve",
+      "es": "Nervio fibular superficial",
+      "synonyms_es": [
+        "Nervio peroneo superficial"
+      ]
+    },
+    "FMA44716": {
+      "en": "Medial plantar nerve",
+      "es": "Nervio plantar medial",
+      "synonyms_es": []
+    },
+    "FMA44724": {
+      "en": "Lateral plantar nerve",
+      "es": "Nervio plantar lateral",
+      "synonyms_es": []
+    },
+    "FMA44768": {
+      "en": "Fifth common plantar digital nerve",
+      "es": "Quinto nervio digital plantar común",
+      "synonyms_es": []
+    },
+    "FMA44771": {
+      "en": "Deep fibular nerve",
+      "es": "Nervio fibular profundo",
+      "synonyms_es": [
+        "Nervio peroneo profundo"
+      ]
+    },
+    "FMA44822": {
+      "en": "Anterior interosseous nerve",
+      "es": "Nervio interóseo anterior",
+      "synonyms_es": []
+    },
+    "FMA50864": {
+      "en": "Oculomotor nerve",
+      "es": "Nervio oculomotor",
+      "synonyms_es": [
+        "Nervio motor ocular común"
+      ]
+    },
+    "FMA50867": {
+      "en": "Abducens nerve",
+      "es": "Nervio abducens",
+      "synonyms_es": [
+        "Nervio motor ocular externo"
+      ]
+    },
+    "FMA50868": {
+      "en": "Facial nerve",
+      "es": "Nervio facial",
+      "synonyms_es": []
+    },
+    "FMA50870": {
+      "en": "Glossopharyngeal nerve",
+      "es": "Nervio glosofaríngeo",
+      "synonyms_es": []
+    },
+    "FMA50871": {
+      "en": "Hypoglossal nerve",
+      "es": "Nervio hipogloso",
+      "synonyms_es": []
+    },
+    "FMA52996": {
+      "en": "Mandibular nerve",
+      "es": "Nervio mandibular",
+      "synonyms_es": []
+    },
+    "FMA53000": {
+      "en": "Auriculotemporal nerve",
+      "es": "Nervio auriculotemporal",
+      "synonyms_es": []
+    },
+    "FMA53056": {
+      "en": "Medial pterygoid nerve",
+      "es": "Nervio pterigoideo medial",
+      "synonyms_es": []
+    },
+    "FMA53112": {
+      "en": "Anterior deep temporal nerve",
+      "es": "Nervio temporal profundo anterior",
+      "synonyms_es": []
+    },
+    "FMA53113": {
+      "en": "Posterior deep temporal nerve",
+      "es": "Nervio temporal profundo posterior",
+      "synonyms_es": []
+    },
+    "FMA53218": {
+      "en": "Lingual nerve",
+      "es": "Nervio lingual",
+      "synonyms_es": []
+    },
+    "FMA53247": {
+      "en": "Mylohyoid nerve",
+      "es": "Nervio milohioideo",
+      "synonyms_es": []
+    },
+    "FMA53250": {
+      "en": "Mental nerve",
+      "es": "Nervio mentoniano",
+      "synonyms_es": []
+    },
+    "FMA53631": {
+      "en": "Anterior esophageal nerve plexus",
+      "es": "Plexo esofágico anterior",
+      "synonyms_es": []
+    },
+    "FMA53632": {
+      "en": "Posterior esophageal nerve plexus",
+      "es": "Plexo esofágico posterior",
+      "synonyms_es": []
+    },
+    "FMA65275": {
+      "en": "Long thoracic nerve",
+      "es": "Nervio torácico largo",
+      "synonyms_es": []
+    },
+    "FMA65279": {
+      "en": "Dorsal scapular nerve",
+      "es": "Nervio dorsal de la escápula",
+      "synonyms_es": []
+    },
+    "FMA65280": {
+      "en": "Subclavian nerve",
+      "es": "Nervio subclavio",
+      "synonyms_es": []
+    },
+    "FMA65293": {
+      "en": "Medial pectoral nerve",
+      "es": "Nervio pectoral medial",
+      "synonyms_es": []
+    },
+    "FMA65296": {
+      "en": "Lateral pectoral nerve",
+      "es": "Nervio pectoral lateral",
+      "synonyms_es": []
+    },
+    "FMA65304": {
+      "en": "Superior subscapular nerve",
+      "es": "Nervio subescapular superior",
+      "synonyms_es": []
+    },
+    "FMA65307": {
+      "en": "Inferior subscapular nerve",
+      "es": "Nervio subescapular inferior",
+      "synonyms_es": []
+    },
+    "FMA65443": {
+      "en": "Greater occipital nerve",
+      "es": "Nervio occipital mayor",
+      "synonyms_es": []
+    },
+    "FMA65567": {
+      "en": "Subcostal nerve",
+      "es": "Nervio subcostal",
+      "synonyms_es": []
+    },
+    "FMA67532": {
+      "en": "External carotid nerve plexus",
+      "es": "Plexo carotídeo externo",
+      "synonyms_es": []
+    },
+    "FMA77559": {
+      "en": "Posterior interosseous nerve",
+      "es": "Nervio interóseo posterior",
+      "synonyms_es": []
+    },
+    "FMA77570": {
+      "en": "Celiac ganglion",
+      "es": "Ganglio celíaco",
+      "synonyms_es": []
+    },
+    "FMA77589": {
+      "en": "Superior mesenteric ganglion",
+      "es": "Ganglio mesentérico superior",
+      "synonyms_es": []
+    },
+    "FMA78579": {
+      "en": "Phrenic nerve plexus",
+      "es": "Plexo frénico",
+      "synonyms_es": []
+    },
+    "FMA79185": {
+      "en": "Vaginal nerve plexus",
+      "es": "Plexo vaginal",
+      "synonyms_es": []
+    },
+    "FMA81195": {
+      "en": "Ulnar collateral nerve",
+      "es": "Nervio colateral ulnar",
+      "synonyms_es": []
+    },
+    "FMA82453": {
+      "en": "Pharyngeal nerve plexus",
+      "es": "Plexo faríngeo",
+      "synonyms_es": []
+    },
+    "FMA82560": {
+      "en": "Nerve proper to mylohyoid",
+      "es": "Nervio propio del milohioideo",
+      "synonyms_es": []
+    }
+  }
+}

@@ -42,9 +42,7 @@ function SystemCard({ system }: { system: AnatomicalSystem }) {
       {body}
     </Link>
   ) : (
-    <div className="h-full space-y-1 rounded-xl border border-dashed border-border p-4 opacity-75">
-      {body}
-    </div>
+    <div className="h-full space-y-1 rounded-xl border border-dashed border-border p-4">{body}</div>
   );
 }
 

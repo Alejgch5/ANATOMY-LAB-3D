@@ -77,7 +77,9 @@ def run_production_check(**env_overrides: str) -> subprocess.CompletedProcess[st
     env = {
         key: value
         for key, value in os.environ.items()
-        if not key.startswith(("DJANGO_", "POSTGRES_"))
+        if not key.startswith(
+            ("DJANGO_", "POSTGRES_", "WEB_APP_URL", "EMAIL_", "RESEND_", "DEFAULT_FROM_EMAIL")
+        )
     }
     env.update(
         {
@@ -111,9 +113,63 @@ def test_production_settings_require_allowed_hosts() -> None:
     assert "DJANGO_ALLOWED_HOSTS" in result.stderr
 
 
-def test_production_settings_pass_deploy_checks_when_configured() -> None:
+@pytest.mark.parametrize("web_app_url", [None, "http://anatomylab.example.com"])
+def test_production_settings_require_an_https_web_app_url(web_app_url: str | None) -> None:
+    variables = {
+        "DJANGO_SECRET_KEY": "k9Qz-ficticia-solo-para-la-prueba-" + "Wm3xP8rT2vLc7nYb5Hs4",
+        "DJANGO_ALLOWED_HOSTS": "anatomylab.example.com",
+    }
+    if web_app_url:
+        variables["WEB_APP_URL"] = web_app_url
+    result = run_production_check(**variables)
+    assert result.returncode != 0
+    assert "WEB_APP_URL" in result.stderr
+
+
+def test_production_settings_require_an_explicit_number_of_proxies() -> None:
+    # Sin él, DRF tomaría la IP del cliente de X-Forwarded-For tal como llega.
     result = run_production_check(
         DJANGO_SECRET_KEY="k9Qz-ficticia-solo-para-la-prueba-" + "Wm3xP8rT2vLc7nYb5Hs4",
         DJANGO_ALLOWED_HOSTS="anatomylab.example.com",
+        WEB_APP_URL="https://anatomylab.example.com",
     )
+    assert result.returncode != 0
+    assert "DJANGO_NUM_PROXIES" in result.stderr
+
+
+CONFIGURED = {
+    "DJANGO_SECRET_KEY": "k9Qz-ficticia-solo-para-la-prueba-" + "Wm3xP8rT2vLc7nYb5Hs4",
+    "DJANGO_ALLOWED_HOSTS": "anatomylab.example.com",
+    "WEB_APP_URL": "https://anatomylab.example.com",
+    "DJANGO_NUM_PROXIES": "1",
+    "RESEND_API_KEY": "re_clave_ficticia_de_prueba",
+    "DEFAULT_FROM_EMAIL": "ANATOMY LAB 3D <no-reply@anatomylab.example.com>",
+}
+
+
+@pytest.mark.parametrize("num_proxies", ["0", "1"])
+def test_production_settings_pass_deploy_checks_when_configured(num_proxies: str) -> None:
+    result = run_production_check(**{**CONFIGURED, "DJANGO_NUM_PROXIES": num_proxies})
     assert result.returncode == 0, result.stderr
+
+
+def test_production_sends_with_resend_and_needs_its_key() -> None:
+    # Decisión del 13-12-2026: Resend en producción, con la clave como secreto del entorno.
+    result = run_production_check(**{**CONFIGURED, "RESEND_API_KEY": ""})
+    assert result.returncode != 0
+    assert "RESEND_API_KEY" in result.stderr
+    smtp = {
+        **CONFIGURED,
+        "RESEND_API_KEY": "",
+        "EMAIL_BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+    }
+    assert run_production_check(**smtp).returncode == 0  # el proveedor sigue desacoplado
+
+
+@pytest.mark.parametrize(
+    "sender", ["ANATOMY LAB 3D <anatomylab3d@gmail.com>", "no-reply@localhost", "sin-arroba"]
+)
+def test_production_needs_a_sender_on_an_own_verified_domain(sender: str) -> None:
+    result = run_production_check(**{**CONFIGURED, "DEFAULT_FROM_EMAIL": sender})
+    assert result.returncode != 0
+    assert "DEFAULT_FROM_EMAIL" in result.stderr

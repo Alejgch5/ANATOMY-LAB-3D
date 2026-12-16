@@ -15,6 +15,9 @@ urlpatterns = [
     path("users/", include("apps.accounts.urls.users")),
     path("anatomy/", include("apps.anatomy.urls")),
     path("anatomy/", include("apps.assets.urls")),
+    path("learning/", include("apps.learning.urls")),
+    path("progress/", include("apps.progress.urls")),
+    path("references/", include("apps.references.urls")),
 ]
 
 if settings.API_DOCS_ENABLED:

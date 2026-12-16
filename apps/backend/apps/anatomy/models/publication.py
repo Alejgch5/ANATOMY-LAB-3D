@@ -13,7 +13,9 @@ from django.core.serializers.json import DjangoJSONEncoder
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
-from ..choices import EntityType, HierarchyType, VersionAction
+from apps.core.editorial import PublishedReviewState
+
+from ..choices import HierarchyType, VersionAction, VersionedEntityType
 from .catalogs import RelationshipType
 from .relationships import StructureRelationship
 from .structures import AnatomicalStructure
@@ -22,7 +24,9 @@ from .structures import AnatomicalStructure
 class ContentVersion(models.Model):
     """Instantánea inmutable de una unidad editorial en una publicación o retirada."""
 
-    entity_type = models.CharField(_("entity type"), max_length=16, choices=EntityType.choices)
+    entity_type = models.CharField(
+        _("entity type"), max_length=16, choices=VersionedEntityType.choices
+    )
     entity_id = models.UUIDField(_("entity id"))
     version = models.PositiveIntegerField(_("version"))
     action = models.CharField(_("action"), max_length=12, choices=VersionAction.choices)
@@ -57,7 +61,7 @@ class ContentVersion(models.Model):
         return f"{self.entity_type} {self.entity_id} v{self.version} ({self.action})"
 
 
-class PublishedStructure(models.Model):
+class PublishedStructure(PublishedReviewState):
     """Versión publicada de una estructura: lo que ve la API pública."""
 
     structure = models.OneToOneField(
@@ -117,7 +121,7 @@ class PublishedHierarchyEdge(models.Model):
         return f"{self.child_id} {self.hierarchy_type} {self.parent_id}"
 
 
-class PublishedRelationship(models.Model):
+class PublishedRelationship(PublishedReviewState):
     """Versión publicada de una relación. Solo es visible si ambos extremos lo son."""
 
     relationship = models.OneToOneField(
@@ -167,3 +171,34 @@ class PublishedVariant(models.Model):
 
     def __str__(self) -> str:
         return str(self.variant_id)
+
+
+class PublishedTerm(models.Model):
+    """Glosario de la biblioteca (Fase 5): cada término de la terminología publicada.
+
+    ``normalized`` (minúsculas y sin tildes) ordena y busca; ``initial`` es su primera
+    letra (a-z) o «#» para el resto, y sirve para el índice alfabético.
+    """
+
+    structure = models.ForeignKey(
+        AnatomicalStructure, on_delete=models.CASCADE, related_name="published_terms"
+    )
+    language = models.CharField(max_length=2)
+    term_type = models.CharField(max_length=16)
+    text = models.CharField(max_length=255)
+    normalized = models.CharField(max_length=255)
+    initial = models.CharField(max_length=1)
+    is_fictitious = models.BooleanField(default=False)
+
+    class Meta:
+        db_table = "published_terms"
+        ordering = ["normalized", "language", "id"]
+        indexes = [
+            models.Index(fields=["initial", "normalized"], name="published_terms_initial_idx"),
+            GinIndex(
+                fields=["normalized"], opclasses=["gin_trgm_ops"], name="published_terms_trgm"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.text} ({self.language})"

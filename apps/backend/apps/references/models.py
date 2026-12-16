@@ -112,3 +112,31 @@ class BibliographicSource(TimeStampedModel):
             errors["pmid"] = _("A PMID contains only digits.")
         if errors:
             raise ValidationError(errors)
+
+
+class PublishedCitation(models.Model):
+    """Índice de lectura: qué contenido publicado cita cada fuente (bibliografía de la
+    biblioteca, Fase 5). Lo escriben las proyecciones de anatomía y aprendizaje.
+
+    ``entity_type`` es un valor de ``apps.anatomy.choices.VersionedEntityType``.
+    """
+
+    source = models.ForeignKey(
+        BibliographicSource, on_delete=models.CASCADE, related_name="published_citations"
+    )
+    entity_type = models.CharField(max_length=16)
+    entity_id = models.UUIDField()
+
+    class Meta:
+        db_table = "published_citations"
+        indexes = [
+            models.Index(fields=["entity_type", "entity_id"], name="published_citations_entity"),
+        ]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["source", "entity_type", "entity_id"], name="published_citations_unique"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.source_id} · {self.entity_type} {self.entity_id}"

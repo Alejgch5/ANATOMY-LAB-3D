@@ -193,6 +193,13 @@ jobs:
           --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com
           --approver sistemas.ficticio@example.com
 
+      # ...con el cuerpo femenino del Human Reference Atlas (ADR 0039)...
+      - name: Cuerpo femenino del Human Reference Atlas
+        run: >-
+          docker compose exec -T backend python manage.py import_hra
+          --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com
+          --approver sistemas.ficticio@example.com
+
       # ...y con las relaciones de FMA 5.1.0 (ADR 0036) entre todas ellas, publicadas igual.
       - name: Relaciones de FMA entre las estructuras reales
         run: >-

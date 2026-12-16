@@ -165,12 +165,16 @@ fase el 13-12-2026 con una prioridad previa: **anatomía humana 3D real**, por e
    fuente verificable.
 3. **Neuroanatomía — hecho con lo que hay en las fuentes:** 63 estructuras del sistema nervioso
    central y los nervios de la órbita de BodyParts3D; los nervios periféricos, sus ramos y sus
-   plexos, con modelo 3D, de Z-Anatomy (ADR 0038); y 56 nervios de FMA que siguen sin modelo 3D.
+   plexos, con modelo 3D, de Z-Anatomy (ADR 0038); las regiones del encéfalo (atlas de Allen) y
+   los segmentos de la médula espinal del cuerpo femenino del HRA (ADR 0039); y 59 nervios de FMA
+   que siguen sin modelo 3D.
 4. **Resto de sistemas — hecho:** vasos, corazón, aparatos respiratorio, digestivo, urinario y
    genital masculino, glándulas, ligamentos, nódulos linfáticos, órganos de los sentidos y piel,
-   en el cuerpo de BodyParts3D 4.0 y en el de Z-Anatomy. **Falta la anatomía femenina:** ninguna
-   de las dos fuentes la tiene (candidata, por autorizar: los órganos de referencia del Human
-   Reference Atlas, CC BY 4.0).
+   en el cuerpo de BodyParts3D 4.0 y en el de Z-Anatomy.
+5. **Anatomía femenina — hecho** (ADR 0039, decisión del 16-12-2026): el cuerpo femenino del Human
+   Reference Atlas (CC BY 4.0) como modelo propio, con útero y sus partes, ovarios, tubas
+   uterinas, vagina, ligamentos del útero y del ovario, mama y vasos uterinos, y el resto del
+   cuerpo de la mujer del Visible Human (523 estructuras, 315 nuevas).
 
 Hecho además en esta fase: revisión académica progresiva (ADR 0032), correo con Resend y
 verificación obligatoria al abrir el registro (ADR 0034) y E2E en tres navegadores (ADR 0035).

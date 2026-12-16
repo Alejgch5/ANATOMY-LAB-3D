@@ -219,6 +219,14 @@ BodyParts3D (reutiliza sus estructuras) y tarda alrededor de un minuto:
 docker compose exec backend python manage.py import_z_anatomy --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
 ```
 
+La anatomía femenina está en el cuerpo femenino del Human Reference Atlas (CC BY 4.0; ADR 0039),
+que se importa después de Z-Anatomy (reutiliza estructuras de BodyParts3D y de Z-Anatomy) y tarda
+menos de un minuto (su ficha de procedencia la aprueba un administrador del sistema):
+
+```powershell
+docker compose exec backend python manage.py import_hra --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
+```
+
 Las relaciones (articulaciones, origen, inserción, inervación, irrigación, ramas...) son de FMA
 5.1.0 (ADR 0036). Se publican al final, con los nervios sin modelo 3D que necesita la
 inervación (la ficha de procedencia de FMA, PRV-0005, la aprueba un administrador del sistema):

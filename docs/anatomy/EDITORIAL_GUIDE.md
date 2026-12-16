@@ -153,12 +153,26 @@ los que no trae se corrigen en `apps/backend/apps/anatomy/data/z_anatomy/z_anato
 y se regenera la curación con `curate_z_anatomy`. Si un nervio de FMA ya estaba publicado sin
 modelo 3D, la importación lo revisa: su descripción y sus regiones pasan a ser las de la curación.
 
+### Importar el cuerpo femenino del Human Reference Atlas
+
+`python manage.py import_hra --editor <correo> --verifier <correo> [--approver <correo>]`
+publica las 315 estructuras que el proyecto no tenía (útero y sus partes, ovarios, tubas
+uterinas, vagina, ligamentos del útero y del ovario, mama, vasos uterinos, regiones del encéfalo,
+segmentos de la médula espinal...), registra el activo «Cuerpo femenino (Human Reference Atlas)»
+(CC BY 4.0; ADR 0039) y verifica el mapeo de sus 832 nodos, también hacia las 208 estructuras de
+BodyParts3D y Z-Anatomy, que deben existir antes. Su ficha de procedencia la aprueba un
+administrador del sistema. Los nombres en español vienen de la TA2 de Z-Anatomy; los que no trae
+se corrigen en `apps/backend/apps/anatomy/data/hra/hra_names_es.json` y se regenera la curación con
+`curate_hra`. Las 95 mallas sin identidad (contexto) se ven en el visor, pero no se pueden
+seleccionar: para identificarlas hace falta una fuente (por ejemplo, la ontología del atlas de
+Allen), no una suposición.
+
 ### Importar las relaciones de FMA
 
 Las relaciones reales salen de FMA 5.1.0 (ADR 0036). `python manage.py import_fma_relations
 --editor <correo> --verifier <correo> [--approver <correo>]` publica, por el mismo flujo, las
 relaciones de `apps/backend/apps/anatomy/data/fma/fma_relations.json` entre estructuras que ya
-existen (1263 en todo el cuerpo, con las estructuras de Z-Anatomy). Cada relación cita la base de datos FMA,
+existen (1366 en todo el cuerpo, con las estructuras de Z-Anatomy y del Human Reference Atlas). Cada relación cita la base de datos FMA,
 con las aserciones que la respaldan en la nota de la cita, y el artículo de referencia. Para
 revisar una relación, compara esas aserciones con la ficha: si FMA no la respalda o la
 correspondencia con la estructura genérica es incorrecta, devuélvela con una observación. El

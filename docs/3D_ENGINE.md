@@ -392,7 +392,9 @@ aprobar un activo real.
 ## Cadena de producción de activos reales (pendiente de modelos con licencia)
 
 Fuentes iniciales en evaluación: Z-Anatomy y BodyParts3D
-([ADR 0026](decisions/0026-fuentes-de-activos-3d-y-preparacion-con-blender.md)).
+([ADR 0026](decisions/0026-fuentes-de-activos-3d-y-preparacion-con-blender.md)). Incorporadas
+después: BodyParts3D 4.0 (ADR 0033 y 0037), Z-Anatomy (ADR 0038) y el cuerpo femenino del Human
+Reference Atlas (ADR 0039), cada una con su generador en `tools/asset-pipeline`.
 
 1. Registro de procedencia aprobado ([LICENSING](LICENSING.md)), con las modificaciones y los
    permisos de redistribución: sin él no se importa nada.

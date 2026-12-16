@@ -6,8 +6,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 
 ## [Sin publicar]
 
-Fase 6, anatomía real (decisiones del responsable del 13-12-2026 y del 15-12-2026: FMA como
-fuente de las relaciones y toda la anatomía en esta fase). Contrato de la API 1.5.0,
+Fase 6, anatomía real (decisiones del responsable del 13-12-2026, del 15-12-2026 y del
+16-12-2026: FMA como fuente de las relaciones, toda la anatomía en esta fase y la anatomía
+femenina con el Human Reference Atlas). Contrato de la API 1.5.0,
 compatible. La anatomía disponible en las fuentes verificadas está completa; la fase sigue
 abierta para las funcionalidades (evaluaciones).
 
@@ -33,9 +34,10 @@ abierta para las funcionalidades (evaluaciones).
   órganos de los sentidos y piel), curadas de forma reproducible (`curate_bodyparts3d_body`) y
   publicadas por el flujo de cuatro ojos (`import_bodyparts3d_body`), con su revisión académica
   pendiente.
-- **Relaciones de FMA en todo el cuerpo:** 1263 relaciones (articulaciones, origen, inserción,
+- **Relaciones de FMA en todo el cuerpo:** 1366 relaciones (articulaciones, origen, inserción,
   uniones, inervación, irrigación, ramas, drenaje venoso y continuidad), también entre las
-  estructuras de Z-Anatomy, y 56 nervios con nombre que siguen sin modelo 3D; la ficha muestra las
+  estructuras de Z-Anatomy y del Human Reference Atlas, y 59 nervios con nombre que siguen sin
+  modelo 3D; la ficha muestra las
   uniones y la inervación que FMA no precisa.
 - **Cuerpo humano de Z-Anatomy** (CC BY-SA 4.0, uso académico; ADR 0038): un segundo modelo
   completo con la anatomía que BodyParts3D 4.0 no tiene (nervios periféricos y sus ramos, plexos,
@@ -44,15 +46,26 @@ abierta para las funcionalidades (evaluaciones).
   Z-Anatomy y las 495 de BodyParts3D mapeadas también a él. Exportación con Blender
   (`blender/export_z_anatomy.py`), `curate_z_anatomy`, `generate:zanatomy` e `import_z_anatomy`,
   por el flujo de cuatro ojos y con la revisión académica pendiente.
+- **Cuerpo femenino del Human Reference Atlas** (CC BY 4.0; ADR 0039): un tercer modelo, el
+  cuerpo de la mujer del Visible Human, con el aparato reproductor femenino (útero y sus partes,
+  ovarios, tubas uterinas, vagina, ligamentos del útero y del ovario), la mama, los vasos
+  uterinos, el encéfalo (atlas de Allen), la médula espinal por segmentos, las vísceras, la
+  columna, la pelvis y las rodillas: 832 nodos mapeados a 523 estructuras (315 nuevas y 208 de
+  BodyParts3D y Z-Anatomy) y 95 mallas de contexto sin identidad. Correspondencia por el
+  crosswalk del HRA, Uberon (copia del HRA) y FMA 5.1.0, con seis correcciones documentadas del
+  crosswalk y el lado por la posición; `curate_hra`, `generate:hra` e `import_hra`, por el flujo
+  de cuatro ojos y con la revisión académica pendiente.
 - **Visor:** al pulsar un hueso par, el panel indica el lado pulsado.
 - **Correo con Resend** (ADR 0034): adaptador desacoplado `apps.core.mail.ResendEmailBackend`
   (clave por entorno) y verificación del correo obligatoria al abrir el registro
   (`ACCOUNTS_REQUIRE_VERIFIED_EMAIL`): las cuentas sin verificar no guardan progreso ni
   reportan.
-- **E2E** del esqueleto real, del cuerpo completo y del cuerpo de Z-Anatomy, y en **Chromium,
+- **E2E** del esqueleto real, del cuerpo completo, del cuerpo de Z-Anatomy y del cuerpo femenino
+  del HRA, y en **Chromium,
   Firefox y WebKit** en la CI (ADR 0035).
-- **Mediciones** del esqueleto, del cuerpo completo y del cuerpo de Z-Anatomy
-  (docs/performance/SKELETON_MEASUREMENTS.md, BODY_MEASUREMENTS.md y Z_ANATOMY_MEASUREMENTS.md).
+- **Mediciones** del esqueleto, del cuerpo completo, del cuerpo de Z-Anatomy y del cuerpo
+  femenino del HRA (docs/performance/SKELETON_MEASUREMENTS.md, BODY_MEASUREMENTS.md,
+  Z_ANATOMY_MEASUREMENTS.md y HRA_MEASUREMENTS.md).
 
 ### Cambiado
 

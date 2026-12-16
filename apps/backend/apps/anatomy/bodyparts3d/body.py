@@ -69,6 +69,9 @@ GROUPS: dict[str, Group] = {
     "ENDOCRINE": Group("GLAND", "ORGANS", ("endocrine",)),
     "LYMPHATIC": Group("ORGAN", "LYMPHATIC", ("lymphatic",)),
     "SENSE": Group("ORGAN", "ORGANS", ("sense-organs",)),
+    # Grupos del cuerpo femenino del Human Reference Atlas (ADR 0039).
+    "GENITAL_FEMALE": Group("ORGAN", "ORGANS", ("female-reproductive",)),
+    "BREAST": Group("ORGAN", "ORGANS", ("integumentary", "female-reproductive")),
 }
 
 # (grupo, expresión sobre el nombre del concepto, expresión sobre sus antepasados IS-A en FMA).

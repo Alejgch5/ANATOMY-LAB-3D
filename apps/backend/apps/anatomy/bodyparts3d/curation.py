@@ -170,6 +170,7 @@ REGION_PHRASE = {
     "lower-limb": ("del miembro inferior", "of the lower limb"),
     "hip": ("de la cadera", "of the hip"),
     "thigh": ("del muslo", "of the thigh"),
+    "knee": ("de la rodilla", "of the knee"),
     "leg": ("de la pierna", "of the leg"),
     "foot": ("del pie", "of the foot"),
 }
@@ -185,6 +186,7 @@ SYSTEM_PHRASE = {
     "digestive": ("del sistema digestivo", "the digestive system"),
     "urinary": ("del sistema urinario", "the urinary system"),
     "male-reproductive": ("del sistema reproductor masculino", "the male reproductive system"),
+    "female-reproductive": ("del sistema reproductor femenino", "the female reproductive system"),
     "endocrine": ("del sistema endocrino", "the endocrine system"),
     "lymphatic": ("del sistema linfático", "the lymphatic system"),
     "sense-organs": ("de los órganos de los sentidos", "the sense organs"),

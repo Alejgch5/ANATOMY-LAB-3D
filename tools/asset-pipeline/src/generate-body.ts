@@ -72,6 +72,9 @@ export const GROUP_MATERIALS: Record<string, { name: string; color: [number, num
   ENDOCRINE: { name: 'endocrino', color: [0.75, 0.55, 0.65] },
   LYMPHATIC: { name: 'linfatico', color: [0.55, 0.65, 0.4] },
   SENSE: { name: 'organos_de_los_sentidos', color: [0.9, 0.88, 0.85] },
+  // Cuerpo femenino del Human Reference Atlas (ADR 0039).
+  GENITAL_FEMALE: { name: 'genital_femenino', color: [0.82, 0.5, 0.56] },
+  BREAST: { name: 'mama', color: [0.93, 0.76, 0.68] },
 };
 
 const srgbToLinear = (value: number) =>

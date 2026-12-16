@@ -2,7 +2,7 @@
   "name": "@anatomy-lab/asset-tools",
   "version": "0.5.0",
   "private": true,
-  "description": "Herramientas de activos 3D de ANATOMY LAB 3D: modelo geométrico FICTICIO de desarrollo, esqueleto y cuerpo completo de BodyParts3D, cuerpo de Z-Anatomy e inspección de archivos GLB.",
+  "description": "Herramientas de activos 3D de ANATOMY LAB 3D: modelo geométrico FICTICIO de desarrollo, esqueleto y cuerpo completo de BodyParts3D, cuerpo de Z-Anatomy, cuerpo femenino del Human Reference Atlas e inspección de archivos GLB.",
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
@@ -10,6 +10,7 @@
     "generate:skeleton": "node src/generate-skeleton.ts",
     "generate:body": "node src/generate-body.ts",
     "generate:zanatomy": "node src/generate-zanatomy.ts",
+    "generate:hra": "node src/generate-hra.ts",
     "inspect": "node src/inspect.ts",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit -p tsconfig.json",

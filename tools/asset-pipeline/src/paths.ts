@@ -35,3 +35,12 @@ export const Z_ANATOMY_NODES_FILE = `${REPO_ROOT}apps/backend/apps/anatomy/data/
 
 /** Inventario del modelo de Z-Anatomy para import_z_anatomy (archivos, sumas y nodos). */
 export const Z_ANATOMY_DATA_FILE = `${REPO_ROOT}apps/backend/apps/anatomy/data/z_anatomy/z_anatomy_model.json`;
+
+/** Cuerpo femenino del Human Reference Atlas (CC BY 4.0, ADR 0039): clave de almacenamiento. */
+export const HRA_STORAGE_PREFIX = 'hra/cuerpo-femenino/v1';
+
+/** Inventario de nodos que genera curate_hra (entrada de generate:hra). */
+export const HRA_NODES_FILE = `${REPO_ROOT}apps/backend/apps/anatomy/data/hra/hra_nodes.json`;
+
+/** Inventario del modelo del HRA para import_hra (archivos, sumas y nodos). */
+export const HRA_DATA_FILE = `${REPO_ROOT}apps/backend/apps/anatomy/data/hra/hra_model.json`;

@@ -1,3 +1,4 @@
+import { assessmentsEn } from './assessments.en';
 import type { Messages } from './es';
 import { atlasEn } from './atlas.en';
 import { learningEn } from './learning.en';
@@ -210,4 +211,5 @@ export const en: Messages = {
   atlas: atlasEn,
   viewer: viewerEn,
   learning: learningEn,
+  assessments: assessmentsEn,
 };

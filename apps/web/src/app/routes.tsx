@@ -1,5 +1,8 @@
 import type { RouteObject } from 'react-router';
 
+import { AttemptPage } from '../features/assessments/AttemptPage';
+import { EvaluationsPage } from '../features/assessments/EvaluationsPage';
+import { StatisticsPage } from '../features/assessments/StatisticsPage';
 import { AtlasHomePage } from '../features/atlas/AtlasHomePage';
 import { RegionPage } from '../features/atlas/RegionPage';
 import { SearchPage } from '../features/atlas/SearchPage';
@@ -44,6 +47,8 @@ export const routes: RouteObject[] = [
       { path: 'learning', element: <LearningHomePage /> },
       { path: 'learning/:kind/:slug', element: <ActivityPage /> },
       { path: 'library', element: <LibraryPage /> },
+      // Laboratorio de evaluación (Fase 6, ADR 0040): evaluaciones públicas; intentos con sesión.
+      { path: 'evaluations', element: <EvaluationsPage /> },
       // Preferencias del navegador; la sección de la cuenta solo aparece con sesión.
       { path: 'settings', element: <SettingsPage /> },
       // Enlaces de los correos: funcionan con o sin sesión abierta.
@@ -62,6 +67,8 @@ export const routes: RouteObject[] = [
         children: [
           { path: 'app', element: <DashboardPage /> },
           { path: 'app/progress', element: <ProgressPage /> },
+          { path: 'evaluations/attempts/:attemptId', element: <AttemptPage /> },
+          { path: 'evaluations/statistics', element: <StatisticsPage /> },
         ],
       },
       { path: '*', element: <NotFoundPage /> },

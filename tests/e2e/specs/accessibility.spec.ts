@@ -123,6 +123,13 @@ const PUBLIC_PAGES: { path: string; ready: (page: Page) => Promise<void> }[] = [
     path: '/viewer',
     ready: (page) => expect(page.getByRole('heading', { level: 1 })).toBeVisible(),
   },
+  {
+    path: '/evaluations',
+    ready: (page) =>
+      expect(
+        page.getByRole('button', { name: /^Empezar/ }).or(page.getByText(/Inicia sesión/)),
+      ).toBeVisible(),
+  },
 ];
 
 for (const theme of ['dark', 'light'] as const) {
@@ -183,4 +190,19 @@ test('sin infracciones en el panel, «Mi progreso» y la configuración (con ses
   await page.getByRole('link', { name: 'Configuración' }).click();
   await expect(page.getByRole('heading', { name: 'Cuenta' })).toBeVisible();
   await audit(page, 'configuración con sesión');
+
+  // Laboratorio de evaluación: práctica libre, una pregunta corregida y estadísticas.
+  await page.goto('/evaluations');
+  await expect(page.getByRole('heading', { name: 'Práctica libre' })).toBeVisible();
+  await audit(page, 'laboratorio de evaluación con sesión');
+  await page.getByLabel('Número de preguntas').fill('2');
+  await page.getByRole('button', { name: 'Empezar la práctica' }).click();
+  await expect(page).toHaveURL(/\/evaluations\/attempts\//);
+  await page.getByRole('radio').first().check();
+  await page.getByRole('button', { name: 'Responder' }).click();
+  await expect(page.getByTestId('question-feedback')).toBeVisible();
+  await audit(page, 'pregunta corregida');
+  await page.goto('/evaluations/statistics');
+  await expect(page.getByRole('heading', { name: 'Por tipo de pregunta' })).toBeVisible();
+  await audit(page, 'estadísticas de evaluación');
 });

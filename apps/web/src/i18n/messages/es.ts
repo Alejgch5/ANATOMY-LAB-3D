@@ -1,3 +1,4 @@
+import { assessmentsEs } from './assessments.es';
 import { atlasEs } from './atlas.es';
 import { learningEs } from './learning.es';
 import { viewerEs } from './viewer.es';
@@ -210,6 +211,7 @@ export const es = {
   atlas: atlasEs,
   viewer: viewerEs,
   learning: learningEs,
+  assessments: assessmentsEs,
 };
 
 /** Estructura que debe cumplir cada catálogo de idioma. */

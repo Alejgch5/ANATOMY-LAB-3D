@@ -66,6 +66,21 @@ export type GlossaryLetter = Schemas['GlossaryLetter'];
 export type CitedSource = Schemas['CitedSource'];
 export type CitedSourceDetail = Schemas['CitedSourceDetail'];
 
+// Laboratorio de evaluación (Fase 6, ADR 0040).
+export type QuestionKind = Schemas['QuestionKindEnum'];
+export type AssessmentMode = Schemas['AssessmentModeEnum'];
+export type AttemptStatus = Schemas['AttemptStatusEnum'];
+export type AcademicStatus = Schemas['AcademicReviewStateStatusEnum'];
+export type Assessment = Schemas['Assessment'];
+export type PracticeSettings = Schemas['PracticeSettingsRequest'];
+export type StartAttemptRequest = Schemas['StartAttemptRequest'];
+export type AttemptSummary = Schemas['AttemptSummary'];
+export type Attempt = Schemas['Attempt'];
+export type AttemptItem = Schemas['AttemptItem'];
+export type AttemptAnswer = Schemas['AnswerRequest'];
+export type AttemptFeedback = Schemas['Feedback'];
+export type AssessmentStatistics = Schemas['Statistics'];
+
 /** Cabecera anti-CSRF obligatoria en los endpoints de /api/v1/auth/. */
 export const CSRF_GUARD_HEADERS = { 'X-Requested-With': 'XMLHttpRequest' } as const;
 

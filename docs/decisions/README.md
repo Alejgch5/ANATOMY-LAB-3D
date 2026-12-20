@@ -46,6 +46,7 @@ anterior.
 | [0037](0037-cuerpo-completo-de-bodyparts3d.md)                            | Cuerpo humano completo de BodyParts3D: inventario, curación, modelo y relaciones  | Aceptada                                         |
 | [0038](0038-z-anatomy-para-la-anatomia-que-falta.md)                      | Z-Anatomy (CC BY-SA 4.0) para la anatomía que BodyParts3D no tiene, uso académico | Aceptada                                         |
 | [0039](0039-human-reference-atlas-para-la-anatomia-femenina.md)           | Human Reference Atlas (CC BY 4.0) para la anatomía femenina                       | Aceptada                                         |
+| [0040](0040-laboratorio-de-evaluacion.md)                                 | Laboratorio de evaluación: preguntas desde datos verificados e intentos           | Aceptada                                         |
 
 ## Plantilla
 

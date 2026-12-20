@@ -39,8 +39,8 @@ class DashboardView(APIView):
         tags=TAGS,
         summary="Panel de progreso",
         description=(
-            "Totales por tipo de actividad, estructuras vistas y estudiadas, actividades en "
-            "curso y completadas, y recomendaciones con su motivo."
+            "Totales por tipo de actividad, estructuras vistas, estudiadas y dominadas, "
+            "actividades en curso y completadas, y recomendaciones con su motivo."
         ),
         responses={200: DashboardSerializer, 401: ERROR},
     )
@@ -144,7 +144,7 @@ class StructureProgressView(generics.ListAPIView):
     permission_classes = PRIVATE
     serializer_class = StructureProgressSerializer
 
-    @extend_schema(tags=TAGS, summary="Estructuras vistas y estudiadas por el usuario")
+    @extend_schema(tags=TAGS, summary="Estructuras vistas, estudiadas y dominadas por el usuario")
     def get(self, request: Request, *args, **kwargs) -> Response:
         return super().get(request, *args, **kwargs)
 

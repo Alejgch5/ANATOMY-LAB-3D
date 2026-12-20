@@ -266,7 +266,7 @@ export function makeDashboard(overrides: Partial<ProgressDashboard> = {}): Progr
   return {
     continue: [],
     totals: { LESSON: none, TOUR: none, DISSECTION: none },
-    structures: { seen: 0, studied: 0 },
+    structures: { seen: 0, studied: 0, mastered: 0 },
     recent: [],
     recommendations: [],
     ...overrides,
@@ -284,6 +284,11 @@ export function makeStructureProgress(
     first_seen_at: '2026-12-02T10:00:00Z',
     last_seen_at: '2026-12-03T10:00:00Z',
     studied_at: null,
+    times_assessed: 0,
+    times_correct: 0,
+    correct_streak: 0,
+    last_assessed_at: null,
+    mastered_at: null,
     ...overrides,
   };
 }

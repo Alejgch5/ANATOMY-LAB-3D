@@ -93,15 +93,16 @@ export const learningEs = {
   progress: {
     title: 'Mi progreso',
     description:
-      'Tus actividades, las estructuras que has visto y estudiado y lo que te recomendamos.',
+      'Tus actividades, las estructuras que has visto, estudiado y dominado, y lo que te recomendamos.',
     totals: 'Resumen',
     available: { one: '{count} publicada', other: '{count} publicadas' },
     inProgress: '{count} en curso',
     completedCount: { one: '{count} completada', other: '{count} completadas' },
     structuresSeen: 'Estructuras vistas',
     structuresStudied: 'Estructuras estudiadas',
+    structuresMastered: 'Estructuras dominadas',
     structuresHint:
-      '«Vista»: apareció en un paso que recorriste. «Estudiada»: era estructura clave de una actividad que completaste. Dominarla requerirá las evaluaciones (Fase 6).',
+      '«Vista»: apareció en un paso que recorriste o en una pregunta. «Estudiada»: era estructura clave de una actividad que completaste. «Dominada»: acertaste las tres últimas preguntas sobre ella en el laboratorio de evaluación; un fallo la devuelve a su nivel anterior.',
     continue: 'Continuar',
     recent: 'Completadas recientemente',
     recommendations: 'Te recomendamos',
@@ -111,7 +112,7 @@ export const learningEs = {
       NEW: 'Aún no la has empezado',
     },
     structures: 'Estructuras',
-    levels: { SEEN: 'Vista', STUDIED: 'Estudiada' },
+    levels: { SEEN: 'Vista', STUDIED: 'Estudiada', MASTERED: 'Dominada' },
     timesStudied: { one: '{count} vez', other: '{count} veces' },
     history: 'Historial',
     empty: 'Aún no has empezado ninguna actividad.',

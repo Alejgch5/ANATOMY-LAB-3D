@@ -284,7 +284,7 @@ describe('mi progreso (/app/progress)', () => {
               TOUR: { available: 1, in_progress: 0, completed: 0 },
               DISSECTION: { available: 1, in_progress: 0, completed: 1 },
             },
-            structures: { seen: 3, studied: 1 },
+            structures: { seen: 3, studied: 1, mastered: 2 },
             recent: [completed(dissection)],
             recommendations: [{ item: tour, reason: 'SAME_REGION' }],
           }),
@@ -310,6 +310,7 @@ describe('mi progreso (/app/progress)', () => {
     ).toBeInTheDocument();
     expect(screen.getByText('1 completada · 0 en curso · 1 publicada')).toBeInTheDocument();
     expect(screen.getByText('Estructuras vistas').nextElementSibling).toHaveTextContent('3');
+    expect(screen.getByText('Estructuras dominadas').nextElementSibling).toHaveTextContent('2');
     expect(
       screen.getByRole('link', { name: 'Continuar: [FICTICIO] Lección de ejemplo del brazo' }),
     ).toHaveAttribute('href', `/viewer/${ASSET_ID}?leccion=${SLUGS.LESSON}&paso=2`);

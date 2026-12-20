@@ -61,6 +61,7 @@ INSTALLED_APPS = [
     "apps.assets",
     "apps.learning",
     "apps.progress",
+    "apps.assessments",
     "apps.review",
 ]
 
@@ -290,6 +291,11 @@ SPECTACULAR_SETTINGS = {
         "LearningLevelEnum": "apps.learning.choices.LearningLevel",
         "CameraViewEnum": "apps.learning.choices.CameraView",
         "SourceTypeEnum": "apps.references.models.SourceType",
+        "AcademicReviewStateStatusEnum": "apps.core.editorial.AcademicStatus",
+        "QuestionKindEnum": "apps.assessments.choices.QuestionKind",
+        "AssessmentModeEnum": "apps.assessments.choices.AssessmentMode",
+        "AttemptStatusEnum": "apps.assessments.choices.AttemptStatus",
+        "IsolationModeEnum": "apps.learning.scenes.ISOLATION_MODES",
     },
 }
 

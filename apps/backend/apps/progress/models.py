@@ -3,8 +3,8 @@
 - ``LearningProgress`` (learning_progress): por usuario y actividad, el paso actual, los
   pasos completados y cuántas veces la completó.
 - ``StructureMastery`` (structure_mastery): por usuario y estructura, si la ha visto en un
-  paso o la ha estudiado (estructura clave de una actividad completada). «Dominada» se
-  reserva para la Fase 6: necesita evaluaciones.
+  paso, la ha estudiado (estructura clave de una actividad completada) o la domina (sus tres
+  últimas respuestas en el laboratorio de evaluación son correctas; ADR 0040).
 
 Son datos personales: solo los consulta su titular (y, en la Fase 8, sus docentes).
 """
@@ -28,6 +28,7 @@ class ProgressStatus(models.TextChoices):
 class MasteryLevel(models.TextChoices):
     SEEN = "SEEN", _("Seen")
     STUDIED = "STUDIED", _("Studied")
+    MASTERED = "MASTERED", _("Mastered")
 
 
 class LearningProgress(models.Model):
@@ -96,6 +97,12 @@ class StructureMastery(models.Model):
     first_seen_at = models.DateTimeField(_("first seen at"))
     last_seen_at = models.DateTimeField(_("last seen at"))
     studied_at = models.DateTimeField(_("last studied at"), null=True, blank=True)
+    # Laboratorio de evaluación (ADR 0040).
+    times_assessed = models.PositiveIntegerField(_("times assessed"), default=0)
+    times_correct = models.PositiveIntegerField(_("correct answers"), default=0)
+    correct_streak = models.PositiveSmallIntegerField(_("consecutive correct answers"), default=0)
+    last_assessed_at = models.DateTimeField(_("last assessed at"), null=True, blank=True)
+    mastered_at = models.DateTimeField(_("mastered at"), null=True, blank=True)
 
     class Meta:
         db_table = "structure_mastery"

@@ -251,6 +251,161 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/assessments/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Evaluaciones publicadas */
+        get: operations["assessments_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assessments/{slug}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Una evaluación publicada */
+        get: operations["assessments_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assessments/attempts/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Historial de intentos del usuario */
+        get: operations["assessments_attempts_list"];
+        put?: never;
+        /**
+         * Empezar un intento
+         * @description De una evaluación publicada (``assessment``) o de una práctica libre (``practice``). Genera y congela las preguntas a partir del contenido publicado. Responde 400 con el código not_enough_content si no hay datos suficientes.
+         */
+        post: operations["assessments_attempts_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assessments/attempts/{attempt_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Un intento con sus preguntas
+         * @description La retroalimentación de cada pregunta aparece al contestarla en práctica y al terminar en examen. Un intento cuyo plazo ha vencido se cierra al consultarlo.
+         */
+        get: operations["assessments_attempts_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assessments/attempts/{attempt_id}/finish/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Terminar un intento
+         * @description Calcula la puntuación y muestra la retroalimentación. Es idempotente.
+         */
+        post: operations["assessments_attempts_finish_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assessments/attempts/{attempt_id}/items/{position}/answer/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Contestar una pregunta
+         * @description ``option`` (opción múltiple), ``structure_id`` (identificación 3D) o ``text`` (spotter). En práctica la respuesta es definitiva y trae la retroalimentación; en examen puede cambiarse hasta terminar, salvo si se acabó el tiempo de la estación.
+         */
+        put: operations["assessments_attempts_items_answer_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assessments/attempts/{attempt_id}/items/{position}/open/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Mostrar una pregunta
+         * @description Empieza a contar el tiempo de la estación (spotter).
+         */
+        post: operations["assessments_attempts_items_open_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assessments/statistics/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Estadísticas del usuario
+         * @description Aciertos por tipo de pregunta, sistema y región, errores frecuentes, estructuras dominadas e intentos recientes. Cuentan las respuestas de práctica y las de exámenes terminados.
+         */
+        get: operations["assessments_statistics_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/email/verification/": {
         parameters: {
             query?: never;
@@ -735,7 +890,7 @@ export interface paths {
         };
         /**
          * Panel de progreso
-         * @description Totales por tipo de actividad, estructuras vistas y estudiadas, actividades en curso y completadas, y recomendaciones con su motivo.
+         * @description Totales por tipo de actividad, estructuras vistas, estudiadas y dominadas, actividades en curso y completadas, y recomendaciones con su motivo.
          */
         get: operations["progress_dashboard_retrieve"];
         put?: never;
@@ -753,7 +908,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Estructuras vistas y estudiadas por el usuario */
+        /** Estructuras vistas, estudiadas y dominadas por el usuario */
         get: operations["progress_structures_list"];
         put?: never;
         post?: never;
@@ -836,6 +991,10 @@ export interface components {
          * @enum {string}
          */
         AcademicReviewStateStatusEnum: "NOT_APPLICABLE" | "PENDING" | "CHANGES_REQUESTED" | "APPROVED";
+        AcceptedNames: {
+            es: string[];
+            en: string[];
+        };
         AccountMessage: {
             /** @description Mensaje para mostrar al usuario. */
             detail: string;
@@ -861,6 +1020,51 @@ export interface components {
          * @enum {string}
          */
         AnatomicalLayerEnum: "SKIN" | "SUBCUTANEOUS_TISSUE" | "FASCIA" | "MUSCLES" | "TENDONS" | "LIGAMENTS" | "BONES" | "JOINTS" | "NERVES" | "ARTERIES" | "VEINS" | "ORGANS" | "LYMPHATIC";
+        /**
+         * @description Respuesta: ``option`` (opción múltiple), ``structure_id`` (identificación 3D) o
+         *     ``text`` (spotter).
+         */
+        Answer: {
+            option?: string;
+            /** Format: uuid */
+            structure_id?: string;
+            text?: string;
+        };
+        /**
+         * @description Respuesta: ``option`` (opción múltiple), ``structure_id`` (identificación 3D) o
+         *     ``text`` (spotter).
+         */
+        AnswerRequest: {
+            option?: string;
+            /** Format: uuid */
+            structure_id?: string;
+            text?: string;
+        };
+        Assessment: {
+            slug: string;
+            readonly title: components["schemas"]["BilingualText"];
+            readonly description: components["schemas"]["BilingualText"];
+            mode: components["schemas"]["AssessmentModeEnum"];
+            kinds: components["schemas"]["QuestionKindEnum"][];
+            system_codes: string[];
+            region_codes: string[];
+            asset: components["schemas"]["AttemptAsset"] | null;
+            question_count: number;
+            time_limit_minutes: number | null;
+            station_seconds: number | null;
+            passing_percent: number | null;
+            is_fictitious: boolean;
+        };
+        /**
+         * @description * `PRACTICE` - Práctica (retroalimentación tras cada respuesta)
+         *     * `EXAM` - Examen (retroalimentación al terminar)
+         * @enum {string}
+         */
+        AssessmentModeEnum: "PRACTICE" | "EXAM";
+        AssessmentRef: {
+            slug: string;
+            readonly title: components["schemas"]["BilingualText"];
+        };
         Asset: {
             /** Format: uuid */
             id: string;
@@ -907,6 +1111,101 @@ export interface components {
          * @enum {string}
          */
         AssetTypeEnum: "MODEL_3D" | "TEXTURE" | "IMAGE";
+        Attempt: {
+            /** Format: uuid */
+            id: string;
+            mode: components["schemas"]["AssessmentModeEnum"];
+            status: components["schemas"]["AttemptStatusEnum"];
+            assessment: components["schemas"]["AssessmentRef"] | null;
+            asset: components["schemas"]["AttemptAsset"] | null;
+            settings: components["schemas"]["AttemptSettings"];
+            /** @description Preguntas generadas. */
+            question_count: number;
+            answered_count: number;
+            /** @description null en un examen en curso: se conoce al terminar. */
+            readonly correct_count: number | null;
+            /** Format: double */
+            score_percent: number | null;
+            passing_percent: number | null;
+            passed: boolean | null;
+            /** Format: date-time */
+            started_at: string;
+            /** Format: date-time */
+            deadline: string | null;
+            /** Format: date-time */
+            finished_at: string | null;
+            is_fictitious: boolean;
+            readonly items: components["schemas"]["AttemptItem"][];
+        };
+        AttemptAsset: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            version: string;
+        };
+        AttemptItem: {
+            position: number;
+            kind: components["schemas"]["QuestionKindEnum"];
+            prompt: components["schemas"]["BilingualText"];
+            options: components["schemas"]["Option"][];
+            /** @description Spotter: estructuras que hay que resaltar en el visor. */
+            highlight: string[];
+            academic_status: components["schemas"]["AcademicReviewStateStatusEnum"];
+            station_seconds: number | null;
+            /** Format: date-time */
+            opened_at: string | null;
+            answer: components["schemas"]["Answer"] | null;
+            /** Format: date-time */
+            answered_at: string | null;
+            readonly feedback: components["schemas"]["Feedback"] | null;
+        };
+        AttemptSettings: {
+            kinds: components["schemas"]["QuestionKindEnum"][];
+            system_codes: string[];
+            region_codes: string[];
+            /** @description Preguntas pedidas. */
+            question_count: number;
+            time_limit_minutes: number | null;
+            station_seconds: number | null;
+            passing_percent: number | null;
+        };
+        /**
+         * @description * `IN_PROGRESS` - En curso
+         *     * `FINISHED` - Terminado
+         *     * `EXPIRED` - Tiempo agotado
+         * @enum {string}
+         */
+        AttemptStatusEnum: "IN_PROGRESS" | "FINISHED" | "EXPIRED";
+        AttemptSummary: {
+            /** Format: uuid */
+            id: string;
+            mode: components["schemas"]["AssessmentModeEnum"];
+            status: components["schemas"]["AttemptStatusEnum"];
+            assessment: components["schemas"]["AssessmentRef"] | null;
+            asset: components["schemas"]["AttemptAsset"] | null;
+            settings: components["schemas"]["AttemptSettings"];
+            /** @description Preguntas generadas. */
+            question_count: number;
+            answered_count: number;
+            /** @description null en un examen en curso: se conoce al terminar. */
+            readonly correct_count: number | null;
+            /** Format: double */
+            score_percent: number | null;
+            passing_percent: number | null;
+            passed: boolean | null;
+            /** Format: date-time */
+            started_at: string;
+            /** Format: date-time */
+            deadline: string | null;
+            /** Format: date-time */
+            finished_at: string | null;
+            is_fictitious: boolean;
+        };
+        AttemptTotals: {
+            in_progress: number;
+            finished: number;
+            expired: number;
+        };
         /**
          * @description Sesión iniciada: access token y datos del usuario.
          *
@@ -1077,6 +1376,16 @@ export interface components {
          * @enum {string}
          */
         ExternalIdSystemEnum: "TA2" | "TA98" | "FMA" | "OTHER";
+        Feedback: {
+            /** @description null: la pregunta quedó sin contestar. */
+            is_correct: boolean | null;
+            correct_options: string[];
+            /** @description Estructuras de la respuesta (la preguntada y la correcta), para sus fichas. */
+            structures: components["schemas"]["StructureRef"][];
+            accepted_names: components["schemas"]["AcceptedNames"] | null;
+            explanation: components["schemas"]["BilingualText"];
+            sources: components["schemas"]["Source"][];
+        };
         /**
          * @description * `GLB` - GLB
          *     * `GLTF` - glTF
@@ -1087,6 +1396,12 @@ export interface components {
          * @enum {string}
          */
         FileFormatEnum: "GLB" | "GLTF" | "KTX2" | "PNG" | "JPEG" | "WEBP";
+        FrequentError: {
+            structure: components["schemas"]["StructureRef"];
+            errors: number;
+            /** Format: date-time */
+            last_error_at: string;
+        };
         GlossaryLetter: {
             /** @description Letra a-z, o «#» para lo que no empieza por letra. */
             letter: string;
@@ -1150,7 +1465,18 @@ export interface components {
         };
         Isolation: {
             ids: string[];
-            mode: components["schemas"]["ModeEnum"];
+            mode: components["schemas"]["IsolationModeEnum"];
+        };
+        /**
+         * @description * `hide` - hide
+         *     * `ghost` - ghost
+         * @enum {string}
+         */
+        IsolationModeEnum: "hide" | "ghost";
+        KindCount: {
+            key: components["schemas"]["QuestionKindEnum"];
+            answered: number;
+            correct: number;
         };
         KindTotals: {
             available: number;
@@ -1363,16 +1689,15 @@ export interface components {
             license_url: string | null;
             attribution: string;
         };
+        MasteryTotals: {
+            seen: number;
+            studied: number;
+            mastered: number;
+        };
         Membership: {
             code: string;
             is_primary: boolean;
         };
-        /**
-         * @description * `hide` - hide
-         *     * `ghost` - ghost
-         * @enum {string}
-         */
-        ModeEnum: "hide" | "ghost";
         /**
          * @description * `es` - Español
          *     * `en` - Inglés
@@ -1389,6 +1714,12 @@ export interface components {
          * @enum {string}
          */
         NameTypeEnum: "PREFERRED" | "SYNONYM" | "EPONYM" | "ABBREVIATION" | "OBSOLETE";
+        NamedCount: {
+            key: string;
+            name: components["schemas"]["BilingualText"];
+            answered: number;
+            correct: number;
+        };
         NamesOfLanguage: {
             preferred: string;
             synonyms: string[];
@@ -1401,6 +1732,25 @@ export interface components {
         Objectives: {
             es: string[];
             en: string[];
+        };
+        Option: {
+            id: string;
+            label: components["schemas"]["BilingualText"];
+        };
+        PaginatedAssessmentList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Assessment"][];
         };
         PaginatedAssetList: {
             /** @example 123 */
@@ -1416,6 +1766,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Asset"][];
+        };
+        PaginatedAttemptSummaryList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["AttemptSummary"][];
         };
         PaginatedCitedSourceList: {
             /** @example 123 */
@@ -1546,6 +1911,28 @@ export interface components {
             /** Format: email */
             email: string;
         };
+        /** @description Ajustes de una práctica libre. */
+        PracticeSettingsRequest: {
+            kinds: components["schemas"]["QuestionKindEnum"][];
+            system_codes?: string[];
+            region_codes?: string[];
+            /**
+             * Format: uuid
+             * @description Modelo 3D aprobado; obligatorio para identificación 3D y spotter.
+             */
+            asset?: string | null;
+            /** @default 10 */
+            question_count: number;
+            /** @default PRACTICE */
+            mode: components["schemas"]["AssessmentModeEnum"];
+            time_limit_minutes?: number | null;
+            station_seconds?: number | null;
+            /**
+             * @description Solo en desarrollo: preguntas sobre los datos FICTICIOS (sin modelo 3D).
+             * @default false
+             */
+            fictitious: boolean;
+        };
         /** @description Progreso de una actividad. ``item`` es null si la actividad ya no está publicada. */
         Progress: {
             readonly item: components["schemas"]["LearningItemSummary"] | null;
@@ -1572,6 +1959,15 @@ export interface components {
          * @enum {string}
          */
         ProgressStatusEnum: "NOT_STARTED" | "IN_PROGRESS" | "COMPLETED";
+        /**
+         * @description * `SYSTEM` - Sistema de una estructura
+         *     * `REGION` - Región de una estructura
+         *     * `RELATION` - Relación anatómica
+         *     * `IDENTIFY_3D` - Identificación en el modelo 3D
+         *     * `SPOTTER` - Spotter (nombrar la estructura resaltada)
+         * @enum {string}
+         */
+        QuestionKindEnum: "SYSTEM" | "REGION" | "RELATION" | "IDENTIFY_3D" | "SPOTTER";
         /**
          * @description * `SAME_REGION` - Same region as your last activity
          *     * `RELATED_STRUCTURES` - Shares structures you have studied
@@ -1688,6 +2084,13 @@ export interface components {
             dissection_level?: number;
             labels?: components["schemas"]["LabelsEnum"];
         };
+        Source: {
+            title: string;
+            citation: string;
+            locator: string;
+            scope: string;
+            url: string;
+        };
         SourceReference: {
             /** Format: uuid */
             id: string;
@@ -1713,6 +2116,25 @@ export interface components {
          * @enum {string}
          */
         SourceTypeEnum: "BOOK" | "JOURNAL_ARTICLE" | "ATLAS" | "TERMINOLOGY" | "WEBSITE" | "DATABASE" | "OTHER";
+        StartAttemptRequest: {
+            /** @description Evaluación publicada que se quiere hacer. */
+            assessment?: string;
+            /** @description O una práctica libre. */
+            practice?: components["schemas"]["PracticeSettingsRequest"];
+        };
+        Statistics: {
+            attempts: components["schemas"]["AttemptTotals"];
+            answered: number;
+            correct: number;
+            /** Format: double */
+            accuracy_percent: number | null;
+            by_kind: components["schemas"]["KindCount"][];
+            by_system: components["schemas"]["NamedCount"][];
+            by_region: components["schemas"]["NamedCount"][];
+            frequent_errors: components["schemas"]["FrequentError"][];
+            mastery: components["schemas"]["MasteryTotals"];
+            recent: components["schemas"]["AttemptSummary"][];
+        };
         StepRequest: {
             /** @description Paso que el usuario ha visto. */
             position: number;
@@ -1782,13 +2204,21 @@ export interface components {
             last_seen_at: string;
             /** Format: date-time */
             studied_at: string | null;
+            times_assessed: number;
+            times_correct: number;
+            correct_streak: number;
+            /** Format: date-time */
+            last_assessed_at: string | null;
+            /** Format: date-time */
+            mastered_at: string | null;
         };
         /**
          * @description * `SEEN` - Vista
          *     * `STUDIED` - Estudiada
+         *     * `MASTERED` - Dominada
          * @enum {string}
          */
-        StructureProgressLevelEnum: "SEEN" | "STUDIED";
+        StructureProgressLevelEnum: "SEEN" | "STUDIED" | "MASTERED";
         StructureRef: {
             /** Format: uuid */
             id: string;
@@ -1832,6 +2262,7 @@ export interface components {
         StructureTotals: {
             seen: number;
             studied: number;
+            mastered: number;
         };
         /**
          * @description * `MUSCLE` - Músculo
@@ -2396,6 +2827,337 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PaginatedVariantList"];
+                };
+            };
+        };
+    };
+    assessments_list: {
+        parameters: {
+            query?: {
+                /** @description Qué campo usar para ordenar los resultados. */
+                ordering?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Un término de búsqueda. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAssessmentList"];
+                };
+            };
+        };
+    };
+    assessments_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Assessment"];
+                };
+            };
+        };
+    };
+    assessments_attempts_list: {
+        parameters: {
+            query?: {
+                /** @description Qué campo usar para ordenar los resultados. */
+                ordering?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Un término de búsqueda. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAttemptSummaryList"];
+                };
+            };
+        };
+    };
+    assessments_attempts_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["StartAttemptRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Attempt"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    assessments_attempts_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attempt_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Attempt"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    assessments_attempts_finish_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attempt_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Attempt"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    assessments_attempts_items_answer_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attempt_id: string;
+                /** @description 0 = la primera */
+                position: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["AnswerRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttemptItem"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    assessments_attempts_items_open_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attempt_id: string;
+                /** @description 0 = la primera */
+                position: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttemptItem"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    assessments_statistics_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Statistics"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };

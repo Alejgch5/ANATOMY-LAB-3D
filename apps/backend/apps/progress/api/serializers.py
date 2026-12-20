@@ -82,6 +82,7 @@ class TotalsSerializer(serializers.Serializer):
 class StructureTotalsSerializer(serializers.Serializer):
     seen = serializers.IntegerField()
     studied = serializers.IntegerField()
+    mastered = serializers.IntegerField()
 
 
 REASONS = [
@@ -121,6 +122,11 @@ class StructureProgressSerializer(serializers.Serializer):
     first_seen_at = serializers.DateTimeField()
     last_seen_at = serializers.DateTimeField()
     studied_at = serializers.DateTimeField(allow_null=True)
+    times_assessed = serializers.IntegerField()
+    times_correct = serializers.IntegerField()
+    correct_streak = serializers.IntegerField()
+    last_assessed_at = serializers.DateTimeField(allow_null=True)
+    mastered_at = serializers.DateTimeField(allow_null=True)
 
     @extend_schema_field(StructureRefSerializer)
     def get_structure(self, mastery: Any) -> dict[str, Any]:

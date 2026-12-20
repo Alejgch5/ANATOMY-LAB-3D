@@ -90,7 +90,7 @@ export function ProgressPage() {
             );
           })}
         </ul>
-        <dl className="grid gap-4 sm:grid-cols-2">
+        <dl className="grid gap-4 sm:grid-cols-3">
           <div className="rounded-xl border border-border p-4">
             <dt className="text-sm text-fg-muted">{t('learning.progress.structuresSeen')}</dt>
             <dd className="text-2xl font-bold">{data.structures.seen}</dd>
@@ -98,6 +98,10 @@ export function ProgressPage() {
           <div className="rounded-xl border border-border p-4">
             <dt className="text-sm text-fg-muted">{t('learning.progress.structuresStudied')}</dt>
             <dd className="text-2xl font-bold">{data.structures.studied}</dd>
+          </div>
+          <div className="rounded-xl border border-border p-4">
+            <dt className="text-sm text-fg-muted">{t('learning.progress.structuresMastered')}</dt>
+            <dd className="text-2xl font-bold">{data.structures.mastered}</dd>
           </div>
         </dl>
         <p className="text-xs text-fg-muted">{t('learning.progress.structuresHint')}</p>

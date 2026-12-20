@@ -17,6 +17,9 @@ Para la Fase 5 añade dos lecciones, un recorrido guiado y una disección guiada
 con el flujo editorial. El orden de la disección es un ejemplo para desarrollar el visor:
 no es un protocolo de disección validado.
 
+Para el laboratorio de evaluación (Fase 6) añade dos evaluaciones publicadas sobre el modelo
+ficticio: una práctica y un spotter cronometrado (ADR 0040).
+
     python manage.py seed_fictitious_content [--reset]
 """
 
@@ -454,7 +457,8 @@ class Command(BaseCommand):
             AnatomicalCitation.objects.create(source=source, relationship=relationship)
             self._publish(relationship, editor, reviewer)
 
-        self._asset(structures, editor, admin)
+        model = self._asset(structures, editor, admin)
+        self._assessments(model, editor)
         image = self._image(structures, editor, admin)
         self._learning(structures, source, image, editor, reviewer)
 
@@ -542,7 +546,9 @@ class Command(BaseCommand):
         unit = apply_transition(unit, EditorialAction.VERIFY, reviewer)
         apply_transition(unit, EditorialAction.PUBLISH, reviewer)
 
-    def _asset(self, structures: dict[str, AnatomicalStructure], editor: User, admin: User) -> None:
+    def _asset(
+        self, structures: dict[str, AnatomicalStructure], editor: User, admin: User
+    ) -> AnatomicalAsset:
         provenance = ProvenanceRecord.objects.create(
             material="[FICTICIO] Modelo de ejemplo del brazo",
             material_type=MaterialType.MODEL_3D,
@@ -587,6 +593,47 @@ class Command(BaseCommand):
                 laterality=Laterality(item["laterality"]),
             )
             set_mapping_status(mapping, editor, MappingStatus.VERIFIED)
+        return asset
+
+    def _assessments(self, asset: AnatomicalAsset, editor: User) -> None:
+        from apps.assessments.choices import AssessmentMode, QuestionKind
+        from apps.assessments.models import Assessment
+
+        now = timezone.now()
+        common = {
+            "asset": asset,
+            "is_published": True,
+            "published_at": now,
+            "created_by": editor,
+            "is_fictitious": True,
+        }
+        Assessment.objects.create(
+            slug="practica-ficticia-del-brazo",
+            title_es="[FICTICIO] Práctica de ejemplo del brazo",
+            title_en="[FICTITIOUS] Example arm practice",
+            description_es="[FICTICIO] Preguntas de sistema, región e identificación 3D "
+            "generadas con los datos ficticios.",
+            description_en="[FICTITIOUS] System, region and 3D identification questions "
+            "generated from the fictitious data.",
+            mode=AssessmentMode.PRACTICE,
+            kinds=[QuestionKind.SYSTEM, QuestionKind.REGION, QuestionKind.IDENTIFY_3D],
+            question_count=6,
+            **common,
+        )
+        Assessment.objects.create(
+            slug="spotter-ficticio-cronometrado",
+            title_es="[FICTICIO] Spotter de ejemplo cronometrado",
+            title_en="[FICTITIOUS] Example timed spotter",
+            description_es="[FICTICIO] Cuatro estaciones de 45 segundos sobre el modelo ficticio.",
+            description_en="[FICTITIOUS] Four 45-second stations on the fictitious model.",
+            mode=AssessmentMode.EXAM,
+            kinds=[QuestionKind.SPOTTER],
+            question_count=4,
+            time_limit_minutes=10,
+            station_seconds=45,
+            passing_percent=50,
+            **common,
+        )
 
     def _image(
         self, structures: dict[str, AnatomicalStructure], editor: User, admin: User
@@ -727,10 +774,13 @@ class Command(BaseCommand):
     # --- Limpieza ---------------------------------------------------------------------------
 
     def _reset(self) -> None:
+        from apps.assessments.models import Assessment, Attempt
         from apps.learning.models import LearningItem
         from apps.references.models import BibliographicSource
 
         with transaction.atomic():
+            Attempt.objects.filter(is_fictitious=True).delete()
+            Assessment.objects.filter(is_fictitious=True).delete()
             items = LearningItem.objects.filter(is_fictitious=True)
             item_ids = list(items.values_list("pk", flat=True))
             items.delete()

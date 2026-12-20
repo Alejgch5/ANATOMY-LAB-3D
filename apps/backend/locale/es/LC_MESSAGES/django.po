@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anatomy-lab-backend 0.2.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 04:48+0000\n"
+"POT-Creation-Date: 2026-12-20 05:37+0000\n"
 "PO-Revision-Date: 2026-12-08 00:00+0000\n"
 "Last-Translator: ANATOMY LAB 3D\n"
 "Language-Team: Español\n"
@@ -1148,6 +1148,240 @@ msgstr "Una relación real no puede unir estructuras ficticias."
 msgid "Fictitious data cannot be published in this environment."
 msgstr "En este entorno no se pueden publicar datos ficticios."
 
+msgid "question types"
+msgstr "tipos de pregunta"
+
+msgid "Empty means all of them."
+msgstr "Vacío: todos."
+
+msgid "Each region includes its subregions. Empty means all of them."
+msgstr "Cada región incluye sus subregiones. Vacío: todas."
+
+msgid "Questions"
+msgstr "Preguntas"
+
+msgid "Conditions"
+msgstr "Condiciones"
+
+msgid "Publication"
+msgstr "Publicación"
+
+msgid "Each question type can only be chosen once."
+msgstr "Cada tipo de pregunta solo puede elegirse una vez."
+
+#, python-format
+msgid "Unknown systems: %s."
+msgstr "Sistemas desconocidos: %s."
+
+#, python-format
+msgid "Unknown regions: %s."
+msgstr "Regiones desconocidas: %s."
+
+msgid "Choose an approved 3D model."
+msgstr "Elige un modelo 3D aprobado."
+
+msgid "3D questions need an approved 3D model."
+msgstr "Las preguntas 3D necesitan un modelo 3D aprobado."
+
+msgid "Fictitious content is not available here."
+msgstr "El contenido ficticio no está disponible aquí."
+
+msgid "Choose an assessment or free practice."
+msgstr "Elige una evaluación o una práctica libre."
+
+msgid "Assessments"
+msgstr "Evaluaciones"
+
+msgid "System of a structure"
+msgstr "Sistema de una estructura"
+
+msgid "Region of a structure"
+msgstr "Región de una estructura"
+
+msgid "Anatomical relationship"
+msgstr "Relación anatómica"
+
+msgid "Identify in the 3D model"
+msgstr "Identificación en el modelo 3D"
+
+msgid "Spotter (name the highlighted structure)"
+msgstr "Spotter (nombrar la estructura resaltada)"
+
+msgid "Practice (feedback after each answer)"
+msgstr "Práctica (retroalimentación tras cada respuesta)"
+
+msgid "Exam (feedback at the end)"
+msgstr "Examen (retroalimentación al terminar)"
+
+msgid "In progress"
+msgstr "En curso"
+
+msgid "Finished"
+msgstr "Terminado"
+
+msgid "Time is up"
+msgstr "Tiempo agotado"
+
+msgid "mode"
+msgstr "modo"
+
+msgid "Codes of the systems the questions cover; empty means all of them."
+msgstr "Códigos de los sistemas que cubren las preguntas; vacío: todos."
+
+msgid ""
+"Codes of the regions the questions cover (with their subregions); empty "
+"means all."
+msgstr "Códigos de las regiones que cubren las preguntas (con sus subregiones); vacío: todas."
+
+msgid "Required for 3D identification and spotter questions."
+msgstr "Obligatorio para las preguntas de identificación 3D y de spotter."
+
+msgid "number of questions"
+msgstr "número de preguntas"
+
+msgid "time limit (minutes)"
+msgstr "tiempo límite (minutos)"
+
+msgid "seconds per spotter station"
+msgstr "segundos por estación de spotter"
+
+msgid "percentage to pass"
+msgstr "porcentaje para aprobar"
+
+msgid "Empty: the result is shown without a pass mark."
+msgstr "Vacío: el resultado se muestra sin umbral de aprobado."
+
+msgid "published"
+msgstr "publicada"
+
+msgid "published at"
+msgstr "publicado el"
+
+msgid "created by"
+msgstr "creado por"
+
+msgid "fictitious data"
+msgstr "datos ficticios"
+
+msgid "assessment"
+msgstr "evaluación"
+
+msgid "assessments"
+msgstr "evaluaciones"
+
+msgid "This identifier is reserved."
+msgstr "Este identificador está reservado."
+
+msgid "Choose at least one question type."
+msgstr "Elige al menos un tipo de pregunta."
+
+msgid "Real and fictitious content cannot be mixed."
+msgstr "No se puede mezclar contenido real y ficticio."
+
+msgid "Empty for free practice."
+msgstr "Vacío en la práctica libre."
+
+msgid "settings"
+msgstr "ajustes"
+
+msgid "draw seed"
+msgstr "semilla del sorteo"
+
+msgid "questions answered"
+msgstr "preguntas contestadas"
+
+msgid "correct answers"
+msgstr "respuestas correctas"
+
+msgid "started at"
+msgstr "empezada el"
+
+msgid "deadline"
+msgstr "plazo"
+
+msgid "finished at"
+msgstr "terminado el"
+
+msgid "assessment attempt"
+msgstr "intento de evaluación"
+
+msgid "assessment attempts"
+msgstr "intentos de evaluación"
+
+msgid "attempt"
+msgstr "intento"
+
+msgid "position"
+msgstr "posición"
+
+msgid "question type"
+msgstr "tipo de pregunta"
+
+msgid "structure asked about"
+msgstr "estructura preguntada"
+
+msgid "question"
+msgstr "pregunta"
+
+msgid "options"
+msgstr "opciones"
+
+msgid "highlighted structures"
+msgstr "estructuras resaltadas"
+
+msgid "answer key"
+msgstr "clave de corrección"
+
+msgid "feedback"
+msgstr "retroalimentación"
+
+msgid "academic review"
+msgstr "revisión académica"
+
+msgid "seconds per station"
+msgstr "segundos por estación"
+
+msgid "opened at"
+msgstr "mostrada el"
+
+msgid "answer"
+msgstr "respuesta"
+
+msgid "correct"
+msgstr "correcta"
+
+msgid "answered at"
+msgstr "contestada el"
+
+msgid "question of an attempt"
+msgstr "pregunta de un intento"
+
+msgid "questions of attempts"
+msgstr "preguntas de intentos"
+
+msgid ""
+"There is not enough published content to generate questions with these "
+"settings."
+msgstr "No hay suficiente contenido publicado para generar preguntas con estos ajustes."
+
+msgid "This attempt has already finished."
+msgstr "Este intento ya ha terminado."
+
+msgid "This question has already been answered."
+msgstr "Esta pregunta ya está contestada."
+
+msgid "The time for this station is over."
+msgstr "Se ha acabado el tiempo de esta estación."
+
+msgid "Choose one of the options."
+msgstr "Elige una de las opciones."
+
+msgid "Point to a structure of the model."
+msgstr "Señala una estructura del modelo."
+
+msgid "Write the name of the structure."
+msgstr "Escribe el nombre de la estructura."
+
 msgid "1-4. Author, source, license and restrictions"
 msgstr "1-4. Autor, fuente, licencia y restricciones"
 
@@ -1314,12 +1548,6 @@ msgstr "aprobado el"
 
 msgid "legal review"
 msgstr "revisión legal"
-
-msgid "fictitious data"
-msgstr "datos ficticios"
-
-msgid "created by"
-msgstr "creado por"
 
 msgid "provenance record"
 msgstr "registro de procedencia"
@@ -1571,14 +1799,8 @@ msgstr "enviado el"
 msgid "published by"
 msgstr "publicado por"
 
-msgid "published at"
-msgstr "publicado el"
-
 msgid "deprecation reason"
 msgstr "motivo de la retirada"
-
-msgid "academic review"
-msgstr "revisión académica"
 
 msgid "academic review date"
 msgstr "fecha de la revisión académica"
@@ -1973,9 +2195,6 @@ msgstr "Este paso no existe."
 msgid "Progress"
 msgstr "Progreso"
 
-msgid "In progress"
-msgstr "En curso"
-
 msgid "Completed"
 msgstr "Completada"
 
@@ -1984,6 +2203,9 @@ msgstr "Vista"
 
 msgid "Studied"
 msgstr "Estudiada"
+
+msgid "Mastered"
+msgstr "Dominada"
 
 msgid "current step"
 msgstr "paso actual"
@@ -1996,9 +2218,6 @@ msgstr "versión seguida"
 
 msgid "times completed"
 msgstr "veces completada"
-
-msgid "started at"
-msgstr "empezada el"
 
 msgid "last completed at"
 msgstr "completada por última vez el"
@@ -2021,14 +2240,23 @@ msgstr "vista por última vez el"
 msgid "last studied at"
 msgstr "estudiada por última vez el"
 
+msgid "times assessed"
+msgstr "veces evaluada"
+
+msgid "consecutive correct answers"
+msgstr "respuestas correctas seguidas"
+
+msgid "last assessed at"
+msgstr "evaluada por última vez el"
+
+msgid "mastered at"
+msgstr "dominada el"
+
 msgid "structure studied"
 msgstr "estructura estudiada"
 
 msgid "structures studied"
 msgstr "estructuras estudiadas"
-
-msgid "Publication"
-msgstr "Publicación"
 
 msgid "Identifiers (at least one makes it verifiable)"
 msgstr "Identificadores (con uno basta para que sea verificable)"

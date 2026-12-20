@@ -656,6 +656,353 @@ paths:
               schema:
                 $ref: '#/components/schemas/PaginatedVariantList'
           description: ''
+  /api/v1/assessments/:
+    get:
+      operationId: assessments_list
+      summary: Evaluaciones publicadas
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - assessments
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAssessmentList'
+          description: ''
+  /api/v1/assessments/{slug}/:
+    get:
+      operationId: assessments_retrieve
+      summary: Una evaluación publicada
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - assessments
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Assessment'
+          description: ''
+  /api/v1/assessments/attempts/:
+    get:
+      operationId: assessments_attempts_list
+      summary: Historial de intentos del usuario
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - assessments
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAttemptSummaryList'
+          description: ''
+    post:
+      operationId: assessments_attempts_create
+      description: De una evaluación publicada (``assessment``) o de una práctica
+        libre (``practice``). Genera y congela las preguntas a partir del contenido
+        publicado. Responde 400 con el código not_enough_content si no hay datos suficientes.
+      summary: Empezar un intento
+      tags:
+      - assessments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StartAttemptRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Attempt'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/assessments/attempts/{attempt_id}/:
+    get:
+      operationId: assessments_attempts_retrieve
+      description: La retroalimentación de cada pregunta aparece al contestarla en
+        práctica y al terminar en examen. Un intento cuyo plazo ha vencido se cierra
+        al consultarlo.
+      summary: Un intento con sus preguntas
+      parameters:
+      - in: path
+        name: attempt_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - assessments
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Attempt'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/assessments/attempts/{attempt_id}/finish/:
+    post:
+      operationId: assessments_attempts_finish_create
+      description: Calcula la puntuación y muestra la retroalimentación. Es idempotente.
+      summary: Terminar un intento
+      parameters:
+      - in: path
+        name: attempt_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - assessments
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Attempt'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/assessments/attempts/{attempt_id}/items/{position}/answer/:
+    put:
+      operationId: assessments_attempts_items_answer_update
+      description: '``option`` (opción múltiple), ``structure_id`` (identificación
+        3D) o ``text`` (spotter). En práctica la respuesta es definitiva y trae la
+        retroalimentación; en examen puede cambiarse hasta terminar, salvo si se acabó
+        el tiempo de la estación.'
+      summary: Contestar una pregunta
+      parameters:
+      - in: path
+        name: attempt_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: position
+        schema:
+          type: integer
+        description: 0 = la primera
+        required: true
+      tags:
+      - assessments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnswerRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttemptItem'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/assessments/attempts/{attempt_id}/items/{position}/open/:
+    post:
+      operationId: assessments_attempts_items_open_create
+      description: Empieza a contar el tiempo de la estación (spotter).
+      summary: Mostrar una pregunta
+      parameters:
+      - in: path
+        name: attempt_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: position
+        schema:
+          type: integer
+        description: 0 = la primera
+        required: true
+      tags:
+      - assessments
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttemptItem'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/assessments/statistics/:
+    get:
+      operationId: assessments_statistics_retrieve
+      description: Aciertos por tipo de pregunta, sistema y región, errores frecuentes,
+        estructuras dominadas e intentos recientes. Cuentan las respuestas de práctica
+        y las de exámenes terminados.
+      summary: Estadísticas del usuario
+      tags:
+      - assessments
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Statistics'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
   /api/v1/auth/email/verification/:
     post:
       operationId: auth_email_verification_create
@@ -1895,8 +2242,8 @@ paths:
   /api/v1/progress/dashboard/:
     get:
       operationId: progress_dashboard_retrieve
-      description: Totales por tipo de actividad, estructuras vistas y estudiadas,
-        actividades en curso y completadas, y recomendaciones con su motivo.
+      description: Totales por tipo de actividad, estructuras vistas, estudiadas y
+        dominadas, actividades en curso y completadas, y recomendaciones con su motivo.
       summary: Panel de progreso
       tags:
       - progress
@@ -1918,7 +2265,7 @@ paths:
   /api/v1/progress/structures/:
     get:
       operationId: progress_structures_list
-      summary: Estructuras vistas y estudiadas por el usuario
+      summary: Estructuras vistas, estudiadas y dominadas por el usuario
       parameters:
       - name: ordering
         required: false
@@ -2101,6 +2448,20 @@ components:
         * `PENDING` - Pendiente de revisión académica
         * `CHANGES_REQUESTED` - Devuelto para corrección
         * `APPROVED` - Aprobado por un revisor académico
+    AcceptedNames:
+      type: object
+      properties:
+        es:
+          type: array
+          items:
+            type: string
+        en:
+          type: array
+          items:
+            type: string
+      required:
+      - en
+      - es
     AccountMessage:
       type: object
       properties:
@@ -2149,6 +2510,117 @@ components:
         * `VEINS` - Venas
         * `ORGANS` - Órganos
         * `LYMPHATIC` - Estructuras linfáticas
+    Answer:
+      type: object
+      description: |-
+        Respuesta: ``option`` (opción múltiple), ``structure_id`` (identificación 3D) o
+        ``text`` (spotter).
+      properties:
+        option:
+          type: string
+          maxLength: 8
+        structure_id:
+          type: string
+          format: uuid
+        text:
+          type: string
+          maxLength: 255
+    AnswerRequest:
+      type: object
+      description: |-
+        Respuesta: ``option`` (opción múltiple), ``structure_id`` (identificación 3D) o
+        ``text`` (spotter).
+      properties:
+        option:
+          type: string
+          minLength: 1
+          maxLength: 8
+        structure_id:
+          type: string
+          format: uuid
+        text:
+          type: string
+          maxLength: 255
+    Assessment:
+      type: object
+      properties:
+        slug:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+        title:
+          allOf:
+          - $ref: '#/components/schemas/BilingualText'
+          readOnly: true
+        description:
+          allOf:
+          - $ref: '#/components/schemas/BilingualText'
+          readOnly: true
+        mode:
+          $ref: '#/components/schemas/AssessmentModeEnum'
+        kinds:
+          type: array
+          items:
+            $ref: '#/components/schemas/QuestionKindEnum'
+        system_codes:
+          type: array
+          items:
+            type: string
+        region_codes:
+          type: array
+          items:
+            type: string
+        asset:
+          allOf:
+          - $ref: '#/components/schemas/AttemptAsset'
+          nullable: true
+        question_count:
+          type: integer
+        time_limit_minutes:
+          type: integer
+          nullable: true
+        station_seconds:
+          type: integer
+          nullable: true
+        passing_percent:
+          type: integer
+          nullable: true
+        is_fictitious:
+          type: boolean
+      required:
+      - asset
+      - description
+      - is_fictitious
+      - kinds
+      - mode
+      - passing_percent
+      - question_count
+      - region_codes
+      - slug
+      - station_seconds
+      - system_codes
+      - time_limit_minutes
+      - title
+    AssessmentModeEnum:
+      enum:
+      - PRACTICE
+      - EXAM
+      type: string
+      description: |-
+        * `PRACTICE` - Práctica (retroalimentación tras cada respuesta)
+        * `EXAM` - Examen (retroalimentación al terminar)
+    AssessmentRef:
+      type: object
+      properties:
+        slug:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+        title:
+          allOf:
+          - $ref: '#/components/schemas/BilingualText'
+          readOnly: true
+      required:
+      - slug
+      - title
     Asset:
       type: object
       properties:
@@ -2271,6 +2743,277 @@ components:
         * `MODEL_3D` - Modelo 3D
         * `TEXTURE` - Textura
         * `IMAGE` - Imagen
+    Attempt:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        mode:
+          $ref: '#/components/schemas/AssessmentModeEnum'
+        status:
+          $ref: '#/components/schemas/AttemptStatusEnum'
+        assessment:
+          allOf:
+          - $ref: '#/components/schemas/AssessmentRef'
+          nullable: true
+        asset:
+          allOf:
+          - $ref: '#/components/schemas/AttemptAsset'
+          nullable: true
+        settings:
+          $ref: '#/components/schemas/AttemptSettings'
+        question_count:
+          type: integer
+          description: Preguntas generadas.
+        answered_count:
+          type: integer
+        correct_count:
+          type: integer
+          nullable: true
+          readOnly: true
+          description: 'null en un examen en curso: se conoce al terminar.'
+        score_percent:
+          type: number
+          format: double
+          nullable: true
+        passing_percent:
+          type: integer
+          nullable: true
+        passed:
+          type: boolean
+          nullable: true
+        started_at:
+          type: string
+          format: date-time
+        deadline:
+          type: string
+          format: date-time
+          nullable: true
+        finished_at:
+          type: string
+          format: date-time
+          nullable: true
+        is_fictitious:
+          type: boolean
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AttemptItem'
+          readOnly: true
+      required:
+      - answered_count
+      - assessment
+      - asset
+      - correct_count
+      - deadline
+      - finished_at
+      - id
+      - is_fictitious
+      - items
+      - mode
+      - passed
+      - passing_percent
+      - question_count
+      - score_percent
+      - settings
+      - started_at
+      - status
+    AttemptAsset:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        version:
+          type: string
+      required:
+      - id
+      - title
+      - version
+    AttemptItem:
+      type: object
+      properties:
+        position:
+          type: integer
+        kind:
+          $ref: '#/components/schemas/QuestionKindEnum'
+        prompt:
+          $ref: '#/components/schemas/BilingualText'
+        options:
+          type: array
+          items:
+            $ref: '#/components/schemas/Option'
+        highlight:
+          type: array
+          items:
+            type: string
+            format: uuid
+          description: 'Spotter: estructuras que hay que resaltar en el visor.'
+        academic_status:
+          $ref: '#/components/schemas/AcademicReviewStateStatusEnum'
+        station_seconds:
+          type: integer
+          nullable: true
+        opened_at:
+          type: string
+          format: date-time
+          nullable: true
+        answer:
+          allOf:
+          - $ref: '#/components/schemas/Answer'
+          nullable: true
+        answered_at:
+          type: string
+          format: date-time
+          nullable: true
+        feedback:
+          allOf:
+          - $ref: '#/components/schemas/Feedback'
+          nullable: true
+          readOnly: true
+      required:
+      - academic_status
+      - answer
+      - answered_at
+      - feedback
+      - highlight
+      - kind
+      - opened_at
+      - options
+      - position
+      - prompt
+      - station_seconds
+    AttemptSettings:
+      type: object
+      properties:
+        kinds:
+          type: array
+          items:
+            $ref: '#/components/schemas/QuestionKindEnum'
+        system_codes:
+          type: array
+          items:
+            type: string
+        region_codes:
+          type: array
+          items:
+            type: string
+        question_count:
+          type: integer
+          description: Preguntas pedidas.
+        time_limit_minutes:
+          type: integer
+          nullable: true
+        station_seconds:
+          type: integer
+          nullable: true
+        passing_percent:
+          type: integer
+          nullable: true
+      required:
+      - kinds
+      - passing_percent
+      - question_count
+      - region_codes
+      - station_seconds
+      - system_codes
+      - time_limit_minutes
+    AttemptStatusEnum:
+      enum:
+      - IN_PROGRESS
+      - FINISHED
+      - EXPIRED
+      type: string
+      description: |-
+        * `IN_PROGRESS` - En curso
+        * `FINISHED` - Terminado
+        * `EXPIRED` - Tiempo agotado
+    AttemptSummary:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        mode:
+          $ref: '#/components/schemas/AssessmentModeEnum'
+        status:
+          $ref: '#/components/schemas/AttemptStatusEnum'
+        assessment:
+          allOf:
+          - $ref: '#/components/schemas/AssessmentRef'
+          nullable: true
+        asset:
+          allOf:
+          - $ref: '#/components/schemas/AttemptAsset'
+          nullable: true
+        settings:
+          $ref: '#/components/schemas/AttemptSettings'
+        question_count:
+          type: integer
+          description: Preguntas generadas.
+        answered_count:
+          type: integer
+        correct_count:
+          type: integer
+          nullable: true
+          readOnly: true
+          description: 'null en un examen en curso: se conoce al terminar.'
+        score_percent:
+          type: number
+          format: double
+          nullable: true
+        passing_percent:
+          type: integer
+          nullable: true
+        passed:
+          type: boolean
+          nullable: true
+        started_at:
+          type: string
+          format: date-time
+        deadline:
+          type: string
+          format: date-time
+          nullable: true
+        finished_at:
+          type: string
+          format: date-time
+          nullable: true
+        is_fictitious:
+          type: boolean
+      required:
+      - answered_count
+      - assessment
+      - asset
+      - correct_count
+      - deadline
+      - finished_at
+      - id
+      - is_fictitious
+      - mode
+      - passed
+      - passing_percent
+      - question_count
+      - score_percent
+      - settings
+      - started_at
+      - status
+    AttemptTotals:
+      type: object
+      properties:
+        in_progress:
+          type: integer
+        finished:
+          type: integer
+        expired:
+          type: integer
+      required:
+      - expired
+      - finished
+      - in_progress
     AuthSession:
       type: object
       description: |-
@@ -2670,6 +3413,40 @@ components:
         * `TA98` - Terminologia Anatomica (1998)
         * `FMA` - Foundational Model of Anatomy
         * `OTHER` - Otro
+    Feedback:
+      type: object
+      properties:
+        is_correct:
+          type: boolean
+          nullable: true
+          description: 'null: la pregunta quedó sin contestar.'
+        correct_options:
+          type: array
+          items:
+            type: string
+        structures:
+          type: array
+          items:
+            $ref: '#/components/schemas/StructureRef'
+          description: Estructuras de la respuesta (la preguntada y la correcta),
+            para sus fichas.
+        accepted_names:
+          allOf:
+          - $ref: '#/components/schemas/AcceptedNames'
+          nullable: true
+        explanation:
+          $ref: '#/components/schemas/BilingualText'
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/Source'
+      required:
+      - accepted_names
+      - correct_options
+      - explanation
+      - is_correct
+      - sources
+      - structures
     FileFormatEnum:
       enum:
       - GLB
@@ -2686,6 +3463,20 @@ components:
         * `PNG` - PNG
         * `JPEG` - JPEG
         * `WEBP` - WebP
+    FrequentError:
+      type: object
+      properties:
+        structure:
+          $ref: '#/components/schemas/StructureRef'
+        errors:
+          type: integer
+        last_error_at:
+          type: string
+          format: date-time
+      required:
+      - errors
+      - last_error_at
+      - structure
     GlossaryLetter:
       type: object
       properties:
@@ -2839,10 +3630,31 @@ components:
             type: string
             format: uuid
         mode:
-          $ref: '#/components/schemas/ModeEnum'
+          $ref: '#/components/schemas/IsolationModeEnum'
       required:
       - ids
       - mode
+    IsolationModeEnum:
+      enum:
+      - hide
+      - ghost
+      type: string
+      description: |-
+        * `hide` - hide
+        * `ghost` - ghost
+    KindCount:
+      type: object
+      properties:
+        key:
+          $ref: '#/components/schemas/QuestionKindEnum'
+        answered:
+          type: integer
+        correct:
+          type: integer
+      required:
+      - answered
+      - correct
+      - key
     KindTotals:
       type: object
       properties:
@@ -3407,6 +4219,19 @@ components:
       - code
       - license
       - license_url
+    MasteryTotals:
+      type: object
+      properties:
+        seen:
+          type: integer
+        studied:
+          type: integer
+        mastered:
+          type: integer
+      required:
+      - mastered
+      - seen
+      - studied
     Membership:
       type: object
       properties:
@@ -3417,14 +4242,6 @@ components:
       required:
       - code
       - is_primary
-    ModeEnum:
-      enum:
-      - hide
-      - ghost
-      type: string
-      description: |-
-        * `hide` - hide
-        * `ghost` - ghost
     NameLanguageEnum:
       enum:
       - es
@@ -3449,6 +4266,22 @@ components:
         * `EPONYM` - Epónimo
         * `ABBREVIATION` - Abreviatura
         * `OBSOLETE` - Término en desuso
+    NamedCount:
+      type: object
+      properties:
+        key:
+          type: string
+        name:
+          $ref: '#/components/schemas/BilingualText'
+        answered:
+          type: integer
+        correct:
+          type: integer
+      required:
+      - answered
+      - correct
+      - key
+      - name
     NamesOfLanguage:
       type: object
       properties:
@@ -3493,6 +4326,39 @@ components:
       required:
       - en
       - es
+    Option:
+      type: object
+      properties:
+        id:
+          type: string
+        label:
+          $ref: '#/components/schemas/BilingualText'
+      required:
+      - id
+      - label
+    PaginatedAssessmentList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Assessment'
     PaginatedAssetList:
       type: object
       required:
@@ -3516,6 +4382,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Asset'
+    PaginatedAttemptSummaryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AttemptSummary'
     PaginatedCitedSourceList:
       type: object
       required:
@@ -3726,6 +4615,58 @@ components:
           maxLength: 254
       required:
       - email
+    PracticeSettingsRequest:
+      type: object
+      description: Ajustes de una práctica libre.
+      properties:
+        kinds:
+          type: array
+          items:
+            $ref: '#/components/schemas/QuestionKindEnum'
+          minItems: 1
+        system_codes:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 64
+        region_codes:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 64
+        asset:
+          type: string
+          format: uuid
+          nullable: true
+          description: Modelo 3D aprobado; obligatorio para identificación 3D y spotter.
+        question_count:
+          type: integer
+          maximum: 50
+          minimum: 1
+          default: 10
+        mode:
+          allOf:
+          - $ref: '#/components/schemas/AssessmentModeEnum'
+          default: PRACTICE
+        time_limit_minutes:
+          type: integer
+          maximum: 180
+          minimum: 1
+          nullable: true
+        station_seconds:
+          type: integer
+          maximum: 600
+          minimum: 10
+          nullable: true
+        fictitious:
+          type: boolean
+          default: false
+          description: 'Solo en desarrollo: preguntas sobre los datos FICTICIOS (sin
+            modelo 3D).'
+      required:
+      - kinds
     Progress:
       type: object
       description: Progreso de una actividad. ``item`` es null si la actividad ya
@@ -3792,6 +4733,20 @@ components:
         * `NOT_STARTED` - Not started
         * `IN_PROGRESS` - En curso
         * `COMPLETED` - Completada
+    QuestionKindEnum:
+      enum:
+      - SYSTEM
+      - REGION
+      - RELATION
+      - IDENTIFY_3D
+      - SPOTTER
+      type: string
+      description: |-
+        * `SYSTEM` - Sistema de una estructura
+        * `REGION` - Región de una estructura
+        * `RELATION` - Relación anatómica
+        * `IDENTIFY_3D` - Identificación en el modelo 3D
+        * `SPOTTER` - Spotter (nombrar la estructura resaltada)
     ReasonEnum:
       enum:
       - SAME_REGION
@@ -4055,6 +5010,25 @@ components:
           type: integer
         labels:
           $ref: '#/components/schemas/LabelsEnum'
+    Source:
+      type: object
+      properties:
+        title:
+          type: string
+        citation:
+          type: string
+        locator:
+          type: string
+        scope:
+          type: string
+        url:
+          type: string
+      required:
+      - citation
+      - locator
+      - scope
+      - title
+      - url
     SourceReference:
       type: object
       properties:
@@ -4112,6 +5086,64 @@ components:
         * `WEBSITE` - Sitio web
         * `DATABASE` - Base de datos
         * `OTHER` - Otro
+    StartAttemptRequest:
+      type: object
+      properties:
+        assessment:
+          type: string
+          minLength: 1
+          description: Evaluación publicada que se quiere hacer.
+          pattern: ^[-a-zA-Z0-9_]+$
+        practice:
+          allOf:
+          - $ref: '#/components/schemas/PracticeSettingsRequest'
+          description: O una práctica libre.
+    Statistics:
+      type: object
+      properties:
+        attempts:
+          $ref: '#/components/schemas/AttemptTotals'
+        answered:
+          type: integer
+        correct:
+          type: integer
+        accuracy_percent:
+          type: number
+          format: double
+          nullable: true
+        by_kind:
+          type: array
+          items:
+            $ref: '#/components/schemas/KindCount'
+        by_system:
+          type: array
+          items:
+            $ref: '#/components/schemas/NamedCount'
+        by_region:
+          type: array
+          items:
+            $ref: '#/components/schemas/NamedCount'
+        frequent_errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/FrequentError'
+        mastery:
+          $ref: '#/components/schemas/MasteryTotals'
+        recent:
+          type: array
+          items:
+            $ref: '#/components/schemas/AttemptSummary'
+      required:
+      - accuracy_percent
+      - answered
+      - attempts
+      - by_kind
+      - by_region
+      - by_system
+      - correct
+      - frequent_errors
+      - mastery
+      - recent
     StepRequest:
       type: object
       properties:
@@ -4311,21 +5343,42 @@ components:
           type: string
           format: date-time
           nullable: true
+        times_assessed:
+          type: integer
+        times_correct:
+          type: integer
+        correct_streak:
+          type: integer
+        last_assessed_at:
+          type: string
+          format: date-time
+          nullable: true
+        mastered_at:
+          type: string
+          format: date-time
+          nullable: true
       required:
+      - correct_streak
       - first_seen_at
+      - last_assessed_at
       - last_seen_at
       - level
+      - mastered_at
       - structure
       - studied_at
+      - times_assessed
+      - times_correct
       - times_studied
     StructureProgressLevelEnum:
       enum:
       - SEEN
       - STUDIED
+      - MASTERED
       type: string
       description: |-
         * `SEEN` - Vista
         * `STUDIED` - Estudiada
+        * `MASTERED` - Dominada
     StructureRef:
       type: object
       properties:
@@ -4461,7 +5514,10 @@ components:
           type: integer
         studied:
           type: integer
+        mastered:
+          type: integer
       required:
+      - mastered
       - seen
       - studied
     StructureTypeEnum:

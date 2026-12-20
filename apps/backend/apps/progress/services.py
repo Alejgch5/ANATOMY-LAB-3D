@@ -17,6 +17,8 @@ from apps.learning.scenes import scene_structure_ids
 from .models import LearningProgress, MasteryLevel, ProgressStatus, StructureMastery
 
 RECOMMENDATION_LIMIT = 5
+# Respuestas correctas seguidas para que una estructura pase a «dominada» (ADR 0040).
+MASTERY_STREAK = 3
 LEVEL_ORDER = Case(
     *(When(level=level, then=Value(index)) for index, level in enumerate(LearningLevel.values)),
     output_field=IntegerField(),
@@ -54,10 +56,39 @@ def _mark_studied(user: Any, published: PublishedLearningItem, now) -> None:
             structure_id=ref["id"],
             defaults={"first_seen_at": now, "last_seen_at": now},
         )
-        mastery.level = MasteryLevel.STUDIED
+        if mastery.level != MasteryLevel.MASTERED:
+            mastery.level = MasteryLevel.STUDIED
         mastery.times_studied += 1
         mastery.studied_at = mastery.last_seen_at = now
         mastery.save(update_fields=["level", "times_studied", "studied_at", "last_seen_at"])
+
+
+def record_assessment(user: Any, structure_id: Any, correct: bool, now) -> StructureMastery:
+    """Respuesta definitiva sobre una estructura en el laboratorio de evaluación.
+
+    Con ``MASTERY_STREAK`` respuestas correctas seguidas pasa a «dominada»; un fallo la devuelve
+    a su nivel anterior (estudiada si completó alguna actividad que la tenía como clave; si no,
+    vista).
+    """
+    mastery, _created = StructureMastery.objects.select_for_update().get_or_create(
+        user=user,
+        structure_id=structure_id,
+        defaults={"first_seen_at": now, "last_seen_at": now},
+    )
+    mastery.times_assessed += 1
+    mastery.last_assessed_at = now
+    if correct:
+        mastery.times_correct += 1
+        mastery.correct_streak += 1
+        if mastery.correct_streak >= MASTERY_STREAK and mastery.level != MasteryLevel.MASTERED:
+            mastery.level = MasteryLevel.MASTERED
+            mastery.mastered_at = now
+    else:
+        mastery.correct_streak = 0
+        if mastery.level == MasteryLevel.MASTERED:
+            mastery.level = MasteryLevel.STUDIED if mastery.times_studied else MasteryLevel.SEEN
+    mastery.save()
+    return mastery
 
 
 def _entry(user: Any, published: PublishedLearningItem, now) -> LearningProgress:
@@ -188,6 +219,7 @@ def dashboard(user: Any) -> dict[str, Any]:
         "structures": {
             "seen": mastery.filter(level=MasteryLevel.SEEN).count(),
             "studied": mastery.filter(level=MasteryLevel.STUDIED).count(),
+            "mastered": mastery.filter(level=MasteryLevel.MASTERED).count(),
         },
         "continue": [e for e in entries if e.status == ProgressStatus.IN_PROGRESS][:5],
         "recent": sorted(

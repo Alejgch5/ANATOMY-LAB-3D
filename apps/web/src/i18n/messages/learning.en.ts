@@ -95,15 +95,16 @@ export const learningEn: Messages['learning'] = {
   progress: {
     title: 'My progress',
     description:
-      'Your activities, the structures you have seen and studied, and what we recommend.',
+      'Your activities, the structures you have seen, studied and mastered, and what we recommend.',
     totals: 'Summary',
     available: { one: '{count} published', other: '{count} published' },
     inProgress: '{count} in progress',
     completedCount: { one: '{count} completed', other: '{count} completed' },
     structuresSeen: 'Structures seen',
     structuresStudied: 'Structures studied',
+    structuresMastered: 'Structures mastered',
     structuresHint:
-      '“Seen”: it appeared in a step you went through. “Studied”: it was a key structure of an activity you completed. Mastering it will require assessments (Phase 6).',
+      '“Seen”: it appeared in a step you went through or in a question. “Studied”: it was a key structure of an activity you completed. “Mastered”: you got the last three questions about it right in the assessment lab; a mistake takes it back to its previous level.',
     continue: 'Continue',
     recent: 'Recently completed',
     recommendations: 'Recommended for you',
@@ -113,7 +114,7 @@ export const learningEn: Messages['learning'] = {
       NEW: 'You have not started it yet',
     },
     structures: 'Structures',
-    levels: { SEEN: 'Seen', STUDIED: 'Studied' },
+    levels: { SEEN: 'Seen', STUDIED: 'Studied', MASTERED: 'Mastered' },
     timesStudied: { one: '{count} time', other: '{count} times' },
     history: 'History',
     empty: 'You have not started any activity yet.',

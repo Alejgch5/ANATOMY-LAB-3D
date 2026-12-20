@@ -45,7 +45,7 @@ verificada, sin sustituir lo desconocido por suposiciones.
   y nombres de la TA2 de Z-Anatomy o propuestos.
 - **Modelo** (`generate:hra`): coordenadas del mundo, normales por vértice tras soldar y
   simplificar, presupuesto de triángulos por superficie y Draco: 4,05 M, 1,33 M y 0,28 M
-  triángulos (11,2 MB, 5,1 MB y 1,9 MB).
+  triángulos (11,8 MB, 5,3 MB y 2,0 MB).
 - **Importación** (`import_hra`): estructuras nuevas (las identificadas solo por Uberon, con
   identificador «otro»), activo CC BY 4.0 con su atribución, mapeo verificado con el lado y la
   procedencia en una ficha nueva (migración `assets` 0010). `extract_fma_relations` incluye las

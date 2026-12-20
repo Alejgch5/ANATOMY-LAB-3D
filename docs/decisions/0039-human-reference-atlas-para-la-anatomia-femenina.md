@@ -58,7 +58,7 @@ y en `graph.json`: versión v1.10 (10-12-2026), autoras Kristen Browne y Heidi S
 - **Geometría** (`tools/asset-pipeline`, `generate:hra`): en coordenadas del mundo (los ejes del
   HRA ya son los del proyecto), sin colores por vértice ni texturas, con normales por vértice y
   tres niveles por un presupuesto de triángulos por superficie: 4,05 M, 1,33 M y 0,28 M triángulos
-  (11,2 MB, 5,1 MB y 1,9 MB con Draco), frente a los 7,3 M del original.
+  (11,8 MB, 5,3 MB y 2,0 MB con Draco), frente a los 7,3 M del original.
 - **Relaciones:** las de FMA 5.1.0 (ADR 0036) cubren las estructuras nuevas: 1366 entre 2046
   estructuras, entre ellas el origen y el territorio de la arteria uterina y la inervación de la
   vagina y el ovario.

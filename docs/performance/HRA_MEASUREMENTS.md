@@ -43,7 +43,7 @@ presupuesto, sin pasar de un error relativo de 0,1 %, 0,5 % y 2 %.
 
 ## Lectura
 
-Es el modelo real más ligero: en calidad baja pesa menos de la mitad que el de Z-Anatomy (1,9 MB
+Es el modelo real más ligero: en calidad baja pesa menos de la mitad que el de Z-Anatomy (2,0 MB
 frente a 5,3 MB, 78 MB de memoria frente a 125 MB y 936 llamadas frente a 2592), y en calidad alta
 está listo en 6,3 s frente a 17 s. La calidad media es razonable para equipos de sobremesa; hasta
 medir en los equipos de referencia se mantiene la recomendación de los otros modelos: **calidad

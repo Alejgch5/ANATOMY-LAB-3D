@@ -18,6 +18,7 @@ Modificaciones realizadas por ANATOMY LAB 3D:
 - Selección de las mallas del conjunto «3D Reference Organ Set for United, Female» v1.10: sin la placenta (colocada fuera del cuerpo), sin el nódulo linfático elaborado con datos de ratón y sin los puntos y superficies de referencia del registro espacial.
 - Una malla por nodo del HRA, con su mismo nombre, en coordenadas del mundo (se aplican las transformaciones de la jerarquía; los ejes del HRA ya son los del proyecto: +X izquierda del sujeto, +Y superior, +Z anterior, en metros).
 - Sin colores por vértice, coordenadas de textura ni tangentes; materiales propios por grupo anatómico.
+- Normales por vértice calculadas por ANATOMY LAB 3D después de soldar los vértices y simplificar (las del HRA, muchas por cara, no se copian).
 - Tres niveles de detalle simplificados con meshoptimizer según un presupuesto de triángulos por superficie.
 - Compresión de la geometría con Draco (KHR_draco_mesh_compression).
 

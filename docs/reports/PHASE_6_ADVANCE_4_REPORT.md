@@ -111,6 +111,8 @@ mallas de contexto forman la capa «Sin capa (contexto)».
   `check` limpios; el esquema OpenAPI no cambia.
 - `pnpm verify`: web 230, viewer-core 104, herramientas de activos 30 (y 1 omitida), api-client 3.
 - E2E en local (Chromium): 44 de 44, con `specs/hra.spec.ts`.
+- CI (commit `50a121c`): Backend, Frontend y las E2E en Chromium, Firefox y WebKit pasan, 44 de
+  44 en cada navegador, con el cuerpo femenino del HRA importado.
 
 ## 10. Resultado esperado
 

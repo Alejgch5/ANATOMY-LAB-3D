@@ -76,6 +76,7 @@
       "Selección de las mallas del conjunto «3D Reference Organ Set for United, Female» v1.10: sin la placenta (colocada fuera del cuerpo), sin el nódulo linfático elaborado con datos de ratón y sin los puntos y superficies de referencia del registro espacial.",
       "Una malla por nodo del HRA, con su mismo nombre, en coordenadas del mundo (se aplican las transformaciones de la jerarquía; los ejes del HRA ya son los del proyecto: +X izquierda del sujeto, +Y superior, +Z anterior, en metros).",
       "Sin colores por vértice, coordenadas de textura ni tangentes; materiales propios por grupo anatómico.",
+      "Normales por vértice calculadas por ANATOMY LAB 3D después de soldar los vértices y simplificar (las del HRA, muchas por cara, no se copian).",
       "Tres niveles de detalle simplificados con meshoptimizer según un presupuesto de triángulos por superficie.",
       "Compresión de la geometría con Draco (KHR_draco_mesh_compression)."
     ]
@@ -182,24 +183,24 @@
     {
       "lod": "HIGH",
       "storage_key": "hra/cuerpo-femenino/v1/cuerpo-femenino-high.glb",
-      "size_bytes": 11779100,
-      "checksum_sha256": "be37281d6a0e04aea1474da45c94971e7c1abdf1908540b299dec6b54dedfd8f",
+      "size_bytes": 11779248,
+      "checksum_sha256": "f5639c124a07baaf54d41496a89fc7aadda14a85e7466868e8667c47b5fe8a5a",
       "compression": "draco",
       "triangles": 4052250
     },
     {
       "lod": "MEDIUM",
       "storage_key": "hra/cuerpo-femenino/v1/cuerpo-femenino-medium.glb",
-      "size_bytes": 5345864,
-      "checksum_sha256": "686606b20aff9290b634afca7f329788592f839492edaaf0fe47b69ca9a2682c",
+      "size_bytes": 5346012,
+      "checksum_sha256": "cf169b4db3d4b1c0675a10d1d091c4a114850151a953c8a764182fe7d9121fa6",
       "compression": "draco",
       "triangles": 1333387
     },
     {
       "lod": "LOW",
       "storage_key": "hra/cuerpo-femenino/v1/cuerpo-femenino-low.glb",
-      "size_bytes": 1957800,
-      "checksum_sha256": "fd4fea71c4e70caa10b0676a54a1a245007c570aa3591b4cce7465f863955546",
+      "size_bytes": 1957948,
+      "checksum_sha256": "3761685a04f2abd1c0b5924ffa4f849a467e566066aed37711082b1d1490eb32",
       "compression": "draco",
       "triangles": 284678
     }

@@ -27,7 +27,25 @@ name: Registro y actividad guiada
     timeout: 30000
 - tapOn:
     id: tab-learn
-- tapOn: '.*Recorrido de ejemplo del nervio.*'
+# Android: se toca el recorrido en la lista. iOS: XCTest no obtiene el árbol de accesibilidad
+# de la pestaña Aprender con sesión (en la séptima ejecución solo devolvió la barra de estado,
+# aunque la app había pedido sus datos), así que el recorrido se abre con su enlace profundo.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: '.*Recorrido de ejemplo del nervio.*'
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - openLink: 'anatomylab3d://activities/TOUR/ficticio-recorrido-nervio'
+      # Por si el sistema pide confirmación para abrir el enlace en la app.
+      - runFlow:
+          when:
+            visible: 'Open'
+          commands:
+            - tapOn: 'Open'
 - extendedWaitUntil:
     visible: 'Paso 1 de 4'
     timeout: 60000

@@ -60,7 +60,7 @@ diagnose() {
       --predicate 'process == "ANATOMYLAB3D"' 2>/dev/null | tail -n 120
   fi
   echo "--- Últimas peticiones al backend"
-  tail -n 15 "${RUNNER_TEMP:-/tmp}/anatomy-lab-e2e/backend.log" 2>/dev/null
+  tail -n 30 "${RUNNER_TEMP:-/tmp}/anatomy-lab-e2e/backend.log" 2>/dev/null
   local log
   log=$(find "$OUT/depuracion/${name}" -name 'maestro.log' 2>/dev/null | head -n 1)
   if [ -n "$log" ]; then
@@ -128,7 +128,10 @@ memory() {
     echo "Memoria (${label}): app ${app:-?} KB, WebView ${web:-?} KB (PSS)"
   else
     local pid content gpu
-    pid=$(pgrep -f "ANATOMYLAB3D.app/ANATOMYLAB3D" | head -n 1)
+    pid=$(pgrep -f "/ANATOMYLAB3D.app/" | head -n 1)
+    [ -n "$pid" ] || pid=$(pgrep -x ANATOMYLAB3D | head -n 1)
+    ps -axo pid,rss,command | grep -E "ANATOMYLAB3D|WebKit\.(WebContent|GPU)" | grep -v grep |
+      cut -c 1-160 | tail -n 8
     content=$(pgrep -n -f "com.apple.WebKit.WebContent")
     gpu=$(pgrep -n -f "com.apple.WebKit.GPU")
     ps -o pid,rss,command -p "${pid:-0}" -p "${content:-0}" -p "${gpu:-0}" >"$OUT/ps-${label}.txt" || true

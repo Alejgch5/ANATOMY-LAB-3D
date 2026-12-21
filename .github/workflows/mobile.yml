@@ -30,6 +30,8 @@ env:
   MAESTRO_VERSION: 2.14.0
   # Variante de pruebas: HTTP hacia el backend de la propia máquina (app.config.ts).
   APP_VARIANT: e2e
+  # Trazas de la app en el registro del sistema (montajes del visor y de las actividades).
+  EXPO_PUBLIC_E2E_TRACE: '1'
   DJANGO_SETTINGS_MODULE: config.settings.development
   # 10.0.2.2 es el anfitrión visto desde el emulador de Android.
   DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,10.0.2.2

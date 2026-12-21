@@ -17,6 +17,7 @@ import { recordProgress } from '../../services/sync';
 import { useSessionStore } from '../../stores/session';
 import { useSyncStore } from '../../stores/sync';
 import { RADIUS, SPACE, usePalette } from '../../theme';
+import { trace } from '../../diagnostics';
 import { ModelViewer, type ViewerApi } from '../viewer/ModelViewer';
 import type { GuideKind } from './api';
 
@@ -96,6 +97,11 @@ export function ActivityPlayer({
   };
 
   // Cada paso que se muestra se aplica en el modelo y cuenta como visto (una vez por paso).
+  useEffect(() => {
+    trace(`reproductor montado en el paso ${step + 1} de ${total}`);
+    // Solo al montarse (con su paso inicial).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const shown = useRef<string | null>(null);
   useEffect(() => {
     const key = `${item.kind}:${item.slug}:${item.version}#${step}`;

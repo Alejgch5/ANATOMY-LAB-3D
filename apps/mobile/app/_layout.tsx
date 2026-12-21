@@ -9,12 +9,14 @@ import { useT } from '../src/i18n';
 import { queryClient } from '../src/services/queryClient';
 import { bootstrapSession } from '../src/services/session';
 import { useColorSchemeName, usePalette } from '../src/theme';
+import { trace } from '../src/diagnostics';
 
 export default function RootLayout() {
   const t = useT();
   const scheme = useColorSchemeName();
   const palette = usePalette();
   useEffect(() => {
+    trace('raíz montada');
     void bootstrapSession();
   }, []);
   useSyncManager();

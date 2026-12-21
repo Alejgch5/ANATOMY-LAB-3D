@@ -1,7 +1,9 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { ErrorState, LoadingState, Notice } from '../../../src/components';
+import { trace } from '../../../src/diagnostics';
 import { ActivityPlayer } from '../../../src/features/learning/ActivityPlayer';
 import {
   type GuideKind,
@@ -22,6 +24,11 @@ function Activity({ kind, slug, step }: { kind: GuideKind; slug: string; step?: 
   const progress = useActivityProgress(kind, slug);
   const status = useSessionStore((state) => state.status);
   const userId = useSessionStore((state) => state.user?.id ?? null);
+  useEffect(() => {
+    trace(`actividad ${kind}/${slug} montada (paso de la dirección: ${step ?? 'ninguno'})`);
+    // Solo al montarse: es la traza de cuántas veces se monta la pantalla.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Con sesión y conexión se espera al progreso guardado para empezar en su paso.
   if (item.isPending || (status === 'authenticated' && progress.isPending)) {

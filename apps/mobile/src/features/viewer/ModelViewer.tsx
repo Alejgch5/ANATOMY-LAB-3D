@@ -13,6 +13,7 @@ import { OfflineUnavailableError } from '../../offline/fallback';
 import { IntegrityError } from '../../offline/models';
 import { usePreferences } from '../../stores/preferences';
 import { SPACE, usePalette } from '../../theme';
+import { trace } from '../../diagnostics';
 import { useViewerBridge } from './useViewerBridge';
 import { ViewerHost } from './ViewerHost';
 import { prepareViewerModel, type ViewerModel } from './viewerModel';
@@ -56,6 +57,7 @@ export function ModelViewer({ assetId, onEvent, onLoaded, children }: ModelViewe
   const [progress, setProgress] = useState<{ key: string; value: number } | null>(null);
 
   useEffect(() => {
+    trace(`visor: preparando ${key}`);
     let active = true;
     Promise.all([
       prepareViewerPage(),

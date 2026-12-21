@@ -36,7 +36,7 @@ from apps.assets.choices import AssetStatus, AssetType
 from apps.assets.models import AnatomicalAsset
 from apps.core.models import TimeStampedModel
 
-from .choices import MODEL_KINDS, AssessmentMode, AttemptStatus, QuestionKind
+from .choices import GENERATED_KINDS, MODEL_KINDS, AssessmentMode, AttemptStatus, QuestionKind
 
 MAX_QUESTIONS = 100
 # Segmentos de /api/v1/assessments/ que no pueden ser el identificador de una evaluación.
@@ -136,6 +136,8 @@ class Assessment(TimeStampedModel):
             errors["kinds"] = [_("Choose at least one question type.")]
         elif len(set(self.kinds)) != len(self.kinds):
             errors["kinds"] = [_("Each question type can only be chosen once.")]
+        elif set(self.kinds) - GENERATED_KINDS:
+            errors["kinds"] = [_("Clinical cases are solved from their own page.")]
         unknown_systems = set(self.system_codes) - set(
             AnatomicalSystem.objects.filter(code__in=self.system_codes).values_list(
                 "code", flat=True
@@ -184,6 +186,15 @@ class Attempt(models.Model):
         related_name="attempts",
         verbose_name=_("assessment"),
         help_text=_("Empty for free practice."),
+    )
+    case = models.ForeignKey(
+        "learning.LearningItem",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name=_("clinical case"),
+        help_text=_("Clinical case being solved, if any."),
     )
     mode = models.CharField(_("mode"), max_length=8, choices=AssessmentMode.choices)
     settings = models.JSONField(_("settings"), encoder=DjangoJSONEncoder)

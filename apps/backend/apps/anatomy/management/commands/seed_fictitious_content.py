@@ -18,7 +18,7 @@ con el flujo editorial. El orden de la disección es un ejemplo para desarrollar
 no es un protocolo de disección validado.
 
 Para el laboratorio de evaluación (Fase 6) añade dos evaluaciones publicadas sobre el modelo
-ficticio: una práctica y un spotter cronometrado (ADR 0040).
+ficticio, una práctica y un spotter cronometrado, y un caso clínico inventado (ADR 0040).
 
     python manage.py seed_fictitious_content [--reset]
 """
@@ -345,6 +345,51 @@ DISSECTION = {
             (),
             ("nerve", "artery", "vein"),
             None,
+        ),
+    ),
+}
+
+# Caso clínico de la Fase 6 (ADR 0040): todo es FICTICIO, también la clínica; no describe a
+# ningún paciente ni un criterio diagnóstico real.
+CASE = {
+    "slug": "ficticio-caso-nervio",
+    "title": ("[FICTICIO] Caso de ejemplo: el nervio de ejemplo", "[FICTITIOUS] Example case"),
+    "summary": (
+        "[FICTICIO] Caso inventado para desarrollar el laboratorio de evaluación.",
+        "[FICTITIOUS] Made-up case to develop the assessment lab.",
+    ),
+    "level": "INTRODUCTORY",
+    "minutes": 5,
+    "key": ("nerve", "muscle"),
+    "presentation": (
+        "[FICTICIO] Paciente inventado que no puede contraer el músculo de ejemplo A tras un "
+        "golpe ficticio en el brazo. La piel de ejemplo conserva la sensibilidad.",
+        "[FICTITIOUS] Made-up patient who cannot contract example muscle A after a fictitious "
+        "blow to the arm. The example skin keeps its sensitivity.",
+    ),
+    "questions": (
+        (
+            "[FICTICIO] ¿Qué estructura es la más probablemente lesionada?",
+            (
+                "[FICTICIO] El nervio de ejemplo",
+                "[FICTICIO] El hueso de ejemplo A",
+                "[FICTICIO] La vena de ejemplo",
+            ),
+            "a",
+            "[FICTICIO] En los datos ficticios, el nervio de ejemplo inerva el músculo A.",
+            "nerve",
+        ),
+        (
+            "[FICTICIO] ¿Qué otro músculo comparte esa inervación?",
+            (
+                "[FICTICIO] Ninguno",
+                "[FICTICIO] El músculo de ejemplo B",
+                "[FICTICIO] La fascia de ejemplo",
+                "[FICTICIO] La arteria de ejemplo",
+            ),
+            "b",
+            "[FICTICIO] El nervio de ejemplo inerva también el músculo B en los datos ficticios.",
+            "muscle_b",
         ),
     ),
 }
@@ -686,6 +731,8 @@ class Command(BaseCommand):
 
     def _learning(self, structures, source, image, editor: User, reviewer: User) -> None:
         from apps.learning.models import (
+            ClinicalCase,
+            ClinicalQuestion,
             DissectionGuide,
             DissectionStep,
             GuidedTour,
@@ -770,6 +817,27 @@ class Command(BaseCommand):
             step.remove.set([structures[key] for key in remove])
             step.identify.set([structures[key] for key in identify])
         self._publish(guide, editor, reviewer)
+
+        case = base(
+            ClinicalCase,
+            CASE,
+            presentation_es=CASE["presentation"][0],
+            presentation_en=CASE["presentation"][1],
+        )
+        for order, (prompt, options, correct, explanation, key) in enumerate(CASE["questions"]):
+            ClinicalQuestion.objects.create(
+                case=case,
+                order=order,
+                prompt_es=prompt,
+                **{
+                    f"option_{letter}_es": text
+                    for letter, text in zip("abcde", options, strict=False)
+                },
+                correct_option=correct,
+                explanation_es=explanation,
+                structure=structures[key],
+            )
+        self._publish(case, editor, reviewer)
 
     # --- Limpieza ---------------------------------------------------------------------------
 

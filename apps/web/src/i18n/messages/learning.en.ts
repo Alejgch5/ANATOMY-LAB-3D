@@ -7,11 +7,13 @@ export const learningEn: Messages['learning'] = {
     LESSON: 'Lesson',
     TOUR: 'Guided tour',
     DISSECTION: 'Guided dissection',
+    CASE: 'Clinical case',
   },
   kindsPlural: {
     LESSON: 'Lessons',
     TOUR: 'Guided tours',
     DISSECTION: 'Guided dissections',
+    CASE: 'Clinical cases',
   },
   levels: {
     INTRODUCTORY: 'Introductory',
@@ -20,6 +22,7 @@ export const learningEn: Messages['learning'] = {
   },
   minutes: '{count} min',
   steps: { one: '{count} step', other: '{count} steps' },
+  questions: { one: '{count} question', other: '{count} questions' },
   home: {
     title: 'Learning',
     description:
@@ -62,6 +65,15 @@ export const learningEn: Messages['learning'] = {
     removedInStep: 'Removed in this step',
     identifyInStep: 'Identify',
     outdated: 'A new version has been published since you started this activity.',
+  },
+  case: {
+    presentation: 'Case presentation',
+    questions: 'Questions',
+    solve: 'Solve the case',
+    solving: 'Preparing the case…',
+    solveHint:
+      'It is solved in the assessment lab: each answer shows whether it is right, its explanation and its sources.',
+    signIn: 'Sign in to solve the case.',
   },
   image: {
     license: 'License: {license}',

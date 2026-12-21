@@ -26,6 +26,7 @@ from django.utils.translation import gettext_lazy as _
 
 from apps.anatomy.models import AnatomicalRegion, AnatomicalSystem, PublishedStructure
 from apps.assets.models import AnatomicalAsset
+from apps.learning.models import PublishedLearningItem
 from apps.progress.models import MasteryLevel, StructureMastery
 from apps.progress.services import record_assessment
 
@@ -162,6 +163,90 @@ def start(
             )
             for position, question in enumerate(questions)
         )
+    return attempt
+
+
+def _case_sources(snapshot: dict[str, Any]) -> list[dict[str, str]]:
+    return [
+        {
+            "title": citation.get("title", ""),
+            "citation": citation.get("citation", ""),
+            "locator": citation.get("locator") or "",
+            "scope": "",
+            "url": citation.get("url")
+            or (f"https://doi.org/{citation['doi']}" if citation.get("doi") else ""),
+        }
+        for citation in snapshot.get("citations", [])
+    ]
+
+
+def start_case(user: Any, published: PublishedLearningItem) -> Attempt:
+    """Abre un intento con las preguntas redactadas de un caso clínico publicado.
+
+    Se resuelve en práctica: cada respuesta trae la explicación del caso y sus fuentes.
+    """
+    snapshot = published.data
+    questions = snapshot.get("questions", [])
+    if not questions:
+        raise NotEnoughContentError
+    subjects = [question["structure"]["id"] for question in questions if question["structure"]]
+    classification = {
+        str(pk): (systems, regions)
+        for pk, systems, regions in PublishedStructure.objects.filter(
+            structure_id__in=subjects
+        ).values_list("structure_id", "system_codes", "region_codes")
+    }
+    sources = _case_sources(snapshot)
+    now = timezone.now()
+    with transaction.atomic():
+        attempt = Attempt.objects.create(
+            user=user,
+            case_id=published.item_id,
+            mode=AssessmentMode.PRACTICE,
+            settings={
+                "kinds": [QuestionKind.CLINICAL],
+                "system_codes": [],
+                "region_codes": [],
+                "question_count": len(questions),
+                "time_limit_minutes": None,
+                "station_seconds": None,
+                "passing_percent": None,
+            },
+            seed=0,
+            question_count=len(questions),
+            started_at=now,
+            is_fictitious=published.is_fictitious,
+        )
+        items = []
+        for position, question in enumerate(questions):
+            structure = question["structure"]
+            systems, regions = (
+                classification.get(structure["id"], ([], [])) if structure else ([], [])
+            )
+            items.append(
+                AttemptItem(
+                    attempt=attempt,
+                    position=position,
+                    kind=QuestionKind.CLINICAL,
+                    subject_id=structure["id"] if structure else None,
+                    prompt=question["prompt"],
+                    options=[
+                        {"id": option["id"], "label": option["text"]}
+                        for option in question["options"]
+                    ],
+                    answer_key={"options": [question["answer"]]},
+                    feedback={
+                        "correct_options": [question["answer"]],
+                        "structures": [structure] if structure else [],
+                        "explanation": question["explanation"],
+                        "sources": sources,
+                    },
+                    system_codes=list(systems),
+                    region_codes=list(regions),
+                    academic_status=published.academic_status,
+                )
+            )
+        AttemptItem.objects.bulk_create(items)
     return attempt
 
 

@@ -14,7 +14,7 @@ import { useSession } from '../authentication/hooks';
 import { useLearningItems, useProgressHistory } from './api';
 import { ActivityCard } from './components/ActivityCard';
 
-const KINDS: LearningKind[] = ['LESSON', 'TOUR', 'DISSECTION'];
+const KINDS: LearningKind[] = ['LESSON', 'TOUR', 'DISSECTION', 'CASE'];
 const LEVELS: LearningLevel[] = ['INTRODUCTORY', 'INTERMEDIATE', 'ADVANCED'];
 const SELECT =
   'mt-1 w-full rounded-lg border border-border bg-surface-raised px-3 py-2 text-sm text-fg';

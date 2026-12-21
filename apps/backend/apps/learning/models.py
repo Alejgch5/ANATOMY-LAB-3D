@@ -1,4 +1,5 @@
-"""Actividades didácticas: lecciones, recorridos guiados y disecciones guiadas (ADR 0029).
+"""Actividades didácticas: lecciones, recorridos y disecciones guiadas (ADR 0029) y casos
+clínicos (Fase 6, ADR 0040).
 
 ``LearningItem`` reúne lo común (texto, nivel, región, modelo 3D, estructuras clave, citas y
 flujo editorial) y cada tipo añade sus pasos en tablas propias (herencia multitabla de
@@ -252,6 +253,84 @@ class DissectionStep(TimeStampedModel):
 
     def __str__(self) -> str:
         return self.title_es
+
+
+OPTION_LETTERS = ("a", "b", "c", "d", "e")
+
+
+class ClinicalCase(LearningItem):
+    """Caso clínico: una presentación y preguntas de opción múltiple con su explicación.
+
+    Es contenido redactado: pasa por el flujo editorial y la revisión académica como las demás
+    actividades; las respuestas solo se revelan al resolverlo en el laboratorio de evaluación.
+    """
+
+    KIND = LearningKind.CASE
+
+    presentation_es = models.TextField(
+        _("clinical presentation (Spanish)"),
+        blank=True,
+        help_text=_("The case as the student reads it: history, examination and findings."),
+    )
+    presentation_en = models.TextField(_("clinical presentation (English)"), blank=True)
+
+    class Meta:
+        db_table = "clinical_cases"
+        verbose_name = _("clinical case")
+        verbose_name_plural = _("clinical cases")
+
+
+class ClinicalQuestion(TimeStampedModel):
+    """Pregunta de un caso clínico (clinical_questions): de tres a cinco opciones, una correcta."""
+
+    case = models.ForeignKey(
+        ClinicalCase,
+        on_delete=models.CASCADE,
+        related_name="questions",
+        verbose_name=_("clinical case"),
+    )
+    order = models.PositiveSmallIntegerField(_("order"), default=0)
+    prompt_es = models.TextField(_("question (Spanish)"))
+    prompt_en = models.TextField(_("question (English)"), blank=True)
+    option_a_es = models.CharField(_("option A (Spanish)"), max_length=300, blank=True)
+    option_a_en = models.CharField(_("option A (English)"), max_length=300, blank=True)
+    option_b_es = models.CharField(_("option B (Spanish)"), max_length=300, blank=True)
+    option_b_en = models.CharField(_("option B (English)"), max_length=300, blank=True)
+    option_c_es = models.CharField(_("option C (Spanish)"), max_length=300, blank=True)
+    option_c_en = models.CharField(_("option C (English)"), max_length=300, blank=True)
+    option_d_es = models.CharField(_("option D (Spanish)"), max_length=300, blank=True)
+    option_d_en = models.CharField(_("option D (English)"), max_length=300, blank=True)
+    option_e_es = models.CharField(_("option E (Spanish)"), max_length=300, blank=True)
+    option_e_en = models.CharField(_("option E (English)"), max_length=300, blank=True)
+    correct_option = models.CharField(
+        _("correct option"),
+        max_length=1,
+        choices=[(letter, letter.upper()) for letter in OPTION_LETTERS],
+    )
+    explanation_es = models.TextField(_("explanation (Spanish)"))
+    explanation_en = models.TextField(_("explanation (English)"), blank=True)
+    structure = models.ForeignKey(
+        AnatomicalStructure,
+        null=True,
+        blank=True,
+        on_delete=models.PROTECT,
+        related_name="clinical_questions",
+        verbose_name=_("structure asked about"),
+        help_text=_("Optional: links the question to its card and counts for its mastery."),
+    )
+
+    class Meta:
+        db_table = "clinical_questions"
+        ordering = ["order", "id"]
+        verbose_name = _("clinical case question")
+        verbose_name_plural = _("clinical case questions")
+
+    def __str__(self) -> str:
+        return self.prompt_es[:80]
+
+    def filled_options(self) -> list[str]:
+        """Letras de las opciones con texto en español, en orden."""
+        return [letter for letter in OPTION_LETTERS if getattr(self, f"option_{letter}_es").strip()]
 
 
 class LearningItemStructure(models.Model):

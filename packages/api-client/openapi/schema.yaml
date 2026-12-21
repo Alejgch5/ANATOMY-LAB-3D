@@ -761,9 +761,10 @@ paths:
           description: ''
     post:
       operationId: assessments_attempts_create
-      description: De una evaluación publicada (``assessment``) o de una práctica
-        libre (``practice``). Genera y congela las preguntas a partir del contenido
-        publicado. Responde 400 con el código not_enough_content si no hay datos suficientes.
+      description: De una evaluación publicada (``assessment``), de una práctica libre
+        (``practice``) o de un caso clínico publicado (``case``). Las preguntas se
+        generan (o se toman del caso) y se congelan. Responde 400 con el código not_enough_content
+        si no hay datos suficientes.
       summary: Empezar un intento
       tags:
       - assessments
@@ -1330,6 +1331,122 @@ paths:
               schema:
                 $ref: '#/components/schemas/Health'
           description: ''
+  /api/v1/learning/cases/:
+    get:
+      operationId: learning_cases_list
+      description: Lista de actividades publicadas; ``kind`` la limita a un tipo.
+      summary: Casos clínicos publicados
+      parameters:
+      - in: query
+        name: kind
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - CASE
+            - DISSECTION
+            - LESSON
+            - TOUR
+        description: |-
+          * `LESSON` - Lección
+          * `TOUR` - Recorrido guiado
+          * `DISSECTION` - Disección guiada
+          * `CASE` - Caso clínico
+        explode: true
+        style: form
+      - in: query
+        name: level
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - ADVANCED
+            - INTERMEDIATE
+            - INTRODUCTORY
+        description: |-
+          * `INTRODUCTORY` - Introductorio
+          * `INTERMEDIATE` - Intermedio
+          * `ADVANCED` - Avanzado
+        explode: true
+        style: form
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - in: query
+        name: region
+        schema:
+          type: string
+        description: Código de la región (incluye sus subregiones).
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - in: query
+        name: structure
+        schema:
+          type: string
+          format: uuid
+        description: Actividades que usan esta estructura (como estructura clave o
+          en algún paso).
+      tags:
+      - learning
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLearningItemSummaryList'
+          description: ''
+  /api/v1/learning/cases/{slug}/:
+    get:
+      operationId: learning_cases_retrieve
+      summary: Caso clínico publicado
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - learning
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LearningItemDetail'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
   /api/v1/learning/dissections/:
     get:
       operationId: learning_dissections_list
@@ -1343,6 +1460,7 @@ paths:
           items:
             type: string
             enum:
+            - CASE
             - DISSECTION
             - LESSON
             - TOUR
@@ -1350,6 +1468,7 @@ paths:
           * `LESSON` - Lección
           * `TOUR` - Recorrido guiado
           * `DISSECTION` - Disección guiada
+          * `CASE` - Caso clínico
         explode: true
         style: form
       - in: query
@@ -1457,6 +1576,7 @@ paths:
           items:
             type: string
             enum:
+            - CASE
             - DISSECTION
             - LESSON
             - TOUR
@@ -1464,6 +1584,7 @@ paths:
           * `LESSON` - Lección
           * `TOUR` - Recorrido guiado
           * `DISSECTION` - Disección guiada
+          * `CASE` - Caso clínico
         explode: true
         style: form
       - in: query
@@ -1543,6 +1664,7 @@ paths:
           items:
             type: string
             enum:
+            - CASE
             - DISSECTION
             - LESSON
             - TOUR
@@ -1550,6 +1672,7 @@ paths:
           * `LESSON` - Lección
           * `TOUR` - Recorrido guiado
           * `DISSECTION` - Disección guiada
+          * `CASE` - Caso clínico
         explode: true
         style: form
       - in: query
@@ -1657,6 +1780,7 @@ paths:
           items:
             type: string
             enum:
+            - CASE
             - DISSECTION
             - LESSON
             - TOUR
@@ -1664,6 +1788,7 @@ paths:
           * `LESSON` - Lección
           * `TOUR` - Recorrido guiado
           * `DISSECTION` - Disección guiada
+          * `CASE` - Caso clínico
         explode: true
         style: form
       - in: query
@@ -2757,6 +2882,11 @@ components:
           allOf:
           - $ref: '#/components/schemas/AssessmentRef'
           nullable: true
+        case:
+          allOf:
+          - $ref: '#/components/schemas/CaseRef'
+          nullable: true
+          readOnly: true
         asset:
           allOf:
           - $ref: '#/components/schemas/AttemptAsset'
@@ -2805,6 +2935,7 @@ components:
       - answered_count
       - assessment
       - asset
+      - case
       - correct_count
       - deadline
       - finished_at
@@ -2945,6 +3076,11 @@ components:
           allOf:
           - $ref: '#/components/schemas/AssessmentRef'
           nullable: true
+        case:
+          allOf:
+          - $ref: '#/components/schemas/CaseRef'
+          nullable: true
+          readOnly: true
         asset:
           allOf:
           - $ref: '#/components/schemas/AttemptAsset'
@@ -2988,6 +3124,7 @@ components:
       - answered_count
       - assessment
       - asset
+      - case
       - correct_count
       - deadline
       - finished_at
@@ -3059,6 +3196,51 @@ components:
         * `RIGHT` - Lateral derecha
         * `SUPERIOR` - Superior
         * `INFERIOR` - Inferior
+    CaseOption:
+      type: object
+      properties:
+        id:
+          type: string
+        text:
+          $ref: '#/components/schemas/BilingualText'
+      required:
+      - id
+      - text
+    CaseQuestion:
+      type: object
+      description: |-
+        Pregunta de un caso clínico sin la respuesta ni la explicación: se revelan al
+        resolverlo en el laboratorio de evaluación (ADR 0040).
+      properties:
+        prompt:
+          $ref: '#/components/schemas/BilingualText'
+        options:
+          type: array
+          items:
+            $ref: '#/components/schemas/CaseOption'
+        structure:
+          allOf:
+          - $ref: '#/components/schemas/StructureRef'
+          nullable: true
+      required:
+      - options
+      - prompt
+      - structure
+    CaseRef:
+      type: object
+      description: 'Caso clínico del intento: su presentación se lee durante las preguntas.'
+      properties:
+        slug:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+        title:
+          $ref: '#/components/schemas/BilingualText'
+        presentation:
+          $ref: '#/components/schemas/BilingualText'
+      required:
+      - presentation
+      - slug
+      - title
     CheckResult:
       type: object
       properties:
@@ -3872,6 +4054,18 @@ components:
           nullable: true
           readOnly: true
           description: Lecciones.
+        presentation:
+          allOf:
+          - $ref: '#/components/schemas/BilingualText'
+          nullable: true
+          readOnly: true
+          description: Casos clínicos.
+        questions:
+          type: array
+          items:
+            $ref: '#/components/schemas/CaseQuestion'
+          readOnly: true
+          description: Casos clínicos (sin respuestas).
         steps:
           type: array
           items:
@@ -3892,7 +4086,9 @@ components:
       - kind
       - level
       - objectives
+      - presentation
       - published_at
+      - questions
       - region
       - slug
       - step_count
@@ -3973,11 +4169,13 @@ components:
       - LESSON
       - TOUR
       - DISSECTION
+      - CASE
       type: string
       description: |-
         * `LESSON` - Lección
         * `TOUR` - Recorrido guiado
         * `DISSECTION` - Disección guiada
+        * `CASE` - Caso clínico
     LearningLevelEnum:
       enum:
       - INTRODUCTORY
@@ -4740,6 +4938,7 @@ components:
       - RELATION
       - IDENTIFY_3D
       - SPOTTER
+      - CLINICAL
       type: string
       description: |-
         * `SYSTEM` - Sistema de una estructura
@@ -4747,6 +4946,7 @@ components:
         * `RELATION` - Relación anatómica
         * `IDENTIFY_3D` - Identificación en el modelo 3D
         * `SPOTTER` - Spotter (nombrar la estructura resaltada)
+        * `CLINICAL` - Caso clínico
     ReasonEnum:
       enum:
       - SAME_REGION
@@ -5098,6 +5298,11 @@ components:
           allOf:
           - $ref: '#/components/schemas/PracticeSettingsRequest'
           description: O una práctica libre.
+        case:
+          type: string
+          minLength: 1
+          description: O un caso clínico publicado.
+          pattern: ^[-a-zA-Z0-9_]+$
     Statistics:
       type: object
       properties:

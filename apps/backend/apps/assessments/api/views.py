@@ -4,8 +4,6 @@ Las evaluaciones publicadas son de lectura pública; los intentos, las respuesta
 estadísticas son del usuario autenticado y solo él los ve.
 """
 
-from typing import Any
-
 from django.shortcuts import get_object_or_404
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import exceptions, generics, status
@@ -16,6 +14,8 @@ from rest_framework.views import APIView
 
 from apps.accounts.permissions import HasVerifiedEmailWhenRequired
 from apps.core.exceptions import ErrorResponseSerializer
+from apps.learning.choices import LearningKind
+from apps.learning.models import PublishedLearningItem
 
 from .. import services
 from ..models import Assessment, Attempt, AttemptItem
@@ -64,6 +64,13 @@ def published_assessments():
     return queryset
 
 
+def published_cases():
+    queryset = PublishedLearningItem.objects.filter(kind=LearningKind.CASE)
+    if not services.fictitious_allowed():
+        queryset = queryset.filter(is_fictitious=False)
+    return queryset
+
+
 class AssessmentListView(generics.ListAPIView):
     permission_classes = PUBLIC
     serializer_class = AssessmentSerializer
@@ -101,8 +108,9 @@ class AttemptListView(generics.ListCreateAPIView):
         tags=TAGS,
         summary="Empezar un intento",
         description=(
-            "De una evaluación publicada (``assessment``) o de una práctica libre "
-            "(``practice``). Genera y congela las preguntas a partir del contenido publicado. "
+            "De una evaluación publicada (``assessment``), de una práctica libre "
+            "(``practice``) o de un caso clínico publicado (``case``). Las preguntas se "
+            "generan (o se toman del caso) y se congelan. "
             "Responde 400 con el código not_enough_content si no hay datos suficientes."
         ),
         request=StartAttemptSerializer,
@@ -111,16 +119,18 @@ class AttemptListView(generics.ListCreateAPIView):
     def post(self, request: Request, *args, **kwargs) -> Response:
         serializer = StartAttemptSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        assessment = None
-        if "assessment" in serializer.validated_data:
-            assessment = get_object_or_404(
-                published_assessments(), slug=serializer.validated_data["assessment"]
-            )
-            options: dict[str, Any] = services.settings_of(assessment)
-        else:
-            options = serializer.validated_data["practice"]
+        data = serializer.validated_data
         try:
-            attempt = services.start(request.user, options, assessment=assessment)
+            if "case" in data:
+                case = get_object_or_404(published_cases(), slug=data["case"])
+                attempt = services.start_case(request.user, case)
+            elif "assessment" in data:
+                assessment = get_object_or_404(published_assessments(), slug=data["assessment"])
+                attempt = services.start(
+                    request.user, services.settings_of(assessment), assessment=assessment
+                )
+            else:
+                attempt = services.start(request.user, data["practice"])
         except services.AssessmentError as error:
             _raise(error)
         return Response(AttemptSerializer(attempt).data, status=status.HTTP_201_CREATED)
@@ -128,7 +138,9 @@ class AttemptListView(generics.ListCreateAPIView):
     def get_queryset(self):
         if getattr(self, "swagger_fake_view", False):  # generación del esquema OpenAPI
             return Attempt.objects.none()
-        return Attempt.objects.filter(user=self.request.user).select_related("assessment", "asset")
+        return Attempt.objects.filter(user=self.request.user).select_related(
+            "assessment", "asset", "case__published"
+        )
 
 
 class AttemptDetailView(APIView):

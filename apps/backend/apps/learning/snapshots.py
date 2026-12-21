@@ -7,6 +7,9 @@ momento y, en cada paso, la **escena efectiva** que aplica el visor (ADR 0030):
 - recorrido: la estructura de la parada queda seleccionada y encuadrada;
 - disección: las estructuras retiradas se acumulan de un paso al siguiente; las que hay que
   identificar quedan seleccionadas y encuadradas.
+
+Un caso clínico no tiene pasos: guarda su presentación y sus preguntas, con la respuesta y la
+explicación, que la API pública no muestra (se revelan al resolverlo; ADR 0040).
 """
 
 from typing import Any
@@ -15,7 +18,7 @@ from apps.anatomy.models import PublishedStructure
 from apps.anatomy.services.snapshots import bilingual, source_reference
 
 from .choices import LearningKind
-from .models import DissectionGuide, GuidedTour, LearningItem, Lesson
+from .models import ClinicalCase, DissectionGuide, GuidedTour, LearningItem, Lesson
 from .scenes import normalize_scene
 
 
@@ -130,10 +133,34 @@ def _dissection(guide: DissectionGuide) -> dict[str, Any]:
     return {"steps": steps}
 
 
+def _case(case: ClinicalCase) -> dict[str, Any]:
+    questions = []
+    for question in case.questions.all():
+        structure = structure_refs([question.structure_id]) if question.structure_id else []
+        questions.append(
+            {
+                "prompt": bilingual(question, "prompt"),
+                "options": [
+                    {"id": letter, "text": bilingual(question, f"option_{letter}")}
+                    for letter in question.filled_options()
+                ],
+                "answer": question.correct_option,
+                "explanation": bilingual(question, "explanation"),
+                "structure": structure[0] if structure else None,
+            }
+        )
+    return {
+        "presentation": bilingual(case, "presentation"),
+        "steps": [],
+        "questions": questions,
+    }
+
+
 KIND_SNAPSHOTS = {
     LearningKind.LESSON: _lesson,
     LearningKind.TOUR: _tour,
     LearningKind.DISSECTION: _dissection,
+    LearningKind.CASE: _case,
 }
 
 

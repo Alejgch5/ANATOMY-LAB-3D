@@ -111,6 +111,20 @@ class ObjectivesSerializer(serializers.Serializer):
     en = serializers.ListField(child=serializers.CharField())
 
 
+class CaseOptionSerializer(serializers.Serializer):
+    id = serializers.CharField()
+    text = BilingualTextSerializer()
+
+
+class CaseQuestionSerializer(serializers.Serializer):
+    """Pregunta de un caso clínico sin la respuesta ni la explicación: se revelan al
+    resolverlo en el laboratorio de evaluación (ADR 0040)."""
+
+    prompt = BilingualTextSerializer()
+    options = CaseOptionSerializer(many=True)
+    structure = StructureRefSerializer(allow_null=True)
+
+
 class LearningItemSummarySerializer(serializers.Serializer):
     id = serializers.UUIDField(source="item_id")
     kind = serializers.ChoiceField(choices=LearningKind.choices)
@@ -155,8 +169,18 @@ class LearningItemSummarySerializer(serializers.Serializer):
 
 class LearningItemDetailSerializer(LearningItemSummarySerializer):
     objectives = serializers.SerializerMethodField(help_text="Lecciones.")
+    presentation = serializers.SerializerMethodField(help_text="Casos clínicos.")
+    questions = serializers.SerializerMethodField(help_text="Casos clínicos (sin respuestas).")
     steps = serializers.SerializerMethodField()
     citations = serializers.SerializerMethodField()
+
+    @extend_schema_field(BilingualTextSerializer(allow_null=True))
+    def get_presentation(self, obj: PublishedLearningItem) -> dict[str, str] | None:
+        return obj.data.get("presentation")
+
+    @extend_schema_field(CaseQuestionSerializer(many=True))
+    def get_questions(self, obj: PublishedLearningItem) -> list[dict[str, Any]]:
+        return CaseQuestionSerializer(obj.data.get("questions", []), many=True).data
 
     @extend_schema_field(ObjectivesSerializer(allow_null=True))
     def get_objectives(self, obj: PublishedLearningItem) -> dict[str, list[str]] | None:

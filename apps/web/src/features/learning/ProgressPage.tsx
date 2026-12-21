@@ -16,7 +16,8 @@ import { ActivityCard } from './components/ActivityCard';
 import { ProgressStatus } from './components/ProgressStatus';
 import { guidePath, learningPaths } from './paths';
 
-const KINDS: LearningKind[] = ['LESSON', 'TOUR', 'DISSECTION'];
+// El progreso es de las actividades con pasos; los casos clínicos cuentan en el laboratorio.
+const KINDS: Exclude<LearningKind, 'CASE'>[] = ['LESSON', 'TOUR', 'DISSECTION'];
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (

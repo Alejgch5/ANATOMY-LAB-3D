@@ -14,6 +14,7 @@ import {
   STRUCTURE_ID,
 } from '../../test/assessments';
 import { apiError, json, mockApi, sessionFor, testUser } from '../../test/api';
+import { makeLearningDetail, makeLearningItem, SLUGS } from '../../test/learning';
 import { currentPath, renderApp } from '../../test/render';
 import { testRegions, testSystems } from '../../test/viewer';
 import type { QuizViewerProps } from './components/QuizViewer';
@@ -468,5 +469,81 @@ describe('más casos del laboratorio', () => {
     expect(await screen.findByText('Aún no has contestado ninguna pregunta.')).toBeInTheDocument();
     expect(screen.getByText('Aciertos').nextElementSibling).toHaveTextContent('—');
     expect(screen.queryByRole('heading', { name: 'Por tipo de pregunta' })).not.toBeInTheDocument();
+  });
+});
+
+describe('casos clínicos', () => {
+  const caseItem = makeLearningItem('CASE');
+  const caseDetail = makeLearningDetail('CASE');
+  const caseAttempt = makeAttempt({
+    case: {
+      slug: SLUGS.CASE,
+      title: { es: '[FICTICIO] Caso de ejemplo del nervio', en: '' },
+      presentation: { es: '[FICTICIO] Paciente inventado con debilidad.', en: '' },
+    },
+    items: [
+      makeItem({ kind: 'CLINICAL', prompt: { es: '¿Qué estructura está lesionada?', en: '' } }),
+    ],
+  });
+
+  it('la página del caso muestra la presentación sin las respuestas y lo resuelve', async () => {
+    const api = mockApi({
+      ...signedIn,
+      [`GET /api/v1/learning/cases/${SLUGS.CASE}/`]: () => json(caseDetail),
+      'POST /api/v1/assessments/attempts/': () => json(caseAttempt, 201),
+      [`GET ${ATTEMPT_API}`]: () => json(caseAttempt),
+    });
+    const { user, router } = renderApp(`/learning/cases/${SLUGS.CASE}`);
+
+    expect(await screen.findByText('Presentación del caso')).toBeInTheDocument();
+    expect(screen.getByText('[FICTICIO] Paciente inventado con debilidad.')).toBeInTheDocument();
+    expect(screen.getByText(/^2 preguntas · /)).toBeInTheDocument();
+    expect(screen.queryByText(/El nervio de ejemplo/)).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Resolver el caso' }));
+
+    await waitFor(() => expect(currentPath(router)).toBe(`/evaluations/attempts/${ATTEMPT_ID}`));
+    expect(await api.calls('POST /api/v1/assessments/attempts/')[0]?.json()).toEqual({
+      case: SLUGS.CASE,
+    });
+    expect(
+      await screen.findByRole('heading', {
+        name: '[FICTICIO] Caso de ejemplo del nervio',
+        level: 1,
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Presentación del caso' })).toBeInTheDocument();
+    expect(screen.getByText('Caso clínico')).toBeInTheDocument();
+  });
+
+  it('sin sesión, la página del caso invita a iniciarla', async () => {
+    mockApi({ [`GET /api/v1/learning/cases/${SLUGS.CASE}/`]: () => json(caseDetail) });
+    renderApp(`/learning/cases/${SLUGS.CASE}`);
+
+    expect(
+      await screen.findByRole('link', { name: 'Inicia sesión para resolver el caso.' }),
+    ).toHaveAttribute('href', `/login?next=${encodeURIComponent(`/learning/cases/${SLUGS.CASE}`)}`);
+    expect(screen.queryByRole('button', { name: 'Resolver el caso' })).not.toBeInTheDocument();
+  });
+
+  it('el laboratorio lista los casos publicados y los resuelve', async () => {
+    const api = mockApi({
+      ...signedIn,
+      ...catalogs,
+      'GET /api/v1/assessments/': () => json(page([])),
+      'GET /api/v1/learning/items/': () => json(page([caseItem])),
+      'POST /api/v1/assessments/attempts/': () => json(caseAttempt, 201),
+      [`GET ${ATTEMPT_API}`]: () => json(caseAttempt),
+    });
+    const { user, router } = renderApp('/evaluations');
+
+    expect(
+      await screen.findByRole('link', { name: '[FICTICIO] Caso de ejemplo del nervio' }),
+    ).toHaveAttribute('href', `/learning/cases/${SLUGS.CASE}`);
+    await user.click(
+      screen.getByRole('button', { name: 'Resolver: [FICTICIO] Caso de ejemplo del nervio' }),
+    );
+
+    await waitFor(() => expect(currentPath(router)).toBe(`/evaluations/attempts/${ATTEMPT_ID}`));
+    expect(api.calls('GET /api/v1/learning/items/')[0]?.url).toContain('kind=CASE');
   });
 });

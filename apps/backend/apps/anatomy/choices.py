@@ -201,6 +201,7 @@ class VersionedEntityType(models.TextChoices):
     LESSON = "LESSON", _("Lesson")
     TOUR = "TOUR", _("Guided tour")
     DISSECTION = "DISSECTION", _("Guided dissection")
+    CASE = "CASE", _("Clinical case")
 
 
 class VersionAction(models.TextChoices):

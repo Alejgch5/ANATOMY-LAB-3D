@@ -99,6 +99,7 @@ def test_seed_publishes_the_learning_content_and_the_library(bare_client) -> Non
 
     items = bare_client.get("/api/v1/learning/items/").json()["results"]
     assert sorted((item["kind"], item["slug"], item["step_count"]) for item in items) == [
+        ("CASE", "ficticio-caso-nervio", 2),
         ("DISSECTION", "ficticio-diseccion-brazo", 3),
         ("LESSON", "ficticio-leccion-brazo", 4),
         ("LESSON", "ficticio-leccion-capas", 3),
@@ -121,7 +122,10 @@ def test_seed_publishes_the_learning_content_and_the_library(bare_client) -> Non
     assert bare_client.get(f"/api/v1/anatomy/assets/{images[0]['id']}/manifest/").status_code == 404
     assert bare_client.get("/api/v1/anatomy/terms/").json()["count"] > 12
     manual = bare_client.get("/api/v1/references/sources/").json()["results"][0]
-    assert (manual["structure_count"], manual["activity_count"]) == (12, 4)
+    assert (manual["structure_count"], manual["activity_count"]) == (12, 5)
+    case = bare_client.get("/api/v1/learning/cases/ficticio-caso-nervio/").json()
+    assert case["presentation"]["es"].startswith("[FICTICIO] Paciente inventado")
+    assert [len(question["options"]) for question in case["questions"]] == [3, 4]
 
 
 def test_seed_refuses_to_duplicate_and_can_reset() -> None:
@@ -131,7 +135,7 @@ def test_seed_refuses_to_duplicate_and_can_reset() -> None:
         call_command("seed_fictitious_content", stdout=StringIO())
     call_command("seed_fictitious_content", "--reset", stdout=StringIO())
     assert PublishedStructure.objects.count() == 12
-    assert PublishedLearningItem.objects.count() == 4
+    assert PublishedLearningItem.objects.count() == 5
 
 
 @override_settings(ANATOMY_ALLOW_FICTITIOUS_CONTENT=False)

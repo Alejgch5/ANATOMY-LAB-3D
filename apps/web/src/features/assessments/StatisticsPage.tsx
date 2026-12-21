@@ -61,7 +61,8 @@ function RateTable({ rows }: { rows: Row[] }) {
 }
 
 function attemptTitle(entry: AttemptSummary, locale: Locale, practice: string): string {
-  return entry.assessment ? localName(entry.assessment.title, locale) : practice;
+  if (entry.assessment) return localName(entry.assessment.title, locale);
+  return entry.case ? localName(entry.case.title, locale) : practice;
 }
 
 function AttemptList({ attempts }: { attempts: AttemptSummary[] }) {

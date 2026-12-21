@@ -80,7 +80,7 @@ test('catálogo, actividad legible sin 3D y biblioteca, sin iniciar sesión', as
 
     await page.getByRole('tab', { name: 'Bibliografía' }).click();
     await expect(
-      page.getByText('Citas: 12 en estructuras · 20 en relaciones · 4 en actividades'),
+      page.getByText('Citas: 12 en estructuras · 20 en relaciones · 5 en actividades'),
     ).toBeVisible();
     await page
       .getByRole('listitem')

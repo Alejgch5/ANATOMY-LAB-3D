@@ -29,4 +29,12 @@ urlpatterns = [
         detail_view(LearningKind.DISSECTION, "Disección guiada publicada"),
         name="learning-dissection",
     ),
+    path(
+        "cases/", list_view(LearningKind.CASE, "Casos clínicos publicados"), name="learning-cases"
+    ),
+    path(
+        "cases/<slug:slug>/",
+        detail_view(LearningKind.CASE, "Caso clínico publicado"),
+        name="learning-case",
+    ),
 ]

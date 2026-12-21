@@ -13,6 +13,8 @@ from apps.anatomy.admin.editorial import (
 from apps.review.admin_mixins import AcademicStatusFilter
 
 from .models import (
+    ClinicalCase,
+    ClinicalQuestion,
     DissectionGuide,
     DissectionStep,
     GuidedTour,
@@ -77,6 +79,25 @@ class DissectionStepInline(EditorialInlineMixin, admin.StackedInline):
     autocomplete_fields = ("remove", "identify")
 
 
+class ClinicalQuestionInline(EditorialInlineMixin, admin.StackedInline):
+    model = ClinicalQuestion
+    fields = (
+        "order",
+        "prompt_es",
+        "prompt_en",
+        ("option_a_es", "option_a_en"),
+        ("option_b_es", "option_b_en"),
+        ("option_c_es", "option_c_en"),
+        ("option_d_es", "option_d_en"),
+        ("option_e_es", "option_e_en"),
+        "correct_option",
+        "explanation_es",
+        "explanation_en",
+        "structure",
+    )
+    autocomplete_fields = ("structure",)
+
+
 class LearningItemAdmin(EditorialAdminMixin, admin.ModelAdmin):
     list_display = (
         "title_es",
@@ -136,6 +157,26 @@ class DissectionGuideAdmin(LearningItemAdmin):
                 "description": _(
                     "The order of the steps is anatomical content: the academic reviewer "
                     "validates it before publication (ADR 0025)."
+                ),
+                "fields": (),
+            },
+        )
+        return (*super().get_fieldsets(request, obj)[:1], notice, EDITORIAL_FIELDSET)
+
+
+@admin.register(ClinicalCase)
+class ClinicalCaseAdmin(LearningItemAdmin):
+    extra_fields = ("presentation_es", "presentation_en")
+    step_inline = ClinicalQuestionInline
+
+    def get_fieldsets(self, request, obj=None):
+        notice = (
+            _("Clinical content"),
+            {
+                "description": _(
+                    "The case, its answers and its explanations are clinical content written by "
+                    "people: the academic reviewer validates them (ADR 0025). The answers are "
+                    "only shown to students once they solve the case."
                 ),
                 "fields": (),
             },

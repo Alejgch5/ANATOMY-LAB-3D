@@ -88,6 +88,7 @@ export function makeAttempt(overrides: Partial<Attempt> = {}): Attempt {
     mode: 'PRACTICE',
     status: 'IN_PROGRESS',
     assessment: null,
+    case: null,
     asset: null,
     settings: {
       kinds: ['SYSTEM'],

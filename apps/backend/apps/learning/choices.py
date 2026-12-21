@@ -8,6 +8,8 @@ class LearningKind(models.TextChoices):
     LESSON = "LESSON", _("Lesson")
     TOUR = "TOUR", _("Guided tour")
     DISSECTION = "DISSECTION", _("Guided dissection")
+    # Fase 6 (ADR 0040): caso clínico con preguntas que se resuelven en el laboratorio.
+    CASE = "CASE", _("Clinical case")
 
 
 class LearningLevel(models.TextChoices):

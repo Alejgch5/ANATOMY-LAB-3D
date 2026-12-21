@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anatomy-lab-backend 0.2.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 05:37+0000\n"
+"POT-Creation-Date: 2026-12-21 05:05+0000\n"
 "PO-Revision-Date: 2026-12-08 00:00+0000\n"
 "Last-Translator: ANATOMY LAB 3D\n"
 "Language-Team: Español\n"
@@ -617,6 +617,9 @@ msgstr "Recorrido guiado"
 msgid "Guided dissection"
 msgstr "Disección guiada"
 
+msgid "Clinical case"
+msgstr "Caso clínico"
+
 msgid "Published"
 msgstr "Publicado"
 
@@ -1169,6 +1172,9 @@ msgstr "Publicación"
 msgid "Each question type can only be chosen once."
 msgstr "Cada tipo de pregunta solo puede elegirse una vez."
 
+msgid "Clinical cases are solved from their own page."
+msgstr "Los casos clínicos se resuelven desde su propia página."
+
 #, python-format
 msgid "Unknown systems: %s."
 msgstr "Sistemas desconocidos: %s."
@@ -1231,7 +1237,9 @@ msgstr "Códigos de los sistemas que cubren las preguntas; vacío: todos."
 msgid ""
 "Codes of the regions the questions cover (with their subregions); empty "
 "means all."
-msgstr "Códigos de las regiones que cubren las preguntas (con sus subregiones); vacío: todas."
+msgstr ""
+"Códigos de las regiones que cubren las preguntas (con sus subregiones); "
+"vacío: todas."
 
 msgid "Required for 3D identification and spotter questions."
 msgstr "Obligatorio para las preguntas de identificación 3D y de spotter."
@@ -1280,6 +1288,12 @@ msgstr "No se puede mezclar contenido real y ficticio."
 
 msgid "Empty for free practice."
 msgstr "Vacío en la práctica libre."
+
+msgid "clinical case"
+msgstr "caso clínico"
+
+msgid "Clinical case being solved, if any."
+msgstr "Caso clínico que se resuelve, si lo hay."
 
 msgid "settings"
 msgstr "ajustes"
@@ -1362,7 +1376,9 @@ msgstr "preguntas de intentos"
 msgid ""
 "There is not enough published content to generate questions with these "
 "settings."
-msgstr "No hay suficiente contenido publicado para generar preguntas con estos ajustes."
+msgstr ""
+"No hay suficiente contenido publicado para generar preguntas con estos "
+"ajustes."
 
 msgid "This attempt has already finished."
 msgstr "Este intento ya ha terminado."
@@ -1894,6 +1910,15 @@ msgstr ""
 "El orden de los pasos es contenido anatómico: lo valida el revisor académico "
 "antes de publicarlo (ADR 0025)."
 
+msgid "Clinical content"
+msgstr "Contenido clínico"
+
+msgid ""
+"The case, its answers and its explanations are clinical content written by "
+"people: the academic reviewer validates them (ADR 0025). The answers are "
+"only shown to students once they solve the case."
+msgstr "El caso, sus respuestas y sus explicaciones son contenido clínico redactado por personas: los valida el revisor académico (ADR 0025). Los estudiantes solo ven las respuestas al resolver el caso."
+
 msgid "Activities that use this structure (key structure or in any step)."
 msgstr ""
 "Actividades que usan esta estructura (como estructura clave o en algún paso)."
@@ -2063,6 +2088,72 @@ msgstr "paso de disección"
 msgid "dissection steps"
 msgstr "pasos de disección"
 
+msgid "clinical presentation (Spanish)"
+msgstr "presentación clínica (español)"
+
+msgid "The case as the student reads it: history, examination and findings."
+msgstr "El caso tal como lo lee el estudiante: anamnesis, exploración y hallazgos."
+
+msgid "clinical presentation (English)"
+msgstr "presentación clínica (inglés)"
+
+msgid "clinical cases"
+msgstr "casos clínicos"
+
+msgid "question (Spanish)"
+msgstr "pregunta (español)"
+
+msgid "question (English)"
+msgstr "pregunta (inglés)"
+
+msgid "option A (Spanish)"
+msgstr "opción A (español)"
+
+msgid "option A (English)"
+msgstr "opción A (inglés)"
+
+msgid "option B (Spanish)"
+msgstr "opción B (español)"
+
+msgid "option B (English)"
+msgstr "opción B (inglés)"
+
+msgid "option C (Spanish)"
+msgstr "opción C (español)"
+
+msgid "option C (English)"
+msgstr "opción C (inglés)"
+
+msgid "option D (Spanish)"
+msgstr "opción D (español)"
+
+msgid "option D (English)"
+msgstr "opción D (inglés)"
+
+msgid "option E (Spanish)"
+msgstr "opción E (español)"
+
+msgid "option E (English)"
+msgstr "opción E (inglés)"
+
+msgid "correct option"
+msgstr "opción correcta"
+
+msgid "explanation (Spanish)"
+msgstr "explicación (español)"
+
+msgid "explanation (English)"
+msgstr "explicación (inglés)"
+
+msgid "Optional: links the question to its card and counts for its mastery."
+msgstr "Opcional: enlaza la pregunta con su ficha y cuenta para su dominio."
+
+msgid "clinical case question"
+msgstr "pregunta de caso clínico"
+
+msgid "clinical case questions"
+msgstr "preguntas de casos clínicos"
+
 msgid "key structure"
 msgstr "estructura clave"
 
@@ -2188,6 +2279,25 @@ msgstr "«%(name)s» ya se retiró en un paso anterior."
 #, python-format
 msgid "“%(name)s” cannot be identified once removed."
 msgstr "«%(name)s» no se puede identificar una vez retirada."
+
+msgid "Write the clinical presentation in Spanish."
+msgstr "Escribe la presentación clínica en español."
+
+msgid "Add at least one question."
+msgstr "Añade al menos una pregunta."
+
+#, python-format
+msgid "Question %(number)d"
+msgstr "Pregunta %(number)d"
+
+msgid "write the question and the explanation in Spanish."
+msgstr "escribe la pregunta y la explicación en español."
+
+msgid "write at least three options in Spanish, from A onwards."
+msgstr "escribe al menos tres opciones en español, empezando por la A."
+
+msgid "the correct option has no text."
+msgstr "la opción correcta no tiene texto."
 
 msgid "This step does not exist."
 msgstr "Este paso no existe."

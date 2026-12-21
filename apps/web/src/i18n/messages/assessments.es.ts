@@ -7,6 +7,7 @@ export const assessmentsEs = {
     RELATION: 'Relaciones anatómicas',
     IDENTIFY_3D: 'Identificación en el modelo 3D',
     SPOTTER: 'Spotter',
+    CLINICAL: 'Caso clínico',
   },
   kindHints: {
     SYSTEM: 'Elige el sistema al que pertenece la estructura.',
@@ -14,6 +15,7 @@ export const assessmentsEs = {
     RELATION: 'Inervación, irrigación, drenaje, ramas, articulaciones, origen e inserción (FMA).',
     IDENTIFY_3D: 'Señala la estructura en el modelo 3D.',
     SPOTTER: 'Escribe el nombre de la estructura resaltada en el modelo.',
+    CLINICAL: 'Preguntas redactadas de un caso clínico publicado.',
   },
   modes: {
     PRACTICE: 'Práctica',
@@ -47,6 +49,11 @@ export const assessmentsEs = {
     starting: 'Preparando las preguntas…',
     signIn: 'Inicia sesión para hacer evaluaciones y guardar tus resultados.',
     statistics: 'Mis resultados y estadísticas',
+    cases: 'Casos clínicos',
+    casesHint:
+      'Casos redactados y revisados como el resto del contenido; cada respuesta trae su explicación.',
+    noCases: 'No hay casos clínicos publicados todavía.',
+    solve: 'Resolver',
   },
   practice: {
     title: 'Práctica libre',
@@ -73,6 +80,7 @@ export const assessmentsEs = {
   attempt: {
     title: 'Evaluación',
     practiceTitle: 'Práctica libre',
+    casePresentation: 'Presentación del caso',
     loadError: 'No se pudo cargar el intento.',
     question: 'Pregunta {position} de {total}',
     answered: { one: '{count} contestada', other: '{count} contestadas' },

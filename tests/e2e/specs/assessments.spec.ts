@@ -100,4 +100,23 @@ test('con sesión: spotter cronometrado, práctica con anatomía real y estadís
     await expect(page.getByText('Intentos terminados').locator('..')).toContainText('2');
     await expect(page.getByRole('heading', { name: 'Por tipo de pregunta' })).toBeVisible();
   });
+
+  await test.step('caso clínico FICTICIO: presentación, respuesta y explicación', async () => {
+    await page.goto('/learning/cases/ficticio-caso-nervio');
+    await expect(page.getByRole('heading', { name: 'Presentación del caso' })).toBeVisible();
+    // La página del caso no adelanta las respuestas.
+    await expect(page.getByText('[FICTICIO] El nervio de ejemplo')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Resolver el caso' }).click();
+    await expect(page).toHaveURL(/\/evaluations\/attempts\//);
+    await expect(page.getByText(/^\[FICTICIO\] Paciente inventado/)).toBeVisible();
+
+    await page.getByRole('radio', { name: '[FICTICIO] El nervio de ejemplo' }).check();
+    await page.getByRole('button', { name: 'Responder' }).click();
+    const feedback = page.getByTestId('question-feedback');
+    await expect(feedback.getByText('Correcto', { exact: true })).toBeVisible();
+    await expect(feedback.getByText(/inerva el músculo A/)).toBeVisible();
+    await expect(
+      feedback.getByRole('link', { name: '[FICTICIO] Nervio de ejemplo' }),
+    ).toBeVisible();
+  });
 });

@@ -17,6 +17,7 @@ import type {
   LessonImage,
   ProgressDashboard,
   StructureProgress,
+  ClinicalCaseQuestion,
 } from '@anatomy-lab/api-client';
 
 import { fictitious } from './anatomy';
@@ -26,18 +27,21 @@ export const SLUGS: Record<LearningKind, string> = {
   LESSON: 'ficticio-leccion-brazo',
   TOUR: 'ficticio-recorrido-nervio',
   DISSECTION: 'ficticio-diseccion-brazo',
+  CASE: 'ficticio-caso-nervio',
 };
 
 export const ITEM_IDS: Record<LearningKind, string> = {
   LESSON: '30000000-0000-4000-8000-000000000001',
   TOUR: '30000000-0000-4000-8000-000000000002',
   DISSECTION: '30000000-0000-4000-8000-000000000003',
+  CASE: '30000000-0000-4000-8000-000000000004',
 };
 
 const TITLES: Record<LearningKind, { es: string; en: string }> = {
   LESSON: fictitious('Lección de ejemplo del brazo', 'Example arm lesson'),
   TOUR: fictitious('Recorrido de ejemplo del nervio', 'Example nerve tour'),
   DISSECTION: fictitious('Disección de ejemplo del brazo', 'Example arm dissection'),
+  CASE: fictitious('Caso de ejemplo del nervio', 'Example nerve case'),
 };
 
 export const SOURCE_ID = '40000000-0000-4000-8000-000000000001';
@@ -161,6 +165,8 @@ const STEPS: Record<LearningKind, () => LearningStep[]> = {
       identify: [REFS.bone, REFS.nerve],
     },
   ],
+  // Un caso clínico no tiene pasos: sus preguntas van aparte (CASE_QUESTIONS).
+  CASE: () => [],
 };
 
 export function makeLearningItem(
@@ -179,13 +185,35 @@ export function makeLearningItem(
     region: { code: 'arm', name: { es: 'Brazo', en: 'Arm' } },
     asset: { id: ASSET_ID, title: '[FICTICIO] Modelo de prueba' },
     structures: [REFS.muscle],
-    step_count: STEPS[kind]().length,
+    step_count: kind === 'CASE' ? CASE_QUESTIONS.length : STEPS[kind]().length,
     is_fictitious: true,
     academic_review: { status: 'NOT_APPLICABLE', reviewed_at: null },
     published_at: '2026-12-01T10:00:00Z',
     ...overrides,
   };
 }
+
+/** Preguntas públicas de un caso clínico FICTICIO (sin respuestas, como las da la API). */
+export const CASE_QUESTIONS: ClinicalCaseQuestion[] = [
+  {
+    prompt: fictitious('¿Qué estructura está lesionada?', 'Which structure is injured?'),
+    options: [
+      { id: 'a', text: fictitious('El nervio de ejemplo', 'The example nerve') },
+      { id: 'b', text: fictitious('El hueso de ejemplo', 'The example bone') },
+      { id: 'c', text: fictitious('La piel de ejemplo', 'The example skin') },
+    ],
+    structure: REFS.nerve,
+  },
+  {
+    prompt: fictitious('¿Qué prueba pedirías?', 'Which test would you order?'),
+    options: [
+      { id: 'a', text: fictitious('Prueba A', 'Test A') },
+      { id: 'b', text: fictitious('Prueba B', 'Test B') },
+      { id: 'c', text: fictitious('Prueba C', 'Test C') },
+    ],
+    structure: null,
+  },
+];
 
 export const citation: LearningCitation = {
   id: SOURCE_ID,
@@ -215,6 +243,11 @@ export function makeLearningDetail(
             en: ['[FICTITIOUS] Test objective one', '[FICTITIOUS] Test objective two'],
           }
         : null,
+    presentation:
+      kind === 'CASE'
+        ? fictitious('Paciente inventado con debilidad.', 'Made-up patient with weakness.')
+        : null,
+    questions: kind === 'CASE' ? CASE_QUESTIONS : [],
     steps: STEPS[kind](),
     citations: [citation],
     ...overrides,

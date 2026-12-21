@@ -15,10 +15,11 @@ import { useSession } from '../authentication/hooks';
 import { CONTENT_STALE_MS } from '../atlas/api';
 
 /** Segmento de la API y de la web de cada tipo de actividad. */
-export const KIND_SEGMENTS: Record<LearningKind, 'lessons' | 'tours' | 'dissections'> = {
+export const KIND_SEGMENTS: Record<LearningKind, 'lessons' | 'tours' | 'dissections' | 'cases'> = {
   LESSON: 'lessons',
   TOUR: 'tours',
   DISSECTION: 'dissections',
+  CASE: 'cases',
 };
 
 export interface LearningFilters {
@@ -139,7 +140,8 @@ export function useActivityProgress(kind: LearningKind | null, slug: string) {
     queryKey: progressKeys.activity(kind ?? 'LESSON', slug),
     queryFn: () =>
       unwrap(apiClient.GET(progressPath(kind ?? 'LESSON'), { params: { path: { slug } } })),
-    enabled: isAuthenticated && kind !== null && slug !== '',
+    // Un caso clínico no tiene pasos que seguir: su resultado está en el laboratorio.
+    enabled: isAuthenticated && kind !== null && kind !== 'CASE' && slug !== '',
   });
 }
 

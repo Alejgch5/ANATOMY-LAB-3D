@@ -80,6 +80,8 @@ export type AttemptItem = Schemas['AttemptItem'];
 export type AttemptAnswer = Schemas['AnswerRequest'];
 export type AttemptFeedback = Schemas['Feedback'];
 export type AssessmentStatistics = Schemas['Statistics'];
+export type ClinicalCaseQuestion = Schemas['CaseQuestion'];
+export type AttemptCase = Schemas['CaseRef'];
 
 /** Cabecera anti-CSRF obligatoria en los endpoints de /api/v1/auth/. */
 export const CSRF_GUARD_HEADERS = { 'X-Requested-With': 'XMLHttpRequest' } as const;

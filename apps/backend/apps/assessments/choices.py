@@ -12,12 +12,18 @@ class QuestionKind(models.TextChoices):
     RELATION = "RELATION", _("Anatomical relationship")
     IDENTIFY_3D = "IDENTIFY_3D", _("Identify in the 3D model")
     SPOTTER = "SPOTTER", _("Spotter (name the highlighted structure)")
+    # Preguntas redactadas de un caso clínico publicado (no se generan).
+    CLINICAL = "CLINICAL", _("Clinical case")
 
 
 # Preguntas que se contestan en el visor 3D: necesitan un modelo aprobado.
 MODEL_KINDS = frozenset({QuestionKind.IDENTIFY_3D, QuestionKind.SPOTTER})
 # Preguntas de opción múltiple.
-CHOICE_KINDS = frozenset({QuestionKind.SYSTEM, QuestionKind.REGION, QuestionKind.RELATION})
+CHOICE_KINDS = frozenset(
+    {QuestionKind.SYSTEM, QuestionKind.REGION, QuestionKind.RELATION, QuestionKind.CLINICAL}
+)
+# Preguntas que se generan desde el contenido publicado (evaluaciones y práctica libre).
+GENERATED_KINDS = frozenset(set(QuestionKind) - {QuestionKind.CLINICAL})
 
 
 class AssessmentMode(models.TextChoices):

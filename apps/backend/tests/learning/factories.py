@@ -9,6 +9,8 @@ from apps.anatomy.models import AnatomicalStructure
 from apps.assets.choices import AssetStatus, AssetType, MappingStatus, ProvenanceStatus
 from apps.assets.models import AnatomicalAsset, AssetFile, AssetStructureMapping
 from apps.learning.models import (
+    ClinicalCase,
+    ClinicalQuestion,
     DissectionGuide,
     DissectionStep,
     GuidedTour,
@@ -151,3 +153,36 @@ def make_dissection(world: World, **fields: Any) -> DissectionGuide:
     )
     second.identify.add(world.muscle, world.nerve)
     return guide
+
+
+def make_case(world: World, **fields: Any) -> ClinicalCase:
+    """Caso clínico FICTICIO: dos preguntas, una sobre el nervio y otra sin estructura."""
+    defaults = {
+        "presentation_es": "[FICTICIO] Paciente ficticio con debilidad del músculo de ejemplo.",
+        "presentation_en": "[FICTITIOUS] Fictitious patient with weakness of the example muscle.",
+        "asset": None,
+    }
+    case = _base(ClinicalCase, world, [world.nerve, world.muscle], **{**defaults, **fields})
+    ClinicalQuestion.objects.create(
+        case=case,
+        order=1,
+        prompt_es="[FICTICIO] ¿Qué estructura está lesionada?",
+        option_a_es="[FICTICIO] El nervio de ejemplo",
+        option_b_es="[FICTICIO] El hueso de ejemplo",
+        option_c_es="[FICTICIO] La piel de ejemplo",
+        correct_option="a",
+        explanation_es="[FICTICIO] El nervio de ejemplo inerva el músculo débil.",
+        structure=world.nerve,
+    )
+    ClinicalQuestion.objects.create(
+        case=case,
+        order=2,
+        prompt_es="[FICTICIO] ¿Qué prueba pedirías?",
+        option_a_es="[FICTICIO] Prueba A",
+        option_b_es="[FICTICIO] Prueba B",
+        option_c_es="[FICTICIO] Prueba C",
+        option_d_es="[FICTICIO] Prueba D",
+        correct_option="d",
+        explanation_es="[FICTICIO] Explicación de prueba.",
+    )
+    return case

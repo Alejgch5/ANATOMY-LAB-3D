@@ -9,6 +9,7 @@ export const assessmentsEn: typeof assessmentsEs = {
     RELATION: 'Anatomical relationships',
     IDENTIFY_3D: 'Identification in the 3D model',
     SPOTTER: 'Spotter',
+    CLINICAL: 'Clinical case',
   },
   kindHints: {
     SYSTEM: 'Choose the system the structure belongs to.',
@@ -16,6 +17,7 @@ export const assessmentsEn: typeof assessmentsEs = {
     RELATION: 'Innervation, blood supply, drainage, branches, joints, origin and insertion (FMA).',
     IDENTIFY_3D: 'Point to the structure in the 3D model.',
     SPOTTER: 'Write the name of the structure highlighted in the model.',
+    CLINICAL: 'Written questions of a published clinical case.',
   },
   modes: {
     PRACTICE: 'Practice',
@@ -48,6 +50,11 @@ export const assessmentsEn: typeof assessmentsEs = {
     starting: 'Preparing the questions…',
     signIn: 'Sign in to take assessments and keep your results.',
     statistics: 'My results and statistics',
+    cases: 'Clinical cases',
+    casesHint:
+      'Cases written and reviewed like the rest of the content; each answer comes with its explanation.',
+    noCases: 'There are no published clinical cases yet.',
+    solve: 'Solve',
   },
   practice: {
     title: 'Free practice',
@@ -74,6 +81,7 @@ export const assessmentsEn: typeof assessmentsEs = {
   attempt: {
     title: 'Assessment',
     practiceTitle: 'Free practice',
+    casePresentation: 'Case presentation',
     loadError: 'The attempt could not be loaded.',
     question: 'Question {position} of {total}',
     answered: { one: '{count} answered', other: '{count} answered' },

@@ -12,7 +12,7 @@ from apps.core.editorial import AcademicStatus
 from apps.learning.api.serializers import StructureRefSerializer
 
 from .. import services
-from ..choices import MODEL_KINDS, AssessmentMode, AttemptStatus, QuestionKind
+from ..choices import GENERATED_KINDS, MODEL_KINDS, AssessmentMode, AttemptStatus, QuestionKind
 from ..models import Assessment, Attempt, AttemptItem
 
 PRACTICE_MAX_QUESTIONS = 50
@@ -99,6 +99,8 @@ class PracticeSettingsSerializer(serializers.Serializer):
     def validate_kinds(self, kinds: list[str]) -> list[str]:
         if len(set(kinds)) != len(kinds):
             raise serializers.ValidationError(_("Each question type can only be chosen once."))
+        if set(kinds) - GENERATED_KINDS:
+            raise serializers.ValidationError(_("Clinical cases are solved from their own page."))
         return kinds
 
     def validate_system_codes(self, codes: list[str]) -> list[str]:
@@ -140,14 +142,23 @@ class StartAttemptSerializer(serializers.Serializer):
         required=False, help_text="Evaluación publicada que se quiere hacer."
     )
     practice = PracticeSettingsSerializer(required=False, help_text="O una práctica libre.")
+    case = serializers.SlugField(required=False, help_text="O un caso clínico publicado.")
 
     def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
-        if ("assessment" in attrs) == ("practice" in attrs):
+        if sum(key in attrs for key in ("assessment", "practice", "case")) != 1:
             raise serializers.ValidationError(_("Choose an assessment or free practice."))
         return attrs
 
 
 # --- Intentos ------------------------------------------------------------------------------
+
+
+class CaseRefSerializer(serializers.Serializer):
+    """Caso clínico del intento: su presentación se lee durante las preguntas."""
+
+    slug = serializers.SlugField()
+    title = BilingualTextSerializer()
+    presentation = BilingualTextSerializer()
 
 
 class OptionSerializer(serializers.Serializer):
@@ -239,6 +250,7 @@ class AttemptSummarySerializer(serializers.Serializer):
     mode = serializers.ChoiceField(choices=AssessmentMode.choices)
     status = serializers.ChoiceField(choices=AttemptStatus.choices)
     assessment = AssessmentRefSerializer(allow_null=True)
+    case = serializers.SerializerMethodField()
     asset = AttemptAssetSerializer(allow_null=True)
     settings = AttemptSettingsSerializer()
     question_count = serializers.IntegerField(help_text="Preguntas generadas.")
@@ -253,6 +265,17 @@ class AttemptSummarySerializer(serializers.Serializer):
     deadline = serializers.DateTimeField(allow_null=True)
     finished_at = serializers.DateTimeField(allow_null=True)
     is_fictitious = serializers.BooleanField()
+
+    @extend_schema_field(CaseRefSerializer(allow_null=True))
+    def get_case(self, attempt: Attempt) -> dict[str, Any] | None:
+        published = getattr(attempt.case, "published", None) if attempt.case_id else None
+        if published is None:
+            return None
+        return {
+            "slug": published.slug,
+            "title": published.data["title"],
+            "presentation": published.data.get("presentation") or {"es": "", "en": ""},
+        }
 
     @extend_schema_field(serializers.IntegerField(allow_null=True))
     def get_correct_count(self, attempt: Attempt) -> int | None:

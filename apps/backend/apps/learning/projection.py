@@ -19,6 +19,9 @@ def _structure_ids(snapshot: dict[str, Any]) -> list[str]:
         if step.get("structure"):
             ids.append(step["structure"]["id"])
         ids.extend(sorted(scene_structure_ids(step.get("scene"))))
+    for question in snapshot.get("questions", []):
+        if question.get("structure"):
+            ids.append(question["structure"]["id"])
     return list(dict.fromkeys(ids))
 
 
@@ -44,7 +47,8 @@ def project_item(item: LearningItem, snapshot: dict[str, Any], published_at: dat
             "region_code": region["code"] if region else "",
             "asset_id": item.asset_id,
             "structure_ids": _structure_ids(snapshot),
-            "step_count": len(snapshot["steps"]),
+            # Casos clínicos: el número de preguntas.
+            "step_count": len(snapshot["steps"]) or len(snapshot.get("questions", [])),
             "search_text": _search_text(snapshot),
             "data": snapshot,
             "is_fictitious": item.is_fictitious,

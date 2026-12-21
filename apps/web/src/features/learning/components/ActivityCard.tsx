@@ -41,7 +41,9 @@ export function ActivityCard({
       <p className="mt-auto text-xs text-fg-muted">
         {[
           t('learning.minutes', { count: item.estimated_minutes }),
-          t('learning.steps', { count: item.step_count }),
+          item.kind === 'CASE'
+            ? t('learning.questions', { count: item.step_count })
+            : t('learning.steps', { count: item.step_count }),
           item.region ? localName(item.region.name, locale) : null,
         ]
           .filter(Boolean)

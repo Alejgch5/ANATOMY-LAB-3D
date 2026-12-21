@@ -14,7 +14,7 @@ from apps.assets.choices import AssetStatus, AssetType, MappingStatus
 from apps.assets.models import AnatomicalAsset, AssetStructureMapping
 
 from .choices import LearningKind
-from .models import DissectionGuide, GuidedTour, LearningItem, Lesson
+from .models import OPTION_LETTERS, ClinicalCase, DissectionGuide, GuidedTour, LearningItem, Lesson
 from .scenes import scene_shape_errors, scene_structure_ids
 
 
@@ -163,10 +163,37 @@ def _dissection_errors(guide: DissectionGuide, asset_ids: set[str]) -> list[str]
     return errors
 
 
+MIN_OPTIONS = 3
+
+
+def _case_errors(case: ClinicalCase, asset_ids: set[str]) -> list[str]:
+    errors = []
+    if not case.presentation_es.strip():
+        errors.append(_("Write the clinical presentation in Spanish."))
+    questions = list(case.questions.select_related("structure"))
+    if not questions:
+        return [*errors, _("Add at least one question.")]
+    for number, question in enumerate(questions, start=1):
+        label = _("Question %(number)d") % {"number": number}
+        if not question.prompt_es.strip() or not question.explanation_es.strip():
+            errors.append(f"{label}: " + _("write the question and the explanation in Spanish."))
+        filled = question.filled_options()
+        if len(filled) < MIN_OPTIONS or filled != list(OPTION_LETTERS[: len(filled)]):
+            errors.append(
+                f"{label}: " + _("write at least three options in Spanish, from A onwards.")
+            )
+        elif question.correct_option not in filled:
+            errors.append(f"{label}: " + _("the correct option has no text."))
+        if question.structure is not None:
+            errors.extend(_structure_errors([question.structure], case, label))
+    return errors
+
+
 KIND_ERRORS = {
     LearningKind.LESSON: _lesson_errors,
     LearningKind.TOUR: _tour_errors,
     LearningKind.DISSECTION: _dissection_errors,
+    LearningKind.CASE: _case_errors,
 }
 
 

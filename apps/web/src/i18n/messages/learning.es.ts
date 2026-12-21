@@ -5,11 +5,13 @@ export const learningEs = {
     LESSON: 'Lección',
     TOUR: 'Recorrido guiado',
     DISSECTION: 'Disección guiada',
+    CASE: 'Caso clínico',
   },
   kindsPlural: {
     LESSON: 'Lecciones',
     TOUR: 'Recorridos guiados',
     DISSECTION: 'Disecciones guiadas',
+    CASE: 'Casos clínicos',
   },
   levels: {
     INTRODUCTORY: 'Introductorio',
@@ -18,6 +20,7 @@ export const learningEs = {
   },
   minutes: '{count} min',
   steps: { one: '{count} paso', other: '{count} pasos' },
+  questions: { one: '{count} pregunta', other: '{count} preguntas' },
   home: {
     title: 'Aprendizaje',
     description:
@@ -60,6 +63,15 @@ export const learningEs = {
     removedInStep: 'Se retiran en este paso',
     identifyInStep: 'Identifica',
     outdated: 'Se ha publicado una versión nueva desde que empezaste esta actividad.',
+  },
+  case: {
+    presentation: 'Presentación del caso',
+    questions: 'Preguntas',
+    solve: 'Resolver el caso',
+    solving: 'Preparando el caso…',
+    solveHint:
+      'Se resuelve en el laboratorio de evaluación: cada respuesta muestra si es correcta, su explicación y sus fuentes.',
+    signIn: 'Inicia sesión para resolver el caso.',
   },
   image: {
     license: 'Licencia: {license}',

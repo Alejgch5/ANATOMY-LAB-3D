@@ -6,6 +6,7 @@ import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import { useLocale, useT } from '../../i18n';
 import { describeError } from '../../utils/errors';
 import { localName } from '../atlas/text';
+import { paragraphs } from '../learning/text';
 import { useAttempt } from './api';
 import { AttemptPlayer } from './components/AttemptPlayer';
 import { AttemptResults } from './components/AttemptResults';
@@ -19,7 +20,9 @@ export function AttemptPage() {
   const attempt = useAttempt(attemptId);
   const title = attempt.data?.assessment
     ? localName(attempt.data.assessment.title, locale)
-    : t('assessments.attempt.practiceTitle');
+    : attempt.data?.case
+      ? localName(attempt.data.case.title, locale)
+      : t('assessments.attempt.practiceTitle');
   useDocumentTitle(title);
 
   if (attempt.isError) {
@@ -54,6 +57,19 @@ export function AttemptPage() {
           {data.asset ? ` · ${t('assessments.home.model', { title: data.asset.title })}` : ''}
         </p>
       </header>
+      {data.case ? (
+        <section
+          aria-labelledby="case-presentation"
+          className="space-y-2 rounded-2xl border border-border bg-surface-raised p-5"
+        >
+          <h2 id="case-presentation" className="text-lg font-semibold">
+            {t('assessments.attempt.casePresentation')}
+          </h2>
+          {paragraphs(localName(data.case.presentation, locale)).map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </section>
+      ) : null}
       {data.status === 'IN_PROGRESS' ? (
         <AttemptPlayer key={data.id} attempt={data} />
       ) : (

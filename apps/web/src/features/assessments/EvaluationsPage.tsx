@@ -10,6 +10,8 @@ import { useLocale, useT } from '../../i18n';
 import { describeError } from '../../utils/errors';
 import { localName } from '../atlas/text';
 import { useSession } from '../authentication/hooks';
+import { useLearningItems } from '../learning/api';
+import { learningPaths } from '../learning/paths';
 import { usePublishedAssessments, useStartAttempt } from './api';
 import { PracticeForm } from './components/PracticeForm';
 import { assessmentPaths } from './paths';
@@ -78,7 +80,9 @@ export function EvaluationsPage() {
   const navigate = useNavigate();
   const { isAuthenticated } = useSession();
   const published = usePublishedAssessments();
+  const cases = useLearningItems({ kind: 'CASE' });
   const start = useStartAttempt();
+  const locale = useLocale();
 
   function begin(body: StartAttemptRequest) {
     start.mutate(body, {
@@ -131,6 +135,47 @@ export function EvaluationsPage() {
                 pending={start.isPending}
                 onStart={() => begin({ assessment: assessment.slug })}
               />
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section className="space-y-3" aria-labelledby="cases-title">
+        <h2 id="cases-title" className="text-xl font-semibold">
+          {t('assessments.home.cases')}
+        </h2>
+        <p className="text-sm text-fg-muted">{t('assessments.home.casesHint')}</p>
+        {!cases.data ? null : cases.data.length === 0 ? (
+          <p className="text-sm text-fg-muted">{t('assessments.home.noCases')}</p>
+        ) : (
+          <ul className="divide-y divide-border rounded-xl border border-border">
+            {cases.data.map((item) => (
+              <li
+                key={item.slug}
+                className="flex flex-wrap items-center justify-between gap-3 p-3 text-sm"
+              >
+                <span>
+                  <Link
+                    to={learningPaths.activity(item.kind, item.slug)}
+                    className="font-medium text-brand hover:underline"
+                  >
+                    {localName(item.title, locale)}
+                  </Link>{' '}
+                  <span className="text-fg-muted">
+                    · {t('assessments.home.questions', { count: item.step_count })}
+                  </span>
+                </span>
+                {isAuthenticated ? (
+                  <Button
+                    variant="secondary"
+                    disabled={start.isPending}
+                    onClick={() => begin({ case: item.slug })}
+                    aria-label={`${t('assessments.home.solve')}: ${localName(item.title, locale)}`}
+                  >
+                    {t('assessments.home.solve')}
+                  </Button>
+                ) : null}
+              </li>
             ))}
           </ul>
         )}

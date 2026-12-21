@@ -297,7 +297,7 @@ export interface paths {
         put?: never;
         /**
          * Empezar un intento
-         * @description De una evaluación publicada (``assessment``) o de una práctica libre (``practice``). Genera y congela las preguntas a partir del contenido publicado. Responde 400 con el código not_enough_content si no hay datos suficientes.
+         * @description De una evaluación publicada (``assessment``), de una práctica libre (``practice``) o de un caso clínico publicado (``case``). Las preguntas se generan (o se toman del caso) y se congelan. Responde 400 con el código not_enough_content si no hay datos suficientes.
          */
         post: operations["assessments_attempts_create"];
         delete?: never;
@@ -581,6 +581,43 @@ export interface paths {
          *     healthchecks de Docker y la página de estado del frontend.
          */
         get: operations["health_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning/cases/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Casos clínicos publicados
+         * @description Lista de actividades publicadas; ``kind`` la limita a un tipo.
+         */
+        get: operations["learning_cases_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning/cases/{slug}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Caso clínico publicado */
+        get: operations["learning_cases_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1117,6 +1154,7 @@ export interface components {
             mode: components["schemas"]["AssessmentModeEnum"];
             status: components["schemas"]["AttemptStatusEnum"];
             assessment: components["schemas"]["AssessmentRef"] | null;
+            readonly case: components["schemas"]["CaseRef"] | null;
             asset: components["schemas"]["AttemptAsset"] | null;
             settings: components["schemas"]["AttemptSettings"];
             /** @description Preguntas generadas. */
@@ -1182,6 +1220,7 @@ export interface components {
             mode: components["schemas"]["AssessmentModeEnum"];
             status: components["schemas"]["AttemptStatusEnum"];
             assessment: components["schemas"]["AssessmentRef"] | null;
+            readonly case: components["schemas"]["CaseRef"] | null;
             asset: components["schemas"]["AttemptAsset"] | null;
             settings: components["schemas"]["AttemptSettings"];
             /** @description Preguntas generadas. */
@@ -1232,6 +1271,25 @@ export interface components {
          * @enum {string}
          */
         CameraViewEnum: "ANTERIOR" | "POSTERIOR" | "LEFT" | "RIGHT" | "SUPERIOR" | "INFERIOR";
+        CaseOption: {
+            id: string;
+            text: components["schemas"]["BilingualText"];
+        };
+        /**
+         * @description Pregunta de un caso clínico sin la respuesta ni la explicación: se revelan al
+         *     resolverlo en el laboratorio de evaluación (ADR 0040).
+         */
+        CaseQuestion: {
+            prompt: components["schemas"]["BilingualText"];
+            options: components["schemas"]["CaseOption"][];
+            structure: components["schemas"]["StructureRef"] | null;
+        };
+        /** @description Caso clínico del intento: su presentación se lee durante las preguntas. */
+        CaseRef: {
+            slug: string;
+            title: components["schemas"]["BilingualText"];
+            presentation: components["schemas"]["BilingualText"];
+        };
         CheckResult: {
             status: components["schemas"]["HealthStatusEnum"];
             /** Format: double */
@@ -1573,6 +1631,10 @@ export interface components {
             published_at: string;
             /** @description Lecciones. */
             readonly objectives: components["schemas"]["Objectives"] | null;
+            /** @description Casos clínicos. */
+            readonly presentation: components["schemas"]["BilingualText"] | null;
+            /** @description Casos clínicos (sin respuestas). */
+            readonly questions: components["schemas"]["CaseQuestion"][];
             readonly steps: components["schemas"]["LearningStep"][];
             readonly citations: components["schemas"]["LearningCitation"][];
         };
@@ -1599,9 +1661,10 @@ export interface components {
          * @description * `LESSON` - Lección
          *     * `TOUR` - Recorrido guiado
          *     * `DISSECTION` - Disección guiada
+         *     * `CASE` - Caso clínico
          * @enum {string}
          */
-        LearningKindEnum: "LESSON" | "TOUR" | "DISSECTION";
+        LearningKindEnum: "LESSON" | "TOUR" | "DISSECTION" | "CASE";
         /**
          * @description * `INTRODUCTORY` - Introductorio
          *     * `INTERMEDIATE` - Intermedio
@@ -1965,9 +2028,10 @@ export interface components {
          *     * `RELATION` - Relación anatómica
          *     * `IDENTIFY_3D` - Identificación en el modelo 3D
          *     * `SPOTTER` - Spotter (nombrar la estructura resaltada)
+         *     * `CLINICAL` - Caso clínico
          * @enum {string}
          */
-        QuestionKindEnum: "SYSTEM" | "REGION" | "RELATION" | "IDENTIFY_3D" | "SPOTTER";
+        QuestionKindEnum: "SYSTEM" | "REGION" | "RELATION" | "IDENTIFY_3D" | "SPOTTER" | "CLINICAL";
         /**
          * @description * `SAME_REGION` - Same region as your last activity
          *     * `RELATED_STRUCTURES` - Shares structures you have studied
@@ -2121,6 +2185,8 @@ export interface components {
             assessment?: string;
             /** @description O una práctica libre. */
             practice?: components["schemas"]["PracticeSettingsRequest"];
+            /** @description O un caso clínico publicado. */
+            case?: string;
         };
         Statistics: {
             attempts: components["schemas"]["AttemptTotals"];
@@ -3531,6 +3597,80 @@ export interface operations {
             };
         };
     };
+    learning_cases_list: {
+        parameters: {
+            query?: {
+                /**
+                 * @description * `LESSON` - Lección
+                 *     * `TOUR` - Recorrido guiado
+                 *     * `DISSECTION` - Disección guiada
+                 *     * `CASE` - Caso clínico
+                 */
+                kind?: ("CASE" | "DISSECTION" | "LESSON" | "TOUR")[];
+                /**
+                 * @description * `INTRODUCTORY` - Introductorio
+                 *     * `INTERMEDIATE` - Intermedio
+                 *     * `ADVANCED` - Avanzado
+                 */
+                level?: ("ADVANCED" | "INTERMEDIATE" | "INTRODUCTORY")[];
+                /** @description Qué campo usar para ordenar los resultados. */
+                ordering?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Código de la región (incluye sus subregiones). */
+                region?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Actividades que usan esta estructura (como estructura clave o en algún paso). */
+                structure?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedLearningItemSummaryList"];
+                };
+            };
+        };
+    };
+    learning_cases_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearningItemDetail"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     learning_dissections_list: {
         parameters: {
             query?: {
@@ -3538,8 +3678,9 @@ export interface operations {
                  * @description * `LESSON` - Lección
                  *     * `TOUR` - Recorrido guiado
                  *     * `DISSECTION` - Disección guiada
+                 *     * `CASE` - Caso clínico
                  */
-                kind?: ("DISSECTION" | "LESSON" | "TOUR")[];
+                kind?: ("CASE" | "DISSECTION" | "LESSON" | "TOUR")[];
                 /**
                  * @description * `INTRODUCTORY` - Introductorio
                  *     * `INTERMEDIATE` - Intermedio
@@ -3611,8 +3752,9 @@ export interface operations {
                  * @description * `LESSON` - Lección
                  *     * `TOUR` - Recorrido guiado
                  *     * `DISSECTION` - Disección guiada
+                 *     * `CASE` - Caso clínico
                  */
-                kind?: ("DISSECTION" | "LESSON" | "TOUR")[];
+                kind?: ("CASE" | "DISSECTION" | "LESSON" | "TOUR")[];
                 /**
                  * @description * `INTRODUCTORY` - Introductorio
                  *     * `INTERMEDIATE` - Intermedio
@@ -3655,8 +3797,9 @@ export interface operations {
                  * @description * `LESSON` - Lección
                  *     * `TOUR` - Recorrido guiado
                  *     * `DISSECTION` - Disección guiada
+                 *     * `CASE` - Caso clínico
                  */
-                kind?: ("DISSECTION" | "LESSON" | "TOUR")[];
+                kind?: ("CASE" | "DISSECTION" | "LESSON" | "TOUR")[];
                 /**
                  * @description * `INTRODUCTORY` - Introductorio
                  *     * `INTERMEDIATE` - Intermedio
@@ -3728,8 +3871,9 @@ export interface operations {
                  * @description * `LESSON` - Lección
                  *     * `TOUR` - Recorrido guiado
                  *     * `DISSECTION` - Disección guiada
+                 *     * `CASE` - Caso clínico
                  */
-                kind?: ("DISSECTION" | "LESSON" | "TOUR")[];
+                kind?: ("CASE" | "DISSECTION" | "LESSON" | "TOUR")[];
                 /**
                  * @description * `INTRODUCTORY` - Introductorio
                  *     * `INTERMEDIATE` - Intermedio

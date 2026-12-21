@@ -1,6 +1,7 @@
+import { atlasEn } from '@anatomy-lab/anatomy-domain/messages';
+
 import { assessmentsEn } from './assessments.en';
 import type { Messages } from './es';
-import { atlasEn } from './atlas.en';
 import { learningEn } from './learning.en';
 import { viewerEn } from './viewer.en';
 

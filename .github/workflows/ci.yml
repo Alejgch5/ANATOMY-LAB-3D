@@ -124,6 +124,9 @@ jobs:
       - name: Pruebas del núcleo del visor 3D (con umbral de cobertura)
         run: pnpm --filter @anatomy-lab/viewer-core test:coverage
 
+      - name: Pruebas del dominio anatómico compartido (con umbral de cobertura)
+        run: pnpm --filter @anatomy-lab/anatomy-domain test:coverage
+
       - name: Pruebas del puente del visor móvil (con umbral de cobertura)
         run: pnpm --filter @anatomy-lab/viewer-bridge test:coverage
 

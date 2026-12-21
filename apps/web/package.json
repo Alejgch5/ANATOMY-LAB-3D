@@ -16,6 +16,7 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
+    "@anatomy-lab/anatomy-domain": "workspace:*",
     "@anatomy-lab/api-client": "workspace:*",
     "@anatomy-lab/viewer-core": "workspace:*",
     "@react-three/drei": "^10.7.9",

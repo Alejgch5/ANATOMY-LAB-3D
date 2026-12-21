@@ -1,7 +1,7 @@
-import type { Messages } from './es';
+import type { AtlasMessages } from './atlas.es';
 
 /** Anatomy atlas texts in English: explorers, search and structure card (Phase 4). */
-export const atlasEn: Messages['atlas'] = {
+export const atlasEn: AtlasMessages = {
   nav: 'Atlas',
   fictitious: 'FICTITIOUS test content: this is not validated anatomy.',
   academicReview: {

@@ -1,5 +1,6 @@
+import { atlasEs } from '@anatomy-lab/anatomy-domain/messages';
+
 import { assessmentsEs } from './assessments.es';
-import { atlasEs } from './atlas.es';
 import { learningEs } from './learning.es';
 import { viewerEs } from './viewer.es';
 

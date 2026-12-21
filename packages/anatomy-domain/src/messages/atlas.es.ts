@@ -1,4 +1,7 @@
-/** Textos del atlas anatómico en español: exploradores, buscador y ficha (Fase 4). */
+/**
+ * Textos del atlas anatómico en español: exploradores, buscador y ficha (Fase 4). Los comparten
+ * la web y la app móvil para que los términos anatómicos sean los mismos en las dos.
+ */
 export const atlasEs = {
   nav: 'Atlas',
   fictitious: 'Contenido FICTICIO de prueba: no es anatomía validada.',
@@ -239,3 +242,6 @@ export const atlasEs = {
     hierarchy: { PART_OF: 'parte de', IS_A: 'tipo de' },
   },
 };
+
+/** Estructura que deben cumplir los textos del atlas en cada idioma. */
+export type AtlasMessages = typeof atlasEs;

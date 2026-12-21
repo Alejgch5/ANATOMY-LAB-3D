@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { ATLAS_IDS, fictitious, makeCard, makeRelation, related } from '../../../test/anatomy';
+import { ATLAS_IDS, fictitious, makeCard, makeRelation, related } from './testing';
 import {
   buildCardModel,
   type CardModel,
@@ -9,7 +9,7 @@ import {
   profileOf,
   type SectionId,
   sectionIsEmpty,
-} from './sections';
+} from './cardSections';
 
 function section(model: CardModel, id: SectionId): CardSection {
   const found = model.sections.find((item) => item.id === id);

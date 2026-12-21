@@ -19,7 +19,7 @@ import type {
   VariantContent,
 } from '@anatomy-lab/api-client';
 
-import type { ChoiceGroup, LocalizedText } from '../text';
+import type { ChoiceGroup, LocalizedText } from './text';
 
 export type SectionId =
   // Músculos

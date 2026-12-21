@@ -13,7 +13,7 @@ import {
   type StructureRenderer,
 } from '../../atlas/card/CardSections';
 import { valueText } from '../../atlas/card/format';
-import { buildCardModel, type SectionId } from '../../atlas/card/sections';
+import { buildCardModel, type SectionId } from '@anatomy-lab/anatomy-domain';
 import { atlasPaths } from '../../atlas/paths';
 import { localName } from '../../atlas/text';
 import { CheckboxField, PanelSection, SmallButton } from './controls';

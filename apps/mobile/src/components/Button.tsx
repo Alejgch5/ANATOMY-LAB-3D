@@ -10,6 +10,8 @@ export interface ButtonProps {
   disabled?: boolean;
   busy?: boolean;
   testID?: string;
+  /** Nombre para los lectores de pantalla si el texto no basta (p. ej., «Borrar: <modelo>»). */
+  accessibilityLabel?: string;
   accessibilityHint?: string;
 }
 
@@ -20,6 +22,7 @@ export function Button({
   disabled = false,
   busy = false,
   testID,
+  accessibilityLabel,
   accessibilityHint,
 }: ButtonProps) {
   const palette = usePalette();
@@ -35,7 +38,7 @@ export function Button({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={accessibilityLabel ?? label}
       accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled: inactive, busy }}
       disabled={inactive}

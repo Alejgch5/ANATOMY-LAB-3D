@@ -9,7 +9,7 @@
 flowchart LR
   subgraph Clientes
     W[Web<br/>React + Vite]
-    M[Móvil<br/>React Native + Expo<br/><i>Fase 7</i>]
+    M[Móvil<br/>React Native + Expo<br/>visor en WebView]
   end
   subgraph Backend[Backend: monolito modular Django + DRF]
     API[API REST /api/v1/<br/>JWT, permisos por rol,<br/>OpenAPI]
@@ -20,12 +20,13 @@ flowchart LR
   S3[(Almacenamiento S3 compatible<br/>+ CDN<br/><i>Fase 10; en desarrollo, /dev-assets</i>)]
 
   W -- "/api (mismo origen)" --> API
-  M -. "/api" .-> API
+  M -- "/api (sesión nativa)" --> API
   API --> PG
   API --> RD
   WK --> RD
   WK --> PG
   W -. "modelos GLB" .-> S3
+  M -. "modelos GLB y paquetes sin conexión" .-> S3
 ```
 
 - **Monolito modular** (sin microservicios): un único despliegue de Django dividido en
@@ -183,16 +184,51 @@ sequenceDiagram
 
 Detalle y alternativas en [ADR 0004](decisions/0004-jwt-access-en-memoria-refresh-en-cookie.md).
 
+## App móvil (`apps/mobile`)
+
+Expo SDK 58 con React Native 0.88, expo-router y TypeScript estricto
+([apps/mobile](../apps/mobile/README.md)). Comparte con la web el contrato de la API
+(`api-client`), el dominio (`anatomy-domain`) y el núcleo del visor.
+
+- **Visor 3D** ([ADR 0041](decisions/0041-visor-movil-en-webview-con-viewer-core.md)).
+  `viewer-core` corre en una WebView con una página local de `viewer-bridge`. La interfaz es
+  nativa y habla con la página por un protocolo tipado de comandos y eventos.
+  - La app descarga y comprueba los modelos.
+  - La página solo lee archivos locales.
+- **Sesión** ([ADR 0042](decisions/0042-sesion-en-la-app-nativa.md)). Endpoints
+  `/auth/native/`. El refresh token se guarda en el llavero del dispositivo; el access token,
+  en memoria.
+- **Sin conexión** ([ADR 0043](decisions/0043-contenido-sin-conexion-y-sincronizacion.md)).
+  Un paquete por modelo 3D, comprobado con SHA-256 y con su versión. Lecturas con respaldo
+  local cuando no hay red. Cola de progreso idempotente que se sincroniza al recuperar la
+  conexión.
+
+```mermaid
+flowchart LR
+  subgraph App[App nativa]
+    UI[Pantallas y componentes nativos]
+    Q[TanStack Query + Zustand]
+    OF[Almacenamiento local:<br/>paquetes, caché, cola]
+    WV[WebView: página local<br/>viewer-core + three.js]
+  end
+  UI -- comandos --> WV
+  WV -- eventos --> UI
+  Q --> API[API /api/v1/]
+  Q -. sin red .-> OF
+  OF -- manifiesto y GLB locales --> WV
+```
+
 ## Paquetes compartidos (`packages/`)
 
-| Paquete          | Estado         | Contenido                                                                                        |
-| ---------------- | -------------- | ------------------------------------------------------------------------------------------------ |
-| `api-client`     | Fase 1         | Tipos generados desde OpenAPI, cliente `openapi-fetch`, `ApiError` y utilidades                  |
-| `viewer-core`    | Fase 3         | Núcleo del visor 3D sobre Three.js, independiente de React ([3D_ENGINE](3D_ENGINE.md), ADR 0018) |
-| `anatomy-domain` | Previsto (2-4) | Tipos y reglas del dominio anatómico compartidos por web y móvil                                 |
-| `design-system`  | Previsto (7)   | Tokens y componentes compartidos con la app móvil                                                |
-| `validation`     | Previsto (7)   | Validaciones de formularios compartidas                                                          |
-| `shared-types`   | Previsto       | Solo tipos que no procedan de la API (los de la API los genera `api-client`)                     |
+| Paquete          | Estado      | Contenido                                                                                                                                                          |
+| ---------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `api-client`     | Fase 1      | Tipos generados desde OpenAPI, cliente `openapi-fetch`, `ApiError` y utilidades                                                                                    |
+| `viewer-core`    | Fase 3      | Núcleo del visor 3D sobre Three.js, independiente de React ([3D_ENGINE](3D_ENGINE.md), ADR 0018)                                                                   |
+| `anatomy-domain` | Fase 7      | Ficha por tipo, vocabulario del atlas, ayudas de las evaluaciones y datos FICTICIOS de prueba, compartidos por web y móvil                                         |
+| `viewer-bridge`  | Fase 7      | Página del visor para la WebView de la app y protocolo tipado entre la app y la página (ADR 0041)                                                                  |
+| `design-system`  | Por decidir | Los tokens del [sistema de diseño](DESIGN_SYSTEM.md) se replican en la app (`apps/mobile/src/theme`): compartir componentes entre web y nativo no compensa todavía |
+| `validation`     | Por decidir | Las validaciones de formularios las hace el backend; la app solo comprueba campos obligatorios                                                                     |
+| `shared-types`   | Previsto    | Solo tipos que no procedan de la API (los de la API los genera `api-client`)                                                                                       |
 
 Herramientas (`tools/`, fuera del código que se distribuye):
 
@@ -227,12 +263,12 @@ ANATOMY-LAB-3D/
 │   │   ├── vite-plugins/         [F3] decodificadores y dev-assets del visor
 │   │   └── src/ app/ components/ features/ hooks/ i18n/ layouts/
 │   │            services/ stores/ styles/ test/ utils/
-│   └── mobile/                   [F7] React Native + Expo (hoy, solo el plan)
+│   └── mobile/                   [F7] React Native + Expo: app/, src/, e2e/ (Maestro)
 ├── packages/
 │   ├── api-client/               [F1] contrato OpenAPI y cliente tipado
 │   ├── viewer-core/              [F3] núcleo del visor 3D (Three.js, sin React)
-│   └── anatomy-domain/ design-system/ validation/
-│       shared-types/             [F4-F7]
+│   ├── viewer-bridge/            [F7] visor para la WebView de la app
+│   └── anatomy-domain/           [F7] dominio compartido por web y móvil
 ├── assets/anatomy/               [F2-F3] manifiestos y activos optimizados por región
 ├── infrastructure/
 │   ├── docker/                   [F1] Dockerfiles de backend y web
@@ -243,7 +279,7 @@ ANATOMY-LAB-3D/
 ├── scripts/                      verificación del entorno (Windows y Linux/macOS)
 ├── tests/e2e/                    [F1] Playwright sobre el stack completo
 ├── tools/asset-pipeline/         [F3] herramientas de activos 3D (desarrollo)
-├── .github/workflows/ci.yml      [F1] integración continua
+├── .github/workflows/            [F1] ci.yml (integración continua); [F7] mobile.yml (Android e iOS)
 ├── docker-compose.yml
 ├── pnpm-workspace.yaml
 ├── package.json
@@ -263,24 +299,29 @@ ANATOMY-LAB-3D/
 | `docs/setup/` y `docs/reports/`                   | Guía de instalación e informes de fase                                                |
 | `tests/e2e/` como paquete del espacio de trabajo  | Playwright con sus propias dependencias                                               |
 | `.github/workflows/`                              | Integración continua (sección 4.5)                                                    |
+| `packages/viewer-bridge/`                         | El visor de la web dentro de la WebView de la app (ADR 0041)                          |
+| `apps/mobile/e2e/`                                | Flujos táctiles de Maestro y scripts de la CI nativa (ADR 0044)                       |
 
 ## Versiones de referencia
 
-| Componente      | Versión | Componente                    | Versión    |
-| --------------- | ------- | ----------------------------- | ---------- |
-| Node.js         | 24 LTS  | Python                        | 3.13       |
-| pnpm            | 10.34   | Django                        | 5.2 LTS    |
-| TypeScript      | 6.0     | Django REST Framework         | 3.18       |
-| React           | 19.3    | djangorestframework-simplejwt | 5.5        |
-| Vite            | 8.4     | drf-spectacular               | 0.30       |
-| Tailwind CSS    | 4.3     | Celery                        | 5.7        |
-| React Router    | 8.5     | psycopg                       | 3.3        |
-| TanStack Query  | 5.108   | PostgreSQL                    | 17         |
-| Zustand         | 5.1     | Redis                         | 7          |
-| Vitest          | 5.1     | pytest                        | 9.2        |
-| Playwright      | 1.65    | Ruff                          | 0.17       |
-| Three.js        | r187    | React Three Fiber / Drei      | 9.8 / 10.7 |
-| camera-controls | 3.1     | glTF Transform (herramientas) | 4.5        |
+| Componente      | Versión | Componente                    | Versión                                              |
+| --------------- | ------- | ----------------------------- | ---------------------------------------------------- |
+| Node.js         | 24 LTS  | Python                        | 3.13                                                 |
+| pnpm            | 10.34   | Django                        | 5.2 LTS                                              |
+| TypeScript      | 6.0     | Django REST Framework         | 3.18                                                 |
+| React           | 19.3    | djangorestframework-simplejwt | 5.5                                                  |
+| Vite            | 8.4     | drf-spectacular               | 0.30                                                 |
+| Tailwind CSS    | 4.3     | Celery                        | 5.7                                                  |
+| React Router    | 8.5     | psycopg                       | 3.3                                                  |
+| TanStack Query  | 5.108   | PostgreSQL                    | 17                                                   |
+| Zustand         | 5.1     | Redis                         | 7                                                    |
+| Vitest          | 5.1     | pytest                        | 9.2                                                  |
+| Playwright      | 1.65    | Ruff                          | 0.17                                                 |
+| Three.js        | r187    | React Three Fiber / Drei      | 9.8 / 10.7                                           |
+| camera-controls | 3.1     | glTF Transform (herramientas) | 4.5                                                  |
+| Expo SDK        | 58      | React Native                  | 0.88                                                 |
+| expo-router     | 58.1    | react-native-webview          | 14.0                                                 |
+| Jest (app)      | 30      | Maestro (CI nativa)           | El que instala la CI (se registra en cada ejecución) |
 
 ## Entornos
 

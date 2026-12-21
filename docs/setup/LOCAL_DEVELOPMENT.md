@@ -270,6 +270,30 @@ la práctica libre genera preguntas sobre ella:
 Las evaluaciones se configuran en la administración
 ([guía editorial](../anatomy/EDITORIAL_GUIDE.md#11-evaluaciones)).
 
+### App móvil (Fase 7)
+
+La app ([apps/mobile](../../apps/mobile/README.md)) usa el mismo backend.
+
+1. Con el stack en marcha, abre Metro:
+
+   ```powershell
+   pnpm --filter @anatomy-lab/mobile start
+   ```
+
+2. Abre la app con Expo Go (el teléfono en la misma red) o en un emulador de Android o un
+   simulador de iOS.
+   - La app toma la dirección del equipo de Metro: la API en el puerto 8000 y los modelos en el 5173.
+   - En el emulador de Android, el equipo es `10.0.2.2`.
+   - Para otras direcciones: `EXPO_PUBLIC_API_URL` y `EXPO_PUBLIC_ASSET_URL`.
+3. El backend de desarrollo admite `localhost`, `127.0.0.1` y `backend`. Para probar desde un
+   teléfono o desde el emulador, añade su dirección a `DJANGO_ALLOWED_HOSTS` en `.env`, por
+   ejemplo `DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,backend,10.0.2.2,192.168.1.20`.
+4. Para una compilación nativa propia, `pnpm exec expo prebuild` (desde `apps/mobile`) genera
+   `android/` e `ios/`. iOS necesita macOS y Xcode.
+
+Las pruebas de la app (`pnpm --filter @anatomy-lab/mobile test`) no necesitan el stack. Las de
+Android e iOS corren en la CI ([ADR 0044](../decisions/0044-pruebas-de-la-app-en-android-e-ios.md)).
+
 ### Correos en desarrollo
 
 En desarrollo no se envían correos: Django guarda cada uno como archivo en

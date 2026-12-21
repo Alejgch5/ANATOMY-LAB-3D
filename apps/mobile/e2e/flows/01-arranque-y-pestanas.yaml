@@ -17,7 +17,10 @@ name: Arranque y pestañas
 - extendedWaitUntil:
     visible: '.*Recorrido de ejemplo del nervio.*'
     timeout: 30000
-- assertVisible: 'Inicia sesión para hacer evaluaciones, casos y prácticas.'
+- scrollUntilVisible:
+    element: 'Inicia sesión para hacer evaluaciones, casos y prácticas.'
+    direction: DOWN
+    timeout: 20000
 - tapOn: 'Progreso'
 - assertVisible: 'Inicia sesión para guardar y ver tu progreso.'
 - tapOn: 'Cuenta'

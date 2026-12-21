@@ -9,7 +9,6 @@ name: Atlas y ficha
 - extendedWaitUntil:
     visible: '.*Nervio de ejemplo.*'
     timeout: 30000
-- hideKeyboard
 - tapOn: '.*Nervio de ejemplo.*'
 - extendedWaitUntil:
     visible:

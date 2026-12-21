@@ -10,7 +10,8 @@ name: Sin conexión con el servidor
 - extendedWaitUntil:
     visible: '.*Nervio de ejemplo.*'
     timeout: 30000
-- hideKeyboard
+# Se vuelve a abrir la app: el teclado tapa la barra de pestañas.
+- launchApp
 - tapOn: 'Modelos 3D'
 - tapOn: '.*Modelo de ejemplo del brazo.*'
 - runFlow: ../subflows/esperar-visor.yaml

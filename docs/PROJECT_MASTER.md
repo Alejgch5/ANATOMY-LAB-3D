@@ -2,7 +2,7 @@
 
 > Resumen operativo del documento maestro de desarrollo (v1.0, diciembre de 2026) y estado
 > actual del proyecto. Es el punto de entrada a la documentación; el detalle vive en los
-> documentos enlazados. Última actualización: cierre de la Fase 3 (diciembre de 2026).
+> documentos enlazados. Última actualización: Fase 7, aplicación móvil (21 de diciembre de 2026).
 
 ## Visión
 
@@ -48,15 +48,16 @@ producción. Detalle en [ARCHITECTURE](ARCHITECTURE.md).
 
 ## Estado actual
 
-| Fase | Nombre             | Estado                                                                                                                     |
-| ---- | ------------------ | -------------------------------------------------------------------------------------------------------------------------- |
-| 1    | Fundamentos        | **Completada** (pendiente de verificación en Windows 11 por el equipo)                                                     |
-| 2    | Modelo anatómico   | **Completada** ([informe](reports/PHASE_2_REPORT.md))                                                                      |
-| 3    | Motor 3D           | **Completada** ([informe](reports/PHASE_3_REPORT.md))                                                                      |
-| 4    | Integración        | **Completada** ([informe](reports/PHASE_4_REPORT.md)): primera demostración funcional con datos ficticios                  |
-| 5    | Aprendizaje        | **Completada** ([informe](reports/PHASE_5_REPORT.md)): plataforma académica funcional con contenido didáctico ficticio     |
-| 6    | Evaluaciones       | **Completada** ([informe](reports/PHASE_6_REPORT.md)): anatomía real y laboratorio de evaluación; casos clínicos ficticios |
-| 7-10 | Móvil → Producción | No iniciadas; requieren autorización                                                                                       |
+| Fase | Nombre                     | Estado                                                                                                                                                                         |
+| ---- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1    | Fundamentos                | **Completada** (pendiente de verificación en Windows 11 por el equipo)                                                                                                         |
+| 2    | Modelo anatómico           | **Completada** ([informe](reports/PHASE_2_REPORT.md))                                                                                                                          |
+| 3    | Motor 3D                   | **Completada** ([informe](reports/PHASE_3_REPORT.md))                                                                                                                          |
+| 4    | Integración                | **Completada** ([informe](reports/PHASE_4_REPORT.md)): primera demostración funcional con datos ficticios                                                                      |
+| 5    | Aprendizaje                | **Completada** ([informe](reports/PHASE_5_REPORT.md)): plataforma académica funcional con contenido didáctico ficticio                                                         |
+| 6    | Evaluaciones               | **Completada** ([informe](reports/PHASE_6_REPORT.md)): anatomía real y laboratorio de evaluación; casos clínicos ficticios                                                     |
+| 7    | Aplicación móvil           | **En curso** (autorizada el 21-12-2026; [informe](reports/PHASE_7_REPORT.md)): app Android e iOS con visor 3D, aprendizaje, evaluaciones, progreso, descargas y sincronización |
+| 8-10 | Universidades → Producción | No iniciadas; requieren autorización                                                                                                                                           |
 
 Lo que existe hoy:
 
@@ -107,20 +108,20 @@ haya un revisor designado, y los textos didácticos reales necesitan autores y e
 
 ## Módulos funcionales
 
-| #   | Módulo                          | Fase prevista                                                                                  |
-| --- | ------------------------------- | ---------------------------------------------------------------------------------------------- |
-| 01  | Atlas anatómico                 | 2-4                                                                                            |
-| 02  | Disección virtual               | 3 (visor) y 5 (disección guiada, hecha)                                                        |
-| 03  | Relaciones anatómicas           | 2-4                                                                                            |
-| 04  | Biblioteca anatómica            | 5 (hecho: glosario, imágenes y bibliografía)                                                   |
-| 05  | Neuroanatomía                   | **Aprobada desde la Fase 3** (aclaración del 13-12-2026); progresiva tras esqueleto y músculos |
-| 06  | Anatomía radiológica            | Sin fase; **propuesta**: 6                                                                     |
-| 07  | Anatomía clínica                | 6                                                                                              |
-| 08  | Evaluaciones (incluido Spotter) | 6                                                                                              |
-| 09  | Aula virtual                    | 8 (las lecciones, hechas en la 5; los cursos, en la 8)                                         |
-| 10  | Seguimiento                     | 5 (básico, hecho) y 6 (estadísticas y dominio)                                                 |
-| 11  | Tutor anatómico                 | Sin fase; **propuesta**: tras la 6, con proveedor de IA por decidir                            |
-| 12  | Contenido offline               | 7 (móvil); web, **propuesta**: 7                                                               |
+| #   | Módulo                          | Fase prevista                                                                                                         |
+| --- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| 01  | Atlas anatómico                 | 2-4                                                                                                                   |
+| 02  | Disección virtual               | 3 (visor) y 5 (disección guiada, hecha)                                                                               |
+| 03  | Relaciones anatómicas           | 2-4                                                                                                                   |
+| 04  | Biblioteca anatómica            | 5 (hecho: glosario, imágenes y bibliografía)                                                                          |
+| 05  | Neuroanatomía                   | **Aprobada desde la Fase 3** (aclaración del 13-12-2026); progresiva tras esqueleto y músculos                        |
+| 06  | Anatomía radiológica            | Sin fase; **propuesta**: 6                                                                                            |
+| 07  | Anatomía clínica                | 6                                                                                                                     |
+| 08  | Evaluaciones (incluido Spotter) | 6                                                                                                                     |
+| 09  | Aula virtual                    | 8 (las lecciones, hechas en la 5; los cursos, en la 8)                                                                |
+| 10  | Seguimiento                     | 5 (básico, hecho) y 6 (estadísticas y dominio)                                                                        |
+| 11  | Tutor anatómico                 | Sin fase; **propuesta**: tras la 6, con proveedor de IA por decidir                                                   |
+| 12  | Contenido offline               | 7 (móvil, hecho: paquetes por modelo, versiones, espacio, borrado y sincronización); web, **propuesta**: más adelante |
 
 Las propuestas están razonadas en [ROADMAP](ROADMAP.md) y requieren aprobación.
 
@@ -154,7 +155,7 @@ Ver [ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md) y [LICENSING](LICENSING.md).
 | Proveedor de pagos                                                                                                                                                                                                                                                     | Fase 9                                                                       |
 | Licencia del repositorio (hoy `UNLICENSED`, todos los derechos reservados)                                                                                                                                                                                             | Publicar código o aceptar contribuciones externas                            |
 | Proveedores de alojamiento, dominio y CDN                                                                                                                                                                                                                              | Fase 10                                                                      |
-| Cuentas de desarrollador de Apple y Google                                                                                                                                                                                                                             | Fase 7                                                                       |
+| Cuentas de desarrollador de Apple y Google, firma de la app e identificador definitivo (hoy `com.anatomylab3d.app`, provisional)                                                                                                                                       | Publicar la app en las tiendas                                               |
 | Migración de Node 24 a Node 26 (sin Corepack)                                                                                                                                                                                                                          | Antes de abril de 2028 ([ADR 0001](decisions/0001-monorepo-pnpm-node-24.md)) |
 
 ## Decisiones del responsable del proyecto

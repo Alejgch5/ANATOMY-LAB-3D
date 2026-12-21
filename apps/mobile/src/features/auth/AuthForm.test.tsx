@@ -51,6 +51,18 @@ describe('inicio de sesión', () => {
     expect(router.back).toHaveBeenCalled();
   });
 
+  it('Intro en la contraseña envía el formulario', async () => {
+    const fetch = mockFetch().on('POST', '/api/v1/auth/native/login/', { body: session() });
+    await renderWithClient(<AuthForm mode="login" />);
+
+    await fill('auth-email', 'estudiante.ficticia@example.com');
+    await fill('auth-password', 'Ficticia-Segura-2026!');
+    await fireEvent(screen.getByTestId('auth-password'), 'submitEditing');
+
+    expect(fetch.calls.map((call) => call.path)).toEqual(['/api/v1/auth/native/login/']);
+    expect(useSessionStore.getState().status).toBe('authenticated');
+  });
+
   it('explica las credenciales incorrectas y la falta de conexión', async () => {
     mockFetch()
       .on('POST', '/api/v1/auth/native/login/', {

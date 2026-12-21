@@ -17,9 +17,8 @@ name: Registro y actividad guiada
 - tapOn:
     id: auth-password
 - inputText: 'Ficticia-Segura-2026!'
-- hideKeyboard
-- tapOn:
-    id: auth-submit
+# Intro en el último campo envía el formulario (el botón puede quedar bajo el teclado).
+- pressKey: Enter
 - extendedWaitUntil:
     visible:
       id: signed-in-as

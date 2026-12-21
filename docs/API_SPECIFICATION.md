@@ -1,12 +1,13 @@
 # Especificación de la API
 
-> API REST de ANATOMY LAB 3D, versión del contrato **1.6.0** (1.0.0 en la Fase 1; la Fase 2
+> API REST de ANATOMY LAB 3D, versión del contrato **1.7.0** (1.0.0 en la Fase 1; la Fase 2
 > añade el módulo anatómico, la Fase 3 el nombre de la estructura en cada nodo del
 > manifiesto, la Fase 4 el recuento de regiones con sus subregiones y el filtro de activos
 > por región con subregiones, la Fase 5 los correos de la cuenta, el aprendizaje, el
-> progreso, el glosario, la bibliografía citada y las imágenes, y la Fase 6 la revisión
+> progreso, el glosario, la bibliografía citada y las imágenes, la Fase 6 la revisión
 > académica, la verificación obligatoria del correo, el laboratorio de evaluación, los casos
-> clínicos y las estructuras dominadas, sin cambios incompatibles). La fuente de verdad es el
+> clínicos y las estructuras dominadas, y la Fase 7 la sesión de la app nativa, los paquetes
+> sin conexión y la sincronización del progreso, sin cambios incompatibles). La fuente de verdad es el
 > esquema OpenAPI que genera el backend: `packages/api-client/openapi/schema.yaml`. Este
 > documento explica las convenciones y resume los endpoints. Los ejemplos son respuestas
 > reales del entorno de desarrollo con datos ficticios.
@@ -195,6 +196,38 @@ La contraseña nueva sigue las reglas del registro (errores en `password`). El e
 verificación caduca a los 3 días y deja de valer si cambia el correo; el de restablecimiento,
 a la hora, y es de un solo uso. Como máximo se envía un correo de cada tipo por cuenta y
 minuto, sin que cambie la respuesta.
+
+### Sesión de la app nativa (Fase 7, 1.7.0)
+
+Para la app Android e iOS ([ADR 0042](decisions/0042-sesion-en-la-app-nativa.md)). Son las
+mismas cuentas y los mismos tokens que la web, con dos diferencias:
+
+- El refresh token viaja **en el cuerpo**, nunca en una cookie. La app lo guarda en el llavero
+  del dispositivo.
+- No se exige `X-Requested-With`: sin credenciales que el navegador envíe solo, no hay CSRF.
+
+| Método y ruta                        | Cuerpo                    | Respuesta                             |
+| ------------------------------------ | ------------------------- | ------------------------------------- |
+| `POST /api/v1/auth/native/register/` | El del registro web       | `201` con la sesión                   |
+| `POST /api/v1/auth/native/login/`    | `{ "email", "password" }` | `200` con la sesión                   |
+| `POST /api/v1/auth/native/refresh/`  | `{ "refresh" }`           | `200` con una sesión nueva (rotación) |
+| `POST /api/v1/auth/native/logout/`   | `{ "refresh" }`           | `204`. Idempotente                    |
+
+```json
+{
+  "access": "eyJ...",
+  "access_expires_in": 600,
+  "refresh": "eyJ...",
+  "refresh_expires_in": 604800,
+  "user": { "...": "el mismo objeto que /users/me/" }
+}
+```
+
+- Las caducidades vienen en segundos.
+- El registro y el inicio de sesión comparten el límite `auth` de la web.
+- La renovación invalida el refresh token recibido. Presentar uno ya rotado cierra todas las
+  sesiones del usuario ([ADR 0017](decisions/0017-deteccion-de-reutilizacion-de-refresh-tokens.md)).
+- Un refresh token no válido responde `401`.
 
 ## Módulo anatómico (Fase 2)
 
@@ -481,6 +514,100 @@ Desde 1.6.0 cada estructura de `/progress/structures/` añade lo del laboratorio
 `last_assessed_at` y `mastered_at`. Una estructura pasa a `MASTERED` con tres respuestas correctas
 seguidas y vuelve a su nivel anterior con un fallo (ADR 0040).
 
+### Sincronización del progreso hecho sin conexión (Fase 7, 1.7.0)
+
+`POST /api/v1/progress/sync/` (requiere sesión). La app envía en lotes los pasos vistos y las
+actividades completadas sin conexión
+([ADR 0043](decisions/0043-contenido-sin-conexion-y-sincronizacion.md)):
+
+```json
+{
+  "events": [
+    {
+      "id": "7b1e…",
+      "type": "STEP",
+      "kind": "TOUR",
+      "slug": "ficticio-recorrido-nervio",
+      "version": 1,
+      "position": 2,
+      "occurred_at": "2026-12-21T10:05:00Z"
+    },
+    {
+      "id": "9c2f…",
+      "type": "COMPLETE",
+      "kind": "TOUR",
+      "slug": "ficticio-recorrido-nervio",
+      "occurred_at": "2026-12-21T10:07:00Z"
+    }
+  ]
+}
+```
+
+**Eventos**
+
+- Hasta 200 por petición.
+- `kind`: `LESSON`, `TOUR` o `DISSECTION`.
+- `version` y `position` son obligatorios en `STEP`.
+- Se aplican en el orden de `occurred_at`, con esa fecha.
+
+**Resultados**
+
+La respuesta da el resultado de cada evento, en el orden recibido:
+
+```json
+{
+  "results": [
+    { "id": "7b1e…", "status": "APPLIED", "reason": null, "previous": null },
+    { "id": "9c2f…", "status": "REJECTED", "reason": "not_published", "previous": null }
+  ]
+}
+```
+
+- `APPLIED`: se aplicó.
+- `DUPLICATE`: ese identificador ya se había recibido.
+  - `previous` da el resultado de entonces y, si se rechazó, `reason` da su motivo: la app
+    pudo perder la primera respuesta.
+  - La petición es **idempotente**: reenviar un lote no aplica nada dos veces.
+- `REJECTED`, con uno de estos motivos:
+  - `not_published`: la actividad se retiró;
+  - `stale_version`: un paso de otra versión;
+  - `step_out_of_range`;
+  - `future`: más de 5 minutos por delante del servidor;
+  - `too_old`: más de 30 días.
+
+Completar una actividad se acepta aunque haya cambiado de versión. El progreso nunca retrocede:
+`last_activity_at` y el visto de las estructuras conservan la fecha más reciente.
+
+## Contenido sin conexión (Fase 7, 1.7.0)
+
+Lectura pública, como el atlas
+([ADR 0043](decisions/0043-contenido-sin-conexion-y-sincronizacion.md)). Hay un paquete por
+modelo 3D aprobado: el modelo, su manifiesto, las fichas de sus estructuras con sus relaciones,
+los catálogos y sus actividades publicadas.
+
+| Método y ruta                             | Uso                                                                                         |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `GET /api/v1/offline/packs/`              | Paquetes disponibles                                                                        |
+| `GET /api/v1/offline/packs/{id}/`         | Descriptor de un paquete (`id` es el del modelo 3D)                                         |
+| `GET /api/v1/offline/packs/{id}/content/` | Contenido en JSON comprimido con gzip; `ETag` y `X-Content-SHA256` llevan `content_version` |
+
+**Descriptor**
+
+- `asset_version`.
+- `content_version`: el SHA-256 del JSON canónico del contenido.
+- `content_bytes` (sin comprimir).
+- `structures` y `activities` (cuántas hay).
+- `format_version`: hoy, `1`.
+- `files`: los del modelo, por nivel de detalle, con URL, tamaño y SHA-256.
+- `provenance`.
+
+**Contenido**
+
+- Con `If-None-Match` igual a la versión responde `304` (comparación débil: gzip marca el ETag
+  como `W/`).
+- La versión se calcula una vez por estado de publicación y se guarda 10 minutos en la caché.
+- El contenido FICTICIO solo se ofrece donde la web lo muestra.
+
 ## Laboratorio de evaluación (Fase 6, 1.6.0)
 
 [ADR 0040](decisions/0040-laboratorio-de-evaluacion.md). Las evaluaciones publicadas son de
@@ -652,7 +779,9 @@ const { data, error, response } = await api.GET('/api/v1/health/');
 if (!data) throw toApiError(response.status, error);
 ```
 
-La web añade encima el token y la renovación automática (`apps/web/src/services/`).
+La web añade encima el token y la renovación automática (`apps/web/src/services/`). La app
+móvil usa el mismo cliente con los endpoints nativos de sesión y su propio middleware de token
+(`apps/mobile/src/services/`).
 
 ## Regenerar el contrato
 

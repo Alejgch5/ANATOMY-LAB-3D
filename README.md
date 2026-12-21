@@ -4,17 +4,26 @@ Plataforma universitaria integral para estudiar anatomía humana con modelos
 tridimensionales interactivos y académicamente fundamentados. Web, Android e iOS.
 _Explora. Comprende. Relaciona. Aprende._
 
-> **Estado: Fase 6 completada — anatomía real y laboratorio de evaluación.** Sobre la plataforma
-> de las Fases 1 a 5 (autenticación, base de conocimiento con flujo editorial, visor 3D, atlas,
-> aprendizaje, biblioteca y progreso) ya está la **anatomía humana real** de las fuentes
-> verificadas: BodyParts3D 4.0 (esqueleto y cuerpo completo), Z-Anatomy y el cuerpo femenino del
-> Human Reference Atlas, con las relaciones de FMA 5.1.0 (unas 2400 estructuras y cuatro
-> modelos 3D). Es contenido real **pendiente de revisión académica**, y así se muestra. Encima,
-> el **laboratorio de evaluación** (`/evaluations`): preguntas generadas desde esa anatomía
-> (sistemas, regiones, relaciones, identificación 3D y spotter), práctica y examen con tiempo,
-> resultados, estadísticas y estructuras dominadas, y casos clínicos editoriales. Las lecciones,
-> las evaluaciones de ejemplo y los casos siguen siendo FICTICIOS de desarrollo. Ver la
-> [hoja de ruta](docs/ROADMAP.md) y el [informe de la Fase 6](docs/reports/PHASE_6_REPORT.md).
+> **Estado: Fase 7 en curso: aplicación móvil.**
+>
+> - **Base** (Fases 1 a 6): autenticación, base de conocimiento con flujo editorial, visor 3D,
+>   atlas, aprendizaje, biblioteca, progreso y laboratorio de evaluación.
+> - **Anatomía humana real** de fuentes verificadas: BodyParts3D 4.0, Z-Anatomy y el Human
+>   Reference Atlas, con las relaciones de FMA 5.1.0. Está **pendiente de revisión académica**,
+>   y así se muestra.
+> - **App Android e iOS** (`apps/mobile`, Expo SDK 58). El mismo núcleo del visor 3D en una
+>   WebView, con toques, aislamiento, capas y vistas. Además:
+>   - atlas con fichas;
+>   - actividades guiadas, evaluaciones, casos y práctica;
+>   - progreso y sesión en el llavero del dispositivo;
+>   - descargas sin conexión con versiones y gestión del espacio;
+>   - sincronización del progreso al recuperar la conexión.
+> - **Pruebas**: Jest para la app y, en la CI, flujos táctiles de Maestro en el emulador de
+>   Android y el simulador de iOS.
+> - Las lecciones, las evaluaciones de ejemplo y los casos siguen siendo FICTICIOS de
+>   desarrollo.
+>
+> Ver la [hoja de ruta](docs/ROADMAP.md) y el [informe de la Fase 7](docs/reports/PHASE_7_REPORT.md).
 
 ## Inicio rápido
 
@@ -51,23 +60,25 @@ docker compose down                                            # detener
 
 ## Tecnología
 
-| Capa            | Tecnología                                                                                                                                         |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Web             | React 19, TypeScript 6 (estricto), Vite 8, Tailwind CSS 4, Zustand, TanStack Query, React Router 8                                                 |
-| Visor 3D        | Three.js r187, React Three Fiber 9, Drei 10, camera-controls; GLB/glTF con Draco, KTX2 y Meshopt; núcleo propio sin React (`packages/viewer-core`) |
-| Móvil (Fase 7)  | React Native + Expo                                                                                                                                |
-| Backend         | Python 3.13, Django 5.2 LTS, Django REST Framework, JWT, Celery, OpenAPI                                                                           |
-| Datos           | PostgreSQL 17, Redis 7                                                                                                                             |
-| Infraestructura | Docker Compose, GitHub Actions; Cloudflare y almacenamiento S3 compatible en producción                                                            |
+| Capa            | Tecnología                                                                                                                                          |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Web             | React 19, TypeScript 6 (estricto), Vite 8, Tailwind CSS 4, Zustand, TanStack Query, React Router 8                                                  |
+| Visor 3D        | Three.js r187, React Three Fiber 9, Drei 10, camera-controls; GLB/glTF con Draco, KTX2 y Meshopt; núcleo propio sin React (`packages/viewer-core`)  |
+| Móvil           | React Native 0.88 con Expo SDK 58 y expo-router; visor 3D con `viewer-core` en una WebView (`packages/viewer-bridge`); `expo-secure-store`; Maestro |
+| Backend         | Python 3.13, Django 5.2 LTS, Django REST Framework, JWT, Celery, OpenAPI                                                                            |
+| Datos           | PostgreSQL 17, Redis 7                                                                                                                              |
+| Infraestructura | Docker Compose, GitHub Actions; Cloudflare y almacenamiento S3 compatible en producción                                                             |
 
 ## Estructura
 
 ```text
 apps/backend         API Django (monolito modular)
 apps/web             Aplicación web React
-apps/mobile          Aplicación móvil (Fase 7; hoy, su plan)
+apps/mobile          Aplicación Android e iOS (Expo)
 packages/api-client  Contrato OpenAPI y cliente TypeScript tipado
 packages/viewer-core Núcleo del visor 3D (Three.js, sin React)
+packages/viewer-bridge  Visor 3D para la WebView de la app y su protocolo
+packages/anatomy-domain Dominio anatómico compartido por la web y la app
 tools/asset-pipeline Modelos 3D: ficticio de desarrollo, esqueleto de BodyParts3D e inspección de GLB
 infrastructure       Dockerfiles (y, en la Fase 10, despliegue y monitorización)
 scripts              Verificación del entorno (Windows y Linux/macOS)

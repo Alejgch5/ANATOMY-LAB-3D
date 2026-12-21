@@ -95,7 +95,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
       </AppText>
       {message ? <Notice tone="danger" text={message} testID="auth-error" /> : null}
       <View style={styles.form}>
-        {FIELDS[mode].map((field) => (
+        {FIELDS[mode].map((field, index, fields) => (
           <TextField
             key={field}
             label={t(LABELS[field])}
@@ -111,6 +111,9 @@ export function AuthForm({ mode }: { mode: Mode }) {
             textContentType={
               field === 'password' ? 'password' : field === 'email' ? 'emailAddress' : undefined
             }
+            // Intro en el último campo envía el formulario.
+            returnKeyType={index === fields.length - 1 ? 'go' : 'next'}
+            onSubmitEditing={index === fields.length - 1 ? () => void submit() : undefined}
             testID={`auth-${field}`}
           />
         ))}

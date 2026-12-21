@@ -10,7 +10,8 @@ name: Descargas sin conexión
     visible: '.*Modelo de ejemplo del brazo.*'
     timeout: 30000
 - assertVisible: 'Todo el progreso está sincronizado.'
-- tapOn: 'Descargar'
+# Hay un botón por modelo: su nombre accesible dice cuál descarga.
+- tapOn: 'Descargar: .*Modelo de ejemplo del brazo.*'
 - extendedWaitUntil:
     visible: 'Al día'
     timeout: 120000

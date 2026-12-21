@@ -13,8 +13,8 @@
 | 3    | Motor 3D         | Visor 3D funcional                                               | **Completada** ([informe](reports/PHASE_3_REPORT.md)) |
 | 4    | Integración      | Atlas 3D conectado a la base de datos (**primera demostración**) | **Completada** ([informe](reports/PHASE_4_REPORT.md)) |
 | 5    | Aprendizaje      | Plataforma académica funcional                                   | **Completada** ([informe](reports/PHASE_5_REPORT.md)) |
-| 6    | Evaluaciones     | Laboratorio de evaluación                                        | Pendiente                                             |
-| 7    | Aplicación móvil | Aplicación móvil funcional                                       | Pendiente                                             |
+| 6    | Evaluaciones     | Laboratorio de evaluación                                        | **Completada** ([informe](reports/PHASE_6_REPORT.md)) |
+| 7    | Aplicación móvil | Aplicación móvil funcional                                       | **En curso** ([avance](reports/PHASE_7_REPORT.md))    |
 | 8    | Universidades    | Plataforma universitaria                                         | Pendiente                                             |
 | 9    | Monetización     | Modelo de negocio implementado                                   | Pendiente                                             |
 | 10   | Producción       | Producto preparado para el lanzamiento                           | Pendiente                                             |
@@ -194,8 +194,38 @@ modelos sin nombres y otras medidas: ADR 0040).
 
 ### Fase 7. Aplicación móvil
 
-React Native, navegación, visor, descargas y sincronización. Empieza con el spike de la
-tecnología 3D móvil ([apps/mobile](../apps/mobile/README.md)).
+React Native, navegación, visor, descargas y sincronización
+([apps/mobile](../apps/mobile/README.md)).
+
+1. **Spike del visor 3D — hecho** ([ADR 0041](decisions/0041-visor-movil-en-webview-con-viewer-core.md),
+   [mediciones](performance/MOBILE_SPIKE.md)). El núcleo de la web (`viewer-core`) en una
+   WebView con un protocolo tipado (`packages/viewer-bridge`). React Three Fiber para navegador
+   no funciona en React Native, y nada justifica Unity.
+2. **Backend para clientes nativos — hecho**, contrato 1.7.0:
+   - sesión con el refresh token en el cuerpo ([ADR 0042](decisions/0042-sesion-en-la-app-nativa.md));
+   - paquetes sin conexión por modelo 3D, con versión de contenido por SHA-256;
+   - sincronización idempotente del progreso ([ADR 0043](decisions/0043-contenido-sin-conexion-y-sincronizacion.md)).
+3. **App Expo — hecha**:
+   - Navegación táctil por pestañas.
+   - Atlas con búsqueda, sistemas y regiones, y fichas por tipo (el dominio compartido con la
+     web está en `packages/anatomy-domain`).
+   - Visor 3D táctil con selección, aislamiento, capas, vistas y ficha.
+   - Actividades guiadas con la escena de cada paso.
+   - Evaluaciones, práctica libre y casos clínicos.
+   - Progreso, cuenta con sesión en el llavero y ajustes.
+4. **Contenido sin conexión — hecho**:
+   - descarga de modelos y fichas con comprobación SHA-256;
+   - control de versiones (solo se actualiza lo que cambió) y gestión del espacio;
+   - borrado y caché de modelos;
+   - cola de progreso sincronizada al recuperar la conexión.
+5. **Pruebas en Android e iOS** ([ADR 0044](decisions/0044-pruebas-de-la-app-en-android-e-ios.md)):
+   - flujos táctiles de Maestro en el emulador y el simulador de la CI;
+   - memoria con el visor abierto;
+   - recorrido sin servidor.
+
+Pendiente de decisiones del responsable: los dispositivos de referencia (medidas en
+dispositivos reales), las cuentas de desarrollador de Apple y Google, la firma y el
+identificador definitivo de la app.
 
 ### Fase 8. Universidades
 

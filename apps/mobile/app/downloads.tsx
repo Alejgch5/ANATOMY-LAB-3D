@@ -113,6 +113,7 @@ function PackRow({
         {onDownload && (status === 'available' || status === 'outdated') ? (
           <Button
             label={status === 'outdated' ? t('downloads.update') : t('downloads.download')}
+            accessibilityLabel={`${status === 'outdated' ? t('downloads.update') : t('downloads.download')}: ${title}`}
             busy={running}
             onPress={onDownload}
             testID={`${testID}-download`}
@@ -121,6 +122,7 @@ function PackRow({
         {onRemove ? (
           <Button
             label={t('downloads.remove')}
+            accessibilityLabel={`${t('downloads.remove')}: ${title}`}
             variant="danger"
             disabled={running}
             onPress={onRemove}

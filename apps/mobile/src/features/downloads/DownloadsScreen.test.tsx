@@ -64,7 +64,8 @@ describe('descargas sin conexión', () => {
     expect(await screen.findByText('[FICTICIO] Modelo de ejemplo')).toBeOnTheScreen();
     expect(screen.getByText(/1 estructura · 0 actividades/)).toBeOnTheScreen();
 
-    await fireEvent.press(screen.getByTestId(`${ROW}-download`));
+    // El botón dice qué modelo descarga (lectores de pantalla y pruebas en el dispositivo).
+    await fireEvent.press(screen.getByLabelText('Descargar: [FICTICIO] Modelo de ejemplo'));
 
     expect(await screen.findByText('Al día')).toBeOnTheScreen();
     expect(readIndex().packs[ASSET_ID]?.contentVersion).toBe(makePack(text).content_version);

@@ -2,9 +2,65 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 [versionado semántico](https://semver.org/lang/es/). La versión del contrato de la API
-(hoy `1.5.0`) se versiona por separado ([API_SPECIFICATION](API_SPECIFICATION.md)).
+(hoy `1.7.0`) se versiona por separado ([API_SPECIFICATION](API_SPECIFICATION.md)).
 
 ## [Sin publicar]
+
+### Fase 7: aplicación móvil
+
+Aplicación Android e iOS con Expo SDK 58 y React Native 0.88 (`apps/mobile`). Contrato de la
+API 1.7.0, compatible ([informe de la Fase 7](reports/PHASE_7_REPORT.md)).
+
+#### Añadido
+
+- **Visor 3D móvil** ([ADR 0041](decisions/0041-visor-movil-en-webview-con-viewer-core.md)).
+  El núcleo de la web en una WebView (`packages/viewer-bridge`): una página HTML con three.js
+  y el decodificador Draco incluidos, cargada desde el dispositivo.
+  - Protocolo tipado de comandos y eventos, validado en los dos lados.
+  - La app descarga y comprueba los modelos; la página solo lee archivos locales.
+  - Toques con tolerancia táctil, selección, aislamiento, capas, vistas y escenas de los
+    pasos (con aviso de lo que falta en el modelo).
+- **Sesión de la app nativa** ([ADR 0042](decisions/0042-sesion-en-la-app-nativa.md)).
+  - `/api/v1/auth/native/{register,login,refresh,logout}/`, con el refresh token en el cuerpo.
+  - La app lo guarda en el llavero del dispositivo (`expo-secure-store`, solo en ese
+    dispositivo). El access token vive solo en memoria.
+  - Renovación única y modo sin conexión con el usuario guardado.
+- **Contenido sin conexión** ([ADR 0043](decisions/0043-contenido-sin-conexion-y-sincronizacion.md)).
+  - `/api/v1/offline/packs/`: un paquete por modelo 3D con fichas, relaciones, catálogos y
+    actividades, y versión de contenido por SHA-256 (ETag y gzip).
+  - Pantalla Descargas: descarga comprobada con SHA-256, actualización solo de lo que cambió,
+    espacio ocupado y libre, borrado y caché del visor.
+  - Atlas, fichas, visor y actividades funcionan sin conexión con lo descargado.
+- **Sincronización del progreso** (`POST /api/v1/progress/sync/`): eventos con identificador de
+  la app, idempotentes, aplicados con su fecha y con el resultado de cada uno (aplicado,
+  repetido o rechazado con su motivo).
+  - Cola local por usuario, que nunca se envía con la sesión de otra persona.
+  - Se envía al registrar un paso, al abrir la sesión, al recuperar la conexión y al volver a la
+    app.
+- **App**:
+  - Pestañas: atlas con búsqueda, sistemas y regiones; modelos 3D; aprender; progreso; cuenta.
+  - Fichas por tipo.
+  - Actividades guiadas con el visor.
+  - Evaluaciones publicadas, casos clínicos y práctica libre: opción múltiple, identificación
+    tocando el modelo y spotter con estaciones cronometradas.
+  - Progreso, ajustes (idioma, tema y detalle de los modelos) y créditos, en español e inglés.
+- **Dominio compartido** (`packages/anatomy-domain`): la ficha por tipo, el vocabulario del
+  atlas, las ayudas de las evaluaciones y los datos FICTICIOS de prueba, que usan la web y la
+  app.
+- **Pruebas en Android e iOS** ([ADR 0044](decisions/0044-pruebas-de-la-app-en-android-e-ios.md)):
+  - flujo de CI con el emulador de Android y el simulador de iOS;
+  - flujos táctiles de Maestro;
+  - memoria con el visor abierto;
+  - recorrido sin servidor y reconexión.
+
+#### Cambiado
+
+- El núcleo del visor acepta una tolerancia de clic por tipo de puntero (10 px en táctil) y un
+  `LoadingManager` en el analizador glTF.
+- La CI principal prueba el dominio compartido, el puente del visor y la app (Jest) y empaqueta
+  la app para Android e iOS.
+
+### Fase 6: anatomía real y laboratorio de evaluación
 
 Fase 6, anatomía real y laboratorio de evaluación (decisiones del responsable del 13-12-2026,
 del 15-12-2026 y del 16-12-2026: FMA como fuente de las relaciones, toda la anatomía en esta

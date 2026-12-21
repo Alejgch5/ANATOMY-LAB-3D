@@ -1,7 +1,8 @@
 # Pruebas
 
-> Estrategia y ejecución de las pruebas. Cifras de la última ejecución completa: cierre de la
-> Fase 3, 8 de diciembre de 2026 (Linux, en el entorno de desarrollo del proyecto).
+> Estrategia y ejecución de las pruebas. Las cifras del inventario son de la última ejecución
+> completa en GitHub Actions: Fase 7, 21 de diciembre de 2026 (commit `93fd6fc`). Las de la app
+> móvil son de la misma fecha, en el entorno de desarrollo.
 
 ## Principios
 
@@ -16,14 +17,18 @@
 
 ## Inventario
 
-| Suite             | Herramientas                                                         | Pruebas                                                                     | Cobertura                         | Umbral en la CI                                      |
-| ----------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------- | ---------------------------------------------------- |
-| Backend           | pytest, pytest-django, pytest-cov                                    | 391                                                                         | 97,17 %                           | 90 %                                                 |
-| Web               | Vitest, React Testing Library, jsdom                                 | 250                                                                         | 97,49 % sentencias, 87,43 % ramas | 90 % sentencias, 85 % ramas, 90 % funciones y líneas |
-| Núcleo del visor  | Vitest (Node, sin WebGL)                                             | 104                                                                         | 99,72 % sentencias, 93,89 % ramas | 90 % sentencias, 85 % ramas, 90 % funciones y líneas |
-| Herramientas 3D   | Vitest (Node)                                                        | 31 (1 solo con las fuentes de BodyParts3D y la versión de Node de `.nvmrc`) | —                                 | —                                                    |
-| Cliente de la API | Vitest                                                               | 3                                                                           | —                                 | —                                                    |
-| Extremo a extremo | Playwright (Chromium; en la CI, también Firefox y WebKit) y axe-core | 48 (31 de accesibilidad) por navegador                                      | —                                 | —                                                    |
+| Suite                                    | Herramientas                                                         | Pruebas                                                                     | Cobertura                         | Umbral en la CI                                      |
+| ---------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------- | ---------------------------------------------------- |
+| Backend                                  | pytest, pytest-django, pytest-cov                                    | 419                                                                         | 97 %                              | 90 %                                                 |
+| Web                                      | Vitest, React Testing Library, jsdom                                 | 240                                                                         | 96,72 % sentencias, 87,25 % ramas | 90 % sentencias, 85 % ramas, 90 % funciones y líneas |
+| Núcleo del visor                         | Vitest (Node, sin WebGL)                                             | 105                                                                         | 99,72 % sentencias, 93,9 % ramas  | Igual que la web                                     |
+| Dominio compartido (`anatomy-domain`)    | Vitest (Node)                                                        | 15                                                                          | 97,19 % sentencias, 91,66 % ramas | Igual que la web                                     |
+| Puente del visor móvil (`viewer-bridge`) | Vitest                                                               | 24                                                                          | 97,92 % sentencias, 97,47 % ramas | Igual que la web                                     |
+| App móvil                                | Jest (jest-expo), React Native Testing Library                       | 112                                                                         | 81,48 % sentencias, 73,85 % ramas | — (se ejecutan todas)                                |
+| Herramientas 3D                          | Vitest (Node)                                                        | 31 (1 solo con las fuentes de BodyParts3D y la versión de Node de `.nvmrc`) | —                                 | —                                                    |
+| Cliente de la API                        | Vitest                                                               | 3                                                                           | —                                 | —                                                    |
+| Extremo a extremo (web)                  | Playwright (Chromium; en la CI, también Firefox y WebKit) y axe-core | 48 por navegador                                                            | —                                 | —                                                    |
+| App en Android e iOS                     | Maestro en el emulador de Android y el simulador de iOS (CI)         | 8 flujos por plataforma                                                     | —                                 | —                                                    |
 
 ### Backend (`apps/backend/tests`)
 
@@ -150,6 +155,37 @@ triángulos o con índices fuera de la malla, el presupuesto de triángulos por 
 nivel, un nodo por malla con el material de su grupo (también las de contexto, sin estructura) y
 que el inventario versionado coincide con `hra_model.json` y con los GLB de `dev-assets`.
 
+### App móvil (`apps/mobile`)
+
+Jest con jest-expo y React Native Testing Library. Los módulos nativos se sustituyen por dobles
+en `apps/mobile/__mocks__`:
+
+- un sistema de archivos en memoria con SHA-256 real;
+- el llavero;
+- la red, que se cambia desde cada prueba;
+- los identificadores aleatorios.
+
+La red de la API se simula en el límite (`fetch`) con respuestas del contrato. Los datos son
+FICTICIOS: los compartidos están en `@anatomy-lab/anatomy-domain/testing`.
+
+| Archivo                                                                               | Qué cubre                                                                                                                                                                                                                                             |
+| ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `services/session.test.ts`, `features/auth/`                                          | Sesión nativa: arranque con el llavero, rotación del refresh token, sesión rechazada, modo sin conexión, inicio de sesión y registro                                                                                                                  |
+| `services/sync.test.ts`, `offline/syncQueue.test.ts`, `hooks/useSyncManager.test.tsx` | Cola de progreso: lotes de 200, rechazos y respuestas perdidas, sin red, eventos inválidos que no bloquean, envío compartido y por usuario; nunca con la sesión de otra persona; envío al abrir sesión, al recuperar la conexión y al volver a la app |
+| `offline/models.test.ts`, `offline/packs.test.ts`                                     | Descarga con SHA-256, manifiesto local, caché con límite, paquetes (contenido y modelo comprobados, sin espacio, formato más nuevo, actualización solo de lo que cambió, borrado que respeta la caché)                                                |
+| `features/anatomy/`                                                                   | Atlas, búsqueda y fichas con y sin conexión                                                                                                                                                                                                           |
+| `features/viewer/`                                                                    | Visor con una WebView simulada que habla el protocolo: carga, selección, capas, recarga tras el cierre del proceso web, modelo descargado o en caché                                                                                                  |
+| `features/learning/`                                                                  | Pestaña Aprender y reproductor: paso guardado o pendiente, escena de cada paso, lo que falta en el modelo, progreso a la cola, sin sesión y sin conexión                                                                                              |
+| `features/assessments/`                                                               | Intento: opción múltiple en práctica, identificación tocando el modelo, spotter con estación y tiempo, resultados                                                                                                                                     |
+| `features/downloads/`, `features/account/`, `features/progress/`                      | Descargas (al día, actualizar, sin espacio, borrar, sin conexión, retirado, caché), estado de la sincronización, aviso antes de cerrar sesión, ajustes y progreso                                                                                     |
+
+**En Android e iOS** ([ADR 0044](decisions/0044-pruebas-de-la-app-en-android-e-ios.md)). El
+flujo de CI «App móvil (Android e iOS)» compila la variante de pruebas y ejecuta los flujos de
+Maestro de `apps/mobile/e2e/flows`: pestañas, atlas y ficha, visor táctil con el modelo
+FICTICIO y con el cuerpo real, registro y recorrido guiado, descargas, sin servidor y
+reconexión. Mide la memoria con el visor abierto. Los resultados (resumen, capturas, JUnit y
+registros) quedan en la ejecución.
+
 ### Extremo a extremo (`tests/e2e`)
 
 1. La portada carga y el estado del sistema consulta el backend real.
@@ -264,6 +300,11 @@ pnpm --filter @anatomy-lab/web test:coverage
 pnpm --filter @anatomy-lab/viewer-core test:coverage
 pnpm --filter @anatomy-lab/asset-tools test
 
+# App móvil (sin el stack)
+pnpm --filter @anatomy-lab/mobile test
+pnpm --filter @anatomy-lab/anatomy-domain test:coverage
+pnpm --filter @anatomy-lab/viewer-bridge test:coverage
+
 # E2E (stack levantado, datos ficticios y esqueleto real creados; instalar el navegador una vez)
 docker compose exec backend python manage.py seed_fictitious_content
 docker compose exec backend python manage.py import_bodyparts3d_skeleton --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
@@ -300,6 +341,14 @@ demanda. Un push nuevo a la misma rama cancela la ejecución en curso.
 | Backend  | PostgreSQL 17 y Redis 7 como servicios; Ruff (lint y formato); `check --fail-level WARNING`; migraciones pendientes; pytest con cobertura; esquema OpenAPI sin cambios pendientes                                                                            |
 | Frontend | Formato, lint, tipos, tipos de la API sin cambios pendientes, pruebas con cobertura de la web y del núcleo del visor, pruebas del cliente de la API y de las herramientas de activos, y build                                                                |
 | E2E      | Tras los dos anteriores: dependencias de las E2E y Chromium en el anfitrión, `docker compose up --build --wait`, datos ficticios, comprobación de que Vite sirve los módulos de la web, Playwright con WebGL por software, y registros y artefactos si falla |
+
+`.github/workflows/mobile.yml` («App móvil (Android e iOS)», ADR 0044) se ejecuta en las pull
+requests que tocan la app, el backend o los paquetes, y en `main`:
+
+| Trabajo | Pasos                                                                                                                                                                                                  |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Android | PostgreSQL y Redis como servicios, backend con datos FICTICIOS y BodyParts3D, `expo prebuild`, APK release x86_64, emulador API 35 con KVM, flujos de Maestro, memoria y artefactos                    |
+| iOS     | PostgreSQL y Redis de Homebrew, el mismo backend, la Xcode estable más reciente, `expo prebuild` con los pods, Release para el simulador, simulador de iPhone, flujos de Maestro, memoria y artefactos |
 
 Si algo falla, el trabajo E2E vuelca los registros de `web` y `backend` en su propio registro
 (se leen sin descargar los artefactos) y cada prueba imprime los errores del navegador: consola,
@@ -393,6 +442,14 @@ solo para la CI, sin fusión automática.
    unidades no se detectaría. Las comprobaciones actuales (girar, acercar, trayecto, músculos
    inervados y capas) la superan: las 9 pruebas pasan en local con la tolerancia.
 
+8. **App en el emulador y el simulador** (ADR 0044). El emulador de Android dibuja por software
+   y el simulador de iOS usa la memoria del Mac. Las cifras de memoria sirven para comparar
+   ejecuciones, no como límite de un dispositivo.
+   - Los artefactos de GitHub Actions (capturas y registros completos) no se descargan desde el
+     entorno de desarrollo en la nube: el proxy no permite su almacenamiento. Se revisan en la
+     propia ejecución.
+   - Por eso los scripts escriben en el registro del trabajo lo necesario para diagnosticar.
+
 ## Pendientes y propuestas
 
 | Pendiente                                                                                                                                                                               | Fase                                                                  |
@@ -400,6 +457,6 @@ solo para la CI, sin fusión automática.
 | Regresión visual de escenas 3D con imágenes de referencia: el ruido de composición entre versiones de Chromium (ver arriba) exige generar las referencias en el mismo entorno que la CI | Por decidir (propuesta: con la imagen oficial de Playwright en la CI) |
 | Revisión con lectores de pantalla (NVDA, VoiceOver) y con usuarios; axe ya cubre lo automático (Fase 5)                                                                                 | Antes del lanzamiento                                                 |
 | Mediciones de rendimiento en dispositivos reales ([protocolo](performance/MEASUREMENT_PROTOCOL.md))                                                                                     | Faltan los dispositivos                                               |
-| Pruebas en Android e iOS, memoria e interacción táctil                                                                                                                                  | 7                                                                     |
+| Medir la app en dispositivos reales (memoria y FPS): el emulador y el simulador solo detectan regresiones (ADR 0044)                                                                    | Faltan los dispositivos de referencia                                 |
 | Pruebas de carga de la API                                                                                                                                                              | 10                                                                    |
 | Ejecutar `scripts/verify-environment.ps1` en Windows 11                                                                                                                                 | Cierre de la Fase 1 (equipo)                                          |

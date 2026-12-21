@@ -100,6 +100,18 @@ model/gltf-binary`, caché larga e inmutable y CORS que permita el origen de la 
     [SECURITY](SECURITY.md#pendientes).
 11. Revisión legal de licencias antes del lanzamiento ([LICENSING](LICENSING.md)).
 
+12. **App móvil** (Fase 7, [apps/mobile](../apps/mobile/README.md)). Publicarla en Google Play
+    y en la App Store exige lo siguiente:
+    - las cuentas de desarrollador de Apple y Google, la firma (clave de subida de Android y
+      certificados de Apple) y el identificador definitivo (hoy `com.anatomylab3d.app`,
+      provisional), que decide el responsable;
+    - `EXPO_PUBLIC_API_URL` y `EXPO_PUBLIC_ASSET_URL` con las direcciones HTTPS de producción en
+      la compilación;
+    - las fichas de las tiendas, la política de privacidad y la declaración de datos (Fase 8).
+
+    La CI ya compila la app para Android e iOS, pero solo la variante de pruebas
+    ([ADR 0044](decisions/0044-pruebas-de-la-app-en-android-e-ios.md)).
+
 `ANATOMY_ALLOW_FICTITIOUS_CONTENT` no se configura: producción lo fuerza a `False`.
 
 ## Lista de comprobación antes del lanzamiento

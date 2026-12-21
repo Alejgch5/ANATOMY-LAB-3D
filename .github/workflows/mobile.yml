@@ -193,23 +193,30 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm --filter @anatomy-lab/viewer-bridge build
 
+      # La Xcode estable más reciente del ejecutor (Expo SDK 58 y React Native 0.88 piden una
+      # actual). Se registra la versión usada.
+      - name: Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -viE 'beta|release_candidate|_rc' | sort -V | tail -n 1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+          xcrun simctl list runtimes
+
       - name: Proyecto nativo y pods (expo prebuild)
         working-directory: apps/mobile
         run: pnpm exec expo prebuild --platform ios
 
-      # Release con el JavaScript incluido, para el simulador (sin firma).
+      # Release con el JavaScript incluido, para el simulador (sin firma). Con -quiet el registro
+      # solo tiene avisos y errores (también la salida de los scripts que fallen).
       - name: App de pruebas para el simulador
         working-directory: apps/mobile/ios
         run: |
+          set -o pipefail
           xcodebuild -workspace ANATOMYLAB3D.xcworkspace -scheme ANATOMYLAB3D \
             -configuration Release -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/xcodebuild.log" 2>&1 || {
-              grep -E "error:" "$RUNNER_TEMP/xcodebuild.log" | head -n 50
-              tail -n 80 "$RUNNER_TEMP/xcodebuild.log"
-              exit 1
-            }
-          grep -E "\*\* BUILD" "$RUNNER_TEMP/xcodebuild.log"
+            CODE_SIGNING_ALLOWED=NO -quiet build 2>&1 | tee "$RUNNER_TEMP/xcodebuild.log"
           test -d build/Build/Products/Release-iphonesimulator/ANATOMYLAB3D.app
 
       - uses: actions/setup-java@v4

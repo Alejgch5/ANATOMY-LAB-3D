@@ -303,6 +303,41 @@ El laboratorio de evaluación usa el mismo núcleo en un visor propio
 la respuesta; al contestar, el modelo resalta la respuesta correcta. El modelo se carga una vez
 por intento y se conserva entre preguntas.
 
+## Visor de la app móvil (Fase 7)
+
+La app reutiliza el mismo núcleo en una WebView
+([ADR 0041](decisions/0041-visor-movil-en-webview-con-viewer-core.md),
+[mediciones](performance/MOBILE_SPIKE.md)). El paquete `packages/viewer-bridge` tiene tres
+piezas:
+
+- **Página** (`src/page/`). Un único `viewer.html` con three.js, `viewer-core` y el decodificador
+  Draco incluidos (WebAssembly en base64 con `LoadingManager`). La app lo copia a su carpeta de
+  documentos y lo carga con `file://`.
+  - Dibuja bajo demanda.
+  - Solo lee archivos locales (el manifiesto y los GLB que la app ya descargó y comprobó).
+  - Los ajustes (calidad y idioma) llegan antes de cargar la página.
+- **Protocolo** (`src/protocol.ts`), en los dos sentidos, en un sobre con origen y versión. Los
+  mensajes se validan al recibirlos: identificadores UUID, como mucho 100 por lista, y URL
+  locales para los manifiestos.
+  - Comandos de la app a la página: `load`, `select`, `setSelection`, `lockSelection`, `frame`,
+    `frameAll`, `hide`, `show`, `showAll`, `isolate`, `clearIsolation`, `setLayerVisible`,
+    `setLayerOpacity`, `setView`, `applyScene` y `resetAll`.
+  - Eventos de la página a la app: `ready` (con soporte de WebGL), `state` (resumen del estado,
+    solo cuando cambia), `pick`, `loaded`, `scene` (estructuras de la escena que no están en el
+    modelo) y `error`.
+- **Controlador** (`src/page/controller.ts`): traduce cada comando a la fachada del núcleo y
+  publica sus eventos.
+  - La **selección fijada** (`lockSelection`) sirve para el spotter y la identificación: tocar
+    el modelo no la cambia, pero la página avisa de qué se tocó.
+
+**Tacto.** `PointerInput` acepta una tolerancia de clic por tipo de puntero: 10 px en táctil,
+para que un toque con algo de desplazamiento siga siendo un toque.
+
+**Calidad.** En el móvil, LOW por defecto y MEDIUM si el usuario lo elige; HIGH no se ofrece.
+
+**Fallos.** Si el sistema cierra el proceso web por falta de memoria, la app recarga la página y
+vuelve a pedir el modelo.
+
 ## Cámara y teclado
 
 camera-controls aporta rotación, zoom hacia el cursor y desplazamiento, con amortiguación. Al
@@ -448,13 +483,16 @@ Reference Atlas (ADR 0039), cada una con su generador en `tools/asset-pipeline`.
 
 ## Pruebas
 
-| Nivel       | Herramienta                        | Qué se prueba                                                                                                                                                                                                                                                                                                                                |
-| ----------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Unitario    | Vitest (Node)                      | Los 18 componentes y la fachada sobre objetos reales de Three.js, sin WebGL y las escenas guiadas (102 pruebas, 99 % de sentencias)                                                                                                                                                                                                          |
-| Componente  | Vitest + Testing Library (jsdom)   | Página del visor con el núcleo real y un lienzo simulado: paneles, selección, ficha compacta, enlace profundo, recorrido, árbol, barra rápida, guía de actividades (escena aplicada, paso en la dirección, progreso), capas, cortes, calidad, exportación, teclado y errores                                                                 |
-| Activos     | Vitest (Node)                      | Modelo ficticio: nodos, convención de ejes, Draco, GLB versionados y metadatos coincidentes, regeneración idéntica                                                                                                                                                                                                                           |
-| E2E         | Playwright con WebGL (SwiftShader) | Carga progresiva con Draco, clic en el modelo, disección, relaciones, plano, etiquetas, búsqueda y métricas; calidad baja solo con LOW; primera demostración (13 pasos de la sección 25) del atlas al visor con `?estructura=`, guía de una disección (la escena retira la piel y la imagen cambia) y recorrido retomado en el paso guardado |
-| Rendimiento | Protocolo en dispositivos reales   | [MEASUREMENT_PROTOCOL](performance/MEASUREMENT_PROTOCOL.md)                                                                                                                                                                                                                                                                                  |
+| Nivel        | Herramienta                           | Qué se prueba                                                                                                                                                                                                                                                                                                                                |
+| ------------ | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unitario     | Vitest (Node)                         | Los 18 componentes y la fachada sobre objetos reales de Three.js, sin WebGL y las escenas guiadas (102 pruebas, 99 % de sentencias)                                                                                                                                                                                                          |
+| Componente   | Vitest + Testing Library (jsdom)      | Página del visor con el núcleo real y un lienzo simulado: paneles, selección, ficha compacta, enlace profundo, recorrido, árbol, barra rápida, guía de actividades (escena aplicada, paso en la dirección, progreso), capas, cortes, calidad, exportación, teclado y errores                                                                 |
+| Activos      | Vitest (Node)                         | Modelo ficticio: nodos, convención de ejes, Draco, GLB versionados y metadatos coincidentes, regeneración idéntica                                                                                                                                                                                                                           |
+| E2E          | Playwright con WebGL (SwiftShader)    | Carga progresiva con Draco, clic en el modelo, disección, relaciones, plano, etiquetas, búsqueda y métricas; calidad baja solo con LOW; primera demostración (13 pasos de la sección 25) del atlas al visor con `?estructura=`, guía de una disección (la escena retira la piel y la imagen cambia) y recorrido retomado en el paso guardado |
+| Puente móvil | Vitest (Node, jsdom)                  | Protocolo (comandos y eventos válidos e inválidos, sobres, scripts) y controlador con un doble del núcleo: carga del manifiesto local, selección fijada, estado sin repeticiones, escenas y lo que falta (`packages/viewer-bridge`)                                                                                                          |
+| App móvil    | Jest con una WebView simulada         | La app habla el protocolo con una página simulada: carga, selección, capas, recarga tras el cierre del proceso web, preguntas 3D y escenas de las actividades                                                                                                                                                                                |
+| Dispositivo  | Maestro en el emulador y el simulador | Toques reales sobre el visor en Android e iOS: seleccionar, aislar, girar y abrir la ficha, y memoria con el visor abierto ([ADR 0044](decisions/0044-pruebas-de-la-app-en-android-e-ios.md))                                                                                                                                                |
+| Rendimiento  | Protocolo en dispositivos reales      | [MEASUREMENT_PROTOCOL](performance/MEASUREMENT_PROTOCOL.md)                                                                                                                                                                                                                                                                                  |
 
 ## Limitaciones conocidas
 
@@ -470,10 +508,11 @@ Reference Atlas (ADR 0039), cada una con su generador en `tools/asset-pipeline`.
   texturas.
 - **Aviso de dependencia:** React Three Fiber 9.8 usa `THREE.Clock`, que Three.js r187 marca como
   obsoleto (aviso en consola, sin efecto). Desaparecerá cuando R3F lo actualice.
-- **Sin caché persistente:** no hay caché sin conexión (IndexedDB o service worker). Llegará con
-  la sincronización móvil (Fase 8).
-- **Móvil nativo:** no se asume que React Three Fiber funcione en React Native. El núcleo no
-  depende de React y podrá reutilizarse; la tecnología se decidirá con un spike en la Fase 7.
+- **Sin caché persistente en la web:** la web no guarda modelos sin conexión (IndexedDB o
+  service worker). La app móvil sí: tiene paquetes descargados y una caché de modelos (ADR 0043).
+- **Móvil nativo:** el visor de la app es el núcleo en una WebView. React Three Fiber para
+  navegador no funciona en React Native (sin `Worker` para Draco, entre otras cosas), y nada
+  justifica Unity (ADR 0041).
 
 ## Cuestiones abiertas
 

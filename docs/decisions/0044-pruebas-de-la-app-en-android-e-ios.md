@@ -1,0 +1,116 @@
+# 0044. Pruebas de la app móvil en Android e iOS
+
+- Estado: Aceptada
+- Fecha: 2026-12-21
+
+## Problema
+
+El documento maestro pide para el móvil: «Pruebas en Android. Pruebas en iOS. Pruebas de
+memoria. Pruebas de interacción táctil.» Y también: «No comprometerse con servicios pagos
+innecesarios durante el desarrollo local».
+
+Las pruebas unitarias de la app (Jest con jest-expo) comprueban la lógica y las pantallas, pero
+no el código nativo, la WebView del visor, WebGL ni el tacto real. Hay además tres
+condiciones:
+
+- El proyecto no tiene dispositivos físicos. El responsable todavía no ha fijado los dispositivos
+  de referencia (decisión pendiente desde la Fase 6).
+- El contenedor de desarrollo no tiene KVM (no puede arrancar un emulador) ni macOS.
+- El repositorio es público. Por eso GitHub Actions no cobra los minutos de sus ejecutores
+  estándar, incluidos los de macOS.
+
+## Alternativas
+
+1. **Maestro en el emulador y el simulador de GitHub Actions** (elegida).
+   - Flujos en YAML iguales para Android e iOS: toques, arrastres y texto.
+   - Encuentra los elementos por su texto o por el `testID` de React Native.
+   - No cambia el código de la app y no necesita cuentas ni servicios de pago.
+2. **Detox.** Su sincronización con la app es más profunda, pero exige integrar su biblioteca en
+   el proyecto nativo y mantener una configuración por plataforma.
+3. **Appium.** Más infraestructura (servidor y controladores) y pruebas más lentas.
+4. **Granjas de dispositivos reales** (Firebase Test Lab, BrowserStack, AWS Device Farm).
+   Usan dispositivos reales, pero son de pago o exigen cuentas y credenciales. Quedan fuera por
+   las dos reglas citadas.
+5. **EAS Build** (compilación en la nube de Expo). Exige una cuenta y credenciales del servicio.
+
+## Decisión
+
+### Flujo de trabajo
+
+`.github/workflows/mobile.yml` es un flujo aparte de la CI principal, para no alargarla. Se
+ejecuta en las PR que tocan la app, el backend o los paquetes, y en `main`. Tiene dos trabajos:
+
+| Trabajo | Ejecutor               | Dispositivo                                                                           |
+| ------- | ---------------------- | ------------------------------------------------------------------------------------- |
+| Android | `ubuntu-24.04` con KVM | Emulador API 35 (Google APIs, x86_64), perfil Pixel 7, GPU por software (SwiftShader) |
+| iOS     | `macos-15`             | Simulador de iPhone del iOS más reciente instalado                                    |
+
+### Compilación
+
+- Los proyectos nativos no se versionan: se generan en la CI con `expo prebuild`.
+- La CI compila un **release con el JavaScript incluido**, como una publicación (sin Metro):
+  - Android: `assembleRelease` solo para x86_64, firmado con la clave de depuración. Sirve
+    para probar, no para publicar.
+  - iOS: configuración Release para el simulador, sin firma.
+- **Variante de pruebas** (`APP_VARIANT=e2e`): en Android permite HTTP hacia el backend de la
+  propia máquina. En iOS no hace falta, porque ATS ya permite `localhost`. Las demás
+  compilaciones no cambian: Android solo admite HTTPS.
+
+### Backend de las pruebas
+
+- Es el mismo backend, con la configuración de desarrollo, PostgreSQL 17 y Redis 7.
+  - En Linux corren como contenedores de servicio.
+  - En macOS, que no tiene Docker, salen de Homebrew.
+- Datos: el contenido FICTICIO de desarrollo y los modelos reales de BodyParts3D 4.0
+  (esqueleto y cuerpo completo).
+- Los modelos se sirven desde `apps/web/dev-assets` (script `apps/mobile/e2e/backend.sh`).
+
+### Flujos (`apps/mobile/e2e/flows`)
+
+1. Arranque limpio y las cinco pestañas.
+2. Búsqueda en el atlas y ficha con desplazamiento.
+3. Visor 3D con el modelo FICTICIO: tocar para seleccionar, aislar, mostrar todo, girar con un
+   arrastre y abrir la ficha desde la selección.
+4. Visor 3D con el cuerpo humano real (nivel de detalle bajo).
+5. Registro de una cuenta FICTICIA y recorrido guiado completo, con la escena de cada paso.
+6. Descarga del modelo FICTICIO con su contenido.
+7. **Sin servidor**: la CI detiene el backend y comprueba el atlas, el visor y la actividad con
+   lo descargado. El avance queda en la cola local.
+8. **Reconexión**: el backend vuelve, la sesión se renueva y la cola se sincroniza.
+
+Cada flujo empieza abriendo la app. Así no depende de la navegación hacia atrás, que es
+distinta en cada plataforma.
+
+### Memoria
+
+Se mide con el visor abierto, tras los flujos 3 y 4 (`apps/mobile/e2e/run-flows.sh`):
+
+- **Android**: PSS (`dumpsys meminfo`) del proceso de la app y del proceso aislado que dibuja la
+  WebView.
+- **iOS**: RSS en el anfitrión del proceso de la app y de los procesos de WebKit (contenido y
+  GPU) del simulador.
+
+Los valores salen en el resumen del trabajo. Las capturas, los informes JUnit y los registros
+quedan 14 días como artefactos.
+
+## Limitaciones
+
+- **Un emulador o un simulador no es un dispositivo.**
+  - El emulador de Android dibuja por software (SwiftShader).
+  - El simulador de iOS usa la memoria del Mac sin los límites de un iPhone. Su RSS no es la
+    huella que el sistema vigila en un dispositivo.
+  - Por eso las cifras sirven para comparar ejecuciones y detectar regresiones, no como límite
+    real. Las medidas en dispositivos esperan a que se fijen los dispositivos de referencia.
+- Los flujos cubren los recorridos principales, no todas las pantallas. Las pantallas tienen
+  además sus pruebas unitarias.
+- El toque en el modelo prueba varios puntos hasta seleccionar una estructura, porque el encuadre
+  depende del tamaño de la pantalla. Comprueba que el toque llega al visor y selecciona, no una
+  estructura concreta.
+
+## Consecuencias
+
+- Cada PR que toca la app se prueba en las dos plataformas sin coste.
+  - La compilación nativa añade unos minutos a cada ejecución.
+  - El flujo corre en paralelo a la CI principal.
+- Publicar en las tiendas sigue fuera del alcance. Necesita las cuentas de desarrollador de
+  Apple y Google, la firma y el identificador definitivo de la app (decisiones del responsable).

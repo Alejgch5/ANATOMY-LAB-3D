@@ -16,6 +16,7 @@ PKG=com.anatomylab3d.app
 # Cuenta FICTICIA nueva en cada ejecución (dominio reservado example.com).
 EMAIL="movil.$(date +%s).$RANDOM@example.com"
 FAILED=()
+LAST_OK=false
 
 {
   echo "## App móvil en ${PLATFORM}"
@@ -69,15 +70,35 @@ diagnose() {
   echo "::endgroup::"
 }
 
+# Android: cierra el aviso «… isn't responding» si el sistema lo muestra (pulsa «Wait» en sus
+# coordenadas). Solo entre flujos: durante uno, Maestro usa UiAutomator.
+dismiss_system_dialogs() {
+  [ "$PLATFORM" = android ] || return 0
+  local xml bounds
+  adb shell uiautomator dump /sdcard/avisos.xml >/dev/null 2>&1 || return 0
+  xml=$(adb shell cat /sdcard/avisos.xml)
+  bounds=$(echo "$xml" | tr '>' '\n' | grep 'android:id/aerr_wait' |
+    grep -oE 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | grep -oE '[0-9]+' | tr '\n' ' ')
+  if [ -n "$bounds" ]; then
+    set -- $bounds
+    adb shell input tap $((($1 + $3) / 2)) $((($2 + $4) / 2))
+    echo "Aviso del sistema cerrado"
+    sleep 2
+  fi
+}
+
 flow() {
   local name="$1"
+  dismiss_system_dialogs
   echo "::group::Flujo ${name}"
   if (cd "$OUT" && maestro test --format junit --output "$OUT/${name}.xml" \
     --debug-output "$OUT/depuracion/${name}" -e EMAIL="$EMAIL" "$HERE/flows/${name}.yaml"); then
     echo "| ${name} | correcto |" >>"$OUT/flujos.md"
+    LAST_OK=true
     echo "::endgroup::"
   else
     echo "| ${name} | **falló** |" >>"$OUT/flujos.md"
+    LAST_OK=false
     FAILED+=("$name")
     echo "::endgroup::"
     diagnose "$name"
@@ -89,6 +110,11 @@ flow() {
 # los procesos de WebKit (contenido y GPU) del simulador.
 memory() {
   local label="$1" app="" web=""
+  # Solo con el visor abierto, es decir, si el flujo anterior terminó bien.
+  if [ "$LAST_OK" != true ]; then
+    echo "| ${label} | — | — | sin medida (el flujo falló) |" >>"$OUT/memoria.md"
+    return 0
+  fi
   if [ "$PLATFORM" = android ]; then
     adb shell dumpsys meminfo "$PKG" >"$OUT/meminfo-${label}-app.txt"
     app=$(awk '/TOTAL PSS:/ {print $3; exit}' "$OUT/meminfo-${label}-app.txt")
@@ -135,6 +161,11 @@ smoke() {
   fi
 }
 
+if [ "$PLATFORM" = android ]; then
+  # Ajuste de Android para pruebas: sin avisos de fallos ni de «no responde» del sistema.
+  adb shell settings put global hide_error_dialogs 1 || true
+  dismiss_system_dialogs
+fi
 install_app
 if command -v maestro >/dev/null; then maestro --version; fi
 smoke

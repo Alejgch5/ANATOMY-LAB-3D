@@ -4,6 +4,7 @@ appId: com.anatomylab3d.app
 name: Visor táctil (cuerpo humano real)
 ---
 - launchApp
+- runFlow: ../subflows/avisos-del-sistema.yaml
 - tapOn:
     id: tab-models
 # En iOS la fila es un solo elemento accesible: su nombre añade la licencia.

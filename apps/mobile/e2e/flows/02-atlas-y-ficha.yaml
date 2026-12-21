@@ -3,6 +3,7 @@ appId: com.anatomylab3d.app
 name: Atlas y ficha
 ---
 - launchApp
+- runFlow: ../subflows/avisos-del-sistema.yaml
 - tapOn:
     id: atlas-search
 - inputText: 'nervio de ejemplo'

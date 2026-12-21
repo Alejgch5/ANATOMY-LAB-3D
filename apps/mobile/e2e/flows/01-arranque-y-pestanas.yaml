@@ -4,6 +4,7 @@ name: Arranque y pestañas
 ---
 - launchApp:
     clearState: true
+- runFlow: ../subflows/avisos-del-sistema.yaml
 - extendedWaitUntil:
     visible:
       id: atlas-search

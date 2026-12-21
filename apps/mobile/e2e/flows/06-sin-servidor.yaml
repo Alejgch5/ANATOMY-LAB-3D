@@ -4,6 +4,7 @@ appId: com.anatomylab3d.app
 name: Sin conexión con el servidor
 ---
 - launchApp
+- runFlow: ../subflows/avisos-del-sistema.yaml
 - tapOn:
     id: atlas-search
 - inputText: 'nervio de ejemplo'
@@ -12,6 +13,7 @@ name: Sin conexión con el servidor
     timeout: 30000
 # Se vuelve a abrir la app: el teclado tapa la barra de pestañas.
 - launchApp
+- runFlow: ../subflows/avisos-del-sistema.yaml
 - tapOn:
     id: tab-models
 - tapOn: '.*Modelo de ejemplo del brazo.*'
@@ -19,6 +21,7 @@ name: Sin conexión con el servidor
 - runFlow: ../subflows/tocar-estructura.yaml
 - takeScreenshot: 06-visor-sin-servidor
 - launchApp
+- runFlow: ../subflows/avisos-del-sistema.yaml
 - tapOn:
     id: tab-learn
 - assertVisible: 'Sin conexión: se muestran las actividades descargadas.'
@@ -32,6 +35,7 @@ name: Sin conexión con el servidor
     timeout: 20000
 - takeScreenshot: 06-actividad-sin-servidor
 - launchApp
+- runFlow: ../subflows/avisos-del-sistema.yaml
 - tapOn:
     id: tab-account
 - tapOn:

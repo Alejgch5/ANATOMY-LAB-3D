@@ -3,6 +3,7 @@ appId: com.anatomylab3d.app
 name: Registro y actividad guiada
 ---
 - launchApp
+- runFlow: ../subflows/avisos-del-sistema.yaml
 - tapOn:
     id: tab-account
 - tapOn: 'Crear una cuenta'

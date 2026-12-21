@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { ErrorState, LoadingState, Notice } from '../../../src/components';
@@ -30,20 +30,37 @@ function Activity({ kind, slug, step }: { kind: GuideKind; slug: string; step?: 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Con sesión y conexión se espera al progreso guardado para empezar en su paso.
-  if (item.isPending || (status === 'authenticated' && progress.isPending)) {
+  const playerKey = `${kind}:${slug}:${item.data?.version ?? ''}`;
+  useEffect(() => {
+    trace(`actividad: reproductor ${playerKey}`);
+  }, [playerKey]);
+
+  // Con sesión y conexión se espera al progreso guardado para empezar en su paso. Solo en la
+  // primera carga: después, una recarga en segundo plano (el progreso se vuelve a pedir tras
+  // cada sincronización) o un fallo con los datos ya cargados no desmontan la actividad.
+  const loaded = item.data !== undefined && !(status === 'authenticated' && progress.isPending);
+  const [started, setStarted] = useState(loaded);
+  if (loaded && !started) setStarted(true);
+
+  const data = item.data;
+  if (data === undefined) {
+    if (item.isError) {
+      trace(`actividad sin datos: ${String(item.error)}`);
+      return item.error instanceof OfflineUnavailableError ? (
+        <View style={styles.padded}>
+          <Notice tone="warning" text={t('common.offlineUnavailable')} />
+        </View>
+      ) : (
+        <ErrorState onRetry={() => void item.refetch()} />
+      );
+    }
+    trace('actividad: cargando el contenido');
     return <LoadingState />;
   }
-  if (item.isError) {
-    return item.error instanceof OfflineUnavailableError ? (
-      <View style={styles.padded}>
-        <Notice tone="warning" text={t('common.offlineUnavailable')} />
-      </View>
-    ) : (
-      <ErrorState onRetry={() => void item.refetch()} />
-    );
+  if (!loaded) {
+    trace(`actividad: progreso ${progress.status}/${progress.fetchStatus}`);
+    if (!started) return <LoadingState />;
   }
-  const data = item.data;
   // Lo que aún no se ha enviado es más reciente que lo guardado en el servidor.
   const local = userId ? pendingActivityProgress(userId, kind, slug, data.version) : null;
   const saved = progress.data;
@@ -56,7 +73,7 @@ function Activity({ kind, slug, step }: { kind: GuideKind; slug: string; step?: 
   const completedBefore = saved?.status === 'COMPLETED' || (local?.completed ?? false);
   return (
     <ActivityPlayer
-      key={`${kind}:${slug}:${data.version}`}
+      key={playerKey}
       item={data}
       initialStep={initialStep}
       completedBefore={completedBefore}

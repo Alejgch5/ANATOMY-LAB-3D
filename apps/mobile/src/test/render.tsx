@@ -22,14 +22,21 @@ export function resetRouter(): void {
   for (const fn of Object.values(router)) fn.mockClear();
 }
 
-export async function renderWithClient(ui: ReactElement) {
-  const client = new QueryClient({
-    // Sin temporizadores de limpieza: el proceso de Jest debe poder terminar al acabar.
-    defaultOptions: {
-      queries: { retry: false, gcTime: Infinity },
-      mutations: { retry: false, gcTime: Infinity },
-    },
-  });
+/**
+ * Renderiza con un cliente de consultas propio de la prueba o, para probar lo que invalidan los
+ * servicios (la sincronización invalida el progreso), con el de la app (``queryClient``, que la
+ * prueba debe vaciar al terminar).
+ */
+export async function renderWithClient(ui: ReactElement, shared?: QueryClient) {
+  const client =
+    shared ??
+    new QueryClient({
+      // Sin temporizadores de limpieza: el proceso de Jest debe poder terminar al acabar.
+      defaultOptions: {
+        queries: { retry: false, gcTime: Infinity },
+        mutations: { retry: false, gcTime: Infinity },
+      },
+    });
   const wrapper = ({ children }: { children: ReactNode }) => (
     <SafeAreaProvider initialMetrics={METRICS}>
       <QueryClientProvider client={client}>{children}</QueryClientProvider>

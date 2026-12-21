@@ -13,9 +13,10 @@ import { ASSET_ID, GLB_LOW, manifest, MUSCLE_ID, NERVE_ID } from '../../test/man
 import { fileSystemMock, secureStoreMock } from '../../test/mocks';
 import { installPack } from '../../test/offlinePack';
 import { renderWithClient, resetRouter, router } from '../../test/render';
+import { queryClient } from '../../services/queryClient';
 import { storeSession } from '../../services/secureStorage';
 import type * as RenderHelpers from '../../test/render';
-import { emit, resetWebView, sentCommands } from '../../test/webview';
+import { emit, resetWebView, sentCommands, webviewState } from '../../test/webview';
 import type * as WebViewHelpers from '../../test/webview';
 
 const mockParams: { kind: string; slug: string; step?: string } = {
@@ -75,6 +76,10 @@ async function loadViewer() {
     emit({ type: 'loaded', assetId: ASSET_ID, lod: 'LOW', durationMs: 90 });
   });
 }
+
+afterEach(() => {
+  queryClient.clear();
+});
 
 beforeEach(() => {
   fs.reset();
@@ -222,6 +227,47 @@ describe('actividad guiada en la app', () => {
     await renderWithClient(<ActivityScreen />);
 
     expect(await screen.findByText(/Sin conexión/)).toBeOnTheScreen();
+  });
+
+  it('una recarga del progreso no desmonta la actividad empezada', async () => {
+    useSessionStore.setState({ status: 'authenticated', user: USER, accessToken: 'access' });
+    // Sin el progreso guardado (falla), cada sincronización lo vuelve a pedir y la consulta pasa
+    // de nuevo a «pendiente». Antes eso desmontaba el reproductor, que al montarse volvía a
+    // guardar su paso y a sincronizar: un bucle que lo reiniciaba (visto en el emulador).
+    const fetch = mockFetch()
+      .on('GET', ITEM, { body: makeTour() })
+      // Con retardo, como la red: React llega a pintar el estado «pendiente» de cada recarga.
+      .on(
+        'GET',
+        PROGRESS,
+        () =>
+          new Promise<Response>((resolve) => {
+            setTimeout(() => {
+              resolve(new Response(JSON.stringify({ detail: 'Error' }), { status: 500 }));
+            }, 20);
+          }),
+      )
+      .on('GET', `/api/v1/anatomy/assets/${ASSET_ID}/manifest/`, {
+        body: manifest({ LOW: fs.sha256(GLB_LOW) }),
+      })
+      .on('POST', SYNC, applyAll);
+
+    // El cliente de la app: es el que invalida la sincronización.
+    await renderWithClient(<ActivityScreen />, queryClient);
+
+    expect(await screen.findByText('Paso 1 de 3')).toBeOnTheScreen();
+    await loadViewer();
+    await fireEvent.press(screen.getByTestId('step-next'));
+    await waitFor(() => expect(queueStatus(USER.id).pending).toBe(0));
+    await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
+
+    expect(screen.getByText('Paso 2 de 3')).toBeOnTheScreen();
+    expect(webviewState.mounts).toBe(1);
+    expect(fetch.calls.filter((call) => call.path === PROGRESS).length).toBeGreaterThan(1);
+    expect(sentEvents(fetch.calls)).toEqual([
+      ['STEP', 0],
+      ['STEP', 1],
+    ]);
   });
 
   it('el paso de la dirección manda y cada paso se lleva a la dirección', async () => {

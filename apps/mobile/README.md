@@ -53,6 +53,9 @@ pnpm --filter @anatomy-lab/mobile start
   versionan.
   - `APP_VARIANT=e2e` añade la variante de pruebas: HTTP hacia el backend de la máquina, solo
     para la CI.
+  - `EXPO_PUBLIC_E2E_TRACE=1` al empaquetar añade trazas de diagnóstico en el registro del
+    sistema (montajes del visor y de las actividades). La CI lo activa; en las demás
+    compilaciones no hacen nada.
 
 ## Pruebas
 

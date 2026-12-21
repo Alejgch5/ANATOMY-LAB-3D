@@ -79,7 +79,10 @@ ejecuta en las PR que tocan la app, el backend o los paquetes, y en `main`. Tien
 3. Visor 3D con el modelo FICTICIO: tocar para seleccionar, aislar, mostrar todo, girar con un
    arrastre y abrir la ficha desde la selección.
 4. Visor 3D con el cuerpo humano real (nivel de detalle bajo).
-5. Registro de una cuenta FICTICIA y recorrido guiado completo, con la escena de cada paso.
+5. Registro de una cuenta FICTICIA y recorrido guiado completo, con la escena de cada paso. En
+   Android el recorrido se abre desde la lista de Aprender. En iOS se abre con su enlace
+   profundo, porque XCTest no obtiene el árbol de accesibilidad de esa pestaña con sesión (solo
+   devolvía la barra de estado, aunque la app ya había pedido sus datos).
 6. Descarga del modelo FICTICIO con su contenido.
 7. **Sin servidor**: la CI detiene el backend y comprueba el atlas, el visor y la actividad con
    lo descargado. El avance queda en la cola local.
@@ -91,6 +94,9 @@ ejecuta en las PR que tocan la app, el backend o los paquetes, y en `main`. Tien
   que el primer flujo elige el idioma en la cuenta; la preferencia se conserva.
 - Las pestañas se tocan por su identificador (`tabBarButtonTestID`).
 - Maestro va fijado en la versión 2.14.0, sin su analítica.
+- Android: el emulador recién arrancado muestra a veces el aviso «Pixel Launcher isn't
+  responding» sobre la app. El script desactiva esos avisos (`hide_error_dialogs`) y cierra el
+  que aparezca entre flujos; cada flujo también lo cierra tras abrir la app.
 
 ### Diagnóstico
 
@@ -100,16 +106,20 @@ del trabajo:
 
 - los textos e identificadores en pantalla;
 - los errores de la app (logcat o el registro del simulador);
-- las últimas peticiones al backend y las últimas órdenes de Maestro.
+- las últimas peticiones al backend y las últimas órdenes de Maestro;
+- en Android, las trazas de la variante de pruebas (`EXPO_PUBLIC_E2E_TRACE=1`): cuándo se montan
+  la raíz, las actividades, el reproductor y el visor. En iOS, una compilación release de React
+  Native solo lleva los errores al registro.
 
 ### Memoria
 
 Se mide con el visor abierto, tras los flujos 3 y 4 (`apps/mobile/e2e/run-flows.sh`):
 
-- **Android**: PSS (`dumpsys meminfo`) del proceso de la app y del proceso aislado que dibuja la
-  WebView.
+- **Android**: PSS (`dumpsys meminfo`) del proceso de la app y suma del PSS de los procesos
+  aislados de la WebView (tabla «Total PSS by process»).
 - **iOS**: RSS en el anfitrión del proceso de la app y de los procesos de WebKit (contenido y
   GPU) del simulador.
+- Solo se anota si el flujo del visor terminó bien; si no, la tabla lo indica.
 
 Los valores salen en el resumen del trabajo. Las capturas, los informes JUnit y los registros
 quedan 14 días como artefactos.
@@ -127,6 +137,9 @@ quedan 14 días como artefactos.
 - El toque en el modelo prueba varios puntos hasta seleccionar una estructura, porque el encuadre
   depende del tamaño de la pantalla. Comprueba que el toque llega al visor y selecciona, no una
   estructura concreta.
+- Con WebGL por software, el emulador de Android cierra a veces el proceso web del visor durante
+  el recorrido guiado. La app monta una WebView nueva (la que pierde su proceso no se puede
+  recargar) y conserva el paso de la actividad en la dirección.
 
 ## Consecuencias
 

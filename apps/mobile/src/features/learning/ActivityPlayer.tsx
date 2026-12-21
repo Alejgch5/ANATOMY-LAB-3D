@@ -99,6 +99,7 @@ export function ActivityPlayer({
   // Cada paso que se muestra se aplica en el modelo y cuenta como visto (una vez por paso).
   useEffect(() => {
     trace(`reproductor montado en el paso ${step + 1} de ${total}`);
+    return () => trace('reproductor desmontado');
     // Solo al montarse (con su paso inicial).
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

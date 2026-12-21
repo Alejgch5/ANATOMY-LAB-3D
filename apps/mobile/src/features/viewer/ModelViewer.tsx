@@ -73,6 +73,7 @@ export function ModelViewer({ assetId, onEvent, onLoaded, children }: ModelViewe
       });
     return () => {
       active = false;
+      trace(`visor: fin de ${key}`);
     };
   }, [assetId, quality, key]);
 

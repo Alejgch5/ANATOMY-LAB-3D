@@ -124,6 +124,16 @@ jobs:
       - name: Pruebas del núcleo del visor 3D (con umbral de cobertura)
         run: pnpm --filter @anatomy-lab/viewer-core test:coverage
 
+      - name: Pruebas del puente del visor móvil (con umbral de cobertura)
+        run: pnpm --filter @anatomy-lab/viewer-bridge test:coverage
+
+      - name: Pruebas de la app móvil
+        run: pnpm --filter @anatomy-lab/mobile test
+
+      # Página del visor (un solo HTML) y paquetes de JavaScript (Hermes) para Android e iOS.
+      - name: Empaquetado de la app móvil
+        run: pnpm --filter @anatomy-lab/mobile export
+
       # Comprueba que los GLB versionados coinciden con sus metadatos y se regeneran igual.
       - name: Herramientas de activos 3D (modelo ficticio reproducible)
         run: pnpm --filter @anatomy-lab/asset-tools test

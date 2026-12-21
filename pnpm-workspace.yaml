@@ -11,3 +11,8 @@ packages:
 peerDependencyRules:
   allowedVersions:
     openapi-typescript>typescript: '6'
+
+# React Native 0.88.2 (Expo SDK 58) espera @react-native/metro-config 0.88.2; sin esta regla pnpm
+# instala la última versión para las dependencias opcionales que la piden (apps/mobile).
+overrides:
+  '@react-native/metro-config': 0.88.2

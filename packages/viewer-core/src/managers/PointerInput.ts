@@ -2,6 +2,12 @@ import { Vector2 } from 'three';
 
 /** Desplazamiento máximo (px) entre pulsar y soltar para considerarlo un clic y no un giro. */
 export const CLICK_TOLERANCE_PX = 5;
+/**
+ * Lo mismo con el dedo, que tiembla más que el ratón (pantallas táctiles y app móvil). Android
+ * usa 8 dp por defecto para distinguir un toque de un desplazamiento (``touch slop``); en una
+ * WebView 1 px de CSS equivale a 1 dp, así que 10 px deja un pequeño margen sobre ese valor.
+ */
+export const TOUCH_CLICK_TOLERANCE_PX = 10;
 
 export interface PointerInputHandlers {
   /** Clic sin arrastre; ``additive`` con Ctrl, Cmd o Mayús. */
@@ -17,6 +23,7 @@ interface PressState {
   id: number;
   x: number;
   y: number;
+  tolerance: number;
   moved: boolean;
 }
 
@@ -72,13 +79,20 @@ export class PointerInput {
       return;
     }
     if (event.button !== 0) return;
-    this.press = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+    const tolerance = event.pointerType === 'touch' ? TOUCH_CLICK_TOLERANCE_PX : CLICK_TOLERANCE_PX;
+    this.press = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      tolerance,
+      moved: false,
+    };
   };
 
   private readonly onMove = (event: PointerEvent): void => {
     const press = this.press;
     if (press && press.id === event.pointerId) {
-      if (Math.hypot(event.clientX - press.x, event.clientY - press.y) > CLICK_TOLERANCE_PX) {
+      if (Math.hypot(event.clientX - press.x, event.clientY - press.y) > press.tolerance) {
         press.moved = true;
       }
       return; // arrastrando: los controles giran la cámara

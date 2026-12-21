@@ -47,6 +47,9 @@ anterior.
 | [0038](0038-z-anatomy-para-la-anatomia-que-falta.md)                      | Z-Anatomy (CC BY-SA 4.0) para la anatomía que BodyParts3D no tiene, uso académico | Aceptada                                         |
 | [0039](0039-human-reference-atlas-para-la-anatomia-femenina.md)           | Human Reference Atlas (CC BY 4.0) para la anatomía femenina                       | Aceptada                                         |
 | [0040](0040-laboratorio-de-evaluacion.md)                                 | Laboratorio de evaluación: preguntas desde datos verificados e intentos           | Aceptada                                         |
+| [0041](0041-visor-movil-en-webview-con-viewer-core.md)                    | Visor 3D móvil: viewer-core en una WebView con interfaz nativa                    | Aceptada                                         |
+| [0042](0042-sesion-en-la-app-nativa.md)                                   | Sesión en la app nativa: refresh token en el cuerpo y llavero                     | Aceptada                                         |
+| [0043](0043-contenido-sin-conexion-y-sincronizacion.md)                   | Contenido sin conexión por modelo 3D y sincronización del progreso                | Aceptada                                         |
 
 ## Plantilla
 

@@ -109,6 +109,7 @@ export { ModelRegistry } from './managers/ModelRegistry';
 export {
   CLICK_TOLERANCE_PX,
   PointerInput,
+  TOUCH_CLICK_TOLERANCE_PX,
   type PointerInputHandlers,
 } from './managers/PointerInput';
 export { type PickResult, RaycastManager } from './managers/RaycastManager';

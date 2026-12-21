@@ -1,4 +1,4 @@
-import type { WebGLRenderer } from 'three';
+import type { LoadingManager, WebGLRenderer } from 'three';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -12,6 +12,12 @@ export interface GltfParserOptions {
    * de ella cuelgan ``draco/`` (geometría) y ``basis/`` (texturas KTX2).
    */
   decoderPath: string;
+  /**
+   * Gestor de carga de Three.js. Con ``setURLModifier`` redirige las URL de los
+   * decodificadores: la página del visor de la app móvil los lleva incrustados y no tiene
+   * servidor del que descargarlos (ADR 0041).
+   */
+  manager?: LoadingManager;
 }
 
 export interface BrowserGltfParser extends GltfParser {
@@ -20,10 +26,10 @@ export interface BrowserGltfParser extends GltfParser {
 }
 
 /** GLTFLoader con Draco (geometría), KTX2/Basis (texturas) y Meshopt. */
-export function createGltfParser({ decoderPath }: GltfParserOptions): BrowserGltfParser {
+export function createGltfParser({ decoderPath, manager }: GltfParserOptions): BrowserGltfParser {
   const base = decoderPath.endsWith('/') ? decoderPath : `${decoderPath}/`;
-  const loader = new GLTFLoader();
-  const draco = new DRACOLoader().setDecoderPath(`${base}draco/`);
+  const loader = new GLTFLoader(manager);
+  const draco = new DRACOLoader(manager).setDecoderPath(`${base}draco/`);
   loader.setDRACOLoader(draco);
   loader.setMeshoptDecoder(MeshoptDecoder);
   let ktx2: KTX2Loader | null = null;
@@ -31,7 +37,7 @@ export function createGltfParser({ decoderPath }: GltfParserOptions): BrowserGlt
   return {
     setRenderer: (renderer) => {
       if (renderer === ktx2Renderer) return;
-      ktx2 ??= new KTX2Loader().setTranscoderPath(`${base}basis/`);
+      ktx2 ??= new KTX2Loader(manager).setTranscoderPath(`${base}basis/`);
       ktx2.detectSupport(renderer);
       loader.setKTX2Loader(ktx2);
       ktx2Renderer = renderer;

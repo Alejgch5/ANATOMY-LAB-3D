@@ -161,7 +161,8 @@ async function sendBatch(batch: SyncEvent[], send: SendBatch): Promise<Outcome[]
   } catch (error) {
     if (!isInvalid(error)) throw error;
     const [first] = batch;
-    if (batch.length === 1 && first) return [{ event: first, status: 'REJECTED', reason: 'invalid' }];
+    if (batch.length === 1 && first)
+      return [{ event: first, status: 'REJECTED', reason: 'invalid' }];
     // Un evento que el servidor no acepta no puede bloquear la cola: se envían de uno en uno.
     const outcomes: Outcome[] = [];
     for (const event of batch) outcomes.push(...(await sendBatch([event], send)));
@@ -170,7 +171,11 @@ async function sendBatch(batch: SyncEvent[], send: SendBatch): Promise<Outcome[]
 }
 
 /** Saca de la cola los eventos con respuesta y recuerda los rechazados. */
-function settle(userId: string, outcomes: Outcome[], totals: Omit<FlushResult, 'remaining' | 'error'>) {
+function settle(
+  userId: string,
+  outcomes: Outcome[],
+  totals: Omit<FlushResult, 'remaining' | 'error'>,
+) {
   const now = new Date().toISOString();
   const done = new Set(outcomes.map((outcome) => outcome.event.id));
   const queue = readQueue(userId);

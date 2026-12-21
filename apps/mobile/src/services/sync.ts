@@ -42,7 +42,10 @@ async function post(token: string, events: SyncEvent[]): Promise<SyncResult[]> {
  * Envía un lote con la sesión de ``userId``. Si el token caducó (o la app está en modo sin
  * conexión) renueva la sesión y solo reintenta si sigue siendo la del mismo usuario.
  */
-export async function sendProgressBatch(userId: string, events: SyncEvent[]): Promise<SyncResult[]> {
+export async function sendProgressBatch(
+  userId: string,
+  events: SyncEvent[],
+): Promise<SyncResult[]> {
   const session = useSessionStore.getState();
   if (session.user?.id !== userId) throw new SessionChangedError();
   if (session.accessToken) {

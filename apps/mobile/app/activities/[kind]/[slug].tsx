@@ -39,8 +39,7 @@ function Activity({ kind, slug }: { kind: GuideKind; slug: string }) {
   // Lo que aún no se ha enviado es más reciente que lo guardado en el servidor.
   const local = userId ? pendingActivityProgress(userId, kind, slug, data.version) : null;
   const saved = progress.data;
-  const initialStep =
-    local?.position ?? (saved?.status === 'IN_PROGRESS' ? saved.position : 0);
+  const initialStep = local?.position ?? (saved?.status === 'IN_PROGRESS' ? saved.position : 0);
   const completedBefore = saved?.status === 'COMPLETED' || (local?.completed ?? false);
   return (
     <ActivityPlayer

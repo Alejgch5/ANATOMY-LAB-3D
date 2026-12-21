@@ -80,7 +80,13 @@ beforeEach(() => {
   resetRouter();
   mockParams.kind = 'TOUR';
   usePreferences.setState({ locale: 'es', theme: 'system', quality: 'LOW' });
-  useSyncStore.setState({ pending: 0, rejected: [], lastSyncAt: null, syncing: false, failed: false });
+  useSyncStore.setState({
+    pending: 0,
+    rejected: [],
+    lastSyncAt: null,
+    syncing: false,
+    failed: false,
+  });
   fs.setDownload('http://assets.test/dev-assets/ficticio/low.glb', GLB_LOW);
 });
 
@@ -117,7 +123,9 @@ describe('actividad guiada en la app', () => {
     await fireEvent.press(screen.getByTestId('step-next'));
     expect(screen.getByTestId('step-heading')).toHaveTextContent('[FICTICIO] Final del recorrido');
     expect(sentCommands().at(-1)).toEqual({ type: 'applyScene', scene: { view: 'POSTERIOR' } });
-    expect(screen.queryByText('Algunas estructuras de este paso no están en este modelo.')).toBeNull();
+    expect(
+      screen.queryByText('Algunas estructuras de este paso no están en este modelo.'),
+    ).toBeNull();
 
     await fireEvent.press(screen.getByTestId('activity-finish'));
     expect(screen.getByText(/Actividad completada/)).toBeOnTheScreen();
@@ -194,17 +202,13 @@ describe('actividad guiada en la app', () => {
     // El último paso visto sin conexión todavía no se ha enviado: se sigue desde ahí.
     expect(await screen.findByText('Paso 3 de 3')).toBeOnTheScreen();
     expect(
-      screen.getByText(
-        'Sin conexión: tu avance se guarda en el dispositivo y se enviará después.',
-      ),
+      screen.getByText('Sin conexión: tu avance se guarda en el dispositivo y se enviará después.'),
     ).toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId('activity-finish'));
 
     await waitFor(() => expect(useSyncStore.getState().failed).toBe(true));
     expect(queueStatus(USER.id).pending).toBe(3);
-    expect(screen.getByTestId('pending-sync')).toHaveTextContent(
-      '3 avances pendientes de enviar',
-    );
+    expect(screen.getByTestId('pending-sync')).toHaveTextContent('3 avances pendientes de enviar');
   });
 
   it('sin conexión y sin descarga lo explica', async () => {

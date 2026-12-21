@@ -47,7 +47,13 @@ beforeEach(() => {
   fileSystemMock().reset();
   secureStoreMock().reset();
   useSessionStore.setState({ status: 'authenticated', user: USER, accessToken: 'access-ficticio' });
-  useSyncStore.setState({ pending: 0, rejected: [], lastSyncAt: null, syncing: false, failed: false });
+  useSyncStore.setState({
+    pending: 0,
+    rejected: [],
+    lastSyncAt: null,
+    syncing: false,
+    failed: false,
+  });
 });
 
 describe('envío de un lote', () => {

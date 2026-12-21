@@ -90,7 +90,10 @@ describe('envío de la cola', () => {
     expect(send.mock.calls.map(([batch]) => batch.length)).toEqual([SYNC_BATCH_SIZE, 5]);
     expect(send.mock.calls.flatMap(([batch]) => batch)).toEqual(events);
     expect(result).toEqual({ applied: 205, duplicate: 0, rejected: 0, remaining: 0, error: null });
-    expect(queueStatus(ANA)).toMatchObject({ pending: 0, lastSyncAt: expect.any(String) as unknown });
+    expect(queueStatus(ANA)).toMatchObject({
+      pending: 0,
+      lastSyncAt: expect.any(String) as unknown,
+    });
   });
 
   it('recuerda los rechazos con su motivo, también los de una respuesta perdida', async () => {

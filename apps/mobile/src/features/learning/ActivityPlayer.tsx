@@ -185,7 +185,11 @@ export function ActivityPlayer({ item, initialStep, completedBefore }: ActivityP
               />
             ) : null
           ) : (
-            <Button label={t('learning.next')} onPress={() => setStep(step + 1)} testID="step-next" />
+            <Button
+              label={t('learning.next')}
+              onPress={() => setStep(step + 1)}
+              testID="step-next"
+            />
           )}
         </View>
         {completed && last ? <Notice tone="success" text={t('learning.completed')} /> : null}

@@ -176,9 +176,20 @@ fase el 13-12-2026 con una prioridad previa: **anatomía humana 3D real**, por e
    uterinas, vagina, ligamentos del útero y del ovario, mama y vasos uterinos, y el resto del
    cuerpo de la mujer del Visible Human (523 estructuras, 315 nuevas).
 
+6. **Laboratorio de evaluación — hecho** (ADR 0040, el entregable de la fase): preguntas que se
+   generan desde la anatomía publicada (sistema y región de una estructura, relaciones de FMA,
+   identificación con un clic en el modelo 3D y **spotter** con la estructura resaltada y el
+   nombre escrito), evaluaciones que configura el equipo editorial y práctica libre con alcance,
+   modelo, modo práctica o examen, tiempo límite y tiempo por estación aplicados por el
+   servidor; retroalimentación con la explicación, las fichas y las fuentes; resultados,
+   estadísticas por tipo, sistema y región, errores frecuentes, historial y estructuras
+   **dominadas** (tres respuestas correctas seguidas). **Casos clínicos** como actividad editorial
+   con revisión académica, por ahora solo FICTICIOS de desarrollo.
+
 Hecho además en esta fase: revisión académica progresiva (ADR 0032), correo con Resend y
 verificación obligatoria al abrir el registro (ADR 0034) y E2E en tres navegadores (ADR 0035).
-Los cursos siguen en la Fase 8.
+Los cursos siguen en la Fase 8; los exámenes institucionales vigilados, también (necesitan
+modelos sin nombres y otras medidas: ADR 0040).
 
 ### Fase 7. Aplicación móvil
 

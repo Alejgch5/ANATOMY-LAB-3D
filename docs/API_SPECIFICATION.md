@@ -1,11 +1,12 @@
 # Especificación de la API
 
-> API REST de ANATOMY LAB 3D, versión del contrato **1.5.0** (1.0.0 en la Fase 1; la Fase 2
+> API REST de ANATOMY LAB 3D, versión del contrato **1.6.0** (1.0.0 en la Fase 1; la Fase 2
 > añade el módulo anatómico, la Fase 3 el nombre de la estructura en cada nodo del
 > manifiesto, la Fase 4 el recuento de regiones con sus subregiones y el filtro de activos
 > por región con subregiones, la Fase 5 los correos de la cuenta, el aprendizaje, el
 > progreso, el glosario, la bibliografía citada y las imágenes, y la Fase 6 la revisión
-> académica y la verificación obligatoria del correo, sin cambios incompatibles). La fuente de verdad es el
+> académica, la verificación obligatoria del correo, el laboratorio de evaluación, los casos
+> clínicos y las estructuras dominadas, sin cambios incompatibles). La fuente de verdad es el
 > esquema OpenAPI que genera el backend: `packages/api-client/openapi/schema.yaml`. Este
 > documento explica las convenciones y resume los endpoints. Los ejemplos son respuestas
 > reales del entorno de desarrollo con datos ficticios.
@@ -366,6 +367,7 @@ sirven versiones publicadas, con la escena efectiva de cada paso
 | `GET /api/v1/learning/items/`                                                  | Todas las actividades publicadas (resumen) | Sí       |
 | `GET /api/v1/learning/lessons/`, `tours/`, `dissections/`                      | Las de un tipo (resumen)                   | Sí       |
 | `GET /api/v1/learning/lessons/{slug}/`, `tours/{slug}/`, `dissections/{slug}/` | Detalle con objetivos, pasos y citas       | —        |
+| `GET /api/v1/learning/cases/`, `GET /api/v1/learning/cases/{slug}/` (1.6.0)    | Casos clínicos: resumen y detalle          | Sí / —   |
 
 Filtros de los listados: `?kind=` y `?level=` (repetibles), `?region=` (con sus subregiones),
 `?structure=<uuid>` (como estructura clave o en algún paso) y `?search=` (título, resumen y
@@ -426,6 +428,14 @@ según el tipo `image` (lección), `structure` (recorrido) o `remove` e `identif
 Las claves de la escena (`view`, `focus`, `select`, `hide`, `isolate`, `dissection_level` y
 `labels`) son opcionales: las ausentes no cambian nada (ADR 0030).
 
+**Casos clínicos (1.6.0, `kind` = `CASE`;
+[ADR 0040](decisions/0040-laboratorio-de-evaluacion.md)).** No tienen pasos (`steps` está vacío
+y `step_count` es el número de preguntas). El detalle añade `presentation` (la presentación
+clínica, bilingüe) y `questions`, cada una con `prompt`, `options` (`id` de `a` a `e` y `text`) y
+la `structure` de la que trata (o `null`). **No incluye la respuesta ni la explicación:** se
+revelan al resolver el caso en el laboratorio de evaluación. En las demás actividades,
+`presentation` es `null` y `questions` está vacío.
+
 ## Progreso (Fase 5)
 
 Requiere sesión y cada usuario solo ve sus datos
@@ -436,7 +446,7 @@ Requiere sesión y cada usuario solo ve sus datos
 | ---------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | `GET /api/v1/progress/dashboard/`                          | Resumen: en curso, totales por tipo, estructuras, recientes y recomendaciones |
 | `GET /api/v1/progress/activities/`                         | Historial paginado, de lo más reciente a lo más antiguo                       |
-| `GET /api/v1/progress/structures/`                         | Estructuras vistas o estudiadas (`?level=SEEN\|STUDIED`), paginado            |
+| `GET /api/v1/progress/structures/`                         | Estructuras por nivel (`?level=SEEN\|STUDIED\|MASTERED`), paginado            |
 | `GET /api/v1/progress/activities/{tipo}/{slug}/`           | Progreso en una actividad (`NOT_STARTED` si no la ha empezado)                |
 | `PUT /api/v1/progress/activities/{tipo}/{slug}/`           | `{ "position": n }`: paso actual (desde 0), que queda como visto              |
 | `DELETE /api/v1/progress/activities/{tipo}/{slug}/`        | Volver a empezar (conserva cuántas veces se completó)                         |
@@ -462,9 +472,104 @@ Progreso en una actividad (`item` es el resumen de la actividad, o `null` si se 
 
 Un paso que no existe responde `400` con el error en `position`. El resumen
 (`/progress/dashboard/`) tiene `continue` (hasta 5 en curso), `totals` por tipo
-(`available`, `in_progress`, `completed`), `structures` (`seen`, `studied`), `recent` (hasta 5
-completadas) y `recommendations`, cada una con su `item` y su motivo (`SAME_REGION`,
-`RELATED_STRUCTURES` o `NEW`).
+(`available`, `in_progress`, `completed`), `structures` (`seen`, `studied` y, desde 1.6.0,
+`mastered`), `recent` (hasta 5 completadas) y `recommendations`, cada una con su `item` y su
+motivo (`SAME_REGION`, `RELATED_STRUCTURES` o `NEW`).
+
+Desde 1.6.0 cada estructura de `/progress/structures/` añade lo del laboratorio de evaluación:
+`times_assessed`, `times_correct`, `correct_streak` (respuestas correctas seguidas),
+`last_assessed_at` y `mastered_at`. Una estructura pasa a `MASTERED` con tres respuestas correctas
+seguidas y vuelve a su nivel anterior con un fallo (ADR 0040).
+
+## Laboratorio de evaluación (Fase 6, 1.6.0)
+
+[ADR 0040](decisions/0040-laboratorio-de-evaluacion.md). Las evaluaciones publicadas son de
+lectura pública; los intentos, las respuestas y las estadísticas requieren sesión, cada usuario
+solo ve los suyos (un intento ajeno responde `404`) y guardar respuestas exige el correo
+confirmado cuando el registro está abierto.
+
+| Método y ruta                                                    | Uso                                                               |
+| ---------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `GET /api/v1/assessments/`, `GET /api/v1/assessments/{slug}/`    | Evaluaciones publicadas (configuración, sin preguntas)            |
+| `GET /api/v1/assessments/attempts/`                              | Historial de intentos del usuario, paginado                       |
+| `POST /api/v1/assessments/attempts/`                             | Empezar: `assessment`, `practice` o `case` (uno solo)             |
+| `GET /api/v1/assessments/attempts/{id}/`                         | Intento con sus preguntas (cierra el examen si venció el plazo)   |
+| `POST /api/v1/assessments/attempts/{id}/items/{position}/open/`  | Mostrar una pregunta: empieza a contar el tiempo de la estación   |
+| `PUT /api/v1/assessments/attempts/{id}/items/{position}/answer/` | Contestar: `option`, `structure_id` o `text` según el tipo        |
+| `POST /api/v1/assessments/attempts/{id}/finish/`                 | Terminar (idempotente): puntuación y corrección de todas          |
+| `GET /api/v1/assessments/statistics/`                            | Aciertos por tipo, sistema y región, errores frecuentes y dominio |
+
+Práctica libre (`practice`): `kinds` (`SYSTEM`, `REGION`, `RELATION`, `IDENTIFY_3D`,
+`SPOTTER`), `system_codes`, `region_codes` (con sus subregiones), `asset` (modelo 3D aprobado,
+obligatorio para `IDENTIFY_3D` y `SPOTTER`), `question_count` (1-50), `mode` (`PRACTICE` o
+`EXAM`), `time_limit_minutes` (1-180), `station_seconds` (10-600, spotter) y `fictitious` (solo
+donde se admiten datos ficticios; con un modelo, lo decide el modelo):
+
+```json
+{
+  "practice": {
+    "kinds": ["SYSTEM", "RELATION", "SPOTTER"],
+    "region_codes": ["upper-limb"],
+    "asset": "85d6a080-a6a4-402a-98d5-dbd1c4d9b2d0",
+    "question_count": 10,
+    "mode": "EXAM",
+    "time_limit_minutes": 15
+  }
+}
+```
+
+Las preguntas se generan desde el contenido publicado y se congelan en el intento. Cada pregunta
+tiene `position`, `kind`, `prompt`, `options` (opción múltiple), `highlight` (spotter: las
+estructuras que resalta el visor), `academic_status`, `station_seconds`, `opened_at`, la
+respuesta guardada (`answer`, `answered_at`) y `feedback`, que es `null` hasta contestar en
+práctica o hasta terminar en examen. **La clave de corrección no sale nunca del servidor.**
+Recorte de una pregunta corregida (datos reales del entorno de desarrollo):
+
+```json
+{
+  "position": 2,
+  "kind": "RELATION",
+  "prompt": {
+    "es": "¿Qué nervio inerva «Lengua»?",
+    "en": "Which nerve innervates “Tongue”?"
+  },
+  "options": [
+    { "id": "a", "label": { "es": "Nervio lingual", "en": "Lingual nerve" } },
+    { "id": "b", "label": { "es": "Nervio subescapular inferior", "en": "..." } }
+  ],
+  "academic_status": "PENDING",
+  "answer": { "option": "a" },
+  "feedback": {
+    "is_correct": true,
+    "correct_options": ["a"],
+    "structures": [{ "id": "...", "code": "AL-...", "name": { "es": "Lengua", "en": "Tongue" } }],
+    "accepted_names": null,
+    "explanation": { "es": "Relación publicada: «Nervio lingual» inerva «Lengua».", "en": "..." },
+    "sources": [
+      {
+        "title": "Foundational Model of Anatomy (FMA)",
+        "locator": "FMA 5.1.0 · FMA... nerve_supply FMA...",
+        "url": "..."
+      }
+    ]
+  }
+}
+```
+
+El intento lleva `mode`, `status` (`IN_PROGRESS`, `FINISHED` o `EXPIRED`), `assessment` o `case`
+(con su `presentation`), `asset`, `settings`, `question_count`, `answered_count`,
+`correct_count` (`null` en un examen en curso), `score_percent`, `passing_percent`, `passed`,
+`started_at`, `deadline` y `finished_at`. Errores propios: `400` con el código
+`not_enough_content` si no hay datos para generar preguntas con esos ajustes; `409` con
+`attempt_closed` (el intento terminó o venció), `already_answered` (en práctica la respuesta es
+definitiva) o `station_closed` (se acabó el tiempo de la estación). El servidor admite unos
+segundos de margen para la red en el plazo y en las estaciones.
+
+Estadísticas: `attempts` (`in_progress`, `finished`, `expired`), `answered`, `correct`,
+`accuracy_percent`, `by_kind`, `by_system`, `by_region` (respuestas y aciertos de cada uno),
+`frequent_errors` (hasta 10 estructuras, con el número de errores y el último), `mastery`
+(`seen`, `studied`, `mastered`) y `recent` (los últimos 5 intentos terminados). Cuentan las
+respuestas de práctica y las de los exámenes terminados.
 
 ## Biblioteca: glosario, imágenes y bibliografía (Fase 5)
 
@@ -517,15 +622,17 @@ sirven modelos 3D (`MODEL_3D`).
 
 ## Endpoints previstos
 
-| Endpoint                                                                                              | Fase |
-| ----------------------------------------------------------------------------------------------------- | ---- |
-| `GET /learning/courses/` (cursos institucionales que agrupan actividades)                             | 8    |
-| `GET /assessments/quizzes/`, `POST /assessments/attempts/`, `POST /assessments/attempts/{id}/submit/` | 6    |
-| `GET /clinical/cases/`                                                                                | 6    |
-| `GET /institutions/`, `GET /institutions/{id}/members/`                                               | 8    |
+| Endpoint                                                                  | Fase |
+| ------------------------------------------------------------------------- | ---- |
+| `GET /learning/courses/` (cursos institucionales que agrupan actividades) | 8    |
+| `GET /institutions/`, `GET /institutions/{id}/members/`                   | 8    |
 
 Todos los endpoints anatómicos de la sección 11 del documento maestro están implementados,
-y desde la Fase 5 también los de lecciones y progreso. El documento maestro situaba
+desde la Fase 5 también los de lecciones y progreso, y desde la Fase 6 los de evaluaciones: los
+previstos `GET /assessments/quizzes/` y `POST /assessments/attempts/{id}/submit/` son
+`GET /assessments/` y `POST /assessments/attempts/{id}/finish/`, y los casos clínicos
+(`GET /clinical/cases/`) son actividades de aprendizaje (`/learning/cases/`) que se resuelven
+como intentos (ADR 0040). El documento maestro situaba
 `GET /learning/courses/` en la Fase 5, pero los cursos son institucionales y pasan a la Fase 8,
 con las instituciones.
 La edición de contenido se hace en la herramienta editorial (ADR 0011). Una API de

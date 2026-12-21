@@ -179,18 +179,37 @@ El primer contenido real (el esqueleto: 147 estructuras, un activo con tres arch
 nodos mapeados) no lo crea una migración sino `import_bodyparts3d_skeleton`, que publica por el
 flujo editorial.
 
+### Laboratorio de evaluación y casos clínicos
+
+Detalle en el [ADR 0040](decisions/0040-laboratorio-de-evaluacion.md). Migraciones
+`assessments.0001` y `0002`, `progress.0002`, `learning.0004`, `anatomy.0007` y `review.0002`.
+
+| Grupo          | Tablas o columnas                                                                                                             | Notas                                                                                                                                                                                                                                                                                   |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Evaluaciones   | `assessments`                                                                                                                 | Configuración (tipos `text[]`, sistemas y regiones `text[]`, modelo 3D, número de preguntas, tiempos, modo, umbral, publicada). Sin afirmaciones anatómicas: sin flujo de cuatro ojos                                                                                                   |
+| Intentos       | `assessment_attempts`, `assessment_items`                                                                                     | El intento (usuario, evaluación o caso, ajustes `jsonb`, semilla, plazo, estado, puntuación) y cada pregunta congelada con su clave de corrección, su retroalimentación, la clasificación de la estructura y la respuesta. `UNIQUE (attempt, position)`. `CASCADE` al borrar el usuario |
+| Dominio        | `structure_mastery`: `times_assessed`, `times_correct`, `correct_streak`, `last_assessed_at`, `mastered_at`; nivel `MASTERED` | Tres respuestas correctas seguidas la dejan dominada; un fallo la devuelve a su nivel anterior                                                                                                                                                                                          |
+| Casos clínicos | `clinical_cases` (herencia de `learning_items`), `clinical_questions`                                                         | Presentación bilingüe; preguntas ordenadas con opciones de la A a la E, la correcta, la explicación y la estructura opcional (`PROTECT`). Versiones con el tipo `CASE` en `content_versions` y `academic_reviews`                                                                       |
+
+Correspondencia con la sección 10 del documento maestro: `quizzes` y `spotter_exams` son
+`assessments` (el modo y los tipos de pregunta); `questions` y `spotter_items`, las preguntas
+congeladas de `assessment_items` (se generan en cada intento); `answers`, las opciones de cada
+pregunta; `attempts`, `assessment_attempts`; `responses`, la respuesta guardada en cada
+pregunta; y `grades`, la puntuación del intento. `clinical_cases` y `clinical_questions` existen
+con ese nombre, en la aplicación `learning`.
+
 ## Tablas previstas
 
 ### Educativas (Fases 5, 6 y 8)
 
-| Tablas                                                                                                 | Fase                                                     | Módulo                         |
-| ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- | ------------------------------ |
-| `users`, `roles` (+ `user_roles`)                                                                      | 1                                                        | `accounts` (hecho)             |
-| `lessons`, `learning_progress`, `structure_mastery` (y `learning_resources`, ver la Fase 5)            | 5                                                        | `learning`, `progress` (hecho) |
-| `profiles`                                                                                             | Por decidir: hoy no hay datos de perfil fuera de `users` | `accounts`                     |
-| `quizzes`, `questions`, `answers`, `spotter_exams`, `spotter_items`, `attempts`, `responses`, `grades` | 6                                                        | `assessments`                  |
-| `clinical_cases`, `clinical_questions`                                                                 | 6                                                        | `clinical`                     |
-| `institutions`, `memberships`, `courses`, `course_modules`, `enrollments`                              | 8                                                        | `institutions`                 |
+| Tablas                                                                                                 | Fase                                                     | Módulo                                   |
+| ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- | ---------------------------------------- |
+| `users`, `roles` (+ `user_roles`)                                                                      | 1                                                        | `accounts` (hecho)                       |
+| `lessons`, `learning_progress`, `structure_mastery` (y `learning_resources`, ver la Fase 5)            | 5                                                        | `learning`, `progress` (hecho)           |
+| `profiles`                                                                                             | Por decidir: hoy no hay datos de perfil fuera de `users` | `accounts`                               |
+| `quizzes`, `questions`, `answers`, `spotter_exams`, `spotter_items`, `attempts`, `responses`, `grades` | 6                                                        | `assessments` (hecho, con otros nombres) |
+| `clinical_cases`, `clinical_questions`                                                                 | 6                                                        | `learning` (hecho)                       |
+| `institutions`, `memberships`, `courses`, `course_modules`, `enrollments`                              | 8                                                        | `institutions`                           |
 
 Fases y módulos **propuestos**.
 

@@ -4,14 +4,18 @@ Plataforma universitaria integral para estudiar anatomía humana con modelos
 tridimensionales interactivos y académicamente fundamentados. Web, Android e iOS.
 _Explora. Comprende. Relaciona. Aprende._
 
-> **Estado: Fase 6 en curso — primera entrega anatómica real.** Sobre la plataforma de las
-> Fases 1 a 5 (autenticación, base de conocimiento con flujo editorial, visor 3D, atlas,
-> aprendizaje, biblioteca y progreso) ya está el **esqueleto humano real de BodyParts3D 4.0**
-> (CC BY 4.0): 147 estructuras publicadas con su ficha y un modelo 3D con 242 huesos,
-> cartílagos y discos seleccionables. Es contenido real **pendiente de revisión académica**, y
-> así se muestra; las lecciones y las demás estructuras siguen siendo FICTICIAS de desarrollo.
-> Ver la [hoja de ruta](docs/ROADMAP.md) y el
-> [informe de avance de la Fase 6](docs/reports/PHASE_6_ADVANCE_1_REPORT.md).
+> **Estado: Fase 6 en curso — anatomía real y laboratorio de evaluación.** Sobre la plataforma
+> de las Fases 1 a 5 (autenticación, base de conocimiento con flujo editorial, visor 3D, atlas,
+> aprendizaje, biblioteca y progreso) ya está la **anatomía humana real** de las fuentes
+> verificadas: BodyParts3D 4.0 (esqueleto y cuerpo completo), Z-Anatomy y el cuerpo femenino del
+> Human Reference Atlas, con las relaciones de FMA 5.1.0 (unas 2400 estructuras y cuatro
+> modelos 3D). Es contenido real **pendiente de revisión académica**, y así se muestra. Encima,
+> el **laboratorio de evaluación** (`/evaluations`): preguntas generadas desde esa anatomía
+> (sistemas, regiones, relaciones, identificación 3D y spotter), práctica y examen con tiempo,
+> resultados, estadísticas y estructuras dominadas, y casos clínicos editoriales. Las lecciones,
+> las evaluaciones de ejemplo y los casos siguen siendo FICTICIOS de desarrollo. Ver la
+> [hoja de ruta](docs/ROADMAP.md) y el
+> [último informe de avance de la Fase 6](docs/reports/PHASE_6_ADVANCE_5_REPORT.md).
 
 ## Inicio rápido
 

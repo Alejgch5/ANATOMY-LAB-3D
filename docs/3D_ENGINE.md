@@ -292,6 +292,17 @@ etiquetas se muestran ([ADR 0030](decisions/0030-escenas-de-los-pasos-y-guia-en-
   visor: la pestaña «Guía» muestra el paso (texto, lo que se retira y se identifica, imagen),
   la dirección refleja `?paso=` y, con sesión, cada paso se guarda en el progreso.
 
+## Visor del examen (Fase 6)
+
+El laboratorio de evaluación usa el mismo núcleo en un visor propio
+(`apps/web/src/features/assessments/components/QuizViewer.tsx`, cargado solo si hay preguntas
+3D; [ADR 0040](decisions/0040-laboratorio-de-evaluacion.md)): **sin nombres** (etiquetas en
+`none`, sin ficha ni árbol de estructuras), con el panel de capas para despejar el modelo. En el
+**spotter**, el resaltado (`setSelection`) es la pregunta y se encuadra una vez por estación
+(`frameStructures`); un clic no lo cambia. En la **identificación**, el clic (evento `pick`) es
+la respuesta; al contestar, el modelo resalta la respuesta correcta. El modelo se carga una vez
+por intento y se conserva entre preguntas.
+
 ## Cámara y teclado
 
 camera-controls aporta rotación, zoom hacia el cursor y desplazamiento, con amortiguación. Al

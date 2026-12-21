@@ -54,6 +54,9 @@
 | Cuentas sin verificar (Fase 6)                | Con `ACCOUNTS_REQUIRE_VERIFIED_EMAIL` (activado en producción), guardar el progreso y reportar errores responden 403 `email_not_verified`; leer sigue permitido                                                                                                                                                                                                                                | `HasVerifiedEmailWhenRequired`                                                                      |
 | Progreso del estudiante (Fase 5)              | Cada usuario solo ve el suyo; sin acceso desde la administración ni analítica de terceros; se borra con la cuenta ([ADR 0031](decisions/0031-progreso-del-estudiante-y-privacidad.md))                                                                                                                                                                                                         | `apps/progress/`                                                                                    |
 | Contenido de las actividades (Fase 5)         | Textos sin formato (sin HTML ni Markdown) y escenas validadas en el backend y saneadas de nuevo en el visor; las imágenes son PNG, JPEG o WebP aprobados (SVG no se admite: un SVG abierto directamente puede ejecutar código)                                                                                                                                                                 | `apps/learning/scenes.py`, `packages/viewer-core/src/scene.ts`                                      |
+| Corrección de las evaluaciones (Fase 6)       | La clave de corrección de cada pregunta no sale nunca del servidor; la retroalimentación se envía después de contestar (práctica) o al terminar (examen). El plazo del examen y el tiempo de cada estación los aplica el servidor (con 5 s de margen para la red) ([ADR 0040](decisions/0040-laboratorio-de-evaluacion.md))                                                                    |
+| Intentos y respuestas (Fase 6)                | Datos personales como el progreso: cada usuario solo ve los suyos (un intento ajeno responde 404), no aparecen en la administración y se borran con la cuenta; guardar respuestas exige el correo confirmado cuando el registro está abierto                                                                                                                                                   |
+| Casos clínicos (Fase 6)                       | La API pública no muestra las respuestas ni las explicaciones de un caso; solo las revela un intento del propio usuario                                                                                                                                                                                                                                                                        |
 
 Las protecciones de autenticación, cookies, CSRF, permisos, límites de peticiones, errores,
 redirección y ajustes de producción (`check --deploy`) tienen pruebas automáticas
@@ -63,6 +66,11 @@ pruebas: que no haya SQL construido con texto del usuario y que no se use
 de concurrencia real (dos hilos y transacciones verdaderas).
 
 ## Decisiones aceptadas
+
+- **Evaluación formativa, no vigilada** (ADR 0040): el manifiesto y los GLB de los modelos son
+  públicos y llevan los nombres de las estructuras, así que con las herramientas de desarrollo
+  del navegador se puede averiguar la respuesta de una pregunta 3D. Los exámenes institucionales
+  (Fase 8) necesitarán modelos sin nombres y otras medidas.
 
 - **`401` esperado al cargar la web sin sesión:** la web intenta renovar la sesión al
   arrancar y, sin cookie, el backend responde `401`. Es inocuo y se documenta así; una

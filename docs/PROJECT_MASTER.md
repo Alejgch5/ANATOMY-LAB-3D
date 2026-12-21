@@ -48,14 +48,15 @@ producción. Detalle en [ARCHITECTURE](ARCHITECTURE.md).
 
 ## Estado actual
 
-| Fase | Nombre                    | Estado                                                                                                                 |
-| ---- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| 1    | Fundamentos               | **Completada** (pendiente de verificación en Windows 11 por el equipo)                                                 |
-| 2    | Modelo anatómico          | **Completada** ([informe](reports/PHASE_2_REPORT.md))                                                                  |
-| 3    | Motor 3D                  | **Completada** ([informe](reports/PHASE_3_REPORT.md))                                                                  |
-| 4    | Integración               | **Completada** ([informe](reports/PHASE_4_REPORT.md)): primera demostración funcional con datos ficticios              |
-| 5    | Aprendizaje               | **Completada** ([informe](reports/PHASE_5_REPORT.md)): plataforma académica funcional con contenido didáctico ficticio |
-| 6-10 | Evaluaciones → Producción | No iniciadas; requieren autorización                                                                                   |
+| Fase | Nombre             | Estado                                                                                                                 |
+| ---- | ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| 1    | Fundamentos        | **Completada** (pendiente de verificación en Windows 11 por el equipo)                                                 |
+| 2    | Modelo anatómico   | **Completada** ([informe](reports/PHASE_2_REPORT.md))                                                                  |
+| 3    | Motor 3D           | **Completada** ([informe](reports/PHASE_3_REPORT.md))                                                                  |
+| 4    | Integración        | **Completada** ([informe](reports/PHASE_4_REPORT.md)): primera demostración funcional con datos ficticios              |
+| 5    | Aprendizaje        | **Completada** ([informe](reports/PHASE_5_REPORT.md)): plataforma académica funcional con contenido didáctico ficticio |
+| 6    | Evaluaciones       | **En curso**: anatomía real (ADR 0033-0039) y laboratorio de evaluación (ADR 0040)                                     |
+| 7-10 | Móvil → Producción | No iniciadas; requieren autorización                                                                                   |
 
 Lo que existe hoy:
 
@@ -85,17 +86,24 @@ Lo que existe hoy:
   con glosario, imágenes con licencia y bibliografía citada (`/library`); **progreso** del
   estudiante con estructuras vistas y estudiadas y recomendaciones explicables
   (`/app/progress`); verificación del correo y restablecimiento de la contraseña.
-- Contrato OpenAPI 1.4.0 con cliente tipado, auditoría, pruebas (unitarias, integración, E2E
-  con WebGL, concurrencia y accesibilidad automática con axe), integración continua y
-  documentación.
+- **Anatomía humana real** (Fase 6): unas 2400 estructuras publicadas con su revisión académica
+  pendiente y visible, de BodyParts3D 4.0 (esqueleto y cuerpo completo), Z-Anatomy (lo que
+  BodyParts3D no tiene) y el Human Reference Atlas (cuerpo femenino), con las relaciones de
+  FMA 5.1.0 (inervación, irrigación, drenaje, ramas, articulaciones, origen e inserción) y cuatro
+  modelos 3D reales con procedencia y licencia (ADR 0033-0039). Revisión académica progresiva
+  con rol propio (ADR 0032).
+- **Laboratorio de evaluación** (Fase 6, `/evaluations`; ADR 0040): preguntas generadas desde
+  la anatomía publicada (sistema, región, relaciones, identificación 3D y spotter), evaluaciones
+  configuradas y práctica libre, examen con tiempo, corrección en el servidor con explicación y
+  fuentes, estadísticas, estructuras dominadas y casos clínicos editoriales.
+- Contrato OpenAPI 1.6.0 con cliente tipado, auditoría, pruebas (unitarias, integración, E2E
+  con WebGL en Chromium, Firefox y WebKit, concurrencia y accesibilidad automática con axe),
+  integración continua y documentación.
 
-**No existe todavía contenido anatómico real, ni modelos 3D anatómicos, ni actividades
-didácticas reales.** Solo están los
-catálogos de navegación del documento maestro (sistemas, regiones, disciplinas y tipos de
-relación). En desarrollo se puede crear una red de datos **ficticios** con un modelo
-geométrico de prueba, que producción no permite publicar. El contenido real necesita un
-revisor anatómico, fuentes verificables, la licencia de la terminología y modelos con
-procedencia aprobada.
+**El contenido didáctico real todavía no existe:** las lecciones, recorridos, disecciones,
+evaluaciones de ejemplo y casos clínicos son **ficticios** de desarrollo (producción no permite
+publicarlos). La anatomía real está publicada con la revisión académica **pendiente** hasta que
+haya un revisor designado, y los textos didácticos reales necesitan autores y esa revisión.
 
 ## Módulos funcionales
 
@@ -151,15 +159,16 @@ Ver [ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md) y [LICENSING](LICENSING.md).
 
 ## Decisiones del responsable del proyecto
 
-| Fecha      | Decisión                                                                                                                                                         | Dónde se documenta                                                                                        |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| 2026-12-09 | Verificación del correo y restablecimiento de la contraseña en la Fase 5                                                                                         | [ROADMAP](ROADMAP.md), [ADR 0028](decisions/0028-correos-de-la-cuenta-verificacion-y-restablecimiento.md) |
-| 2026-12-09 | Revisión académica por un médico anatomista o docente de Anatomía Humana; nada generado por IA se considera validado sin revisión                                | [ADR 0025](decisions/0025-proceso-de-revision-academica.md)                                               |
-| 2026-12-09 | Z-Anatomy y BodyParts3D como fuentes iniciales, Blender para prepararlas, ficha completa por activo y ningún activo con licencia desconocida                     | [ADR 0026](decisions/0026-fuentes-de-activos-3d-y-preparacion-con-blender.md)                             |
-| 2026-12-09 | Perfiles de referencia (mínimo, recomendado y alto) y Android de gama media; objetivos iniciales de 30 y 60 FPS, sujetos a mediciones                            | [ADR 0027](decisions/0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md)                           |
-| 2026-12-09 | Pull request hacia `main` para ejecutar GitHub Actions, sin fusión automática: revisar, corregir y documentar antes de pedir la aprobación                       | [CONTRIBUTING](CONTRIBUTING.md#integración-y-fusión), [TESTING](TESTING.md#integración-continua)          |
-| 2026-12-09 | Fusionar la pull request de las Fases 1 a 4 en `main` (CI en verde) y desarrollar la Fase 5 en la misma rama, con otra pull request solo para la CI              | [TESTING](TESTING.md#pull-request-de-las-fases-1-a-4)                                                     |
-| 2026-12-16 | Anatomía femenina con el Human Reference Atlas: su cuerpo femenino de referencia (CC BY 4.0) como modelo propio, sin la placenta ni el nódulo linfático de ratón | [ADR 0039](decisions/0039-human-reference-atlas-para-la-anatomia-femenina.md)                             |
+| Fecha      | Decisión                                                                                                                                                                                                                             | Dónde se documenta                                                                                        |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| 2026-12-09 | Verificación del correo y restablecimiento de la contraseña en la Fase 5                                                                                                                                                             | [ROADMAP](ROADMAP.md), [ADR 0028](decisions/0028-correos-de-la-cuenta-verificacion-y-restablecimiento.md) |
+| 2026-12-09 | Revisión académica por un médico anatomista o docente de Anatomía Humana; nada generado por IA se considera validado sin revisión                                                                                                    | [ADR 0025](decisions/0025-proceso-de-revision-academica.md)                                               |
+| 2026-12-09 | Z-Anatomy y BodyParts3D como fuentes iniciales, Blender para prepararlas, ficha completa por activo y ningún activo con licencia desconocida                                                                                         | [ADR 0026](decisions/0026-fuentes-de-activos-3d-y-preparacion-con-blender.md)                             |
+| 2026-12-09 | Perfiles de referencia (mínimo, recomendado y alto) y Android de gama media; objetivos iniciales de 30 y 60 FPS, sujetos a mediciones                                                                                                | [ADR 0027](decisions/0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md)                           |
+| 2026-12-09 | Pull request hacia `main` para ejecutar GitHub Actions, sin fusión automática: revisar, corregir y documentar antes de pedir la aprobación                                                                                           | [CONTRIBUTING](CONTRIBUTING.md#integración-y-fusión), [TESTING](TESTING.md#integración-continua)          |
+| 2026-12-09 | Fusionar la pull request de las Fases 1 a 4 en `main` (CI en verde) y desarrollar la Fase 5 en la misma rama, con otra pull request solo para la CI                                                                                  | [TESTING](TESTING.md#pull-request-de-las-fases-1-a-4)                                                     |
+| 2026-12-16 | Anatomía femenina con el Human Reference Atlas: su cuerpo femenino de referencia (CC BY 4.0) como modelo propio, sin la placenta ni el nódulo linfático de ratón                                                                     | [ADR 0039](decisions/0039-human-reference-atlas-para-la-anatomia-femenina.md)                             |
+| 2026-12-20 | Laboratorio de evaluación: preguntas generadas desde la anatomía publicada (sistema, región, relaciones de FMA, identificación 3D y spotter), intentos corregidos en el servidor, estadísticas, dominio y casos clínicos editoriales | [ADR 0040](decisions/0040-laboratorio-de-evaluacion.md)                                                   |
 
 Regla general: toda decisión técnica, anatómica, legal o de rendimiento queda documentada y es
 verificable, y la información desconocida no se sustituye por supuestos.

@@ -6,13 +6,32 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 
 ## [Sin publicar]
 
-Fase 6, anatomía real (decisiones del responsable del 13-12-2026, del 15-12-2026 y del
-16-12-2026: FMA como fuente de las relaciones, toda la anatomía en esta fase y la anatomía
-femenina con el Human Reference Atlas). Contrato de la API 1.5.0,
-compatible. La anatomía disponible en las fuentes verificadas está completa; la fase sigue
-abierta para las funcionalidades (evaluaciones).
+Fase 6, anatomía real y laboratorio de evaluación (decisiones del responsable del 13-12-2026,
+del 15-12-2026 y del 16-12-2026: FMA como fuente de las relaciones, toda la anatomía en esta
+fase y la anatomía femenina con el Human Reference Atlas). Contrato de la API 1.6.0,
+compatible. La anatomía disponible en las fuentes verificadas está completa y el entregable de
+la fase, el laboratorio de evaluación, también.
 
 ### Añadido
+
+- **Laboratorio de evaluación** (ADR 0040; app `assessments`, `/evaluations`): preguntas que se
+  generan desde la anatomía publicada (sistema y región de una estructura, relaciones de FMA,
+  identificación con un clic en el modelo 3D y spotter con la estructura resaltada y el nombre
+  escrito), con distractores que no pueden ser respuestas correctas ni sus parientes y, en las
+  relaciones, de otra región. Evaluaciones que configura el equipo editorial en la
+  administración y práctica libre; intentos congelados con la semilla del sorteo; corrección en
+  el servidor (la clave no sale de él); práctica con retroalimentación inmediata y examen con
+  plazo y tiempo por estación aplicados por el servidor; retroalimentación con la explicación,
+  las fichas y las fuentes; resultados y estadísticas por tipo, sistema y región, errores
+  frecuentes e historial (`/evaluations/statistics`). Visor del examen sin nombres ni etiquetas.
+- **Estructuras dominadas:** tres respuestas correctas seguidas sobre una estructura la dejan
+  «dominada»; un fallo la devuelve a su nivel anterior. Aparece en «Mi progreso».
+- **Casos clínicos** (ADR 0040): un tipo de actividad más (`CASE`, `clinical_cases` y
+  `clinical_questions`) con flujo editorial y revisión académica; la API pública no muestra sus
+  respuestas, que se revelan al resolverlo en el laboratorio. Por ahora solo hay uno FICTICIO
+  de desarrollo.
+- Dos evaluaciones y un caso clínico FICTICIOS en `seed_fictitious_content`, y E2E del
+  laboratorio (spotter cronometrado, práctica con anatomía real, estadísticas y caso clínico).
 
 - **Esqueleto humano real de BodyParts3D 4.0** (CC BY 4.0; ADR 0033): pipeline OBJ → GLB
   determinista con 242 nodos y tres niveles de detalle con Draco; 147 estructuras reales
@@ -69,6 +88,9 @@ abierta para las funcionalidades (evaluaciones).
 
 ### Cambiado
 
+- Contrato de la API 1.6.0: `/api/v1/assessments/`, `/api/v1/learning/cases/`, el nivel
+  `MASTERED` y los contadores de evaluación en el progreso (compatible).
+- Completar una actividad ya no baja a «estudiada» una estructura dominada.
 - La licencia se muestra con su versión («CC BY 4.0») en el manifiesto y la API.
 - Neuroanatomía: aprobada desde la Fase 3 (aclaración del 13-12-2026); se corrigió la
   documentación que la daba por propuesta.

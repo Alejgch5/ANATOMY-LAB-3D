@@ -227,13 +227,50 @@ En _Lecciones_, _Recorridos guiados_ y _Disecciones guiadas_
    ([ADR 0025](../decisions/0025-proceso-de-revision-academica.md)); la validación no los
    sustituye.
 
-## 11. Reportes de errores
+### Casos clínicos
+
+En _Casos clínicos_ ([ADR 0040](../decisions/0040-laboratorio-de-evaluacion.md)), con los datos
+comunes de las actividades (el modelo 3D no hace falta):
+
+1. **Presentación clínica:** el caso tal como lo lee el estudiante (anamnesis, exploración,
+   hallazgos), en párrafos separados por una línea en blanco.
+2. **Preguntas**, en orden: el enunciado, de **tres a cinco opciones** escritas desde la A sin
+   saltos, la **opción correcta**, la **explicación** que verá el estudiante al contestar y, si
+   se quiere, la **estructura** de la que trata (enlaza su ficha y cuenta para su dominio).
+3. **Revisar y publicar** como el resto (sección 5): al enviarlo se comprueba la presentación,
+   que cada pregunta tenga enunciado, explicación, al menos tres opciones y la correcta con texto,
+   y que las estructuras estén publicadas. Las respuestas y las explicaciones son contenido
+   clínico: las valida el revisor académico (RA-28). La API pública no las muestra; se revelan
+   al resolver el caso en el laboratorio de evaluación.
+
+## 11. Evaluaciones
+
+En _Evaluaciones_ se configuran las evaluaciones del laboratorio
+([ADR 0040](../decisions/0040-laboratorio-de-evaluacion.md)). No contienen afirmaciones
+anatómicas (las preguntas se generan desde el contenido publicado al empezar cada intento), así
+que se publican con la casilla _Publicada_, sin el flujo de cuatro ojos:
+
+1. **Título y descripción** en español (y en inglés si se quiere) y el identificador (la
+   dirección; `attempts` y `statistics` están reservados).
+2. **Preguntas:** los tipos (sistema, región, relaciones, identificación 3D y spotter), los
+   sistemas y las regiones que cubren (vacío: todos; cada región incluye sus subregiones) y el
+   **modelo 3D aprobado**, obligatorio para la identificación 3D y el spotter. Contenido real y
+   ficticio no se mezclan: el modelo tiene que coincidir con la casilla _Datos ficticios_.
+3. **Condiciones:** modo (práctica, con la corrección tras cada respuesta, o examen, con la
+   corrección al terminar), número de preguntas (hasta 100), tiempo límite, segundos por
+   estación del spotter y porcentaje para aprobar (vacío: sin umbral).
+
+Si el alcance no da para todas las preguntas pedidas, el intento se crea con las que haya; si no
+da para ninguna, el estudiante ve el aviso. Los intentos y las respuestas son datos personales
+del estudiante y no aparecen en la administración.
+
+## 12. Reportes de errores
 
 Los usuarios reportan errores del contenido publicado. En _Reportes de contenido_ cambia el
 estado (en revisión, resuelto, rechazado) y escribe la resolución; se registra quién lo
 resolvió. Para corregir el contenido, sigue la sección 6.
 
-## 12. Entorno de desarrollo
+## 13. Entorno de desarrollo
 
 `docker compose exec backend python manage.py seed_fictitious_content` crea:
 

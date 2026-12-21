@@ -33,17 +33,26 @@ No hay todavía preguntas redactadas y revisadas por especialistas.
   relaciones de FMA (inervación, irrigación, ramas, drenaje, articulaciones, origen e inserción),
   **identificación 3D** («señala X en el modelo», con un clic en el visor) y **spotter** («¿qué
   estructura está señalada?», con el nombre escrito).
-- **Distractores:** estructuras publicadas del mismo tipo que no cumplen la relación (ni ninguna
-  de las respuestas correctas); en región, las que no son la región, sus antepasados ni sus
-  descendientes. Sin opciones suficientes, la pregunta no se genera.
-- **Procedencia:** cada pregunta guarda la versión publicada de la estructura o de la relación (y
-  las aserciones de FMA de la relación) y su retroalimentación enlaza con las fichas. Hereda la
-  revisión académica de esos datos: si está pendiente, la pregunta lo dice.
+- **Distractores:** estructuras publicadas del mismo tipo que no son respuestas correctas ni
+  están emparentadas con una (parte, tipo, rama o tronco); en región, las que no son la región,
+  sus antepasados ni sus descendientes. Que una relación falte en los datos no prueba que sea
+  falsa, así que en las relaciones un distractor solo vale si **su región no coincide con la de
+  la estructura preguntada** (ni la contiene ni está dentro de ella); se prefieren los de la misma
+  zona del cuerpo (otra subregión del mismo miembro, por ejemplo). Solo se pregunta por la
+  respuesta de una relación si es de un tipo que agrupa estructuras comparables (músculo, nervio,
+  plexo, ganglio, hueso, cartílago, arteria, vena, ligamento, tendón, glándula o fascia). Sin
+  distractores suficientes, la pregunta no se genera.
+- **Procedencia:** cada pregunta guarda las citas de la relación (las aserciones de FMA) o de la
+  ficha de la estructura, y su retroalimentación enlaza con las fichas. Hereda la revisión
+  académica de esos datos: si está pendiente, la pregunta lo dice; lo devuelto para corrección
+  por el revisor académico no se pregunta.
 - **Solo contenido publicado y real**; lo ficticio solo entra si el modelo elegido es ficticio
   (datos de desarrollo).
-- **Spotter:** la respuesta escrita se compara, sin mayúsculas, acentos, signos ni artículos, con
-  los nombres preferidos y los sinónimos publicados en español e inglés. Sin coincidencia
-  aproximada: aceptaría estructuras distintas de nombre parecido.
+- **Spotter:** la respuesta escrita se compara, sin mayúsculas, acentos, signos ni artículos
+  iniciales, con los nombres publicados en español e inglés (preferidos, sinónimos, epónimos y
+  abreviaturas; no los obsoletos). Las palabras de lado («izquierdo», «right») solo se descartan
+  si ningún nombre aceptado las lleva. Sin coincidencia aproximada: aceptaría estructuras
+  distintas de nombre parecido.
 
 ### Evaluaciones e intentos
 
@@ -70,10 +79,14 @@ No hay todavía preguntas redactadas y revisadas por especialistas.
 
 ### Casos clínicos
 
-Son contenido redactado: van por el flujo editorial y la revisión académica como las demás
-actividades (ADR 0029), con sus preguntas y explicaciones en la versión publicada. Hasta que haya
-casos reales redactados y revisados, solo hay casos **FICTICIOS** de desarrollo, marcados como
-tales.
+Son contenido redactado: un tipo de actividad más (`CASE`, tablas `clinical_cases` y
+`clinical_questions`) que va por el flujo editorial y la revisión académica como las demás
+(ADR 0029): una presentación clínica y preguntas de opción múltiple (de tres a cinco opciones,
+una correcta) con su explicación y, si se quiere, la estructura de la que tratan. La versión
+publicada guarda las respuestas, pero la API pública no las muestra: se resuelven como un intento
+del laboratorio (en práctica), que revela la explicación y las fuentes del caso al contestar y
+cuenta para el dominio de la estructura. Hasta que haya casos reales redactados y revisados, solo
+hay casos **FICTICIOS** de desarrollo, marcados como tales.
 
 ## Justificación
 

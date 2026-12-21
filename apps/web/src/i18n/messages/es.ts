@@ -8,7 +8,7 @@ export const es = {
   app: {
     name: 'ANATOMY LAB 3D',
     tagline: 'Explora. Comprende. Relaciona. Aprende.',
-    devBadge: 'Versión de desarrollo · Fase 5: aprendizaje',
+    devBadge: 'Versión de desarrollo · Fase 6: anatomía real y evaluaciones',
   },
   nav: {
     skipToContent: 'Saltar al contenido principal',

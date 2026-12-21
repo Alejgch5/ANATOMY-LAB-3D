@@ -9,7 +9,7 @@ export const en: Messages = {
   app: {
     name: 'ANATOMY LAB 3D',
     tagline: 'Explore. Understand. Relate. Learn.',
-    devBadge: 'Development build · Phase 5: learning',
+    devBadge: 'Development build · Phase 6: real anatomy and assessments',
   },
   nav: {
     skipToContent: 'Skip to main content',

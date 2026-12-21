@@ -256,6 +256,20 @@ FICTICIOS:
 Las actividades se editan en la administración, como el contenido anatómico
 ([guía editorial](../anatomy/EDITORIAL_GUIDE.md#10-actividades-de-aprendizaje)).
 
+### Laboratorio de evaluación (Fase 6)
+
+Con los datos ficticios hay dos evaluaciones publicadas sobre el modelo ficticio (una práctica
+y un spotter cronometrado) y un caso clínico, todos FICTICIOS; con la anatomía real importada,
+la práctica libre genera preguntas sobre ella:
+
+- <http://localhost:5173/evaluations>: evaluaciones publicadas, casos clínicos y práctica libre
+  (con sesión).
+- <http://localhost:5173/learning/cases/ficticio-caso-nervio>: el caso clínico ficticio.
+- <http://localhost:5173/evaluations/statistics>: resultados y estadísticas (con sesión).
+
+Las evaluaciones se configuran en la administración
+([guía editorial](../anatomy/EDITORIAL_GUIDE.md#11-evaluaciones)).
+
 ### Correos en desarrollo
 
 En desarrollo no se envían correos: Django guarda cada uno como archivo en
@@ -376,6 +390,7 @@ El servidor de Vite reenvía `/api` a `API_PROXY_TARGET` (por defecto
 | API anatómica            | <http://localhost:5173/api/v1/anatomy/structures/> | Lectura pública del contenido publicado                                                      |
 | Visor 3D                 | <http://localhost:5173/viewer>                     | `seed_fictitious_content` (modelo ficticio) e `import_bodyparts3d_skeleton` (esqueleto real) |
 | Aprendizaje              | <http://localhost:5173/learning>                   | Requiere `seed_fictitious_content`; actividades ficticias                                    |
+| Evaluaciones             | <http://localhost:5173/evaluations>                | Evaluaciones y caso ficticios; práctica libre con sesión                                     |
 | Biblioteca               | <http://localhost:5173/library>                    | Glosario, imágenes y bibliografía citada                                                     |
 | Correos de desarrollo    | `apps/backend/tmp/emails/`                         | Un archivo por envío (verificación y restablecimiento)                                       |
 | PostgreSQL               | `localhost:5432`                                   | Usuario y base `anatomy_lab` (solo desarrollo)                                               |

@@ -44,6 +44,9 @@ export function ModelViewer({ assetId, onEvent, onLoaded, children }: ModelViewe
   const quality = usePreferences((state) => state.quality);
   const [attempt, setAttempt] = useState(0);
   const [crashed, setCrashed] = useState(false);
+  // Cada cierre del proceso web monta una WebView nueva: en Android la que perdió su proceso
+  // queda inservible y no se puede recargar.
+  const [generation, setGeneration] = useState(0);
   const bridge = useViewerBridge(onEvent);
   const { send, reset, status, webview, onMessage } = bridge;
   // Cada petición (modelo, calidad e intento) tiene su clave: un resultado de una petición
@@ -92,7 +95,7 @@ export function ModelViewer({ assetId, onEvent, onLoaded, children }: ModelViewe
   const onCrash = () => {
     setCrashed(true);
     reset();
-    webview.current?.reload();
+    setGeneration((value) => value + 1);
   };
 
   if (phase.kind === 'failed') {
@@ -127,6 +130,7 @@ export function ModelViewer({ assetId, onEvent, onLoaded, children }: ModelViewe
   return (
     <View style={[styles.fill, { backgroundColor: palette.viewer }]}>
       <ViewerHost
+        key={generation}
         page={phase.page}
         webview={webview}
         quality={quality}

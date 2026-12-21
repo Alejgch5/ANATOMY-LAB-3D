@@ -48,7 +48,7 @@ diagnose() {
       adb shell cat /sdcard/ui.xml | tr '>' '\n' |
       grep -oE '(text|resource-id|content-desc)="[^"]+"' | head -n 80
     echo "--- Registro de la app (errores, JavaScript y WebView)"
-    adb logcat -d -v brief AndroidRuntime:E ReactNativeJS:V ReactNative:V chromium:W '*:S' |
+    adb logcat -d -v time AndroidRuntime:E ReactNativeJS:V ReactNative:V chromium:W '*:S' |
       tail -n 120
   else
     echo "--- Jerarquía en pantalla"
@@ -57,6 +57,12 @@ diagnose() {
     echo "--- Registro de la app"
     xcrun simctl spawn booted log show --last 3m --style compact \
       --predicate 'process == "ANATOMYLAB3D"' 2>/dev/null | tail -n 120
+  fi
+  local log
+  log=$(find "$OUT/depuracion/${name}" -name 'maestro.log' 2>/dev/null | head -n 1)
+  if [ -n "$log" ]; then
+    echo "--- Últimas órdenes de Maestro"
+    grep -E 'Run|Tap|Assert|Wait|Scroll|Input|failed|Failed|COMPLETED|FAILED' "$log" | tail -n 40
   fi
   echo "::endgroup::"
 }
@@ -91,6 +97,7 @@ memory() {
       web=$(awk '/TOTAL PSS:/ {print $3; exit}' "$OUT/meminfo-${label}-webview.txt")
     fi
     echo "| ${label} | ${app:-?} | ${web:-?} | PSS |" >>"$OUT/memoria.md"
+    echo "Memoria (${label}): app ${app:-?} KB, WebView ${web:-?} KB (PSS)"
   else
     local pid content gpu
     pid=$(pgrep -f "ANATOMYLAB3D.app/ANATOMYLAB3D" | head -n 1)
@@ -101,6 +108,7 @@ memory() {
     web=0
     for p in $content $gpu; do web=$((web + $(ps -o rss= -p "$p" | tr -d ' '))); done
     echo "| ${label} | ${app:-?} | ${web} | RSS |" >>"$OUT/memoria.md"
+    echo "Memoria (${label}): app ${app:-?} KB, WebKit ${web} KB (RSS)"
   fi
 }
 

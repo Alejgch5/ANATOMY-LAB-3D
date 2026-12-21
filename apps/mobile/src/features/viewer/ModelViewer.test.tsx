@@ -84,24 +84,33 @@ describe('visor 3D en la app', () => {
     expect(screen.getByText('[FICTICIO] Modelo de ejemplo')).toBeOnTheScreen();
   });
 
-  it('si el sistema cierra la página, la recarga y vuelve a pedir el modelo', async () => {
-    await renderWithClient(<ModelViewer assetId={ASSET_ID} />);
-    await screen.findByTestId('viewer-webview');
-    await act(() => {
-      emit({ type: 'ready', webgl: true, webgl2: true, quality: 'LOW' });
-    });
+  it.each([
+    ['iOS', 'onContentProcessDidTerminate'],
+    ['Android', 'onRenderProcessGone'],
+  ] as const)(
+    'si el sistema cierra la página (%s), monta otra WebView y vuelve a pedir el modelo',
+    async (_platform, handler) => {
+      await renderWithClient(<ModelViewer assetId={ASSET_ID} />);
+      await screen.findByTestId('viewer-webview');
+      await act(() => {
+        emit({ type: 'ready', webgl: true, webgl2: true, quality: 'LOW' });
+      });
+      expect(webviewState.mounts).toBe(1);
 
-    await act(() => {
-      webviewState.props?.onContentProcessDidTerminate?.();
-    });
-    expect(webviewState.reloads).toBe(1);
-    expect(screen.getByText(/El sistema cerró el visor/)).toBeOnTheScreen();
-    await act(() => {
-      emit({ type: 'ready', webgl: true, webgl2: true, quality: 'LOW' });
-    });
+      await act(() => {
+        webviewState.props?.[handler]?.();
+      });
+      // Una WebView nueva: en Android la que perdió su proceso no se puede recargar.
+      expect(webviewState.mounts).toBe(2);
+      expect(webviewState.reloads).toBe(0);
+      expect(screen.getByText(/El sistema cerró el visor/)).toBeOnTheScreen();
+      await act(() => {
+        emit({ type: 'ready', webgl: true, webgl2: true, quality: 'LOW' });
+      });
 
-    expect(sentCommands().filter((command) => command?.type === 'load')).toHaveLength(2);
-  });
+      expect(sentCommands().filter((command) => command?.type === 'load')).toHaveLength(2);
+    },
+  );
 
   it('explica que el dispositivo no admite WebGL o que falló la carga', async () => {
     await renderWithClient(<ModelViewer assetId={ASSET_ID} />);

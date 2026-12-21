@@ -164,6 +164,7 @@ describe('parseEvent', () => {
       { type: 'state', state: STATE },
       { type: 'pick', structureId: null, laterality: null, locked: true },
       { type: 'loaded', assetId: ID, lod: 'LOW', durationMs: 120 },
+      { type: 'scene', missing: [ID] },
       { type: 'error', code: 'network', message: 'Sin red' },
     ];
     for (const event of valid) expect(parseEvent(event)).toEqual(event);
@@ -182,6 +183,7 @@ describe('parseEvent', () => {
       { type: 'state', state: { ...STATE, status: 'roto' } },
       { type: 'pick', structureId: 3, locked: false },
       { type: 'loaded', assetId: ID, lod: 'LOW' },
+      { type: 'scene', missing: ['no-es-uuid'] },
       { type: 'error', code: 'x' },
       { type: 'otro' },
     ];

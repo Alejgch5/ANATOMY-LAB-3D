@@ -77,7 +77,7 @@ function setup(readJson: (url: string) => Promise<unknown> = () => Promise.resol
     setLayerVisible: vi.fn(),
     setLayerOpacity: vi.fn(),
     setView: vi.fn(() => Promise.resolve()),
-    applyScene: vi.fn(() => Promise.resolve([])),
+    applyScene: vi.fn(() => Promise.resolve<string[]>([])),
     resetAll: vi.fn(),
   };
   const posted: BridgeEvent[] = [];
@@ -222,15 +222,18 @@ describe('BridgeController', () => {
     expect(viewer.setView).toHaveBeenCalledWith('LEFT');
   });
 
-  it('sanea las escenas antes de aplicarlas', async () => {
-    const { viewer, controller } = setup();
+  it('sanea las escenas antes de aplicarlas y avisa de lo que falta en el modelo', async () => {
+    const { viewer, controller, posted } = setup();
+    viewer.applyScene.mockResolvedValueOnce([B]);
     await controller.handle({
       type: 'applyScene',
       scene: { view: 'ANTERIOR', select: [A, 'no-es-uuid'] } as never,
     });
     expect(viewer.applyScene).toHaveBeenCalledWith({ view: 'ANTERIOR', select: [A] });
+    expect(ofType(posted, 'scene')).toEqual([{ type: 'scene', missing: [B] }]);
     viewer.applyScene.mockClear();
     await controller.handle({ type: 'applyScene', scene: 'roto' as never });
     expect(viewer.applyScene).not.toHaveBeenCalled();
+    expect(ofType(posted, 'scene')).toHaveLength(1);
   });
 });

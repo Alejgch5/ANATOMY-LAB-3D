@@ -7,7 +7,13 @@ import {
   type ViewerState,
 } from '@anatomy-lab/viewer-core';
 
-import type { BridgeCommand, BridgeEvent, BridgeLayer, BridgeState } from '../protocol';
+import {
+  type BridgeCommand,
+  type BridgeEvent,
+  type BridgeLayer,
+  type BridgeState,
+  MAX_IDS,
+} from '../protocol';
 
 /** Lo que el controlador usa del núcleo (en las pruebas, un doble). */
 export type ControlledViewer = Pick<
@@ -173,7 +179,9 @@ export class BridgeController {
         return;
       case 'applyScene': {
         const scene = sanitizeScene(command.scene);
-        if (scene) await viewer.applyScene(scene);
+        if (!scene) return;
+        const missing = await viewer.applyScene(scene);
+        this.options.post({ type: 'scene', missing: missing.slice(0, MAX_IDS) });
         return;
       }
       case 'resetAll':

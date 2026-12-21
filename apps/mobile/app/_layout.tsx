@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { useSyncManager } from '../src/hooks/useSyncManager';
 import { useT } from '../src/i18n';
 import { queryClient } from '../src/services/queryClient';
 import { bootstrapSession } from '../src/services/session';
@@ -16,6 +17,7 @@ export default function RootLayout() {
   useEffect(() => {
     void bootstrapSession();
   }, []);
+  useSyncManager();
   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
   const theme = {
     ...base,
@@ -39,6 +41,11 @@ export default function RootLayout() {
             <Stack.Screen name="systems/[code]" options={{ title: t('explore.systems') }} />
             <Stack.Screen name="regions/[code]" options={{ title: t('explore.regions') }} />
             <Stack.Screen name="viewer/[assetId]" options={{ title: t('models.title') }} />
+            <Stack.Screen name="attempts/[id]" options={{ title: t('assessments.attemptTitle') }} />
+            <Stack.Screen
+              name="activities/[kind]/[slug]"
+              options={{ title: t('learning.activityTitle') }}
+            />
             <Stack.Screen name="downloads" options={{ title: t('downloads.title') }} />
             <Stack.Screen name="credits" options={{ title: t('credits.title') }} />
             <Stack.Screen

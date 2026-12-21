@@ -7,3 +7,4 @@ export { Notice } from './Notice';
 export { Screen } from './Screen';
 export { EmptyState, ErrorState, LoadingState } from './States';
 export { TextField } from './TextField';
+export { Toggle } from './Toggle';

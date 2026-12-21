@@ -8,6 +8,11 @@ export const routes = {
     pathname: '/viewer/[assetId]' as const,
     params: select ? { assetId, select } : { assetId },
   }),
+  activity: (kind: string, slug: string) => ({
+    pathname: '/activities/[kind]/[slug]' as const,
+    params: { kind, slug },
+  }),
+  attempt: (id: string) => ({ pathname: '/attempts/[id]' as const, params: { id } }),
   login: '/login' as const,
   register: '/register' as const,
   downloads: '/downloads' as const,

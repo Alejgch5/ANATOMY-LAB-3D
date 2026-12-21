@@ -109,7 +109,7 @@ def test_is_idempotent(client, student, tour) -> None:
     again = sync(client, event, event)
 
     assert [result["status"] for result in again] == ["DUPLICATE", "DUPLICATE"]
-    assert again[0]["previous"] == "APPLIED"
+    assert (again[0]["previous"], again[0]["reason"]) == ("APPLIED", None)
     assert ProgressSyncEvent.objects.filter(user=student).count() == 1
     assert LearningProgress.objects.get(user=student).completed_steps == [0]
 
@@ -135,6 +135,13 @@ def test_rejections_are_explained(client, student, tour, world) -> None:
         ("REJECTED", "not_published"),
     ]
     assert not LearningProgress.objects.filter(user=student).exists()
+    # Reenviado (la app perdió la respuesta): repetido, con el resultado y el motivo de entonces.
+    again = sync(client, events[0])[0]
+    assert (again["status"], again["previous"], again["reason"]) == (
+        "DUPLICATE",
+        "REJECTED",
+        "stale_version",
+    )
     # Los casos clínicos se resuelven en el servidor: no admiten progreso sincronizado.
     response = client.post(SYNC, {"events": [done(case)]})
     assert response.status_code == 400

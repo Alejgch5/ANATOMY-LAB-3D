@@ -5,7 +5,8 @@ de red) no lo aplica dos veces. Los eventos se aplican en orden, con la fecha en
 ocurrieron, y cada uno recibe su resultado:
 
 - ``APPLIED``: aplicado ahora;
-- ``DUPLICATE``: ya se había recibido (se devuelve el resultado de entonces en ``previous``);
+- ``DUPLICATE``: ya se había recibido (se devuelve el resultado de entonces en ``previous`` y,
+  si se rechazó, su motivo: la app pudo perder la primera respuesta por un corte de red);
 - ``REJECTED`` con un motivo: ``not_published`` (la actividad ya no está publicada),
   ``stale_version`` (un paso de otra versión), ``step_out_of_range``, ``future`` o ``too_old``.
 """
@@ -75,7 +76,7 @@ def apply_events(user: Any, events: list[SyncEvent]) -> list[dict[str, Any]]:
     for event in sorted(events, key=lambda item: item.occurred_at):
         previous = ProgressSyncEvent.objects.filter(user=user, client_id=event.id).first()
         if previous is not None:
-            results.append(_result(event, DUPLICATE, "", previous.status))
+            results.append(_result(event, DUPLICATE, previous.reason, previous.status))
             continue
         published, reason = _check(event, now)
         status = SyncEventStatus.REJECTED if reason else SyncEventStatus.APPLIED

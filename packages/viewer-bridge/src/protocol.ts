@@ -98,6 +98,8 @@ export type BridgeEvent =
   /** Estructura tocada en el modelo (null: toque en el vacío). */
   | { type: 'pick'; structureId: string | null; laterality: Laterality | null; locked: boolean }
   | { type: 'loaded'; assetId: string; lod: string; durationMs: number }
+  /** Escena aplicada; ``missing``: estructuras de la escena que no están en el modelo. */
+  | { type: 'scene'; missing: string[] }
   | { type: 'error'; code: string; message: string };
 
 export type BridgeEventType = BridgeEvent['type'];
@@ -242,6 +244,8 @@ export function parseEvent(value: unknown): BridgeEvent | null {
             durationMs: event.durationMs,
           }
         : null;
+    case 'scene':
+      return isIdList(event.missing) ? { type: 'scene', missing: event.missing } : null;
     case 'error':
       return typeof event.code === 'string' && typeof event.message === 'string'
         ? { type: 'error', code: event.code, message: event.message }

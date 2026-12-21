@@ -1,0 +1,17 @@
+# Descarga del modelo ficticio con su contenido y estado de la sincronización.
+appId: com.anatomylab3d.app
+name: Descargas sin conexión
+---
+- launchApp
+- tapOn: 'Cuenta'
+- tapOn:
+    id: open-downloads
+- extendedWaitUntil:
+    visible: '.*Modelo de ejemplo del brazo.*'
+    timeout: 30000
+- assertVisible: 'Todo el progreso está sincronizado.'
+- tapOn: 'Descargar'
+- extendedWaitUntil:
+    visible: 'Al día'
+    timeout: 120000
+- takeScreenshot: 05-descargado

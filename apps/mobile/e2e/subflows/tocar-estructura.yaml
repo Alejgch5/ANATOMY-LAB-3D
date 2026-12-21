@@ -1,0 +1,43 @@
+# Toca el modelo en varios puntos hasta seleccionar una estructura (el encuadre depende del
+# tamaño de la pantalla). Falla si ninguno acierta.
+appId: com.anatomylab3d.app
+---
+- tapOn:
+    point: '50%,35%'
+- runFlow:
+    when:
+      notVisible:
+        id: viewer-selection
+    commands:
+      - tapOn:
+          point: '31%,35%'
+- runFlow:
+    when:
+      notVisible:
+        id: viewer-selection
+    commands:
+      - tapOn:
+          point: '45%,25%'
+- runFlow:
+    when:
+      notVisible:
+        id: viewer-selection
+    commands:
+      - tapOn:
+          point: '55%,45%'
+- runFlow:
+    when:
+      notVisible:
+        id: viewer-selection
+    commands:
+      - tapOn:
+          point: '40%,50%'
+- runFlow:
+    when:
+      notVisible:
+        id: viewer-selection
+    commands:
+      - tapOn:
+          point: '60%,30%'
+- assertVisible:
+    id: viewer-selection

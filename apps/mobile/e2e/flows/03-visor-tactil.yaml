@@ -1,0 +1,28 @@
+# Visor 3D táctil con el modelo FICTICIO: carga, toque para seleccionar, aislar, mostrar todo,
+# girar con un arrastre y abrir la ficha desde la selección. Termina con el visor abierto
+# (la CI mide entonces la memoria).
+appId: com.anatomylab3d.app
+name: Visor táctil (modelo ficticio)
+---
+- launchApp
+- tapOn: 'Modelos 3D'
+- tapOn: '.*Modelo de ejemplo del brazo.*'
+- runFlow: ../subflows/esperar-visor.yaml
+- takeScreenshot: 03-visor-cargado
+- runFlow: ../subflows/tocar-estructura.yaml
+- assertVisible: 'Seleccionada'
+- takeScreenshot: 03-visor-seleccion
+- tapOn: 'Aislar'
+- tapOn: 'Mostrar todo'
+- swipe:
+    start: '30%,35%'
+    end: '75%,35%'
+    duration: 600
+- takeScreenshot: 03-visor-girado
+- runFlow: ../subflows/tocar-estructura.yaml
+- tapOn:
+    id: viewer-open-card
+- extendedWaitUntil:
+    visible:
+      id: structure-card
+    timeout: 30000

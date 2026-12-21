@@ -1,0 +1,22 @@
+# Búsqueda en el atlas y ficha de una estructura (texto, toques y desplazamiento).
+appId: com.anatomylab3d.app
+name: Atlas y ficha
+---
+- launchApp
+- tapOn:
+    id: atlas-search
+- inputText: 'nervio de ejemplo'
+- extendedWaitUntil:
+    visible: '.*Nervio de ejemplo.*'
+    timeout: 30000
+- hideKeyboard
+- tapOn: '.*Nervio de ejemplo.*'
+- extendedWaitUntil:
+    visible:
+      id: structure-card
+    timeout: 30000
+- scrollUntilVisible:
+    element: 'Fuentes'
+    direction: DOWN
+    timeout: 20000
+- takeScreenshot: 02-ficha

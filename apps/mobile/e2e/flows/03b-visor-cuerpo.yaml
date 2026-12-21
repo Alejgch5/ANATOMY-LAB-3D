@@ -1,0 +1,11 @@
+# Visor con el cuerpo humano completo de BodyParts3D (nivel de detalle bajo): el modelo real
+# más pesado que se prueba en la CI. Termina con el visor abierto para medir la memoria.
+appId: com.anatomylab3d.app
+name: Visor táctil (cuerpo humano real)
+---
+- launchApp
+- tapOn: 'Modelos 3D'
+- tapOn: 'Cuerpo humano \(BodyParts3D 4.0\)'
+- runFlow: ../subflows/esperar-visor.yaml
+- runFlow: ../subflows/tocar-estructura.yaml
+- takeScreenshot: 03b-cuerpo-seleccion

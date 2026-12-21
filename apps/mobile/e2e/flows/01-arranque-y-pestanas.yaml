@@ -1,0 +1,26 @@
+# Arranque limpio y navegación táctil por las cinco pestañas.
+appId: com.anatomylab3d.app
+name: Arranque y pestañas
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: atlas-search
+    timeout: 120000
+- takeScreenshot: 01-atlas
+- tapOn: 'Modelos 3D'
+- extendedWaitUntil:
+    visible: '.*Modelo de ejemplo del brazo.*'
+    timeout: 30000
+- tapOn: 'Aprender'
+- extendedWaitUntil:
+    visible: '.*Recorrido de ejemplo del nervio.*'
+    timeout: 30000
+- assertVisible: 'Inicia sesión para hacer evaluaciones, casos y prácticas.'
+- tapOn: 'Progreso'
+- assertVisible: 'Inicia sesión para guardar y ver tu progreso.'
+- tapOn: 'Cuenta'
+- assertVisible:
+    id: open-login
+- takeScreenshot: 01-cuenta

@@ -1,0 +1,44 @@
+# Registro con una cuenta FICTICIA nueva, recorrido guiado completo con el visor y progreso.
+appId: com.anatomylab3d.app
+name: Registro y actividad guiada
+---
+- launchApp
+- tapOn: 'Cuenta'
+- tapOn: 'Crear una cuenta'
+- tapOn:
+    id: auth-first_name
+- inputText: 'Prueba'
+- tapOn:
+    id: auth-last_name
+- inputText: 'Movil'
+- tapOn:
+    id: auth-email
+- inputText: ${EMAIL}
+- tapOn:
+    id: auth-password
+- inputText: 'Ficticia-Segura-2026!'
+- hideKeyboard
+- tapOn:
+    id: auth-submit
+- extendedWaitUntil:
+    visible:
+      id: signed-in-as
+    timeout: 30000
+- tapOn: 'Aprender'
+- tapOn: '.*Recorrido de ejemplo del nervio.*'
+- extendedWaitUntil:
+    visible: 'Paso 1 de 4'
+    timeout: 60000
+- runFlow: ../subflows/esperar-visor.yaml
+- tapOn:
+    id: step-next
+- assertVisible: 'Paso 2 de 4'
+- tapOn:
+    id: step-next
+- tapOn:
+    id: step-next
+- assertVisible: 'Paso 4 de 4'
+- tapOn:
+    id: activity-finish
+- assertVisible: 'Actividad completada.*'
+- takeScreenshot: 04-actividad-completada

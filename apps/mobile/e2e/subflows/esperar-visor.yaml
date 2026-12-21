@@ -1,0 +1,12 @@
+# Espera a que el visor tenga el modelo cargado (descarga, página y WebGL).
+appId: com.anatomylab3d.app
+---
+- extendedWaitUntil:
+    visible:
+      id: viewer-panel
+    timeout: 180000
+- extendedWaitUntil:
+    notVisible: 'Cargando el modelo…'
+    timeout: 180000
+- assertNotVisible: '.*WebGL.*'
+- assertNotVisible: 'No se pudo cargar el modelo.*'

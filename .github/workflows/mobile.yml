@@ -1,0 +1,253 @@
+# Pruebas de la app móvil en el emulador de Android y en el simulador de iOS (ADR 0044):
+# compilación nativa de la variante de pruebas, flujos táctiles de Maestro contra un backend
+# local con datos FICTICIOS y modelos reales, medidas de memoria con el visor 3D abierto y
+# una parte sin servidor. Ver docs/TESTING.md.
+name: App móvil (Android e iOS)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - 'apps/mobile/**'
+      - 'apps/backend/**'
+      - 'packages/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/mobile.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  EXPO_NO_TELEMETRY: '1'
+  # Variante de pruebas: HTTP hacia el backend de la propia máquina (app.config.ts).
+  APP_VARIANT: e2e
+  DJANGO_SETTINGS_MODULE: config.settings.development
+  # 10.0.2.2 es el anfitrión visto desde el emulador de Android.
+  DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,10.0.2.2
+  POSTGRES_HOST: localhost
+  POSTGRES_PORT: '5432'
+  POSTGRES_DB: anatomy_lab
+  POSTGRES_USER: anatomy_lab
+  POSTGRES_PASSWORD: anatomy_lab_ci_password
+  REDIS_URL: redis://localhost:6379/0
+  CELERY_BROKER_URL: redis://localhost:6379/1
+
+jobs:
+  android:
+    name: Android (emulador, Maestro y memoria)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: anatomy_lab
+          POSTGRES_USER: anatomy_lab
+          POSTGRES_PASSWORD: anatomy_lab_ci_password
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U anatomy_lab -d anatomy_lab"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 3s --health-retries 12
+    env:
+      EXPO_PUBLIC_API_URL: http://10.0.2.2:8000
+      EXPO_PUBLIC_ASSET_URL: http://10.0.2.2:5173
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version-file: .python-version
+          cache: pip
+          cache-dependency-path: apps/backend/requirements/dev.txt
+
+      - name: Dependencias del backend
+        run: pip install -r apps/backend/requirements/dev.txt
+
+      - name: Backend con datos FICTICIOS y BodyParts3D
+        run: |
+          apps/mobile/e2e/backend.sh prepare
+          apps/mobile/e2e/backend.sh start
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Dependencias y página del visor
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --filter @anatomy-lab/viewer-bridge build
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Proyecto nativo (expo prebuild)
+        working-directory: apps/mobile
+        run: pnpm exec expo prebuild --platform android --no-install
+
+      # Release con el JavaScript incluido (sin Metro), solo para la arquitectura del emulador.
+      - name: APK de pruebas
+        working-directory: apps/mobile/android
+        run: ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon
+
+      - name: Habilitar KVM para el emulador
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' |
+            sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Maestro
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+
+      - name: Flujos táctiles y memoria en el emulador
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          ram-size: 4096M
+          disk-size: 6G
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          disable-animations: true
+          script: apps/mobile/e2e/run-flows.sh android apps/mobile/android/app/build/outputs/apk/release/app-release.apk e2e-android
+
+      - name: Resumen
+        if: always()
+        run: cat e2e-android/resumen.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+
+      - name: Guardar resultados
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: movil-android
+          path: |
+            e2e-android/
+            ${{ runner.temp }}/anatomy-lab-e2e/*.log
+          retention-days: 14
+
+  ios:
+    name: iOS (simulador, Maestro y memoria)
+    runs-on: macos-15
+    timeout-minutes: 120
+    env:
+      EXPO_PUBLIC_API_URL: http://localhost:8000
+      EXPO_PUBLIC_ASSET_URL: http://localhost:5173
+    steps:
+      - uses: actions/checkout@v5
+
+      # Los ejecutores de macOS no tienen Docker: PostgreSQL y Redis de Homebrew.
+      - name: PostgreSQL 17 y Redis
+        run: |
+          brew install postgresql@17 redis
+          brew services start postgresql@17
+          brew services start redis
+          PG="$(brew --prefix postgresql@17)/bin"
+          for _ in $(seq 1 30); do "$PG/pg_isready" -h localhost && break; sleep 1; done
+          "$PG/psql" -h localhost -d postgres -c \
+            "CREATE ROLE $POSTGRES_USER LOGIN SUPERUSER PASSWORD '$POSTGRES_PASSWORD'"
+          "$PG/createdb" -h localhost -O "$POSTGRES_USER" "$POSTGRES_DB"
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version-file: .python-version
+          cache: pip
+          cache-dependency-path: apps/backend/requirements/dev.txt
+
+      - name: Dependencias del backend
+        run: pip install -r apps/backend/requirements/dev.txt
+
+      - name: Backend con datos FICTICIOS y BodyParts3D
+        run: |
+          apps/mobile/e2e/backend.sh prepare
+          apps/mobile/e2e/backend.sh start
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Dependencias y página del visor
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --filter @anatomy-lab/viewer-bridge build
+
+      - name: Proyecto nativo y pods (expo prebuild)
+        working-directory: apps/mobile
+        run: pnpm exec expo prebuild --platform ios
+
+      # Release con el JavaScript incluido, para el simulador (sin firma).
+      - name: App de pruebas para el simulador
+        working-directory: apps/mobile/ios
+        run: |
+          xcodebuild -workspace ANATOMYLAB3D.xcworkspace -scheme ANATOMYLAB3D \
+            -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/xcodebuild.log" 2>&1 || {
+              grep -E "error:" "$RUNNER_TEMP/xcodebuild.log" | head -n 50
+              tail -n 80 "$RUNNER_TEMP/xcodebuild.log"
+              exit 1
+            }
+          grep -E "\*\* BUILD" "$RUNNER_TEMP/xcodebuild.log"
+          test -d build/Build/Products/Release-iphonesimulator/ANATOMYLAB3D.app
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Maestro
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+
+      - name: Simulador de iPhone
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          runtimes = sorted((r for r in devices if "iOS" in r), reverse=True)
+          print(next(d["udid"] for r in runtimes for d in devices[r] if d["name"].startswith("iPhone")))
+          ')
+          echo "Simulador: $UDID"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+
+      - name: Flujos táctiles y memoria en el simulador
+        run: apps/mobile/e2e/run-flows.sh ios apps/mobile/ios/build/Build/Products/Release-iphonesimulator/ANATOMYLAB3D.app e2e-ios
+
+      - name: Resumen
+        if: always()
+        run: cat e2e-ios/resumen.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+
+      - name: Guardar resultados
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: movil-ios
+          path: |
+            e2e-ios/
+            ${{ runner.temp }}/anatomy-lab-e2e/*.log
+            ${{ runner.temp }}/xcodebuild.log
+          retention-days: 14

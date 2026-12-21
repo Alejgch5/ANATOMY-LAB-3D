@@ -1,0 +1,33 @@
+# Sin servidor (la CI lo detiene antes): atlas, visor y actividad con lo descargado; el avance
+# queda en la cola local.
+appId: com.anatomylab3d.app
+name: Sin conexión con el servidor
+---
+- launchApp
+- tapOn:
+    id: atlas-search
+- inputText: 'nervio de ejemplo'
+- extendedWaitUntil:
+    visible: '.*Nervio de ejemplo.*'
+    timeout: 30000
+- hideKeyboard
+- tapOn: 'Modelos 3D'
+- tapOn: '.*Modelo de ejemplo del brazo.*'
+- runFlow: ../subflows/esperar-visor.yaml
+- runFlow: ../subflows/tocar-estructura.yaml
+- takeScreenshot: 06-visor-sin-servidor
+- launchApp
+- tapOn: 'Aprender'
+- assertVisible: 'Sin conexión: se muestran las actividades descargadas.'
+- tapOn: '.*Recorrido de ejemplo del nervio.*'
+- extendedWaitUntil:
+    visible: 'Paso .* de 4'
+    timeout: 60000
+- assertVisible: 'Sin conexión: tu avance se guarda en el dispositivo y se enviará después.'
+- takeScreenshot: 06-actividad-sin-servidor
+- launchApp
+- tapOn: 'Cuenta'
+- tapOn:
+    id: open-downloads
+- assertVisible: 'Sin conexión: solo se muestran los modelos descargados.'
+- assertVisible: '.* pendientes? de enviar\.'

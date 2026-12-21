@@ -1,0 +1,12 @@
+# El servidor vuelve: la app renueva la sesión y envía el progreso pendiente.
+appId: com.anatomylab3d.app
+name: Reconexión y sincronización
+---
+- launchApp
+- tapOn: 'Cuenta'
+- tapOn:
+    id: open-downloads
+- extendedWaitUntil:
+    visible: 'Todo el progreso está sincronizado.'
+    timeout: 60000
+- takeScreenshot: 07-sincronizado

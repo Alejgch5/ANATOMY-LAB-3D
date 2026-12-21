@@ -8,17 +8,19 @@ name: Sin conexión con el servidor
     id: atlas-search
 - inputText: 'nervio de ejemplo'
 - extendedWaitUntil:
-    visible: '.*Nervio de ejemplo.*'
+    visible: '\[FICTICIO\] Nervio de ejemplo.*'
     timeout: 30000
 # Se vuelve a abrir la app: el teclado tapa la barra de pestañas.
 - launchApp
-- tapOn: 'Modelos 3D'
+- tapOn:
+    id: tab-models
 - tapOn: '.*Modelo de ejemplo del brazo.*'
 - runFlow: ../subflows/esperar-visor.yaml
 - runFlow: ../subflows/tocar-estructura.yaml
 - takeScreenshot: 06-visor-sin-servidor
 - launchApp
-- tapOn: 'Aprender'
+- tapOn:
+    id: tab-learn
 - assertVisible: 'Sin conexión: se muestran las actividades descargadas.'
 - tapOn: '.*Recorrido de ejemplo del nervio.*'
 - extendedWaitUntil:
@@ -27,7 +29,8 @@ name: Sin conexión con el servidor
 - assertVisible: 'Sin conexión: tu avance se guarda en el dispositivo y se enviará después.'
 - takeScreenshot: 06-actividad-sin-servidor
 - launchApp
-- tapOn: 'Cuenta'
+- tapOn:
+    id: tab-account
 - tapOn:
     id: open-downloads
 - assertVisible: 'Sin conexión: solo se muestran los modelos descargados.'

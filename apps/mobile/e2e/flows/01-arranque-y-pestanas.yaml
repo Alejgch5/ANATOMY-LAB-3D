@@ -8,12 +8,23 @@ name: Arranque y pestañas
     visible:
       id: atlas-search
     timeout: 120000
+# Los flujos están escritos en español y el dispositivo de la CI está en inglés: se elige el
+# idioma en la cuenta (la preferencia se conserva en los flujos siguientes).
+- tapOn:
+    id: tab-account
+- tapOn:
+    id: setting-language-es
+- assertVisible: 'Idioma'
+- tapOn:
+    id: tab-atlas
 - takeScreenshot: 01-atlas
-- tapOn: 'Modelos 3D'
+- tapOn:
+    id: tab-models
 - extendedWaitUntil:
     visible: '.*Modelo de ejemplo del brazo.*'
     timeout: 30000
-- tapOn: 'Aprender'
+- tapOn:
+    id: tab-learn
 - extendedWaitUntil:
     visible: '.*Recorrido de ejemplo del nervio.*'
     timeout: 30000
@@ -21,9 +32,11 @@ name: Arranque y pestañas
     element: 'Inicia sesión para hacer evaluaciones, casos y prácticas.'
     direction: DOWN
     timeout: 20000
-- tapOn: 'Progreso'
+- tapOn:
+    id: tab-progress
 - assertVisible: 'Inicia sesión para guardar y ver tu progreso.'
-- tapOn: 'Cuenta'
+- tapOn:
+    id: tab-account
 - assertVisible:
     id: open-login
 - takeScreenshot: 01-cuenta

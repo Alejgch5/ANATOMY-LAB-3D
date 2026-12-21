@@ -4,7 +4,8 @@ appId: com.anatomylab3d.app
 name: Visor táctil (cuerpo humano real)
 ---
 - launchApp
-- tapOn: 'Modelos 3D'
+- tapOn:
+    id: tab-models
 - tapOn: 'Cuerpo humano \(BodyParts3D 4.0\)'
 - runFlow: ../subflows/esperar-visor.yaml
 - runFlow: ../subflows/tocar-estructura.yaml

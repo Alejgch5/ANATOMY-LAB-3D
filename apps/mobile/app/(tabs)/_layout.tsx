@@ -29,23 +29,43 @@ export default function TabsLayout() {
     >
       <Tabs.Screen
         name="index"
-        options={{ title: t('tabs.atlas'), tabBarIcon: icon('book-outline') }}
+        options={{
+          title: t('tabs.atlas'),
+          tabBarIcon: icon('book-outline'),
+          tabBarButtonTestID: 'tab-atlas',
+        }}
       />
       <Tabs.Screen
         name="models"
-        options={{ title: t('tabs.models'), tabBarIcon: icon('body-outline') }}
+        options={{
+          title: t('tabs.models'),
+          tabBarIcon: icon('body-outline'),
+          tabBarButtonTestID: 'tab-models',
+        }}
       />
       <Tabs.Screen
         name="learn"
-        options={{ title: t('tabs.learning'), tabBarIcon: icon('school-outline') }}
+        options={{
+          title: t('tabs.learning'),
+          tabBarIcon: icon('school-outline'),
+          tabBarButtonTestID: 'tab-learn',
+        }}
       />
       <Tabs.Screen
         name="progress"
-        options={{ title: t('tabs.progress'), tabBarIcon: icon('stats-chart-outline') }}
+        options={{
+          title: t('tabs.progress'),
+          tabBarIcon: icon('stats-chart-outline'),
+          tabBarButtonTestID: 'tab-progress',
+        }}
       />
       <Tabs.Screen
         name="account"
-        options={{ title: t('tabs.account'), tabBarIcon: icon('person-circle-outline') }}
+        options={{
+          title: t('tabs.account'),
+          tabBarIcon: icon('person-circle-outline'),
+          tabBarButtonTestID: 'tab-account',
+        }}
       />
     </Tabs>
   );

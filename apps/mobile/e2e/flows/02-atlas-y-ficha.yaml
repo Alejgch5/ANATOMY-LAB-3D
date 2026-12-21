@@ -7,9 +7,9 @@ name: Atlas y ficha
     id: atlas-search
 - inputText: 'nervio de ejemplo'
 - extendedWaitUntil:
-    visible: '.*Nervio de ejemplo.*'
+    visible: '\[FICTICIO\] Nervio de ejemplo.*'
     timeout: 30000
-- tapOn: '.*Nervio de ejemplo.*'
+- tapOn: '\[FICTICIO\] Nervio de ejemplo.*'
 - extendedWaitUntil:
     visible:
       id: structure-card

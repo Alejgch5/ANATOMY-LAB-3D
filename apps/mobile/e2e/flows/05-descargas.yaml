@@ -3,7 +3,8 @@ appId: com.anatomylab3d.app
 name: Descargas sin conexión
 ---
 - launchApp
-- tapOn: 'Cuenta'
+- tapOn:
+    id: tab-account
 - tapOn:
     id: open-downloads
 - extendedWaitUntil:

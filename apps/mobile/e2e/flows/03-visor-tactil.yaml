@@ -5,7 +5,8 @@ appId: com.anatomylab3d.app
 name: Visor táctil (modelo ficticio)
 ---
 - launchApp
-- tapOn: 'Modelos 3D'
+- tapOn:
+    id: tab-models
 - tapOn: '.*Modelo de ejemplo del brazo.*'
 - runFlow: ../subflows/esperar-visor.yaml
 - takeScreenshot: 03-visor-cargado

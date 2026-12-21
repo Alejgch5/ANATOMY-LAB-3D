@@ -160,7 +160,9 @@ jobs:
 
   ios:
     name: iOS (simulador, Maestro y memoria)
-    runs-on: macos-15
+    # Expo SDK 58 se compila con Xcode 27: en macOS 15 (hasta Xcode 26.3) ExpoModulesJSI no
+    # compila (concurrencia estricta de Swift 6).
+    runs-on: macos-26
     timeout-minutes: 120
     env:
       EXPO_PUBLIC_API_URL: http://localhost:8000
@@ -207,7 +209,7 @@ jobs:
           pnpm --filter @anatomy-lab/viewer-bridge build
 
       # La Xcode estable más reciente del ejecutor (Expo SDK 58 y React Native 0.88 piden una
-      # actual). Se registra la versión usada.
+      # actual). Se registran las disponibles y la usada.
       - name: Xcode
         run: |
           ls -d /Applications/Xcode*.app

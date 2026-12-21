@@ -3,7 +3,8 @@ appId: com.anatomylab3d.app
 name: Registro y actividad guiada
 ---
 - launchApp
-- tapOn: 'Cuenta'
+- tapOn:
+    id: tab-account
 - tapOn: 'Crear una cuenta'
 - tapOn:
     id: auth-first_name
@@ -23,7 +24,8 @@ name: Registro y actividad guiada
     visible:
       id: signed-in-as
     timeout: 30000
-- tapOn: 'Aprender'
+- tapOn:
+    id: tab-learn
 - tapOn: '.*Recorrido de ejemplo del nervio.*'
 - extendedWaitUntil:
     visible: 'Paso 1 de 4'

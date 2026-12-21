@@ -2599,14 +2599,14 @@ export interface components {
             occurred_at: string;
         };
         /**
-         * @description * `APPLIED` - Applied
+         * @description * `APPLIED` - Aplicado
          *     * `REJECTED` - Rechazado
          * @enum {string}
          */
         SyncEventStatusEnum: "APPLIED" | "REJECTED";
         /**
-         * @description * `STEP` - Step seen
-         *     * `COMPLETE` - Activity completed
+         * @description * `STEP` - Paso visto
+         *     * `COMPLETE` - Actividad completada
          * @enum {string}
          */
         SyncEventTypeEnum: "STEP" | "COMPLETE";
@@ -2624,7 +2624,7 @@ export interface components {
             /**
              * @description Con DUPLICATE: el resultado que tuvo cuando se recibió por primera vez.
              *
-             *     * `APPLIED` - Applied
+             *     * `APPLIED` - Aplicado
              *     * `REJECTED` - Rechazado
              */
             previous: (components["schemas"]["SyncEventStatusEnum"] | components["schemas"]["NullEnum"]) | null;
@@ -2639,7 +2639,7 @@ export interface components {
          */
         SyncResultReasonEnum: "not_published" | "stale_version" | "step_out_of_range" | "future" | "too_old";
         /**
-         * @description * `APPLIED` - Applied
+         * @description * `APPLIED` - Aplicado
          *     * `REJECTED` - Rechazado
          *     * `DUPLICATE` - Duplicate
          * @enum {string}

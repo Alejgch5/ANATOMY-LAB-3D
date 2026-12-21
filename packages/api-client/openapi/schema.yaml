@@ -6221,7 +6221,7 @@ components:
       - REJECTED
       type: string
       description: |-
-        * `APPLIED` - Applied
+        * `APPLIED` - Aplicado
         * `REJECTED` - Rechazado
     SyncEventTypeEnum:
       enum:
@@ -6229,8 +6229,8 @@ components:
       - COMPLETE
       type: string
       description: |-
-        * `STEP` - Step seen
-        * `COMPLETE` - Activity completed
+        * `STEP` - Paso visto
+        * `COMPLETE` - Actividad completada
     SyncRequestRequest:
       type: object
       properties:
@@ -6269,7 +6269,7 @@ components:
           description: |-
             Con DUPLICATE: el resultado que tuvo cuando se recibió por primera vez.
 
-            * `APPLIED` - Applied
+            * `APPLIED` - Aplicado
             * `REJECTED` - Rechazado
           oneOf:
           - $ref: '#/components/schemas/SyncEventStatusEnum'
@@ -6300,7 +6300,7 @@ components:
       - DUPLICATE
       type: string
       description: |-
-        * `APPLIED` - Applied
+        * `APPLIED` - Aplicado
         * `REJECTED` - Rechazado
         * `DUPLICATE` - Duplicate
     System:

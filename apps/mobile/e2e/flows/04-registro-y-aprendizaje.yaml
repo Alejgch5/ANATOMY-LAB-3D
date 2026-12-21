@@ -41,5 +41,8 @@ name: Registro y actividad guiada
 - assertVisible: 'Paso 4 de 4'
 - tapOn:
     id: activity-finish
-- assertVisible: 'Actividad completada.*'
+- scrollUntilVisible:
+    element: 'Actividad completada.*'
+    direction: DOWN
+    timeout: 20000
 - takeScreenshot: 04-actividad-completada

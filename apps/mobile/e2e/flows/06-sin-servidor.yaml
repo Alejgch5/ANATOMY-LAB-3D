@@ -26,12 +26,18 @@ name: Sin conexión con el servidor
 - extendedWaitUntil:
     visible: 'Paso .* de 4'
     timeout: 60000
-- assertVisible: 'Sin conexión: tu avance se guarda en el dispositivo y se enviará después.'
+- scrollUntilVisible:
+    element: 'Sin conexión: tu avance se guarda en el dispositivo y se enviará después.'
+    direction: DOWN
+    timeout: 20000
 - takeScreenshot: 06-actividad-sin-servidor
 - launchApp
 - tapOn:
     id: tab-account
 - tapOn:
     id: open-downloads
-- assertVisible: 'Sin conexión: solo se muestran los modelos descargados.'
 - assertVisible: '.* pendientes? de enviar\.'
+- scrollUntilVisible:
+    element: 'Sin conexión: solo se muestran los modelos descargados.'
+    direction: DOWN
+    timeout: 20000

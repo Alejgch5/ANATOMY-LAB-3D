@@ -6,7 +6,8 @@ name: Visor táctil (cuerpo humano real)
 - launchApp
 - tapOn:
     id: tab-models
-- tapOn: 'Cuerpo humano \(BodyParts3D 4.0\)'
+# En iOS la fila es un solo elemento accesible: su nombre añade la licencia.
+- tapOn: '.*Cuerpo humano \(BodyParts3D 4.0\).*'
 - runFlow: ../subflows/esperar-visor.yaml
 - runFlow: ../subflows/tocar-estructura.yaml
 - takeScreenshot: 03b-cuerpo-seleccion

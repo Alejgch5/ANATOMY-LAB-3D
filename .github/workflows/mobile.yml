@@ -222,8 +222,9 @@ jobs:
         working-directory: apps/mobile
         run: pnpm exec expo prebuild --platform ios
 
-      # Release con el JavaScript incluido, para el simulador (sin firma). Con -quiet el registro
-      # solo tiene avisos y errores (también la salida de los scripts que fallen).
+      # Release con el JavaScript incluido, para el simulador, con firma ad hoc («Sign to Run
+      # Locally», sin equipo ni cuenta de Apple): sin firma, el llavero del simulador rechaza a la
+      # app y no se puede guardar la sesión. Con -quiet el registro solo tiene avisos y errores.
       - name: App de pruebas para el simulador
         working-directory: apps/mobile/ios
         run: |
@@ -231,7 +232,8 @@ jobs:
           xcodebuild -workspace ANATOMYLAB3D.xcworkspace -scheme ANATOMYLAB3D \
             -configuration Release -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO -quiet build 2>&1 | tee "$RUNNER_TEMP/xcodebuild.log"
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= \
+            -quiet build 2>&1 | tee "$RUNNER_TEMP/xcodebuild.log"
           test -d build/Build/Products/Release-iphonesimulator/ANATOMYLAB3D.app
 
       - uses: actions/setup-java@v4

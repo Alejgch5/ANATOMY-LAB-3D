@@ -58,6 +58,8 @@ diagnose() {
     xcrun simctl spawn booted log show --last 3m --style compact \
       --predicate 'process == "ANATOMYLAB3D"' 2>/dev/null | tail -n 120
   fi
+  echo "--- Últimas peticiones al backend"
+  tail -n 15 "${RUNNER_TEMP:-/tmp}/anatomy-lab-e2e/backend.log" 2>/dev/null
   local log
   log=$(find "$OUT/depuracion/${name}" -name 'maestro.log' 2>/dev/null | head -n 1)
   if [ -n "$log" ]; then

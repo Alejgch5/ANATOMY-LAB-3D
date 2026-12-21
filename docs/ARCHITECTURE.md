@@ -304,24 +304,24 @@ ANATOMY-LAB-3D/
 
 ## Versiones de referencia
 
-| Componente      | Versión | Componente                    | Versión                                              |
-| --------------- | ------- | ----------------------------- | ---------------------------------------------------- |
-| Node.js         | 24 LTS  | Python                        | 3.13                                                 |
-| pnpm            | 10.34   | Django                        | 5.2 LTS                                              |
-| TypeScript      | 6.0     | Django REST Framework         | 3.18                                                 |
-| React           | 19.3    | djangorestframework-simplejwt | 5.5                                                  |
-| Vite            | 8.4     | drf-spectacular               | 0.30                                                 |
-| Tailwind CSS    | 4.3     | Celery                        | 5.7                                                  |
-| React Router    | 8.5     | psycopg                       | 3.3                                                  |
-| TanStack Query  | 5.108   | PostgreSQL                    | 17                                                   |
-| Zustand         | 5.1     | Redis                         | 7                                                    |
-| Vitest          | 5.1     | pytest                        | 9.2                                                  |
-| Playwright      | 1.65    | Ruff                          | 0.17                                                 |
-| Three.js        | r187    | React Three Fiber / Drei      | 9.8 / 10.7                                           |
-| camera-controls | 3.1     | glTF Transform (herramientas) | 4.5                                                  |
-| Expo SDK        | 58      | React Native                  | 0.88                                                 |
-| expo-router     | 58.1    | react-native-webview          | 14.0                                                 |
-| Jest (app)      | 30      | Maestro (CI nativa)           | El que instala la CI (se registra en cada ejecución) |
+| Componente      | Versión | Componente                    | Versión    |
+| --------------- | ------- | ----------------------------- | ---------- |
+| Node.js         | 24 LTS  | Python                        | 3.13       |
+| pnpm            | 10.34   | Django                        | 5.2 LTS    |
+| TypeScript      | 6.0     | Django REST Framework         | 3.18       |
+| React           | 19.3    | djangorestframework-simplejwt | 5.5        |
+| Vite            | 8.4     | drf-spectacular               | 0.30       |
+| Tailwind CSS    | 4.3     | Celery                        | 5.7        |
+| React Router    | 8.5     | psycopg                       | 3.3        |
+| TanStack Query  | 5.108   | PostgreSQL                    | 17         |
+| Zustand         | 5.1     | Redis                         | 7          |
+| Vitest          | 5.1     | pytest                        | 9.2        |
+| Playwright      | 1.65    | Ruff                          | 0.17       |
+| Three.js        | r187    | React Three Fiber / Drei      | 9.8 / 10.7 |
+| camera-controls | 3.1     | glTF Transform (herramientas) | 4.5        |
+| Expo SDK        | 58      | React Native                  | 0.88       |
+| expo-router     | 58.1    | react-native-webview          | 14.0       |
+| Jest (app)      | 30      | Maestro (CI nativa)           | 2.14       |
 
 ## Entornos
 

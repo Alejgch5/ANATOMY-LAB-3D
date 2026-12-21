@@ -43,7 +43,7 @@ ejecuta en las PR que tocan la app, el backend o los paquetes, y en `main`. Tien
 | Trabajo | Ejecutor               | Dispositivo                                                                           |
 | ------- | ---------------------- | ------------------------------------------------------------------------------------- |
 | Android | `ubuntu-24.04` con KVM | Emulador API 35 (Google APIs, x86_64), perfil Pixel 7, GPU por software (SwiftShader) |
-| iOS     | `macos-15`             | Simulador de iPhone del iOS más reciente instalado                                    |
+| iOS     | `macos-26`             | Simulador de iPhone del iOS más reciente instalado, con la Xcode estable más reciente |
 
 ### Compilación
 
@@ -51,7 +51,14 @@ ejecuta en las PR que tocan la app, el backend o los paquetes, y en `main`. Tien
 - La CI compila un **release con el JavaScript incluido**, como una publicación (sin Metro):
   - Android: `assembleRelease` solo para x86_64, firmado con la clave de depuración. Sirve
     para probar, no para publicar.
-  - iOS: configuración Release para el simulador, sin firma.
+  - iOS: configuración Release para el simulador, con firma ad hoc («Sign to Run Locally»,
+    sin equipo ni cuenta de Apple). Sin firma, el llavero del simulador rechaza a la app y no se
+    puede guardar la sesión.
+  - Expo SDK 58 pide una Xcode reciente: con Xcode 26.3, lo más nuevo de `macos-15`,
+    `ExpoModulesJSI` no compila (concurrencia estricta de Swift 6). En `macos-26`, con Xcode 26.6,
+    sí compila.
+  - Las dependencias de Gradle quedan en caché entre ejecuciones (`gradle/actions/setup-gradle`).
+    Si falla la red de sus repositorios, el build se reintenta una vez con un aviso.
 - **Variante de pruebas** (`APP_VARIANT=e2e`): en Android permite HTTP hacia el backend de la
   propia máquina. En iOS no hace falta, porque ATS ya permite `localhost`. Las demás
   compilaciones no cambian: Android solo admite HTTPS.
@@ -78,8 +85,22 @@ ejecuta en las PR que tocan la app, el backend o los paquetes, y en `main`. Tien
    lo descargado. El avance queda en la cola local.
 8. **Reconexión**: el backend vuelve, la sesión se renueva y la cola se sincroniza.
 
-Cada flujo empieza abriendo la app. Así no depende de la navegación hacia atrás, que es
-distinta en cada plataforma.
+- Cada flujo empieza abriendo la app. Así no depende de la navegación hacia atrás, que es
+  distinta en cada plataforma.
+- Los flujos están escritos en español. El emulador y el simulador de la CI están en inglés, así
+  que el primer flujo elige el idioma en la cuenta; la preferencia se conserva.
+- Las pestañas se tocan por su identificador (`tabBarButtonTestID`).
+- Maestro va fijado en la versión 2.14.0, sin su analítica.
+
+### Diagnóstico
+
+Los artefactos de GitHub Actions no se pueden descargar desde el entorno de desarrollo en la
+nube. Por eso, al arrancar la app y tras cada flujo que falla, el script escribe en el registro
+del trabajo:
+
+- los textos e identificadores en pantalla;
+- los errores de la app (logcat o el registro del simulador);
+- las últimas peticiones al backend y las últimas órdenes de Maestro.
 
 ### Memoria
 

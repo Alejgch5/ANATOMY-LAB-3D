@@ -345,10 +345,10 @@ demanda. Un push nuevo a la misma rama cancela la ejecución en curso.
 `.github/workflows/mobile.yml` («App móvil (Android e iOS)», ADR 0044) se ejecuta en las pull
 requests que tocan la app, el backend o los paquetes, y en `main`:
 
-| Trabajo | Pasos                                                                                                                                                                                                  |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Android | PostgreSQL y Redis como servicios, backend con datos FICTICIOS y BodyParts3D, `expo prebuild`, APK release x86_64, emulador API 35 con KVM, flujos de Maestro, memoria y artefactos                    |
-| iOS     | PostgreSQL y Redis de Homebrew, el mismo backend, la Xcode estable más reciente, `expo prebuild` con los pods, Release para el simulador, simulador de iPhone, flujos de Maestro, memoria y artefactos |
+| Trabajo          | Pasos                                                                                                                                                                                                                   |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Android          | PostgreSQL y Redis como servicios, backend con datos FICTICIOS y BodyParts3D, `expo prebuild`, APK release x86_64, emulador API 35 con KVM, flujos de Maestro, memoria y artefactos                                     |
+| iOS (`macos-26`) | PostgreSQL y Redis de Homebrew, el mismo backend, la Xcode estable más reciente, `expo prebuild` con los pods, Release para el simulador con firma ad hoc, simulador de iPhone, flujos de Maestro, memoria y artefactos |
 
 Si algo falla, el trabajo E2E vuelca los registros de `web` y `backend` en su propio registro
 (se leen sin descargar los artefactos) y cada prueba imprime los errores del navegador: consola,

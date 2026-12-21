@@ -10,7 +10,7 @@ Fase 6, anatomía real y laboratorio de evaluación (decisiones del responsable 
 del 15-12-2026 y del 16-12-2026: FMA como fuente de las relaciones, toda la anatomía en esta
 fase y la anatomía femenina con el Human Reference Atlas). Contrato de la API 1.6.0,
 compatible. La anatomía disponible en las fuentes verificadas está completa y el entregable de
-la fase, el laboratorio de evaluación, también.
+la fase, el laboratorio de evaluación, también ([informe de la Fase 6](reports/PHASE_6_REPORT.md)).
 
 ### Añadido
 

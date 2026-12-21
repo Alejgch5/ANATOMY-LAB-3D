@@ -150,10 +150,11 @@ Todo el contenido didáctico es **ficticio** y está marcado como tal. Criterios
 Para la plataforma con contenido real faltan el revisor académico, el proveedor de correo,
 modelos 3D e imágenes con licencia aprobada y actividades revisadas.
 
-### Fase 6. Evaluaciones y primera anatomía real (en curso)
+### Fase 6. Evaluaciones y primera anatomía real (completada)
 
-Spotter, cuestionarios, casos clínicos, resultados y estadísticas. El responsable autorizó la
-fase el 13-12-2026 con una prioridad previa: **anatomía humana 3D real**, por este orden:
+Spotter, cuestionarios, casos clínicos, resultados y estadísticas
+([informe de la fase](reports/PHASE_6_REPORT.md)). El responsable autorizó la fase el
+13-12-2026 con una prioridad previa: **anatomía humana 3D real**, por este orden:
 
 1. **Sistema esquelético — hecho** (ADR 0033 y 0036): esqueleto de BodyParts3D 4.0 con 147
    estructuras publicadas, huesos seleccionables, fichas, regiones, procedencia y licencia, E2E

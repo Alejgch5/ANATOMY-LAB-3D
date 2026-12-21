@@ -4,7 +4,7 @@ Plataforma universitaria integral para estudiar anatomía humana con modelos
 tridimensionales interactivos y académicamente fundamentados. Web, Android e iOS.
 _Explora. Comprende. Relaciona. Aprende._
 
-> **Estado: Fase 6 en curso — anatomía real y laboratorio de evaluación.** Sobre la plataforma
+> **Estado: Fase 6 completada — anatomía real y laboratorio de evaluación.** Sobre la plataforma
 > de las Fases 1 a 5 (autenticación, base de conocimiento con flujo editorial, visor 3D, atlas,
 > aprendizaje, biblioteca y progreso) ya está la **anatomía humana real** de las fuentes
 > verificadas: BodyParts3D 4.0 (esqueleto y cuerpo completo), Z-Anatomy y el cuerpo femenino del
@@ -14,8 +14,7 @@ _Explora. Comprende. Relaciona. Aprende._
 > (sistemas, regiones, relaciones, identificación 3D y spotter), práctica y examen con tiempo,
 > resultados, estadísticas y estructuras dominadas, y casos clínicos editoriales. Las lecciones,
 > las evaluaciones de ejemplo y los casos siguen siendo FICTICIOS de desarrollo. Ver la
-> [hoja de ruta](docs/ROADMAP.md) y el
-> [último informe de avance de la Fase 6](docs/reports/PHASE_6_ADVANCE_5_REPORT.md).
+> [hoja de ruta](docs/ROADMAP.md) y el [informe de la Fase 6](docs/reports/PHASE_6_REPORT.md).
 
 ## Inicio rápido
 

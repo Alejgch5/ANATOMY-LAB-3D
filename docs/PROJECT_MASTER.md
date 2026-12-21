@@ -48,15 +48,15 @@ producción. Detalle en [ARCHITECTURE](ARCHITECTURE.md).
 
 ## Estado actual
 
-| Fase | Nombre             | Estado                                                                                                                 |
-| ---- | ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| 1    | Fundamentos        | **Completada** (pendiente de verificación en Windows 11 por el equipo)                                                 |
-| 2    | Modelo anatómico   | **Completada** ([informe](reports/PHASE_2_REPORT.md))                                                                  |
-| 3    | Motor 3D           | **Completada** ([informe](reports/PHASE_3_REPORT.md))                                                                  |
-| 4    | Integración        | **Completada** ([informe](reports/PHASE_4_REPORT.md)): primera demostración funcional con datos ficticios              |
-| 5    | Aprendizaje        | **Completada** ([informe](reports/PHASE_5_REPORT.md)): plataforma académica funcional con contenido didáctico ficticio |
-| 6    | Evaluaciones       | **En curso**: anatomía real (ADR 0033-0039) y laboratorio de evaluación (ADR 0040)                                     |
-| 7-10 | Móvil → Producción | No iniciadas; requieren autorización                                                                                   |
+| Fase | Nombre             | Estado                                                                                                                     |
+| ---- | ------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Fundamentos        | **Completada** (pendiente de verificación en Windows 11 por el equipo)                                                     |
+| 2    | Modelo anatómico   | **Completada** ([informe](reports/PHASE_2_REPORT.md))                                                                      |
+| 3    | Motor 3D           | **Completada** ([informe](reports/PHASE_3_REPORT.md))                                                                      |
+| 4    | Integración        | **Completada** ([informe](reports/PHASE_4_REPORT.md)): primera demostración funcional con datos ficticios                  |
+| 5    | Aprendizaje        | **Completada** ([informe](reports/PHASE_5_REPORT.md)): plataforma académica funcional con contenido didáctico ficticio     |
+| 6    | Evaluaciones       | **Completada** ([informe](reports/PHASE_6_REPORT.md)): anatomía real y laboratorio de evaluación; casos clínicos ficticios |
+| 7-10 | Móvil → Producción | No iniciadas; requieren autorización                                                                                       |
 
 Lo que existe hoy:
 

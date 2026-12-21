@@ -202,4 +202,5 @@ RA-28 (cada caso clínico real antes de publicarse), además de los pendientes a
 
 ## Siguiente paso
 
-Cerrar la Fase 6 con su informe final y las decisiones pendientes del responsable.
+Cerrar la Fase 6 con su [informe final](PHASE_6_REPORT.md) y las decisiones pendientes del
+responsable.

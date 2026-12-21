@@ -4,8 +4,10 @@ from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from apps.learning.api.serializers import LearningItemSummarySerializer, StructureRefSerializer
+from apps.learning.choices import LearningKind
 
-from ..models import MasteryLevel, ProgressStatus
+from ..models import MasteryLevel, ProgressStatus, SyncEventStatus, SyncEventType
+from ..sync import DUPLICATE, MAX_EVENTS
 
 NOT_STARTED = "NOT_STARTED"
 STATUS_CHOICES = [(NOT_STARTED, "Not started"), *ProgressStatus.choices]
@@ -138,3 +140,63 @@ class StructureProgressSerializer(serializers.Serializer):
             if published
             else {"es": "", "en": ""},
         }
+
+
+# --- Sincronización del progreso hecho sin conexión (ADR 0043) -----------------------------
+
+SYNC_KIND_CHOICES = [
+    (LearningKind.LESSON, LearningKind.LESSON.label),
+    (LearningKind.TOUR, LearningKind.TOUR.label),
+    (LearningKind.DISSECTION, LearningKind.DISSECTION.label),
+]
+SYNC_RESULT_CHOICES = [*SyncEventStatus.choices, (DUPLICATE, "Duplicate")]
+SYNC_REASONS = ["not_published", "stale_version", "step_out_of_range", "future", "too_old"]
+
+
+class SyncEventSerializer(serializers.Serializer):
+    id = serializers.UUIDField(help_text="Identificador único del evento, generado por la app.")
+    type = serializers.ChoiceField(choices=SyncEventType.choices)
+    kind = serializers.ChoiceField(choices=SYNC_KIND_CHOICES)
+    slug = serializers.SlugField(max_length=80)
+    version = serializers.IntegerField(
+        min_value=1,
+        required=False,
+        allow_null=True,
+        help_text="Versión de la actividad que se siguió (obligatoria en STEP).",
+    )
+    position = serializers.IntegerField(
+        min_value=0,
+        max_value=1000,
+        required=False,
+        allow_null=True,
+        help_text="Paso visto, desde 0 (obligatorio en STEP).",
+    )
+    occurred_at = serializers.DateTimeField(help_text="Cuándo ocurrió en el dispositivo.")
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        if attrs["type"] == SyncEventType.STEP and (
+            attrs.get("version") is None or attrs.get("position") is None
+        ):
+            raise serializers.ValidationError(
+                "STEP necesita la versión de la actividad y el paso.", code="incomplete_step"
+            )
+        return attrs
+
+
+class SyncRequestSerializer(serializers.Serializer):
+    events = serializers.ListField(child=SyncEventSerializer(), min_length=1, max_length=MAX_EVENTS)
+
+
+class SyncResultSerializer(serializers.Serializer):
+    id = serializers.UUIDField()
+    status = serializers.ChoiceField(choices=SYNC_RESULT_CHOICES)
+    reason = serializers.ChoiceField(choices=SYNC_REASONS, allow_null=True)
+    previous = serializers.ChoiceField(
+        choices=SyncEventStatus.choices,
+        allow_null=True,
+        help_text="Con DUPLICATE: el resultado que tuvo cuando se recibió por primera vez.",
+    )
+
+
+class SyncResponseSerializer(serializers.Serializer):
+    results = SyncResultSerializer(many=True)

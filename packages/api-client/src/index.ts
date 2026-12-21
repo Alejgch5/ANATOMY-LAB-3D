@@ -83,6 +83,18 @@ export type AssessmentStatistics = Schemas['Statistics'];
 export type ClinicalCaseQuestion = Schemas['CaseQuestion'];
 export type AttemptCase = Schemas['CaseRef'];
 
+// App móvil (Fase 7): sesión nativa (ADR 0042), paquetes sin conexión y sincronización (ADR 0043).
+export type NativeSession = Schemas['NativeSession'];
+export type NativeRefreshRequest = Schemas['NativeRefreshRequest'];
+export type OfflinePack = Schemas['Pack'];
+export type OfflinePackContent = Schemas['PackContent'];
+export type OfflinePackFile = Schemas['ManifestFile'];
+export type SyncEvent = Schemas['SyncEventRequest'];
+export type SyncEventType = Schemas['SyncEventTypeEnum'];
+export type SyncEventKind = Schemas['SyncEventKindEnum'];
+export type SyncResult = Schemas['SyncResult'];
+export type SyncResultReason = Schemas['SyncResultReasonEnum'];
+
 /** Cabecera anti-CSRF obligatoria en los endpoints de /api/v1/auth/. */
 export const CSRF_GUARD_HEADERS = { 'X-Requested-With': 'XMLHttpRequest' } as const;
 

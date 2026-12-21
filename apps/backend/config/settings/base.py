@@ -29,7 +29,7 @@ if _ENV_FILE.is_file():
 APP_NAME = "ANATOMY LAB 3D"
 APP_VERSION = "0.5.0"
 # Versión del contrato OpenAPI de /api/v1/ (independiente de la versión de la app).
-API_CONTRACT_VERSION = "1.6.0"
+API_CONTRACT_VERSION = "1.7.0"
 
 # --- Núcleo --------------------------------------------------------------------
 DEBUG = env.bool("DJANGO_DEBUG", default=False)
@@ -62,6 +62,7 @@ INSTALLED_APPS = [
     "apps.learning",
     "apps.progress",
     "apps.assessments",
+    "apps.offline",
     "apps.review",
 ]
 
@@ -288,6 +289,7 @@ SPECTACULAR_SETTINGS = {
         "FileFormatEnum": "apps.assets.choices.FileFormat",
         "LateralityEnum": "apps.assets.choices.Laterality",
         "LearningKindEnum": "apps.learning.choices.LearningKind",
+        "SyncEventStatusEnum": "apps.progress.models.SyncEventStatus",
         "LearningLevelEnum": "apps.learning.choices.LearningLevel",
         "CameraViewEnum": "apps.learning.choices.CameraView",
         "SourceTypeEnum": "apps.references.models.SourceType",

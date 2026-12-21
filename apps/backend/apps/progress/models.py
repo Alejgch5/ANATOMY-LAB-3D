@@ -6,6 +6,9 @@
   paso, la ha estudiado (estructura clave de una actividad completada) o la domina (sus tres
   últimas respuestas en el laboratorio de evaluación son correctas; ADR 0040).
 
+- ``ProgressSyncEvent`` (progress_sync_events): progreso hecho sin conexión en la app móvil y
+  enviado después; guarda el identificador del evento para no aplicarlo dos veces (ADR 0043).
+
 Son datos personales: solo los consulta su titular (y, en la Fase 8, sus docentes).
 """
 
@@ -17,6 +20,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from apps.anatomy.models import AnatomicalStructure
+from apps.learning.choices import LearningKind
 from apps.learning.models import LearningItem
 
 
@@ -115,3 +119,48 @@ class StructureMastery(models.Model):
 
     def __str__(self) -> str:
         return f"{self.user} · {self.structure} · {self.level}"
+
+
+class SyncEventType(models.TextChoices):
+    STEP = "STEP", _("Step seen")
+    COMPLETE = "COMPLETE", _("Activity completed")
+
+
+class SyncEventStatus(models.TextChoices):
+    APPLIED = "APPLIED", _("Applied")
+    REJECTED = "REJECTED", _("Rejected")
+
+
+class ProgressSyncEvent(models.Model):
+    """Evento de progreso que la app móvil registró sin conexión y envió después (ADR 0043)."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="progress_sync_events",
+        verbose_name=_("user"),
+    )
+    client_id = models.UUIDField(_("event id in the app"))
+    event_type = models.CharField(_("type"), max_length=8, choices=SyncEventType.choices)
+    kind = models.CharField(_("activity type"), max_length=12, choices=LearningKind.choices)
+    slug = models.SlugField(_("activity"), max_length=80)
+    item_version = models.PositiveIntegerField(_("version followed"), null=True, blank=True)
+    position = models.PositiveSmallIntegerField(_("step"), null=True, blank=True)
+    occurred_at = models.DateTimeField(_("occurred at"))
+    received_at = models.DateTimeField(_("received at"), auto_now_add=True)
+    status = models.CharField(_("result"), max_length=8, choices=SyncEventStatus.choices)
+    reason = models.CharField(_("reason"), max_length=32, blank=True)
+
+    class Meta:
+        db_table = "progress_sync_events"
+        ordering = ["-received_at"]
+        verbose_name = _("synchronized progress event")
+        verbose_name_plural = _("synchronized progress events")
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "client_id"], name="progress_sync_event_unique"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.user} · {self.event_type} {self.kind} {self.slug} · {self.status}"

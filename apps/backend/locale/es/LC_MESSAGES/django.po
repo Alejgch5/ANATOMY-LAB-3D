@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anatomy-lab-backend 0.2.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 05:05+0000\n"
+"POT-Creation-Date: 2026-12-21 10:05+0000\n"
 "PO-Revision-Date: 2026-12-08 00:00+0000\n"
 "Last-Translator: ANATOMY LAB 3D\n"
 "Language-Team: Español\n"
@@ -1917,7 +1917,10 @@ msgid ""
 "The case, its answers and its explanations are clinical content written by "
 "people: the academic reviewer validates them (ADR 0025). The answers are "
 "only shown to students once they solve the case."
-msgstr "El caso, sus respuestas y sus explicaciones son contenido clínico redactado por personas: los valida el revisor académico (ADR 0025). Los estudiantes solo ven las respuestas al resolver el caso."
+msgstr ""
+"El caso, sus respuestas y sus explicaciones son contenido clínico redactado "
+"por personas: los valida el revisor académico (ADR 0025). Los estudiantes "
+"solo ven las respuestas al resolver el caso."
 
 msgid "Activities that use this structure (key structure or in any step)."
 msgstr ""
@@ -2092,7 +2095,8 @@ msgid "clinical presentation (Spanish)"
 msgstr "presentación clínica (español)"
 
 msgid "The case as the student reads it: history, examination and findings."
-msgstr "El caso tal como lo lee el estudiante: anamnesis, exploración y hallazgos."
+msgstr ""
+"El caso tal como lo lee el estudiante: anamnesis, exploración y hallazgos."
 
 msgid "clinical presentation (English)"
 msgstr "presentación clínica (inglés)"
@@ -2299,6 +2303,9 @@ msgstr "escribe al menos tres opciones en español, empezando por la A."
 msgid "the correct option has no text."
 msgstr "la opción correcta no tiene texto."
 
+msgid "Offline content"
+msgstr "Contenido sin conexión"
+
 msgid "This step does not exist."
 msgstr "Este paso no existe."
 
@@ -2367,6 +2374,45 @@ msgstr "estructura estudiada"
 
 msgid "structures studied"
 msgstr "estructuras estudiadas"
+
+msgid "Step seen"
+msgstr "Paso visto"
+
+msgid "Activity completed"
+msgstr "Actividad completada"
+
+msgid "Applied"
+msgstr "Aplicado"
+
+msgid "event id in the app"
+msgstr "identificador del evento en la app"
+
+msgid "activity type"
+msgstr "tipo de actividad"
+
+msgid "activity"
+msgstr "actividad"
+
+msgid "step"
+msgstr "paso"
+
+msgid "occurred at"
+msgstr "ocurrido el"
+
+msgid "received at"
+msgstr "recibido el"
+
+msgid "result"
+msgstr "resultado"
+
+msgid "reason"
+msgstr "motivo"
+
+msgid "synchronized progress event"
+msgstr "evento de progreso sincronizado"
+
+msgid "synchronized progress events"
+msgstr "eventos de progreso sincronizados"
 
 msgid "Identifiers (at least one makes it verifiable)"
 msgstr "Identificadores (con uno basta para que sea verificable)"

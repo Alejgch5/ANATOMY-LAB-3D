@@ -17,12 +17,15 @@ from apps.learning.models import PublishedLearningItem
 
 from .. import services
 from ..models import LearningProgress, MasteryLevel, ProgressStatus, StructureMastery
+from ..sync import SyncEvent, apply_events
 from .serializers import (
     DashboardSerializer,
     NotStarted,
     ProgressSerializer,
     StepSerializer,
     StructureProgressSerializer,
+    SyncRequestSerializer,
+    SyncResponseSerializer,
 )
 
 TAGS = ["progress"]
@@ -157,3 +160,35 @@ class StructureProgressView(generics.ListAPIView):
         if self.request.query_params.get("level") in MasteryLevel.values:
             queryset = queryset.filter(level=self.request.query_params["level"])
         return queryset
+
+
+class SyncView(APIView):
+    permission_classes = PRIVATE
+
+    @extend_schema(
+        tags=TAGS,
+        summary="Sincronizar el progreso hecho sin conexión",
+        description=(
+            "La app móvil envía en lotes los pasos vistos y las actividades completadas sin "
+            "conexión. Es idempotente: un evento ya recibido no se aplica dos veces (ADR 0043)."
+        ),
+        request=SyncRequestSerializer,
+        responses={200: SyncResponseSerializer, 400: ERROR, 401: ERROR, 403: ERROR},
+    )
+    def post(self, request: Request) -> Response:
+        serializer = SyncRequestSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        events = [
+            SyncEvent(
+                id=item["id"],
+                type=item["type"],
+                kind=item["kind"],
+                slug=item["slug"],
+                occurred_at=item["occurred_at"],
+                version=item.get("version"),
+                position=item.get("position"),
+            )
+            for item in serializer.validated_data["events"]
+        ]
+        results = apply_events(request.user, events)
+        return Response(SyncResponseSerializer({"results": results}).data)

@@ -486,6 +486,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/native/login/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Iniciar sesión desde la app nativa
+         * @description Devuelve el access token y el refresh token en el cuerpo (ADR 0042).
+         */
+        post: operations["auth_native_login"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/native/logout/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cerrar la sesión de la app nativa
+         * @description Invalida el refresh token recibido. Es idempotente.
+         */
+        post: operations["auth_native_logout"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/native/refresh/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Renovar la sesión de la app nativa
+         * @description Invalida el refresh token recibido y emite un par nuevo (rotación). Presentar un refresh token ya rotado cierra todas las sesiones del usuario (ADR 0017).
+         */
+        post: operations["auth_native_refresh"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/native/register/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Crear una cuenta desde la app nativa
+         * @description Como auth_register, pero devuelve también el refresh token en el cuerpo y no establece ninguna cookie (ADR 0042).
+         */
+        post: operations["auth_native_register"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/password/reset/": {
         parameters: {
             query?: never;
@@ -757,6 +837,60 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/offline/packs/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Paquetes sin conexión disponibles */
+        get: operations["offline_packs_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/offline/packs/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Paquete sin conexión de un modelo 3D */
+        get: operations["offline_packs_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/offline/packs/{id}/content/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Contenido de un paquete sin conexión
+         * @description JSON canónico del paquete. Su SHA-256 es ``content_version`` (también en ``ETag``).
+         */
+        get: operations["offline_packs_content_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/progress/activities/": {
         parameters: {
             query?: never;
@@ -949,6 +1083,26 @@ export interface paths {
         get: operations["progress_structures_list"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/sync/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Sincronizar el progreso hecho sin conexión
+         * @description La app móvil envía en lotes los pasos vistos y las actividades completadas sin conexión. Es idempotente: un evento ya recibido no se aplica dos veces (ADR 0043).
+         */
+        post: operations["progress_sync_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1790,6 +1944,27 @@ export interface components {
             abbreviations: string[];
             obsolete: string[];
         };
+        NativeRefreshRequest: {
+            /** @description Refresh token vigente de la app. */
+            refresh: string;
+        };
+        /**
+         * @description Sesión de la app nativa: como la de la web, pero con el refresh token en el cuerpo.
+         *
+         *     La app lo guarda en el almacenamiento seguro del dispositivo (Keychain o Keystore) y lo
+         *     envía al renovar o cerrar la sesión (ADR 0042). Nunca se establece una cookie.
+         */
+        NativeSession: {
+            /** @description Access token JWT. Enviar como 'Authorization: Bearer <token>'. */
+            access: string;
+            /** @description Segundos de validez del access token. */
+            access_expires_in: number;
+            /** @description Refresh token JWT. Guardarlo solo en el almacenamiento seguro del dispositivo; se rota en cada renovación. */
+            refresh: string;
+            /** @description Segundos de validez del refresh token. */
+            refresh_expires_in: number;
+            user: components["schemas"]["User"];
+        };
         /** @enum {unknown} */
         NullEnum: null;
         Objectives: {
@@ -1799,6 +1974,47 @@ export interface components {
         Option: {
             id: string;
             label: components["schemas"]["BilingualText"];
+        };
+        Pack: {
+            /**
+             * Format: uuid
+             * @description Identificador del modelo 3D.
+             */
+            id: string;
+            title: string;
+            /** @description Versión del modelo 3D. */
+            asset_version: string;
+            region: string | null;
+            is_fictitious: boolean;
+            /** @description SHA-256 del contenido: fichas, relaciones, catálogos y actividades. */
+            content_version: string;
+            /** @description Tamaño del contenido sin comprimir. */
+            content_bytes: number;
+            /** @description Fichas que incluye. */
+            structures: number;
+            /** @description Actividades de aprendizaje que incluye. */
+            activities: number;
+            /** @description Versión del formato del contenido. */
+            format_version: number;
+            /** @description Archivos del modelo por nivel de detalle. */
+            files: components["schemas"]["ManifestFile"][];
+            provenance: components["schemas"]["ManifestProvenance"];
+        };
+        /** @description Contenido del paquete (documentado para el cliente generado; se sirve ya serializado). */
+        PackContent: {
+            format_version: number;
+            /** Format: uuid */
+            asset_id: string;
+            manifest: components["schemas"]["Manifest"];
+            structures: components["schemas"]["StructureCard"][];
+            /** @description Relaciones de cada estructura del paquete, por su identificador. */
+            relations: {
+                [key: string]: components["schemas"]["StructureRelation"][];
+            };
+            systems: components["schemas"]["System"][];
+            regions: components["schemas"]["Region"][];
+            relationship_types: components["schemas"]["RelationshipType"][];
+            activities: components["schemas"]["LearningItemDetail"][];
         };
         PaginatedAssessmentList: {
             /** @example 123 */
@@ -2032,17 +2248,17 @@ export interface components {
          * @enum {string}
          */
         QuestionKindEnum: "SYSTEM" | "REGION" | "RELATION" | "IDENTIFY_3D" | "SPOTTER" | "CLINICAL";
+        Recommendation: {
+            item: components["schemas"]["LearningItemSummary"];
+            reason: components["schemas"]["RecommendationReasonEnum"];
+        };
         /**
          * @description * `SAME_REGION` - Same region as your last activity
          *     * `RELATED_STRUCTURES` - Shares structures you have studied
          *     * `NEW` - Not started yet
          * @enum {string}
          */
-        ReasonEnum: "SAME_REGION" | "RELATED_STRUCTURES" | "NEW";
-        Recommendation: {
-            item: components["schemas"]["LearningItemSummary"];
-            reason: components["schemas"]["ReasonEnum"];
-        };
+        RecommendationReasonEnum: "SAME_REGION" | "RELATED_STRUCTURES" | "NEW";
         Region: {
             code: string;
             readonly name: components["schemas"]["TrilingualName"];
@@ -2356,6 +2572,79 @@ export interface components {
          * @enum {string}
          */
         StructureTypeEnum: "MUSCLE" | "NERVE" | "BONE" | "JOINT" | "ARTERY" | "VEIN" | "ORGAN" | "LIGAMENT" | "CARTILAGE" | "TENDON" | "FASCIA" | "GLAND" | "LYMPH_NODE" | "VESSEL" | "TISSUE" | "PLEXUS" | "GANGLION" | "NUCLEUS" | "TRACT" | "MEMBRANE" | "SPACE" | "COMPARTMENT";
+        /**
+         * @description * `LESSON` - Lección
+         *     * `TOUR` - Recorrido guiado
+         *     * `DISSECTION` - Disección guiada
+         * @enum {string}
+         */
+        SyncEventKindEnum: "LESSON" | "TOUR" | "DISSECTION";
+        SyncEventRequest: {
+            /**
+             * Format: uuid
+             * @description Identificador único del evento, generado por la app.
+             */
+            id: string;
+            type: components["schemas"]["SyncEventTypeEnum"];
+            kind: components["schemas"]["SyncEventKindEnum"];
+            slug: string;
+            /** @description Versión de la actividad que se siguió (obligatoria en STEP). */
+            version?: number | null;
+            /** @description Paso visto, desde 0 (obligatorio en STEP). */
+            position?: number | null;
+            /**
+             * Format: date-time
+             * @description Cuándo ocurrió en el dispositivo.
+             */
+            occurred_at: string;
+        };
+        /**
+         * @description * `APPLIED` - Applied
+         *     * `REJECTED` - Rechazado
+         * @enum {string}
+         */
+        SyncEventStatusEnum: "APPLIED" | "REJECTED";
+        /**
+         * @description * `STEP` - Step seen
+         *     * `COMPLETE` - Activity completed
+         * @enum {string}
+         */
+        SyncEventTypeEnum: "STEP" | "COMPLETE";
+        SyncRequestRequest: {
+            events: components["schemas"]["SyncEventRequest"][];
+        };
+        SyncResponse: {
+            results: components["schemas"]["SyncResult"][];
+        };
+        SyncResult: {
+            /** Format: uuid */
+            id: string;
+            status: components["schemas"]["SyncResultStatusEnum"];
+            reason: (components["schemas"]["SyncResultReasonEnum"] | components["schemas"]["NullEnum"]) | null;
+            /**
+             * @description Con DUPLICATE: el resultado que tuvo cuando se recibió por primera vez.
+             *
+             *     * `APPLIED` - Applied
+             *     * `REJECTED` - Rechazado
+             */
+            previous: (components["schemas"]["SyncEventStatusEnum"] | components["schemas"]["NullEnum"]) | null;
+        };
+        /**
+         * @description * `not_published` - not_published
+         *     * `stale_version` - stale_version
+         *     * `step_out_of_range` - step_out_of_range
+         *     * `future` - future
+         *     * `too_old` - too_old
+         * @enum {string}
+         */
+        SyncResultReasonEnum: "not_published" | "stale_version" | "step_out_of_range" | "future" | "too_old";
+        /**
+         * @description * `APPLIED` - Applied
+         *     * `REJECTED` - Rechazado
+         *     * `DUPLICATE` - Duplicate
+         * @enum {string}
+         */
+        SyncResultStatusEnum: "APPLIED" | "REJECTED" | "DUPLICATE";
         System: {
             code: string;
             readonly name: components["schemas"]["TrilingualName"];
@@ -3397,6 +3686,169 @@ export interface operations {
             };
         };
     };
+    auth_native_login: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoginRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NativeSession"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    auth_native_logout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NativeRefreshRequest"];
+            };
+        };
+        responses: {
+            /** @description Sesión cerrada. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    auth_native_refresh: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NativeRefreshRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NativeSession"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    auth_native_register: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NativeSession"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     auth_password_reset_create: {
         parameters: {
             query?: never;
@@ -3927,6 +4379,90 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["LearningItemDetail"];
                 };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    offline_packs_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Pack"][];
+                };
+            };
+        };
+    };
+    offline_packs_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Pack"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    offline_packs_content_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackContent"];
+                };
+            };
+            /** @description Sin cambios desde la versión indicada. */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             404: {
                 headers: {
@@ -4497,6 +5033,53 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PaginatedStructureProgressList"];
+                };
+            };
+        };
+    };
+    progress_sync_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SyncRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SyncResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };

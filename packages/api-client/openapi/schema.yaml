@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: ANATOMY LAB 3D API
-  version: 1.6.0
+  version: 1.7.0
   description: 'API REST de ANATOMY LAB 3D. Todas las rutas usan el prefijo /api/v1/.
     Los errores siguen un formato uniforme: {code, detail, errors?}.'
 paths:
@@ -1153,6 +1153,139 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: ''
+  /api/v1/auth/native/login/:
+    post:
+      operationId: auth_native_login
+      description: Devuelve el access token y el refresh token en el cuerpo (ADR 0042).
+      summary: Iniciar sesión desde la app nativa
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NativeSession'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/auth/native/logout/:
+    post:
+      operationId: auth_native_logout
+      description: Invalida el refresh token recibido. Es idempotente.
+      summary: Cerrar la sesión de la app nativa
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NativeRefreshRequest'
+        required: true
+      responses:
+        '204':
+          description: Sesión cerrada.
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/auth/native/refresh/:
+    post:
+      operationId: auth_native_refresh
+      description: Invalida el refresh token recibido y emite un par nuevo (rotación).
+        Presentar un refresh token ya rotado cierra todas las sesiones del usuario
+        (ADR 0017).
+      summary: Renovar la sesión de la app nativa
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NativeRefreshRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NativeSession'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/auth/native/register/:
+    post:
+      operationId: auth_native_register
+      description: Como auth_register, pero devuelve también el refresh token en el
+        cuerpo y no establece ninguna cookie (ADR 0042).
+      summary: Crear una cuenta desde la app nativa
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NativeSession'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
   /api/v1/auth/password/reset/:
     post:
       operationId: auth_password_reset_create
@@ -1883,6 +2016,86 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: ''
+  /api/v1/offline/packs/:
+    get:
+      operationId: offline_packs_list
+      summary: Paquetes sin conexión disponibles
+      tags:
+      - offline
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Pack'
+          description: ''
+  /api/v1/offline/packs/{id}/:
+    get:
+      operationId: offline_packs_retrieve
+      summary: Paquete sin conexión de un modelo 3D
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - offline
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pack'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/offline/packs/{id}/content/:
+    get:
+      operationId: offline_packs_content_retrieve
+      description: JSON canónico del paquete. Su SHA-256 es ``content_version`` (también
+        en ``ETag``).
+      summary: Contenido de un paquete sin conexión
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - offline
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PackContent'
+          description: ''
+        '304':
+          description: Sin cambios desde la versión indicada.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
   /api/v1/progress/activities/:
     get:
       operationId: progress_activities_list
@@ -2426,6 +2639,48 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedStructureProgressList'
+          description: ''
+  /api/v1/progress/sync/:
+    post:
+      operationId: progress_sync_create
+      description: 'La app móvil envía en lotes los pasos vistos y las actividades
+        completadas sin conexión. Es idempotente: un evento ya recibido no se aplica
+        dos veces (ADR 0043).'
+      summary: Sincronizar el progreso hecho sin conexión
+      tags:
+      - progress
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SyncRequestRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SyncResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
           description: ''
   /api/v1/references/sources/:
     get:
@@ -4507,6 +4762,45 @@ components:
       - obsolete
       - preferred
       - synonyms
+    NativeRefreshRequest:
+      type: object
+      properties:
+        refresh:
+          type: string
+          minLength: 1
+          description: Refresh token vigente de la app.
+          maxLength: 2048
+      required:
+      - refresh
+    NativeSession:
+      type: object
+      description: |-
+        Sesión de la app nativa: como la de la web, pero con el refresh token en el cuerpo.
+
+        La app lo guarda en el almacenamiento seguro del dispositivo (Keychain o Keystore) y lo
+        envía al renovar o cerrar la sesión (ADR 0042). Nunca se establece una cookie.
+      properties:
+        access:
+          type: string
+          description: 'Access token JWT. Enviar como ''Authorization: Bearer <token>''.'
+        access_expires_in:
+          type: integer
+          description: Segundos de validez del access token.
+        refresh:
+          type: string
+          description: Refresh token JWT. Guardarlo solo en el almacenamiento seguro
+            del dispositivo; se rota en cada renovación.
+        refresh_expires_in:
+          type: integer
+          description: Segundos de validez del refresh token.
+        user:
+          $ref: '#/components/schemas/User'
+      required:
+      - access
+      - access_expires_in
+      - refresh
+      - refresh_expires_in
+      - user
     NullEnum:
       enum:
       - null
@@ -4534,6 +4828,107 @@ components:
       required:
       - id
       - label
+    Pack:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Identificador del modelo 3D.
+        title:
+          type: string
+        asset_version:
+          type: string
+          description: Versión del modelo 3D.
+        region:
+          type: string
+          nullable: true
+        is_fictitious:
+          type: boolean
+        content_version:
+          type: string
+          description: 'SHA-256 del contenido: fichas, relaciones, catálogos y actividades.'
+        content_bytes:
+          type: integer
+          description: Tamaño del contenido sin comprimir.
+        structures:
+          type: integer
+          description: Fichas que incluye.
+        activities:
+          type: integer
+          description: Actividades de aprendizaje que incluye.
+        format_version:
+          type: integer
+          description: Versión del formato del contenido.
+        files:
+          type: array
+          items:
+            $ref: '#/components/schemas/ManifestFile'
+          description: Archivos del modelo por nivel de detalle.
+        provenance:
+          $ref: '#/components/schemas/ManifestProvenance'
+      required:
+      - activities
+      - asset_version
+      - content_bytes
+      - content_version
+      - files
+      - format_version
+      - id
+      - is_fictitious
+      - provenance
+      - region
+      - structures
+      - title
+    PackContent:
+      type: object
+      description: Contenido del paquete (documentado para el cliente generado; se
+        sirve ya serializado).
+      properties:
+        format_version:
+          type: integer
+        asset_id:
+          type: string
+          format: uuid
+        manifest:
+          $ref: '#/components/schemas/Manifest'
+        structures:
+          type: array
+          items:
+            $ref: '#/components/schemas/StructureCard'
+        relations:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              $ref: '#/components/schemas/StructureRelation'
+          description: Relaciones de cada estructura del paquete, por su identificador.
+        systems:
+          type: array
+          items:
+            $ref: '#/components/schemas/System'
+        regions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Region'
+        relationship_types:
+          type: array
+          items:
+            $ref: '#/components/schemas/RelationshipType'
+        activities:
+          type: array
+          items:
+            $ref: '#/components/schemas/LearningItemDetail'
+      required:
+      - activities
+      - asset_id
+      - format_version
+      - manifest
+      - regions
+      - relations
+      - relationship_types
+      - structures
+      - systems
     PaginatedAssessmentList:
       type: object
       required:
@@ -4947,7 +5342,17 @@ components:
         * `IDENTIFY_3D` - Identificación en el modelo 3D
         * `SPOTTER` - Spotter (nombrar la estructura resaltada)
         * `CLINICAL` - Caso clínico
-    ReasonEnum:
+    Recommendation:
+      type: object
+      properties:
+        item:
+          $ref: '#/components/schemas/LearningItemSummary'
+        reason:
+          $ref: '#/components/schemas/RecommendationReasonEnum'
+      required:
+      - item
+      - reason
+    RecommendationReasonEnum:
       enum:
       - SAME_REGION
       - RELATED_STRUCTURES
@@ -4957,16 +5362,6 @@ components:
         * `SAME_REGION` - Same region as your last activity
         * `RELATED_STRUCTURES` - Shares structures you have studied
         * `NEW` - Not started yet
-    Recommendation:
-      type: object
-      properties:
-        item:
-          $ref: '#/components/schemas/LearningItemSummary'
-        reason:
-          $ref: '#/components/schemas/ReasonEnum'
-      required:
-      - item
-      - reason
     Region:
       type: object
       properties:
@@ -5773,6 +6168,141 @@ components:
         * `MEMBRANE` - Membrana
         * `SPACE` - Espacio o cavidad
         * `COMPARTMENT` - Compartimento
+    SyncEventKindEnum:
+      enum:
+      - LESSON
+      - TOUR
+      - DISSECTION
+      type: string
+      description: |-
+        * `LESSON` - Lección
+        * `TOUR` - Recorrido guiado
+        * `DISSECTION` - Disección guiada
+    SyncEventRequest:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Identificador único del evento, generado por la app.
+        type:
+          $ref: '#/components/schemas/SyncEventTypeEnum'
+        kind:
+          $ref: '#/components/schemas/SyncEventKindEnum'
+        slug:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        version:
+          type: integer
+          minimum: 1
+          nullable: true
+          description: Versión de la actividad que se siguió (obligatoria en STEP).
+        position:
+          type: integer
+          maximum: 1000
+          minimum: 0
+          nullable: true
+          description: Paso visto, desde 0 (obligatorio en STEP).
+        occurred_at:
+          type: string
+          format: date-time
+          description: Cuándo ocurrió en el dispositivo.
+      required:
+      - id
+      - kind
+      - occurred_at
+      - slug
+      - type
+    SyncEventStatusEnum:
+      enum:
+      - APPLIED
+      - REJECTED
+      type: string
+      description: |-
+        * `APPLIED` - Applied
+        * `REJECTED` - Rechazado
+    SyncEventTypeEnum:
+      enum:
+      - STEP
+      - COMPLETE
+      type: string
+      description: |-
+        * `STEP` - Step seen
+        * `COMPLETE` - Activity completed
+    SyncRequestRequest:
+      type: object
+      properties:
+        events:
+          type: array
+          items:
+            $ref: '#/components/schemas/SyncEventRequest'
+          maxItems: 200
+          minItems: 1
+      required:
+      - events
+    SyncResponse:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SyncResult'
+      required:
+      - results
+    SyncResult:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          $ref: '#/components/schemas/SyncResultStatusEnum'
+        reason:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/SyncResultReasonEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        previous:
+          nullable: true
+          description: |-
+            Con DUPLICATE: el resultado que tuvo cuando se recibió por primera vez.
+
+            * `APPLIED` - Applied
+            * `REJECTED` - Rechazado
+          oneOf:
+          - $ref: '#/components/schemas/SyncEventStatusEnum'
+          - $ref: '#/components/schemas/NullEnum'
+      required:
+      - id
+      - previous
+      - reason
+      - status
+    SyncResultReasonEnum:
+      enum:
+      - not_published
+      - stale_version
+      - step_out_of_range
+      - future
+      - too_old
+      type: string
+      description: |-
+        * `not_published` - not_published
+        * `stale_version` - stale_version
+        * `step_out_of_range` - step_out_of_range
+        * `future` - future
+        * `too_old` - too_old
+    SyncResultStatusEnum:
+      enum:
+      - APPLIED
+      - REJECTED
+      - DUPLICATE
+      type: string
+      description: |-
+        * `APPLIED` - Applied
+        * `REJECTED` - Rechazado
+        * `DUPLICATE` - Duplicate
     System:
       type: object
       properties:

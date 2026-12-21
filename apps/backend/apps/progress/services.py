@@ -46,7 +46,10 @@ def _mark_seen(user: Any, structure_ids: set[str], now) -> None:
             defaults={"first_seen_at": now, "last_seen_at": now},
         )
         if not created:
-            StructureMastery.objects.filter(pk=mastery.pk).update(last_seen_at=now)
+            # Un evento sincronizado puede ser anterior a lo ya registrado: nunca hacia atrás.
+            StructureMastery.objects.filter(pk=mastery.pk, last_seen_at__lt=now).update(
+                last_seen_at=now
+            )
 
 
 def _mark_studied(user: Any, published: PublishedLearningItem, now) -> None:
@@ -59,7 +62,8 @@ def _mark_studied(user: Any, published: PublishedLearningItem, now) -> None:
         if mastery.level != MasteryLevel.MASTERED:
             mastery.level = MasteryLevel.STUDIED
         mastery.times_studied += 1
-        mastery.studied_at = mastery.last_seen_at = now
+        mastery.studied_at = now
+        mastery.last_seen_at = max(mastery.last_seen_at, now)
         mastery.save(update_fields=["level", "times_studied", "studied_at", "last_seen_at"])
 
 
@@ -105,34 +109,41 @@ def _entry(user: Any, published: PublishedLearningItem, now) -> LearningProgress
 
 
 @transaction.atomic
-def record_step(user: Any, published: PublishedLearningItem, position: int) -> LearningProgress:
-    """El usuario está en el paso ``position`` (0 = el primero) y lo ha visto."""
+def record_step(
+    user: Any, published: PublishedLearningItem, position: int, now=None
+) -> LearningProgress:
+    """El usuario está en el paso ``position`` (0 = el primero) y lo ha visto.
+
+    ``now`` es el momento en que ocurrió (por defecto, ahora; la app móvil lo envía con el
+    progreso hecho sin conexión, ADR 0043).
+    """
     if not 0 <= position < published.step_count:
         raise StepOutOfRangeError(position)
-    now = timezone.now()
+    now = now or timezone.now()
     entry = _entry(user, published, now)
     entry.position = position
     if position not in entry.completed_steps:
         entry.completed_steps = sorted({*entry.completed_steps, position})
     entry.item_version = published.version
-    entry.last_activity_at = now
+    entry.last_activity_at = max(entry.last_activity_at, now)
     entry.save()
     _mark_seen(user, _step_structures(published, position), now)
     return entry
 
 
 @transaction.atomic
-def complete(user: Any, published: PublishedLearningItem) -> LearningProgress:
+def complete(user: Any, published: PublishedLearningItem, now=None) -> LearningProgress:
     """Marca la actividad como completada; sus estructuras clave pasan a «estudiadas».
 
-    Es idempotente mientras no se reinicie la actividad.
+    Es idempotente mientras no se reinicie la actividad. ``now``, como en ``record_step``.
     """
-    now = timezone.now()
+    now = now or timezone.now()
     entry = _entry(user, published, now)
     if entry.status == ProgressStatus.COMPLETED:
         return entry
     entry.status = ProgressStatus.COMPLETED
-    entry.completed_at = entry.last_activity_at = now
+    entry.completed_at = now
+    entry.last_activity_at = max(entry.last_activity_at, now)
     entry.completion_count += 1
     entry.item_version = published.version
     entry.save()

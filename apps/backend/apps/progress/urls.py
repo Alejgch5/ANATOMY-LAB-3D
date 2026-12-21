@@ -8,6 +8,7 @@ from .api.views import (
     ActivityProgressView,
     DashboardView,
     StructureProgressView,
+    SyncView,
 )
 
 KIND_PATHS = {
@@ -20,6 +21,7 @@ urlpatterns = [
     path("dashboard/", DashboardView.as_view(), name="progress-dashboard"),
     path("activities/", ActivityHistoryView.as_view(), name="progress-activities"),
     path("structures/", StructureProgressView.as_view(), name="progress-structures"),
+    path("sync/", SyncView.as_view(), name="progress-sync"),
 ]
 for segment, kind in KIND_PATHS.items():
     urlpatterns += [

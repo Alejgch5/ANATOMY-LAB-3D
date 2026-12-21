@@ -95,6 +95,48 @@ class AuthSessionSerializer(serializers.Serializer):
         ).data
 
 
+class NativeSessionSerializer(serializers.Serializer):
+    """Sesión de la app nativa: como la de la web, pero con el refresh token en el cuerpo.
+
+    La app lo guarda en el almacenamiento seguro del dispositivo (Keychain o Keystore) y lo
+    envía al renovar o cerrar la sesión (ADR 0042). Nunca se establece una cookie.
+    """
+
+    access = serializers.CharField(
+        help_text="Access token JWT. Enviar como 'Authorization: Bearer <token>'."
+    )
+    access_expires_in = serializers.IntegerField(help_text="Segundos de validez del access token.")
+    refresh = serializers.CharField(
+        help_text=(
+            "Refresh token JWT. Guardarlo solo en el almacenamiento seguro del dispositivo; "
+            "se rota en cada renovación."
+        )
+    )
+    refresh_expires_in = serializers.IntegerField(
+        help_text="Segundos de validez del refresh token."
+    )
+    user = UserSerializer()
+
+    @staticmethod
+    def build(access: str, refresh: str, user: User) -> dict:
+        jwt = settings.SIMPLE_JWT
+        return NativeSessionSerializer(
+            {
+                "access": access,
+                "access_expires_in": int(jwt["ACCESS_TOKEN_LIFETIME"].total_seconds()),
+                "refresh": refresh,
+                "refresh_expires_in": int(jwt["REFRESH_TOKEN_LIFETIME"].total_seconds()),
+                "user": user,
+            }
+        ).data
+
+
+class NativeRefreshSerializer(serializers.Serializer):
+    refresh = serializers.CharField(
+        max_length=2048, trim_whitespace=True, help_text="Refresh token vigente de la app."
+    )
+
+
 class AccountTokenSerializer(serializers.Serializer):
     token = serializers.CharField(
         max_length=512, trim_whitespace=True, help_text="Token del enlace recibido por correo."

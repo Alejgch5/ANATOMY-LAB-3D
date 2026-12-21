@@ -15,6 +15,7 @@ from rest_framework.views import APIView
 from apps.core.exceptions import ErrorResponseSerializer
 
 from .cookies import clear_refresh_cookie, read_refresh_cookie, set_refresh_cookie
+from .models import User
 from .permissions import CSRF_GUARD_HEADER, CSRF_GUARD_VALUE, RequiresCsrfGuardHeader
 from .serializers import (
     AccountMessageSerializer,
@@ -51,6 +52,30 @@ CSRF_GUARD_PARAMETER = OpenApiParameter(
 ERROR = ErrorResponseSerializer
 
 
+def register_from_request(request: Request) -> User:
+    """Crea la cuenta con los datos de la petición (web y app nativa)."""
+    serializer = RegisterSerializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    try:
+        return register_user(**serializer.validated_data, language=request.LANGUAGE_CODE)
+    except EmailAlreadyRegisteredError as exc:
+        raise exceptions.ValidationError(
+            {"email": [_("An account with this email address already exists.")]},
+            code="email_taken",
+        ) from exc
+
+
+def authenticate_from_request(request: Request) -> User:
+    """Comprueba el correo y la contraseña de la petición (web y app nativa)."""
+    serializer = LoginSerializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    return authenticate_user(
+        request._request,
+        email=serializer.validated_data["email"],
+        password=serializer.validated_data["password"],
+    )
+
+
 class CookieAuthView(APIView):
     """Base de los endpoints de autenticación basados en la cookie del refresh token."""
 
@@ -80,15 +105,7 @@ class RegisterView(CookieAuthView):
         responses={201: AuthSessionSerializer, 400: ERROR, 403: ERROR, 429: ERROR},
     )
     def post(self, request: Request) -> Response:
-        serializer = RegisterSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        try:
-            user = register_user(**serializer.validated_data, language=request.LANGUAGE_CODE)
-        except EmailAlreadyRegisteredError as exc:
-            raise exceptions.ValidationError(
-                {"email": [_("An account with this email address already exists.")]},
-                code="email_taken",
-            ) from exc
+        user = register_from_request(request)
         tokens = issue_tokens(user)
         response = Response(
             AuthSessionSerializer.build(tokens.access, user), status=status.HTTP_201_CREATED
@@ -112,13 +129,7 @@ class LoginView(CookieAuthView):
         responses={200: AuthSessionSerializer, 400: ERROR, 401: ERROR, 403: ERROR, 429: ERROR},
     )
     def post(self, request: Request) -> Response:
-        serializer = LoginSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        user = authenticate_user(
-            request._request,
-            email=serializer.validated_data["email"],
-            password=serializer.validated_data["password"],
-        )
+        user = authenticate_from_request(request)
         tokens = issue_tokens(user)
         response = Response(AuthSessionSerializer.build(tokens.access, user))
         set_refresh_cookie(response, tokens.refresh)

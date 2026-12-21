@@ -26,6 +26,8 @@ declare global {
     ReactNativeWebView?: { postMessage(message: string): void };
     /** Punto de entrada de los comandos de la app (ver commandScript en el protocolo). */
     anatomyBridge?: { receive(raw: string): void };
+    /** Ajustes que la app inyecta antes de cargar la página (configScript). */
+    anatomyBridgeConfig?: { quality?: string; locale?: string };
   }
 }
 
@@ -46,10 +48,12 @@ function webglSupport(): { webgl: boolean; webgl2: boolean } {
 }
 
 function start(): void {
+  // La app inyecta los ajustes antes de cargar la página; las pruebas pueden usar la URL.
   const params = new URLSearchParams(window.location.search);
-  const requested = params.get('quality');
+  const config = window.anatomyBridgeConfig ?? {};
+  const requested = config.quality ?? params.get('quality');
   const quality = QUALITIES.find((name) => name === requested) ?? 'LOW';
-  const locale: Locale = params.get('locale') === 'en' ? 'en' : 'es';
+  const locale: Locale = (config.locale ?? params.get('locale')) === 'en' ? 'en' : 'es';
   const support = webglSupport();
   if (!support.webgl) {
     post({ type: 'ready', ...support, quality });

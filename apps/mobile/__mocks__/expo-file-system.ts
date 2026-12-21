@@ -55,6 +55,10 @@ export const __fs = {
       .map(([uri]) => uri)
       .sort();
   },
+  /** SHA-256 en hexadecimal de un texto (para preparar manifiestos en las pruebas). */
+  sha256(text: string): string {
+    return createHash('sha256').update(text).digest('hex');
+  },
   read(uri: string): string {
     const entry = entries.get(normalize(uri));
     if (entry?.kind !== 'file') throw new Error(`No existe ${uri}`);

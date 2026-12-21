@@ -12,6 +12,7 @@ export interface FileSystemMock {
   setAvailableSpace(bytes: number): void;
   files(): string[];
   read(uri: string): string;
+  sha256(text: string): string;
 }
 
 export interface SecureStoreMock {

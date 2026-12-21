@@ -7,6 +7,7 @@ import {
   type BridgeEvent,
   type BridgeState,
   commandScript,
+  configScript,
   decodeCommand,
   decodeEvent,
   encodeCommand,
@@ -76,6 +77,18 @@ describe('sobre del protocolo', () => {
     expect(decodeCommand(receive.mock.calls[0]?.[0])).toEqual(command);
     // Sin la página lista, el script no falla.
     expect(() => run({})).not.toThrow();
+  });
+});
+
+describe('ajustes inyectados', () => {
+  it('declara la configuración antes de que cargue la página', () => {
+    const page: { anatomyBridgeConfig?: unknown } = {};
+    // eslint-disable-next-line @typescript-eslint/no-implied-eval
+    const run = new Function('window', configScript({ quality: 'MEDIUM', locale: 'en' })) as (
+      window: unknown,
+    ) => unknown;
+    run(page);
+    expect(page.anatomyBridgeConfig).toEqual({ quality: 'MEDIUM', locale: 'en' });
   });
 });
 

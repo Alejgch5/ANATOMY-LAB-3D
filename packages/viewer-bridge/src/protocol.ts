@@ -288,3 +288,11 @@ export const decodeEvent = (raw: unknown): BridgeEvent | null => parseEvent(open
 export function commandScript(command: BridgeCommand): string {
   return `window.anatomyBridge&&window.anatomyBridge.receive(${JSON.stringify(encodeCommand(command))});true;`;
 }
+
+/**
+ * JavaScript que la app inyecta antes de cargar la página con sus ajustes (calidad e idioma).
+ * Una consulta (?quality=...) en una URL file:// no es fiable en todas las WebView.
+ */
+export function configScript(config: { quality: QualityName; locale: 'es' | 'en' }): string {
+  return `window.anatomyBridgeConfig=${JSON.stringify(config)};true;`;
+}

@@ -97,9 +97,12 @@ describe('visor 3D en la app', () => {
       });
       expect(webviewState.mounts).toBe(1);
 
+      const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
       await act(() => {
         webviewState.props?.[handler]?.();
       });
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('se monta una nueva'));
+      warn.mockRestore();
       // Una WebView nueva: en Android la que perdió su proceso no se puede recargar.
       expect(webviewState.mounts).toBe(2);
       expect(webviewState.reloads).toBe(0);

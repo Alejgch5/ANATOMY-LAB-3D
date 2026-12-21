@@ -63,12 +63,19 @@ function Names({ label, names }: { label: string; names: string[] }) {
 
 export interface ActivityPlayerProps {
   item: LearningItemDetail;
-  /** Paso en el que empezar (el guardado si la actividad estaba en curso). */
+  /** Paso en el que empezar (el de la dirección, el guardado o el primero). */
   initialStep: number;
   completedBefore: boolean;
+  /** Cada paso que se muestra (la pantalla lo lleva a la dirección, como la web con ?paso=). */
+  onStepChange?: (step: number) => void;
 }
 
-export function ActivityPlayer({ item, initialStep, completedBefore }: ActivityPlayerProps) {
+export function ActivityPlayer({
+  item,
+  initialStep,
+  completedBefore,
+  onStepChange,
+}: ActivityPlayerProps) {
   const t = useT();
   const locale = useLocale();
   const palette = usePalette();
@@ -96,7 +103,8 @@ export function ActivityPlayer({ item, initialStep, completedBefore }: ActivityP
     shown.current = key;
     applyStep(step);
     recordProgress({ type: 'STEP', kind, slug: item.slug, version: item.version, position: step });
-    // applyStep solo usa el paso y la actividad, que ya están en la clave.
+    onStepChange?.(step);
+    // applyStep y onStepChange solo usan el paso y la actividad, que ya están en la clave.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [item, kind, step]);
 

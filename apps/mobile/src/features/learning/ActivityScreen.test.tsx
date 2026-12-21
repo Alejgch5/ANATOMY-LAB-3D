@@ -12,13 +12,16 @@ import { makeProgress, makeTour, MISSING_ID, TOUR_SLUG } from '../../test/learni
 import { ASSET_ID, GLB_LOW, manifest, MUSCLE_ID, NERVE_ID } from '../../test/manifest';
 import { fileSystemMock, secureStoreMock } from '../../test/mocks';
 import { installPack } from '../../test/offlinePack';
-import { renderWithClient, resetRouter } from '../../test/render';
+import { renderWithClient, resetRouter, router } from '../../test/render';
 import { storeSession } from '../../services/secureStorage';
 import type * as RenderHelpers from '../../test/render';
 import { emit, resetWebView, sentCommands } from '../../test/webview';
 import type * as WebViewHelpers from '../../test/webview';
 
-const mockParams = { kind: 'TOUR', slug: 'ficticio-recorrido-nervio' };
+const mockParams: { kind: string; slug: string; step?: string } = {
+  kind: 'TOUR',
+  slug: 'ficticio-recorrido-nervio',
+};
 
 jest.mock('expo-router', () => ({
   useRouter: () => jest.requireActual<typeof RenderHelpers>('../../test/render').router,
@@ -79,6 +82,7 @@ beforeEach(() => {
   resetWebView();
   resetRouter();
   mockParams.kind = 'TOUR';
+  delete mockParams.step;
   usePreferences.setState({ locale: 'es', theme: 'system', quality: 'LOW' });
   useSyncStore.setState({
     pending: 0,
@@ -218,6 +222,27 @@ describe('actividad guiada en la app', () => {
     await renderWithClient(<ActivityScreen />);
 
     expect(await screen.findByText(/Sin conexión/)).toBeOnTheScreen();
+  });
+
+  it('el paso de la dirección manda y cada paso se lleva a la dirección', async () => {
+    useSessionStore.setState({ status: 'authenticated', user: USER, accessToken: 'access' });
+    mockParams.step = '2';
+    mockFetch()
+      .on('GET', ITEM, { body: makeTour() })
+      .on('GET', PROGRESS, { body: makeProgress({ status: 'IN_PROGRESS', position: 1 }) })
+      .on('GET', `/api/v1/anatomy/assets/${ASSET_ID}/manifest/`, {
+        body: manifest({ LOW: fs.sha256(GLB_LOW) }),
+      })
+      .on('POST', SYNC, applyAll);
+
+    await renderWithClient(<ActivityScreen />);
+
+    // Si la pantalla se vuelve a montar (p. ej., tras cerrarse el proceso web), sigue en su paso.
+    expect(await screen.findByText('Paso 3 de 3')).toBeOnTheScreen();
+    expect(router.setParams).toHaveBeenLastCalledWith({ step: '2' });
+    await fireEvent.press(screen.getByTestId('step-previous'));
+    expect(router.setParams).toHaveBeenLastCalledWith({ step: '1' });
+    await waitFor(() => expect(queueStatus(USER.id).pending).toBe(0));
   });
 
   it('un tipo sin pasos guiados no es una actividad', async () => {

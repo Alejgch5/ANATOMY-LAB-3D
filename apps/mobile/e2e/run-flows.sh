@@ -118,12 +118,12 @@ memory() {
   if [ "$PLATFORM" = android ]; then
     adb shell dumpsys meminfo "$PKG" >"$OUT/meminfo-${label}-app.txt"
     app=$(awk '/TOTAL PSS:/ {print $3; exit}' "$OUT/meminfo-${label}-app.txt")
-    local pid
-    pid=$(adb shell ps -A | awk '/sandboxed_process/ {print $2; exit}')
-    if [ -n "$pid" ]; then
-      adb shell dumpsys meminfo "$pid" >"$OUT/meminfo-${label}-webview.txt"
-      web=$(awk '/TOTAL PSS:/ {print $3; exit}' "$OUT/meminfo-${label}-webview.txt")
-    fi
+    # Procesos aislados de la WebView: suma de su PSS en la tabla «Total PSS by process».
+    adb shell dumpsys meminfo >"$OUT/meminfo-${label}-todos.txt"
+    web=$(awk '/Total PSS by process:/ {on = 1; next}
+      on && NF == 0 {exit}
+      on && /sandboxed_process/ {gsub(/[K:,]/, "", $1); sum += $1}
+      END {print sum + 0}' "$OUT/meminfo-${label}-todos.txt")
     echo "| ${label} | ${app:-?} | ${web:-?} | PSS |" >>"$OUT/memoria.md"
     echo "Memoria (${label}): app ${app:-?} KB, WebView ${web:-?} KB (PSS)"
   else

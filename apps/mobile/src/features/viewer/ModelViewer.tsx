@@ -93,6 +93,7 @@ export function ModelViewer({ assetId, onEvent, onLoaded, children }: ModelViewe
   }, [status.loaded, manifest]);
 
   const onCrash = () => {
+    console.warn('[visor] El sistema cerró el proceso de la WebView: se monta una nueva.');
     setCrashed(true);
     reset();
     setGeneration((value) => value + 1);

@@ -13,6 +13,7 @@ const METRICS = {
 export const router = {
   push: jest.fn(),
   replace: jest.fn(),
+  setParams: jest.fn(),
   back: jest.fn(),
   canGoBack: jest.fn(() => true),
 };

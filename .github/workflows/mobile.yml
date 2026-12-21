@@ -104,10 +104,20 @@ jobs:
         working-directory: apps/mobile
         run: pnpm exec expo prebuild --platform android --no-install
 
+      # Caché de Gradle (dependencias y plugins) también desde las ramas de las PR: menos
+      # descargas en cada ejecución.
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+
       # Release con el JavaScript incluido (sin Metro), solo para la arquitectura del emulador.
+      # Un reintento si falla la resolución de dependencias o plugins (red de los repositorios
+      # de Gradle); un fallo de compilación falla igual las dos veces.
       - name: APK de pruebas
         working-directory: apps/mobile/android
-        run: ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon
+        run: |
+          build() { ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon; }
+          build || { echo "::warning::Reintento de la compilación de Android"; build; }
 
       - name: Habilitar KVM para el emulador
         run: |

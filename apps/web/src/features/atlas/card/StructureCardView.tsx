@@ -1,3 +1,4 @@
+import { buildCardModel } from '@anatomy-lab/anatomy-domain';
 import type {
   AnatomicalRegion,
   AnatomicalSystem,
@@ -14,7 +15,6 @@ import { catalogName, choiceName, layerName, localName, typeName } from '../text
 import { Bibliography } from './Bibliography';
 import { CardSections, Heading, RelationGroups, type StructureRenderer } from './CardSections';
 import { preferredName, valueText } from './format';
-import { buildCardModel } from '@anatomy-lab/anatomy-domain';
 
 const NAME_TYPES = ['synonyms', 'eponyms', 'abbreviations', 'obsolete'] as const;
 

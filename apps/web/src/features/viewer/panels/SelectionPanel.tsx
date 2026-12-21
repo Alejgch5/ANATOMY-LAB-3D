@@ -1,8 +1,8 @@
+import { COURSE_TYPES } from '@anatomy-lab/anatomy-domain';
 import type { AnatomicalRegion, AnatomicalSystem } from '@anatomy-lab/api-client';
 import type { AnatomyViewer, StructureEntry, ViewerState } from '@anatomy-lab/viewer-core';
 
 import { type MessageKey, useLocale, useT } from '../../../i18n';
-import { COURSE_TYPES } from '@anatomy-lab/anatomy-domain';
 import { catalogName, layerName, typeName } from '../../atlas/text';
 import { structureName } from '../text';
 import { Comparison } from './Comparison';

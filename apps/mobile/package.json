@@ -10,7 +10,7 @@
     "start": "pnpm viewer:build && expo start",
     "export": "pnpm viewer:build && expo export --platform android --platform ios --output-dir dist",
     "lint": "eslint . --max-warnings 0",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p __mocks__",
     "test": "jest",
     "test:coverage": "jest --coverage"
   },
@@ -46,6 +46,7 @@
     "@react-native/jest-preset": "0.88.2",
     "@testing-library/react-native": "^14.1.1",
     "@types/jest": "^30.0.0",
+    "@types/node": "^24.19.4",
     "@types/react": "^19.3.3",
     "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.1.1",

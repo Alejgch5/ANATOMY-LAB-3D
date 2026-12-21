@@ -28,11 +28,11 @@ export default defineConfig([
     },
   },
   {
-    files: ['**/*.test.{ts,tsx}', 'src/test/**'],
+    files: ['**/*.test.{ts,tsx}', 'src/test/**', '__mocks__/**'],
     languageOptions: { globals: globals.jest },
   },
   {
-    files: ['*.config.js'],
+    files: ['*.config.js', 'jest.setup.js'],
     languageOptions: { globals: globals.node, sourceType: 'commonjs' },
   },
 ]);

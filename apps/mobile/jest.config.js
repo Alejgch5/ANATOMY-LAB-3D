@@ -8,6 +8,8 @@
  */
 module.exports = {
   preset: 'jest-expo',
+  // API ficticia para las pruebas: las peticiones se simulan con un fetch de prueba.
+  setupFiles: ['<rootDir>/jest.setup.js'],
   transformIgnorePatterns: [
     'node_modules/(?!(?:\\.pnpm/[^/]+/node_modules/)?(' +
       [

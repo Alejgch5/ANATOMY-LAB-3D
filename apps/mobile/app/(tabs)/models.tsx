@@ -14,6 +14,7 @@ import {
 import { useModels } from '../../src/features/anatomy/api';
 import { useT } from '../../src/i18n';
 import { routes } from '../../src/navigation/routes';
+import { useDownloadsStore } from '../../src/features/downloads/manager';
 import { downloadedPacks } from '../../src/offline/content';
 import { OfflineUnavailableError } from '../../src/offline/fallback';
 import { SPACE, usePalette } from '../../src/theme';
@@ -24,6 +25,8 @@ export default function ModelsScreen() {
   const router = useRouter();
   const palette = usePalette();
   const models = useModels();
+  // Se vuelve a leer lo descargado tras cada descarga o borrado.
+  useDownloadsStore((state) => state.revision);
   const downloaded = new Set(downloadedPacks().map((pack) => pack.assetId));
 
   const header = (

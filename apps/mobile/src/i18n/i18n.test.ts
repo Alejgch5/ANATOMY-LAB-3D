@@ -1,4 +1,4 @@
-import { catalogs, formatBytes, formatNumber, localized, translate } from '.';
+import { catalogs, formatBytes, formatDateTime, formatNumber, localized, translate } from '.';
 
 type Tree = { [key: string]: string | Tree };
 
@@ -51,5 +51,13 @@ describe('formatos', () => {
     expect(formatBytes(512, 'es')).toBe('512 B');
     expect(formatBytes(1957948, 'es')).toBe('1,9 MB');
     expect(formatBytes(23612472, 'en')).toBe('23 MB');
+  });
+
+  it('fecha y hora locales', () => {
+    // Hora local de la máquina de pruebas: se construye la fecha con hora local.
+    const iso = new Date(2026, 11, 21, 9, 5).toISOString();
+    expect(formatDateTime(iso, 'es')).toBe('21/12/2026 09:05');
+    expect(formatDateTime(iso, 'en')).toBe('2026-12-21 09:05');
+    expect(formatDateTime('no-es-fecha', 'es')).toBe('no-es-fecha');
   });
 });

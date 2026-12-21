@@ -10,6 +10,7 @@ import { appConfig } from '../../src/services/appConfig';
 import { logout } from '../../src/services/session';
 import { usePreferences } from '../../src/stores/preferences';
 import { useSessionStore } from '../../src/stores/session';
+import { useSyncStore } from '../../src/stores/sync';
 import { SPACE } from '../../src/theme';
 
 /** Sesión, ajustes (idioma, tema y detalle de los modelos), descargas y créditos. */
@@ -18,6 +19,7 @@ export default function AccountScreen() {
   const router = useRouter();
   const session = useSessionStore();
   const preferences = usePreferences();
+  const pending = useSyncStore((state) => state.pending);
   const [busy, setBusy] = useState(false);
 
   return (
@@ -32,6 +34,13 @@ export default function AccountScreen() {
             {session.status === 'offline' ? <Notice text={t('auth.offlineSession')} /> : null}
             {session.user.email_verification_required && !session.user.email_verified ? (
               <Notice tone="warning" text={t('auth.verifyEmail')} />
+            ) : null}
+            {pending > 0 ? (
+              <Notice
+                tone="warning"
+                text={t('account.pendingBeforeLogout', { count: pending })}
+                testID="pending-before-logout"
+              />
             ) : null}
             <Button
               label={t('auth.logout')}

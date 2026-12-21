@@ -4,6 +4,7 @@ import AccountScreen from '../../../app/(tabs)/account';
 import { establishSession } from '../../services/session';
 import { usePreferences } from '../../stores/preferences';
 import { useSessionStore } from '../../stores/session';
+import { useSyncStore } from '../../stores/sync';
 import { mockFetch } from '../../test/fetch';
 import { session } from '../../test/fixtures';
 import { fileSystemMock, secureStoreMock } from '../../test/mocks';
@@ -43,6 +44,17 @@ describe('cuenta', () => {
 
     expect(fetch.calls.map((call) => call.path)).toContain('/api/v1/auth/native/logout/');
     expect(await screen.findByTestId('open-login')).toBeOnTheScreen();
+  });
+
+  it('antes de cerrar la sesión avisa del progreso sin enviar', async () => {
+    await establishSession(session());
+    useSyncStore.setState({ pending: 2 });
+    await renderWithClient(<AccountScreen />);
+
+    expect(screen.getByTestId('pending-before-logout')).toHaveTextContent(
+      /Tienes 2 avances sin enviar/,
+    );
+    useSyncStore.setState({ pending: 0 });
   });
 
   it('cambia el idioma, el tema y el detalle de los modelos', async () => {

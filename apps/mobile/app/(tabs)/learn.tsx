@@ -17,6 +17,7 @@ import { PracticeForm } from '../../src/features/assessments/PracticeForm';
 import { useClinicalCases, useGuideActivities } from '../../src/features/learning/api';
 import { localized, type Translate, useLocale, useT } from '../../src/i18n';
 import { routes } from '../../src/navigation/routes';
+import { useDownloadsStore } from '../../src/features/downloads/manager';
 import { downloadedPacks } from '../../src/offline/content';
 import { OfflineUnavailableError } from '../../src/offline/fallback';
 import { useSessionStore } from '../../src/stores/session';
@@ -50,6 +51,8 @@ function Activities() {
   const locale = useLocale();
   const router = useRouter();
   const guides = useGuideActivities();
+  // Se vuelve a leer lo descargado tras cada descarga o borrado.
+  useDownloadsStore((state) => state.revision);
   const downloaded = new Set(downloadedPacks().map((pack) => pack.assetId));
 
   if (guides.isPending) return <LoadingState />;

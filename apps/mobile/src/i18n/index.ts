@@ -84,3 +84,19 @@ export function formatBytes(bytes: number, locale: Locale): string {
   const text = unit === 0 ? String(Math.round(value)) : value.toFixed(value < 10 ? 1 : 0);
   return `${locale === 'es' ? text.replace('.', ',') : text} ${units[unit]}`;
 }
+
+/**
+ * Fecha y hora locales sin Intl (no todos los motores lo traen completo): «21/12/2026 10:05»
+ * en español y «2026-12-21 10:05» en inglés (ISO, sin ambigüedad de orden).
+ */
+export function formatDateTime(iso: string, locale: Locale): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  const two = (value: number) => String(value).padStart(2, '0');
+  const day = two(date.getDate());
+  const month = two(date.getMonth() + 1);
+  const time = `${two(date.getHours())}:${two(date.getMinutes())}`;
+  return locale === 'es'
+    ? `${day}/${month}/${date.getFullYear()} ${time}`
+    : `${date.getFullYear()}-${month}-${day} ${time}`;
+}

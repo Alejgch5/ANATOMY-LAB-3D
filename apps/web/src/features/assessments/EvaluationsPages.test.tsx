@@ -332,3 +332,141 @@ describe('resultados y estadísticas (/evaluations/statistics)', () => {
     await waitFor(() => expect(currentPath(router)).toMatch(/^\/login/));
   });
 });
+
+describe('más casos del laboratorio', () => {
+  it('el formulario pide un tipo de pregunta y envía el examen con su tiempo', async () => {
+    const api = mockApi({
+      ...signedIn,
+      ...catalogs,
+      'GET /api/v1/assessments/': () => apiError(400, 'bad_request', 'Petición no válida.'),
+      'POST /api/v1/assessments/attempts/': () => json(makeAttempt(), 201),
+      [`GET ${ATTEMPT_API}`]: () => json(makeAttempt()),
+    });
+    const { user } = renderApp('/evaluations');
+
+    expect(await screen.findByText(/No se pudieron cargar las evaluaciones/)).toBeInTheDocument();
+    for (const kind of [/^Sistema de una estructura/, /^Región de una estructura/, /^Relaciones/]) {
+      await user.click(screen.getByRole('checkbox', { name: kind }));
+    }
+    await user.click(screen.getByRole('button', { name: 'Empezar la práctica' }));
+    expect(screen.getByText('Elige al menos un tipo de pregunta.')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('checkbox', { name: /^Sistema de una estructura/ }));
+    await user.click(screen.getByRole('checkbox', { name: 'Sistema muscular' }));
+    await user.click(screen.getByRole('radio', { name: /^Examen/ }));
+    await user.type(screen.getByRole('spinbutton', { name: 'Tiempo límite (minutos)' }), '15');
+    await user.clear(screen.getByRole('spinbutton', { name: 'Número de preguntas' }));
+    await user.type(screen.getByRole('spinbutton', { name: 'Número de preguntas' }), '20');
+    await user.click(screen.getByRole('button', { name: 'Empezar la práctica' }));
+
+    await waitFor(() => expect(api.calls('POST /api/v1/assessments/attempts/')).toHaveLength(1));
+    const body: unknown = await api.calls('POST /api/v1/assessments/attempts/')[0]?.json();
+    expect(body).toMatchObject({
+      practice: {
+        kinds: ['SYSTEM'],
+        system_codes: ['muscular'],
+        asset: null,
+        question_count: 20,
+        mode: 'EXAM',
+        time_limit_minutes: 15,
+        station_seconds: null,
+      },
+    });
+  });
+
+  it('una estación de spotter con tiempo se abre en el servidor y se cierra al acabar', async () => {
+    const station = makeItem({
+      kind: 'SPOTTER',
+      prompt: { es: '¿Qué estructura está resaltada en el modelo?', en: '' },
+      options: [],
+      highlight: [OTHER_ID],
+      station_seconds: 45,
+      academic_status: 'NOT_APPLICABLE',
+    });
+    const attempt = makeAttempt({
+      mode: 'EXAM',
+      correct_count: null,
+      asset: { id: MODEL_ID, title: '[FICTICIO] Modelo', version: '1.0.0' },
+      items: [station, makeItem({ position: 1 })],
+    });
+    const api = mockApi({
+      ...signedIn,
+      [`GET ${ATTEMPT_API}`]: () => json(attempt),
+      [`POST ${ATTEMPT_API}items/0/open/`]: () =>
+        json({ ...station, opened_at: '2026-12-20T10:00:00Z' }),
+      [`PUT ${ATTEMPT_API}items/0/answer/`]: () =>
+        apiError(409, 'station_closed', 'Se ha acabado el tiempo de esta estación.'),
+    });
+    renderApp(`/evaluations/attempts/${ATTEMPT_ID}`);
+
+    expect(await screen.findByText('Datos FICTICIOS de desarrollo')).toBeInTheDocument();
+    await waitFor(() => expect(api.calls(`POST ${ATTEMPT_API}items/0/open/`)).toHaveLength(1));
+    // Abierta hace mucho: el tiempo de la estación ya pasó y se pasa a la siguiente pregunta.
+    expect(
+      await screen.findByRole('heading', {
+        name: '¿A qué sistema pertenece «[FICTICIO] Hueso A»?',
+      }),
+    ).toBeInTheDocument();
+    expect(screen.queryByTestId('station-timer')).not.toBeInTheDocument();
+  });
+
+  it('un examen fuera de plazo muestra el resultado no aprobado y el enlace al visor', async () => {
+    const expired = makeAttempt({
+      mode: 'EXAM',
+      status: 'EXPIRED',
+      correct_count: 0,
+      score_percent: 0,
+      passing_percent: 60,
+      passed: false,
+      asset: { id: MODEL_ID, title: '[FICTICIO] Modelo', version: '1.0.0' },
+      items: [
+        makeItem({
+          kind: 'IDENTIFY_3D',
+          options: [],
+          feedback: makeFeedback({
+            is_correct: false,
+            correct_options: [],
+            sources: [
+              { title: 'Fuente sin enlace', citation: '', locator: '', scope: '', url: '' },
+            ],
+          }),
+        }),
+      ],
+    });
+    mockApi({ ...signedIn, [`GET ${ATTEMPT_API}`]: () => json(expired) });
+    renderApp(`/evaluations/attempts/${ATTEMPT_ID}`);
+
+    expect(await screen.findByText('0 de 1 correctas · No aprobado')).toBeInTheDocument();
+    expect(screen.getByText(/El tiempo se agotó/)).toBeInTheDocument();
+    expect(screen.getByText('Fuente sin enlace')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Ver en el visor 3D' })).toHaveAttribute(
+      'href',
+      `/viewer/${MODEL_ID}?estructura=${STRUCTURE_ID}`,
+    );
+  });
+
+  it('sin respuestas, las estadísticas lo dicen', async () => {
+    mockApi({
+      ...signedIn,
+      'GET /api/v1/assessments/statistics/': () =>
+        json(
+          makeStatistics({
+            answered: 0,
+            correct: 0,
+            accuracy_percent: null,
+            by_kind: [],
+            by_system: [],
+            by_region: [],
+            frequent_errors: [],
+            attempts: { in_progress: 0, finished: 0, expired: 0 },
+          }),
+        ),
+      'GET /api/v1/assessments/attempts/': () => json(page([])),
+    });
+    renderApp('/evaluations/statistics');
+
+    expect(await screen.findByText('Aún no has contestado ninguna pregunta.')).toBeInTheDocument();
+    expect(screen.getByText('Aciertos').nextElementSibling).toHaveTextContent('—');
+    expect(screen.queryByRole('heading', { name: 'Por tipo de pregunta' })).not.toBeInTheDocument();
+  });
+});

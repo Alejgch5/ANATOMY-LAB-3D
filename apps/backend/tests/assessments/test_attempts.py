@@ -391,4 +391,10 @@ def test_statistics_count_practice_and_finished_exams_only(client, lab) -> None:
     assert after["answered"] == 3
     assert after["attempts"]["finished"] == 1
     assert after["recent"][0]["id"] == exam_id
-    assert after["mastery"]["seen"] == 3
+    # Una estructura por pregunta contestada; el examen puede repetir una de la práctica.
+    subjects = set(
+        AttemptItem.objects.filter(attempt__user__isnull=False, answered_at__isnull=False)
+        .values_list("subject_id", flat=True)
+        .distinct()
+    )
+    assert after["mastery"]["seen"] == len(subjects)

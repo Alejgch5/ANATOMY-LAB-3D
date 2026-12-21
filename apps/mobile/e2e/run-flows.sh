@@ -37,17 +37,43 @@ install_app() {
   fi
 }
 
+# Tras un fallo, el registro del trabajo recoge lo necesario para diagnosticarlo: los artefactos
+# (capturas y jerarquías) no siempre se pueden descargar.
+diagnose() {
+  local name="$1"
+  echo "::group::Diagnóstico de ${name}"
+  if [ "$PLATFORM" = android ]; then
+    echo "--- Textos e identificadores en pantalla"
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 &&
+      adb shell cat /sdcard/ui.xml | tr '>' '\n' |
+      grep -oE '(text|resource-id|content-desc)="[^"]+"' | head -n 80
+    echo "--- Registro de la app (errores, JavaScript y WebView)"
+    adb logcat -d -v brief AndroidRuntime:E ReactNativeJS:V ReactNative:V chromium:W '*:S' |
+      tail -n 120
+  else
+    echo "--- Jerarquía en pantalla"
+    maestro hierarchy 2>/dev/null | grep -oE '"(text|accessibilityText|resource-id)" *: *"[^"]+"' |
+      head -n 80
+    echo "--- Registro de la app"
+    xcrun simctl spawn booted log show --last 3m --style compact \
+      --predicate 'process == "ANATOMYLAB3D"' 2>/dev/null | tail -n 120
+  fi
+  echo "::endgroup::"
+}
+
 flow() {
   local name="$1"
   echo "::group::Flujo ${name}"
   if (cd "$OUT" && maestro test --format junit --output "$OUT/${name}.xml" \
     --debug-output "$OUT/depuracion/${name}" -e EMAIL="$EMAIL" "$HERE/flows/${name}.yaml"); then
     echo "| ${name} | correcto |" >>"$OUT/flujos.md"
+    echo "::endgroup::"
   else
     echo "| ${name} | **falló** |" >>"$OUT/flujos.md"
     FAILED+=("$name")
+    echo "::endgroup::"
+    diagnose "$name"
   fi
-  echo "::endgroup::"
 }
 
 # Memoria con el visor abierto. Android: PSS (dumpsys meminfo) del proceso de la app y del
@@ -78,8 +104,30 @@ memory() {
   fi
 }
 
+# Arranque de comprobación: abre la app, espera y deja en el registro qué muestra y sus errores
+# (también si todo va bien), antes de los flujos.
+smoke() {
+  if [ "$PLATFORM" = android ]; then
+    adb logcat -c
+    adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null
+  else
+    xcrun simctl launch booted "$PKG"
+  fi
+  sleep 20
+  diagnose "arranque"
+  if [ "$PLATFORM" = android ]; then
+    echo "::group::Errores del sistema durante el arranque"
+    adb logcat -d -v brief '*:E' | tail -n 80
+    echo "::endgroup::"
+    adb shell am force-stop "$PKG"
+  else
+    xcrun simctl terminate booted "$PKG" || true
+  fi
+}
+
 install_app
 if command -v maestro >/dev/null; then maestro --version; fi
+smoke
 
 flow 01-arranque-y-pestanas
 flow 02-atlas-y-ficha

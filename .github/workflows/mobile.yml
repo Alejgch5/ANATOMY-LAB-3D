@@ -25,6 +25,9 @@ concurrency:
 
 env:
   EXPO_NO_TELEMETRY: '1'
+  MAESTRO_CLI_NO_ANALYTICS: '1'
+  # Versión de Maestro de las pruebas (la que instala el script oficial).
+  MAESTRO_VERSION: 2.14.0
   # Variante de pruebas: HTTP hacia el backend de la propia máquina (app.config.ts).
   APP_VARIANT: e2e
   DJANGO_SETTINGS_MODULE: config.settings.development

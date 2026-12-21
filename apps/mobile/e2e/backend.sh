@@ -31,12 +31,13 @@ case "${1:-}" in
     "$PY" manage.py import_bodyparts3d_body "${ACCOUNTS[@]}"
     ;;
   start)
-    (cd "$ROOT/apps/backend" &&
-      nohup "$PY" manage.py runserver 0.0.0.0:8000 --noreload >>"$STATE/backend.log" 2>&1 &
-      echo $! >"$STATE/backend.pid")
-    (cd "$ROOT/apps/web" &&
-      nohup "$PY" -m http.server 5173 --bind 0.0.0.0 >>"$STATE/assets.log" 2>&1 &
-      echo $! >"$STATE/assets.pid")
+    # $! debe ser el propio proceso de Python (no un subshell) para poder detenerlo después.
+    cd "$ROOT/apps/backend"
+    nohup "$PY" manage.py runserver 0.0.0.0:8000 --noreload >>"$STATE/backend.log" 2>&1 &
+    echo $! >"$STATE/backend.pid"
+    cd "$ROOT/apps/web"
+    nohup "$PY" -m http.server 5173 --bind 0.0.0.0 >>"$STATE/assets.log" 2>&1 &
+    echo $! >"$STATE/assets.pid"
     for _ in $(seq 1 60); do
       if healthy; then exit 0; fi
       sleep 2
@@ -52,6 +53,8 @@ case "${1:-}" in
         rm -f "$STATE/$name.pid"
       fi
     done
+    pkill -f "manage.py runserver 0.0.0.0:8000" 2>/dev/null || true
+    pkill -f "http.server 5173" 2>/dev/null || true
     for _ in $(seq 1 30); do
       if ! curl -fsS -m 2 -o /dev/null http://127.0.0.1:8000/api/v1/health/; then exit 0; fi
       sleep 1

@@ -372,7 +372,11 @@ Variables de las E2E: `E2E_BASE_URL` (por defecto `http://localhost:5173`),
 separados por comas: `chromium`, `firefox`, `webkit`; por defecto solo `chromium`),
 `E2E_MAIL_DIR` (buzón de desarrollo; por defecto `apps/backend/tmp/emails`) y
 `E2E_FAIL_ON_CSP=1` (cada prueba falla si la página infringe la Content-Security-Policy: un
-evento `securitypolicyviolation` o un aviso de CSP en la consola).
+evento `securitypolicyviolation`, un aviso de CSP en la consola o un `<style>` añadido a la
+página). Una sola excepción, exacta: en WebKit, Playwright inserta `<style>body {}</style>`
+antes de cada captura para sincronizar las animaciones y WebKit le aplica la CSP de la página;
+el guardián cuenta esos estilos con un MutationObserver y solo disculpa ese mismo número de
+estilos en línea bloqueados (`tests/e2e/support/fixtures.ts`).
 
 **Web de producción con su CSP** (Fase 10): con el stack de desarrollo en marcha, se construye
 la imagen web, se pone delante del mismo backend y se prueba con la CSP vigilada:

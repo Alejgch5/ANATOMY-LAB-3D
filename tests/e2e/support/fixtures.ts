@@ -16,6 +16,13 @@ export const test = base.extend<{ browserDiagnostics: void; cspGuard: void }>({
    * Con E2E_FAIL_ON_CSP=1 (la web de producción servida por Nginx con su Content-Security-Policy,
    * ADR 0052), la prueba falla si la página infringe la CSP: así se comprueba que la política no
    * rompe nada (visor, decodificadores, workers) en cada navegador.
+   *
+   * Una excepción exacta: en WebKit, Playwright inserta `<style>body {}</style>` antes de **cada
+   * captura** para sincronizar las animaciones (`shouldToggleStyleSheetToSyncAnimations` de
+   * Playwright 1.65), y WebKit le aplica la CSP de la página. Ese estilo no es de la aplicación:
+   * se cuentan uno a uno con un MutationObserver y solo se disculpan tantos estilos en línea
+   * bloqueados como estilos de Playwright se vieron. Cualquier otro `<style>` añadido a la página
+   * o cualquier otra infracción hace fallar la prueba.
    */
   cspGuard: [
     async ({ page }, use) => {
@@ -23,24 +30,63 @@ export const test = base.extend<{ browserDiagnostics: void; cspGuard: void }>({
         await use();
         return;
       }
+      const violations: string[] = [];
+      let harnessStyles = 0;
+      let blockedInlineStyles = 0;
+      const consoleInlineStyles: string[] = [];
+      // Se informa al momento (sobrevive a las navegaciones de la prueba).
+      await page.exposeFunction('__e2eCsp', (kind: string, detail: string) => {
+        if (kind === 'harness-style') harnessStyles += 1;
+        else if (kind === 'inline-style') blockedInlineStyles += 1;
+        else violations.push(detail);
+      });
       await page.addInitScript(() => {
-        const violations: string[] = [];
-        Object.defineProperty(window, '__e2eCspViolations', { value: violations });
+        const report = (kind: string, detail = '') =>
+          void (window as unknown as { __e2eCsp: (k: string, d: string) => Promise<void> })
+            .__e2eCsp(kind, detail)
+            .catch(() => undefined);
+        new MutationObserver((records) => {
+          for (const record of records) {
+            for (const node of record.addedNodes) {
+              if (node.nodeName !== 'STYLE') continue;
+              const text = (node.textContent ?? '').trim();
+              if (text === 'body {}') report('harness-style');
+              else report('violation', `<style> añadido a la página: «${text.slice(0, 120)}»`);
+            }
+          }
+        }).observe(document, { childList: true, subtree: true });
         document.addEventListener('securitypolicyviolation', (event) => {
-          violations.push(`${event.violatedDirective} ← ${event.blockedURI || 'en línea'}`);
+          if (event.blockedURI === 'inline' && event.violatedDirective.startsWith('style-src')) {
+            report('inline-style');
+          } else {
+            const source = event.sourceFile ? ` (${event.sourceFile}:${event.lineNumber})` : '';
+            report(
+              'violation',
+              `${event.violatedDirective} ← ${event.blockedURI || 'en línea'}${source}`,
+            );
+          }
         });
       });
-      const consoleViolations: string[] = [];
       page.on('console', (message) => {
-        if (CSP_CONSOLE.test(message.text())) consoleViolations.push(message.text());
+        const text = message.text();
+        if (!CSP_CONSOLE.test(text)) return;
+        if (/inline style|apply a stylesheet|style-src/i.test(text)) consoleInlineStyles.push(text);
+        else violations.push(text);
       });
       await use();
-      const recorded = await page
-        .evaluate(() => (window as unknown as { __e2eCspViolations?: string[] }).__e2eCspViolations)
-        .catch(() => undefined);
-      const all = [...(recorded ?? []), ...consoleViolations];
-      if (all.length > 0) {
-        throw new Error(`La página infringe la Content-Security-Policy:\n${all.join('\n')}`);
+      // Los últimos avisos llegan de forma asíncrona.
+      await page.waitForTimeout(100).catch(() => undefined);
+      const problems = [...violations];
+      if (blockedInlineStyles > harnessStyles) {
+        problems.push(
+          `${blockedInlineStyles - harnessStyles} estilos en línea bloqueados que no son de Playwright`,
+        );
+      }
+      if (consoleInlineStyles.length > harnessStyles) {
+        problems.push(...consoleInlineStyles.slice(harnessStyles));
+      }
+      if (problems.length > 0) {
+        throw new Error(`La página infringe la Content-Security-Policy:\n${problems.join('\n')}`);
       }
     },
     { auto: true },

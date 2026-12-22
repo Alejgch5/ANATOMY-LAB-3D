@@ -205,7 +205,10 @@ errores de consola.
 
 ## Ejecuciones de la CI
 
-Se anotan tras el envío de este commit.
+| Commit    | Ejecución   | Resultado                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| --------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `d675c67` | 51079677941 | Seguridad (147 commits sin secretos, pip-audit y `pnpm audit` correctos), backend (568 pruebas, 97,27 %), frontend (web 96,58 % de sentencias y 86,86 % de ramas; presupuesto de tamaño correcto), **Producción** (prueba de humo, latido y `check --deploy`) y E2E en Chromium y Firefox (55 de 55 y, sobre la web de producción, 45 de 45; en Chromium, copia restaurada con 86 tablas iguales) **en verde**. WebKit: 55 de 55, pero en la pasada de la CSP fallaron 3 pruebas (las que hacen capturas del lienzo) por los estilos que Playwright inserta en WebKit antes de cada captura (hallazgo 11; corregido en el commit siguiente) |
+| `d675c67` | 51079677587 | App móvil: **Android, 8 de 8 flujos**. iOS no llegó a empezar: GitHub no consiguió un ejecutor de macOS («not acquired… capacity constraints»); se relanzó una vez ese trabajo                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 
 ## Hallazgos
 
@@ -231,6 +234,13 @@ Problemas encontrados y corregidos al probar la producción de verdad:
    incluye en el contexto.
 10. **La prueba del script de arranque** seguía buscándolo en línea en `index.html`: ahora carga
     el archivo y además falla si vuelve a aparecer un script en línea.
+11. **La CSP en WebKit y las capturas de Playwright** (CI de `d675c67`): en WebKit, Playwright
+    inserta `<style>body {}</style>` antes de cada captura para sincronizar las animaciones
+    (comprobado en su código, versión 1.65.2) y WebKit le aplica la CSP de la página: las tres
+    pruebas que comparan capturas del lienzo fallaban por un estilo que no es de la aplicación.
+    El guardián cuenta ahora esos estilos uno a uno y solo disculpa ese número exacto; cualquier
+    otro `<style>` o infracción sigue haciendo fallar la prueba (comprobado con dos casos
+    temporales: el estilo de Playwright se disculpa y uno de la aplicación falla con su texto).
 
 ## Cambios de plan y decisiones
 

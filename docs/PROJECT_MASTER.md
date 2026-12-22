@@ -2,7 +2,7 @@
 
 > Resumen operativo del documento maestro de desarrollo (v1.0, diciembre de 2026) y estado
 > actual del proyecto. Es el punto de entrada a la documentación; el detalle vive en los
-> documentos enlazados. Última actualización: Fase 7, aplicación móvil (22 de diciembre de 2026).
+> documentos enlazados. Última actualización: Fase 8, plataforma universitaria (22 de diciembre de 2026).
 
 ## Visión
 
@@ -48,16 +48,17 @@ producción. Detalle en [ARCHITECTURE](ARCHITECTURE.md).
 
 ## Estado actual
 
-| Fase | Nombre                     | Estado                                                                                                                                                                                 |
-| ---- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1    | Fundamentos                | **Completada** (pendiente de verificación en Windows 11 por el equipo)                                                                                                                 |
-| 2    | Modelo anatómico           | **Completada** ([informe](reports/PHASE_2_REPORT.md))                                                                                                                                  |
-| 3    | Motor 3D                   | **Completada** ([informe](reports/PHASE_3_REPORT.md))                                                                                                                                  |
-| 4    | Integración                | **Completada** ([informe](reports/PHASE_4_REPORT.md)): primera demostración funcional con datos ficticios                                                                              |
-| 5    | Aprendizaje                | **Completada** ([informe](reports/PHASE_5_REPORT.md)): plataforma académica funcional con contenido didáctico ficticio                                                                 |
-| 6    | Evaluaciones               | **Completada** ([informe](reports/PHASE_6_REPORT.md)): anatomía real y laboratorio de evaluación; casos clínicos ficticios                                                             |
-| 7    | Aplicación móvil           | **Completada** ([informe](reports/PHASE_7_REPORT.md)): app Android e iOS con visor 3D, aprendizaje, evaluaciones, progreso, descargas y sincronización, probada en las dos plataformas |
-| 8-10 | Universidades → Producción | No iniciadas; requieren autorización                                                                                                                                                   |
+| Fase | Nombre                    | Estado                                                                                                                                                                                                      |
+| ---- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Fundamentos               | **Completada** (pendiente de verificación en Windows 11 por el equipo)                                                                                                                                      |
+| 2    | Modelo anatómico          | **Completada** ([informe](reports/PHASE_2_REPORT.md))                                                                                                                                                       |
+| 3    | Motor 3D                  | **Completada** ([informe](reports/PHASE_3_REPORT.md))                                                                                                                                                       |
+| 4    | Integración               | **Completada** ([informe](reports/PHASE_4_REPORT.md)): primera demostración funcional con datos ficticios                                                                                                   |
+| 5    | Aprendizaje               | **Completada** ([informe](reports/PHASE_5_REPORT.md)): plataforma académica funcional con contenido didáctico ficticio                                                                                      |
+| 6    | Evaluaciones              | **Completada** ([informe](reports/PHASE_6_REPORT.md)): anatomía real y laboratorio de evaluación; casos clínicos ficticios                                                                                  |
+| 7    | Aplicación móvil          | **Completada** ([informe](reports/PHASE_7_REPORT.md)): app Android e iOS con visor 3D, aprendizaje, evaluaciones, progreso, descargas y sincronización, probada en las dos plataformas                      |
+| 8    | Universidades             | **Completada** ([informe](reports/PHASE_8_REPORT.md)): instituciones, docentes, grupos, cursos, evaluaciones institucionales, calificaciones y administración institucional, con autorización en el backend |
+| 9-10 | Monetización → Producción | No iniciadas; requieren autorización                                                                                                                                                                        |
 
 Lo que existe hoy:
 
@@ -97,31 +98,37 @@ Lo que existe hoy:
   la anatomía publicada (sistema, región, relaciones, identificación 3D y spotter), evaluaciones
   configuradas y práctica libre, examen con tiempo, corrección en el servidor con explicación y
   fuentes, estadísticas, estructuras dominadas y casos clínicos editoriales.
-- Contrato OpenAPI 1.6.0 con cliente tipado, auditoría, pruebas (unitarias, integración, E2E
+- **Aplicación móvil** (Fase 7, `apps/mobile`): Android e iOS con el mismo núcleo del visor,
+  aprendizaje, evaluaciones, progreso, descargas sin conexión y sincronización.
+- **Plataforma universitaria** (Fase 8, `/app/courses`; ADR 0045-0047): instituciones con roles
+  e invitaciones, cursos con código, grupos y módulos, evaluaciones del curso con ventana,
+  intentos y resultados al cierre, calificaciones con CSV, estadísticas del curso, panel docente
+  y administración institucional con cifras agregadas. La autorización la decide el backend.
+- Contrato OpenAPI 1.8.0 con cliente tipado, auditoría, pruebas (unitarias, integración, E2E
   con WebGL en Chromium, Firefox y WebKit, concurrencia y accesibilidad automática con axe),
   integración continua y documentación.
 
 **El contenido didáctico real todavía no existe:** las lecciones, recorridos, disecciones,
-evaluaciones de ejemplo y casos clínicos son **ficticios** de desarrollo (producción no permite
-publicarlos). La anatomía real está publicada con la revisión académica **pendiente** hasta que
+evaluaciones de ejemplo, casos clínicos y la institución de ejemplo son **ficticios** de
+desarrollo (producción no permite publicarlos). La anatomía real está publicada con la revisión académica **pendiente** hasta que
 haya un revisor designado, y los textos didácticos reales necesitan autores y esa revisión.
 
 ## Módulos funcionales
 
-| #   | Módulo                          | Fase prevista                                                                                                         |
-| --- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| 01  | Atlas anatómico                 | 2-4                                                                                                                   |
-| 02  | Disección virtual               | 3 (visor) y 5 (disección guiada, hecha)                                                                               |
-| 03  | Relaciones anatómicas           | 2-4                                                                                                                   |
-| 04  | Biblioteca anatómica            | 5 (hecho: glosario, imágenes y bibliografía)                                                                          |
-| 05  | Neuroanatomía                   | **Aprobada desde la Fase 3** (aclaración del 13-12-2026); progresiva tras esqueleto y músculos                        |
-| 06  | Anatomía radiológica            | Sin fase; **propuesta**: 6                                                                                            |
-| 07  | Anatomía clínica                | 6                                                                                                                     |
-| 08  | Evaluaciones (incluido Spotter) | 6                                                                                                                     |
-| 09  | Aula virtual                    | 8 (las lecciones, hechas en la 5; los cursos, en la 8)                                                                |
-| 10  | Seguimiento                     | 5 (básico, hecho) y 6 (estadísticas y dominio)                                                                        |
-| 11  | Tutor anatómico                 | Sin fase; **propuesta**: tras la 6, con proveedor de IA por decidir                                                   |
-| 12  | Contenido offline               | 7 (móvil, hecho: paquetes por modelo, versiones, espacio, borrado y sincronización); web, **propuesta**: más adelante |
+| #   | Módulo                          | Fase prevista                                                                                                                       |
+| --- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| 01  | Atlas anatómico                 | 2-4                                                                                                                                 |
+| 02  | Disección virtual               | 3 (visor) y 5 (disección guiada, hecha)                                                                                             |
+| 03  | Relaciones anatómicas           | 2-4                                                                                                                                 |
+| 04  | Biblioteca anatómica            | 5 (hecho: glosario, imágenes y bibliografía)                                                                                        |
+| 05  | Neuroanatomía                   | **Aprobada desde la Fase 3** (aclaración del 13-12-2026); progresiva tras esqueleto y músculos                                      |
+| 06  | Anatomía radiológica            | Sin fase; **propuesta**: 6                                                                                                          |
+| 07  | Anatomía clínica                | 6                                                                                                                                   |
+| 08  | Evaluaciones (incluido Spotter) | 6                                                                                                                                   |
+| 09  | Aula virtual                    | 8 (hecho: cursos, docentes, estudiantes, grupos, lecciones y actividades, evaluaciones y calificaciones; las lecciones, desde la 5) |
+| 10  | Seguimiento                     | 5 (básico, hecho) y 6 (estadísticas y dominio)                                                                                      |
+| 11  | Tutor anatómico                 | Sin fase; **propuesta**: tras la 6, con proveedor de IA por decidir                                                                 |
+| 12  | Contenido offline               | 7 (móvil, hecho: paquetes por modelo, versiones, espacio, borrado y sincronización); web, **propuesta**: más adelante               |
 
 Las propuestas están razonadas en [ROADMAP](ROADMAP.md) y requieren aprobación.
 
@@ -142,21 +149,21 @@ Ver [ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md) y [LICENSING](LICENSING.md).
 
 ## Decisiones pendientes del responsable del proyecto
 
-| Decisión                                                                                                                                                                                                                                                               | Necesaria antes de                                                           |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Identificar a la persona revisora académica (el rol existe desde la Fase 6, ADR 0032) y registrar su perfil para revisar el [registro de revisión](anatomy/ACADEMIC_REVIEW.md) y el esqueleto                                                                          | Validar el contenido real (hoy publicado como pendiente)                     |
-| Z-Anatomy, autorizado para uso académico el 15-12-2026 ([ADR 0038](decisions/0038-z-anatomy-para-la-anatomia-que-falta.md)): publicar los modelos derivados con CC BY-SA 4.0 y, según el licenciante, el código de la aplicación; revisión legal de esa interpretación | Distribuir la aplicación con modelos de Z-Anatomy; cualquier uso comercial   |
-| Equipos concretos de cada perfil de referencia y de Android de gama media ([ADR 0027](decisions/0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md))                                                                                                            | Medir y calibrar los perfiles gráficos                                       |
-| Cuenta de Resend, dominio verificado (SPF, DKIM, DMARC) y `RESEND_API_KEY` como secreto (proveedor decidido el 13-12-2026, [ADR 0034](decisions/0034-correo-con-resend-y-verificacion-obligatoria.md))                                                                 | Abrir el registro a usuarios reales                                          |
-| **Fuente verificable de las relaciones anatómicas** (articulaciones; origen, inserción e inervación de los músculos). Recomendación: FMA, tras verificar su licencia y permitir su descarga ([ADR 0033](decisions/0033-esqueleto-real-de-bodyparts3d.md))              | Publicar articulaciones y músculos con relaciones                            |
-| Licencia de la terminología en español                                                                                                                                                                                                                                 | Cargar terminología (Fase 2)                                                 |
-| Jurisdicción de privacidad y política de datos de estudiantes                                                                                                                                                                                                          | Datos reales de usuarios (Fase 8)                                            |
-| Proveedor de IA del tutor                                                                                                                                                                                                                                              | Módulo 11                                                                    |
-| Proveedor de pagos                                                                                                                                                                                                                                                     | Fase 9                                                                       |
-| Licencia del repositorio (hoy `UNLICENSED`, todos los derechos reservados)                                                                                                                                                                                             | Publicar código o aceptar contribuciones externas                            |
-| Proveedores de alojamiento, dominio y CDN                                                                                                                                                                                                                              | Fase 10                                                                      |
-| Cuentas de desarrollador de Apple y Google, firma de la app e identificador definitivo (hoy `com.anatomylab3d.app`, provisional)                                                                                                                                       | Publicar la app en las tiendas                                               |
-| Migración de Node 24 a Node 26 (sin Corepack)                                                                                                                                                                                                                          | Antes de abril de 2028 ([ADR 0001](decisions/0001-monorepo-pnpm-node-24.md)) |
+| Decisión                                                                                                                                                                                                                                                               | Necesaria antes de                                                                                          |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Identificar a la persona revisora académica (el rol existe desde la Fase 6, ADR 0032) y registrar su perfil para revisar el [registro de revisión](anatomy/ACADEMIC_REVIEW.md) y el esqueleto                                                                          | Validar el contenido real (hoy publicado como pendiente)                                                    |
+| Z-Anatomy, autorizado para uso académico el 15-12-2026 ([ADR 0038](decisions/0038-z-anatomy-para-la-anatomia-que-falta.md)): publicar los modelos derivados con CC BY-SA 4.0 y, según el licenciante, el código de la aplicación; revisión legal de esa interpretación | Distribuir la aplicación con modelos de Z-Anatomy; cualquier uso comercial                                  |
+| Equipos concretos de cada perfil de referencia y de Android de gama media ([ADR 0027](decisions/0027-perfiles-de-referencia-y-objetivos-de-rendimiento.md))                                                                                                            | Medir y calibrar los perfiles gráficos                                                                      |
+| Cuenta de Resend, dominio verificado (SPF, DKIM, DMARC) y `RESEND_API_KEY` como secreto (proveedor decidido el 13-12-2026, [ADR 0034](decisions/0034-correo-con-resend-y-verificacion-obligatoria.md))                                                                 | Abrir el registro a usuarios reales                                                                         |
+| **Fuente verificable de las relaciones anatómicas** (articulaciones; origen, inserción e inervación de los músculos). Recomendación: FMA, tras verificar su licencia y permitir su descarga ([ADR 0033](decisions/0033-esqueleto-real-de-bodyparts3d.md))              | Publicar articulaciones y músculos con relaciones                                                           |
+| Licencia de la terminología en español                                                                                                                                                                                                                                 | Cargar terminología (Fase 2)                                                                                |
+| Jurisdicción de privacidad y política de datos de estudiantes                                                                                                                                                                                                          | Antes de datos reales de estudiantes: la Fase 8 minimiza los datos (ADR 0047), pero la política legal falta |
+| Proveedor de IA del tutor                                                                                                                                                                                                                                              | Módulo 11                                                                                                   |
+| Proveedor de pagos                                                                                                                                                                                                                                                     | Fase 9                                                                                                      |
+| Licencia del repositorio (hoy `UNLICENSED`, todos los derechos reservados)                                                                                                                                                                                             | Publicar código o aceptar contribuciones externas                                                           |
+| Proveedores de alojamiento, dominio y CDN                                                                                                                                                                                                                              | Fase 10                                                                                                     |
+| Cuentas de desarrollador de Apple y Google, firma de la app e identificador definitivo (hoy `com.anatomylab3d.app`, provisional)                                                                                                                                       | Publicar la app en las tiendas                                                                              |
+| Migración de Node 24 a Node 26 (sin Corepack)                                                                                                                                                                                                                          | Antes de abril de 2028 ([ADR 0001](decisions/0001-monorepo-pnpm-node-24.md))                                |
 
 ## Decisiones del responsable del proyecto
 
@@ -170,6 +177,8 @@ Ver [ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md) y [LICENSING](LICENSING.md).
 | 2026-12-09 | Fusionar la pull request de las Fases 1 a 4 en `main` (CI en verde) y desarrollar la Fase 5 en la misma rama, con otra pull request solo para la CI                                                                                  | [TESTING](TESTING.md#pull-request-de-las-fases-1-a-4)                                                     |
 | 2026-12-16 | Anatomía femenina con el Human Reference Atlas: su cuerpo femenino de referencia (CC BY 4.0) como modelo propio, sin la placenta ni el nódulo linfático de ratón                                                                     | [ADR 0039](decisions/0039-human-reference-atlas-para-la-anatomia-femenina.md)                             |
 | 2026-12-20 | Laboratorio de evaluación: preguntas generadas desde la anatomía publicada (sistema, región, relaciones de FMA, identificación 3D y spotter), intentos corregidos en el servidor, estadísticas, dominio y casos clínicos editoriales | [ADR 0040](decisions/0040-laboratorio-de-evaluacion.md)                                                   |
+| 2026-12-21 | Iniciar la Fase 7 (aplicación móvil)                                                                                                                                                                                                 | [informe de la Fase 7](reports/PHASE_7_REPORT.md)                                                         |
+| 2026-12-22 | Iniciar la Fase 8 (universidades)                                                                                                                                                                                                    | [informe de la Fase 8](reports/PHASE_8_REPORT.md)                                                         |
 
 Regla general: toda decisión técnica, anatómica, legal o de rendimiento queda documentada y es
 verificable, y la información desconocida no se sustituye por supuestos.

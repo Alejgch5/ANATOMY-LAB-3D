@@ -1,8 +1,9 @@
 # Pruebas
 
 > Estrategia y ejecución de las pruebas. Las cifras del inventario son de la última ejecución
-> completa en GitHub Actions: Fase 7, 21 de diciembre de 2026 (commit `93fd6fc`). Las de la app
-> móvil son de la misma fecha, en el entorno de desarrollo.
+> completa en GitHub Actions: Fase 8, 22 de diciembre de 2026 (commit `11b3dda`, ejecución
+> 50980947127). Las de la app
+> móvil son de la Fase 7 (21 de diciembre de 2026, entorno de desarrollo): la Fase 8 no la cambia.
 
 ## Principios
 
@@ -19,15 +20,15 @@
 
 | Suite                                    | Herramientas                                                         | Pruebas                                                                     | Cobertura                         | Umbral en la CI                                      |
 | ---------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------- | ---------------------------------------------------- |
-| Backend                                  | pytest, pytest-django, pytest-cov                                    | 419                                                                         | 97,27 %                           | 90 %                                                 |
-| Web                                      | Vitest, React Testing Library, jsdom                                 | 240                                                                         | 96,72 % sentencias, 87,25 % ramas | 90 % sentencias, 85 % ramas, 90 % funciones y líneas |
+| Backend                                  | pytest, pytest-django, pytest-cov                                    | 480                                                                         | 97,36 %                           | 90 %                                                 |
+| Web                                      | Vitest, React Testing Library, jsdom                                 | 271                                                                         | 96,52 % sentencias, 86,7 % ramas  | 90 % sentencias, 85 % ramas, 90 % funciones y líneas |
 | Núcleo del visor                         | Vitest (Node, sin WebGL)                                             | 105                                                                         | 99,72 % sentencias, 93,9 % ramas  | Igual que la web                                     |
 | Dominio compartido (`anatomy-domain`)    | Vitest (Node)                                                        | 15                                                                          | 97,19 % sentencias, 91,66 % ramas | Igual que la web                                     |
 | Puente del visor móvil (`viewer-bridge`) | Vitest                                                               | 24                                                                          | 97,92 % sentencias, 97,47 % ramas | Igual que la web                                     |
 | App móvil                                | Jest (jest-expo), React Native Testing Library                       | 118                                                                         | 81,77 % sentencias, 74,42 % ramas | — (se ejecutan todas)                                |
 | Herramientas 3D                          | Vitest (Node)                                                        | 31 (1 solo con las fuentes de BodyParts3D y la versión de Node de `.nvmrc`) | —                                 | —                                                    |
 | Cliente de la API                        | Vitest                                                               | 3                                                                           | —                                 | —                                                    |
-| Extremo a extremo (web)                  | Playwright (Chromium; en la CI, también Firefox y WebKit) y axe-core | 48 por navegador                                                            | —                                 | —                                                    |
+| Extremo a extremo (web)                  | Playwright (Chromium; en la CI, también Firefox y WebKit) y axe-core | 50 por navegador                                                            | —                                 | —                                                    |
 | App en Android e iOS                     | Maestro en el emulador de Android y el simulador de iOS (CI)         | 8 flujos por plataforma                                                     | —                                 | —                                                    |
 
 ### Backend (`apps/backend/tests`)
@@ -65,6 +66,12 @@
 | `anatomy/test_bodyparts3d_body.py`                   | Cuerpo completo (ADR 0037): concepto propio de cada malla, estructura genérica y lado, zonas que heredan el grupo de su todo, conceptos sin clasificar, reglas de curación (tipo, sistemas, regiones, plantillas), inventario y curación versionados coherentes (el esqueleto idéntico), comando que verifica sus fuentes e importación por el flujo de cuatro ojos con el mapeo y el lado                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | `anatomy/test_z_anatomy.py`                          | Cuerpo de Z-Anatomy (ADR 0038): lado por el sufijo, limpieza de nombres y equivalencias explícitas antes que FMA, lo que no entra y por qué (fuera de los sistemas, sistema nervioso central, oído interno, riñón), correspondencia con FMA o con la TA2, grupos y tipos nuevos, nombres de la TA2 o propuestos (y los de los nervios que ya tenía el proyecto), regiones de los nervios por las colecciones, lectura de TA2.csv, archivos versionados coherentes, comando que verifica sus fuentes, importación por el flujo de cuatro ojos con el mapeo y el lado, revisión de los nervios que ganan modelo 3D e importación sin BodyParts3D rechazada                                                                                                                                                                                                                                                                                                                                                     |
 | `anatomy/test_hra.py`                                | Cuerpo femenino del Human Reference Atlas (ADR 0039): normalización de nombres y lados, índice de FMA (etiquetas exactas antes que las de las parcelaciones), cada regla de identificación (crosswalk FMA y Uberon, etiqueta, equivalencia, Uberon sin FMA, nombre, homólogo, grupo, corrección explícita, contexto), lo que no entra (placenta, puntos de referencia), lado por la posición con el cerebro reflejado, mitades de estructuras impares, reutilización de las clases con lado que ya existen, correcciones caducadas que detienen la curación, grupos por componente del HRA, curación de las estructuras nuevas (nombres, tipos, regiones, par o impar), lectura del GLB (transformaciones, cajas, sumas, nombres repetidos), de Uberon y del crosswalk, archivos versionados coherentes, comando de curación con fuentes verificadas e importación por el flujo de cuatro ojos (también lo identificado solo por Uberon y la reutilización que exige importar antes BodyParts3D y Z-Anatomy) |
+| `institutions/test_institutions.py`                  | Instituciones (ADR 0045): solo sus miembros las ven, invitaciones (correo con el enlace, caducidad, anulación, una abierta por correo y rol, límite de peticiones), aceptar solo con el correo invitado y verificado, rechazar, roles por persona sin dejar la institución sin administración, quitar a un miembro de todos sus cursos y estadísticas agregadas                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `institutions/test_courses.py`                       | Cursos (ADR 0046): crear (docentes y administración), código para entrar (normalizado, cerrado, nuevo, dominios de correo), salir, profesorado (no el último), grupos, módulos y su orden, elementos (actividades publicadas o evaluaciones del curso, contenido real o ficticio), estados del curso y quién ve qué                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `institutions/test_course_assessments.py`            | Evaluaciones del curso: solo los estudiantes inscritos, ventana, intentos, grupos, intento retomado, resultados al cierre (sin puntuación ni corrección hasta la hora, dominio aplazado y tarea que lo aplica), fuera del laboratorio público y referencia al curso en el intento                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `institutions/test_grades.py`                        | Calificaciones (celdas de actividades y evaluaciones, resultados ocultos al estudiante y visibles para el docente, grupos), CSV con encabezados traducidos y estadísticas del curso                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `institutions/test_rules.py`                         | Reglas de los modelos (dominios, estados de una invitación, ventana de un elemento), errores de cada caso de uso, administración del sistema, invitaciones a una institución desactivada y referencias desconocidas en la API                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `institutions/test_seed.py`                          | Institución FICTICIA de desarrollo: necesita el contenido ficticio, crea un curso que funciona (código ANATEJEM, grupos, elementos, cuentas) y se recrea con `--reset`; prohibida sin datos ficticios                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 
 `pyproject.toml` fuerza `--ds=config.settings.test` porque `DJANGO_SETTINGS_MODULE`
 (definida en Docker) tendría prioridad; una prueba lo vigila.
@@ -114,6 +121,16 @@ concreto (`AL-…`, `PRV-…`).
   correo y aviso del panel; el código del enlace sale de la dirección) y la configuración
   (tema, idioma, preferencias del visor que vuelven a las automáticas y cuenta). Las pruebas
   del catálogo de textos comprueban también los plurales.
+- **Plataforma universitaria** (Fase 8): `src/test/courses.ts` aporta instituciones, cursos,
+  elementos, calificaciones y estadísticas FICTICIOS con la forma del contrato. Se prueban «Mis
+  cursos» (entrar con el código y su error, crear un curso, aviso de invitaciones, enlace a la
+  administración), las invitaciones (aceptar, rechazar, correo sin verificar), la vista del
+  estudiante (contenido de su grupo, avance, intentos, plazos, resultados al cierre, empezar,
+  continuar y salir), el panel docente (módulos, actividades y evaluaciones con sus reglas,
+  edición, orden, borrado con confirmación, código y grupos, estudiantes, calificaciones con CSV,
+  estadísticas, ajustes y profesorado, pestañas con el teclado), la administración institucional
+  (roles, búsqueda, páginas, invitaciones, cursos y estadísticas) y el resultado de un intento
+  con nota al cierre.
 - `vite-plugins/viewerAssets.test.ts`: tipos y tamaños servidos, `HEAD`, 405, 403 ante `../`,
   404, decodificadores de la lista y build sin duplicados, con su aviso de licencia.
 
@@ -232,8 +249,10 @@ plataformas ([informe](reports/PHASE_7_REPORT.md)).
 12. **Accesibilidad** (`specs/accessibility.spec.ts`): axe-core con las reglas de WCAG 2.0 y
     2.1 de nivel A y AA en 13 páginas públicas (también la configuración), la ficha de una
     estructura, el visor con la guía y, con sesión, el panel, «Mi progreso» y la
-    configuración, en los temas oscuro y claro (29 pruebas). Una auditoría automática no
-    sustituye la revisión con lectores de pantalla.
+    configuración, en los temas oscuro y claro (29 pruebas), y la plataforma universitaria con
+    las tres cuentas FICTICIAS (Fase 8: «Mis cursos», las cuatro pestañas de la administración,
+    las cinco del panel docente y la vista del estudiante). Una auditoría automática no sustituye
+    la revisión con lectores de pantalla.
 13. **Esqueleto real** (`specs/skeleton.spec.ts`): el modelo de BodyParts3D 4.0 se carga con
     su licencia CC BY 4.0 y sin aviso de datos ficticios; un clic en el hueso frontal lo
     selecciona y lo resalta; el clic en el coxal izquierdo indica el lado pulsado; la búsqueda
@@ -264,6 +283,14 @@ plataformas ([informe](reports/PHASE_7_REPORT.md)).
     las respuestas; al resolverlo, la explicación y la ficha). Como las preguntas se sortean, las
     comprobaciones no dependen de cuál salga. La auditoría de accesibilidad recorre el
     laboratorio, una pregunta corregida y las estadísticas.
+18. **Plataforma universitaria** (`specs/university.spec.ts`, Fase 8): con la institución
+    FICTICIA, la administración invita a un docente; el docente se registra, verifica su correo
+    (enlace del buzón de desarrollo), encuentra la invitación (el correo enlaza con
+    `/app/invitations`) y la acepta; crea un curso, un módulo, una actividad y una evaluación del
+    curso, lo activa y lee el código; un estudiante nuevo entra con el código en minúsculas, hace
+    la evaluación y vuelve al curso con su intento contado; el docente ve la fila del estudiante
+    en las calificaciones y descarga el CSV con su correo; y la administración ve el curso en las
+    estadísticas agregadas.
 
 `tests/e2e/support/viewer.ts` reúne las utilidades del visor que comparten las
 especificaciones: el punto de pantalla de una coordenada del modelo en la vista anterior,
@@ -273,7 +300,8 @@ unidades por canal, el ruido de composición observado en GitHub. Si la imagen n
 o no cambia, el error describe qué píxeles cambian, si el lienzo cambió de tamaño, si WebGL
 siguió pintando y qué texto había encima.
 
-Las pruebas del visor necesitan los datos ficticios (`seed_fictitious_content`); la del
+Las pruebas del visor necesitan los datos ficticios (`seed_fictitious_content`); las de la
+plataforma universitaria, la institución FICTICIA (`seed_fictitious_institution --password`, después); la del
 esqueleto real (`specs/skeleton.spec.ts`), el esqueleto de BodyParts3D 4.0
 (`import_bodyparts3d_skeleton`); la del cuerpo completo (`specs/body.spec.ts`), el cuerpo
 (`import_bodyparts3d_body`); la de Z-Anatomy (`specs/z-anatomy.spec.ts`), su cuerpo
@@ -308,9 +336,11 @@ pnpm --filter @anatomy-lab/viewer-bridge test:coverage
 
 # E2E (stack levantado, datos ficticios y esqueleto real creados; instalar el navegador una vez)
 docker compose exec backend python manage.py seed_fictitious_content
+docker compose exec backend python manage.py seed_fictitious_institution --password Ficticia-Segura-2026!
 docker compose exec backend python manage.py import_bodyparts3d_skeleton --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
 docker compose exec backend python manage.py import_bodyparts3d_body --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
 docker compose exec backend python manage.py import_z_anatomy --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
+docker compose exec backend python manage.py import_hra --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
 docker compose exec backend python manage.py import_fma_relations --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
 pnpm --filter @anatomy-lab/e2e browsers:install
 pnpm e2e

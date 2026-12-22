@@ -1,6 +1,6 @@
 # 0040. Laboratorio de evaluación: preguntas desde datos verificados, intentos y estadísticas
 
-- Estado: Aceptada
+- Estado: Aceptada (ampliada por el [ADR 0046](0046-cursos-grupos-y-evaluaciones-institucionales.md): evaluaciones del curso y resultados al cerrar el plazo; siguen sin vigilancia)
 - Fecha: 2026-12-20
 
 ## Problema

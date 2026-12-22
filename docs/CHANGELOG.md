@@ -2,9 +2,51 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 [versionado semántico](https://semver.org/lang/es/). La versión del contrato de la API
-(hoy `1.7.0`) se versiona por separado ([API_SPECIFICATION](API_SPECIFICATION.md)).
+(hoy `1.8.0`) se versiona por separado ([API_SPECIFICATION](API_SPECIFICATION.md)).
 
 ## [Sin publicar]
+
+### Fase 8: plataforma universitaria
+
+Instituciones, docentes, grupos, cursos y evaluaciones institucionales. Contrato de la API
+1.8.0, compatible ([informe de la Fase 8](reports/PHASE_8_REPORT.md)).
+
+#### Añadido
+
+- **Instituciones** ([ADR 0045](decisions/0045-instituciones-membresias-e-invitaciones.md)):
+  las crea la administración del sistema; membresías por rol (estudiante, docente y
+  administración institucional) e invitaciones por correo que se aceptan con la sesión del
+  correo invitado, ya verificado. Dominios de correo opcionales.
+- **Cursos** ([ADR 0046](decisions/0046-cursos-grupos-y-evaluaciones-institucionales.md)):
+  borrador, activo o archivado; código de 8 caracteres para entrar; profesorado; grupos dentro
+  del curso; módulos ordenados con actividades publicadas o evaluaciones del curso (ventana,
+  intentos, grupos, resultados al cerrar el plazo).
+- **Calificaciones** por estudiante y elemento, sin nota final ponderada, con exportación CSV;
+  estadísticas del curso (por elemento, tipo de pregunta, sistema, región y errores) y
+  estadísticas institucionales agregadas.
+- **Datos de estudiantes minimizados**
+  ([ADR 0047](decisions/0047-datos-de-estudiantes-en-las-instituciones.md)): el profesorado solo
+  ve el trabajo de su curso y la administración, cifras agregadas. La política legal queda
+  pendiente del responsable.
+- **Web**: «Mis cursos», invitaciones, vista del estudiante, panel docente con pestañas y
+  administración institucional; componentes accesibles de pestañas y de confirmación.
+- `seed_fictitious_institution`: «[FICTICIO] Universidad de Ejemplo» con un curso de ejemplo
+  (código `ANATEJEM`) y tres cuentas de desarrollo.
+- Pruebas: 61 del backend, 31 de la web, la E2E `university.spec.ts` y la auditoría de
+  accesibilidad de las páginas nuevas.
+
+#### Cambiado
+
+- `assessments`: alcance (`PUBLIC` o `COURSE`), resultados ocultos hasta una hora
+  (`results_available_at`) con el dominio de las estructuras aplazado (tarea
+  `assessments.release-results`) y el curso de la evaluación en cada intento (`course`).
+- El esquema OpenAPI describe como paginada la lista de miembros, como ya respondía.
+- La insignia de desarrollo y el panel mencionan la Fase 8 y «Mis cursos».
+
+#### Corregido
+
+- La fábrica de intentos de prueba compartida no tenía `results_available_at` y rompía la
+  comprobación de tipos del frontend en la CI.
 
 ### Fase 7: aplicación móvil
 

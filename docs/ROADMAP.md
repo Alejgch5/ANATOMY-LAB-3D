@@ -229,9 +229,31 @@ Pendiente de decisiones del responsable: los dispositivos de referencia (medidas
 dispositivos reales), las cuentas de desarrollador de Apple y Google, la firma y el
 identificador definitivo de la app.
 
-### Fase 8. Universidades
+### Fase 8. Universidades (completada)
 
-Docentes, instituciones, grupos, cursos y evaluaciones institucionales.
+Entregable del documento maestro: **plataforma universitaria**. Autorizada por el responsable
+el 22-12-2026 ([informe](reports/PHASE_8_REPORT.md)).
+
+1. **Instituciones — hecho** ([ADR 0045](decisions/0045-instituciones-membresias-e-invitaciones.md)):
+   - las crea la administración del sistema; membresías por rol (estudiante, docente y
+     administración institucional);
+   - invitaciones por correo que se aceptan con la sesión del correo invitado, ya verificado;
+   - dominios de correo opcionales para entrar en los cursos.
+2. **Docentes, grupos y cursos — hecho** ([ADR 0046](decisions/0046-cursos-grupos-y-evaluaciones-institucionales.md)):
+   - cursos en borrador, activos o archivados, con código para entrar y profesorado;
+   - grupos dentro del curso; módulos con actividades publicadas o evaluaciones del curso.
+3. **Evaluaciones institucionales — hecho**: el motor del laboratorio con alcance de curso,
+   ventana, intentos, grupos y resultados al cerrar el plazo; calificaciones con CSV y
+   estadísticas del curso. **No vigiladas**: para exámenes con nota, en el aula.
+4. **Panel docente y administración institucional — hecho**, con la autorización en el backend
+   (sección 12) y los datos de estudiantes minimizados
+   ([ADR 0047](decisions/0047-datos-de-estudiantes-en-las-instituciones.md)).
+5. **Pruebas — hechas**: 61 del backend, 31 de la web, la E2E del recorrido completo
+   (invitación, curso, estudiante y calificaciones) y la auditoría de accesibilidad.
+
+Fuera de esta fase (ADR 0046): notificaciones (solo el correo de la invitación), foros,
+integración LTI, exámenes vigilados y «Mis cursos» en la app móvil. Pendiente del responsable
+antes de usar datos reales de estudiantes: la jurisdicción y la política de privacidad.
 
 ### Fase 9. Monetización
 
@@ -258,7 +280,7 @@ clínicas. Usa el modelo anatómico, el visor y el aprendizaje ya existentes.
 | 06 Anatomía radiológica    | 6              | Necesita imágenes con licencia y anonimizadas, y su correspondencia con estructuras 3D; encaja con los casos clínicos |
 | 11 Tutor anatómico         | Tras la 6      | Solo puede responder con contenido verificado y citado, que antes no existe; proveedor de IA por decidir              |
 | 12 Contenido offline (web) | 7              | Comparte con el móvil la gestión de descargas, versiones y espacio                                                    |
-| Notificaciones             | 8              | Las necesitan sobre todo cursos y grupos                                                                              |
+| Notificaciones             | Tras la 8      | Las necesitan sobre todo cursos y grupos; la Fase 8 solo envía el correo de la invitación                             |
 
 ## Criterios de aceptación del producto
 

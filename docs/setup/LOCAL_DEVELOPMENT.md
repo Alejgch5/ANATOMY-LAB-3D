@@ -188,6 +188,25 @@ archivo nuevo con los datos antiguos):
 docker compose exec backend python manage.py seed_fictitious_content --reset
 ```
 
+### Institución ficticia (plataforma universitaria, Fase 8)
+
+Después de los datos ficticios, `seed_fictitious_institution` crea «[FICTICIO] Universidad de
+Ejemplo» con un curso activo (código `ANATEJEM`), dos grupos, dos módulos con actividades y una
+evaluación del curso, y tres cuentas: `admin.universidad@example.com` (administración
+institucional), `docente.universidad@example.com` (docente) y `estudiante.universidad@example.com`
+(estudiante del grupo A). Muestra las contraseñas al crearlas; `--password` fija una para las
+tres (la CI usa la de las pruebas) y `--reset` la recrea:
+
+```powershell
+docker compose exec backend python manage.py seed_fictitious_institution
+```
+
+Como el resto de datos ficticios, solo funciona con `ANATOMY_ALLOW_FICTITIOUS_CONTENT` (nunca en
+producción). `seed_fictitious_content --reset` borra antes las instituciones ficticias. Las
+instituciones reales las crea un administrador del sistema en la administración de Django; el
+resto (invitaciones, cursos, grupos) se hace desde la web (`/app/courses`). Los correos de las
+invitaciones llegan, como los demás, a `apps/backend/tmp/emails`.
+
 ### Esqueleto real (BodyParts3D 4.0)
 
 La primera entrega anatómica **real** (Fase 6): 147 estructuras del esqueleto, el modelo 3D con
@@ -380,26 +399,27 @@ El servidor de Vite reenvía `/api` a `API_PROXY_TARGET` (por defecto
 
 ## 7. Comandos habituales
 
-| Tarea                                 | Comando                                                                                            |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Comprobación completa del frontend    | `pnpm verify` (formato, lint, tipos, pruebas y build)                                              |
-| Pruebas de la web                     | `pnpm --filter @anatomy-lab/web test`                                                              |
-| Cobertura de la web                   | `pnpm --filter @anatomy-lab/web test:coverage`                                                     |
-| Pruebas del backend (Docker)          | `docker compose exec backend pytest`                                                               |
-| Pruebas del backend (nativo)          | `cd apps\backend; pytest` (con `db` y `redis` en marcha)                                           |
-| Lint del backend                      | `ruff check .` y `ruff format --check .` en `apps/backend`                                         |
-| Comprobaciones de Django              | `python manage.py check --fail-level WARNING`                                                      |
-| Migraciones pendientes                | `python manage.py makemigrations --check --dry-run`                                                |
-| Regenerar el contrato OpenAPI y tipos | Ver [API_SPECIFICATION](../API_SPECIFICATION.md#regenerar-el-contrato)                             |
-| Pruebas E2E (con el stack levantado)  | `pnpm --filter @anatomy-lab/e2e browsers:install` (una vez) y `pnpm e2e`                           |
-| Registros de un servicio              | `docker compose logs -f backend` (o `web`, `worker`, `db`, `redis`)                                |
-| Consola de Django                     | `docker compose exec backend python manage.py shell`                                               |
-| Consola de PostgreSQL                 | `docker compose exec db psql -U anatomy_lab -d anatomy_lab`                                        |
-| Comprobar Celery                      | `docker compose exec worker celery -A config inspect ping`                                         |
-| Datos ficticios de desarrollo         | `docker compose exec backend python manage.py seed_fictitious_content` (`--reset` para recrearlos) |
-| Pruebas del núcleo del visor 3D       | `pnpm --filter @anatomy-lab/viewer-core test` (`test:coverage` con umbral)                         |
-| Modelo ficticio y herramientas 3D     | `pnpm --filter @anatomy-lab/asset-tools test` / `generate:fictitious` / `inspect <archivo.glb>`    |
-| Registros del planificador            | `docker compose logs -f beat`                                                                      |
+| Tarea                                 | Comando                                                                                              |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Comprobación completa del frontend    | `pnpm verify` (formato, lint, tipos, pruebas y build)                                                |
+| Pruebas de la web                     | `pnpm --filter @anatomy-lab/web test`                                                                |
+| Cobertura de la web                   | `pnpm --filter @anatomy-lab/web test:coverage`                                                       |
+| Pruebas del backend (Docker)          | `docker compose exec backend pytest`                                                                 |
+| Pruebas del backend (nativo)          | `cd apps\backend; pytest` (con `db` y `redis` en marcha)                                             |
+| Lint del backend                      | `ruff check .` y `ruff format --check .` en `apps/backend`                                           |
+| Comprobaciones de Django              | `python manage.py check --fail-level WARNING`                                                        |
+| Migraciones pendientes                | `python manage.py makemigrations --check --dry-run`                                                  |
+| Regenerar el contrato OpenAPI y tipos | Ver [API_SPECIFICATION](../API_SPECIFICATION.md#regenerar-el-contrato)                               |
+| Pruebas E2E (con el stack levantado)  | `pnpm --filter @anatomy-lab/e2e browsers:install` (una vez) y `pnpm e2e`                             |
+| Registros de un servicio              | `docker compose logs -f backend` (o `web`, `worker`, `db`, `redis`)                                  |
+| Consola de Django                     | `docker compose exec backend python manage.py shell`                                                 |
+| Consola de PostgreSQL                 | `docker compose exec db psql -U anatomy_lab -d anatomy_lab`                                          |
+| Comprobar Celery                      | `docker compose exec worker celery -A config inspect ping`                                           |
+| Datos ficticios de desarrollo         | `docker compose exec backend python manage.py seed_fictitious_content` (`--reset` para recrearlos)   |
+| Institución ficticia (Fase 8)         | `docker compose exec backend python manage.py seed_fictitious_institution` (`--reset`, `--password`) |
+| Pruebas del núcleo del visor 3D       | `pnpm --filter @anatomy-lab/viewer-core test` (`test:coverage` con umbral)                           |
+| Modelo ficticio y herramientas 3D     | `pnpm --filter @anatomy-lab/asset-tools test` / `generate:fictitious` / `inspect <archivo.glb>`      |
+| Registros del planificador            | `docker compose logs -f beat`                                                                        |
 
 ## 8. Direcciones y servicios
 

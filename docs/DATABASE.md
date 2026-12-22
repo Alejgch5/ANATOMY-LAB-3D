@@ -1,8 +1,9 @@
 # Base de datos
 
 > PostgreSQL 17. Esquema actual: Fase 1 (cuentas y roles), Fase 2 (conocimiento anatómico,
-> referencias, activos 3D y auditoría) y Fase 5 (aprendizaje, progreso, glosario y
-> bibliografía citada). Las tablas de fases posteriores figuran como **previstas**.
+> referencias, activos 3D y auditoría), Fase 5 (aprendizaje, progreso, glosario y
+> bibliografía citada), Fase 6 (revisión académica y evaluaciones), Fase 7 (sincronización) y
+> Fase 8 (instituciones y cursos). Las tablas de fases posteriores figuran como **previstas**.
 
 ## Convenciones
 
@@ -198,27 +199,69 @@ pregunta; `attempts`, `assessment_attempts`; `responses`, la respuesta guardada 
 pregunta; y `grades`, la puntuación del intento. `clinical_cases` y `clinical_questions` existen
 con ese nombre, en la aplicación `learning`.
 
+## Esquema de la Fase 8: instituciones y cursos
+
+Detalle en los ADR [0045](decisions/0045-instituciones-membresias-e-invitaciones.md),
+[0046](decisions/0046-cursos-grupos-y-evaluaciones-institucionales.md) y
+[0047](decisions/0047-datos-de-estudiantes-en-las-instituciones.md). Migraciones
+`institutions.0001` y `assessments.0003`.
+
+```mermaid
+erDiagram
+  institutions ||--o{ memberships : "tiene"
+  users ||--o{ memberships : "es miembro"
+  institutions ||--o{ institution_invitations : "invita"
+  institutions ||--o{ courses : "ofrece"
+  courses ||--o{ course_groups : "divide en"
+  courses ||--o{ enrollments : "inscribe"
+  users ||--o{ enrollments : "participa"
+  course_groups |o--o{ enrollments : "agrupa (estudiantes)"
+  courses ||--o{ course_modules : "organiza"
+  course_modules ||--o{ course_items : "contiene"
+  course_items }o--o| learning_items : "actividad (PROTECT)"
+  course_items |o--o| assessments : "evaluación del curso (PROTECT)"
+  course_items }o--o{ course_groups : "course_item_groups"
+```
+
+| Tabla                     | Contenido                                                                                                                                                                    | Restricciones                                                                                               |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `institutions`            | Nombre, país (ISO 3166-1 alfa-2), web, dominios de correo (`text[]`, opcionales), activa y `is_fictitious`                                                                   | La crea la administración del sistema                                                                       |
+| `memberships`             | Usuario, institución y rol (`STUDENT`, `TEACHER`, `INSTITUTION_ADMIN`), quién lo concedió y cuándo                                                                           | `UNIQUE (institution, user, role)`: una fila por rol                                                        |
+| `institution_invitations` | Correo (minúsculas), rol, quién invita, caducidad (14 días) y aceptada, rechazada o anulada                                                                                  | Una sola invitación abierta por institución, correo y rol (`UNIQUE` condicional)                            |
+| `courses`                 | Institución, título, código de la asignatura, periodo, descripción, estado (`DRAFT`, `ACTIVE`, `ARCHIVED`), código para entrar y si admite entrar                            | `join_code` único: 8 caracteres sin 0, O, 1, I ni L                                                         |
+| `course_groups`           | Grupos dentro del curso                                                                                                                                                      | Nombre único en el curso                                                                                    |
+| `enrollments`             | Usuario, curso, rol (`TEACHER` o `STUDENT`) y grupo                                                                                                                          | `UNIQUE (course, user)`; `CHECK`: solo los estudiantes tienen grupo                                         |
+| `course_modules`          | Módulos ordenados (`position`)                                                                                                                                               | —                                                                                                           |
+| `course_items`            | Elemento ordenado del módulo: actividad publicada o evaluación del curso; indicaciones, ventana (`available_from`, `due_at`), intentos (1-20) y cuándo se ven los resultados | `CHECK`: el tipo concuerda con su destino; la evaluación es 1:1 (`OneToOne`) y las dos claves son `PROTECT` |
+| `course_item_groups`      | Grupos a los que va un elemento (ninguno: todo el curso)                                                                                                                     | —                                                                                                           |
+
+En `assessments`, `scope` (`PUBLIC` o `COURSE`): las evaluaciones del curso no salen en el
+laboratorio público. En `assessment_attempts`, `results_available_at` y `mastery_pending`: el
+dominio de las estructuras se aplica cuando se pueden ver los resultados (tarea periódica
+`assessments.release-results`). La auditoría (`audit_logs`) registra invitaciones, roles,
+cursos, grupos, docentes y elementos.
+
 ## Tablas previstas
 
 ### Educativas (Fases 5, 6 y 8)
 
-| Tablas                                                                                                 | Fase                                                     | Módulo                                   |
-| ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- | ---------------------------------------- |
-| `users`, `roles` (+ `user_roles`)                                                                      | 1                                                        | `accounts` (hecho)                       |
-| `lessons`, `learning_progress`, `structure_mastery` (y `learning_resources`, ver la Fase 5)            | 5                                                        | `learning`, `progress` (hecho)           |
-| `profiles`                                                                                             | Por decidir: hoy no hay datos de perfil fuera de `users` | `accounts`                               |
-| `quizzes`, `questions`, `answers`, `spotter_exams`, `spotter_items`, `attempts`, `responses`, `grades` | 6                                                        | `assessments` (hecho, con otros nombres) |
-| `clinical_cases`, `clinical_questions`                                                                 | 6                                                        | `learning` (hecho)                       |
-| `institutions`, `memberships`, `courses`, `course_modules`, `enrollments`                              | 8                                                        | `institutions`                           |
+| Tablas                                                                                                 | Fase                                                     | Módulo                                                          |
+| ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- | --------------------------------------------------------------- |
+| `users`, `roles` (+ `user_roles`)                                                                      | 1                                                        | `accounts` (hecho)                                              |
+| `lessons`, `learning_progress`, `structure_mastery` (y `learning_resources`, ver la Fase 5)            | 5                                                        | `learning`, `progress` (hecho)                                  |
+| `profiles`                                                                                             | Por decidir: hoy no hay datos de perfil fuera de `users` | `accounts`                                                      |
+| `quizzes`, `questions`, `answers`, `spotter_exams`, `spotter_items`, `attempts`, `responses`, `grades` | 6                                                        | `assessments` (hecho, con otros nombres)                        |
+| `clinical_cases`, `clinical_questions`                                                                 | 6                                                        | `learning` (hecho)                                              |
+| `institutions`, `memberships`, `courses`, `course_modules`, `enrollments`                              | 8                                                        | `institutions` (hecho; además invitaciones, grupos y elementos) |
 
 Fases y módulos **propuestos**.
 
 ### Referencia y administración pendientes
 
-| Tablas                      | Fase             | Módulo                                                                  |
-| --------------------------- | ---------------- | ----------------------------------------------------------------------- |
-| `notifications`             | **Propuesta**: 8 | `notifications`                                                         |
-| `subscriptions`, `payments` | 9                | `subscriptions` (sin datos de tarjetas: solo referencias del proveedor) |
+| Tablas                      | Fase                                                                       | Módulo                                                                  |
+| --------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `notifications`             | **Propuesta**: tras la 8 (la Fase 8 solo envía el correo de la invitación) | `notifications`                                                         |
+| `subscriptions`, `payments` | 9                                                                          | `subscriptions` (sin datos de tarjetas: solo referencias del proveedor) |
 
 ## Búsqueda
 

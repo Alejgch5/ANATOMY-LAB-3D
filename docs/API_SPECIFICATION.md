@@ -1,13 +1,14 @@
 # Especificación de la API
 
-> API REST de ANATOMY LAB 3D, versión del contrato **1.7.0** (1.0.0 en la Fase 1; la Fase 2
+> API REST de ANATOMY LAB 3D, versión del contrato **1.8.0** (1.0.0 en la Fase 1; la Fase 2
 > añade el módulo anatómico, la Fase 3 el nombre de la estructura en cada nodo del
 > manifiesto, la Fase 4 el recuento de regiones con sus subregiones y el filtro de activos
 > por región con subregiones, la Fase 5 los correos de la cuenta, el aprendizaje, el
 > progreso, el glosario, la bibliografía citada y las imágenes, la Fase 6 la revisión
 > académica, la verificación obligatoria del correo, el laboratorio de evaluación, los casos
-> clínicos y las estructuras dominadas, y la Fase 7 la sesión de la app nativa, los paquetes
-> sin conexión y la sincronización del progreso, sin cambios incompatibles). La fuente de verdad es el
+> clínicos y las estructuras dominadas, la Fase 7 la sesión de la app nativa, los paquetes
+> sin conexión y la sincronización del progreso, y la Fase 8 las instituciones, los cursos y las
+> evaluaciones del curso, sin cambios incompatibles). La fuente de verdad es el
 > esquema OpenAPI que genera el backend: `packages/api-client/openapi/schema.yaml`. Este
 > documento explica las convenciones y resume los endpoints. Los ejemplos son respuestas
 > reales del entorno de desarrollo con datos ficticios.
@@ -747,12 +748,90 @@ sirven modelos 3D (`MODEL_3D`).
 }
 ```
 
+## Plataforma universitaria (Fase 8, 1.8.0)
+
+Instituciones, membresías e invitaciones ([ADR 0045](decisions/0045-instituciones-membresias-e-invitaciones.md)),
+cursos, grupos, módulos y evaluaciones del curso
+([ADR 0046](decisions/0046-cursos-grupos-y-evaluaciones-institucionales.md)) y datos de
+estudiantes minimizados ([ADR 0047](decisions/0047-datos-de-estudiantes-en-las-instituciones.md)).
+Todo requiere sesión. **La autorización la decide el backend** en cada petición
+(`apps/institutions/access.py`): la web solo oculta lo que el backend ya prohíbe. Un curso o una
+institución que la persona no puede ver responde `404`; una acción que su rol no permite, `403`.
+
+**Instituciones** (las crea la administración del sistema en la administración de Django)
+
+| Método y ruta                                                    | Quién                               | Uso                                                                           |
+| ---------------------------------------------------------------- | ----------------------------------- | ----------------------------------------------------------------------------- |
+| `GET /api/v1/institutions/`                                      | Miembros                            | Mis instituciones, con `my_roles`                                             |
+| `GET /api/v1/institutions/{id}/`                                 | Miembros                            | Una institución                                                               |
+| `GET /api/v1/institutions/{id}/members/`                         | Administración institucional        | Miembros con sus roles, paginada; filtros `role` y `search` (nombre o correo) |
+| `PATCH /api/v1/institutions/{id}/members/{user_id}/`             | Administración institucional        | Cambiar los roles (`roles`); no se puede dejar sin administración             |
+| `DELETE /api/v1/institutions/{id}/members/{user_id}/`            | Administración institucional        | Quitar de la institución y de todos sus cursos                                |
+| `GET /api/v1/institutions/{id}/teachers/`                        | Docentes y administración           | Docentes, para elegir el profesorado de un curso                              |
+| `GET`, `POST /api/v1/institutions/{id}/invitations/`             | Administración institucional        | Invitaciones enviadas; invitar (`email`, `role`); 60 por hora                 |
+| `DELETE /api/v1/institutions/{id}/invitations/{invitation_id}/`  | Administración institucional        | Anular una invitación pendiente                                               |
+| `GET`, `POST /api/v1/institutions/{id}/courses/`                 | Docentes y administración           | Cursos de la institución; crear uno (empieza como borrador)                   |
+| `GET /api/v1/institutions/{id}/statistics/`                      | Administración institucional        | Cifras agregadas: miembros, cursos, estudiantes activos y por curso           |
+| `GET /api/v1/institutions/invitations/`                          | Cualquiera con el correo verificado | Mis invitaciones pendientes                                                   |
+| `POST /api/v1/institutions/invitations/{invitation_id}/accept/`  | La persona invitada                 | Aceptar; solo con una sesión del correo invitado, ya verificado               |
+| `POST /api/v1/institutions/invitations/{invitation_id}/decline/` | La persona invitada                 | Rechazar                                                                      |
+
+Una invitación caduca a los 14 días y no lleva token: el correo enlaza con `/app/invitations` y
+se acepta con la sesión de ese correo (`email_not_verified`, `invitation_closed`).
+
+**Cursos**
+
+| Método y ruta                                              | Quién                                | Uso                                                                                                   |
+| ---------------------------------------------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `GET /api/v1/courses/`                                     | Sesión                               | Mis cursos (estudiante o docente), con recuentos                                                      |
+| `POST /api/v1/courses/join/`                               | Sesión                               | Entrar con el código (`code`); 20 por hora; idempotente                                               |
+| `GET`, `PATCH /api/v1/courses/{id}/`                       | Ver: participantes; editar: docentes | Detalle con módulos y elementos; editar título, código, periodo, descripción, estado y `join_enabled` |
+| `POST /api/v1/courses/{id}/join-code/`                     | Docentes                             | Código nuevo (el anterior deja de valer)                                                              |
+| `POST /api/v1/courses/{id}/leave/`                         | Estudiantes                          | Salir del curso                                                                                       |
+| `POST /api/v1/courses/{id}/teachers/`                      | Docentes                             | Añadir un docente de la institución (`user`)                                                          |
+| `DELETE /api/v1/courses/{id}/teachers/{user_id}/`          | Docentes                             | Quitar un docente (no el último)                                                                      |
+| `GET /api/v1/courses/{id}/students/`                       | Docentes                             | Estudiantes, filtro `group`                                                                           |
+| `PATCH`, `DELETE /api/v1/courses/{id}/students/{user_id}/` | Docentes                             | Cambiar su grupo (`group`, o `null`); quitarlo del curso                                              |
+| `POST`, `PATCH`, `DELETE /api/v1/courses/{id}/groups/…`    | Docentes                             | Grupos del curso (`name` único en el curso)                                                           |
+| `POST`, `PATCH`, `DELETE /api/v1/courses/{id}/modules/…`   | Docentes                             | Módulos (`title`, `description`, `position`)                                                          |
+| `POST`, `PATCH`, `DELETE /api/v1/courses/{id}/items/…`     | Docentes                             | Elementos: actividad publicada o evaluación del curso                                                 |
+| `POST /api/v1/courses/{id}/items/{item_id}/attempts/`      | Estudiantes                          | Empezar (o retomar) un intento de una evaluación del curso                                            |
+| `GET /api/v1/courses/{id}/progress/`                       | Estudiantes                          | Mi avance en cada elemento                                                                            |
+| `GET /api/v1/courses/{id}/gradebook/`, `…/gradebook.csv`   | Docentes                             | Calificaciones (estudiantes por elementos) y su exportación CSV; filtro `group`                       |
+| `GET /api/v1/courses/{id}/statistics/`                     | Docentes                             | Por elemento, por tipo de pregunta, sistema y región, y errores frecuentes                            |
+
+La administración institucional gestiona los cursos de su institución como el profesorado
+(sección 12 del documento maestro). Un estudiante solo ve los cursos activos o archivados y,
+dentro, los elementos de su grupo (un elemento sin grupos es para todo el curso).
+
+Un **elemento** (`kind`) es `ACTIVITY` (`activity_kind` y `activity_slug` de una actividad
+publicada; un curso FICTICIO solo admite actividades FICTICIAS) o `ASSESSMENT` (`assessment`:
+la configuración de la práctica libre más `title`, `description` y `passing_percent`). Campos
+comunes: `notes`, `available_from`, `due_at`, `max_attempts` (1-20, evaluaciones),
+`results_visibility` (`IMMEDIATE`, o `AFTER_CLOSE` en exámenes con fecha de entrega) y `groups`.
+Con intentos ya hechos no se cambian las preguntas de la evaluación (`has_attempts`).
+
+Errores propios, en el formato común: `invalid_code` (campo `code`), `joining_closed`,
+`email_domain`, `email_not_verified`, `not_enrolled`, `course_not_active`, `not_for_your_group`,
+`not_open_yet`, `closed`, `no_attempts_left`, `last_teacher`, `last_admin`, `has_attempts` y
+`not_enough_content`.
+
+En las evaluaciones con resultados al cerrar el plazo, el intento terminado trae
+`score_percent`, `correct_count` y la corrección vacíos hasta `results_available_at`; la tarea
+periódica `assessments.release-results` (cada 10 minutos) aplica entonces el dominio de las
+estructuras. `assessment.course` (`id`, `title`) indica el curso de una evaluación del curso; en
+las evaluaciones públicas es `null`.
+
+**Calificaciones**: una fila por estudiante y una celda por elemento (`null` si el elemento no
+es para su grupo): avance de la actividad (`status`, `position`, `step_count`, `late`) o intentos
+de la evaluación (`attempts`, `best_score`, `passed`, `in_progress_attempt`). No hay nota final
+ponderada. El CSV (UTF-8 con BOM, separado por comas) lleva los encabezados en el idioma de
+la petición.
+
 ## Endpoints previstos
 
-| Endpoint                                                                  | Fase |
-| ------------------------------------------------------------------------- | ---- |
-| `GET /learning/courses/` (cursos institucionales que agrupan actividades) | 8    |
-| `GET /institutions/`, `GET /institutions/{id}/members/`                   | 8    |
+Ninguno de las fases 1 a 8: desde la Fase 8 están también los de instituciones y cursos
+(`/institutions/` y `/courses/`; los cursos no cuelgan de `/learning/` porque son institucionales).
 
 Todos los endpoints anatómicos de la sección 11 del documento maestro están implementados,
 desde la Fase 5 también los de lecciones y progreso, y desde la Fase 6 los de evaluaciones: los
@@ -760,8 +839,8 @@ previstos `GET /assessments/quizzes/` y `POST /assessments/attempts/{id}/submit/
 `GET /assessments/` y `POST /assessments/attempts/{id}/finish/`, y los casos clínicos
 (`GET /clinical/cases/`) son actividades de aprendizaje (`/learning/cases/`) que se resuelven
 como intentos (ADR 0040). El documento maestro situaba
-`GET /learning/courses/` en la Fase 5, pero los cursos son institucionales y pasan a la Fase 8,
-con las instituciones.
+`GET /learning/courses/` en la Fase 5, pero los cursos son institucionales: llegan en la Fase 8,
+con las instituciones, como `/courses/`.
 La edición de contenido se hace en la herramienta editorial (ADR 0011). Una API de
 escritura para editores se especificará cuando exista un editor web.
 

@@ -4,14 +4,19 @@ Plataforma universitaria integral para estudiar anatomía humana con modelos
 tridimensionales interactivos y académicamente fundamentados. Web, Android e iOS.
 _Explora. Comprende. Relaciona. Aprende._
 
-> **Estado: Fase 7 completada: aplicación móvil.**
+> **Estado: Fase 8 completada: plataforma universitaria.**
 >
 > - **Base** (Fases 1 a 6): autenticación, base de conocimiento con flujo editorial, visor 3D,
 >   atlas, aprendizaje, biblioteca, progreso y laboratorio de evaluación.
+> - **Plataforma universitaria** (Fase 8): instituciones con roles e invitaciones, cursos con
+>   código para entrar, grupos y módulos, evaluaciones del curso (ventana, intentos, resultados
+>   al cierre), calificaciones con CSV, panel docente, administración institucional con cifras
+>   agregadas y autorización en el backend. La política legal de los datos de estudiantes está
+>   pendiente del responsable antes de usar datos reales.
 > - **Anatomía humana real** de fuentes verificadas: BodyParts3D 4.0, Z-Anatomy y el Human
 >   Reference Atlas, con las relaciones de FMA 5.1.0. Está **pendiente de revisión académica**,
 >   y así se muestra.
-> - **App Android e iOS** (`apps/mobile`, Expo SDK 58). El mismo núcleo del visor 3D en una
+> - **App Android e iOS** (Fase 7, `apps/mobile`, Expo SDK 58). El mismo núcleo del visor 3D en una
 >   WebView, con toques, aislamiento, capas y vistas. Además:
 >   - atlas con fichas;
 >   - actividades guiadas, evaluaciones, casos y práctica;
@@ -20,10 +25,10 @@ _Explora. Comprende. Relaciona. Aprende._
 >   - sincronización del progreso al recuperar la conexión.
 > - **Pruebas**: Jest para la app y, en la CI, flujos táctiles de Maestro en el emulador de
 >   Android y el simulador de iOS (pasan los 8 en las dos plataformas).
-> - Las lecciones, las evaluaciones de ejemplo y los casos siguen siendo FICTICIOS de
->   desarrollo.
+> - Las lecciones, las evaluaciones de ejemplo, los casos y la institución de ejemplo siguen
+>   siendo FICTICIOS de desarrollo.
 >
-> Ver la [hoja de ruta](docs/ROADMAP.md) y el [informe de la Fase 7](docs/reports/PHASE_7_REPORT.md).
+> Ver la [hoja de ruta](docs/ROADMAP.md) y el [informe de la Fase 8](docs/reports/PHASE_8_REPORT.md).
 
 ## Inicio rápido
 

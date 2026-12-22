@@ -62,21 +62,21 @@ Reglas de diseño de cada módulo:
 
 ### Módulos
 
-| Módulo          | Estado                      | Contenido                                                                                                                                                                                                                                                     |
-| --------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `core`          | Fases 1-2 y 6               | Estado del servicio, formato de errores, paginación, auditoría (`audit_logs`), estados editoriales comunes, piezas de la administración y adaptador de correo de Resend (Fase 6, ADR 0034)                                                                    |
-| `accounts`      | Fases 1-2, 5 y 6            | Usuarios, roles y JWT con cookie; detección de reutilización de refresh tokens y purga diaria (Celery beat); verificación del correo y restablecimiento de la contraseña (Fase 5, ADR 0028); verificación obligatoria al abrir el registro (Fase 6, ADR 0034) |
-| `anatomy`       | Fases 2, 5 y 6              | Catálogos, estructuras, nombres, jerarquía, relaciones, detalles, accidentes, variantes, citas, flujo editorial, modelo de lectura publicado, reportes y API pública; glosario (Fase 5); importación del esqueleto real de BodyParts3D (Fase 6, ADR 0033)     |
-| `review`        | Fase 6                      | Revisión académica: perfiles de revisor, historial inmutable por versión publicada, estado visible y formulario en la administración (ADR 0032)                                                                                                               |
-| `references`    | Fases 2 y 5                 | Fuentes bibliográficas verificables; bibliografía citada por el contenido publicado y su API (Fase 5)                                                                                                                                                         |
-| `assets`        | Fases 2 y 5                 | Registro de procedencia, activos 3D e imágenes (texto alternativo y pie, Fase 5), archivos, mapeo nodo ↔ estructura con lateralidad y manifiestos                                                                                                             |
-| `learning`      | Fases 5 y 6                 | Lecciones, recorridos guiados, disecciones guiadas y casos clínicos (Fase 6): modelo, escenas, validación, instantáneas, flujo editorial y API pública (ADR 0029, 0030 y 0040)                                                                                |
-| `progress`      | Fases 5 y 6                 | Progreso por actividad, estructuras vistas, estudiadas y dominadas (con las evaluaciones, ADR 0040) y recomendaciones explicables (ADR 0031)                                                                                                                  |
-| `assessments`   | Fase 6                      | Laboratorio de evaluación: evaluaciones, generación de preguntas desde el contenido publicado, intentos congelados, corrección en el servidor, tiempos y estadísticas (ADR 0040)                                                                              |
-| `clinical`      | Integrado en `learning`     | Los casos clínicos son un tipo de actividad (`CASE`) que se resuelve en `assessments` (ADR 0040)                                                                                                                                                              |
-| `institutions`  | Prevista (8)                | Instituciones, membresías, cursos, grupos                                                                                                                                                                                                                     |
-| `notifications` | Prevista (**propuesta**: 8) | Notificaciones                                                                                                                                                                                                                                                |
-| `subscriptions` | Prevista (9)                | Planes, suscripciones, pagos mediante proveedor externo                                                                                                                                                                                                       |
+| Módulo          | Estado                              | Contenido                                                                                                                                                                                                                                                     |
+| --------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `core`          | Fases 1-2 y 6                       | Estado del servicio, formato de errores, paginación, auditoría (`audit_logs`), estados editoriales comunes, piezas de la administración y adaptador de correo de Resend (Fase 6, ADR 0034)                                                                    |
+| `accounts`      | Fases 1-2, 5 y 6                    | Usuarios, roles y JWT con cookie; detección de reutilización de refresh tokens y purga diaria (Celery beat); verificación del correo y restablecimiento de la contraseña (Fase 5, ADR 0028); verificación obligatoria al abrir el registro (Fase 6, ADR 0034) |
+| `anatomy`       | Fases 2, 5 y 6                      | Catálogos, estructuras, nombres, jerarquía, relaciones, detalles, accidentes, variantes, citas, flujo editorial, modelo de lectura publicado, reportes y API pública; glosario (Fase 5); importación del esqueleto real de BodyParts3D (Fase 6, ADR 0033)     |
+| `review`        | Fase 6                              | Revisión académica: perfiles de revisor, historial inmutable por versión publicada, estado visible y formulario en la administración (ADR 0032)                                                                                                               |
+| `references`    | Fases 2 y 5                         | Fuentes bibliográficas verificables; bibliografía citada por el contenido publicado y su API (Fase 5)                                                                                                                                                         |
+| `assets`        | Fases 2 y 5                         | Registro de procedencia, activos 3D e imágenes (texto alternativo y pie, Fase 5), archivos, mapeo nodo ↔ estructura con lateralidad y manifiestos                                                                                                             |
+| `learning`      | Fases 5 y 6                         | Lecciones, recorridos guiados, disecciones guiadas y casos clínicos (Fase 6): modelo, escenas, validación, instantáneas, flujo editorial y API pública (ADR 0029, 0030 y 0040)                                                                                |
+| `progress`      | Fases 5 y 6                         | Progreso por actividad, estructuras vistas, estudiadas y dominadas (con las evaluaciones, ADR 0040) y recomendaciones explicables (ADR 0031)                                                                                                                  |
+| `assessments`   | Fase 6                              | Laboratorio de evaluación: evaluaciones, generación de preguntas desde el contenido publicado, intentos congelados, corrección en el servidor, tiempos y estadísticas (ADR 0040)                                                                              |
+| `clinical`      | Integrado en `learning`             | Los casos clínicos son un tipo de actividad (`CASE`) que se resuelve en `assessments` (ADR 0040)                                                                                                                                                              |
+| `institutions`  | Fase 8                              | Instituciones, membresías por rol e invitaciones; cursos con código, grupos, módulos y elementos (actividades o evaluaciones del curso); calificaciones con CSV y estadísticas; autorización en `access.py` (ADR 0045, 0046 y 0047)                           |
+| `notifications` | Prevista (**propuesta**: tras la 8) | Notificaciones (la Fase 8 solo envía el correo de la invitación)                                                                                                                                                                                              |
+| `subscriptions` | Prevista (9)                        | Planes, suscripciones, pagos mediante proveedor externo                                                                                                                                                                                                       |
 
 ### Contenido anatómico: edición y publicación
 
@@ -116,10 +116,11 @@ muestran. No bloquea la publicación (ADR 0032). El contenido real importado
 | `src/test`                             | Utilidades de prueba (simulación de la API, renderizado con rutas)                                |
 
 Funcionalidades actuales: `landing`, `authentication` (también los correos de la cuenta,
-Fase 5), `dashboard`, `system-status`, `atlas` (Fase 4), `learning` y `library` (Fase 5) y
-`viewer` (visor 3D, Fase 3, cargado bajo demanda, con la guía de actividades de la Fase 5). Las
-demás previstas en el documento maestro (`assessments`, `clinical`, `radiology`) se crearán en
-su fase. La disección virtual y la disección guiada forman parte del visor.
+Fase 5), `dashboard`, `system-status`, `atlas` (Fase 4), `learning` y `library` (Fase 5),
+`viewer` (visor 3D, Fase 3, cargado bajo demanda, con la guía de actividades de la Fase 5),
+`assessments` (Fase 6) y `courses` e `institutions` (Fase 8). `radiology` se creará en su fase;
+los casos clínicos forman parte de `learning` y `assessments`. La disección virtual y la
+disección guiada forman parte del visor.
 
 `atlas` agrupa el acceso al contenido anatómico publicado que comparten el atlas y el visor:
 
@@ -142,14 +143,16 @@ visor, donde las estructuras del modelo se seleccionan en 3D).
 `learning` y `library` (Fase 5) siguen la misma regla: usan los datos y componentes del atlas,
 nunca Three.js. La guía de cada actividad en el visor vive en `viewer/guide/`:
 
-| Archivo o carpeta                            | Contenido                                                                                                                                                                                                                                                                    |
-| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `learning/api.ts`, `paths.ts`                | Actividades y progreso (TanStack Query) y rutas, incluida la de la guía en el visor (`?leccion=`, `?recorrido=`, `?diseccion=` y `?paso=`)                                                                                                                                   |
-| `learning/*Page.tsx`                         | Catálogo (`/learning`), actividad legible sin 3D (`/learning/:tipo/:slug`) y «Mi progreso» (`/app/progress`)                                                                                                                                                                 |
-| `learning/components/`                       | Tarjeta de actividad, estado, imagen con licencia y «Aprende más» de la ficha                                                                                                                                                                                                |
-| `library/`                                   | Biblioteca (`/library`): glosario, imágenes y bibliografía citada                                                                                                                                                                                                            |
-| `viewer/guide/useGuide.ts`, `GuidePanel.tsx` | Estado de la guía en el espacio de trabajo del visor y pestaña «Guía» ([ADR 0030](decisions/0030-escenas-de-los-pasos-y-guia-en-el-visor.md))                                                                                                                                |
-| `assessments/`                               | Laboratorio de evaluación (Fase 6, ADR 0040): `/evaluations` (evaluaciones, casos y práctica libre), el intento (`/evaluations/attempts/:id`) con el visor del examen cargado solo si hay preguntas 3D (`components/QuizViewer.tsx`), resultados y `/evaluations/statistics` |
+| Archivo o carpeta                            | Contenido                                                                                                                                                                                                                                                                                 |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `learning/api.ts`, `paths.ts`                | Actividades y progreso (TanStack Query) y rutas, incluida la de la guía en el visor (`?leccion=`, `?recorrido=`, `?diseccion=` y `?paso=`)                                                                                                                                                |
+| `learning/*Page.tsx`                         | Catálogo (`/learning`), actividad legible sin 3D (`/learning/:tipo/:slug`) y «Mi progreso» (`/app/progress`)                                                                                                                                                                              |
+| `learning/components/`                       | Tarjeta de actividad, estado, imagen con licencia y «Aprende más» de la ficha                                                                                                                                                                                                             |
+| `library/`                                   | Biblioteca (`/library`): glosario, imágenes y bibliografía citada                                                                                                                                                                                                                         |
+| `viewer/guide/useGuide.ts`, `GuidePanel.tsx` | Estado de la guía en el espacio de trabajo del visor y pestaña «Guía» ([ADR 0030](decisions/0030-escenas-de-los-pasos-y-guia-en-el-visor.md))                                                                                                                                             |
+| `assessments/`                               | Laboratorio de evaluación (Fase 6, ADR 0040): `/evaluations` (evaluaciones, casos y práctica libre), el intento (`/evaluations/attempts/:id`) con el visor del examen cargado solo si hay preguntas 3D (`components/QuizViewer.tsx`), resultados y `/evaluations/statistics`              |
+| `courses/`                                   | Plataforma universitaria (Fase 8, ADR 0045 y 0046): «Mis cursos» (`/app/courses`), invitaciones (`/app/invitations`) y el curso (`/app/courses/:id`): vista del estudiante o panel docente con pestañas (contenido, estudiantes y grupos, calificaciones con CSV, estadísticas y ajustes) |
+| `institutions/`                              | Administración institucional (`/app/institutions/:id`): miembros y roles, invitaciones, cursos y estadísticas agregadas (ADR 0047)                                                                                                                                                        |
 
 **Flujo de un paso guiado:** `GET /learning/{tipo}/{slug}/` → escena efectiva del paso →
 `sanitizeScene` → `AnatomyViewer.applyScene` (parte del estado inicial del modelo) → la
@@ -250,8 +253,8 @@ ANATOMY-LAB-3D/
 │   │   │   ├── core/             [F1] salud, errores, paginación
 │   │   │   ├── accounts/         [F1] usuarios, roles, JWT
 │   │   │   └── anatomy/ references/ assets/ learning/ progress/ assessments/ review/
-│   │   │       assessments/ clinical/ institutions/ notifications/
-│   │   │       subscriptions/    [F2-F9]
+│   │   │       offline/ institutions/                 [F2-F8]
+│   │   │       notifications/ subscriptions/          [previstas]
 │   │   ├── config/               ajustes, rutas, Celery
 │   │   ├── locale/               traducciones de la API
 │   │   ├── requirements/         dependencias (.in → .txt fijados)

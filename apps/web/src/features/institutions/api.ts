@@ -227,3 +227,21 @@ export function useAnswerInvitation() {
     }),
   };
 }
+
+/** Descarga el informe agregado de la institución (CSV; ADR 0050). */
+export async function downloadInstitutionReport(institutionId: string): Promise<void> {
+  const blob = await unwrap(
+    apiClient.GET('/api/v1/institutions/{institution_id}/report.csv', {
+      params: { path: { institution_id: institutionId } },
+      parseAs: 'blob',
+    }),
+  );
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `informe-${institutionId}.csv`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}

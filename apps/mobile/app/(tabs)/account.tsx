@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText, Button, Choice, ListItem, Notice, Screen } from '../../src/components';
-import { useT } from '../../src/i18n';
+import { useMyPlan } from '../../src/features/account/api';
+import { formatDate, useLocale, useT } from '../../src/i18n';
 import { routes } from '../../src/navigation/routes';
 import { appConfig } from '../../src/services/appConfig';
 import { logout } from '../../src/services/session';
@@ -13,7 +14,29 @@ import { useSessionStore } from '../../src/stores/session';
 import { useSyncStore } from '../../src/stores/sync';
 import { SPACE } from '../../src/theme';
 
-/** Sesión, ajustes (idioma, tema y detalle de los modelos), descargas y créditos. */
+/** Mi plan: Free o Plus y de dónde viene. Solo informa: la app no vende suscripciones. */
+function PlanSummary() {
+  const t = useT();
+  const locale = useLocale();
+  const plan = useMyPlan().data;
+  if (!plan) return null;
+  const until = plan.subscription?.access_until ?? null;
+  return (
+    <View style={styles.plan} testID="my-plan">
+      <AppText variant="label">
+        {t('account.planName', { plan: t(`account.plans.${plan.plan}`) })}
+      </AppText>
+      <AppText variant="small">{t(`account.planSources.${plan.source}`)}</AppText>
+      {until ? (
+        <AppText variant="small">
+          {t('account.planUntil', { date: formatDate(until, locale) })}
+        </AppText>
+      ) : null}
+    </View>
+  );
+}
+
+/** Sesión, plan, ajustes (idioma, tema y detalle de los modelos), descargas y créditos. */
 export default function AccountScreen() {
   const t = useT();
   const router = useRouter();
@@ -32,6 +55,7 @@ export default function AccountScreen() {
               {t('auth.signedInAs', { email: session.user.email })}
             </AppText>
             {session.status === 'offline' ? <Notice text={t('auth.offlineSession')} /> : null}
+            <PlanSummary />
             {session.user.email_verification_required && !session.user.email_verified ? (
               <Notice tone="warning" text={t('auth.verifyEmail')} />
             ) : null}
@@ -118,4 +142,4 @@ export default function AccountScreen() {
   );
 }
 
-const styles = StyleSheet.create({ block: { gap: SPACE.md } });
+const styles = StyleSheet.create({ block: { gap: SPACE.md }, plan: { gap: SPACE.xs } });

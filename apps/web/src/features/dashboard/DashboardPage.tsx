@@ -76,6 +76,9 @@ export function DashboardPage() {
               <Link to="/app/courses" className="text-brand hover:underline">
                 {t('courses.nav')}
               </Link>
+              <Link to="/app/subscription" className="text-brand hover:underline">
+                {t('billing.subscription.title')}
+              </Link>
               <Link to="/library" className="text-brand hover:underline">
                 {t('learning.library.nav')}
               </Link>

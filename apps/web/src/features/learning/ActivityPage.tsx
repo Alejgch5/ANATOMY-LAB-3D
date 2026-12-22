@@ -22,6 +22,7 @@ import { localName } from '../atlas/text';
 import { useStartAttempt } from '../assessments/api';
 import { assessmentPaths } from '../assessments/paths';
 import { useSession } from '../authentication/hooks';
+import { PlusBadge, PlusLocked } from '../billing/components/PlusLock';
 import { useActivityProgress, useLearningItem, useProgressActions } from './api';
 import { LessonImage } from './components/LessonImage';
 import { ProgressStatus } from './components/ProgressStatus';
@@ -58,6 +59,43 @@ function StructureLinks({
         </li>
       ))}
     </ul>
+  );
+}
+
+/**
+ * Actividad del plan Plus vista sin el plan (ADR 0048): el servidor solo entrega la muestra
+ * (título, resumen, nivel y estructuras clave, cuyas fichas son gratuitas).
+ */
+function LockedActivity({ data }: { data: LearningItemDetail }) {
+  const t = useT();
+  const locale = useLocale();
+  const title = localName(data.title, locale);
+  return (
+    <article className="mx-auto w-full max-w-3xl space-y-8 px-4 py-10">
+      <Breadcrumbs
+        items={[{ label: t('learning.activity.back'), to: learningPaths.home }, { label: title }]}
+      />
+      <header className="space-y-3">
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <span className="font-semibold text-brand">{t(`learning.kinds.${data.kind}`)}</span>
+          <span className="text-fg-muted">{t(`learning.levels.${data.level}`)}</span>
+          <span className="text-fg-muted">
+            {t('learning.minutes', { count: data.estimated_minutes })}
+          </span>
+          {data.is_fictitious ? <FictitiousBadge /> : null}
+          <PlusBadge />
+        </div>
+        <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
+        <p className="text-fg-muted">{localName(data.summary, locale)}</p>
+      </header>
+      <PlusLocked message={t('billing.locked.activity')} />
+      {data.structures.length > 0 ? (
+        <section className="space-y-3">
+          <h2 className="text-xl font-semibold">{t('billing.locked.keyStructures')}</h2>
+          <StructureLinks structures={data.structures} />
+        </section>
+      ) : null}
+    </article>
   );
 }
 
@@ -188,6 +226,7 @@ export function ActivityPage() {
     );
   }
 
+  if (data.locked) return <LockedActivity data={data} />;
   if (data.kind === 'CASE') return <CaseActivity data={data} />;
 
   const title = localName(data.title, locale);

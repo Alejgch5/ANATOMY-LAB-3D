@@ -189,6 +189,8 @@ export function makeLearningItem(
     is_fictitious: true,
     academic_review: { status: 'NOT_APPLICABLE', reviewed_at: null },
     published_at: '2026-12-01T10:00:00Z',
+    access: 'FREE',
+    locked: false,
     ...overrides,
   };
 }

@@ -9,6 +9,7 @@ import { type Locale, useLocale, useT } from '../../i18n';
 import { describeError } from '../../utils/errors';
 import { formatDate, formatDateTime, formatNumber } from '../../utils/format';
 import { atlasPaths } from '../atlas/paths';
+import { PlusLocked } from '../billing/components/PlusLock';
 import { localName } from '../atlas/text';
 import { useAssessmentStatistics, useAttempts } from './api';
 import { assessmentPaths } from './paths';
@@ -192,53 +193,59 @@ export function StatisticsPage() {
               }))}
             />
           </Section>
-          <div className="grid gap-8 lg:grid-cols-2">
-            <Section title={t('assessments.statistics.bySystem')}>
-              <RateTable
-                rows={data.by_system.map((row) => ({
-                  key: row.key,
-                  label: localName(row.name, locale),
-                  answered: row.answered,
-                  correct: row.correct,
-                }))}
-              />
-            </Section>
-            <Section title={t('assessments.statistics.byRegion')}>
-              <RateTable
-                rows={data.by_region.map((row) => ({
-                  key: row.key,
-                  label: localName(row.name, locale),
-                  answered: row.answered,
-                  correct: row.correct,
-                }))}
-              />
-            </Section>
-          </div>
-          <Section title={t('assessments.statistics.errors')}>
-            {data.frequent_errors.length === 0 ? (
-              <p className="text-sm text-fg-muted">{t('assessments.statistics.noErrors')}</p>
-            ) : (
-              <ul className="divide-y divide-border rounded-xl border border-border">
-                {data.frequent_errors.map((row) => (
-                  <li
-                    key={row.structure.id}
-                    className="flex flex-wrap items-center justify-between gap-2 p-3 text-sm"
-                  >
-                    <Link
-                      to={atlasPaths.structure(row.structure.id)}
-                      className="font-medium text-brand hover:underline"
-                    >
-                      {localName(row.structure.name, locale) || row.structure.code}
-                    </Link>
-                    <span className="text-fg-muted">
-                      {t('assessments.statistics.errorsCount', { count: row.errors })} ·{' '}
-                      {formatDate(locale, row.last_error_at)}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Section>
+          {data.advanced_locked ? (
+            <PlusLocked message={t('billing.locked.statistics')} />
+          ) : (
+            <>
+              <div className="grid gap-8 lg:grid-cols-2">
+                <Section title={t('assessments.statistics.bySystem')}>
+                  <RateTable
+                    rows={data.by_system.map((row) => ({
+                      key: row.key,
+                      label: localName(row.name, locale),
+                      answered: row.answered,
+                      correct: row.correct,
+                    }))}
+                  />
+                </Section>
+                <Section title={t('assessments.statistics.byRegion')}>
+                  <RateTable
+                    rows={data.by_region.map((row) => ({
+                      key: row.key,
+                      label: localName(row.name, locale),
+                      answered: row.answered,
+                      correct: row.correct,
+                    }))}
+                  />
+                </Section>
+              </div>
+              <Section title={t('assessments.statistics.errors')}>
+                {data.frequent_errors.length === 0 ? (
+                  <p className="text-sm text-fg-muted">{t('assessments.statistics.noErrors')}</p>
+                ) : (
+                  <ul className="divide-y divide-border rounded-xl border border-border">
+                    {data.frequent_errors.map((row) => (
+                      <li
+                        key={row.structure.id}
+                        className="flex flex-wrap items-center justify-between gap-2 p-3 text-sm"
+                      >
+                        <Link
+                          to={atlasPaths.structure(row.structure.id)}
+                          className="font-medium text-brand hover:underline"
+                        >
+                          {localName(row.structure.name, locale) || row.structure.code}
+                        </Link>
+                        <span className="text-fg-muted">
+                          {t('assessments.statistics.errorsCount', { count: row.errors })} ·{' '}
+                          {formatDate(locale, row.last_error_at)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </Section>
+            </>
+          )}
         </>
       )}
 

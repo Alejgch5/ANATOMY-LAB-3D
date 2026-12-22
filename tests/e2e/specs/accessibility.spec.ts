@@ -130,6 +130,15 @@ const PUBLIC_PAGES: { path: string; ready: (page: Page) => Promise<void> }[] = [
         page.getByRole('button', { name: /^Empezar/ }).or(page.getByText(/Inicia sesión/)),
       ).toBeVisible(),
   },
+  // Planes (Fase 9) y la muestra de una actividad Plus sin el plan.
+  {
+    path: '/plans',
+    ready: (page) => expect(page.getByRole('heading', { name: 'Plus', level: 2 })).toBeVisible(),
+  },
+  {
+    path: '/learning/lessons/ficticio-leccion-capas',
+    ready: (page) => expect(page.getByText('Del plan Plus', { exact: true })).toBeVisible(),
+  },
 ];
 
 for (const theme of ['dark', 'light'] as const) {
@@ -205,6 +214,17 @@ test('sin infracciones en el panel, «Mi progreso» y la configuración (con ses
   await page.goto('/evaluations/statistics');
   await expect(page.getByRole('heading', { name: 'Por tipo de pregunta' })).toBeVisible();
   await audit(page, 'estadísticas de evaluación');
+
+  // Planes y suscripciones (Fase 9): mi plan (Free) y la página del pago simulado.
+  await page.goto('/app/subscription');
+  await expect(page.getByTestId('my-plan')).toHaveText('Free');
+  await audit(page, 'mi plan');
+  await page.goto('/plans');
+  await page.getByRole('button', { name: 'Hazte Plus' }).click();
+  await expect(page.getByRole('button', { name: 'Simular un pago correcto' })).toBeVisible();
+  await audit(page, 'pago simulado');
+  await page.getByRole('button', { name: 'Cancelar' }).click();
+  await expect(page.getByText('Has cancelado el pago: no se ha cobrado nada.')).toBeVisible();
 });
 
 test('sin infracciones en la plataforma universitaria: cursos, panel docente y administración', async ({

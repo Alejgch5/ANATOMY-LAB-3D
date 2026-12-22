@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { offlineActivities } from '../../offline/content';
 import { withOfflineFallback } from '../../offline/fallback';
 import { apiClient } from '../../services/apiClient';
-import { publicClient, unwrap } from '../../services/http';
+import { unwrap } from '../../services/http';
 import { useSessionStore } from '../../stores/session';
 
 /** Tipos con pasos guiados en el visor (un caso clínico se resuelve en las evaluaciones). */
@@ -21,12 +21,26 @@ export function isGuideKind(value: string | undefined): value is GuideKind {
   return GUIDE_KINDS.includes(value as GuideKind);
 }
 
+const ANONYMOUS = 'anonymous';
+
+/**
+ * Las actividades Plus llegan como muestra a quien no tiene el plan (ADR 0048): la respuesta
+ * depende de quién mira. Se piden con el token, si hay sesión, cuando ya se sabe quién es, y
+ * se guardan por persona para no mezclar la muestra con la actividad completa.
+ */
 export const learningKeys = {
-  guides: ['learning', 'guides'] as const,
-  cases: ['learning', 'cases'] as const,
-  item: (kind: GuideKind, slug: string) => ['learning', kind, slug] as const,
+  guides: (viewer = ANONYMOUS) => ['learning', 'guides', viewer] as const,
+  cases: (viewer = ANONYMOUS) => ['learning', 'cases', viewer] as const,
+  item: (kind: GuideKind, slug: string, viewer = ANONYMOUS) =>
+    ['learning', kind, slug, viewer] as const,
   progress: (kind: GuideKind, slug: string) => ['progress', 'activity', kind, slug] as const,
 };
+
+function useViewer() {
+  const status = useSessionStore((state) => state.status);
+  const userId = useSessionStore((state) => state.user?.id ?? null);
+  return { ready: status !== 'unknown', viewer: userId ?? ANONYMOUS };
+}
 
 // Las tres rutas de cada recurso comparten el contrato: se tipan como las de las lecciones.
 type ItemPath = '/api/v1/learning/lessons/{slug}/';
@@ -37,7 +51,7 @@ const progressPath = (kind: GuideKind) =>
 
 async function publishedItems(kinds: LearningKind[]): Promise<LearningItemSummary[]> {
   const page = await unwrap(
-    publicClient.GET('/api/v1/learning/items/', {
+    apiClient.GET('/api/v1/learning/items/', {
       params: { query: { kind: kinds, page_size: 100 } },
     }),
   );
@@ -52,8 +66,10 @@ export interface GuideList {
 
 /** Lecciones, recorridos y disecciones publicados; sin conexión, los de las descargas. */
 export function useGuideActivities() {
+  const { ready, viewer } = useViewer();
   return useQuery({
-    queryKey: learningKeys.guides,
+    queryKey: learningKeys.guides(viewer),
+    enabled: ready,
     queryFn: () =>
       withOfflineFallback<GuideList>(
         async () => ({ items: await publishedItems([...GUIDE_KINDS]), offline: false }),
@@ -67,20 +83,23 @@ export function useGuideActivities() {
 
 /** Casos clínicos publicados (necesitan conexión: los corrige el servidor). */
 export function useClinicalCases(enabled: boolean) {
+  const { ready, viewer } = useViewer();
   return useQuery({
-    queryKey: learningKeys.cases,
+    queryKey: learningKeys.cases(viewer),
     queryFn: () => publishedItems(['CASE']),
-    enabled,
+    enabled: enabled && ready,
   });
 }
 
 /** Detalle de una actividad con sus pasos; sin conexión, el del paquete descargado. */
 export function useLearningItem(kind: GuideKind, slug: string) {
+  const { ready, viewer } = useViewer();
   return useQuery({
-    queryKey: learningKeys.item(kind, slug),
+    queryKey: learningKeys.item(kind, slug, viewer),
+    enabled: ready,
     queryFn: () =>
       withOfflineFallback(
-        () => unwrap(publicClient.GET(itemPath(kind), { params: { path: { slug } } })),
+        () => unwrap(apiClient.GET(itemPath(kind), { params: { path: { slug } } })),
         async () =>
           (await offlineActivities()).find((item) => item.kind === kind && item.slug === slug) ??
           null,

@@ -202,6 +202,11 @@ export const en: Messages = {
     restart: 'Back to the first step',
     offlineList: 'Offline: showing the downloaded activities.',
     downloaded: 'Downloaded',
+    plusBadge: 'Plus',
+    plusLocked:
+      'The full content of this activity is part of the Plus plan. Its cards and its 3D model stay free.',
+    keyStructures: 'Key structures (free cards)',
+    plusCase: 'This case is part of the Plus plan.',
   },
   assessments: {
     title: 'Assessments',
@@ -285,6 +290,17 @@ export const en: Messages = {
       MEDIUM: 'Medium (more memory and download)',
     },
     credits: 'Credits and licenses',
+    plan: 'Plan',
+    planName: '{plan} plan',
+    plans: { FREE: 'Free', PLUS: 'Plus', INSTITUTION: 'Institution' },
+    planSources: {
+      NONE: 'Free plan',
+      SUBSCRIPTION: 'Subscription',
+      MANUAL: 'Granted by the platform',
+      INSTITUTION: 'Included in your institution’s license',
+      STAFF: 'Platform staff',
+    },
+    planUntil: 'Until {date}',
     version: 'Version {version}',
     server: 'Server: {url}',
     pendingBeforeLogout: {
@@ -336,6 +352,7 @@ export const en: Messages = {
       step_out_of_range: 'the step no longer exists',
       future: 'the device date is ahead',
       too_old: 'it was done more than 30 days ago',
+      plus_required: 'the activity is part of the Plus plan',
       invalid: 'the server did not accept the data',
       unknown: 'reason not available',
     },

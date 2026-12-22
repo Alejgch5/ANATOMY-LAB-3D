@@ -74,6 +74,9 @@ function SiteHeader() {
           <NavLink to="/evaluations" className={navLinkClasses}>
             {t('assessments.nav')}
           </NavLink>
+          <NavLink to="/plans" className={navLinkClasses}>
+            {t('billing.nav')}
+          </NavLink>
           {isAuthenticated ? (
             <>
               <NavLink to="/app" end className={navLinkClasses}>

@@ -75,6 +75,7 @@ export function CoursePage() {
             <h1 className="text-3xl font-bold tracking-tight">{data.title}</h1>
             <p className="text-fg-muted">{courseMeta(data, t)}</p>
           </header>
+          {!data.licensed ? <Alert tone="info">{t('billing.institution.readOnly')}</Alert> : null}
           {manages ? <TeacherCourse course={data} /> : <StudentCourse course={data} />}
         </>
       ) : null}

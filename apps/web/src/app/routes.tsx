@@ -4,6 +4,9 @@ import { AttemptPage } from '../features/assessments/AttemptPage';
 import { EvaluationsPage } from '../features/assessments/EvaluationsPage';
 import { StatisticsPage } from '../features/assessments/StatisticsPage';
 import { AtlasHomePage } from '../features/atlas/AtlasHomePage';
+import { PlansPage } from '../features/billing/PlansPage';
+import { SimulatedCheckoutPage } from '../features/billing/SimulatedCheckoutPage';
+import { SubscriptionPage } from '../features/billing/SubscriptionPage';
 import { RegionPage } from '../features/atlas/RegionPage';
 import { SearchPage } from '../features/atlas/SearchPage';
 import { StructurePage } from '../features/atlas/StructurePage';
@@ -53,6 +56,8 @@ export const routes: RouteObject[] = [
       { path: 'library', element: <LibraryPage /> },
       // Laboratorio de evaluación (Fase 6, ADR 0040): evaluaciones públicas; intentos con sesión.
       { path: 'evaluations', element: <EvaluationsPage /> },
+      // Planes (Fase 9, ADR 0048): públicos y sin precios.
+      { path: 'plans', element: <PlansPage /> },
       // Preferencias del navegador; la sección de la cuenta solo aparece con sesión.
       { path: 'settings', element: <SettingsPage /> },
       // Enlaces de los correos: funcionan con o sin sesión abierta.
@@ -76,6 +81,9 @@ export const routes: RouteObject[] = [
           { path: 'app/courses/:courseId', element: <CoursePage /> },
           { path: 'app/invitations', element: <InvitationsPage /> },
           { path: 'app/institutions/:institutionId', element: <InstitutionPage /> },
+          // Mi plan y la página del pago simulado (solo desarrollo; ADR 0049).
+          { path: 'app/subscription', element: <SubscriptionPage /> },
+          { path: 'billing/simulated/:sessionId', element: <SimulatedCheckoutPage /> },
           { path: 'evaluations/attempts/:attemptId', element: <AttemptPage /> },
           { path: 'evaluations/statistics', element: <StatisticsPage /> },
         ],

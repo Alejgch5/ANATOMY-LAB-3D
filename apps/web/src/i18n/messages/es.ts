@@ -1,6 +1,7 @@
 import { atlasEs } from '@anatomy-lab/anatomy-domain/messages';
 
 import { assessmentsEs } from './assessments.es';
+import { billingEs } from './billing.es';
 import { coursesEs } from './courses.es';
 import { learningEs } from './learning.es';
 import { viewerEs } from './viewer.es';
@@ -215,6 +216,7 @@ export const es = {
   learning: learningEs,
   assessments: assessmentsEs,
   courses: coursesEs,
+  billing: billingEs,
 };
 
 /** Estructura que debe cumplir cada catálogo de idioma. */

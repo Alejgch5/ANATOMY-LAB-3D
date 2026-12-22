@@ -136,6 +136,30 @@ describe('pestaña Aprender', () => {
     });
   });
 
+  it('marca lo que es Plus y un caso Plus bloqueado no se empieza', async () => {
+    useSessionStore.setState({ status: 'authenticated', user: USER, accessToken: 'access' });
+    const lockedCase = { ...CASE, access: 'PLUS' as const, locked: true };
+    const plusTour = { ...makeTour(), access: 'PLUS' as const, locked: true };
+    mockFetch()
+      .on('GET', ITEMS, (request: Request) => {
+        const kinds = new URL(request.url).searchParams.getAll('kind');
+        const body = page(kinds.includes('CASE') ? [lockedCase] : [plusTour]);
+        return new Response(JSON.stringify(body), {
+          headers: { 'Content-Type': 'application/json' },
+        });
+      })
+      .on('GET', '/api/v1/assessments/', { body: page([]) })
+      .on('GET', '/api/v1/anatomy/assets/', { body: page([]) });
+
+    await renderWithClient(<LearnScreen />);
+
+    expect(await screen.findByTestId('case-ficticio-caso-nervio-plus')).toHaveTextContent(
+      'Este caso es del plan Plus.',
+    );
+    expect(screen.queryByTestId('case-ficticio-caso-nervio')).toBeNull();
+    expect(screen.getByTestId(`activity-${TOUR_SLUG}`)).toHaveTextContent(/Plus/);
+  });
+
   it('sin tipos de pregunta no empieza la práctica', async () => {
     useSessionStore.setState({ status: 'authenticated', user: USER, accessToken: 'access' });
     mockFetch()

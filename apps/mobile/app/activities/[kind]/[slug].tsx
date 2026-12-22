@@ -1,8 +1,17 @@
+import type { LearningItemDetail } from '@anatomy-lab/api-client';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { ErrorState, LoadingState, Notice } from '../../../src/components';
+import {
+  AppText,
+  Badge,
+  ErrorState,
+  ListItem,
+  LoadingState,
+  Notice,
+  Screen,
+} from '../../../src/components';
 import { trace } from '../../../src/diagnostics';
 import { ActivityPlayer } from '../../../src/features/learning/ActivityPlayer';
 import {
@@ -11,11 +20,43 @@ import {
   useActivityProgress,
   useLearningItem,
 } from '../../../src/features/learning/api';
-import { useT } from '../../../src/i18n';
+import { localized, useLocale, useT } from '../../../src/i18n';
+import { routes } from '../../../src/navigation/routes';
 import { OfflineUnavailableError } from '../../../src/offline/fallback';
 import { pendingActivityProgress } from '../../../src/offline/syncQueue';
 import { useSessionStore } from '../../../src/stores/session';
 import { SPACE } from '../../../src/theme';
+
+/**
+ * Actividad del plan Plus vista sin el plan (ADR 0048): el servidor solo envía la muestra. Se
+ * informa sin vender nada dentro de la app (ADR 0049); las fichas siguen siendo gratuitas.
+ */
+function LockedActivity({ item }: { item: LearningItemDetail }) {
+  const t = useT();
+  const locale = useLocale();
+  const router = useRouter();
+  return (
+    <Screen testID="locked-activity">
+      <View style={styles.badges}>
+        <Badge label={t('learning.plusBadge')} />
+        {item.is_fictitious ? <Badge label={t('common.fictitiousBadge')} tone="warning" /> : null}
+      </View>
+      <AppText variant="title">{localized(item.title, locale)}</AppText>
+      <AppText variant="muted">{localized(item.summary, locale)}</AppText>
+      <Notice tone="info" text={t('learning.plusLocked')} testID="plus-locked" />
+      {item.structures.length > 0 ? (
+        <AppText variant="heading">{t('learning.keyStructures')}</AppText>
+      ) : null}
+      {item.structures.map((structure) => (
+        <ListItem
+          key={structure.id}
+          title={localized(structure.name, locale)}
+          onPress={() => router.push(routes.structure(structure.id))}
+        />
+      ))}
+    </Screen>
+  );
+}
 
 function Activity({ kind, slug, step }: { kind: GuideKind; slug: string; step?: string }) {
   const t = useT();
@@ -57,6 +98,7 @@ function Activity({ kind, slug, step }: { kind: GuideKind; slug: string; step?: 
     trace('actividad: cargando el contenido');
     return <LoadingState />;
   }
+  if (data.locked) return <LockedActivity item={data} />;
   if (!loaded) {
     trace(`actividad: progreso ${progress.status}/${progress.fetchStatus}`);
     if (!started) return <LoadingState />;
@@ -96,4 +138,5 @@ export default function ActivityScreen() {
 
 const styles = StyleSheet.create({
   padded: { padding: SPACE.lg },
+  badges: { flexDirection: 'row', gap: SPACE.xs },
 });

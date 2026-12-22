@@ -100,3 +100,9 @@ export function formatDateTime(iso: string, locale: Locale): string {
     ? `${day}/${month}/${date.getFullYear()} ${time}`
     : `${date.getFullYear()}-${month}-${day} ${time}`;
 }
+
+/** Solo la fecha, con el mismo formato que formatDateTime. */
+export function formatDate(iso: string, locale: Locale): string {
+  const text = formatDateTime(iso, locale);
+  return text === iso ? iso : text.slice(0, text.lastIndexOf(' '));
+}

@@ -46,6 +46,57 @@ describe('cuenta', () => {
     expect(await screen.findByTestId('open-login')).toBeOnTheScreen();
   });
 
+  it('con sesión muestra el plan y de dónde viene, sin vender nada', async () => {
+    await establishSession(session());
+    mockFetch().on('GET', '/api/v1/billing/me/', {
+      body: {
+        plan: 'PLUS',
+        source: 'INSTITUTION',
+        features: ['FUNDAMENTAL_CONTENT', 'COMPLEMENTARY_CONTENT'],
+        subscription: null,
+        institutions: [
+          {
+            id: '50000000-0000-4000-8000-000000000001',
+            name: '[FICTICIO] Universidad de Ejemplo',
+            license: { starts_on: '2026-12-01', ends_on: null, includes_plus: true },
+          },
+        ],
+        billing_available: false,
+      },
+    });
+    await renderWithClient(<AccountScreen />);
+
+    const plan = await screen.findByTestId('my-plan');
+    expect(plan).toHaveTextContent(/Plan Plus/);
+    expect(plan).toHaveTextContent(/Incluido en la licencia de tu institución/);
+    expect(screen.queryByText(/Hazte Plus|Comprar|Suscríbete/)).toBeNull();
+  });
+
+  it('una suscripción muestra hasta cuándo dura', async () => {
+    await establishSession(session());
+    mockFetch().on('GET', '/api/v1/billing/me/', {
+      body: {
+        plan: 'PLUS',
+        source: 'SUBSCRIPTION',
+        features: ['FUNDAMENTAL_CONTENT'],
+        subscription: {
+          plan: 'PLUS',
+          provider: 'simulated',
+          status: 'ACTIVE',
+          current_period_end: '2027-01-21T10:00:00Z',
+          access_until: '2027-01-21T10:00:00Z',
+          cancel_at_period_end: false,
+          created_at: '2026-12-22T10:00:00Z',
+        },
+        institutions: [],
+        billing_available: true,
+      },
+    });
+    await renderWithClient(<AccountScreen />);
+
+    expect(await screen.findByTestId('my-plan')).toHaveTextContent(/Hasta el 21\/01\/2027/);
+  });
+
   it('antes de cerrar la sesión avisa del progreso sin enviar', async () => {
     await establishSession(session());
     useSyncStore.setState({ pending: 2 });

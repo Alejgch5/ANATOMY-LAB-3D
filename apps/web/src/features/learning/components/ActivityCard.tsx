@@ -5,6 +5,7 @@ import { useLocale, useT } from '../../../i18n';
 import { AcademicReviewBadge } from '../../atlas/components/AcademicReviewNotice';
 import { FictitiousBadge } from '../../atlas/components/FictitiousBadge';
 import { localName } from '../../atlas/text';
+import { PlusBadge } from '../../billing/components/PlusLock';
 import { learningPaths } from '../paths';
 import { ProgressStatus } from './ProgressStatus';
 
@@ -26,6 +27,7 @@ export function ActivityCard({
         <span className="font-semibold text-brand">{t(`learning.kinds.${item.kind}`)}</span>
         <span className="text-fg-muted">{t(`learning.levels.${item.level}`)}</span>
         {item.is_fictitious ? <FictitiousBadge /> : null}
+        {item.access === 'PLUS' ? <PlusBadge /> : null}
         <AcademicReviewBadge review={item.academic_review} />
         <ProgressStatus progress={progress} />
       </div>

@@ -1,6 +1,7 @@
 import { atlasEn } from '@anatomy-lab/anatomy-domain/messages';
 
 import { assessmentsEn } from './assessments.en';
+import { billingEn } from './billing.en';
 import { coursesEn } from './courses.en';
 import type { Messages } from './es';
 import { learningEn } from './learning.en';
@@ -215,4 +216,5 @@ export const en: Messages = {
   learning: learningEn,
   assessments: assessmentsEn,
   courses: coursesEn,
+  billing: billingEn,
 };

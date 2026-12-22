@@ -201,6 +201,11 @@ export const es = {
     restart: 'Volver al primer paso',
     offlineList: 'Sin conexión: se muestran las actividades descargadas.',
     downloaded: 'Descargada',
+    plusBadge: 'Plus',
+    plusLocked:
+      'El contenido completo de esta actividad es del plan Plus. Sus fichas y su modelo 3D siguen siendo gratuitos.',
+    keyStructures: 'Estructuras clave (fichas gratuitas)',
+    plusCase: 'Este caso es del plan Plus.',
   },
   assessments: {
     title: 'Evaluaciones',
@@ -284,6 +289,17 @@ export const es = {
       MEDIUM: 'Medio (más memoria y descarga)',
     },
     credits: 'Créditos y licencias',
+    plan: 'Plan',
+    planName: 'Plan {plan}',
+    plans: { FREE: 'Free', PLUS: 'Plus', INSTITUTION: 'Institution' },
+    planSources: {
+      NONE: 'Plan gratuito',
+      SUBSCRIPTION: 'Suscripción',
+      MANUAL: 'Concedido por la plataforma',
+      INSTITUTION: 'Incluido en la licencia de tu institución',
+      STAFF: 'Personal de la plataforma',
+    },
+    planUntil: 'Hasta el {date}',
     version: 'Versión {version}',
     server: 'Servidor: {url}',
     pendingBeforeLogout: {
@@ -335,6 +351,7 @@ export const es = {
       step_out_of_range: 'el paso ya no existe',
       future: 'la fecha del dispositivo está adelantada',
       too_old: 'se hizo hace más de 30 días',
+      plus_required: 'la actividad es del plan Plus',
       invalid: 'el servidor no aceptó los datos',
       unknown: 'motivo no disponible',
     },

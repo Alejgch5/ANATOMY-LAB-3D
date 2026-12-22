@@ -44,6 +44,8 @@ export function makeInstitution(overrides: Partial<Institution> = {}): Instituti
     email_domains: [],
     is_active: true,
     my_roles: ['STUDENT'],
+    licensed: true,
+    license: null,
     ...overrides,
   };
 }
@@ -143,6 +145,7 @@ export function makeCourseDetail(overrides: Partial<CourseDetail> = {}): CourseD
     my_group: GROUP_ID,
     can_teach: false,
     can_administer: false,
+    licensed: true,
     modules: [makeModule()],
     ...overrides,
   };

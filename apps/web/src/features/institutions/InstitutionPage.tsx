@@ -18,6 +18,7 @@ import { courseMeta, percentText, personName } from '../courses/text';
 import {
   MEMBERS_PAGE_SIZE,
   type MemberFilters,
+  downloadInstitutionReport,
   useInstitution,
   useInstitutionCourses,
   useInstitutionInvitations,
@@ -356,6 +357,7 @@ function Statistics({ institution }: { institution: Institution }) {
   return (
     <div className="space-y-6">
       <p className="text-sm text-fg-muted">{t('courses.institution.statistics.privacy')}</p>
+      <ReportDownload institution={institution} />
       {statistics.isPending ? <Spinner label={t('common.loading')} /> : null}
       {statistics.isError ? <Alert tone="error">{describeError(statistics.error, t)}</Alert> : null}
       {data ? (
@@ -437,6 +439,77 @@ function Statistics({ institution }: { institution: Institution }) {
   );
 }
 
+function LicensePanel({ institution }: { institution: Institution }) {
+  const t = useT();
+  const locale = useLocale();
+  const license = institution.license;
+  if (!institution.licensed) {
+    return <Alert tone="info">{t('billing.institution.readOnly')}</Alert>;
+  }
+  if (!license) return null;
+  const period = [
+    t('billing.institution.current', { start: formatDate(locale, license.starts_on) }),
+    license.ends_on
+      ? t('billing.institution.until', { end: formatDate(locale, license.ends_on) })
+      : t('billing.institution.noEnd'),
+  ].join(' ');
+  return (
+    <section
+      aria-label={t('billing.institution.title')}
+      className="space-y-1 rounded-2xl border border-border p-4 text-sm"
+    >
+      <h2 className="font-semibold">{t('billing.institution.title')}</h2>
+      <p>{period}</p>
+      <p>
+        {license.max_students === null
+          ? t('billing.institution.studentsUnlimited', { used: license.students })
+          : t('billing.institution.students', {
+              used: license.students,
+              max: license.max_students,
+            })}
+        {' · '}
+        {license.max_teachers === null
+          ? t('billing.institution.teachersUnlimited', { used: license.teachers })
+          : t('billing.institution.teachers', {
+              used: license.teachers,
+              max: license.max_teachers,
+            })}
+      </p>
+      {license.includes_plus ? (
+        <p className="text-fg-muted">{t('billing.institution.includesPlus')}</p>
+      ) : null}
+    </section>
+  );
+}
+
+function ReportDownload({ institution }: { institution: Institution }) {
+  const t = useT();
+  const [downloading, setDownloading] = useState(false);
+  const [failure, setFailure] = useState<unknown>(null);
+
+  async function download() {
+    setDownloading(true);
+    setFailure(null);
+    try {
+      await downloadInstitutionReport(institution.id);
+    } catch (error) {
+      setFailure(error);
+    } finally {
+      setDownloading(false);
+    }
+  }
+
+  return (
+    <div className="space-y-2">
+      <Button variant="secondary" disabled={downloading} onClick={() => void download()}>
+        {t('billing.institution.report')}
+      </Button>
+      <p className="text-xs text-fg-muted">{t('billing.institution.reportHint')}</p>
+      {failure ? <Alert tone="error">{describeError(failure, t)}</Alert> : null}
+    </div>
+  );
+}
+
 /** Administración de una institución (/app/institutions/:id): sección 12, administración. */
 export function InstitutionPage() {
   const t = useT();
@@ -475,6 +548,7 @@ export function InstitutionPage() {
               </p>
             ) : null}
           </header>
+          {isAdmin ? <LicensePanel institution={data} /> : null}
           {isAdmin ? (
             <Tabs
               label={t('courses.institution.tabsLabel')}

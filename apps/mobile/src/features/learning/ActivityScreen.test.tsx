@@ -114,6 +114,10 @@ describe('actividad guiada en la app', () => {
 
     // Paso guardado (el segundo): sin título propio, se titula con su estructura.
     expect(await screen.findByText('Paso 2 de 3')).toBeOnTheScreen();
+    // Con sesión, la actividad se pide con el token: el servidor decide si es la completa (Plus).
+    expect(fetch.calls.find((call) => call.path === ITEM)?.headers.get('Authorization')).toBe(
+      'Bearer access',
+    );
     expect(screen.getByTestId('step-heading')).toHaveTextContent('[FICTICIO] Músculo de ejemplo');
     expect(screen.getByText('Identifica en este paso')).toBeOnTheScreen();
     await loadViewer();
@@ -170,6 +174,26 @@ describe('actividad guiada en la app', () => {
     expect(screen.getByText('Paso 1 de 3')).toBeOnTheScreen();
     expect(sentCommands().filter((command) => command?.type === 'applyScene')).toHaveLength(3);
     await waitFor(() => expect(queueStatus(USER.id).pending).toBe(0));
+  });
+
+  it('una actividad Plus sin el plan muestra la muestra, sin reproductor ni compra', async () => {
+    useSessionStore.setState({ status: 'anonymous', user: null, accessToken: null });
+    const locked = makeTour({ access: 'PLUS', locked: true, steps: [], objectives: null });
+    mockFetch().on('GET', ITEM, { body: locked });
+
+    await renderWithClient(<ActivityScreen />);
+
+    expect(await screen.findByTestId('plus-locked')).toHaveTextContent(
+      /es del plan Plus. Sus fichas y su modelo 3D siguen siendo gratuitos/,
+    );
+    expect(screen.getByText('Plus')).toBeOnTheScreen();
+    expect(screen.queryByTestId('viewer-webview')).toBeNull();
+    expect(screen.getByText('Estructuras clave (fichas gratuitas)')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByText(locked.structures[0]!.name.es));
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/structures/[id]',
+      params: { id: locked.structures[0]!.id },
+    });
   });
 
   it('sin sesión se puede seguir, pero no se guarda progreso', async () => {

@@ -30,10 +30,25 @@ export interface LearningFilters {
   search?: string;
 }
 
+const ANONYMOUS = 'anonymous';
+
+/**
+ * Las actividades Plus llegan como muestra a quien no tiene el plan (ADR 0048): la respuesta
+ * depende de quién mira. Se guardan por persona y se piden cuando ya se sabe quién es (al
+ * arrancar, la sesión se recupera en segundo plano; sin esperar, la primera petición saldría
+ * sin token y la muestra se quedaría en la caché aunque la persona tenga Plus).
+ */
 export const learningKeys = {
-  items: (filters: LearningFilters) => ['learning', 'items', filters] as const,
-  item: (kind: LearningKind, slug: string) => ['learning', kind, slug] as const,
+  items: (filters: LearningFilters, viewer = ANONYMOUS) =>
+    ['learning', 'items', filters, viewer] as const,
+  item: (kind: LearningKind, slug: string, viewer = ANONYMOUS) =>
+    ['learning', kind, slug, viewer] as const,
 };
+
+function useViewer() {
+  const { status, user } = useSession();
+  return { ready: status !== 'unknown', viewer: user?.id ?? ANONYMOUS };
+}
 
 export const progressKeys = {
   all: ['progress'] as const,
@@ -45,8 +60,10 @@ export const progressKeys = {
 
 /** Actividades publicadas (hasta 100: el catálogo de la fase es pequeño). */
 export function useLearningItems(filters: LearningFilters = {}) {
+  const { ready, viewer } = useViewer();
   return useQuery<LearningItemSummary[]>({
-    queryKey: learningKeys.items(filters),
+    queryKey: learningKeys.items(filters, viewer),
+    enabled: ready,
     queryFn: async () => {
       const page = await unwrap(
         apiClient.GET('/api/v1/learning/items/', {
@@ -83,11 +100,12 @@ const completePath = (kind: LearningKind) =>
   `/api/v1/progress/activities/${KIND_SEGMENTS[kind]}/{slug}/complete/` as CompletePath;
 
 export function useLearningItem(kind: LearningKind | null, slug: string) {
+  const { ready, viewer } = useViewer();
   return useQuery<LearningItemDetail>({
-    queryKey: learningKeys.item(kind ?? 'LESSON', slug),
+    queryKey: learningKeys.item(kind ?? 'LESSON', slug, viewer),
     queryFn: () =>
       unwrap(apiClient.GET(itemPath(kind ?? 'LESSON'), { params: { path: { slug } } })),
-    enabled: kind !== null && slug !== '',
+    enabled: ready && kind !== null && slug !== '',
     staleTime: CONTENT_STALE_MS,
   });
 }

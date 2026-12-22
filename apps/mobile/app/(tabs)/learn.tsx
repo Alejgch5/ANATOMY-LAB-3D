@@ -82,6 +82,7 @@ function Activities() {
               {item.is_fictitious ? (
                 <Badge label={t('common.fictitiousBadge')} tone="warning" />
               ) : null}
+              {item.access === 'PLUS' ? <Badge label={t('learning.plusBadge')} /> : null}
             </View>
           }
           testID={`activity-${item.slug}`}
@@ -142,13 +143,18 @@ function Assessments() {
           <AppText variant="small">
             {t('assessments.questions', { count: item.step_count })}
           </AppText>
-          <Button
-            label={t('assessments.solve')}
-            variant="secondary"
-            disabled={start.isPending}
-            onPress={() => begin({ case: item.slug })}
-            testID={`case-${item.slug}`}
-          />
+          {item.locked ? (
+            // Caso del plan Plus sin el plan: se informa, sin compra dentro de la app (ADR 0049).
+            <Notice tone="info" text={t('learning.plusCase')} testID={`case-${item.slug}-plus`} />
+          ) : (
+            <Button
+              label={t('assessments.solve')}
+              variant="secondary"
+              disabled={start.isPending}
+              onPress={() => begin({ case: item.slug })}
+              testID={`case-${item.slug}`}
+            />
+          )}
         </View>
       ))}
 

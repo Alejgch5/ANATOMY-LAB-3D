@@ -108,6 +108,7 @@ export function makeAttempt(overrides: Partial<Attempt> = {}): Attempt {
     started_at: '2026-12-20T10:00:00Z',
     deadline: null,
     finished_at: null,
+    results_available_at: null,
     is_fictitious: true,
     items,
     ...overrides,

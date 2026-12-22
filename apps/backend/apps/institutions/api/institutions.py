@@ -115,6 +115,10 @@ class InstitutionDetailView(APIView):
 ROLE_FILTER = OpenApiParameter(
     "role", str, OpenApiParameter.QUERY, enum=list(InstitutionRole.values), required=False
 )
+PAGE = OpenApiParameter("page", int, OpenApiParameter.QUERY, required=False)
+PAGE_SIZE = OpenApiParameter(
+    "page_size", int, OpenApiParameter.QUERY, required=False, description="Hasta 100."
+)
 SEARCH = OpenApiParameter(
     "search", str, OpenApiParameter.QUERY, required=False, description="Nombre o correo."
 )
@@ -127,8 +131,8 @@ class MemberListView(APIView):
         tags=TAGS,
         summary="Miembros de la institución",
         description="Solo la administración institucional. Paginada.",
-        parameters=[ROLE_FILTER, SEARCH],
-        responses={200: s.MemberSerializer(many=True), 401: ERROR, 403: ERROR, 404: ERROR},
+        parameters=[ROLE_FILTER, SEARCH, PAGE, PAGE_SIZE],
+        responses={200: s.PaginatedMemberListSerializer, 401: ERROR, 403: ERROR, 404: ERROR},
     )
     def get(self, request: Request, institution_id) -> Response:
         institution = _admin_institution(request, institution_id)

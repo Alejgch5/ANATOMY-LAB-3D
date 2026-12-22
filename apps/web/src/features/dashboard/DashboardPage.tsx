@@ -73,6 +73,9 @@ export function DashboardPage() {
               <Link to="/app/progress" className="text-brand hover:underline">
                 {t('learning.progress.dashboardLink')}
               </Link>
+              <Link to="/app/courses" className="text-brand hover:underline">
+                {t('courses.nav')}
+              </Link>
               <Link to="/library" className="text-brand hover:underline">
                 {t('learning.library.nav')}
               </Link>

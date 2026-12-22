@@ -9,12 +9,16 @@ import { SearchPage } from '../features/atlas/SearchPage';
 import { StructurePage } from '../features/atlas/StructurePage';
 import { SystemPage } from '../features/atlas/SystemPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
+import { CoursePage } from '../features/courses/CoursePage';
+import { CoursesPage } from '../features/courses/CoursesPage';
+import { InvitationsPage } from '../features/courses/InvitationsPage';
 import { ForgotPasswordPage } from '../features/authentication/ForgotPasswordPage';
 import { LoginPage } from '../features/authentication/LoginPage';
 import { RegisterPage } from '../features/authentication/RegisterPage';
 import { ResetPasswordPage } from '../features/authentication/ResetPasswordPage';
 import { VerifyEmailPage } from '../features/authentication/VerifyEmailPage';
 import { RedirectIfAuthenticated, RequireAuth } from '../features/authentication/RouteGuards';
+import { InstitutionPage } from '../features/institutions/InstitutionPage';
 import { LandingPage } from '../features/landing/LandingPage';
 import { ActivityPage } from '../features/learning/ActivityPage';
 import { LearningHomePage } from '../features/learning/LearningHomePage';
@@ -67,6 +71,11 @@ export const routes: RouteObject[] = [
         children: [
           { path: 'app', element: <DashboardPage /> },
           { path: 'app/progress', element: <ProgressPage /> },
+          // Plataforma universitaria (Fase 8, ADR 0045 y 0046): la autorización es del backend.
+          { path: 'app/courses', element: <CoursesPage /> },
+          { path: 'app/courses/:courseId', element: <CoursePage /> },
+          { path: 'app/invitations', element: <InvitationsPage /> },
+          { path: 'app/institutions/:institutionId', element: <InstitutionPage /> },
           { path: 'evaluations/attempts/:attemptId', element: <AttemptPage /> },
           { path: 'evaluations/statistics', element: <StatisticsPage /> },
         ],

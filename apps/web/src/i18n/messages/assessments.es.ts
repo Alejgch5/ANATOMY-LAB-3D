@@ -135,6 +135,9 @@ export const assessmentsEs = {
     viewInModel: 'Ver en el visor 3D',
     again: 'Hacer otra',
     back: 'Volver a las evaluaciones',
+    hidden:
+      'Tus respuestas están guardadas. El profesorado publica los resultados al cerrar el plazo: los verás el {date}.',
+    backToCourse: 'Volver al curso',
   },
   statistics: {
     title: 'Mis resultados y estadísticas',

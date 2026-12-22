@@ -1169,7 +1169,7 @@ export interface paths {
          * Miembros de la institución
          * @description Solo la administración institucional. Paginada.
          */
-        get: operations["institutions_members_list"];
+        get: operations["institutions_members_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1882,6 +1882,12 @@ export interface components {
             passing_percent: number | null;
             is_fictitious: boolean;
         };
+        /** @description Curso al que pertenece una evaluación del curso (ADR 0046). */
+        AssessmentCourseRef: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+        };
         /**
          * @description * `PRACTICE` - Práctica (retroalimentación tras cada respuesta)
          *     * `EXAM` - Examen (retroalimentación al terminar)
@@ -1891,6 +1897,7 @@ export interface components {
         AssessmentRef: {
             slug: string;
             readonly title: components["schemas"]["BilingualText"];
+            readonly course: components["schemas"]["AssessmentCourseRef"] | null;
         };
         Asset: {
             /** Format: uuid */
@@ -3149,6 +3156,15 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["LearningItemSummary"][];
+        };
+        /** @description Página de miembros (misma forma que el resto de listas paginadas de la API). */
+        PaginatedMemberList: {
+            count: number;
+            /** Format: uri */
+            next?: string | null;
+            /** Format: uri */
+            previous?: string | null;
+            results: components["schemas"]["Member"][];
         };
         PaginatedProgressList: {
             /** @example 123 */
@@ -6663,9 +6679,12 @@ export interface operations {
             };
         };
     };
-    institutions_members_list: {
+    institutions_members_retrieve: {
         parameters: {
             query?: {
+                page?: number;
+                /** @description Hasta 100. */
+                page_size?: number;
                 role?: "INSTITUTION_ADMIN" | "STUDENT" | "TEACHER";
                 /** @description Nombre o correo. */
                 search?: string;
@@ -6683,7 +6702,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Member"][];
+                    "application/json": components["schemas"]["PaginatedMemberList"];
                 };
             };
             401: {

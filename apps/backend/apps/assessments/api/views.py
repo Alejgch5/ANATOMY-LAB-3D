@@ -143,7 +143,7 @@ class AttemptListView(generics.ListCreateAPIView):
         if getattr(self, "swagger_fake_view", False):  # generación del esquema OpenAPI
             return Attempt.objects.none()
         return Attempt.objects.filter(user=self.request.user).select_related(
-            "assessment", "asset", "case__published"
+            "assessment__course_item__module__course", "asset", "case__published"
         )
 
 

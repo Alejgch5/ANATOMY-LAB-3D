@@ -180,6 +180,7 @@ def test_an_assessment_is_started_with_its_own_settings(client, lab) -> None:
     body = client.post(ATTEMPTS, {"assessment": "evaluacion-ficticia"}, format="json").json()
 
     assert body["assessment"]["slug"] == "evaluacion-ficticia"
+    assert body["assessment"]["course"] is None  # evaluación pública, sin curso
     assert body["mode"] == "EXAM"
     assert body["passing_percent"] == 75
     assert body["correct_count"] is None  # examen en curso

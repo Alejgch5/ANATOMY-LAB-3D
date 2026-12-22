@@ -61,6 +61,11 @@ def test_only_enrolled_students_start_course_assessments(campus, course, lab, en
     response = start(enrolled, course, item)
     assert response.status_code == 201, response.json()
     assert response.json()["assessment"]["slug"] == item.assessment.slug
+    # El intento enlaza con su curso; también en el historial de intentos.
+    course_ref = {"id": str(course.pk), "title": course.title}
+    assert response.json()["assessment"]["course"] == course_ref
+    history = client_for(enrolled).get(ATTEMPTS).json()["results"]
+    assert history[0]["assessment"]["course"] == course_ref
     # El laboratorio público no la empieza.
     generic = client_for(enrolled).post(ATTEMPTS, {"assessment": item.assessment.slug})
     assert generic.status_code == 404

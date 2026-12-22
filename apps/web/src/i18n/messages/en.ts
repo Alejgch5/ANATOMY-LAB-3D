@@ -1,6 +1,7 @@
 import { atlasEn } from '@anatomy-lab/anatomy-domain/messages';
 
 import { assessmentsEn } from './assessments.en';
+import { coursesEn } from './courses.en';
 import type { Messages } from './es';
 import { learningEn } from './learning.en';
 import { viewerEn } from './viewer.en';
@@ -10,7 +11,7 @@ export const en: Messages = {
   app: {
     name: 'ANATOMY LAB 3D',
     tagline: 'Explore. Understand. Relate. Learn.',
-    devBadge: 'Development build · Phase 6: real anatomy and assessments',
+    devBadge: 'Development build · Phase 8: university platform',
   },
   nav: {
     skipToContent: 'Skip to main content',
@@ -168,7 +169,7 @@ export const en: Messages = {
     loadError: 'Your account details could not be loaded.',
     nextTitle: 'Learning',
     nextText:
-      'Follow lessons, guided tours and guided dissections on the 3D model and browse the library. For now the content is FICTITIOUS test content. Assessments will arrive in Phase 6.',
+      'Follow lessons, guided tours and guided dissections on the 3D model, take assessments and browse the library. Guided activities are FICTITIOUS test content for now. Your university courses are in “My courses”.',
     openLearning: 'Go to learning',
   },
   roles: {
@@ -213,4 +214,5 @@ export const en: Messages = {
   viewer: viewerEn,
   learning: learningEn,
   assessments: assessmentsEn,
+  courses: coursesEn,
 };

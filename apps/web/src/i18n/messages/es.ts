@@ -1,6 +1,7 @@
 import { atlasEs } from '@anatomy-lab/anatomy-domain/messages';
 
 import { assessmentsEs } from './assessments.es';
+import { coursesEs } from './courses.es';
 import { learningEs } from './learning.es';
 import { viewerEs } from './viewer.es';
 
@@ -9,7 +10,7 @@ export const es = {
   app: {
     name: 'ANATOMY LAB 3D',
     tagline: 'Explora. Comprende. Relaciona. Aprende.',
-    devBadge: 'Versión de desarrollo · Fase 6: anatomía real y evaluaciones',
+    devBadge: 'Versión de desarrollo · Fase 8: plataforma universitaria',
   },
   nav: {
     skipToContent: 'Saltar al contenido principal',
@@ -168,7 +169,7 @@ export const es = {
     loadError: 'No se pudieron cargar los datos de tu cuenta.',
     nextTitle: 'Aprendizaje',
     nextText:
-      'Sigue lecciones, recorridos guiados y disecciones guiadas sobre el modelo 3D y consulta la biblioteca. Por ahora el contenido es FICTICIO de prueba. Las evaluaciones llegarán en la Fase 6.',
+      'Sigue lecciones, recorridos guiados y disecciones guiadas sobre el modelo 3D, haz evaluaciones y consulta la biblioteca. Las actividades guiadas son, por ahora, FICTICIAS de prueba. En «Mis cursos» están los cursos de tu universidad.',
     openLearning: 'Ir al aprendizaje',
   },
   roles: {
@@ -213,6 +214,7 @@ export const es = {
   viewer: viewerEs,
   learning: learningEs,
   assessments: assessmentsEs,
+  courses: coursesEs,
 };
 
 /** Estructura que debe cumplir cada catálogo de idioma. */

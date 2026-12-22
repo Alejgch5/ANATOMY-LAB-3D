@@ -137,6 +137,9 @@ export const assessmentsEn: typeof assessmentsEs = {
     viewInModel: 'View in the 3D viewer',
     again: 'Take another',
     back: 'Back to the assessments',
+    hidden:
+      'Your answers are saved. Your teachers publish the results after the deadline: you will see them on {date}.',
+    backToCourse: 'Back to the course',
   },
   statistics: {
     title: 'My results and statistics',

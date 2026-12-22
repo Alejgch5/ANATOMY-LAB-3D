@@ -184,6 +184,13 @@ jobs:
       - name: Datos ficticios para el visor 3D
         run: docker compose exec -T backend python manage.py seed_fictitious_content
 
+      # ...una institución FICTICIA con un curso de ejemplo (Fase 8, ADR 0045); la contraseña
+      # de sus cuentas es la de las pruebas (ficticia, como sus correos de example.com)...
+      - name: Institución ficticia de la plataforma universitaria
+        run: >-
+          docker compose exec -T backend python manage.py seed_fictitious_institution
+          --password Ficticia-Segura-2026!
+
       # ...y con el esqueleto REAL de BodyParts3D 4.0 (Fase 6), que publican las cuentas de
       # desarrollo del paso anterior por el flujo de cuatro ojos (revisión académica pendiente).
       - name: Esqueleto real de BodyParts3D para el visor 3D

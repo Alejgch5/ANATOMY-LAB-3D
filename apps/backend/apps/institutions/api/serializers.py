@@ -70,6 +70,15 @@ class MemberSerializer(serializers.Serializer):
     joined_at = serializers.DateTimeField()
 
 
+class PaginatedMemberListSerializer(serializers.Serializer):
+    """Página de miembros (misma forma que el resto de listas paginadas de la API)."""
+
+    count = serializers.IntegerField()
+    next = serializers.URLField(allow_null=True, required=False)
+    previous = serializers.URLField(allow_null=True, required=False)
+    results = MemberSerializer(many=True)
+
+
 class MemberRolesSerializer(serializers.Serializer):
     roles = serializers.ListField(
         child=serializers.ChoiceField(choices=InstitutionRole.choices), min_length=1

@@ -2882,7 +2882,7 @@ paths:
           description: ''
   /api/v1/institutions/{institution_id}/members/:
     get:
-      operationId: institutions_members_list
+      operationId: institutions_members_retrieve
       description: Solo la administración institucional. Paginada.
       summary: Miembros de la institución
       parameters:
@@ -2892,6 +2892,15 @@ paths:
           type: string
           format: uuid
         required: true
+      - in: query
+        name: page
+        schema:
+          type: integer
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+        description: Hasta 100.
       - in: query
         name: role
         schema:
@@ -2914,9 +2923,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Member'
+                $ref: '#/components/schemas/PaginatedMemberList'
           description: ''
         '401':
           content:
@@ -4747,6 +4754,18 @@ components:
       - system_codes
       - time_limit_minutes
       - title
+    AssessmentCourseRef:
+      type: object
+      description: Curso al que pertenece una evaluación del curso (ADR 0046).
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+      required:
+      - id
+      - title
     AssessmentModeEnum:
       enum:
       - PRACTICE
@@ -4765,7 +4784,13 @@ components:
           allOf:
           - $ref: '#/components/schemas/BilingualText'
           readOnly: true
+        course:
+          allOf:
+          - $ref: '#/components/schemas/AssessmentCourseRef'
+          nullable: true
+          readOnly: true
       required:
+      - course
       - slug
       - title
     Asset:
@@ -7856,6 +7881,28 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/LearningItemSummary'
+    PaginatedMemberList:
+      type: object
+      description: Página de miembros (misma forma que el resto de listas paginadas
+        de la API).
+      properties:
+        count:
+          type: integer
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Member'
+      required:
+      - count
+      - results
     PaginatedProgressList:
       type: object
       required:

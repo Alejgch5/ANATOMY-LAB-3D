@@ -104,6 +104,7 @@ export type InstitutionInvitation = Schemas['Invitation'];
 export type InvitationStatus = Schemas['InvitationStatusEnum'];
 export type InstitutionStatistics = Schemas['InstitutionStatistics'];
 export type UserRef = Schemas['UserRef'];
+export type Person = Schemas['Person'];
 export type CourseStatus = Schemas['CourseStatusEnum'];
 export type CourseRole = Schemas['CourseRoleEnum'];
 export type CourseSummary = Schemas['CourseSummary'];

@@ -82,6 +82,9 @@ function SiteHeader() {
               <NavLink to="/app/progress" className={navLinkClasses}>
                 {t('nav.progress')}
               </NavLink>
+              <NavLink to="/app/courses" className={navLinkClasses}>
+                {t('courses.nav')}
+              </NavLink>
               {user ? (
                 <span className="sr-only">{t('nav.signedInAs', { email: user.email })}</span>
               ) : null}

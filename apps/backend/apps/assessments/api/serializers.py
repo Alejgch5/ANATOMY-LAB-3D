@@ -12,7 +12,14 @@ from apps.core.editorial import AcademicStatus
 from apps.learning.api.serializers import StructureRefSerializer
 
 from .. import services
-from ..choices import GENERATED_KINDS, MODEL_KINDS, AssessmentMode, AttemptStatus, QuestionKind
+from ..choices import (
+    GENERATED_KINDS,
+    MODEL_KINDS,
+    AssessmentMode,
+    AssessmentScope,
+    AttemptStatus,
+    QuestionKind,
+)
 from ..models import Assessment, Attempt, AttemptItem
 
 PRACTICE_MAX_QUESTIONS = 50
@@ -51,13 +58,31 @@ class AssessmentSerializer(serializers.Serializer):
         }
 
 
+class AssessmentCourseRefSerializer(serializers.Serializer):
+    """Curso al que pertenece una evaluación del curso (ADR 0046)."""
+
+    id = serializers.UUIDField()
+    title = serializers.CharField()
+
+
 class AssessmentRefSerializer(serializers.Serializer):
     slug = serializers.SlugField()
     title = serializers.SerializerMethodField()
+    course = serializers.SerializerMethodField()
 
     @extend_schema_field(BilingualTextSerializer)
     def get_title(self, assessment: Assessment) -> dict[str, str]:
         return {"es": assessment.title_es, "en": assessment.title_en or assessment.title_es}
+
+    @extend_schema_field(AssessmentCourseRefSerializer(allow_null=True))
+    def get_course(self, assessment: Assessment) -> dict[str, Any] | None:
+        if assessment.scope != AssessmentScope.COURSE:
+            return None
+        item = getattr(assessment, "course_item", None)
+        if item is None:
+            return None
+        course = item.module.course
+        return {"id": course.pk, "title": course.title}
 
 
 # --- Empezar un intento --------------------------------------------------------------------

@@ -55,3 +55,28 @@ export async function waitForEmailLink(to: string, pathname: string): Promise<st
     .toBe(true);
   return found;
 }
+
+/**
+ * Espera el correo más reciente enviado a `to` con un enlace a `pathname` sin token (por
+ * ejemplo, la invitación de una institución, que lleva a /app/invitations) y devuelve la ruta.
+ */
+export async function waitForEmailPath(to: string, pathname: string): Promise<string> {
+  const recipient = new RegExp(`^To: ${escape(to)}$`, 'm');
+  const link = new RegExp(`https?://[^\\s"<>]+?(${escape(pathname)})(?=[\\s"<>]|$)`, 'm');
+  let found = '';
+  await expect
+    .poll(
+      async () => {
+        const match = (await messages())
+          .reverse()
+          .filter((message) => recipient.test(message))
+          .map((message) => link.exec(message)?.[1])
+          .find(Boolean);
+        found = match ?? '';
+        return found !== '';
+      },
+      { message: `correo a ${to} con un enlace a ${pathname} en ${MAIL_DIR}`, timeout: 30_000 },
+    )
+    .toBe(true);
+  return found;
+}

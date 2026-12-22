@@ -226,7 +226,11 @@ describe('intento (/evaluations/attempts/:id)', () => {
   });
 
   it('en examen guarda sin corregir y muestra el resultado al terminar', async () => {
-    const assessment = { slug: 'spotter-ficticio', title: { es: '[FICTICIO] Examen', en: '' } };
+    const assessment = {
+      slug: 'spotter-ficticio',
+      title: { es: '[FICTICIO] Examen', en: '' },
+      course: null,
+    };
     const attempt = makeAttempt({
       mode: 'EXAM',
       assessment,

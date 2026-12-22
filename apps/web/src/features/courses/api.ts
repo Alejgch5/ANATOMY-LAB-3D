@@ -17,21 +17,9 @@ import { apiClient } from '../../services/apiClient';
 import { unwrap } from '../../services/http';
 import { assessmentKeys } from '../assessments/api';
 import { useSession } from '../authentication/hooks';
+import { courseKeys } from './keys';
 
-/** Claves de caché. Todo lo de un curso cuelga de ['courses', id] para invalidarlo junto. */
-export const courseKeys = {
-  all: ['courses'] as const,
-  mine: ['courses', 'mine'] as const,
-  course: (id: string) => ['courses', 'course', id] as const,
-  detail: (id: string) => ['courses', 'course', id, 'detail'] as const,
-  progress: (id: string) => ['courses', 'course', id, 'progress'] as const,
-  students: (id: string, group: string) => ['courses', 'course', id, 'students', group] as const,
-  gradebook: (id: string, group: string) => ['courses', 'course', id, 'gradebook', group] as const,
-  statistics: (id: string, group: string) =>
-    ['courses', 'course', id, 'statistics', group] as const,
-  institutionTeachers: (institutionId: string) =>
-    ['institutions', institutionId, 'teachers'] as const,
-};
+export { courseKeys };
 
 const groupQuery = (group: string) => (group ? { group } : {});
 
@@ -303,7 +291,8 @@ export async function downloadGradebookCsv(courseId: string, group: string): Pro
   document.body.append(link);
   link.click();
   link.remove();
-  URL.revokeObjectURL(url);
+  // Liberarla en el acto puede cancelar la descarga en algunos navegadores (Firefox).
+  window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
 export function useCourseStatistics(courseId: string, group: string) {

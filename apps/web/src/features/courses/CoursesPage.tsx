@@ -9,7 +9,7 @@ import { TextField } from '../../components/ui/TextField';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import { useT } from '../../i18n';
 import { apiFieldError, describeError } from '../../utils/errors';
-import { useSession } from '../authentication/hooks';
+import { useCurrentUser } from '../authentication/hooks';
 import { useCreateCourse, useMyInstitutions, useMyInvitations } from '../institutions/api';
 import { useJoinCourse, useMyCourses } from './api';
 import { coursePaths } from './paths';
@@ -159,7 +159,8 @@ function CreateCourseForm({ institutions }: { institutions: Institution[] }) {
 export function CoursesPage() {
   const t = useT();
   useDocumentTitle(t('courses.home.title'));
-  const { user } = useSession();
+  // El usuario de la API: se actualiza al verificar el correo (el de la sesión, no).
+  const user = useCurrentUser().data;
   const courses = useMyCourses();
   const institutions = useMyInstitutions().data ?? [];
   const invitations = useMyInvitations(Boolean(user?.email_verified)).data ?? [];

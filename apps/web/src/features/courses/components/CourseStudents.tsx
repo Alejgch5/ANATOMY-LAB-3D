@@ -21,11 +21,7 @@ function JoinCode({ course }: { course: CourseDetail }) {
     <section className="space-y-3 rounded-2xl border border-border p-4">
       <h3 className="text-lg font-semibold">{t('courses.students.joinCodeTitle')}</h3>
       <p className="text-sm text-fg-muted">{t('courses.students.joinCodeHint')}</p>
-      <p
-        className="font-mono text-3xl font-bold tracking-[0.3em]"
-        data-testid="join-code"
-        aria-label={`${t('courses.students.joinCodeTitle')}: ${course.join_code ?? ''}`}
-      >
+      <p className="font-mono text-3xl font-bold tracking-[0.3em]" data-testid="join-code">
         {course.join_code}
       </p>
       <label className="flex items-center gap-2 text-sm">

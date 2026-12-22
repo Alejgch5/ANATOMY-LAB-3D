@@ -59,7 +59,7 @@ test('invitación, curso con evaluación, estudiante con código y calificacione
     await expect(page.getByRole('heading', { name: INSTITUTION, level: 1 })).toBeVisible();
     await page.getByRole('tab', { name: 'Invitaciones' }).click();
     await page.getByLabel('Correo electrónico', { exact: true }).fill(teacherEmail);
-    await page.getByLabel('Rol', { exact: true }).selectOption({ label: 'Docente' });
+    await page.getByRole('combobox', { name: 'Rol' }).selectOption({ label: 'Docente' });
     await page.getByRole('button', { name: 'Enviar la invitación' }).click();
     await expect(page.getByText(`Invitación enviada a ${teacherEmail}.`)).toBeVisible();
     await logout(page);
@@ -67,10 +67,13 @@ test('invitación, curso con evaluación, estudiante con código y calificacione
 
   await test.step('el docente se registra, verifica su correo y acepta la invitación', async () => {
     await register(page, teacherEmail, 'Docente');
-    await page.goto(await waitForEmailLink(teacherEmail, '/verify-email'));
-    await expect(page).toHaveURL('/verify-email');
     // El correo de la invitación lleva a la página de invitaciones (sin token: ADR 0045).
-    await page.goto(await waitForEmailPath(teacherEmail, '/app/invitations'));
+    expect(await waitForEmailPath(teacherEmail, '/app/invitations')).toBe('/app/invitations');
+    await page.goto(await waitForEmailLink(teacherEmail, '/verify-email'));
+    await expect(page.getByText('Correo verificado. ¡Gracias!')).toBeVisible();
+    // Sin recargar la página: la sesión sigue en memoria (el refresco rota la cookie).
+    await page.getByRole('navigation').getByRole('link', { name: 'Mis cursos' }).click();
+    await page.getByRole('link', { name: 'Ver las invitaciones' }).click();
     await expect(page.getByText('Rol: Docente')).toBeVisible();
     await page.getByRole('button', { name: `Aceptar: ${INSTITUTION}` }).click();
     await expect(page.getByText(`Ya formas parte de ${INSTITUTION}.`)).toBeVisible();
@@ -88,7 +91,9 @@ test('invitación, curso con evaluación, estudiante con código y calificacione
     await expect(page.getByRole('heading', { name: MODULE })).toBeVisible();
 
     await page.getByRole('button', { name: `Añadir una actividad: ${MODULE}` }).click();
-    await page.getByLabel('Actividad publicada').selectOption('TOUR:ficticio-recorrido-nervio');
+    await page
+      .getByRole('combobox', { name: 'Actividad publicada' })
+      .selectOption('TOUR:ficticio-recorrido-nervio');
     await page.getByRole('button', { name: 'Añadir', exact: true }).click();
     await expect(
       page.getByRole('heading', { name: '[FICTICIO] Recorrido de ejemplo del nervio' }),

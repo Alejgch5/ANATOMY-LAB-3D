@@ -206,3 +206,76 @@ test('sin infracciones en el panel, «Mi progreso» y la configuración (con ses
   await expect(page.getByRole('heading', { name: 'Por tipo de pregunta' })).toBeVisible();
   await audit(page, 'estadísticas de evaluación');
 });
+
+test('sin infracciones en la plataforma universitaria: cursos, panel docente y administración', async ({
+  page,
+}) => {
+  test.setTimeout(150_000);
+  // Cuentas FICTICIAS de seed_fictitious_institution (la CI fija su contraseña).
+  const login = async (email: string) => {
+    await page.goto('/login');
+    await page.getByLabel('Correo electrónico', { exact: true }).fill(email);
+    await page.getByLabel('Contraseña', { exact: true }).fill('Ficticia-Segura-2026!');
+    await page.getByRole('button', { name: 'Entrar' }).click();
+    await expect(page).toHaveURL('/app');
+  };
+  const logout = async () => {
+    await page.getByRole('button', { name: 'Cerrar sesión' }).click();
+    await expect(page.getByRole('link', { name: 'Iniciar sesión' })).toBeVisible();
+  };
+  const myCourses = () =>
+    page
+      .getByRole('navigation', { name: 'Navegación principal' })
+      .getByRole('link', { name: 'Mis cursos' })
+      .click();
+  const course = '[FICTICIO] Anatomía del miembro superior';
+
+  await login('admin.universidad@example.com');
+  await myCourses();
+  await expect(page.getByRole('heading', { name: 'Crear un curso' })).toBeVisible();
+  await audit(page, 'mis cursos');
+  await page.getByRole('link', { name: 'Administrar [FICTICIO] Universidad de Ejemplo' }).click();
+  await expect(page.getByText(/^\d+ miembros?$/)).toBeVisible();
+  await audit(page, 'miembros de la institución');
+  await page.getByRole('tab', { name: 'Invitaciones' }).click();
+  await expect(page.getByRole('heading', { name: 'Invitaciones enviadas' })).toBeVisible();
+  await audit(page, 'invitaciones de la institución');
+  await page.getByRole('tab', { name: 'Cursos' }).click();
+  await expect(page.getByRole('link', { name: course })).toBeVisible();
+  await audit(page, 'cursos de la institución');
+  await page.getByRole('tab', { name: 'Estadísticas' }).click();
+  await expect(page.getByRole('heading', { name: 'Por curso' })).toBeVisible();
+  await audit(page, 'estadísticas de la institución');
+  await logout();
+
+  await login('docente.universidad@example.com');
+  await myCourses();
+  await page.getByRole('link', { name: course }).click();
+  await expect(page.getByRole('heading', { name: '[FICTICIO] Bloque 1: el brazo' })).toBeVisible();
+  await audit(page, 'contenido del curso (docente)');
+  const tabs: [string, (p: Page) => Promise<void>][] = [
+    [
+      'Estudiantes y grupos',
+      (p) => expect(p.getByText('estudiante.universidad@example.com')).toBeVisible(),
+    ],
+    [
+      'Calificaciones',
+      (p) =>
+        expect(p.getByRole('table', { name: 'Calificaciones de los estudiantes' })).toBeVisible(),
+    ],
+    ['Estadísticas', (p) => expect(p.getByText(/en el curso$/)).toBeVisible()],
+    ['Ajustes', (p) => expect(p.getByRole('heading', { name: 'Datos del curso' })).toBeVisible()],
+  ];
+  for (const [tab, ready] of tabs) {
+    await page.getByRole('tab', { name: tab }).click();
+    await ready(page);
+    await audit(page, `${tab} (docente)`);
+  }
+  await logout();
+
+  await login('estudiante.universidad@example.com');
+  await myCourses();
+  await page.getByRole('link', { name: course }).click();
+  await expect(page.getByRole('button', { name: 'Salir del curso' })).toBeVisible();
+  await audit(page, 'curso (estudiante)');
+});

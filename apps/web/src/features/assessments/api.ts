@@ -12,6 +12,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '../../services/apiClient';
 import { publicClient, unwrap } from '../../services/http';
 import { useSession } from '../authentication/hooks';
+import { courseKeys } from '../courses/keys';
 import { progressKeys } from '../learning/api';
 
 export const assessmentKeys = {
@@ -93,6 +94,11 @@ export function useAttemptActions(id: string) {
     void queryClient.invalidateQueries({ queryKey: assessmentKeys.statistics });
     void queryClient.invalidateQueries({ queryKey: assessmentKeys.attempts });
     void queryClient.invalidateQueries({ queryKey: progressKeys.all });
+    // Avance en los cursos: una evaluación del curso cuenta en él (ADR 0046).
+    void queryClient.invalidateQueries({
+      queryKey: courseKeys.all,
+      predicate: (query) => query.queryKey[3] === 'progress',
+    });
   };
   return {
     open: useMutation({

@@ -9,7 +9,7 @@ import { useLocale, useT } from '../../i18n';
 import { describeError } from '../../utils/errors';
 import { formatDate } from '../../utils/format';
 import { EmailVerificationNotice } from '../authentication/EmailVerificationNotice';
-import { useSession } from '../authentication/hooks';
+import { useCurrentUser } from '../authentication/hooks';
 import { useAnswerInvitation, useMyInvitations } from '../institutions/api';
 import { coursePaths } from './paths';
 import { personName } from './text';
@@ -19,8 +19,11 @@ export function InvitationsPage() {
   const t = useT();
   const locale = useLocale();
   useDocumentTitle(t('courses.invitations.title'));
-  const { user } = useSession();
-  const verified = Boolean(user?.email_verified);
+  // El usuario de la API: se actualiza al verificar el correo (el de la sesión, no).
+  const user = useCurrentUser().data;
+  const verified = user?.email_verified === true;
+  // Mientras se carga el usuario no se sabe: el aviso solo sale si el correo está sin verificar.
+  const unverified = user !== undefined && !user.email_verified;
   const invitations = useMyInvitations(verified);
   const { accept, decline } = useAnswerInvitation();
   const [outcome, setOutcome] = useState<string | null>(null);
@@ -33,7 +36,7 @@ export function InvitationsPage() {
         <h1 className="text-3xl font-bold tracking-tight">{t('courses.invitations.title')}</h1>
         <p className="text-fg-muted">{t('courses.invitations.description')}</p>
       </header>
-      {!verified ? (
+      {unverified ? (
         <>
           <Alert tone="info">{t('courses.invitations.verifyFirst')}</Alert>
           <EmailVerificationNotice />

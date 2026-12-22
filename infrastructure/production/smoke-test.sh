@@ -5,9 +5,10 @@
 #
 #   smoke-test.sh <url_base> <host>
 #   p. ej.: smoke-test.sh http://localhost:8080 anatomylab.example.com
+#           smoke-test.sh https://anatomylab.example.com anatomylab.example.com
 #
-# Con una URL HTTPS de verdad, la cabecera X-Forwarded-Proto la pone la CDN; aquí se envía para
-# simular que la petición llegó por HTTPS.
+# Por HTTP (detrás de la CDN), la cabecera X-Forwarded-Proto simula que la petición llegó por
+# HTTPS. ADMIN_PATH: ruta de la administración (DJANGO_ADMIN_URL; por defecto admin/).
 set -euo pipefail
 
 base="${1:?Uso: smoke-test.sh <url_base> <host>}"
@@ -29,7 +30,7 @@ headers_of() { curl -fsS -o /dev/null -D - "$@" | tr -d '\r'; }
 has() { grep -qi -- "$2" <<< "$1" && echo 1 || echo 0; }
 
 # --- Web estática -----------------------------------------------------------------------------
-check "/healthz responde" "$(curl -fsS "$base/healthz" | grep -q ok && echo 1 || echo 0)"
+check "/healthz responde" "$(grep -q ok <<< "$(curl -fsS "$base/healthz")" && echo 1 || echo 0)"
 index="$(headers_of "${https[@]}" "$base/")"
 check "la CSP llega con la web" "$(has "$index" "content-security-policy: default-src 'self'")"
 check "la CSP admite WebAssembly" "$(has "$index" "script-src 'self' 'wasm-unsafe-eval'")"
@@ -55,13 +56,21 @@ check "el X-Request-ID llega de punta a punta" "$(has "$health" "x-request-id: h
 check "HSTS en la API" "$(has "$health" "strict-transport-security: max-age=")"
 live="$(curl -fsS "${https[@]}" "$base/api/v1/health/live/")"
 check "salud de vida" "$(has "$live" '"status":"ok"')"
-admin="$(curl -s -o /dev/null -w '%{http_code}' "${https[@]}" "$base/admin/login/")"
+admin_path="${ADMIN_PATH:-admin/}"
+admin="$(curl -s -o /dev/null -w '%{http_code}' "${https[@]}" "$base/${admin_path}login/")"
 check "la administración responde por el proxy" "$([ "$admin" = "200" ] && echo 1 || echo 0)"
 static="$(headers_of "${https[@]}" "$base/static/admin/css/base.css")"
 check "WhiteNoise sirve los estáticos de la administración" "$(has "$static" "content-type: text/css")"
-redirect="$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -H "Host: $host" \
-  "$base/api/v1/users/me/")"
-check "HTTP se redirige a HTTPS" "$(has "$redirect" "301 https://$host/")"
+if [[ "$base" == https://* ]]; then
+  # Detrás de un proxy con TLS propio (Caddy en la demostración): él redirige el puerto 80.
+  redirect="$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "http://$host/api/v1/users/me/")"
+  check "HTTP se redirige a HTTPS" \
+    "$(grep -qE "^30[18] https://$host/" <<< "$redirect" && echo 1 || echo 0)"
+else
+  redirect="$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -H "Host: $host" \
+    "$base/api/v1/users/me/")"
+  check "HTTP se redirige a HTTPS" "$(has "$redirect" "301 https://$host/")"
+fi
 
 if [ "$failures" -gt 0 ]; then
   echo "$failures comprobaciones fallidas." >&2

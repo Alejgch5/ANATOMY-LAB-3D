@@ -143,7 +143,7 @@ for entry in $PORTS; do
   port="${entry%%:*}" service="${entry#*:}"
   in_use=""
   if command -v ss >/dev/null 2>&1; then
-    ss -ltnH "sport = :$port" 2>/dev/null | grep -q . && in_use="sí"
+    grep -q . <<< "$(ss -ltnH "sport = :$port" 2>/dev/null)" && in_use="sí"
   elif command -v lsof >/dev/null 2>&1; then
     lsof -nP -iTCP:"$port" -sTCP:LISTEN >/dev/null 2>&1 && in_use="sí"
   fi

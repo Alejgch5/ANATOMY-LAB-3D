@@ -203,6 +203,44 @@ errores de consola.
 [README](../../README.md), el registro de decisiones y el
 [informe de la Fase 9](PHASE_9_REPORT.md) (resultado final de su CI).
 
+## Demostración pública e integración en main (22-12-2026)
+
+Tras el cierre, el responsable pidió dejarlo todo listo para enseñarlo y decidió: **demostración
+pública en internet** en un **servidor con Docker** que crea él, con una **dirección gratuita**
+(sslip.io), con **todo el contenido** (los ejemplos FICTICIOS marcados) y con **cuentas de
+demostración**; y **fusionar la PR #2 en main** con la CI en verde
+([ADR 0055](../decisions/0055-demostracion-publica.md), [DEMO](../DEMO.md)).
+
+- **Ajustes `config.settings.demo`**: los de producción con tres excepciones (datos FICTICIOS,
+  pago simulado con clave aleatoria y correos descartados sin exigir confirmación). La orden
+  **`setup_demo`** (idempotente, solo en la demostración) carga los ejemplos, la universidad de
+  ejemplo con sus cuentas, la anatomía real y la cuenta del responsable, y deja sin contraseña las
+  cuentas editoriales ficticias.
+- **Infraestructura** (`infrastructure/demo/`): superposición del compose con **Caddy** (HTTPS
+  automático) y los modelos 3D servidos por la web en `/modelos/`; **instalador de un comando**
+  (`install.sh`, dentro de `main()` para que `curl … | sudo bash` no pierda líneas), `update.sh`
+  y `reset.sh` con su temporizador de systemd.
+- **Verificación local** (como en un servidor, con `localhost` y la CA local de Caddy): el
+  instalador completo (también por tubería), con 2427 estructuras y 6 activos publicados; los 4
+  modelos reales y el ficticio servidos desde `/modelos/` con `model/gltf-binary` y su SHA-256;
+  la prueba de humo (17 de 17, administración en su ruta aleatoria y redirección de Caddy a
+  HTTPS); **13 de 13 E2E en el navegador por HTTPS con la CSP vigilada** (visor con los cuatro
+  modelos reales, aprendizaje, pago simulado); las cuentas de demostración entran y las
+  editoriales no; el **reinicio** borró las 2 cuentas que crearon las E2E (9 → 7) y la
+  **actualización** conservó los secretos y no volvió a importar nada.
+- **Pruebas nuevas**: el backend pasa a **580 pruebas** (97,28 % de cobertura): 10 de la
+  demostración (`tests/core/test_demo.py`) y las de la ruta de la administración; el trabajo
+  «Demostración pública» de la CI y `shellcheck` en «Seguridad».
+- **Hallazgos**: 12. **La administración en una ruta no predecible quedaba inaccesible en producción**: la web
+  solo reenvía `/api/`, `/admin/` y `/static/` al backend, y la guía recomendaba
+  `gestion-xxxxxxxx/`. Producción exige ahora que cuelgue de `admin/`
+  (`admin/gestion-xxxxxxxx/`), con pruebas, y la prueba de humo admite la ruta. 13. **Dos comprobaciones con `curl | grep -q` bajo `pipefail`** (prueba de humo y verificación
+  del entorno) podían fallar aunque el texto estuviera, si `grep` terminaba antes que `curl`:
+  corregidas (lo detectó shellcheck, que ahora pasa en la CI).
+
+Lo que queda para enseñarlo: que el responsable cree el servidor (Ubuntu 24.04, 2 vCPU, 4 GB,
+puertos 22, 80 y 443) y pegue el comando de [DEMO](../DEMO.md).
+
 ## Ejecuciones de la CI
 
 | Commit    | Ejecución   | Resultado                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
@@ -287,6 +325,8 @@ Problemas encontrados y corregidos al probar la producción de verdad:
   se ejecutaron de principio a fin en local y la CI los ejecuta en cada envío.
 
 ## Siguiente paso
+
+Para enseñarlo: crear el servidor y pegar el comando de instalación de [DEMO](../DEMO.md).
 
 Revisión de la fase por el responsable y sus decisiones para el lanzamiento (proveedores,
 cuentas y secretos). Con ellas: escribir el flujo de despliegue, desplegar en _staging_, hacer

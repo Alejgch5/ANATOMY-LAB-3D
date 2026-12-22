@@ -113,6 +113,15 @@ SECURE_REDIRECT_EXEMPT = [r"^api/v1/health/"]
 
 API_DOCS_ENABLED = env.bool("API_DOCS_ENABLED", default=False)
 
+# La web de producción solo reenvía /api/, /admin/ y /static/ al backend (el Nginx de la imagen
+# web o la regla equivalente de la CDN; ADR 0052): una administración fuera de /admin/ quedaría
+# inaccesible. Ruta no predecible: DJANGO_ADMIN_URL=admin/<algo-aleatorio>/.
+if not DJANGO_ADMIN_URL.startswith("admin/"):
+    raise ImproperlyConfigured(
+        "DJANGO_ADMIN_URL debe empezar por admin/ (p. ej., admin/gestion-xxxxxxxx/): la web "
+        f"solo reenvía /api/, /admin/ y /static/ al backend (ahora: «{DJANGO_ADMIN_URL}»)."
+    )
+
 # --- Estáticos de la administración (ADR 0052) ---------------------------------------------------
 STORAGES = PRODUCTION_STORAGES
 MIDDLEWARE = list(MIDDLEWARE)

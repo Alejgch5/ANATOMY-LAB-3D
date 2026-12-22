@@ -12,6 +12,8 @@ import { defineConfig, devices, type Project } from '@playwright/test';
  *  - E2E_BROWSERS: navegadores separados por comas (chromium, firefox, webkit). Por defecto,
  *    solo Chromium: en local se prueba con Chromium y la CI de GitHub Actions ejecuta los
  *    tres (decisión del responsable del 13-12-2026).
+ *  - E2E_IGNORE_HTTPS_ERRORS=1: acepta certificados que el navegador no conoce. Solo para
+ *    probar la demostración (ADR 0055) en local o en la CI, con la CA local de Caddy.
  */
 const baseURL = process.env.E2E_BASE_URL ?? 'http://localhost:5173';
 const executablePath = process.env.E2E_CHROMIUM_EXECUTABLE || undefined;
@@ -60,6 +62,7 @@ export default defineConfig({
   reporter: isCI ? [['list'], ['html', { open: 'never' }]] : [['list']],
   use: {
     baseURL,
+    ignoreHTTPSErrors: process.env.E2E_IGNORE_HTTPS_ERRORS === '1',
     locale: 'es-ES',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',

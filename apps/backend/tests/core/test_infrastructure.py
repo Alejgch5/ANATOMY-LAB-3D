@@ -294,13 +294,21 @@ def test_the_image_build_collects_hashed_and_compressed_static_files(tmp_path) -
 
 @pytest.mark.parametrize(
     ("value", "expected"),
-    [("", "admin/"), ("  ", "admin/"), ("/gestion-9x/", "gestion-9x/"), ("panel", "panel/")],
+    [("", "admin/"), ("  ", "admin/"), ("/admin/gestion-9x/", "admin/gestion-9x/")],
 )
 def test_a_blank_admin_url_never_mounts_the_admin_at_the_root(value, expected) -> None:
     # Montada en la raíz, su vista final redirigiría la API al inicio de sesión.
     result = run_production_python("print(settings.DJANGO_ADMIN_URL)", DJANGO_ADMIN_URL=value)
     assert result.returncode == 0, result.stderr
     assert result.stdout.strip() == expected
+
+
+@pytest.mark.parametrize("value", ["gestion-9x/", "panel", "administracion/"])
+def test_production_refuses_an_admin_outside_admin(value) -> None:
+    # La web solo reenvía /api/, /admin/ y /static/ al backend: fuera de /admin/, inaccesible.
+    result = run_production_python("print(settings.DJANGO_ADMIN_URL)", DJANGO_ADMIN_URL=value)
+    assert result.returncode != 0
+    assert "DJANGO_ADMIN_URL debe empezar por admin/" in result.stderr
 
 
 def test_production_deploy_checks_pass_at_warning_level() -> None:

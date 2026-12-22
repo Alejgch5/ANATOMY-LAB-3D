@@ -46,6 +46,8 @@ omit = [
   "config/wsgi.py",
   "config/settings/development.py",
   "config/settings/production.py",
+  # Se prueban en subprocesos (tests/core/test_infrastructure.py y test_demo.py).
+  "config/settings/demo.py",
 ]
 
 [tool.coverage.report]

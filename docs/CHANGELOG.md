@@ -15,6 +15,14 @@ los proveedores, el dominio y los secretos los decide y crea el responsable.
 
 #### Añadido
 
+- **Demostración pública** ([ADR 0055](decisions/0055-demostracion-publica.md),
+  [DEMO](DEMO.md)): `infrastructure/demo/install.sh` la instala en un servidor Ubuntu con un solo
+  comando (Docker, secretos generados en el servidor, imágenes de producción, Caddy con HTTPS
+  automático en `<ip>.sslip.io`, anatomía real y ejemplos FICTICIOS, cuentas de demostración e
+  instantánea), con `update.sh` y el reinicio nocturno `reset.sh`. Ajustes `config.settings.demo`
+  (producción con los ejemplos, el pago simulado y sin correos) y la orden `setup_demo`. La CI lo
+  prueba en cada envío (trabajo «Demostración pública»).
+- `shellcheck` de todos los scripts de shell en el trabajo «Seguridad» de la CI.
 - **Imágenes de producción** ([ADR 0052](decisions/0052-imagenes-de-produccion.md)): backend con
   Gunicorn y WhiteNoise (uid 10001, salud HTTP con `manage.py healthcheck --http`) y web con
   Nginx sin privilegios (SPA, caché por tipo de archivo, `.glb` y `.wasm` con su tipo, proxy a
@@ -49,7 +57,12 @@ los proveedores, el dominio y los secretos los decide y crea el responsable.
   entrar una vez.
 - El script que aplica el tema antes de pintar pasa de `index.html` a `/theme-init.js` (la CSP
   no admite scripts en línea).
-- `DJANGO_ADMIN_URL` vacía equivale a `admin/`: la administración nunca se monta en la raíz.
+- `DJANGO_ADMIN_URL` vacía equivale a `admin/`: la administración nunca se monta en la raíz. Y
+  producción exige que cuelgue de `admin/` (p. ej., `admin/gestion-xxxxxxxx/`): la web solo
+  reenvía `/api/`, `/admin/` y `/static/` al backend, así que fuera de ahí era inaccesible.
+- La prueba de humo de producción admite una URL HTTPS detrás de un proxy con TLS propio y la
+  ruta de la administración (`ADMIN_PATH`); dos comprobaciones con `grep -q` en tubería dejan de
+  depender de una carrera con `pipefail`.
 - Producción calla el aviso W021 de `check --deploy` solo mientras la precarga HSTS esté
   desactivada, para que cualquier otro aviso haga fallar la comprobación.
 - La página de planes reserva el sitio de las tarjetas mientras cargan (sin saltos).

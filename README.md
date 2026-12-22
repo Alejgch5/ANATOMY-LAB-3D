@@ -4,9 +4,10 @@ Plataforma universitaria integral para estudiar anatomía humana con modelos
 tridimensionales interactivos y académicamente fundamentados. Web, Android e iOS.
 _Explora. Comprende. Relaciona. Aprende._
 
-> **Estado: Fase 10 completada en lo técnico: producto preparado para el lanzamiento, sin
-> desplegar.** Elegir los proveedores, el dominio y crear las cuentas y los secretos es una
-> decisión del responsable ([DEPLOYMENT](docs/DEPLOYMENT.md)).
+> **Estado: Fase 10 completada en lo técnico: producto preparado para el lanzamiento.** La
+> **demostración pública** se instala en un servidor con un solo comando
+> ([DEMO](docs/DEMO.md)); la producción sigue pendiente de los proveedores, el dominio y los
+> secretos que decida el responsable ([DEPLOYMENT](docs/DEPLOYMENT.md)).
 >
 > - **Producción** (Fase 10): imágenes de contenedor del backend (Gunicorn) y de la web (Nginx con
 >   una CSP estricta), compose para un servidor, registros JSON con identificador de petición,
@@ -120,6 +121,7 @@ docs                 Documentación del proyecto
 | [CONTRIBUTING](docs/CONTRIBUTING.md)              | Cómo contribuir                                                                 |
 | [DEPLOYMENT](docs/DEPLOYMENT.md)                  | Despliegue: artefactos, proveedores, variables y pasos                          |
 | [OPERATIONS](docs/OPERATIONS.md)                  | Manual de operación: salud, registros, alertas, incidentes y copias             |
+| [DEMO](docs/DEMO.md)                              | Demostración pública: crear el servidor, instalar con un comando y mantenerla   |
 | [TESTING](docs/TESTING.md)                        | Estrategia de pruebas                                                           |
 | [CHANGELOG](docs/CHANGELOG.md)                    | Historial de cambios                                                            |
 | [Decisiones (ADR)](docs/decisions/README.md)      | Registro de decisiones de arquitectura                                          |

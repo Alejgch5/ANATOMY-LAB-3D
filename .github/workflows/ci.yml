@@ -408,6 +408,72 @@ jobs:
         if: always()
         run: docker compose --profile autonomo --profile release down -v
 
+  demo:
+    # La demostración pública (ADR 0055) como en un servidor: el instalador de un comando
+    # construye las imágenes, genera los secretos, arranca todo detrás de Caddy y carga los datos;
+    # después, las E2E en el navegador por HTTPS con la CSP vigilada y el reinicio nocturno. Con
+    # localhost, Caddy firma con su CA local en lugar de Let's Encrypt.
+    name: Demostración pública (instalador, HTTPS, datos y reinicio)
+    needs: [backend, frontend]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Instalar Playwright y Chromium
+        run: |
+          pnpm install --frozen-lockfile --filter @anatomy-lab/e2e
+          pnpm --filter @anatomy-lab/e2e exec playwright install --with-deps chromium
+
+      - name: Instalador de un comando
+        run: >-
+          sudo env DEMO_DIR="$GITHUB_WORKSPACE" DEMO_DOMAIN=localhost DEMO_SKIP_DOCKER_INSTALL=1
+          DEMO_SKIP_TIMERS=1 DEMO_STATE_DIR="$RUNNER_TEMP/demo" infrastructure/demo/install.sh
+
+      - name: E2E por HTTPS con la CSP vigilada (modelos reales desde /modelos/)
+        run: >-
+          pnpm --filter @anatomy-lab/e2e exec playwright test specs/landing-and-status.spec.ts
+          specs/viewer.spec.ts specs/body.spec.ts specs/hra.spec.ts specs/learning.spec.ts
+          specs/billing.spec.ts
+        env:
+          E2E_BASE_URL: https://localhost
+          E2E_IGNORE_HTTPS_ERRORS: '1'
+          E2E_FAIL_ON_CSP: '1'
+
+      # Las E2E han creado cuentas: el reinicio nocturno las borra y devuelve la instalación.
+      - name: Reinicio nocturno desde la instantánea
+        working-directory: infrastructure/production
+        run: |
+          users() { sudo docker compose exec -T db psql -U anatomy_lab -d anatomy_lab -tAc 'select count(*) from users'; }
+          before="$(users)"
+          sudo env DEMO_DIR="$GITHUB_WORKSPACE" DEMO_STATE_DIR="$RUNNER_TEMP/demo" ../demo/reset.sh
+          after="$(users)"
+          echo "Cuentas: $before antes del reinicio, $after después."
+          [ "$after" -lt "$before" ] || { echo "::error::El reinicio no ha devuelto la instalación"; exit 1; }
+          password="$(sudo grep -E '^DEMO_PASSWORD=' .env | cut -d= -f2-)"
+          sudo cat "$RUNNER_TEMP/demo/ca-local.crt" > "$RUNNER_TEMP/ca-demo.crt"
+          curl -fsS --cacert "$RUNNER_TEMP/ca-demo.crt" -o /dev/null \
+            -H 'X-Requested-With: XMLHttpRequest' -H 'Content-Type: application/json' \
+            -d "{\"email\":\"estudiante.universidad@example.com\",\"password\":\"$password\"}" \
+            https://localhost/api/v1/auth/login/
+
+      - name: Registros de la demostración
+        if: failure()
+        working-directory: infrastructure/production
+        run: sudo docker compose logs --no-color --tail=200
+
+      - name: Detener la demostración
+        if: always()
+        working-directory: infrastructure/production
+        run: sudo docker compose down -v || true
+
   security:
     # Seguridad de la cadena de suministro (Fase 10): secretos en todo el historial y avisos de
     # las dependencias de Python y JavaScript (los aceptados, con su motivo, en
@@ -424,6 +490,12 @@ jobs:
         run: >-
           docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.30.1
           git /repo --redact --no-banner --config /repo/.gitleaks.toml
+
+      # Los scripts de despliegue, copias y demostración corren como root en los servidores.
+      - name: Scripts de shell (shellcheck)
+        run: >-
+          git ls-files -z '*.sh' | xargs -0 docker run --rm -v "$PWD:/mnt:ro" -w /mnt
+          koalaman/shellcheck:v0.12.0 --severity=warning
 
       - uses: actions/setup-python@v6
         with:

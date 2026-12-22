@@ -92,7 +92,7 @@ Plantilla completa: [`infrastructure/production/.env.example`](../infrastructure
 | `REDIS_URL`, `CELERY_BROKER_URL`                                                                    | Sí                  | Bases de datos distintas de Redis o instancias separadas                                                                                                                                                                                                                                         |
 | `DJANGO_USE_X_FORWARDED_PROTO=true`                                                                 | Sí (detrás de TLS)  | La CDN termina TLS; Nginx reenvía `X-Forwarded-Proto`                                                                                                                                                                                                                                            |
 | `DJANGO_NUM_PROXIES`                                                                                | Sí                  | Proxies de confianza delante de Django: **2** con CDN + Nginx de la imagen web (forma A), 1 sin CDN. Sin él, producción no arranca: la IP de los límites de peticiones se tomaría de `X-Forwarded-For` tal como llega                                                                            |
-| `DJANGO_ADMIN_URL`                                                                                  | Recomendable        | Ruta no predecible para la administración. Vacía o sin definir: `admin/` (nunca se monta en la raíz)                                                                                                                                                                                             |
+| `DJANGO_ADMIN_URL`                                                                                  | Recomendable        | Ruta no predecible para la administración, **siempre bajo `admin/`** (p. ej., `admin/gestion-xxxxxxxx/`): la web solo reenvía `/api/`, `/admin/` y `/static/` al backend, y producción no arranca con otra. Vacía o sin definir: `admin/`                                                        |
 | `JWT_SIGNING_KEY`                                                                                   | Opcional            | Clave de firma separada de `SECRET_KEY`                                                                                                                                                                                                                                                          |
 | `DJANGO_SECURE_HSTS_SECONDS`, `DJANGO_SECURE_HSTS_INCLUDE_SUBDOMAINS`, `DJANGO_SECURE_HSTS_PRELOAD` | Opcional            | Por defecto: 1 año, subdominios sí, precarga no (difícil de revertir; activarla es una decisión)                                                                                                                                                                                                 |
 | `DJANGO_SECURE_SSL_REDIRECT`                                                                        | Opcional            | Por defecto `true`. Las rutas de salud (`/api/v1/health/...`) no se redirigen, para las comprobaciones internas                                                                                                                                                                                  |
@@ -119,6 +119,13 @@ origen). `ANATOMY_ALLOW_FICTITIOUS_CONTENT` no se configura: producción lo fuer
 
 Los secretos se guardan en el gestor del proveedor (o en los secretos de GitHub Actions para el
 despliegue), nunca en el repositorio. La CI busca secretos en todo el historial con gitleaks.
+
+## Demostración pública
+
+Para enseñar el producto antes de la producción hay una demostración que se instala en un
+servidor con un solo comando, con los ejemplos FICTICIOS, el pago simulado, HTTPS automático y
+reinicio nocturno: ver [DEMO](DEMO.md) ([ADR 0055](decisions/0055-demostracion-publica.md)).
+Usa estas mismas imágenes y este compose, con una superposición.
 
 ## Forma A: un servidor con Docker
 

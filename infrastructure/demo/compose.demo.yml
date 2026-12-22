@@ -1,0 +1,58 @@
+# Demostración pública (ADR 0055): superposición del compose de producción para un solo
+# servidor. Caddy pone HTTPS automático (Let's Encrypt) delante de la web; los modelos 3D se
+# sirven desde la propia web en /modelos/ (mismo origen); el backend, el worker y beat usan los
+# ajustes de la demostración. El instalador (install.sh) la deja en COMPOSE_FILE, así que dentro
+# de infrastructure/production basta `docker compose ps`, `logs`, etc.
+name: anatomy-lab-3d-demo
+
+x-demo-settings: &demo-settings
+  DJANGO_SETTINGS_MODULE: config.settings.demo
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_healthy
+    ports:
+      - '80:80'
+      - '443:443'
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    volumes:
+      # Certificados y cuenta de Let's Encrypt: se conservan entre reinicios.
+      - caddy-data:/data
+      - caddy-config:/config
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+
+  web:
+    volumes:
+      # Los modelos 3D versionados del repositorio (rutas con versión: caché inmutable).
+      - ../../apps/web/dev-assets:/usr/share/nginx/html/modelos:ro
+
+  backend:
+    environment: *demo-settings
+  worker:
+    environment: *demo-settings
+  beat:
+    environment: *demo-settings
+  migrate:
+    environment: *demo-settings
+
+configs:
+  caddyfile:
+    content: |
+      ${DEMO_DOMAIN:?Falta DEMO_DOMAIN en .env} {
+        reverse_proxy web:8080
+      }
+
+volumes:
+  caddy-data:
+  caddy-config:

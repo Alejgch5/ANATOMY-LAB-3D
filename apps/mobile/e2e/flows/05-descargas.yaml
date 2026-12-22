@@ -6,6 +6,12 @@ name: Descargas sin conexión
 - runFlow: ../subflows/app-lista.yaml
 - tapOn:
     id: tab-account
+# El plan llega después de abrir la cuenta y la alarga: se espera antes de tocar (ver 07).
+- extendedWaitUntil:
+    visible:
+      id: my-plan
+    timeout: 60000
+- waitForAnimationToEnd
 - tapOn:
     id: open-downloads
 - extendedWaitUntil:

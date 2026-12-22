@@ -6,6 +6,18 @@ name: Reconexión y sincronización
 - runFlow: ../subflows/app-lista.yaml
 - tapOn:
     id: tab-account
+# Al reconectar, la cuenta cambia de tamaño: desaparecen los avisos «sin conexión» y «progreso
+# pendiente» y aparece el plan. Se espera a que termine antes de tocar: en un iOS lento, el plan
+# llegó durante el toque y «Cerrar sesión» ocupó el sitio de «Descargas sin conexión».
+- extendedWaitUntil:
+    notVisible:
+      id: pending-before-logout
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: my-plan
+    timeout: 60000
+- waitForAnimationToEnd
 - tapOn:
     id: open-downloads
 - extendedWaitUntil:

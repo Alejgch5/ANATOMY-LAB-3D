@@ -231,12 +231,21 @@ demostración**; y **fusionar la PR #2 en main** con la CI en verde
 - **Pruebas nuevas**: el backend pasa a **580 pruebas** (97,28 % de cobertura): 10 de la
   demostración (`tests/core/test_demo.py`) y las de la ruta de la administración; el trabajo
   «Demostración pública» de la CI y `shellcheck` en «Seguridad».
-- **Hallazgos**: 12. **La administración en una ruta no predecible quedaba inaccesible en producción**: la web
-  solo reenvía `/api/`, `/admin/` y `/static/` al backend, y la guía recomendaba
-  `gestion-xxxxxxxx/`. Producción exige ahora que cuelgue de `admin/`
-  (`admin/gestion-xxxxxxxx/`), con pruebas, y la prueba de humo admite la ruta. 13. **Dos comprobaciones con `curl | grep -q` bajo `pipefail`** (prueba de humo y verificación
-  del entorno) podían fallar aunque el texto estuviera, si `grep` terminaba antes que `curl`:
-  corregidas (lo detectó shellcheck, que ahora pasa en la CI).
+- **Hallazgos** (siguen la numeración de los de la fase):
+  - **12. La administración en una ruta no predecible quedaba inaccesible en producción**: la
+    web solo reenvía `/api/`, `/admin/` y `/static/` al backend, y la guía recomendaba
+    `gestion-xxxxxxxx/`. Producción exige ahora que cuelgue de `admin/`
+    (`admin/gestion-xxxxxxxx/`), con pruebas, y la prueba de humo admite la ruta.
+  - **13. Dos comprobaciones con `curl | grep -q` bajo `pipefail`** (prueba de humo y
+    verificación del entorno) podían fallar aunque el texto estuviera, si `grep` terminaba antes
+    que `curl`: corregidas (lo detectó shellcheck, que ahora pasa en la CI).
+  - **14. Un toque de la app móvil podía cerrar la sesión** (iOS, CI de `ca9016b`): la pantalla
+    de la cuenta cambia de tamaño al reconectar (desaparecen los avisos «sin conexión» y
+    «progreso pendiente» y aparece el plan, que hasta entonces no ocupa sitio) y, en un
+    simulador muy lento, «Cerrar sesión» se movió al sitio de «Descargas sin conexión» justo
+    durante el toque. Los flujos 05 y 07 esperan ahora a que la cuenta termine de reconectar
+    antes de tocar. Para las personas queda una propuesta: reservar el sitio del plan o pedir
+    confirmación al cerrar la sesión.
 
 Lo que queda para enseñarlo: que el responsable cree el servidor (Ubuntu 24.04, 2 vCPU, 4 GB,
 puertos 22, 80 y 443) y pegue el comando de [DEMO](../DEMO.md).
@@ -253,6 +262,8 @@ puertos 22, 80 y 443) y pegue el comando de [DEMO](../DEMO.md).
 | `d71295f` | 51096960941 | Android, 8 de 8. iOS, otra vez sin ejecutor de macOS (capacidad de GitHub)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `67cb216` | 51108627758 | Demostración pública: **el trabajo nuevo pasa a la primera** (instalador completo, 9 de 9 E2E por HTTPS con la CSP vigilada y reinicio: 9 cuentas antes, 7 después), y backend, frontend, Producción y E2E en verde. **Seguridad en rojo**: gitleaks marcó tres valores FICTICIOS de `tests/core/test_demo.py` (la clave de pagos simulados del entorno de prueba y dos contraseñas del responsable); se añaden por su texto exacto a la excepción de `.gitleaks.toml` en el commit siguiente (el historial no se reescribe)                                                                                                                |
 | `67cb216` | 51108627749 | Android, 8 de 8. iOS, sin ejecutor de macOS (capacidad de GitHub, quinto intento del día)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `ca9016b` | 51115899917 | **Todo en verde**: Seguridad (gitleaks y shellcheck), backend (580 pruebas, 97,28 %), frontend, Producción, **Demostración pública** (instalador, 9 de 9 E2E por HTTPS con la CSP vigilada y reinicio) y E2E en Chromium, Firefox y WebKit (55 de 55 y 45 de 45 sobre la web de producción en cada uno; copia restaurada con 86 tablas iguales)                                                                                                                                                                                                                                                                                             |
+| `ca9016b` | 51115900760 | App móvil: **Android, 8 de 8** (PSS con el visor: app 121 MB y WebView 75 MB con el modelo ficticio; app 190 MB y WebView 215 MB con el cuerpo humano). **iOS, 7 de 8** (por fin con ejecutor): falló «Reconexión y sincronización». La app sí renovó la sesión y sincronizó (el backend registra las dos peticiones con `200`), pero en un ejecutor muy lento el plan llegó durante el toque y «Cerrar sesión» ocupó el sitio de «Descargas sin conexión» (hallazgo 14; corregido en el commit siguiente)                                                                                                                                  |
 
 ## Hallazgos
 

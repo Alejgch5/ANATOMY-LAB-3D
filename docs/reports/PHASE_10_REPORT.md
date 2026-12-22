@@ -209,6 +209,8 @@ errores de consola.
 | --------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `d675c67` | 51079677941 | Seguridad (147 commits sin secretos, pip-audit y `pnpm audit` correctos), backend (568 pruebas, 97,27 %), frontend (web 96,58 % de sentencias y 86,86 % de ramas; presupuesto de tamaño correcto), **Producción** (prueba de humo, latido y `check --deploy`) y E2E en Chromium y Firefox (55 de 55 y, sobre la web de producción, 45 de 45; en Chromium, copia restaurada con 86 tablas iguales) **en verde**. WebKit: 55 de 55, pero en la pasada de la CSP fallaron 3 pruebas (las que hacen capturas del lienzo) por los estilos que Playwright inserta en WebKit antes de cada captura (hallazgo 11; corregido en el commit siguiente) |
 | `d675c67` | 51079677587 | App móvil: **Android, 8 de 8 flujos**. iOS no llegó a empezar: GitHub no consiguió un ejecutor de macOS («not acquired… capacity constraints»); se relanzó una vez ese trabajo                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `4f5cfa1` | 51086024121 | **Todo en verde**: seguridad, backend (568 pruebas, 97,27 %), frontend (web 96,58 % de sentencias y 86,90 % de ramas; presupuesto de tamaño correcto), Producción y E2E en Chromium, Firefox y **WebKit** (55 de 55 y, sobre la web de producción con la CSP vigilada, 45 de 45 en cada uno; copia restaurada con 86 tablas iguales)                                                                                                                                                                                                                                                                                                        |
+| `4f5cfa1` | 51086024091 | App móvil: **Android, 8 de 8 flujos** (PSS con el visor: app 134 MB y WebView 75 MB con el modelo ficticio; app 193 MB y WebView 213 MB con el cuerpo humano). **iOS no llegó a ejecutarse**: GitHub no consiguió un ejecutor de macOS arm64 (`macos-26`) en 15 minutos («not acquired… due to capacity constraints»), tampoco en el único relanzamiento permitido                                                                                                                                                                                                                                                                          |
 
 ## Hallazgos
 
@@ -279,6 +281,8 @@ Problemas encontrados y corregidos al probar la producción de verdad:
   desarrollo.
 - **Firefox y WebKit** no se pueden ejecutar en el entorno local (el proxy bloquea su descarga):
   la pasada de la CSP en esos dos navegadores solo se comprueba en la CI.
+- **iOS sin ejecutar en la CI de esta fase**: GitHub no asignó ningún ejecutor de macOS arm64
+  en tres intentos (capacidad); Android sí pasa los 8 flujos ([Estado de la CI](#estado-de-la-ci)).
 - Los scripts de shell no pasan por shellcheck (no está instalado en el entorno ni en la CI);
   se ejecutaron de principio a fin en local y la CI los ejecuta en cada envío.
 
@@ -290,4 +294,13 @@ el primer simulacro de restauración y la prueba de penetración, y desplegar en
 
 ## Estado de la CI
 
-Pendiente: se anota tras el envío.
+- **CI principal de `4f5cfa1`: todo en verde**, incluidos los trabajos nuevos «Producción» y
+  «Seguridad» y la pasada de las E2E sobre la web de producción con la CSP vigilada en los tres
+  navegadores.
+- **App móvil**: Android pasa los 8 flujos con el backend de esta fase. **iOS queda sin
+  verificar en esta fase** por falta de capacidad de los ejecutores de macOS de GitHub (tres
+  intentos sin ejecutor, el último en el único relanzamiento permitido). No es un fallo del
+  código: la app no cambia en la Fase 10 y Android recorre el mismo backend. Hay que relanzar el
+  trabajo de iOS cuando GitHub tenga capacidad (decisión pendiente; no se cambia la etiqueta
+  `macos-26` del ADR 0044 sin autorización).
+- El commit de este informe solo cambia la documentación y vuelve a lanzar las dos ejecuciones.

@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: ANATOMY LAB 3D API
-  version: 1.8.0
+  version: 1.9.0
   description: 'API REST de ANATOMY LAB 3D. Todas las rutas usan el prefijo /api/v1/.
     Los errores siguen un formato uniforme: {code, detail, errors?}.'
 paths:
@@ -983,9 +983,10 @@ paths:
   /api/v1/assessments/statistics/:
     get:
       operationId: assessments_statistics_retrieve
-      description: Aciertos por tipo de pregunta, sistema y región, errores frecuentes,
+      description: 'Aciertos por tipo de pregunta, sistema y región, errores frecuentes,
         estructuras dominadas e intentos recientes. Cuentan las respuestas de práctica
-        y las de exámenes terminados.
+        y las de exámenes terminados. Por sistema, por región y los errores frecuentes
+        son del plan Plus: sin él llegan vacíos con `advanced_locked: true` (ADR 0048).'
       summary: Estadísticas del usuario
       tags:
       - assessments
@@ -1435,6 +1436,243 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
           description: ''
         '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/billing/checkout/:
+    post:
+      operationId: billing_checkout_create
+      description: Devuelve la página de pago del proveedor (`url`). La suscripción
+        se activa cuando llega su evento firmado. `503 billing_unavailable` si el
+        cobro no está activo.
+      summary: Empezar el pago de Plus
+      tags:
+      - billing
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckoutRequestRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckoutSession'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/billing/me/:
+    get:
+      operationId: billing_me_retrieve
+      description: Plan efectivo, de dónde viene, funciones y suscripción.
+      summary: Mi plan
+      tags:
+      - billing
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MyPlan'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/billing/plans/:
+    get:
+      operationId: billing_plans_retrieve
+      description: 'Catálogo público: Free, Plus e Institution. Sin precios (sección
+        13).'
+      summary: Planes y funciones
+      tags:
+      - billing
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Plans'
+          description: ''
+  /api/v1/billing/simulated/checkout/{session_id}/:
+    get:
+      operationId: billing_simulated_checkout_retrieve
+      description: Solo con el proveedor simulado (desarrollo y pruebas); si no, 404.
+      summary: Pago simulado (solo desarrollo)
+      parameters:
+      - in: path
+        name: session_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - billing
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckoutSession'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/billing/simulated/checkout/{session_id}/complete/:
+    post:
+      operationId: billing_simulated_checkout_complete_create
+      description: Convierte el resultado elegido (`paid`, `declined` o `canceled`)
+        en un evento firmado y lo procesa como cualquier evento del proveedor.
+      summary: Resultado del pago simulado (solo desarrollo)
+      parameters:
+      - in: path
+        name: session_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - billing
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SimulatedOutcomeRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckoutSession'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/billing/subscription/cancel/:
+    post:
+      operationId: billing_subscription_cancel_create
+      summary: Cancelar Plus al final del periodo
+      tags:
+      - billing
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MyPlan'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/billing/subscription/resume/:
+    post:
+      operationId: billing_subscription_resume_create
+      summary: Deshacer la cancelación de Plus
+      tags:
+      - billing
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MyPlan'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/billing/webhooks/{provider}/:
+    post:
+      operationId: billing_webhooks_create
+      description: 'Firmados por el proveedor (el simulado: HMAC-SHA256 con marca
+        de tiempo en `X-Simulated-Signature`). Idempotentes: un evento repetido no
+        hace nada.'
+      summary: Eventos del proveedor de pagos
+      parameters:
+      - in: path
+        name: provider
+        schema:
+          type: string
+        required: true
+      tags:
+      - billing
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebhookResult'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
           content:
             application/json:
               schema:
@@ -3045,6 +3283,43 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: ''
+  /api/v1/institutions/{institution_id}/report.csv:
+    get:
+      operationId: institutions_report.csv_retrieve
+      description: Cifras agregadas por curso, sin datos individuales (ADR 0047 y
+        0050). Solo la administración institucional; disponible también sin licencia
+        vigente.
+      summary: Informe de la institución en CSV
+      parameters:
+      - in: path
+        name: institution_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutions
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            text/csv:
+              schema:
+                type: string
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
   /api/v1/institutions/{institution_id}/statistics/:
     get:
       operationId: institutions_statistics_retrieve
@@ -3303,6 +3578,8 @@ paths:
   /api/v1/learning/cases/{slug}/:
     get:
       operationId: learning_cases_retrieve
+      description: Pone en el contexto si la persona tiene Plus (las actividades Plus
+        llegan como muestra).
       summary: Caso clínico publicado
       parameters:
       - in: path
@@ -3419,6 +3696,8 @@ paths:
   /api/v1/learning/dissections/{slug}/:
     get:
       operationId: learning_dissections_retrieve
+      description: Pone en el contexto si la persona tiene Plus (las actividades Plus
+        llegan como muestra).
       summary: Disección guiada publicada
       parameters:
       - in: path
@@ -3623,6 +3902,8 @@ paths:
   /api/v1/learning/lessons/{slug}/:
     get:
       operationId: learning_lessons_retrieve
+      description: Pone en el contexto si la persona tiene Plus (las actividades Plus
+        llegan como muestra).
       summary: Lección publicada
       parameters:
       - in: path
@@ -3739,6 +4020,8 @@ paths:
   /api/v1/learning/tours/{slug}/:
     get:
       operationId: learning_tours_retrieve
+      description: Pone en el contexto si la persona tiene Plus (las actividades Plus
+        llegan como muestra).
       summary: Recorrido publicado
       parameters:
       - in: path
@@ -5212,6 +5495,14 @@ components:
       - expired
       - finished
       - in_progress
+    AudienceEnum:
+      enum:
+      - INDIVIDUAL
+      - INSTITUTION
+      type: string
+      description: |-
+        * `INDIVIDUAL` - INDIVIDUAL
+        * `INSTITUTION` - INSTITUTION
     AuthSession:
       type: object
       description: |-
@@ -5241,6 +5532,19 @@ components:
       required:
       - en
       - es
+    BillingStatus:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+        provider:
+          type: string
+        simulated:
+          type: boolean
+      required:
+      - enabled
+      - provider
+      - simulated
     CameraViewEnum:
       enum:
       - ANTERIOR
@@ -5313,6 +5617,51 @@ components:
       required:
       - latency_ms
       - status
+    CheckoutRequestRequest:
+      type: object
+      properties:
+        plan:
+          $ref: '#/components/schemas/PlanEnum'
+      required:
+      - plan
+    CheckoutSession:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        plan:
+          $ref: '#/components/schemas/PlanEnum'
+        provider:
+          type: string
+        status:
+          $ref: '#/components/schemas/CheckoutStatusEnum'
+        url:
+          type: string
+        expires_at:
+          type: string
+          format: date-time
+      required:
+      - expires_at
+      - id
+      - plan
+      - provider
+      - status
+      - url
+    CheckoutStatusEnum:
+      enum:
+      - OPEN
+      - COMPLETED
+      - FAILED
+      - CANCELED
+      - EXPIRED
+      type: string
+      description: |-
+        * `OPEN` - Abierto
+        * `COMPLETED` - Completada
+        * `FAILED` - Pago rechazado
+        * `CANCELED` - Cancelada
+        * `EXPIRED` - Caducada
     Citation:
       type: object
       properties:
@@ -5760,6 +6109,10 @@ components:
           type: boolean
         can_administer:
           type: boolean
+        licensed:
+          type: boolean
+          description: La institución tiene licencia vigente; si no, el curso es de
+            solo lectura.
         modules:
           type: array
           items:
@@ -5775,6 +6128,7 @@ components:
       - institution
       - join_code
       - join_enabled
+      - licensed
       - modules
       - my_group
       - my_role
@@ -6201,6 +6555,50 @@ components:
         * `TA98` - Terminologia Anatomica (1998)
         * `FMA` - Foundational Model of Anatomy
         * `OTHER` - Otro
+    FeatureEnum:
+      enum:
+      - FUNDAMENTAL_CONTENT
+      - BASIC_3D
+      - CARDS
+      - SEARCH
+      - QUIZZES
+      - BASIC_PROGRESS
+      - ADVANCED_DISSECTION
+      - ADVANCED_TOOLS
+      - COMPLEMENTARY_CONTENT
+      - EXTENDED_CLINICAL_CASES
+      - EXTENDED_TUTOR
+      - EXTENDED_OFFLINE
+      - ADVANCED_STATISTICS
+      - TEACHER_PANEL
+      - COURSES
+      - GROUPS
+      - INSTITUTIONAL_ASSESSMENTS
+      - REPORTS
+      - USER_ADMINISTRATION
+      - ACADEMIC_TOOLS
+      type: string
+      description: |-
+        * `FUNDAMENTAL_CONTENT` - Contenido anatómico fundamental
+        * `BASIC_3D` - Exploración 3D básica
+        * `CARDS` - Fichas anatómicas
+        * `SEARCH` - Búsqueda
+        * `QUIZZES` - Cuestionarios
+        * `BASIC_PROGRESS` - Progreso básico
+        * `ADVANCED_DISSECTION` - Disección avanzada
+        * `ADVANCED_TOOLS` - Herramientas avanzadas
+        * `COMPLEMENTARY_CONTENT` - Contenido complementario
+        * `EXTENDED_CLINICAL_CASES` - Casos clínicos ampliados
+        * `EXTENDED_TUTOR` - Tutor educativo ampliado
+        * `EXTENDED_OFFLINE` - Descargas sin conexión ampliadas
+        * `ADVANCED_STATISTICS` - Estadísticas avanzadas
+        * `TEACHER_PANEL` - Panel docente
+        * `COURSES` - Cursos
+        * `GROUPS` - Grupos
+        * `INSTITUTIONAL_ASSESSMENTS` - Evaluaciones institucionales
+        * `REPORTS` - Informes
+        * `USER_ADMINISTRATION` - Administración de usuarios
+        * `ACADEMIC_TOOLS` - Herramientas académicas
     Feedback:
       type: object
       properties:
@@ -6583,15 +6981,59 @@ components:
           items:
             $ref: '#/components/schemas/InstitutionRoleEnum'
           description: Roles del usuario en la institución.
+        licensed:
+          type: boolean
+          description: Tiene una licencia Institution vigente; si no, está en solo
+            lectura.
+        license:
+          allOf:
+          - $ref: '#/components/schemas/InstitutionLicense'
+          nullable: true
+          description: Solo para la administración y el profesorado.
       required:
       - country
       - email_domains
       - id
       - is_active
       - is_fictitious
+      - license
+      - licensed
       - my_roles
       - name
       - website
+    InstitutionLicense:
+      type: object
+      description: 'Licencia vigente (ADR 0050): la ven la administración y el profesorado.'
+      properties:
+        starts_on:
+          type: string
+          format: date
+        ends_on:
+          type: string
+          format: date
+          nullable: true
+        max_students:
+          type: integer
+          nullable: true
+        max_teachers:
+          type: integer
+          nullable: true
+        students:
+          type: integer
+          description: Plazas de estudiante ocupadas.
+        teachers:
+          type: integer
+          description: Plazas de docente ocupadas.
+        includes_plus:
+          type: boolean
+      required:
+      - ends_on
+      - includes_plus
+      - max_students
+      - max_teachers
+      - starts_on
+      - students
+      - teachers
     InstitutionRef:
       type: object
       properties:
@@ -6911,6 +7353,14 @@ components:
         * `RIGHT` - Derecho
         * `MIDLINE` - Línea media (impar)
         * `NOT_APPLICABLE` - No aplica
+    LearningAccessEnum:
+      enum:
+      - FREE
+      - PLUS
+      type: string
+      description: |-
+        * `FREE` - Gratuita (para todos)
+        * `PLUS` - Plan Plus
     LearningCitation:
       type: object
       properties:
@@ -7004,6 +7454,19 @@ components:
         published_at:
           type: string
           format: date-time
+        access:
+          allOf:
+          - $ref: '#/components/schemas/LearningAccessEnum'
+          description: |-
+            FREE, o PLUS (contenido del plan Plus).
+
+            * `FREE` - Gratuita (para todos)
+            * `PLUS` - Plan Plus
+        locked:
+          type: boolean
+          readOnly: true
+          description: 'Plus sin el plan: muestra sin pasos, preguntas, presentación
+            ni objetivos.'
         objectives:
           allOf:
           - $ref: '#/components/schemas/Objectives'
@@ -7034,6 +7497,7 @@ components:
           readOnly: true
       required:
       - academic_review
+      - access
       - asset
       - citations
       - estimated_minutes
@@ -7041,6 +7505,7 @@ components:
       - is_fictitious
       - kind
       - level
+      - locked
       - objectives
       - presentation
       - published_at
@@ -7104,14 +7569,29 @@ components:
         published_at:
           type: string
           format: date-time
+        access:
+          allOf:
+          - $ref: '#/components/schemas/LearningAccessEnum'
+          description: |-
+            FREE, o PLUS (contenido del plan Plus).
+
+            * `FREE` - Gratuita (para todos)
+            * `PLUS` - Plan Plus
+        locked:
+          type: boolean
+          readOnly: true
+          description: 'Plus sin el plan: muestra sin pasos, preguntas, presentación
+            ni objetivos.'
       required:
       - academic_review
+      - access
       - asset
       - estimated_minutes
       - id
       - is_fictitious
       - kind
       - level
+      - locked
       - published_at
       - region
       - slug
@@ -7217,6 +7697,22 @@ components:
         * `HIGH` - Alto
         * `MEDIUM` - Medio
         * `LOW` - Bajo
+    LicenseSummary:
+      type: object
+      properties:
+        starts_on:
+          type: string
+          format: date
+        ends_on:
+          type: string
+          format: date
+          nullable: true
+        includes_plus:
+          type: boolean
+      required:
+      - ends_on
+      - includes_plus
+      - starts_on
     LoginRequest:
       type: object
       properties:
@@ -7458,6 +7954,41 @@ components:
           minimum: 0
       required:
       - title
+    MyPlan:
+      type: object
+      properties:
+        plan:
+          allOf:
+          - $ref: '#/components/schemas/PlanEnum'
+          description: |-
+            FREE o PLUS.
+
+            * `FREE` - Free
+            * `PLUS` - Plus
+            * `INSTITUTION` - Institution
+        source:
+          $ref: '#/components/schemas/PlanSourceEnum'
+        features:
+          type: array
+          items:
+            $ref: '#/components/schemas/FeatureEnum'
+        subscription:
+          allOf:
+          - $ref: '#/components/schemas/Subscription'
+          nullable: true
+        institutions:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlusInstitution'
+        billing_available:
+          type: boolean
+      required:
+      - billing_available
+      - features
+      - institutions
+      - plan
+      - source
+      - subscription
     MyProgressEntry:
       type: object
       description: 'Estado de un estudiante en un elemento: actividad o evaluación.'
@@ -7642,6 +8173,16 @@ components:
       required:
       - id
       - label
+    OutcomeEnum:
+      enum:
+      - paid
+      - declined
+      - canceled
+      type: string
+      description: |-
+        * `paid` - paid
+        * `declined` - declined
+        * `canceled` - canceled
     Pack:
       type: object
       properties:
@@ -8145,6 +8686,96 @@ components:
       - first_name
       - id
       - last_name
+    Plan:
+      type: object
+      properties:
+        code:
+          $ref: '#/components/schemas/PlanEnum'
+        audience:
+          $ref: '#/components/schemas/AudienceEnum'
+        self_service:
+          type: boolean
+          description: Se contrata en la web (Institution, por contrato).
+        purchasable:
+          type: boolean
+          description: Ahora mismo se puede pagar en la web.
+        price:
+          nullable: true
+          description: 'Siempre null: los precios no están fijados (sección 13).'
+        features:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlanFeature'
+      required:
+      - audience
+      - code
+      - features
+      - price
+      - purchasable
+      - self_service
+    PlanEnum:
+      enum:
+      - FREE
+      - PLUS
+      - INSTITUTION
+      type: string
+      description: |-
+        * `FREE` - Free
+        * `PLUS` - Plus
+        * `INSTITUTION` - Institution
+    PlanFeature:
+      type: object
+      properties:
+        code:
+          $ref: '#/components/schemas/FeatureEnum'
+        available:
+          type: boolean
+          description: 'False: anunciada como «próximamente».'
+      required:
+      - available
+      - code
+    PlanSourceEnum:
+      enum:
+      - NONE
+      - SUBSCRIPTION
+      - MANUAL
+      - INSTITUTION
+      - STAFF
+      type: string
+      description: |-
+        * `NONE` - Plan Free
+        * `SUBSCRIPTION` - Suscripción propia
+        * `MANUAL` - Concedido por la plataforma
+        * `INSTITUTION` - Licencia institucional
+        * `STAFF` - Personal de la plataforma
+    Plans:
+      type: object
+      properties:
+        billing:
+          $ref: '#/components/schemas/BillingStatus'
+        plans:
+          type: array
+          items:
+            $ref: '#/components/schemas/Plan'
+      required:
+      - billing
+      - plans
+    PlusInstitution:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        license:
+          allOf:
+          - $ref: '#/components/schemas/LicenseSummary'
+          nullable: true
+      required:
+      - id
+      - license
+      - name
     PracticeSettingsRequest:
       type: object
       description: Ajustes de una práctica libre.
@@ -8563,6 +9194,13 @@ components:
           type: integer
         labels:
           $ref: '#/components/schemas/LabelsEnum'
+    SimulatedOutcomeRequest:
+      type: object
+      properties:
+        outcome:
+          $ref: '#/components/schemas/OutcomeEnum'
+      required:
+      - outcome
     Source:
       type: object
       properties:
@@ -8673,6 +9311,10 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/KindCount'
+        advanced_locked:
+          type: boolean
+          description: 'Plan Free: sin sistema, región ni errores frecuentes (son
+            de Plus).'
         by_system:
           type: array
           items:
@@ -8693,6 +9335,7 @@ components:
             $ref: '#/components/schemas/AttemptSummary'
       required:
       - accuracy_percent
+      - advanced_locked
       - answered
       - attempts
       - by_kind
@@ -9155,6 +9798,51 @@ components:
       - group
       - joined_at
       - user
+    Subscription:
+      type: object
+      properties:
+        plan:
+          $ref: '#/components/schemas/PlanEnum'
+        provider:
+          type: string
+        status:
+          $ref: '#/components/schemas/SubscriptionStatusEnum'
+        current_period_end:
+          type: string
+          format: date-time
+          nullable: true
+        access_until:
+          type: string
+          format: date-time
+          nullable: true
+          readOnly: true
+        cancel_at_period_end:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - access_until
+      - cancel_at_period_end
+      - created_at
+      - current_period_end
+      - plan
+      - provider
+      - status
+    SubscriptionStatusEnum:
+      enum:
+      - TRIALING
+      - ACTIVE
+      - PAST_DUE
+      - CANCELED
+      - EXPIRED
+      type: string
+      description: |-
+        * `TRIALING` - Prueba
+        * `ACTIVE` - Activo
+        * `PAST_DUE` - Cobro fallido
+        * `CANCELED` - Cancelada
+        * `EXPIRED` - Caducada
     SyncEventKindEnum:
       enum:
       - LESSON
@@ -9273,6 +9961,7 @@ components:
       - step_out_of_range
       - future
       - too_old
+      - plus_required
       type: string
       description: |-
         * `not_published` - not_published
@@ -9280,6 +9969,7 @@ components:
         * `step_out_of_range` - step_out_of_range
         * `future` - future
         * `too_old` - too_old
+        * `plus_required` - plus_required
     SyncResultStatusEnum:
       enum:
       - APPLIED
@@ -9492,6 +10182,13 @@ components:
       - id
       - prevalence_percent
       - title
+    WebhookResult:
+      type: object
+      properties:
+        result:
+          type: string
+      required:
+      - result
   securitySchemes:
     jwtAuth:
       type: http

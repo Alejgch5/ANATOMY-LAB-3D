@@ -5,6 +5,7 @@ estadísticas son del usuario autenticado y solo él los ve.
 """
 
 from django.shortcuts import get_object_or_404
+from django.utils.translation import gettext_lazy as _
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import exceptions, generics, status
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -14,8 +15,11 @@ from rest_framework.views import APIView
 
 from apps.accounts.permissions import HasVerifiedEmailWhenRequired
 from apps.core.exceptions import ErrorResponseSerializer
+from apps.learning.access import can_follow
 from apps.learning.choices import LearningKind
 from apps.learning.models import PublishedLearningItem
+from apps.subscriptions.entitlements import has_feature
+from apps.subscriptions.plans import Feature
 
 from .. import services
 from ..choices import AssessmentScope
@@ -127,6 +131,11 @@ class AttemptListView(generics.ListCreateAPIView):
         try:
             if "case" in data:
                 case = get_object_or_404(published_cases(), slug=data["case"])
+                # Casos clínicos ampliados: solo con el plan Plus (ADR 0048).
+                if not can_follow(request.user, case):
+                    raise exceptions.PermissionDenied(
+                        _("This clinical case is part of the Plus plan."), code="plus_required"
+                    )
                 attempt = services.start_case(request.user, case)
             elif "assessment" in data:
                 assessment = get_object_or_404(published_assessments(), slug=data["assessment"])
@@ -244,9 +253,13 @@ class StatisticsView(APIView):
         description=(
             "Aciertos por tipo de pregunta, sistema y región, errores frecuentes, estructuras "
             "dominadas e intentos recientes. Cuentan las respuestas de práctica y las de "
-            "exámenes terminados."
+            "exámenes terminados. Por sistema, por región y los errores frecuentes son del plan "
+            "Plus: sin él llegan vacíos con `advanced_locked: true` (ADR 0048)."
         ),
         responses={200: StatisticsSerializer, 401: ERROR},
     )
     def get(self, request: Request) -> Response:
-        return Response(StatisticsSerializer(services.statistics(request.user)).data)
+        advanced = has_feature(request.user, Feature.ADVANCED_STATISTICS)
+        return Response(
+            StatisticsSerializer(services.statistics(request.user, advanced=advanced)).data
+        )

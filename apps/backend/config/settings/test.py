@@ -39,3 +39,9 @@ EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
 ANATOMY_ALLOW_FICTITIOUS_CONTENT = True
 # Las pruebas no dependen del .env local: sin origen de activos salvo que la prueba lo fije.
 ANATOMY_ASSETS_BASE_URL = ""
+
+# Planes y pagos: las pruebas usan el proveedor simulado (ADR 0049).
+BILLING_ENABLED = True
+BILLING_PROVIDER = "simulated"
+BILLING_SIMULATED_ALLOWED = True
+BILLING_SIMULATED_WEBHOOK_SECRET = "secreto-de-pruebas"

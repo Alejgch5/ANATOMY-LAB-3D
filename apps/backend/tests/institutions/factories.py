@@ -4,6 +4,7 @@ Personas con correos del dominio reservado example.com (RFC 2606); ninguna es re
 """
 
 from dataclasses import dataclass
+from datetime import timedelta
 
 from django.utils import timezone
 from rest_framework.test import APIClient
@@ -14,6 +15,7 @@ from apps.institutions import courses as course_services
 from apps.institutions.choices import CourseStatus, InstitutionRole
 from apps.institutions.membership import grant_role
 from apps.institutions.models import Course, CourseModule, Institution
+from apps.subscriptions.models import InstitutionLicense
 from tests.conftest import TEST_PASSWORD, login
 
 
@@ -45,13 +47,23 @@ class Campus:
     outsider: User
 
 
-def make_campus(*, fictitious: bool = True, domains: list[str] | None = None) -> Campus:
+def make_license(institution: Institution, **fields) -> InstitutionLicense:
+    """Licencia Institution vigente (ADR 0050); ``fields`` cambia sus condiciones."""
+    fields.setdefault("starts_on", timezone.localdate() - timedelta(days=30))
+    return InstitutionLicense.objects.create(institution=institution, **fields)
+
+
+def make_campus(
+    *, fictitious: bool = True, domains: list[str] | None = None, licensed: bool = True
+) -> Campus:
     institution = Institution.objects.create(
         name="[FICTICIO] Universidad de Ejemplo",
         country="ES",
         email_domains=domains or [],
         is_fictitious=fictitious,
     )
+    if licensed:
+        make_license(institution)
     admin = make_user("admin.ficticia@example.com", first_name="Adela")
     teacher = make_user("docente.ficticio@example.com", first_name="Diego")
     student = make_user("alumna.ficticia@example.com", first_name="Alba")

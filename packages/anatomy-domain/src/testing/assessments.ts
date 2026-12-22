@@ -123,6 +123,7 @@ export function makeStatistics(
     answered: 10,
     correct: 7,
     accuracy_percent: 70,
+    advanced_locked: false,
     by_kind: [
       { key: 'SYSTEM', answered: 6, correct: 5 },
       { key: 'SPOTTER', answered: 4, correct: 2 },

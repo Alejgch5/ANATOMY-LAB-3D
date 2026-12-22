@@ -128,7 +128,10 @@ def build_content(asset: AnatomicalAsset) -> dict[str, Any]:
         "relationship_types": anatomy_serializers.RelationshipTypeSerializer(
             RelationshipType.objects.all(), many=True
         ).data,
-        "activities": LearningItemDetailSerializer(activities, many=True).data,
+        # Los paquetes son públicos: las actividades Plus van como muestra (ADR 0048).
+        "activities": LearningItemDetailSerializer(
+            activities, many=True, context={"plus": False}
+        ).data,
     }
 
 

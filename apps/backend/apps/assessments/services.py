@@ -460,7 +460,9 @@ def _named_counts(
     ]
 
 
-def statistics(user: Any) -> dict[str, Any]:
+def statistics(user: Any, advanced: bool = True) -> dict[str, Any]:
+    """Estadísticas del usuario. Sin ``advanced`` (plan Free), sin sistema, región ni errores
+    frecuentes: son del plan Plus (ADR 0048)."""
     items = counted_items(user)
     answered = items.count()
     correct = items.filter(is_correct=True).count()
@@ -470,7 +472,7 @@ def statistics(user: Any) -> dict[str, Any]:
             answered=Count("id"), correct=Count("id", filter=Q(is_correct=True))
         )
     }
-    rows = list(items.values_list("system_codes", "region_codes", "is_correct"))
+    rows = list(items.values_list("system_codes", "region_codes", "is_correct")) if advanced else []
     systems = {
         code: {"es": name_es, "en": name_en}
         for code, name_es, name_en in AnatomicalSystem.objects.order_by(
@@ -483,11 +485,15 @@ def statistics(user: Any) -> dict[str, Any]:
             "display_order", "code"
         ).values_list("code", "name_es", "name_en")
     }
-    errors = list(
-        items.filter(is_correct=False, subject__isnull=False)
-        .values("subject")
-        .annotate(errors=Count("id"), last_error_at=Max("answered_at"))
-        .order_by("-errors", "-last_error_at")[:FREQUENT_ERRORS]
+    errors = (
+        []
+        if not advanced
+        else list(
+            items.filter(is_correct=False, subject__isnull=False)
+            .values("subject")
+            .annotate(errors=Count("id"), last_error_at=Max("answered_at"))
+            .order_by("-errors", "-last_error_at")[:FREQUENT_ERRORS]
+        )
     )
     published = PublishedStructure.objects.in_bulk([row["subject"] for row in errors])
     attempts = Attempt.objects.filter(user=user)
@@ -509,6 +515,7 @@ def statistics(user: Any) -> dict[str, Any]:
             for kind in QuestionKind.values
             if kind in by_kind
         ],
+        "advanced_locked": not advanced,
         "by_system": _named_counts([(row[0], row[2]) for row in rows], systems),
         "by_region": _named_counts([(row[1], row[2]) for row in rows], regions),
         "frequent_errors": [

@@ -4,6 +4,7 @@ from ..api.institutions import (
     InstitutionCourseListView,
     InstitutionDetailView,
     InstitutionListView,
+    InstitutionReportView,
     InstitutionStatisticsView,
     InstitutionTeacherListView,
     InvitationAcceptView,
@@ -59,5 +60,10 @@ urlpatterns = [
         "<uuid:institution_id>/statistics/",
         InstitutionStatisticsView.as_view(),
         name="institution-statistics",
+    ),
+    path(
+        "<uuid:institution_id>/report.csv",
+        InstitutionReportView.as_view(),
+        name="institution-report",
     ),
 ]

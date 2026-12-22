@@ -106,6 +106,10 @@ def test_seed_publishes_the_learning_content_and_the_library(bare_client) -> Non
         ("TOUR", "ficticio-recorrido-nervio", 4),
     ]
     assert all(item["is_fictitious"] for item in items)
+    # La lección de capas es la actividad FICTICIA del plan Plus: sin el plan, solo la muestra.
+    assert {item["slug"]: item["access"] for item in items}["ficticio-leccion-capas"] == "PLUS"
+    layers = bare_client.get("/api/v1/learning/lessons/ficticio-leccion-capas/").json()
+    assert (layers["locked"], layers["steps"], layers["step_count"]) == (True, [], 3)
     dissection = bare_client.get("/api/v1/learning/dissections/ficticio-diseccion-brazo/").json()
     assert "NO es un protocolo de disección validado" in dissection["summary"]["es"]
     assert len(dissection["steps"][2]["scene"]["hide"]) == 2  # piel y fascia ya retiradas

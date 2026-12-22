@@ -6,6 +6,7 @@ producción: exige ANATOMY_ALLOW_FICTITIOUS_CONTENT, como el resto de datos fict
 Crea:
 - «[FICTICIO] Universidad de Ejemplo» con su administración, un docente y un estudiante (correos
   de example.com, que el comando da por verificados);
+- una licencia Institution vigente (sin límite de plazas y con Plus para sus miembros);
 - el curso activo «[FICTICIO] Anatomía del miembro superior» con el código ANATEJEM, dos grupos,
   dos módulos con actividades FICTICIAS y una evaluación del curso.
 
@@ -24,6 +25,7 @@ from django.utils import timezone
 
 from apps.accounts.models import User
 from apps.learning.models import PublishedLearningItem
+from apps.subscriptions.models import InstitutionLicense
 
 from ... import courses
 from ...choices import CourseStatus, InstitutionRole
@@ -107,6 +109,13 @@ class Command(BaseCommand):
     def _institution(self, users: dict[str, User]) -> None:
         institution = Institution.objects.create(
             name=INSTITUTION, country="ES", website="https://example.com", is_fictitious=True
+        )
+        # Licencia Institution vigente, sin límite de plazas y con Plus para sus miembros
+        # (ADR 0050).
+        InstitutionLicense.objects.create(
+            institution=institution,
+            starts_on=timezone.localdate(),
+            reference="[FICTICIO] Contrato de desarrollo",
         )
         teacher = users[InstitutionRole.TEACHER]
         student = users[InstitutionRole.STUDENT]

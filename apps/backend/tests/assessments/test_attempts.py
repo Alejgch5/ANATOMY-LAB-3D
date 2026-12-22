@@ -15,6 +15,7 @@ from apps.assessments.models import Assessment, Attempt, AttemptItem
 from apps.progress.models import MasteryLevel, StructureMastery
 from tests.assessments.factories import make_lab
 from tests.conftest import TEST_PASSWORD, login
+from tests.subscriptions.factories import grant_plus
 
 pytestmark = pytest.mark.django_db
 BASE = "/api/v1/assessments"
@@ -367,7 +368,7 @@ def test_three_correct_answers_in_a_row_master_a_structure(client, lab, student)
     assert dashboard["structures"] == {"seen": 1, "studied": 0, "mastered": 0}
 
 
-def test_statistics_count_practice_and_finished_exams_only(client, lab) -> None:
+def test_statistics_count_practice_and_finished_exams_only(client, lab, student) -> None:
     attempt_id = practice(client, kinds=["SYSTEM", "REGION"], question_count=2).json()["id"]
     answer(client, attempt_id, 0, right_answer(attempt_id, 0))
     answer(client, attempt_id, 1, wrong_option(attempt_id, 1))
@@ -377,7 +378,14 @@ def test_statistics_count_practice_and_finished_exams_only(client, lab) -> None:
     ]
     answer(client, exam_id, 0, right_answer(exam_id, 0))
 
+    # Plan Free: totales, tipos y dominio; sistema, región y errores frecuentes son de Plus.
+    free = client.get(f"{BASE}/statistics/").json()
+    assert free["advanced_locked"] is True
+    assert free["by_system"] == free["by_region"] == free["frequent_errors"] == []
+    assert free["answered"] == 2
+    grant_plus(student)
     before = client.get(f"{BASE}/statistics/").json()
+    assert before["advanced_locked"] is False
     client.post(f"{ATTEMPTS}{exam_id}/finish/")
     after = client.get(f"{BASE}/statistics/").json()
 

@@ -10,6 +10,7 @@ from django.db.models import Case, IntegerField, Value, When
 from django.utils import timezone
 
 from apps.anatomy.api.filters import region_with_descendants
+from apps.learning.access import can_follow  # noqa: F401 (la usan la API y la sincronización)
 from apps.learning.choices import LearningKind, LearningLevel
 from apps.learning.models import PublishedLearningItem
 from apps.learning.scenes import scene_structure_ids

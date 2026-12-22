@@ -78,7 +78,15 @@ def run_production_check(**env_overrides: str) -> subprocess.CompletedProcess[st
         key: value
         for key, value in os.environ.items()
         if not key.startswith(
-            ("DJANGO_", "POSTGRES_", "WEB_APP_URL", "EMAIL_", "RESEND_", "DEFAULT_FROM_EMAIL")
+            (
+                "DJANGO_",
+                "POSTGRES_",
+                "WEB_APP_URL",
+                "EMAIL_",
+                "RESEND_",
+                "DEFAULT_FROM_EMAIL",
+                "BILLING_",
+            )
         )
     }
     env.update(
@@ -173,3 +181,21 @@ def test_production_needs_a_sender_on_an_own_verified_domain(sender: str) -> Non
     result = run_production_check(**{**CONFIGURED, "DEFAULT_FROM_EMAIL": sender})
     assert result.returncode != 0
     assert "DEFAULT_FROM_EMAIL" in result.stderr
+
+
+@pytest.mark.parametrize(
+    ("billing", "message"),
+    [
+        ({"BILLING_PROVIDER": "simulated"}, "simulado"),
+        ({"BILLING_PROVIDER": "simulated", "BILLING_ENABLED": "true"}, "simulado"),
+        ({"BILLING_ENABLED": "true"}, "BILLING_ENABLED"),
+        ({"BILLING_ENABLED": "true", "BILLING_PROVIDER": "inventado"}, "BILLING_ENABLED"),
+    ],
+)
+def test_production_refuses_simulated_payments_and_charging_without_a_real_provider(
+    billing: dict[str, str], message: str
+) -> None:
+    # ADR 0049: el pago simulado no existe en producción y, sin un adaptador real, no se cobra.
+    result = run_production_check(**{**CONFIGURED, **billing})
+    assert result.returncode != 0
+    assert message in result.stderr

@@ -14,7 +14,7 @@ from apps.anatomy.api.serializers import (
 from apps.assets.choices import FileFormat, LevelOfDetail
 from apps.assets.models import asset_file_url
 
-from ..choices import CameraView, LearningKind, LearningLevel
+from ..choices import CameraView, LearningAccess, LearningKind, LearningLevel
 from ..models import PublishedLearningItem
 from ..scenes import ISOLATION_MODES, LABEL_MODES
 
@@ -125,6 +125,15 @@ class CaseQuestionSerializer(serializers.Serializer):
     structure = StructureRefSerializer(allow_null=True)
 
 
+def is_locked(obj: PublishedLearningItem, context: dict[str, Any]) -> bool:
+    """Actividad Plus sin el plan Plus: se devuelve como muestra (ADR 0048).
+
+    La vista pone en ``context["plus"]`` si la persona tiene Plus (los paquetes sin conexión,
+    que son públicos, nunca).
+    """
+    return obj.access == LearningAccess.PLUS and not context.get("plus", False)
+
+
 class LearningItemSummarySerializer(serializers.Serializer):
     id = serializers.UUIDField(source="item_id")
     kind = serializers.ChoiceField(choices=LearningKind.choices)
@@ -141,6 +150,16 @@ class LearningItemSummarySerializer(serializers.Serializer):
     is_fictitious = serializers.BooleanField()
     academic_review = serializers.SerializerMethodField()
     published_at = serializers.DateTimeField()
+    access = serializers.ChoiceField(
+        choices=LearningAccess.choices, help_text="FREE, o PLUS (contenido del plan Plus)."
+    )
+    locked = serializers.SerializerMethodField(
+        help_text="Plus sin el plan: muestra sin pasos, preguntas, presentación ni objetivos."
+    )
+
+    @extend_schema_field(serializers.BooleanField())
+    def get_locked(self, obj: PublishedLearningItem) -> bool:
+        return is_locked(obj, self.context)
 
     @extend_schema_field(BilingualTextSerializer)
     def get_title(self, obj: PublishedLearningItem) -> dict[str, str]:
@@ -176,18 +195,22 @@ class LearningItemDetailSerializer(LearningItemSummarySerializer):
 
     @extend_schema_field(BilingualTextSerializer(allow_null=True))
     def get_presentation(self, obj: PublishedLearningItem) -> dict[str, str] | None:
-        return obj.data.get("presentation")
+        return None if is_locked(obj, self.context) else obj.data.get("presentation")
 
     @extend_schema_field(CaseQuestionSerializer(many=True))
     def get_questions(self, obj: PublishedLearningItem) -> list[dict[str, Any]]:
+        if is_locked(obj, self.context):
+            return []
         return CaseQuestionSerializer(obj.data.get("questions", []), many=True).data
 
     @extend_schema_field(ObjectivesSerializer(allow_null=True))
     def get_objectives(self, obj: PublishedLearningItem) -> dict[str, list[str]] | None:
-        return obj.data.get("objectives")
+        return None if is_locked(obj, self.context) else obj.data.get("objectives")
 
     @extend_schema_field(LearningStepSerializer(many=True))
     def get_steps(self, obj: PublishedLearningItem) -> list[dict[str, Any]]:
+        if is_locked(obj, self.context):
+            return []
         return LearningStepSerializer(obj.data["steps"], many=True).data
 
     @extend_schema_field(LearningCitationSerializer(many=True))

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anatomy-lab-backend 0.2.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 04:25+0000\n"
+"POT-Creation-Date: 2026-12-22 06:20+0000\n"
 "PO-Revision-Date: 2026-12-08 00:00+0000\n"
 "Last-Translator: ANATOMY LAB 3D\n"
 "Language-Team: Español\n"
@@ -1195,6 +1195,9 @@ msgstr "El contenido ficticio no está disponible aquí."
 msgid "Choose an assessment or free practice."
 msgstr "Elige una evaluación o una práctica libre."
 
+msgid "This clinical case is part of the Plus plan."
+msgstr "Este caso clínico es del plan Plus."
+
 msgid "Assessments"
 msgstr "Evaluaciones"
 
@@ -1272,7 +1275,9 @@ msgid ""
 "Public assessments appear in the assessment lab when published; course "
 "assessments are configured by a teacher and only the students of the course "
 "can take them."
-msgstr "Las evaluaciones públicas aparecen en el laboratorio al publicarse; las de curso las configura un docente y solo las hacen los estudiantes del curso."
+msgstr ""
+"Las evaluaciones públicas aparecen en el laboratorio al publicarse; las de "
+"curso las configura un docente y solo las hacen los estudiantes del curso."
 
 msgid "published"
 msgstr "publicada"
@@ -1979,7 +1984,8 @@ msgid "This course is not admitting students now."
 msgstr "Este curso no admite estudiantes ahora."
 
 msgid "Confirm your email address to join the courses of this institution."
-msgstr "Confirma tu correo electrónico para entrar en los cursos de esta institución."
+msgstr ""
+"Confirma tu correo electrónico para entrar en los cursos de esta institución."
 
 #, python-format
 msgid "This course is only for email addresses of %(domains)s."
@@ -2027,7 +2033,9 @@ msgstr "Solo las evaluaciones tienen configuración."
 msgid ""
 "Students have already taken this assessment: only its title, description and "
 "time can change."
-msgstr "Los estudiantes ya han hecho esta evaluación: solo pueden cambiar su título, su descripción y su tiempo."
+msgstr ""
+"Los estudiantes ya han hecho esta evaluación: solo pueden cambiar su título, "
+"su descripción y su tiempo."
 
 msgid "The module belongs to another course."
 msgstr "El módulo es de otro curso."
@@ -2087,6 +2095,26 @@ msgstr "Grupo"
 msgid "Done"
 msgstr "Hechos"
 
+msgid "Students"
+msgstr "Estudiantes"
+
+msgid "Teachers"
+msgstr "Docentes"
+
+msgid "Completed (%)"
+msgstr "Completado (%)"
+
+msgid "Average score (%)"
+msgstr "Media (%)"
+
+msgid ""
+"The institution does not have a current Institution license: it is read-only "
+"until it is renewed."
+msgstr "La institución no tiene una licencia Institution vigente: queda en solo lectura hasta que se renueve."
+
+msgid "The institution has no free seats for this role: its license is full."
+msgstr "La institución no tiene plazas libres para este rol: su licencia está completa."
+
 msgid "The institution is inactive."
 msgstr "La institución está desactivada."
 
@@ -2132,10 +2160,13 @@ msgstr "dominios de correo"
 msgid ""
 "If set, joining a course with its code requires a verified email address of "
 "one of these domains (or their subdomains)."
-msgstr "Si los hay, para entrar en un curso con su código hace falta un correo verificado de uno de estos dominios (o de sus subdominios)."
+msgstr ""
+"Si los hay, para entrar en un curso con su código hace falta un correo "
+"verificado de uno de estos dominios (o de sus subdominios)."
 
 msgid "An inactive institution can be consulted but admits no changes."
-msgstr "Una institución desactivada se puede consultar, pero no admite cambios."
+msgstr ""
+"Una institución desactivada se puede consultar, pero no admite cambios."
 
 msgid "institution"
 msgstr "institución"
@@ -2295,7 +2326,9 @@ msgid "Results at the close need a due date."
 msgstr "Los resultados al cerrar necesitan una fecha límite."
 
 msgid "Only exams can show the results at the close: practice gives feedback."
-msgstr "Solo los exámenes pueden mostrar los resultados al cerrar: la práctica corrige cada respuesta."
+msgstr ""
+"Solo los exámenes pueden mostrar los resultados al cerrar: la práctica "
+"corrige cada respuesta."
 
 #, python-format
 msgid "Invitation to %(institution)s on %(app_name)s"
@@ -2308,17 +2341,22 @@ msgstr "Hola:"
 msgid ""
 "%(inviter)s has invited you to join %(institution)s on %(app_name)s as "
 "%(role)s."
-msgstr "%(inviter)s te ha invitado a %(institution)s en %(app_name)s con el rol de %(role)s."
+msgstr ""
+"%(inviter)s te ha invitado a %(institution)s en %(app_name)s con el rol de "
+"%(role)s."
 
 #, python-format
 msgid ""
 "You have been invited to join %(institution)s on %(app_name)s as %(role)s."
-msgstr "Te han invitado a %(institution)s en %(app_name)s con el rol de %(role)s."
+msgstr ""
+"Te han invitado a %(institution)s en %(app_name)s con el rol de %(role)s."
 
 msgid ""
 "Sign in with this email address (or create an account with it), confirm the "
 "address and accept the invitation here:"
-msgstr "Inicia sesión con este correo (o crea una cuenta con él), confírmalo y acepta la invitación aquí:"
+msgstr ""
+"Inicia sesión con este correo (o crea una cuenta con él), confírmalo y "
+"acepta la invitación aquí:"
 
 msgid "See my invitations"
 msgstr "Ver mis invitaciones"
@@ -2327,7 +2365,9 @@ msgstr "Ver mis invitaciones"
 msgid ""
 "The invitation expires in %(days)s days. If you were not expecting it, "
 "ignore this message."
-msgstr "La invitación caduca dentro de %(days)s días. Si no la esperabas, ignora este mensaje."
+msgstr ""
+"La invitación caduca dentro de %(days)s días. Si no la esperabas, ignora "
+"este mensaje."
 
 msgid "Dissection order"
 msgstr "Orden de disección"
@@ -2360,6 +2400,12 @@ msgstr "Texto en el título, el resumen o las estructuras clave."
 
 msgid "Learning"
 msgstr "Aprendizaje"
+
+msgid "Free (everyone)"
+msgstr "Gratuita (para todos)"
+
+msgid "Plus plan"
+msgstr "Plan Plus"
 
 msgid "Introductory"
 msgstr "Introductorio"
@@ -2420,6 +2466,14 @@ msgstr "nivel"
 
 msgid "estimated minutes"
 msgstr "minutos estimados"
+
+msgid "access"
+msgstr "acceso"
+
+msgid ""
+"Plus: complementary content or extended clinical case (ADR 0048). Its "
+"anatomical cards and models stay free."
+msgstr "Plus: contenido complementario o caso clínico ampliado (ADR 0048). Sus fichas y modelos anatómicos siguen siendo gratuitos."
 
 msgid "Model on which the 3D scenes of the activity are shown."
 msgstr "Modelo en el que se muestran las escenas 3D de la actividad."
@@ -2731,6 +2785,9 @@ msgstr "la opción correcta no tiene texto."
 
 msgid "Offline content"
 msgstr "Contenido sin conexión"
+
+msgid "This activity is part of the Plus plan."
+msgstr "Esta actividad es del plan Plus."
 
 msgid "This step does not exist."
 msgstr "Este paso no existe."
@@ -3100,6 +3157,260 @@ msgstr "Revisor"
 
 msgid "No academic reviews yet."
 msgstr "Todavía no hay revisiones académicas."
+
+msgid "current"
+msgstr "vigente"
+
+msgid "Paid subscriptions are changed by the payment provider."
+msgstr "Las suscripciones pagadas las cambia el proveedor de pagos."
+
+msgid "Plans and subscriptions"
+msgstr "Planes y suscripciones"
+
+msgid "Free"
+msgstr "Free"
+
+msgid "Plus"
+msgstr "Plus"
+
+msgid "Institution"
+msgstr "Institution"
+
+msgid "Trial"
+msgstr "Prueba"
+
+msgid "Payment failed"
+msgstr "Cobro fallido"
+
+msgid "Canceled"
+msgstr "Cancelada"
+
+msgid "Payment declined"
+msgstr "Pago rechazado"
+
+msgid "Free plan"
+msgstr "Plan Free"
+
+msgid "Own subscription"
+msgstr "Suscripción propia"
+
+msgid "Granted by the platform"
+msgstr "Concedido por la plataforma"
+
+msgid "Institution license"
+msgstr "Licencia institucional"
+
+msgid "Platform staff"
+msgstr "Personal de la plataforma"
+
+msgid "Checkout completed"
+msgstr "Pago completado"
+
+msgid "Checkout payment declined"
+msgstr "Pago rechazado"
+
+msgid "Checkout canceled"
+msgstr "Pago cancelado"
+
+msgid "Subscription updated"
+msgstr "Suscripción actualizada"
+
+msgid "Subscription ended"
+msgstr "Suscripción terminada"
+
+msgid "provider"
+msgstr "proveedor"
+
+msgid "customer reference"
+msgstr "referencia del cliente"
+
+msgid "billing customer"
+msgstr "cliente de pagos"
+
+msgid "billing customers"
+msgstr "clientes de pagos"
+
+msgid "plan"
+msgstr "plan"
+
+msgid ""
+"Payment provider, or «manual» for a subscription granted by the platform."
+msgstr "Proveedor de pagos, o «manual» si la concede la plataforma."
+
+msgid "subscription reference"
+msgstr "referencia de la suscripción"
+
+msgid "current period end"
+msgstr "fin del periodo actual"
+
+msgid "Empty: no end date (only for subscriptions granted by the platform)."
+msgstr "Vacío: sin fecha de fin (solo en las que concede la plataforma)."
+
+msgid "cancels at period end"
+msgstr "se cancela al final del periodo"
+
+msgid "canceled at"
+msgstr "cancelada el"
+
+msgid "ended at"
+msgstr "terminada el"
+
+msgid "last provider event"
+msgstr "último evento del proveedor"
+
+msgid "subscription"
+msgstr "suscripción"
+
+msgid "subscriptions"
+msgstr "suscripciones"
+
+msgid "checkout reference"
+msgstr "referencia del pago"
+
+msgid "payment page"
+msgstr "página de pago"
+
+msgid "completed at"
+msgstr "completado el"
+
+msgid "checkout session"
+msgstr "pago"
+
+msgid "checkout sessions"
+msgstr "pagos"
+
+msgid "event reference"
+msgstr "referencia del evento"
+
+msgid "normalized event"
+msgstr "evento normalizado"
+
+msgid "billing event"
+msgstr "evento de pagos"
+
+msgid "billing events"
+msgstr "eventos de pagos"
+
+msgid "starts on"
+msgstr "empieza el"
+
+msgid "ends on"
+msgstr "termina el"
+
+msgid "Empty: no end date."
+msgstr "Vacío: sin fecha de fin."
+
+msgid "student seats"
+msgstr "plazas de estudiante"
+
+msgid "teacher seats"
+msgstr "plazas de docente"
+
+msgid "includes Plus for members"
+msgstr "incluye Plus para sus miembros"
+
+msgid "Members of the institution get the Plus features while it is current."
+msgstr "Los miembros de la institución tienen las funciones Plus mientras esté vigente."
+
+msgid "suspended"
+msgstr "suspendida"
+
+msgid "contract reference"
+msgstr "referencia del contrato"
+
+msgid "institution license"
+msgstr "licencia institucional"
+
+msgid "institution licenses"
+msgstr "licencias institucionales"
+
+msgid "The end date cannot be before the start date."
+msgstr "La fecha de fin no puede ser anterior a la de inicio."
+
+msgid "Fundamental anatomical content"
+msgstr "Contenido anatómico fundamental"
+
+msgid "Basic 3D exploration"
+msgstr "Exploración 3D básica"
+
+msgid "Anatomical cards"
+msgstr "Fichas anatómicas"
+
+msgid "Search"
+msgstr "Búsqueda"
+
+msgid "Quizzes"
+msgstr "Cuestionarios"
+
+msgid "Basic progress"
+msgstr "Progreso básico"
+
+msgid "Advanced dissection"
+msgstr "Disección avanzada"
+
+msgid "Advanced tools"
+msgstr "Herramientas avanzadas"
+
+msgid "Complementary content"
+msgstr "Contenido complementario"
+
+msgid "Extended clinical cases"
+msgstr "Casos clínicos ampliados"
+
+msgid "Extended educational tutor"
+msgstr "Tutor educativo ampliado"
+
+msgid "Extended offline downloads"
+msgstr "Descargas sin conexión ampliadas"
+
+msgid "Advanced statistics"
+msgstr "Estadísticas avanzadas"
+
+msgid "Teacher panel"
+msgstr "Panel docente"
+
+msgid "Courses"
+msgstr "Cursos"
+
+msgid "Groups"
+msgstr "Grupos"
+
+msgid "Institutional assessments"
+msgstr "Evaluaciones institucionales"
+
+msgid "Reports"
+msgstr "Informes"
+
+msgid "User administration"
+msgstr "Administración de usuarios"
+
+msgid "Academic tools"
+msgstr "Herramientas académicas"
+
+msgid "Payments are not available yet: the platform has not enabled them."
+msgstr "Los pagos aún no están disponibles: la plataforma no los ha activado."
+
+msgid "This plan is not contracted online: institutions get it by contract."
+msgstr "Este plan no se contrata en la web: las instituciones lo obtienen por contrato."
+
+msgid "You already have a Plus subscription."
+msgstr "Ya tienes una suscripción Plus."
+
+msgid "You do not have a Plus subscription."
+msgstr "No tienes una suscripción Plus."
+
+msgid ""
+"Your Plus plan was granted by the platform: it is not canceled from here."
+msgstr "Tu plan Plus lo concedió la plataforma: no se cancela desde aquí."
+
+msgid "Not found."
+msgstr "No encontrado."
+
+msgid "Unknown simulated outcome."
+msgstr "Resultado simulado desconocido."
+
+msgid "This payment is no longer open."
+msgstr "Este pago ya no está abierto."
 
 msgid "This account does not have access to the editorial administration."
 msgstr "Esta cuenta no tiene acceso a la administración editorial."

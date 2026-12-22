@@ -21,6 +21,7 @@ from rest_framework.views import APIView
 from apps.accounts.models import User
 from apps.accounts.permissions import HasVerifiedEmailWhenRequired
 from apps.assessments.api.serializers import AttemptSerializer
+from apps.subscriptions.entitlements import active_license
 
 from .. import access, courses, grades
 from ..choices import CourseItemKind, CourseRole
@@ -131,6 +132,8 @@ def course_detail(user: User, course: Course) -> dict[str, Any]:
         "my_group": group_id,
         "can_teach": teach,
         "can_administer": administer,
+        # Sin licencia vigente, el curso es de solo lectura (ADR 0050).
+        "licensed": active_license(course.institution) is not None,
         "modules": [
             {
                 "id": module.pk,

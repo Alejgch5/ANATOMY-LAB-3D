@@ -33,6 +33,7 @@ COMMON_FIELDS = (
     "summary_en",
     "level",
     "estimated_minutes",
+    "access",
     "region",
     "asset",
     "is_fictitious",
@@ -103,6 +104,7 @@ class LearningItemAdmin(EditorialAdminMixin, admin.ModelAdmin):
         "title_es",
         "slug",
         "level",
+        "access",
         "region",
         "editorial_status",
         "is_live",
@@ -113,6 +115,7 @@ class LearningItemAdmin(EditorialAdminMixin, admin.ModelAdmin):
     list_filter = (
         "editorial_status",
         "level",
+        "access",
         "is_live",
         "is_fictitious",
         "region",

@@ -264,6 +264,8 @@ LESSONS = (
     },
     {
         "slug": "ficticio-leccion-capas",
+        # Contenido complementario del plan Plus de ejemplo (ADR 0048).
+        "access": "PLUS",
         "title": ("[FICTICIO] Lección de ejemplo: capas", "[FICTITIOUS] Example lesson: layers"),
         "summary": (
             "[FICTICIO] De la superficie al plano muscular del modelo de ejemplo.",
@@ -767,6 +769,7 @@ class Command(BaseCommand):
                 summary_en=spec["summary"][1],
                 level=spec["level"],
                 estimated_minutes=spec["minutes"],
+                access=spec.get("access", "FREE"),
                 region_id="arm",
                 asset=model,
                 is_fictitious=True,

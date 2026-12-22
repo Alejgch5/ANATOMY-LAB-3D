@@ -395,7 +395,7 @@ export interface paths {
         };
         /**
          * Estadísticas del usuario
-         * @description Aciertos por tipo de pregunta, sistema y región, errores frecuentes, estructuras dominadas e intentos recientes. Cuentan las respuestas de práctica y las de exámenes terminados.
+         * @description Aciertos por tipo de pregunta, sistema y región, errores frecuentes, estructuras dominadas e intentos recientes. Cuentan las respuestas de práctica y las de exámenes terminados. Por sistema, por región y los errores frecuentes son del plan Plus: sin él llegan vacíos con `advanced_locked: true` (ADR 0048).
          */
         get: operations["assessments_statistics_retrieve"];
         put?: never;
@@ -640,6 +640,160 @@ export interface paths {
          * @description Crea una cuenta con el rol STUDENT, inicia la sesión y envía el enlace para verificar el correo.
          */
         post: operations["auth_register"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/checkout/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Empezar el pago de Plus
+         * @description Devuelve la página de pago del proveedor (`url`). La suscripción se activa cuando llega su evento firmado. `503 billing_unavailable` si el cobro no está activo.
+         */
+        post: operations["billing_checkout_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/me/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Mi plan
+         * @description Plan efectivo, de dónde viene, funciones y suscripción.
+         */
+        get: operations["billing_me_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/plans/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Planes y funciones
+         * @description Catálogo público: Free, Plus e Institution. Sin precios (sección 13).
+         */
+        get: operations["billing_plans_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/simulated/checkout/{session_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Pago simulado (solo desarrollo)
+         * @description Solo con el proveedor simulado (desarrollo y pruebas); si no, 404.
+         */
+        get: operations["billing_simulated_checkout_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/simulated/checkout/{session_id}/complete/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Resultado del pago simulado (solo desarrollo)
+         * @description Convierte el resultado elegido (`paid`, `declined` o `canceled`) en un evento firmado y lo procesa como cualquier evento del proveedor.
+         */
+        post: operations["billing_simulated_checkout_complete_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/subscription/cancel/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancelar Plus al final del periodo */
+        post: operations["billing_subscription_cancel_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/subscription/resume/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Deshacer la cancelación de Plus */
+        post: operations["billing_subscription_resume_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/webhooks/{provider}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Eventos del proveedor de pagos
+         * @description Firmados por el proveedor (el simulado: HMAC-SHA256 con marca de tiempo en `X-Simulated-Signature`). Idempotentes: un evento repetido no hace nada.
+         */
+        post: operations["billing_webhooks_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1202,6 +1356,26 @@ export interface paths {
         patch: operations["institutions_members_partial_update"];
         trace?: never;
     };
+    "/api/v1/institutions/{institution_id}/report.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Informe de la institución en CSV
+         * @description Cifras agregadas por curso, sin datos individuales (ADR 0047 y 0050). Solo la administración institucional; disponible también sin licencia vigente.
+         */
+        get: operations["institutions_report.csv_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/institutions/{institution_id}/statistics/": {
         parameters: {
             query?: never;
@@ -1323,7 +1497,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Caso clínico publicado */
+        /**
+         * Caso clínico publicado
+         * @description Pone en el contexto si la persona tiene Plus (las actividades Plus llegan como muestra).
+         */
         get: operations["learning_cases_retrieve"];
         put?: never;
         post?: never;
@@ -1360,7 +1537,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Disección guiada publicada */
+        /**
+         * Disección guiada publicada
+         * @description Pone en el contexto si la persona tiene Plus (las actividades Plus llegan como muestra).
+         */
         get: operations["learning_dissections_retrieve"];
         put?: never;
         post?: never;
@@ -1417,7 +1597,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Lección publicada */
+        /**
+         * Lección publicada
+         * @description Pone en el contexto si la persona tiene Plus (las actividades Plus llegan como muestra).
+         */
         get: operations["learning_lessons_retrieve"];
         put?: never;
         post?: never;
@@ -1454,7 +1637,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Recorrido publicado */
+        /**
+         * Recorrido publicado
+         * @description Pone en el contexto si la persona tiene Plus (las actividades Plus llegan como muestra).
+         */
         get: operations["learning_tours_retrieve"];
         put?: never;
         post?: never;
@@ -2053,6 +2239,12 @@ export interface components {
             expired: number;
         };
         /**
+         * @description * `INDIVIDUAL` - INDIVIDUAL
+         *     * `INSTITUTION` - INSTITUTION
+         * @enum {string}
+         */
+        AudienceEnum: "INDIVIDUAL" | "INSTITUTION";
+        /**
          * @description Sesión iniciada: access token y datos del usuario.
          *
          *     El refresh token NO se incluye en el cuerpo: viaja en una cookie httpOnly.
@@ -2067,6 +2259,11 @@ export interface components {
         BilingualText: {
             es: string;
             en: string;
+        };
+        BillingStatus: {
+            enabled: boolean;
+            provider: string;
+            simulated: boolean;
         };
         /**
          * @description * `ANTERIOR` - Anterior
@@ -2102,6 +2299,28 @@ export interface components {
             /** Format: double */
             latency_ms: number;
         };
+        CheckoutRequestRequest: {
+            plan: components["schemas"]["PlanEnum"];
+        };
+        CheckoutSession: {
+            /** Format: uuid */
+            id: string;
+            plan: components["schemas"]["PlanEnum"];
+            provider: string;
+            status: components["schemas"]["CheckoutStatusEnum"];
+            url: string;
+            /** Format: date-time */
+            expires_at: string;
+        };
+        /**
+         * @description * `OPEN` - Abierto
+         *     * `COMPLETED` - Completada
+         *     * `FAILED` - Pago rechazado
+         *     * `CANCELED` - Cancelada
+         *     * `EXPIRED` - Caducada
+         * @enum {string}
+         */
+        CheckoutStatusEnum: "OPEN" | "COMPLETED" | "FAILED" | "CANCELED" | "EXPIRED";
         Citation: {
             source: components["schemas"]["SourceReference"];
             scope: string;
@@ -2262,6 +2481,8 @@ export interface components {
             my_group: string | null;
             can_teach: boolean;
             can_administer: boolean;
+            /** @description La institución tiene licencia vigente; si no, el curso es de solo lectura. */
+            licensed: boolean;
             modules: components["schemas"]["Module"][];
         };
         CourseFrequentError: {
@@ -2448,6 +2669,30 @@ export interface components {
          * @enum {string}
          */
         ExternalIdSystemEnum: "TA2" | "TA98" | "FMA" | "OTHER";
+        /**
+         * @description * `FUNDAMENTAL_CONTENT` - Contenido anatómico fundamental
+         *     * `BASIC_3D` - Exploración 3D básica
+         *     * `CARDS` - Fichas anatómicas
+         *     * `SEARCH` - Búsqueda
+         *     * `QUIZZES` - Cuestionarios
+         *     * `BASIC_PROGRESS` - Progreso básico
+         *     * `ADVANCED_DISSECTION` - Disección avanzada
+         *     * `ADVANCED_TOOLS` - Herramientas avanzadas
+         *     * `COMPLEMENTARY_CONTENT` - Contenido complementario
+         *     * `EXTENDED_CLINICAL_CASES` - Casos clínicos ampliados
+         *     * `EXTENDED_TUTOR` - Tutor educativo ampliado
+         *     * `EXTENDED_OFFLINE` - Descargas sin conexión ampliadas
+         *     * `ADVANCED_STATISTICS` - Estadísticas avanzadas
+         *     * `TEACHER_PANEL` - Panel docente
+         *     * `COURSES` - Cursos
+         *     * `GROUPS` - Grupos
+         *     * `INSTITUTIONAL_ASSESSMENTS` - Evaluaciones institucionales
+         *     * `REPORTS` - Informes
+         *     * `USER_ADMINISTRATION` - Administración de usuarios
+         *     * `ACADEMIC_TOOLS` - Herramientas académicas
+         * @enum {string}
+         */
+        FeatureEnum: "FUNDAMENTAL_CONTENT" | "BASIC_3D" | "CARDS" | "SEARCH" | "QUIZZES" | "BASIC_PROGRESS" | "ADVANCED_DISSECTION" | "ADVANCED_TOOLS" | "COMPLEMENTARY_CONTENT" | "EXTENDED_CLINICAL_CASES" | "EXTENDED_TUTOR" | "EXTENDED_OFFLINE" | "ADVANCED_STATISTICS" | "TEACHER_PANEL" | "COURSES" | "GROUPS" | "INSTITUTIONAL_ASSESSMENTS" | "REPORTS" | "USER_ADMINISTRATION" | "ACADEMIC_TOOLS";
         Feedback: {
             /** @description null: la pregunta quedó sin contestar. */
             is_correct: boolean | null;
@@ -2606,6 +2851,24 @@ export interface components {
             is_fictitious: boolean;
             /** @description Roles del usuario en la institución. */
             my_roles: components["schemas"]["InstitutionRoleEnum"][];
+            /** @description Tiene una licencia Institution vigente; si no, está en solo lectura. */
+            licensed: boolean;
+            /** @description Solo para la administración y el profesorado. */
+            license: components["schemas"]["InstitutionLicense"] | null;
+        };
+        /** @description Licencia vigente (ADR 0050): la ven la administración y el profesorado. */
+        InstitutionLicense: {
+            /** Format: date */
+            starts_on: string;
+            /** Format: date */
+            ends_on: string | null;
+            max_students: number | null;
+            max_teachers: number | null;
+            /** @description Plazas de estudiante ocupadas. */
+            students: number;
+            /** @description Plazas de docente ocupadas. */
+            teachers: number;
+            includes_plus: boolean;
         };
         InstitutionRef: {
             /** Format: uuid */
@@ -2754,6 +3017,12 @@ export interface components {
          * @enum {string}
          */
         LateralityEnum: "LEFT" | "RIGHT" | "MIDLINE" | "NOT_APPLICABLE";
+        /**
+         * @description * `FREE` - Gratuita (para todos)
+         *     * `PLUS` - Plan Plus
+         * @enum {string}
+         */
+        LearningAccessEnum: "FREE" | "PLUS";
         LearningCitation: {
             /** Format: uuid */
             id: string;
@@ -2787,6 +3056,15 @@ export interface components {
             readonly academic_review: components["schemas"]["AcademicReviewState"];
             /** Format: date-time */
             published_at: string;
+            /**
+             * @description FREE, o PLUS (contenido del plan Plus).
+             *
+             *     * `FREE` - Gratuita (para todos)
+             *     * `PLUS` - Plan Plus
+             */
+            access: components["schemas"]["LearningAccessEnum"];
+            /** @description Plus sin el plan: muestra sin pasos, preguntas, presentación ni objetivos. */
+            readonly locked: boolean;
             /** @description Lecciones. */
             readonly objectives: components["schemas"]["Objectives"] | null;
             /** @description Casos clínicos. */
@@ -2814,6 +3092,15 @@ export interface components {
             readonly academic_review: components["schemas"]["AcademicReviewState"];
             /** Format: date-time */
             published_at: string;
+            /**
+             * @description FREE, o PLUS (contenido del plan Plus).
+             *
+             *     * `FREE` - Gratuita (para todos)
+             *     * `PLUS` - Plan Plus
+             */
+            access: components["schemas"]["LearningAccessEnum"];
+            /** @description Plus sin el plan: muestra sin pasos, preguntas, presentación ni objetivos. */
+            readonly locked: boolean;
         };
         /**
          * @description * `LESSON` - Lección
@@ -2861,6 +3148,13 @@ export interface components {
          * @enum {string}
          */
         LevelOfDetailEnum: "HIGH" | "MEDIUM" | "LOW";
+        LicenseSummary: {
+            /** Format: date */
+            starts_on: string;
+            /** Format: date */
+            ends_on: string | null;
+            includes_plus: boolean;
+        };
         LoginRequest: {
             /** Format: email */
             email: string;
@@ -2940,6 +3234,21 @@ export interface components {
             title: string;
             description?: string;
             position?: number;
+        };
+        MyPlan: {
+            /**
+             * @description FREE o PLUS.
+             *
+             *     * `FREE` - Free
+             *     * `PLUS` - Plus
+             *     * `INSTITUTION` - Institution
+             */
+            plan: components["schemas"]["PlanEnum"];
+            source: components["schemas"]["PlanSourceEnum"];
+            features: components["schemas"]["FeatureEnum"][];
+            subscription: components["schemas"]["Subscription"] | null;
+            institutions: components["schemas"]["PlusInstitution"][];
+            billing_available: boolean;
         };
         /** @description Estado de un estudiante en un elemento: actividad o evaluación. */
         MyProgressEntry: {
@@ -3026,6 +3335,13 @@ export interface components {
             id: string;
             label: components["schemas"]["BilingualText"];
         };
+        /**
+         * @description * `paid` - paid
+         *     * `declined` - declined
+         *     * `canceled` - canceled
+         * @enum {string}
+         */
+        OutcomeEnum: "paid" | "declined" | "canceled";
         Pack: {
             /**
              * Format: uuid
@@ -3294,6 +3610,48 @@ export interface components {
             first_name: string;
             last_name: string;
         };
+        Plan: {
+            code: components["schemas"]["PlanEnum"];
+            audience: components["schemas"]["AudienceEnum"];
+            /** @description Se contrata en la web (Institution, por contrato). */
+            self_service: boolean;
+            /** @description Ahora mismo se puede pagar en la web. */
+            purchasable: boolean;
+            /** @description Siempre null: los precios no están fijados (sección 13). */
+            price: unknown;
+            features: components["schemas"]["PlanFeature"][];
+        };
+        /**
+         * @description * `FREE` - Free
+         *     * `PLUS` - Plus
+         *     * `INSTITUTION` - Institution
+         * @enum {string}
+         */
+        PlanEnum: "FREE" | "PLUS" | "INSTITUTION";
+        PlanFeature: {
+            code: components["schemas"]["FeatureEnum"];
+            /** @description False: anunciada como «próximamente». */
+            available: boolean;
+        };
+        /**
+         * @description * `NONE` - Plan Free
+         *     * `SUBSCRIPTION` - Suscripción propia
+         *     * `MANUAL` - Concedido por la plataforma
+         *     * `INSTITUTION` - Licencia institucional
+         *     * `STAFF` - Personal de la plataforma
+         * @enum {string}
+         */
+        PlanSourceEnum: "NONE" | "SUBSCRIPTION" | "MANUAL" | "INSTITUTION" | "STAFF";
+        Plans: {
+            billing: components["schemas"]["BillingStatus"];
+            plans: components["schemas"]["Plan"][];
+        };
+        PlusInstitution: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            license: components["schemas"]["LicenseSummary"] | null;
+        };
         /** @description Ajustes de una práctica libre. */
         PracticeSettingsRequest: {
             kinds: components["schemas"]["QuestionKindEnum"][];
@@ -3479,6 +3837,9 @@ export interface components {
             dissection_level?: number;
             labels?: components["schemas"]["LabelsEnum"];
         };
+        SimulatedOutcomeRequest: {
+            outcome: components["schemas"]["OutcomeEnum"];
+        };
         Source: {
             title: string;
             citation: string;
@@ -3526,6 +3887,8 @@ export interface components {
             /** Format: double */
             accuracy_percent: number | null;
             by_kind: components["schemas"]["KindCount"][];
+            /** @description Plan Free: sin sistema, región ni errores frecuentes (son de Plus). */
+            advanced_locked: boolean;
             by_system: components["schemas"]["NamedCount"][];
             by_region: components["schemas"]["NamedCount"][];
             frequent_errors: components["schemas"]["FrequentError"][];
@@ -3698,6 +4061,27 @@ export interface components {
             /** Format: date-time */
             joined_at: string;
         };
+        Subscription: {
+            plan: components["schemas"]["PlanEnum"];
+            provider: string;
+            status: components["schemas"]["SubscriptionStatusEnum"];
+            /** Format: date-time */
+            current_period_end: string | null;
+            /** Format: date-time */
+            readonly access_until: string | null;
+            cancel_at_period_end: boolean;
+            /** Format: date-time */
+            created_at: string;
+        };
+        /**
+         * @description * `TRIALING` - Prueba
+         *     * `ACTIVE` - Activo
+         *     * `PAST_DUE` - Cobro fallido
+         *     * `CANCELED` - Cancelada
+         *     * `EXPIRED` - Caducada
+         * @enum {string}
+         */
+        SubscriptionStatusEnum: "TRIALING" | "ACTIVE" | "PAST_DUE" | "CANCELED" | "EXPIRED";
         /**
          * @description * `LESSON` - Lección
          *     * `TOUR` - Recorrido guiado
@@ -3761,9 +4145,10 @@ export interface components {
          *     * `step_out_of_range` - step_out_of_range
          *     * `future` - future
          *     * `too_old` - too_old
+         *     * `plus_required` - plus_required
          * @enum {string}
          */
-        SyncResultReasonEnum: "not_published" | "stale_version" | "step_out_of_range" | "future" | "too_old";
+        SyncResultReasonEnum: "not_published" | "stale_version" | "step_out_of_range" | "future" | "too_old" | "plus_required";
         /**
          * @description * `APPLIED` - Aplicado
          *     * `REJECTED` - Rechazado
@@ -3854,6 +4239,9 @@ export interface components {
             /** Format: decimal */
             prevalence_percent: string | null;
             clinical_significance: components["schemas"]["BilingualText"];
+        };
+        WebhookResult: {
+            result: string;
         };
     };
     responses: never;
@@ -5154,6 +5542,268 @@ export interface operations {
                 };
             };
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    billing_checkout_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CheckoutRequestRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CheckoutSession"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    billing_me_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyPlan"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    billing_plans_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Plans"];
+                };
+            };
+        };
+    };
+    billing_simulated_checkout_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CheckoutSession"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    billing_simulated_checkout_complete_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SimulatedOutcomeRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CheckoutSession"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    billing_subscription_cancel_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyPlan"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    billing_subscription_resume_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyPlan"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    billing_webhooks_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebhookResult"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -6825,6 +7475,43 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "institutions_report.csv_retrieve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                institution_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

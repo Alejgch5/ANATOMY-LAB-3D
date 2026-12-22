@@ -4,7 +4,7 @@ from django.shortcuts import get_object_or_404
 from django.utils.translation import gettext_lazy as _
 from drf_spectacular.utils import extend_schema
 from rest_framework import generics
-from rest_framework.exceptions import ValidationError
+from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
@@ -17,6 +17,7 @@ from apps.learning.models import PublishedLearningItem
 
 from .. import services
 from ..models import LearningProgress, MasteryLevel, ProgressStatus, StructureMastery
+from ..services import can_follow
 from ..sync import SyncEvent, apply_events
 from .serializers import (
     DashboardSerializer,
@@ -82,6 +83,15 @@ class ActivityProgressView(APIView):
     def _respond(self, entry, published: PublishedLearningItem) -> Response:
         return Response(ProgressSerializer(entry or NotStarted(published.item)).data)
 
+    def _writable(self, slug: str) -> PublishedLearningItem:
+        """La actividad, si la persona puede seguirla (las Plus exigen el plan; ADR 0048)."""
+        published = self._published(slug)
+        if not can_follow(self.request.user, published):
+            raise PermissionDenied(
+                _("This activity is part of the Plus plan."), code="plus_required"
+            )
+        return published
+
     @extend_schema(
         tags=TAGS,
         summary="Progreso en una actividad",
@@ -101,7 +111,7 @@ class ActivityProgressView(APIView):
         responses={200: ProgressSerializer, 400: ERROR, 401: ERROR, 404: ERROR},
     )
     def put(self, request: Request, slug: str) -> Response:
-        published = self._published(slug)
+        published = self._writable(slug)
         serializer = StepSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         try:
@@ -120,7 +130,7 @@ class ActivityProgressView(APIView):
         responses={200: ProgressSerializer, 401: ERROR, 404: ERROR},
     )
     def delete(self, request: Request, slug: str) -> Response:
-        published = self._published(slug)
+        published = self._writable(slug)
         return self._respond(services.restart(request.user, published), published)
 
 
@@ -139,7 +149,7 @@ class ActivityCompleteView(ActivityProgressView):
         responses={200: ProgressSerializer, 401: ERROR, 404: ERROR},
     )
     def post(self, request: Request, slug: str) -> Response:
-        published = self._published(slug)
+        published = self._writable(slug)
         return self._respond(services.complete(request.user, published), published)
 
 

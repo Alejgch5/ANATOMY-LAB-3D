@@ -19,6 +19,7 @@ from apps.core.models import AuditAction
 
 from .choices import CourseRole, InstitutionRole
 from .errors import ConflictError, ForbiddenError, InvalidDataError
+from .licensing import check_seat, require_license
 from .models import Enrollment, Institution, Invitation, Membership
 
 INVITATION_DAYS = 14
@@ -75,6 +76,7 @@ def invite(
     actor: Any, institution: Institution, email: str, role: str, language: str | None = None
 ) -> Invitation:
     ensure_active(institution)
+    require_license(institution)
     email = email.strip().lower()
     if role not in InstitutionRole.values:
         raise InvalidDataError("invalid_role", _("Choose a valid role."), field="role")
@@ -176,6 +178,7 @@ def _invitation_for(user: User, invitation_id: Any) -> Invitation:
 @transaction.atomic
 def accept_invitation(user: User, invitation_id: Any) -> Membership:
     invitation = _invitation_for(user, invitation_id)
+    check_seat(invitation.institution, user, invitation.role)
     membership, _created = grant_role(invitation.institution, user, invitation.role, actor=user)
     invitation.accepted_at = timezone.now()
     invitation.accepted_by = user
@@ -232,7 +235,9 @@ def set_roles(actor: Any, institution: Institution, user: User, roles: set[str])
     removed = current - roles
     if InstitutionRole.INSTITUTION_ADMIN in removed and _admin_count(institution) <= 1:
         raise ConflictError("last_admin", _("The institution needs at least one administrator."))
+    require_license(institution)
     for role in roles - current:
+        check_seat(institution, user, role)
         grant_role(institution, user, role, actor=actor)
     if removed:
         for membership in Membership.objects.filter(

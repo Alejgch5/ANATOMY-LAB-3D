@@ -24,6 +24,7 @@ from apps.learning.models import PublishedLearningItem
 from . import access
 from .choices import CourseItemKind, CourseRole, CourseStatus, InstitutionRole
 from .errors import ConflictError, ForbiddenError, InvalidDataError
+from .licensing import check_seat, require_license
 from .membership import ensure_active, grant_role
 from .models import (
     Course,
@@ -61,6 +62,7 @@ def _require(allowed: bool, message: Any = None) -> None:
 
 def ensure_editable(course: Course) -> None:
     ensure_active(course.institution)
+    require_license(course.institution)
     if course.status == CourseStatus.ARCHIVED:
         raise ConflictError(
             "course_archived", _("The course is archived: reactivate it to edit it.")
@@ -74,6 +76,7 @@ def ensure_editable(course: Course) -> None:
 def create_course(actor: User, institution: Institution, data: dict[str, Any]) -> Course:
     ensure_active(institution)
     _require(access.can_create_courses(actor, institution))
+    require_license(institution)
     course = Course(institution=institution, created_by=actor)
     for field in COURSE_FIELDS:
         if field in data:
@@ -89,6 +92,7 @@ def create_course(actor: User, institution: Institution, data: dict[str, Any]) -
 def update_course(actor: User, course: Course, data: dict[str, Any]) -> Course:
     ensure_active(course.institution)
     _require(access.can_administer(actor, course))
+    require_license(course.institution)
     changes = {}
     for field in COURSE_FIELDS:
         if field in data and getattr(course, field) != data[field]:
@@ -130,6 +134,7 @@ def join_course(user: User, code: str) -> Enrollment:
     institution = course.institution
     if not institution.is_active or course.status != CourseStatus.ACTIVE or not course.join_enabled:
         raise ConflictError("joining_closed", _("This course is not admitting students now."))
+    require_license(institution)
     if institution.email_domains:
         if not user.email_verified:
             raise ForbiddenError(
@@ -147,6 +152,7 @@ def join_course(user: User, code: str) -> Enrollment:
         if enrollment.role == CourseRole.TEACHER:
             raise ConflictError("already_teacher", _("You already teach this course."))
         return enrollment
+    check_seat(institution, user, InstitutionRole.STUDENT)
     enrollment = Enrollment.objects.create(course=course, user=user, role=CourseRole.STUDENT)
     grant_role(institution, user, InstitutionRole.STUDENT, actor=user)
     audit.record(user, AuditAction.CREATE, enrollment, changes={"joined_with_code": True})
@@ -534,6 +540,7 @@ def start_course_attempt(user: User, item: CourseItem) -> Attempt:
         raise ForbiddenError("not_enrolled", _("Only the students of the course can take it."))
     if course.status != CourseStatus.ACTIVE or not course.institution.is_active:
         raise ConflictError("course_not_active", _("The course is not active."))
+    require_license(course.institution)
     if item.kind != CourseItemKind.ASSESSMENT:
         raise InvalidDataError("not_assessment", _("This item is not an assessment."))
     if not item_targets(item, enrollment.group_id):

@@ -7,9 +7,12 @@ institucional. Las estadísticas son agregadas: no muestran resultados individua
 from typing import Any
 
 from django.db.models import Min, Q
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
-from drf_spectacular.utils import OpenApiParameter, extend_schema
+from django.utils.text import slugify
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import OpenApiParameter, OpenApiResponse, extend_schema
 from rest_framework import exceptions, status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
@@ -20,10 +23,12 @@ from rest_framework.views import APIView
 from apps.accounts.models import User
 from apps.accounts.permissions import HasVerifiedEmailWhenRequired
 from apps.core.pagination import StandardPagination
+from apps.subscriptions.entitlements import active_license
 
 from .. import access, grades, membership
 from ..choices import CourseRole, InstitutionRole
 from ..courses import create_course
+from ..licensing import seat_usage
 from ..models import Course, Institution, Invitation, Membership
 from . import serializers as s
 from .common import ERROR, TAGS_INSTITUTIONS, translate_errors
@@ -44,6 +49,23 @@ def _admin_institution(request: Request, institution_id: Any) -> Institution:
     return institution
 
 
+def license_data(user: User, institution: Institution, roles: set[str]) -> dict[str, Any] | None:
+    license_ = active_license(institution)
+    staff = {InstitutionRole.INSTITUTION_ADMIN, InstitutionRole.TEACHER}
+    if license_ is None or not (roles & staff or access.is_system_admin(user)):
+        return None
+    usage = seat_usage(institution)
+    return {
+        "starts_on": license_.starts_on,
+        "ends_on": license_.ends_on,
+        "max_students": license_.max_students,
+        "max_teachers": license_.max_teachers,
+        "students": usage[InstitutionRole.STUDENT],
+        "teachers": usage[InstitutionRole.TEACHER],
+        "includes_plus": license_.includes_plus,
+    }
+
+
 def institution_data(user: User, institution: Institution) -> dict[str, Any]:
     roles = access.institution_roles(user, institution)
     order = list(InstitutionRole.values)
@@ -56,6 +78,8 @@ def institution_data(user: User, institution: Institution) -> dict[str, Any]:
         "is_active": institution.is_active,
         "is_fictitious": institution.is_fictitious,
         "my_roles": sorted(roles, key=order.index),
+        "licensed": active_license(institution) is not None,
+        "license": license_data(user, institution, roles),
     }
 
 
@@ -372,6 +396,32 @@ class InstitutionStatisticsView(APIView):
         return Response(
             s.InstitutionStatisticsSerializer(grades.institution_statistics(institution)).data
         )
+
+
+class InstitutionReportView(APIView):
+    permission_classes = PRIVATE
+
+    @extend_schema(
+        tags=TAGS,
+        summary="Informe de la institución en CSV",
+        description=(
+            "Cifras agregadas por curso, sin datos individuales (ADR 0047 y 0050). Solo la "
+            "administración institucional; disponible también sin licencia vigente."
+        ),
+        responses={
+            (200, "text/csv"): OpenApiResponse(response=OpenApiTypes.STR),
+            403: ERROR,
+            404: ERROR,
+        },
+    )
+    def get(self, request: Request, institution_id) -> HttpResponse:
+        institution = _admin_institution(request, institution_id)
+        language = getattr(request, "LANGUAGE_CODE", "es") or "es"
+        content = grades.institution_report_csv(institution, language)
+        response = HttpResponse("\ufeff" + content, content_type="text/csv; charset=utf-8")
+        filename = slugify(institution.name) or "institucion"
+        response["Content-Disposition"] = f'attachment; filename="informe-{filename}.csv"'
+        return response
 
 
 # --- Invitaciones del usuario -----------------------------------------------------------------

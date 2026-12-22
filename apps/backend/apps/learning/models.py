@@ -24,7 +24,7 @@ from apps.assets.models import AnatomicalAsset
 from apps.core.editorial import EditorialModel, PublishedReviewState
 from apps.core.models import TimeStampedModel
 
-from .choices import LearningKind, LearningLevel
+from .choices import LearningAccess, LearningKind, LearningLevel
 from .scenes import scene_shape_errors
 
 
@@ -71,6 +71,16 @@ class LearningItem(EditorialModel):
         _("estimated minutes"),
         default=10,
         validators=[MinValueValidator(1), MaxValueValidator(600)],
+    )
+    access = models.CharField(
+        _("access"),
+        max_length=8,
+        choices=LearningAccess.choices,
+        default=LearningAccess.FREE,
+        help_text=_(
+            "Plus: complementary content or extended clinical case (ADR 0048). Its anatomical "
+            "cards and models stay free."
+        ),
     )
     region = models.ForeignKey(
         AnatomicalRegion,
@@ -400,6 +410,9 @@ class PublishedLearningItem(PublishedReviewState):
     title_en = models.CharField(max_length=200, blank=True)
     level = models.CharField(max_length=12, choices=LearningLevel.choices)
     estimated_minutes = models.PositiveSmallIntegerField()
+    access = models.CharField(
+        max_length=8, choices=LearningAccess.choices, default=LearningAccess.FREE
+    )
     region_code = models.CharField(max_length=64, blank=True)
     asset_id = models.UUIDField(null=True, blank=True)
     # Estructuras clave y todas las que aparecen en los pasos y escenas.

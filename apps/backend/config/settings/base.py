@@ -29,7 +29,7 @@ if _ENV_FILE.is_file():
 APP_NAME = "ANATOMY LAB 3D"
 APP_VERSION = "0.5.0"
 # Versión del contrato OpenAPI de /api/v1/ (independiente de la versión de la app).
-API_CONTRACT_VERSION = "1.8.0"
+API_CONTRACT_VERSION = "1.9.0"
 
 # --- Núcleo --------------------------------------------------------------------
 DEBUG = env.bool("DJANGO_DEBUG", default=False)
@@ -65,6 +65,7 @@ INSTALLED_APPS = [
     "apps.offline",
     "apps.review",
     "apps.institutions",
+    "apps.subscriptions",
 ]
 
 MIDDLEWARE = [
@@ -174,6 +175,8 @@ THROTTLE_RATES = {
     "invitations": env("THROTTLE_RATE_INVITATIONS", default="60/hour"),
     # Entrar en un curso con su código (evita probar códigos a ciegas; ADR 0046).
     "join": env("THROTTLE_RATE_JOIN", default="20/hour"),
+    # Empezar un pago (cada uno crea una sesión en el proveedor; ADR 0049).
+    "billing": env("THROTTLE_RATE_BILLING", default="20/hour"),
 }
 
 REST_FRAMEWORK = {
@@ -309,6 +312,12 @@ SPECTACULAR_SETTINGS = {
         "CourseItemKindEnum": "apps.institutions.choices.CourseItemKind",
         "ResultsVisibilityEnum": "apps.institutions.choices.ResultsVisibility",
         "InvitationStatusEnum": "apps.institutions.choices.InvitationStatus",
+        "PlanEnum": "apps.subscriptions.choices.Plan",
+        "PlanSourceEnum": "apps.subscriptions.choices.PlanSource",
+        "SubscriptionStatusEnum": "apps.subscriptions.choices.SubscriptionStatus",
+        "CheckoutStatusEnum": "apps.subscriptions.choices.CheckoutStatus",
+        "FeatureEnum": "apps.subscriptions.plans.Feature",
+        "LearningAccessEnum": "apps.learning.choices.LearningAccess",
     },
 }
 
@@ -331,6 +340,11 @@ CELERY_BEAT_SCHEDULE = {
     "assessments.release-results": {
         "task": "assessments.release_results",
         "schedule": crontab(minute="*/10"),
+    },
+    # Red de seguridad de las suscripciones: cierra las vencidas (ADR 0049).
+    "subscriptions.expire": {
+        "task": "subscriptions.expire",
+        "schedule": crontab(minute=23),
     },
 }
 
@@ -370,6 +384,21 @@ ACCOUNTS_REQUIRE_VERIFIED_EMAIL = env.bool("ACCOUNTS_REQUIRE_VERIFIED_EMAIL", de
 ANATOMY_ALLOW_FICTITIOUS_CONTENT = env.bool("ANATOMY_ALLOW_FICTITIOUS_CONTENT", default=False)
 # Origen (CDN o almacenamiento S3 compatible) de los archivos de los activos 3D.
 ANATOMY_ASSETS_BASE_URL = env("ANATOMY_ASSETS_BASE_URL", default="")
+
+# --- Planes y pagos (Fase 9, ADR 0049) ------------------------------------------------------
+# El cobro está desactivado por defecto: activarlo exige un proveedor configurado. Los precios
+# no viven aquí (sección 13: sin precios hasta analizar los costes); los fijará el proveedor.
+BILLING_ENABLED = env.bool("BILLING_ENABLED", default=False)
+BILLING_PROVIDER = env("BILLING_PROVIDER", default="")
+# El proveedor simulado solo existe en desarrollo y pruebas; production.py lo prohíbe.
+BILLING_SIMULATED_ALLOWED = env.bool("BILLING_SIMULATED_ALLOWED", default=False)
+BILLING_SIMULATED_WEBHOOK_SECRET = env(
+    "BILLING_SIMULATED_WEBHOOK_SECRET", default="solo-para-desarrollo-no-es-secreto"
+)
+BILLING_SIMULATED_PERIOD_DAYS = env.int("BILLING_SIMULATED_PERIOD_DAYS", default=30)
+# Minutos que sigue abierto un pago y días de gracia tras un cobro fallido.
+BILLING_CHECKOUT_TTL_MINUTES = env.int("BILLING_CHECKOUT_TTL_MINUTES", default=60)
+BILLING_GRACE_DAYS = env.int("BILLING_GRACE_DAYS", default=7)
 
 # --- Registro de eventos (logging) --------------------------------------------------------
 LOGGING = {

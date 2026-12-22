@@ -44,6 +44,7 @@ def project_item(item: LearningItem, snapshot: dict[str, Any], published_at: dat
             "title_en": item.title_en,
             "level": item.level,
             "estimated_minutes": item.estimated_minutes,
+            "access": item.access,
             "region_code": region["code"] if region else "",
             "asset_id": item.asset_id,
             "structure_ids": _structure_ids(snapshot),

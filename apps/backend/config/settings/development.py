@@ -59,3 +59,9 @@ ANATOMY_ALLOW_FICTITIOUS_CONTENT = env.bool("ANATOMY_ALLOW_FICTITIOUS_CONTENT", 
 # La web sirve en /dev-assets/ el modelo geométrico ficticio (solo desarrollo y pruebas;
 # no forma parte del build). Un valor vacío heredado de un .env antiguo cuenta como ausente.
 ANATOMY_ASSETS_BASE_URL = env("ANATOMY_ASSETS_BASE_URL", default="") or "/dev-assets"
+
+# Planes y pagos (ADR 0049): en desarrollo, el proveedor SIMULADO (no cobra ni pide datos de
+# pago) con el cobro activado para recorrer el flujo completo.
+BILLING_ENABLED = env.bool("BILLING_ENABLED", default=True)
+BILLING_PROVIDER = env("BILLING_PROVIDER", default="simulated")
+BILLING_SIMULATED_ALLOWED = True

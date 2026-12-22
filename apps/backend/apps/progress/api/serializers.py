@@ -150,7 +150,14 @@ SYNC_KIND_CHOICES = [
     (LearningKind.DISSECTION, LearningKind.DISSECTION.label),
 ]
 SYNC_RESULT_CHOICES = [*SyncEventStatus.choices, (DUPLICATE, "Duplicate")]
-SYNC_REASONS = ["not_published", "stale_version", "step_out_of_range", "future", "too_old"]
+SYNC_REASONS = [
+    "not_published",
+    "stale_version",
+    "step_out_of_range",
+    "future",
+    "too_old",
+    "plus_required",
+]
 
 
 class SyncEventSerializer(serializers.Serializer):

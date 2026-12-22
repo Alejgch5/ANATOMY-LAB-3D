@@ -369,6 +369,9 @@ class StatisticsSerializer(serializers.Serializer):
     correct = serializers.IntegerField()
     accuracy_percent = serializers.FloatField(allow_null=True)
     by_kind = KindCountSerializer(many=True)
+    advanced_locked = serializers.BooleanField(
+        help_text="Plan Free: sin sistema, región ni errores frecuentes (son de Plus)."
+    )
     by_system = NamedCountSerializer(many=True)
     by_region = NamedCountSerializer(many=True)
     frequent_errors = FrequentErrorSerializer(many=True)

@@ -6,6 +6,7 @@ from rest_framework import generics
 from rest_framework.permissions import AllowAny
 
 from apps.core.exceptions import ErrorResponseSerializer
+from apps.subscriptions.entitlements import has_plus
 
 from ..choices import LearningKind
 from ..models import PublishedLearningItem
@@ -16,7 +17,16 @@ PUBLIC = (AllowAny,)
 TAGS = ["learning"]
 
 
-class LearningItemListView(generics.ListAPIView):
+class PlanContextMixin:
+    """Pone en el contexto si la persona tiene Plus (las actividades Plus llegan como muestra)."""
+
+    def get_serializer_context(self):
+        context = super().get_serializer_context()
+        context["plus"] = has_plus(self.request.user)
+        return context
+
+
+class LearningItemListView(PlanContextMixin, generics.ListAPIView):
     """Lista de actividades publicadas; ``kind`` la limita a un tipo."""
 
     permission_classes = PUBLIC
@@ -31,7 +41,7 @@ class LearningItemListView(generics.ListAPIView):
         return queryset.filter(kind=self.kind) if self.kind else queryset
 
 
-class LearningItemDetailView(generics.RetrieveAPIView):
+class LearningItemDetailView(PlanContextMixin, generics.RetrieveAPIView):
     permission_classes = PUBLIC
     serializer_class = LearningItemDetailSerializer
     kind: str = LearningKind.LESSON

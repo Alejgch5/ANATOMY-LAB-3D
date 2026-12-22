@@ -50,6 +50,18 @@ class InstitutionRefSerializer(serializers.Serializer):
     is_fictitious = serializers.BooleanField()
 
 
+class InstitutionLicenseSerializer(serializers.Serializer):
+    """Licencia vigente (ADR 0050): la ven la administración y el profesorado."""
+
+    starts_on = serializers.DateField()
+    ends_on = serializers.DateField(allow_null=True)
+    max_students = serializers.IntegerField(allow_null=True)
+    max_teachers = serializers.IntegerField(allow_null=True)
+    students = serializers.IntegerField(help_text="Plazas de estudiante ocupadas.")
+    teachers = serializers.IntegerField(help_text="Plazas de docente ocupadas.")
+    includes_plus = serializers.BooleanField()
+
+
 class InstitutionSerializer(serializers.Serializer):
     id = serializers.UUIDField()
     name = serializers.CharField()
@@ -61,6 +73,12 @@ class InstitutionSerializer(serializers.Serializer):
     my_roles = serializers.ListField(
         child=serializers.ChoiceField(choices=InstitutionRole.choices),
         help_text="Roles del usuario en la institución.",
+    )
+    licensed = serializers.BooleanField(
+        help_text="Tiene una licencia Institution vigente; si no, está en solo lectura."
+    )
+    license = InstitutionLicenseSerializer(
+        allow_null=True, help_text="Solo para la administración y el profesorado."
     )
 
 
@@ -303,6 +321,9 @@ class CourseDetailSerializer(CourseSummarySerializer):
     my_group = serializers.UUIDField(allow_null=True)
     can_teach = serializers.BooleanField()
     can_administer = serializers.BooleanField()
+    licensed = serializers.BooleanField(
+        help_text="La institución tiene licencia vigente; si no, el curso es de solo lectura."
+    )
     modules = ModuleSerializer(many=True)
 
 

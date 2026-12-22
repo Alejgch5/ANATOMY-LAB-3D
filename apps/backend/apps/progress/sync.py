@@ -44,7 +44,7 @@ class SyncEvent:
     position: int | None = None
 
 
-def _check(event: SyncEvent, now: datetime) -> tuple[PublishedLearningItem | None, str]:
+def _check(user: Any, event: SyncEvent, now: datetime) -> tuple[PublishedLearningItem | None, str]:
     """La actividad publicada y, si el evento no se puede aplicar, el motivo."""
     if event.occurred_at > now + CLOCK_SKEW:
         return None, "future"
@@ -53,6 +53,8 @@ def _check(event: SyncEvent, now: datetime) -> tuple[PublishedLearningItem | Non
     published = PublishedLearningItem.objects.filter(kind=event.kind, slug=event.slug).first()
     if published is None or event.kind not in SYNC_KINDS:
         return None, "not_published"
+    if not services.can_follow(user, published):
+        return published, "plus_required"
     if event.type == SyncEventType.STEP:
         if event.version != published.version:
             return published, "stale_version"
@@ -78,7 +80,7 @@ def apply_events(user: Any, events: list[SyncEvent]) -> list[dict[str, Any]]:
         if previous is not None:
             results.append(_result(event, DUPLICATE, previous.reason, previous.status))
             continue
-        published, reason = _check(event, now)
+        published, reason = _check(user, event, now)
         status = SyncEventStatus.REJECTED if reason else SyncEventStatus.APPLIED
         try:
             with transaction.atomic():

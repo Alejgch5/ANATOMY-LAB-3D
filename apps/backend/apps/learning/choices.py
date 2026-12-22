@@ -12,6 +12,13 @@ class LearningKind(models.TextChoices):
     CASE = "CASE", _("Clinical case")
 
 
+class LearningAccess(models.TextChoices):
+    """Quién puede seguir la actividad (ADR 0048). El contenido anatómico nunca es Plus."""
+
+    FREE = "FREE", _("Free (everyone)")
+    PLUS = "PLUS", _("Plus plan")
+
+
 class LearningLevel(models.TextChoices):
     INTRODUCTORY = "INTRODUCTORY", _("Introductory")
     INTERMEDIATE = "INTERMEDIATE", _("Intermediate")

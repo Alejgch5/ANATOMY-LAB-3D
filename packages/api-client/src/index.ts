@@ -126,6 +126,21 @@ export type GradebookItem = Schemas['GradebookItem'];
 export type GradebookRow = Schemas['GradebookRow'];
 export type MyProgressEntry = Schemas['MyProgressEntry'];
 export type CourseStatistics = Schemas['CourseStatistics'];
+export type InstitutionLicense = Schemas['InstitutionLicense'];
+
+// Modelo de negocio (Fase 9): planes y permisos (ADR 0048), suscripciones y pagos con un
+// proveedor por adaptador (ADR 0049) y licencias institucionales (ADR 0050).
+export type PlanCode = Schemas['PlanEnum'];
+export type PlanSource = Schemas['PlanSourceEnum'];
+export type PlanFeature = Schemas['FeatureEnum'];
+export type BillingPlan = Schemas['Plan'];
+export type BillingPlans = Schemas['Plans'];
+export type MyPlan = Schemas['MyPlan'];
+export type BillingSubscription = Schemas['Subscription'];
+export type SubscriptionStatus = Schemas['SubscriptionStatusEnum'];
+export type CheckoutSession = Schemas['CheckoutSession'];
+export type CheckoutStatus = Schemas['CheckoutStatusEnum'];
+export type LearningAccess = Schemas['LearningAccessEnum'];
 
 /** Cabecera anti-CSRF obligatoria en los endpoints de /api/v1/auth/. */
 export const CSRF_GUARD_HEADERS = { 'X-Requested-With': 'XMLHttpRequest' } as const;

@@ -455,3 +455,33 @@ def course_counts(courses: list[Course]) -> dict[Any, dict[str, int]]:
         }
         for row in rows
     }
+
+
+def institution_report_csv(institution: Institution, language: str = "es") -> str:
+    """Informe de la institución: cifras agregadas por curso, sin datos individuales (ADR 0050)."""
+    with translation.override(language):
+        data = institution_statistics(institution)
+        buffer = io.StringIO()
+        writer = csv.writer(buffer)
+        writer.writerow(
+            [
+                _("Course"),
+                _("Status"),
+                _("Students"),
+                _("Teachers"),
+                _("Completed (%)"),
+                _("Average score (%)"),
+            ]
+        )
+        for row in data["per_course"]:
+            writer.writerow(
+                [
+                    row["title"],
+                    CourseStatus(row["status"]).label,
+                    row["students"],
+                    row["teachers"],
+                    "" if row["completion"] is None else row["completion"],
+                    "" if row["average_score"] is None else row["average_score"],
+                ]
+            )
+        return buffer.getvalue()

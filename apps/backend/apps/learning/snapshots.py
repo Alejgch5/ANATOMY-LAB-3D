@@ -178,6 +178,7 @@ def item_snapshot(item: LearningItem, version: int) -> dict[str, Any]:
         "summary": bilingual(item, "summary"),
         "level": item.level,
         "estimated_minutes": item.estimated_minutes,
+        "access": item.access,
         "region": {"code": region.code, "name": bilingual(region, "name")} if region else None,
         "asset": {"id": str(asset.id), "title": asset.title} if asset else None,
         "structures": structure_refs(key_structures),

@@ -100,3 +100,16 @@ API_DOCS_ENABLED = env.bool("API_DOCS_ENABLED", default=False)
 
 # Los datos ficticios nunca se publican en producción.
 ANATOMY_ALLOW_FICTITIOUS_CONTENT = False
+
+# --- Planes y pagos (ADR 0049) ------------------------------------------------------------------
+# El proveedor simulado no existe en producción. Hoy no hay ningún adaptador de un proveedor
+# real (es una decisión pendiente del responsable), así que el cobro no puede activarse.
+BILLING_SIMULATED_ALLOWED = False
+REAL_BILLING_PROVIDERS: tuple[str, ...] = ()
+if BILLING_PROVIDER == "simulated":
+    raise ImproperlyConfigured("El proveedor de pago simulado no puede usarse en producción.")
+if BILLING_ENABLED and BILLING_PROVIDER not in REAL_BILLING_PROVIDERS:
+    raise ImproperlyConfigured(
+        "BILLING_ENABLED exige un proveedor de pago real integrado (ADR 0049); "
+        f"«{BILLING_PROVIDER or 'ninguno'}» no lo es."
+    )

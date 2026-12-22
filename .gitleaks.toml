@@ -1,13 +1,19 @@
 # Búsqueda de secretos en la CI (Fase 10): las reglas por defecto de gitleaks y una excepción
-# acotada a las contraseñas FICTICIAS de las pruebas del backend (no son secretos). Cualquier
-# otra coincidencia, en cualquier commit, hace fallar la CI.
+# acotada a las contraseñas y claves FICTICIAS de las pruebas del backend (no son secretos), por
+# su texto exacto. Cualquier otra coincidencia, en cualquier commit, hace fallar la CI.
 title = "ANATOMY LAB 3D"
 
 [extend]
 useDefault = true
 
 [[allowlists]]
-description = "Contraseñas FICTICIAS de las pruebas del backend"
+description = "Contraseñas y claves FICTICIAS de las pruebas del backend"
 condition = "AND"
 paths = ['''(^|/)apps/backend/tests/.+\.py$''']
-regexes = ['''^(Clave-Ficticia-Larga-2026|Otra-Clave-Ficticia-2026)$''']
+regexes = [
+  # Cuentas de prueba (Fases 1 a 9).
+  '''^(Clave-Ficticia-Larga-2026|Otra-Clave-Ficticia-2026)$''',
+  # tests/core/test_demo.py: el responsable de la demostración y su clave de pagos simulados.
+  '''^(Responsable-Ficticio-2026|Nueva-Responsable-2026)$''',
+  '''^f3a9c1e7b5d2084f6a1c3e5b7d9f0a2c4e6b8d0f$''',
+]

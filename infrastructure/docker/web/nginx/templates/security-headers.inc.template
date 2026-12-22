@@ -1,0 +1,12 @@
+# Cabeceras de seguridad de lo que sirve Nginx (la API ya las pone Django). Se incluye en cada
+# location estática porque add_header no se hereda cuando una location define el suyo.
+# La CSP admite lo que necesita el visor 3D: los modelos del origen de los activos
+# (${ASSETS_ORIGIN}), los decodificadores WebAssembly ('wasm-unsafe-eval') y los workers de los
+# cargadores (blob:). Sin scripts ni estilos en línea.
+add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob: ${ASSETS_ORIGIN}; font-src 'self'; connect-src 'self' ${ASSETS_ORIGIN}; media-src 'self' ${ASSETS_ORIGIN}; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; manifest-src 'self'" always;
+add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()" always;
+add_header Cross-Origin-Opener-Policy "same-origin" always;
+add_header X-Frame-Options "DENY" always;

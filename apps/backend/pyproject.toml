@@ -24,7 +24,8 @@ ignore = [
 # Credenciales deliberadamente ficticias, exclusivas de desarrollo y pruebas.
 "config/settings/{development,test}.py" = ["F403", "F405", "S105"]
 "**/migrations/*.py" = ["E501", "RUF012"]
-"tests/**/*.py" = ["S101", "S105", "S106"]
+# S311: las pruebas fijan la semilla del sorteo de preguntas para que sea reproducible.
+"tests/**/*.py" = ["S101", "S105", "S106", "S311"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["apps", "config"]
@@ -45,6 +46,8 @@ omit = [
   "config/wsgi.py",
   "config/settings/development.py",
   "config/settings/production.py",
+  # Se prueban en subprocesos (tests/core/test_infrastructure.py y test_demo.py).
+  "config/settings/demo.py",
 ]
 
 [tool.coverage.report]

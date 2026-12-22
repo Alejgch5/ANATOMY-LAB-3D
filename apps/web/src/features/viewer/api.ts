@@ -13,7 +13,10 @@ export const viewerKeys = {
 
 export async function fetchAssets(): Promise<AnatomicalAsset[]> {
   const page = await unwrap(
-    apiClient.GET('/api/v1/anatomy/assets/', { params: { query: { page_size: 50 } } }),
+    // Solo modelos 3D: las imágenes de la biblioteca no se abren en el visor.
+    apiClient.GET('/api/v1/anatomy/assets/', {
+      params: { query: { type: 'MODEL_3D', page_size: 50 } },
+    }),
   );
   return page.results;
 }

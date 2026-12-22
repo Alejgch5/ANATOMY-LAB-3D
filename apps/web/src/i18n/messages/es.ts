@@ -1,4 +1,9 @@
-import { atlasEs } from './atlas.es';
+import { atlasEs } from '@anatomy-lab/anatomy-domain/messages';
+
+import { assessmentsEs } from './assessments.es';
+import { billingEs } from './billing.es';
+import { coursesEs } from './courses.es';
+import { learningEs } from './learning.es';
 import { viewerEs } from './viewer.es';
 
 /** Textos de la interfaz en español (idioma principal). */
@@ -6,7 +11,7 @@ export const es = {
   app: {
     name: 'ANATOMY LAB 3D',
     tagline: 'Explora. Comprende. Relaciona. Aprende.',
-    devBadge: 'Versión de desarrollo · Fase 4: atlas integrado',
+    devBadge: 'Versión de desarrollo · Fase 8: plataforma universitaria',
   },
   nav: {
     skipToContent: 'Saltar al contenido principal',
@@ -16,6 +21,7 @@ export const es = {
     login: 'Iniciar sesión',
     register: 'Crear cuenta',
     dashboard: 'Mi panel',
+    progress: 'Mi progreso',
     logout: 'Cerrar sesión',
     loggingOut: 'Cerrando sesión…',
     signedInAs: 'Sesión iniciada como {email}',
@@ -24,8 +30,38 @@ export const es = {
     switchToLight: 'Cambiar a tema claro',
     switchToDark: 'Cambiar a tema oscuro',
     language: 'Idioma',
-    spanish: 'Español',
-    english: 'Inglés',
+  },
+  settings: {
+    nav: 'Configuración',
+    title: 'Configuración',
+    description:
+      'Apariencia, idioma, visor 3D y cuenta. Las preferencias se guardan en este navegador.',
+    appearance: 'Apariencia',
+    themes: { dark: 'Oscuro', light: 'Claro' },
+    language: 'Idioma',
+    viewer: {
+      title: 'Visor 3D',
+      quality: 'Calidad gráfica',
+      qualityAuto: 'Según el equipo (recomendada)',
+      motion: 'Movimientos de la cámara',
+      motionOptions: {
+        system: 'Según el sistema (sin animación si tu equipo pide reducir el movimiento)',
+        on: 'Animados',
+        off: 'Sin animación',
+      },
+    },
+    account: {
+      title: 'Cuenta',
+      email: 'Correo electrónico',
+      verified: 'Verificado',
+      password: 'Contraseña',
+      passwordHelp:
+        'Te enviaremos un enlace para elegir una nueva. Al cambiarla se cierran todas tus sesiones.',
+      sendLink: 'Enviarme el enlace',
+      sending: 'Enviando…',
+      sent: 'Te hemos enviado el enlace a {email}.',
+      signIn: 'Inicia sesión para gestionar tu cuenta.',
+    },
   },
   landing: {
     title: 'Anatomía humana en 3D para la universidad',
@@ -62,6 +98,43 @@ export const es = {
       submitting: 'Entrando…',
       noAccount: '¿Todavía no tienes cuenta?',
       createAccount: 'Crea una cuenta',
+      forgotPassword: '¿Has olvidado la contraseña?',
+    },
+    forgot: {
+      title: 'Restablecer la contraseña',
+      subtitle: 'Te enviaremos un enlace de un solo uso para elegir una contraseña nueva.',
+      submit: 'Enviar el enlace',
+      submitting: 'Enviando…',
+      back: 'Volver a iniciar sesión',
+      sent: 'Si existe una cuenta con esa dirección, te hemos enviado un enlace para restablecer la contraseña. Revisa tu correo.',
+    },
+    reset: {
+      title: 'Elegir una contraseña nueva',
+      subtitle: 'Al cambiarla se cierran todas tus sesiones abiertas.',
+      submit: 'Cambiar la contraseña',
+      submitting: 'Cambiando…',
+      done: 'Contraseña cambiada. Ya puedes iniciar sesión con la nueva.',
+      signIn: 'Iniciar sesión',
+      missingToken: 'El enlace no es válido: falta el código. Pide uno nuevo.',
+      requestAgain: 'Pedir un enlace nuevo',
+    },
+    verify: {
+      title: 'Verificar el correo',
+      checking: 'Comprobando el enlace…',
+      done: 'Correo verificado. ¡Gracias!',
+      failed: 'El enlace no es válido o ha caducado.',
+      continue: 'Ir a mi panel',
+      missingToken: 'El enlace no es válido: falta el código.',
+    },
+    verification: {
+      pending:
+        'Todavía no has verificado tu correo. Abre el enlace que te enviamos al crear la cuenta.',
+      required:
+        'Confirma tu correo para guardar tu progreso y reportar errores: abre el enlace que te enviamos al crear la cuenta.',
+      resend: 'Reenviar el enlace',
+      resending: 'Enviando…',
+      sent: 'Te hemos enviado un nuevo enlace de confirmación.',
+      already: 'Tu correo ya está verificado.',
     },
     register: {
       title: 'Crear cuenta',
@@ -95,14 +168,16 @@ export const es = {
     roles: 'Roles',
     memberSince: 'Miembro desde',
     loadError: 'No se pudieron cargar los datos de tu cuenta.',
-    nextTitle: 'Atlas anatómico',
+    nextTitle: 'Aprendizaje',
     nextText:
-      'Busca estructuras, consulta su ficha y sus relaciones y ábrelas en el visor 3D. Por ahora el contenido es FICTICIO de prueba. La biblioteca, las lecciones y las evaluaciones llegarán en las próximas fases.',
+      'Sigue lecciones, recorridos guiados y disecciones guiadas sobre el modelo 3D, haz evaluaciones y consulta la biblioteca. Las actividades guiadas son, por ahora, FICTICIAS de prueba. En «Mis cursos» están los cursos de tu universidad.',
+    openLearning: 'Ir al aprendizaje',
   },
   roles: {
     STUDENT: 'Estudiante',
     TEACHER: 'Docente',
     ANATOMY_EDITOR: 'Editor anatómico',
+    ACADEMIC_REVIEWER: 'Revisor académico',
     INSTITUTION_ADMIN: 'Administrador institucional',
     SYSTEM_ADMIN: 'Administrador del sistema',
   },
@@ -138,6 +213,10 @@ export const es = {
   },
   atlas: atlasEs,
   viewer: viewerEs,
+  learning: learningEs,
+  assessments: assessmentsEs,
+  courses: coursesEs,
+  billing: billingEs,
 };
 
 /** Estructura que debe cumplir cada catálogo de idioma. */

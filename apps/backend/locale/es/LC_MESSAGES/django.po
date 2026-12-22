@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anatomy-lab-backend 0.2.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 03:33+0000\n"
+"POT-Creation-Date: 2026-12-22 06:20+0000\n"
 "PO-Revision-Date: 2026-12-08 00:00+0000\n"
 "Last-Translator: ANATOMY LAB 3D\n"
 "Language-Team: Español\n"
@@ -29,6 +29,20 @@ msgstr "Fechas importantes"
 msgid "Accounts"
 msgstr "Cuentas"
 
+#, python-format
+msgid "%(count)d day"
+msgid_plural "%(count)d days"
+msgstr[0] "%(count)d día"
+msgstr[1] "%(count)d días"
+msgstr[2] "%(count)d días"
+
+#, python-format
+msgid "%(count)d hour"
+msgid_plural "%(count)d hours"
+msgstr[0] "%(count)d hora"
+msgstr[1] "%(count)d horas"
+msgstr[2] "%(count)d horas"
+
 msgid "code"
 msgstr "código"
 
@@ -43,6 +57,16 @@ msgstr "roles"
 
 msgid "email address"
 msgstr "correo electrónico"
+
+msgid "email verified at"
+msgstr "correo verificado el"
+
+msgid ""
+"When the user confirmed the address with the link sent by email. Changing "
+"the address removes the verification."
+msgstr ""
+"Cuándo confirmó el usuario la dirección con el enlace enviado por correo. "
+"Cambiar la dirección anula la verificación."
 
 msgid "user"
 msgstr "usuario"
@@ -65,6 +89,9 @@ msgstr "asignaciones de roles"
 msgid "The X-Requested-With: XMLHttpRequest header is required."
 msgstr "Se requiere la cabecera X-Requested-With: XMLHttpRequest."
 
+msgid "Confirm your email address to use this feature."
+msgstr "Confirma tu correo electrónico para usar esta función."
+
 msgid "Student"
 msgstr "Estudiante"
 
@@ -73,6 +100,9 @@ msgstr "Docente"
 
 msgid "Anatomy editor"
 msgstr "Editor anatómico"
+
+msgid "Academic reviewer"
+msgstr "Revisor académico"
 
 msgid "Institution administrator"
 msgstr "Administrador institucional"
@@ -83,6 +113,53 @@ msgstr "Administrador del sistema"
 msgid "Invalid email or password."
 msgstr "Correo electrónico o contraseña incorrectos."
 
+#, python-format
+msgid "Reset your password for %(app_name)s"
+msgstr "Restablece tu contraseña de %(app_name)s"
+
+#, python-format
+msgid "Hello %(first_name)s,"
+msgstr "Hola, %(first_name)s:"
+
+msgid ""
+"Someone asked to reset the password of your account. If it was you, open "
+"this link to choose a new one:"
+msgstr ""
+"Alguien ha pedido restablecer la contraseña de tu cuenta. Si has sido tú, "
+"abre este enlace para elegir una nueva:"
+
+msgid "Choose a new password"
+msgstr "Elegir una contraseña nueva"
+
+msgid "If the button does not work, copy this address into your browser:"
+msgstr "Si el botón no funciona, copia esta dirección en el navegador:"
+
+#, python-format
+msgid ""
+"The link is valid for %(valid_for)s and works only once. If you did not ask "
+"for it, ignore this message: your password does not change."
+msgstr ""
+"El enlace es válido durante %(valid_for)s y solo funciona una vez. Si no lo "
+"has pedido, ignora este mensaje: tu contraseña no cambia."
+
+#, python-format
+msgid "Confirm your email address for %(app_name)s"
+msgstr "Confirma tu correo en %(app_name)s"
+
+msgid "Confirm your email address by opening this link:"
+msgstr "Confirma tu dirección de correo abriendo este enlace:"
+
+msgid "Confirm my email address"
+msgstr "Confirmar mi correo"
+
+#, python-format
+msgid ""
+"The link is valid for %(valid_for)s. If you did not create an account, "
+"ignore this message."
+msgstr ""
+"El enlace es válido durante %(valid_for)s. Si no has creado una cuenta, "
+"ignora este mensaje."
+
 msgid "The account is not available."
 msgstr "La cuenta no está disponible."
 
@@ -91,6 +168,22 @@ msgstr "Ya existe una cuenta con este correo electrónico."
 
 msgid "There is no active session."
 msgstr "No hay una sesión activa."
+
+msgid "The link is invalid or has expired."
+msgstr "El enlace no es válido o ha caducado."
+
+msgid "Your email address is already verified."
+msgstr "Tu dirección de correo ya está verificada."
+
+msgid "We have sent you a new confirmation link."
+msgstr "Te hemos enviado un nuevo enlace de confirmación."
+
+msgid ""
+"If an account exists for this address, we have sent you a link to reset your "
+"password."
+msgstr ""
+"Si existe una cuenta con esta dirección, te hemos enviado un enlace para "
+"restablecer la contraseña."
 
 msgid "Editorial workflow"
 msgstr "Flujo editorial"
@@ -160,6 +253,12 @@ msgstr "Código de la región (incluye sus subregiones)."
 
 msgid "Direct children of this structure."
 msgstr "Hijos directos de esta estructura."
+
+msgid "Initial letter (a-z) or # for the rest."
+msgstr "Letra inicial (a-z) o # para el resto."
+
+msgid "Text in the term (accents and case are ignored)."
+msgstr "Texto en el término (no distingue tildes ni mayúsculas)."
 
 msgid "Describe the problem you found."
 msgstr "Describe el problema que has encontrado."
@@ -508,6 +607,18 @@ msgstr "Rechazado"
 
 msgid "Structure"
 msgstr "Estructura"
+
+msgid "Lesson"
+msgstr "Lección"
+
+msgid "Guided tour"
+msgstr "Recorrido guiado"
+
+msgid "Guided dissection"
+msgstr "Disección guiada"
+
+msgid "Clinical case"
+msgstr "Caso clínico"
 
 msgid "Published"
 msgstr "Publicado"
@@ -1040,6 +1151,279 @@ msgstr "Una relación real no puede unir estructuras ficticias."
 msgid "Fictitious data cannot be published in this environment."
 msgstr "En este entorno no se pueden publicar datos ficticios."
 
+msgid "question types"
+msgstr "tipos de pregunta"
+
+msgid "Empty means all of them."
+msgstr "Vacío: todos."
+
+msgid "Each region includes its subregions. Empty means all of them."
+msgstr "Cada región incluye sus subregiones. Vacío: todas."
+
+msgid "Questions"
+msgstr "Preguntas"
+
+msgid "Conditions"
+msgstr "Condiciones"
+
+msgid "Publication"
+msgstr "Publicación"
+
+msgid "Each question type can only be chosen once."
+msgstr "Cada tipo de pregunta solo puede elegirse una vez."
+
+msgid "Clinical cases are solved from their own page."
+msgstr "Los casos clínicos se resuelven desde su propia página."
+
+#, python-format
+msgid "Unknown systems: %s."
+msgstr "Sistemas desconocidos: %s."
+
+#, python-format
+msgid "Unknown regions: %s."
+msgstr "Regiones desconocidas: %s."
+
+msgid "Choose an approved 3D model."
+msgstr "Elige un modelo 3D aprobado."
+
+msgid "3D questions need an approved 3D model."
+msgstr "Las preguntas 3D necesitan un modelo 3D aprobado."
+
+msgid "Fictitious content is not available here."
+msgstr "El contenido ficticio no está disponible aquí."
+
+msgid "Choose an assessment or free practice."
+msgstr "Elige una evaluación o una práctica libre."
+
+msgid "This clinical case is part of the Plus plan."
+msgstr "Este caso clínico es del plan Plus."
+
+msgid "Assessments"
+msgstr "Evaluaciones"
+
+msgid "System of a structure"
+msgstr "Sistema de una estructura"
+
+msgid "Region of a structure"
+msgstr "Región de una estructura"
+
+msgid "Anatomical relationship"
+msgstr "Relación anatómica"
+
+msgid "Identify in the 3D model"
+msgstr "Identificación en el modelo 3D"
+
+msgid "Spotter (name the highlighted structure)"
+msgstr "Spotter (nombrar la estructura resaltada)"
+
+msgid "Practice (feedback after each answer)"
+msgstr "Práctica (retroalimentación tras cada respuesta)"
+
+msgid "Exam (feedback at the end)"
+msgstr "Examen (retroalimentación al terminar)"
+
+msgid "Public (assessment lab)"
+msgstr "Pública (laboratorio de evaluación)"
+
+msgid "Course"
+msgstr "Curso"
+
+msgid "In progress"
+msgstr "En curso"
+
+msgid "Finished"
+msgstr "Terminado"
+
+msgid "Time is up"
+msgstr "Tiempo agotado"
+
+msgid "mode"
+msgstr "modo"
+
+msgid "Codes of the systems the questions cover; empty means all of them."
+msgstr "Códigos de los sistemas que cubren las preguntas; vacío: todos."
+
+msgid ""
+"Codes of the regions the questions cover (with their subregions); empty "
+"means all."
+msgstr ""
+"Códigos de las regiones que cubren las preguntas (con sus subregiones); "
+"vacío: todas."
+
+msgid "Required for 3D identification and spotter questions."
+msgstr "Obligatorio para las preguntas de identificación 3D y de spotter."
+
+msgid "number of questions"
+msgstr "número de preguntas"
+
+msgid "time limit (minutes)"
+msgstr "tiempo límite (minutos)"
+
+msgid "seconds per spotter station"
+msgstr "segundos por estación de spotter"
+
+msgid "percentage to pass"
+msgstr "porcentaje para aprobar"
+
+msgid "Empty: the result is shown without a pass mark."
+msgstr "Vacío: el resultado se muestra sin umbral de aprobado."
+
+msgid "scope"
+msgstr "alcance"
+
+msgid ""
+"Public assessments appear in the assessment lab when published; course "
+"assessments are configured by a teacher and only the students of the course "
+"can take them."
+msgstr ""
+"Las evaluaciones públicas aparecen en el laboratorio al publicarse; las de "
+"curso las configura un docente y solo las hacen los estudiantes del curso."
+
+msgid "published"
+msgstr "publicada"
+
+msgid "published at"
+msgstr "publicado el"
+
+msgid "created by"
+msgstr "creado por"
+
+msgid "fictitious data"
+msgstr "datos ficticios"
+
+msgid "assessment"
+msgstr "evaluación"
+
+msgid "assessments"
+msgstr "evaluaciones"
+
+msgid "This identifier is reserved."
+msgstr "Este identificador está reservado."
+
+msgid "Choose at least one question type."
+msgstr "Elige al menos un tipo de pregunta."
+
+msgid "Real and fictitious content cannot be mixed."
+msgstr "No se puede mezclar contenido real y ficticio."
+
+msgid "Empty for free practice."
+msgstr "Vacío en la práctica libre."
+
+msgid "clinical case"
+msgstr "caso clínico"
+
+msgid "Clinical case being solved, if any."
+msgstr "Caso clínico que se resuelve, si lo hay."
+
+msgid "settings"
+msgstr "ajustes"
+
+msgid "draw seed"
+msgstr "semilla del sorteo"
+
+msgid "questions answered"
+msgstr "preguntas contestadas"
+
+msgid "correct answers"
+msgstr "respuestas correctas"
+
+msgid "started at"
+msgstr "empezada el"
+
+msgid "deadline"
+msgstr "plazo"
+
+msgid "finished at"
+msgstr "terminado el"
+
+msgid "results available at"
+msgstr "resultados visibles desde"
+
+msgid "mastery pending"
+msgstr "dominio pendiente"
+
+msgid "assessment attempt"
+msgstr "intento de evaluación"
+
+msgid "assessment attempts"
+msgstr "intentos de evaluación"
+
+msgid "attempt"
+msgstr "intento"
+
+msgid "position"
+msgstr "posición"
+
+msgid "question type"
+msgstr "tipo de pregunta"
+
+msgid "structure asked about"
+msgstr "estructura preguntada"
+
+msgid "question"
+msgstr "pregunta"
+
+msgid "options"
+msgstr "opciones"
+
+msgid "highlighted structures"
+msgstr "estructuras resaltadas"
+
+msgid "answer key"
+msgstr "clave de corrección"
+
+msgid "feedback"
+msgstr "retroalimentación"
+
+msgid "academic review"
+msgstr "revisión académica"
+
+msgid "seconds per station"
+msgstr "segundos por estación"
+
+msgid "opened at"
+msgstr "mostrada el"
+
+msgid "answer"
+msgstr "respuesta"
+
+msgid "correct"
+msgstr "correcta"
+
+msgid "answered at"
+msgstr "contestada el"
+
+msgid "question of an attempt"
+msgstr "pregunta de un intento"
+
+msgid "questions of attempts"
+msgstr "preguntas de intentos"
+
+msgid ""
+"There is not enough published content to generate questions with these "
+"settings."
+msgstr ""
+"No hay suficiente contenido publicado para generar preguntas con estos "
+"ajustes."
+
+msgid "This attempt has already finished."
+msgstr "Este intento ya ha terminado."
+
+msgid "This question has already been answered."
+msgstr "Esta pregunta ya está contestada."
+
+msgid "The time for this station is over."
+msgstr "Se ha acabado el tiempo de esta estación."
+
+msgid "Choose one of the options."
+msgstr "Elige una de las opciones."
+
+msgid "Point to a structure of the model."
+msgstr "Señala una estructura del modelo."
+
+msgid "Write the name of the structure."
+msgstr "Escribe el nombre de la estructura."
+
 msgid "1-4. Author, source, license and restrictions"
 msgstr "1-4. Autor, fuente, licencia y restricciones"
 
@@ -1183,8 +1567,8 @@ msgid ""
 "Whether the license lets us distribute the material or its adaptations to "
 "users (the web and the apps send the files to every device)."
 msgstr ""
-"Si la licencia permite entregar el material o sus adaptaciones a los usuarios "
-"(la web y las aplicaciones envían los archivos a cada dispositivo)."
+"Si la licencia permite entregar el material o sus adaptaciones a los "
+"usuarios (la web y las aplicaciones envían los archivos a cada dispositivo)."
 
 msgid "material version"
 msgstr "versión del material"
@@ -1206,12 +1590,6 @@ msgstr "aprobado el"
 
 msgid "legal review"
 msgstr "revisión legal"
-
-msgid "fictitious data"
-msgstr "datos ficticios"
-
-msgid "created by"
-msgstr "creado por"
 
 msgid "provenance record"
 msgstr "registro de procedencia"
@@ -1249,6 +1627,25 @@ msgstr "Registra la versión o la fecha de obtención del material."
 msgid "title"
 msgstr "título"
 
+msgid "alternative text (Spanish)"
+msgstr "texto alternativo (español)"
+
+msgid ""
+"Describes the image for people who cannot see it. Required to approve an "
+"image."
+msgstr ""
+"Describe la imagen para quien no puede verla. Obligatorio para aprobar una "
+"imagen."
+
+msgid "alternative text (English)"
+msgstr "texto alternativo (inglés)"
+
+msgid "caption (Spanish)"
+msgstr "pie de imagen (español)"
+
+msgid "caption (English)"
+msgstr "pie de imagen (inglés)"
+
 msgid "proposed by"
 msgstr "propuesto por"
 
@@ -1269,6 +1666,9 @@ msgstr "La licencia del material debe permitir su redistribución."
 
 msgid "Add at least one file."
 msgstr "Añade al menos un archivo."
+
+msgid "Write the alternative text of the image (Spanish)."
+msgstr "Escribe el texto alternativo de la imagen (español)."
 
 msgid "asset"
 msgstr "activo"
@@ -1377,6 +1777,18 @@ msgstr "Borrador"
 msgid "Under review"
 msgstr "En revisión"
 
+msgid "Not applicable (fictitious data)"
+msgstr "No aplicable (datos ficticios)"
+
+msgid "Pending academic review"
+msgstr "Pendiente de revisión académica"
+
+msgid "Returned for correction"
+msgstr "Devuelto para corrección"
+
+msgid "Approved by an academic reviewer"
+msgstr "Aprobado por un revisor académico"
+
 msgid "Submit for review"
 msgstr "Enviar a revisión"
 
@@ -1429,11 +1841,14 @@ msgstr "enviado el"
 msgid "published by"
 msgstr "publicado por"
 
-msgid "published at"
-msgstr "publicado el"
-
 msgid "deprecation reason"
 msgstr "motivo de la retirada"
+
+msgid "academic review date"
+msgstr "fecha de la revisión académica"
+
+msgid "prepared by"
+msgstr "preparado por"
 
 msgid "The submitted data is not valid."
 msgstr "Los datos enviados no son válidos."
@@ -1464,6 +1879,9 @@ msgstr "Rol retirado"
 
 msgid "Security event"
 msgstr "Evento de seguridad"
+
+msgid "Academic review"
+msgstr "Revisión académica"
 
 msgid "target type"
 msgstr "tipo de objeto"
@@ -1508,14 +1926,982 @@ msgstr "No se encontró el recurso solicitado."
 msgid "An unexpected error occurred."
 msgstr "Se produjo un error inesperado."
 
-msgid "Publication"
-msgstr "Publicación"
+msgid "Choose a published activity."
+msgstr "Elige una actividad publicada."
+
+msgid "Configure the assessment."
+msgstr "Configura la evaluación."
+
+msgid "Institutions and courses"
+msgstr "Instituciones y cursos"
+
+msgid "Active"
+msgstr "Activo"
+
+msgid "Archived"
+msgstr "Archivado"
+
+msgid "Learning activity"
+msgstr "Actividad de aprendizaje"
+
+msgid "Course assessment"
+msgstr "Evaluación del curso"
+
+msgid "As the mode allows"
+msgstr "Según el modo"
+
+msgid "When the window closes"
+msgstr "Al cerrar la ventana"
+
+msgid "Pending"
+msgstr "Pendiente"
+
+msgid "Accepted"
+msgstr "Aceptada"
+
+msgid "Declined"
+msgstr "Rechazada"
+
+msgid "Revoked"
+msgstr "Retirada"
+
+msgid "Expired"
+msgstr "Caducada"
+
+msgid "You do not have permission to do this."
+msgstr "No tienes permiso para hacer esto."
+
+msgid "The course is archived: reactivate it to edit it."
+msgstr "El curso está archivado: reactívalo para editarlo."
+
+msgid "Try again in a moment."
+msgstr "Inténtalo de nuevo en un momento."
+
+msgid "No course has this code."
+msgstr "Ningún curso tiene este código."
+
+msgid "This course is not admitting students now."
+msgstr "Este curso no admite estudiantes ahora."
+
+msgid "Confirm your email address to join the courses of this institution."
+msgstr ""
+"Confirma tu correo electrónico para entrar en los cursos de esta institución."
+
+#, python-format
+msgid "This course is only for email addresses of %(domains)s."
+msgstr "Este curso es solo para correos de %(domains)s."
+
+msgid "You already teach this course."
+msgstr "Ya das este curso."
+
+msgid "You are not a student of this course."
+msgstr "No eres estudiante de este curso."
+
+msgid "Only teachers of the institution can teach its courses."
+msgstr "Solo los docentes de la institución pueden dar sus cursos."
+
+msgid "This person is a student of the course."
+msgstr "Esta persona es estudiante del curso."
+
+msgid "This person does not teach the course."
+msgstr "Esta persona no da el curso."
+
+msgid "The course needs at least one teacher."
+msgstr "El curso necesita al menos un docente."
+
+msgid "This person is not a student of the course."
+msgstr "Esta persona no es estudiante del curso."
+
+msgid "The group belongs to another course."
+msgstr "El grupo es de otro curso."
+
+msgid "Write a name."
+msgstr "Escribe un nombre."
+
+msgid "There is already a group with that name."
+msgstr "Ya hay un grupo con ese nombre."
+
+msgid "There is no published activity with that identifier."
+msgstr "No hay ninguna actividad publicada con ese identificador."
+
+msgid "A group belongs to another course."
+msgstr "Un grupo es de otro curso."
+
+msgid "Only assessments have a configuration."
+msgstr "Solo las evaluaciones tienen configuración."
+
+msgid ""
+"Students have already taken this assessment: only its title, description and "
+"time can change."
+msgstr ""
+"Los estudiantes ya han hecho esta evaluación: solo pueden cambiar su título, "
+"su descripción y su tiempo."
+
+msgid "The module belongs to another course."
+msgstr "El módulo es de otro curso."
+
+msgid "Only the students of the course can take it."
+msgstr "Solo la pueden hacer los estudiantes del curso."
+
+msgid "The course is not active."
+msgstr "El curso no está activo."
+
+msgid "This item is not an assessment."
+msgstr "Este elemento no es una evaluación."
+
+msgid "This assessment is for another group."
+msgstr "Esta evaluación es para otro grupo."
+
+msgid "This assessment is not open yet."
+msgstr "Esta evaluación todavía no está abierta."
+
+msgid "The deadline for this assessment has passed."
+msgstr "Ha pasado la fecha límite de esta evaluación."
+
+msgid "You have used all your attempts."
+msgstr "Has usado todos tus intentos."
+
+msgid "Completed (late)"
+msgstr "Completada (con retraso)"
+
+msgid "Completed"
+msgstr "Completada"
+
+#, python-format
+msgid "In progress (%(position)s/%(total)s)"
+msgstr "En curso (%(position)s/%(total)s)"
+
+msgid "Not started"
+msgstr "Sin empezar"
+
+msgid "Not taken"
+msgstr "Sin hacer"
+
+msgid "Unavailable"
+msgstr "No disponible"
+
+msgid "Last name"
+msgstr "Apellidos"
+
+msgid "First name"
+msgstr "Nombre"
+
+msgid "Email"
+msgstr "Correo"
+
+msgid "Group"
+msgstr "Grupo"
+
+msgid "Done"
+msgstr "Hechos"
+
+msgid "Students"
+msgstr "Estudiantes"
+
+msgid "Teachers"
+msgstr "Docentes"
+
+msgid "Completed (%)"
+msgstr "Completado (%)"
+
+msgid "Average score (%)"
+msgstr "Media (%)"
+
+msgid ""
+"The institution does not have a current Institution license: it is read-only "
+"until it is renewed."
+msgstr "La institución no tiene una licencia Institution vigente: queda en solo lectura hasta que se renueve."
+
+msgid "The institution has no free seats for this role: its license is full."
+msgstr "La institución no tiene plazas libres para este rol: su licencia está completa."
+
+msgid "The institution is inactive."
+msgstr "La institución está desactivada."
+
+msgid "Choose a valid role."
+msgstr "Elige un rol válido."
+
+msgid "This person already has that role in the institution."
+msgstr "Esta persona ya tiene ese rol en la institución."
+
+msgid "There is already a pending invitation for that address."
+msgstr "Ya hay una invitación pendiente para ese correo."
+
+msgid "This invitation is no longer pending."
+msgstr "Esta invitación ya no está pendiente."
+
+msgid "Confirm your email address to see and accept invitations."
+msgstr "Confirma tu correo electrónico para ver y aceptar invitaciones."
+
+msgid "This invitation does not exist."
+msgstr "Esta invitación no existe."
+
+msgid "Choose at least one role."
+msgstr "Elige al menos un rol."
+
+msgid "This person is not a member of the institution."
+msgstr "Esta persona no es miembro de la institución."
+
+msgid "The institution needs at least one administrator."
+msgstr "La institución necesita al menos una persona administradora."
+
+msgid "country"
+msgstr "país"
+
+msgid "ISO 3166-1 alpha-2 code (for example, ES or MX)."
+msgstr "Código ISO 3166-1 alfa-2 (por ejemplo, ES o MX)."
+
+msgid "website"
+msgstr "sitio web"
+
+msgid "email domains"
+msgstr "dominios de correo"
+
+msgid ""
+"If set, joining a course with its code requires a verified email address of "
+"one of these domains (or their subdomains)."
+msgstr ""
+"Si los hay, para entrar en un curso con su código hace falta un correo "
+"verificado de uno de estos dominios (o de sus subdominios)."
+
+msgid "An inactive institution can be consulted but admits no changes."
+msgstr ""
+"Una institución desactivada se puede consultar, pero no admite cambios."
+
+msgid "institution"
+msgstr "institución"
+
+msgid "institutions"
+msgstr "instituciones"
+
+msgid "Use the two-letter ISO 3166-1 code."
+msgstr "Usa el código ISO 3166-1 de dos letras."
+
+#, python-format
+msgid "“%(domain)s” is not a valid domain."
+msgstr "«%(domain)s» no es un dominio válido."
+
+msgid "membership"
+msgstr "membresía"
+
+msgid "memberships"
+msgstr "membresías"
+
+msgid "invited by"
+msgstr "invitado por"
+
+msgid "expires at"
+msgstr "caduca el"
+
+msgid "accepted at"
+msgstr "aceptada el"
+
+msgid "accepted by"
+msgstr "aceptada por"
+
+msgid "declined at"
+msgstr "rechazada el"
+
+msgid "revoked at"
+msgstr "retirada el"
+
+msgid "invitation"
+msgstr "invitación"
+
+msgid "invitations"
+msgstr "invitaciones"
+
+msgid "subject code"
+msgstr "código de la asignatura"
+
+msgid "For example, ANAT-101."
+msgstr "Por ejemplo, ANAT-101."
+
+msgid "academic term"
+msgstr "periodo académico"
+
+msgid "For example, 2026-2027."
+msgstr "Por ejemplo, 2026-2027."
+
+msgid "join code"
+msgstr "código de inscripción"
+
+msgid "joining with the code enabled"
+msgstr "inscripción con el código activada"
+
+msgid "Students can join an active course with its code."
+msgstr "Los estudiantes pueden entrar en un curso activo con su código."
+
+msgid "course"
+msgstr "curso"
+
+msgid "courses"
+msgstr "cursos"
+
+msgid "course group"
+msgstr "grupo del curso"
+
+msgid "course groups"
+msgstr "grupos del curso"
+
+msgid "group"
+msgstr "grupo"
+
+msgid "joined at"
+msgstr "inscrito el"
+
+msgid "added by"
+msgstr "añadido por"
+
+msgid "Empty when the student joined with the code."
+msgstr "Vacío si el estudiante entró con el código."
+
+msgid "enrollment"
+msgstr "inscripción"
+
+msgid "enrollments"
+msgstr "inscripciones"
+
+msgid "course module"
+msgstr "módulo del curso"
+
+msgid "course modules"
+msgstr "módulos del curso"
+
+msgid "module"
+msgstr "módulo"
+
+msgid "learning activity"
+msgstr "actividad de aprendizaje"
+
+msgid "course assessment"
+msgstr "evaluación del curso"
+
+msgid "teacher's notes"
+msgstr "indicaciones del docente"
+
+msgid "Instructions from the teacher, shown as such to the students."
+msgstr "Indicaciones del docente; los estudiantes las ven como suyas."
+
+msgid "available from"
+msgstr "disponible desde"
+
+msgid "due date"
+msgstr "fecha límite"
+
+msgid "Assessments cannot be started after this date."
+msgstr "Las evaluaciones no se pueden empezar después de esta fecha."
+
+msgid "maximum attempts"
+msgstr "intentos máximos"
+
+msgid "Empty: no limit."
+msgstr "Vacío: sin límite."
+
+msgid "results"
+msgstr "resultados"
+
+msgid "groups"
+msgstr "grupos"
+
+msgid "Empty: for the whole course."
+msgstr "Vacío: para todo el curso."
+
+msgid "course item"
+msgstr "elemento del curso"
+
+msgid "course items"
+msgstr "elementos del curso"
+
+msgid "The due date must be after the opening date."
+msgstr "La fecha límite tiene que ser posterior a la de apertura."
+
+msgid "Only assessments have attempts."
+msgstr "Solo las evaluaciones tienen intentos."
+
+msgid "Only assessments have results."
+msgstr "Solo las evaluaciones tienen resultados."
+
+msgid "Results at the close need a due date."
+msgstr "Los resultados al cerrar necesitan una fecha límite."
+
+msgid "Only exams can show the results at the close: practice gives feedback."
+msgstr ""
+"Solo los exámenes pueden mostrar los resultados al cerrar: la práctica "
+"corrige cada respuesta."
+
+#, python-format
+msgid "Invitation to %(institution)s on %(app_name)s"
+msgstr "Invitación a %(institution)s en %(app_name)s"
+
+msgid "Hello,"
+msgstr "Hola:"
+
+#, python-format
+msgid ""
+"%(inviter)s has invited you to join %(institution)s on %(app_name)s as "
+"%(role)s."
+msgstr ""
+"%(inviter)s te ha invitado a %(institution)s en %(app_name)s con el rol de "
+"%(role)s."
+
+#, python-format
+msgid ""
+"You have been invited to join %(institution)s on %(app_name)s as %(role)s."
+msgstr ""
+"Te han invitado a %(institution)s en %(app_name)s con el rol de %(role)s."
+
+msgid ""
+"Sign in with this email address (or create an account with it), confirm the "
+"address and accept the invitation here:"
+msgstr ""
+"Inicia sesión con este correo (o crea una cuenta con él), confírmalo y "
+"acepta la invitación aquí:"
+
+msgid "See my invitations"
+msgstr "Ver mis invitaciones"
+
+#, python-format
+msgid ""
+"The invitation expires in %(days)s days. If you were not expecting it, "
+"ignore this message."
+msgstr ""
+"La invitación caduca dentro de %(days)s días. Si no la esperabas, ignora "
+"este mensaje."
+
+msgid "Dissection order"
+msgstr "Orden de disección"
+
+msgid ""
+"The order of the steps is anatomical content: the academic reviewer "
+"validates it before publication (ADR 0025)."
+msgstr ""
+"El orden de los pasos es contenido anatómico: lo valida el revisor académico "
+"antes de publicarlo (ADR 0025)."
+
+msgid "Clinical content"
+msgstr "Contenido clínico"
+
+msgid ""
+"The case, its answers and its explanations are clinical content written by "
+"people: the academic reviewer validates them (ADR 0025). The answers are "
+"only shown to students once they solve the case."
+msgstr ""
+"El caso, sus respuestas y sus explicaciones son contenido clínico redactado "
+"por personas: los valida el revisor académico (ADR 0025). Los estudiantes "
+"solo ven las respuestas al resolver el caso."
+
+msgid "Activities that use this structure (key structure or in any step)."
+msgstr ""
+"Actividades que usan esta estructura (como estructura clave o en algún paso)."
+
+msgid "Text in the title, summary or key structures."
+msgstr "Texto en el título, el resumen o las estructuras clave."
+
+msgid "Learning"
+msgstr "Aprendizaje"
+
+msgid "Free (everyone)"
+msgstr "Gratuita (para todos)"
+
+msgid "Plus plan"
+msgstr "Plan Plus"
+
+msgid "Introductory"
+msgstr "Introductorio"
+
+msgid "Intermediate"
+msgstr "Intermedio"
+
+msgid "Advanced"
+msgstr "Avanzado"
+
+msgid "Anterior"
+msgstr "Anterior"
+
+msgid "Posterior"
+msgstr "Posterior"
+
+msgid "Left lateral"
+msgstr "Lateral izquierda"
+
+msgid "Right lateral"
+msgstr "Lateral derecha"
+
+msgid "Superior"
+msgstr "Superior"
+
+msgid "Inferior"
+msgstr "Inferior"
+
+msgid "3D scene"
+msgstr "Escena 3D"
+
+msgid ""
+"What the viewer shows in this step (optional). Keys: view, focus, select, "
+"hide, isolate {ids, mode}, dissection_level and labels. Structures by "
+"identifier."
+msgstr ""
+"Lo que muestra el visor en este paso (opcional). Claves: view, focus, "
+"select, hide, isolate {ids, mode}, dissection_level y labels. Estructuras "
+"por su identificador."
+
+msgid "kind"
+msgstr "tipo"
+
+msgid "slug"
+msgstr "identificador en la dirección"
+
+msgid "Address of the activity in the web."
+msgstr "Dirección de la actividad en la web."
+
+msgid "summary (Spanish)"
+msgstr "resumen (español)"
+
+msgid "summary (English)"
+msgstr "resumen (inglés)"
+
+msgid "level"
+msgstr "nivel"
+
+msgid "estimated minutes"
+msgstr "minutos estimados"
+
+msgid "access"
+msgstr "acceso"
+
+msgid ""
+"Plus: complementary content or extended clinical case (ADR 0048). Its "
+"anatomical cards and models stay free."
+msgstr "Plus: contenido complementario o caso clínico ampliado (ADR 0048). Sus fichas y modelos anatómicos siguen siendo gratuitos."
+
+msgid "Model on which the 3D scenes of the activity are shown."
+msgstr "Modelo en el que se muestran las escenas 3D de la actividad."
+
+msgid "key structures"
+msgstr "estructuras clave"
+
+msgid "learning activities"
+msgstr "actividades de aprendizaje"
+
+msgid "objectives (Spanish)"
+msgstr "objetivos (español)"
+
+msgid "One learning objective per line."
+msgstr "Un objetivo de aprendizaje por línea."
+
+msgid "objectives (English)"
+msgstr "objetivos (inglés)"
+
+msgid "lesson"
+msgstr "lección"
+
+msgid "lessons"
+msgstr "lecciones"
+
+msgid "order"
+msgstr "orden"
+
+msgid "heading (Spanish)"
+msgstr "encabezado (español)"
+
+msgid "heading (English)"
+msgstr "encabezado (inglés)"
+
+msgid "text (Spanish)"
+msgstr "texto (español)"
+
+msgid "Plain text; a blank line separates paragraphs."
+msgstr "Texto sin formato; una línea en blanco separa los párrafos."
+
+msgid "text (English)"
+msgstr "texto (inglés)"
+
+msgid "image"
+msgstr "imagen"
+
+msgid "lesson section"
+msgstr "sección de lección"
+
+msgid "lesson sections"
+msgstr "secciones de lección"
+
+msgid "guided tour"
+msgstr "recorrido guiado"
+
+msgid "guided tours"
+msgstr "recorridos guiados"
+
+msgid "tour"
+msgstr "recorrido"
+
+msgid "Empty = the name of the structure."
+msgstr "Vacío = el nombre de la estructura."
+
+msgid "tour stop"
+msgstr "parada del recorrido"
+
+msgid "tour stops"
+msgstr "paradas del recorrido"
+
+msgid "guided dissection"
+msgstr "disección guiada"
+
+msgid "guided dissections"
+msgstr "disecciones guiadas"
+
+msgid "instructions (Spanish)"
+msgstr "instrucciones (español)"
+
+msgid "instructions (English)"
+msgstr "instrucciones (inglés)"
+
+msgid "structures removed in this step"
+msgstr "estructuras que se retiran en este paso"
+
+msgid "They stay hidden in the following steps."
+msgstr "Siguen ocultas en los pasos siguientes."
+
+msgid "structures to identify"
+msgstr "estructuras que hay que identificar"
+
+msgid "dissection step"
+msgstr "paso de disección"
+
+msgid "dissection steps"
+msgstr "pasos de disección"
+
+msgid "clinical presentation (Spanish)"
+msgstr "presentación clínica (español)"
+
+msgid "The case as the student reads it: history, examination and findings."
+msgstr ""
+"El caso tal como lo lee el estudiante: anamnesis, exploración y hallazgos."
+
+msgid "clinical presentation (English)"
+msgstr "presentación clínica (inglés)"
+
+msgid "clinical cases"
+msgstr "casos clínicos"
+
+msgid "question (Spanish)"
+msgstr "pregunta (español)"
+
+msgid "question (English)"
+msgstr "pregunta (inglés)"
+
+msgid "option A (Spanish)"
+msgstr "opción A (español)"
+
+msgid "option A (English)"
+msgstr "opción A (inglés)"
+
+msgid "option B (Spanish)"
+msgstr "opción B (español)"
+
+msgid "option B (English)"
+msgstr "opción B (inglés)"
+
+msgid "option C (Spanish)"
+msgstr "opción C (español)"
+
+msgid "option C (English)"
+msgstr "opción C (inglés)"
+
+msgid "option D (Spanish)"
+msgstr "opción D (español)"
+
+msgid "option D (English)"
+msgstr "opción D (inglés)"
+
+msgid "option E (Spanish)"
+msgstr "opción E (español)"
+
+msgid "option E (English)"
+msgstr "opción E (inglés)"
+
+msgid "correct option"
+msgstr "opción correcta"
+
+msgid "explanation (Spanish)"
+msgstr "explicación (español)"
+
+msgid "explanation (English)"
+msgstr "explicación (inglés)"
+
+msgid "Optional: links the question to its card and counts for its mastery."
+msgstr "Opcional: enlaza la pregunta con su ficha y cuenta para su dominio."
+
+msgid "clinical case question"
+msgstr "pregunta de caso clínico"
+
+msgid "clinical case questions"
+msgstr "preguntas de casos clínicos"
+
+msgid "key structure"
+msgstr "estructura clave"
+
+msgid "Pages, chapter or section."
+msgstr "Páginas, capítulo o apartado."
+
+#, python-format
+msgid "“%(key)s” must be a list of structure identifiers."
+msgstr "«%(key)s» debe ser una lista de identificadores de estructura."
+
+#, python-format
+msgid "“%(key)s” admits at most %(max)d structures."
+msgstr "«%(key)s» admite como máximo %(max)d estructuras."
+
+msgid "The scene must be a JSON object."
+msgstr "La escena debe ser un objeto JSON."
+
+#, python-format
+msgid "Unknown scene keys: %(keys)s."
+msgstr "Claves de escena desconocidas: %(keys)s."
+
+#, python-format
+msgid "Unknown camera view: %(view)s."
+msgstr "Vista de cámara desconocida: %(view)s."
+
+msgid "“isolate” must be an object with “ids” and “mode”."
+msgstr "«isolate» debe ser un objeto con «ids» y «mode»."
+
+msgid "The isolation mode must be “hide” or “ghost”."
+msgstr "El modo de aislamiento debe ser «hide» o «ghost»."
+
+#, python-format
+msgid "“dissection_level” must be a whole number from 0 to %(max)d."
+msgstr "«dissection_level» debe ser un número entero de 0 a %(max)d."
+
+msgid "“labels” must be “none”, “selection” or “all”."
+msgstr "«labels» debe ser «none», «selection» o «all»."
+
+#, python-format
+msgid "the structure “%(name)s” is not published."
+msgstr "la estructura «%(name)s» no está publicada."
+
+#, python-format
+msgid "real content cannot use the fictitious structure “%(name)s”."
+msgstr "el contenido real no puede usar la estructura ficticia «%(name)s»."
+
+#, python-format
+msgid "“%(title)s” is not of the expected type."
+msgstr "«%(title)s» no es del tipo esperado."
+
+#, python-format
+msgid "“%(title)s” is not approved."
+msgstr "«%(title)s» no está aprobado."
+
+#, python-format
+msgid "real content cannot use the fictitious asset “%(title)s”."
+msgstr "el contenido real no puede usar el activo ficticio «%(title)s»."
+
+msgid "a 3D scene needs the 3D model of the activity."
+msgstr "una escena 3D necesita el modelo 3D de la actividad."
+
+msgid "the scene mentions structures that are not in the 3D model."
+msgstr "la escena menciona estructuras que no están en el modelo 3D."
+
+msgid "Write the title in Spanish."
+msgstr "Escribe el título en español."
+
+msgid "Write the summary in Spanish."
+msgstr "Escribe el resumen en español."
+
+msgid "Add at least one key structure."
+msgstr "Añade al menos una estructura clave."
+
+msgid "Key structures"
+msgstr "Estructuras clave"
+
+msgid "Choose the 3D model of the activity."
+msgstr "Elige el modelo 3D de la actividad."
+
+msgid "Add at least one section."
+msgstr "Añade al menos una sección."
+
+#, python-format
+msgid "Section %(number)d"
+msgstr "Sección %(number)d"
+
+msgid "write the heading and the text in Spanish."
+msgstr "escribe el encabezado y el texto en español."
+
+msgid "A guided tour needs at least two stops."
+msgstr "Un recorrido guiado necesita al menos dos paradas."
+
+#, python-format
+msgid "Stop %(number)d"
+msgstr "Parada %(number)d"
+
+msgid "write the text in Spanish."
+msgstr "escribe el texto en español."
+
+msgid "the structure is not in the 3D model."
+msgstr "la estructura no está en el modelo 3D."
+
+msgid "Add at least one step."
+msgstr "Añade al menos un paso."
+
+#, python-format
+msgid "Step %(number)d"
+msgstr "Paso %(number)d"
+
+msgid "write the title and the instructions in Spanish."
+msgstr "escribe el título y las instrucciones en español."
+
+msgid "choose structures to remove or to identify."
+msgstr "elige estructuras para retirar o para identificar."
+
+msgid "some structures are not in the 3D model."
+msgstr "algunas estructuras no están en el modelo 3D."
+
+#, python-format
+msgid "“%(name)s” was already removed in an earlier step."
+msgstr "«%(name)s» ya se retiró en un paso anterior."
+
+#, python-format
+msgid "“%(name)s” cannot be identified once removed."
+msgstr "«%(name)s» no se puede identificar una vez retirada."
+
+msgid "Write the clinical presentation in Spanish."
+msgstr "Escribe la presentación clínica en español."
+
+msgid "Add at least one question."
+msgstr "Añade al menos una pregunta."
+
+#, python-format
+msgid "Question %(number)d"
+msgstr "Pregunta %(number)d"
+
+msgid "write the question and the explanation in Spanish."
+msgstr "escribe la pregunta y la explicación en español."
+
+msgid "write at least three options in Spanish, from A onwards."
+msgstr "escribe al menos tres opciones en español, empezando por la A."
+
+msgid "the correct option has no text."
+msgstr "la opción correcta no tiene texto."
+
+msgid "Offline content"
+msgstr "Contenido sin conexión"
+
+msgid "This activity is part of the Plus plan."
+msgstr "Esta actividad es del plan Plus."
+
+msgid "This step does not exist."
+msgstr "Este paso no existe."
+
+msgid "Progress"
+msgstr "Progreso"
+
+msgid "Seen"
+msgstr "Vista"
+
+msgid "Studied"
+msgstr "Estudiada"
+
+msgid "Mastered"
+msgstr "Dominada"
+
+msgid "current step"
+msgstr "paso actual"
+
+msgid "steps done"
+msgstr "pasos hechos"
+
+msgid "version followed"
+msgstr "versión seguida"
+
+msgid "times completed"
+msgstr "veces completada"
+
+msgid "last completed at"
+msgstr "completada por última vez el"
+
+msgid "last activity"
+msgstr "última actividad"
+
+msgid "learning progress"
+msgstr "progreso de aprendizaje"
+
+msgid "times studied"
+msgstr "veces estudiada"
+
+msgid "first seen at"
+msgstr "vista por primera vez el"
+
+msgid "last seen at"
+msgstr "vista por última vez el"
+
+msgid "last studied at"
+msgstr "estudiada por última vez el"
+
+msgid "times assessed"
+msgstr "veces evaluada"
+
+msgid "consecutive correct answers"
+msgstr "respuestas correctas seguidas"
+
+msgid "last assessed at"
+msgstr "evaluada por última vez el"
+
+msgid "mastered at"
+msgstr "dominada el"
+
+msgid "structure studied"
+msgstr "estructura estudiada"
+
+msgid "structures studied"
+msgstr "estructuras estudiadas"
+
+msgid "Step seen"
+msgstr "Paso visto"
+
+msgid "Activity completed"
+msgstr "Actividad completada"
+
+msgid "Applied"
+msgstr "Aplicado"
+
+msgid "event id in the app"
+msgstr "identificador del evento en la app"
+
+msgid "activity type"
+msgstr "tipo de actividad"
+
+msgid "activity"
+msgstr "actividad"
+
+msgid "step"
+msgstr "paso"
+
+msgid "occurred at"
+msgstr "ocurrido el"
+
+msgid "received at"
+msgstr "recibido el"
+
+msgid "result"
+msgstr "resultado"
+
+msgid "reason"
+msgstr "motivo"
+
+msgid "synchronized progress event"
+msgstr "evento de progreso sincronizado"
+
+msgid "synchronized progress events"
+msgstr "eventos de progreso sincronizados"
 
 msgid "Identifiers (at least one makes it verifiable)"
 msgstr "Identificadores (con uno basta para que sea verificable)"
 
 msgid "verifiable"
 msgstr "verificable"
+
+msgid "Text in the title or the authors."
+msgstr "Texto en el título o en la autoría."
 
 msgid "References"
 msgstr "Referencias"
@@ -1594,6 +2980,437 @@ msgstr "Introduce un ISBN-10 o un ISBN-13."
 
 msgid "A PMID contains only digits."
 msgstr "Un PMID solo contiene dígitos."
+
+msgid "aspects reviewed"
+msgstr "aspectos revisados"
+
+#, python-format
+msgid "Academic review of version %(version)s"
+msgstr "Revisión académica de la versión %(version)s"
+
+msgid "Academic review recorded."
+msgstr "Revisión académica registrada."
+
+msgid "Approve"
+msgstr "Aprobar"
+
+msgid "Return for correction"
+msgstr "Devolver para corrección"
+
+msgid "Observation only (no decision)"
+msgstr "Solo observación (sin decisión)"
+
+msgid "Nomenclature"
+msgstr "Nomenclatura"
+
+msgid "Location"
+msgstr "Localización"
+
+msgid "Morphology"
+msgstr "Morfología"
+
+msgid "Relationships"
+msgstr "Relaciones"
+
+msgid "Origin"
+msgstr "Origen"
+
+msgid "Insertion"
+msgstr "Inserción"
+
+msgid "Blood supply"
+msgstr "Irrigación"
+
+msgid "Innervation"
+msgstr "Inervación"
+
+msgid "Function"
+msgstr "Función"
+
+msgid "Clinical correlation"
+msgstr "Correlación clínica"
+
+msgid "Didactic adequacy"
+msgstr "Adecuación didáctica"
+
+msgid "3D model and mapping"
+msgstr "Modelo 3D y mapeo"
+
+msgid "Decision"
+msgstr "Decisión"
+
+msgid "Aspects reviewed"
+msgstr "Aspectos revisados"
+
+msgid "Observations"
+msgstr "Observaciones"
+
+msgid "Required when returning for correction or leaving an observation."
+msgstr "Obligatorias al devolver para corrección o al dejar una observación."
+
+msgid "Proposed corrections"
+msgstr "Correcciones propuestas"
+
+msgid "Exact text or data to change. The editors apply them in a new version."
+msgstr ""
+"Texto o dato exacto que hay que cambiar. Los editores las aplican en una "
+"versión nueva."
+
+msgid "qualification"
+msgstr "titulación"
+
+msgid "specialty"
+msgstr "especialidad"
+
+msgid "reviewer since"
+msgstr "revisor desde"
+
+msgid "academic reviewer profile"
+msgstr "perfil de revisor académico"
+
+msgid "academic reviewer profiles"
+msgstr "perfiles de revisor académico"
+
+msgid "content type"
+msgstr "tipo de contenido"
+
+msgid "content id"
+msgstr "id del contenido"
+
+msgid "reviewed version"
+msgstr "versión revisada"
+
+msgid "content"
+msgstr "contenido"
+
+msgid "reviewer"
+msgstr "revisor"
+
+msgid "decision"
+msgstr "decisión"
+
+msgid "observations"
+msgstr "observaciones"
+
+msgid "proposed corrections"
+msgstr "correcciones propuestas"
+
+msgid "reviewed at"
+msgstr "revisado el"
+
+msgid "academic reviews"
+msgstr "revisiones académicas"
+
+msgid ""
+"Only academic reviewers with a registered qualification can review content."
+msgstr ""
+"Solo los revisores académicos con la titulación registrada pueden revisar el "
+"contenido."
+
+msgid "Only published content is reviewed."
+msgstr "Solo se revisa el contenido publicado."
+
+msgid "Fictitious data is not reviewed."
+msgstr "Los datos ficticios no se revisan."
+
+msgid ""
+"The academic review must be done by someone who did not prepare this version."
+msgstr "La revisión académica la hace alguien que no preparó esta versión."
+
+msgid "Unknown review decision."
+msgstr "Decisión de revisión desconocida."
+
+msgid "Unknown review aspect."
+msgstr "Aspecto de revisión desconocido."
+
+msgid "Write the observations."
+msgstr "Escribe las observaciones."
+
+msgid "Indicate which aspects need correction."
+msgstr "Indica qué aspectos hay que corregir."
+
+#, python-format
+msgid "Published version %(version)s · academic review: %(status)s"
+msgstr "Versión publicada %(version)s · revisión académica: %(status)s"
+
+msgid "This content has no published version."
+msgstr "Este contenido no tiene ninguna versión publicada."
+
+#, python-format
+msgid "Review of version %(version)s"
+msgstr "Revisión de la versión %(version)s"
+
+msgid "Record review"
+msgstr "Registrar la revisión"
+
+msgid "Review history"
+msgstr "Historial de revisiones"
+
+msgid "Date"
+msgstr "Fecha"
+
+msgid "Version"
+msgstr "Versión"
+
+msgid "Reviewer"
+msgstr "Revisor"
+
+msgid "No academic reviews yet."
+msgstr "Todavía no hay revisiones académicas."
+
+msgid "current"
+msgstr "vigente"
+
+msgid "Paid subscriptions are changed by the payment provider."
+msgstr "Las suscripciones pagadas las cambia el proveedor de pagos."
+
+msgid "Plans and subscriptions"
+msgstr "Planes y suscripciones"
+
+msgid "Free"
+msgstr "Free"
+
+msgid "Plus"
+msgstr "Plus"
+
+msgid "Institution"
+msgstr "Institution"
+
+msgid "Trial"
+msgstr "Prueba"
+
+msgid "Payment failed"
+msgstr "Cobro fallido"
+
+msgid "Canceled"
+msgstr "Cancelada"
+
+msgid "Payment declined"
+msgstr "Pago rechazado"
+
+msgid "Free plan"
+msgstr "Plan Free"
+
+msgid "Own subscription"
+msgstr "Suscripción propia"
+
+msgid "Granted by the platform"
+msgstr "Concedido por la plataforma"
+
+msgid "Institution license"
+msgstr "Licencia institucional"
+
+msgid "Platform staff"
+msgstr "Personal de la plataforma"
+
+msgid "Checkout completed"
+msgstr "Pago completado"
+
+msgid "Checkout payment declined"
+msgstr "Pago rechazado"
+
+msgid "Checkout canceled"
+msgstr "Pago cancelado"
+
+msgid "Subscription updated"
+msgstr "Suscripción actualizada"
+
+msgid "Subscription ended"
+msgstr "Suscripción terminada"
+
+msgid "provider"
+msgstr "proveedor"
+
+msgid "customer reference"
+msgstr "referencia del cliente"
+
+msgid "billing customer"
+msgstr "cliente de pagos"
+
+msgid "billing customers"
+msgstr "clientes de pagos"
+
+msgid "plan"
+msgstr "plan"
+
+msgid ""
+"Payment provider, or «manual» for a subscription granted by the platform."
+msgstr "Proveedor de pagos, o «manual» si la concede la plataforma."
+
+msgid "subscription reference"
+msgstr "referencia de la suscripción"
+
+msgid "current period end"
+msgstr "fin del periodo actual"
+
+msgid "Empty: no end date (only for subscriptions granted by the platform)."
+msgstr "Vacío: sin fecha de fin (solo en las que concede la plataforma)."
+
+msgid "cancels at period end"
+msgstr "se cancela al final del periodo"
+
+msgid "canceled at"
+msgstr "cancelada el"
+
+msgid "ended at"
+msgstr "terminada el"
+
+msgid "last provider event"
+msgstr "último evento del proveedor"
+
+msgid "subscription"
+msgstr "suscripción"
+
+msgid "subscriptions"
+msgstr "suscripciones"
+
+msgid "checkout reference"
+msgstr "referencia del pago"
+
+msgid "payment page"
+msgstr "página de pago"
+
+msgid "completed at"
+msgstr "completado el"
+
+msgid "checkout session"
+msgstr "pago"
+
+msgid "checkout sessions"
+msgstr "pagos"
+
+msgid "event reference"
+msgstr "referencia del evento"
+
+msgid "normalized event"
+msgstr "evento normalizado"
+
+msgid "billing event"
+msgstr "evento de pagos"
+
+msgid "billing events"
+msgstr "eventos de pagos"
+
+msgid "starts on"
+msgstr "empieza el"
+
+msgid "ends on"
+msgstr "termina el"
+
+msgid "Empty: no end date."
+msgstr "Vacío: sin fecha de fin."
+
+msgid "student seats"
+msgstr "plazas de estudiante"
+
+msgid "teacher seats"
+msgstr "plazas de docente"
+
+msgid "includes Plus for members"
+msgstr "incluye Plus para sus miembros"
+
+msgid "Members of the institution get the Plus features while it is current."
+msgstr "Los miembros de la institución tienen las funciones Plus mientras esté vigente."
+
+msgid "suspended"
+msgstr "suspendida"
+
+msgid "contract reference"
+msgstr "referencia del contrato"
+
+msgid "institution license"
+msgstr "licencia institucional"
+
+msgid "institution licenses"
+msgstr "licencias institucionales"
+
+msgid "The end date cannot be before the start date."
+msgstr "La fecha de fin no puede ser anterior a la de inicio."
+
+msgid "Fundamental anatomical content"
+msgstr "Contenido anatómico fundamental"
+
+msgid "Basic 3D exploration"
+msgstr "Exploración 3D básica"
+
+msgid "Anatomical cards"
+msgstr "Fichas anatómicas"
+
+msgid "Search"
+msgstr "Búsqueda"
+
+msgid "Quizzes"
+msgstr "Cuestionarios"
+
+msgid "Basic progress"
+msgstr "Progreso básico"
+
+msgid "Advanced dissection"
+msgstr "Disección avanzada"
+
+msgid "Advanced tools"
+msgstr "Herramientas avanzadas"
+
+msgid "Complementary content"
+msgstr "Contenido complementario"
+
+msgid "Extended clinical cases"
+msgstr "Casos clínicos ampliados"
+
+msgid "Extended educational tutor"
+msgstr "Tutor educativo ampliado"
+
+msgid "Extended offline downloads"
+msgstr "Descargas sin conexión ampliadas"
+
+msgid "Advanced statistics"
+msgstr "Estadísticas avanzadas"
+
+msgid "Teacher panel"
+msgstr "Panel docente"
+
+msgid "Courses"
+msgstr "Cursos"
+
+msgid "Groups"
+msgstr "Grupos"
+
+msgid "Institutional assessments"
+msgstr "Evaluaciones institucionales"
+
+msgid "Reports"
+msgstr "Informes"
+
+msgid "User administration"
+msgstr "Administración de usuarios"
+
+msgid "Academic tools"
+msgstr "Herramientas académicas"
+
+msgid "Payments are not available yet: the platform has not enabled them."
+msgstr "Los pagos aún no están disponibles: la plataforma no los ha activado."
+
+msgid "This plan is not contracted online: institutions get it by contract."
+msgstr "Este plan no se contrata en la web: las instituciones lo obtienen por contrato."
+
+msgid "You already have a Plus subscription."
+msgstr "Ya tienes una suscripción Plus."
+
+msgid "You do not have a Plus subscription."
+msgstr "No tienes una suscripción Plus."
+
+msgid ""
+"Your Plus plan was granted by the platform: it is not canceled from here."
+msgstr "Tu plan Plus lo concedió la plataforma: no se cancela desde aquí."
+
+msgid "Not found."
+msgstr "No encontrado."
+
+msgid "Unknown simulated outcome."
+msgstr "Resultado simulado desconocido."
+
+msgid "This payment is no longer open."
+msgstr "Este pago ya no está abierto."
 
 msgid "This account does not have access to the editorial administration."
 msgstr "Esta cuenta no tiene acceso a la administración editorial."

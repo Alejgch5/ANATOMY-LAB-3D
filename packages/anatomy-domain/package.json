@@ -1,0 +1,29 @@
+{
+  "name": "@anatomy-lab/anatomy-domain",
+  "version": "0.5.0",
+  "private": true,
+  "description": "Reglas y vocabulario del dominio anatómico compartidos por la web y la app móvil: la ficha por tipo de estructura a partir de las relaciones tipadas (ADR 0022) y los textos del atlas.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing/index.ts",
+    "./messages": "./src/messages/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@anatomy-lab/api-client": "workspace:*",
+    "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}

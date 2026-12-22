@@ -3,15 +3,20 @@
 from datetime import datetime
 from typing import Any
 
+from apps.core.editorial import initial_review_state
+from apps.references.usage import project_citations, snapshot_source_ids, unproject_citations
+
+from ..choices import VersionedEntityType
 from ..models import (
     AnatomicalStructure,
     PublishedHierarchyEdge,
     PublishedRelationship,
     PublishedStructure,
+    PublishedTerm,
     PublishedVariant,
     StructureRelationship,
 )
-from .text import normalize_search
+from .text import glossary_key, normalize_search, term_initial
 
 
 def _search_text(snapshot: dict[str, Any]) -> str:
@@ -42,6 +47,7 @@ def project_structure(
             "card": snapshot,
             "is_fictitious": snapshot["is_fictitious"],
             "published_at": published_at,
+            **initial_review_state(structure),
         },
     )
     PublishedHierarchyEdge.objects.filter(child=structure).delete()
@@ -64,12 +70,36 @@ def project_structure(
         )
         for variant in snapshot["variants"]
     )
+    project_terms(structure, snapshot)
+    project_citations(VersionedEntityType.STRUCTURE, structure.pk, snapshot_source_ids(snapshot))
+
+
+def project_terms(structure: AnatomicalStructure, snapshot: dict[str, Any]) -> None:
+    """Glosario: un término por entrada de la terminología publicada."""
+    PublishedTerm.objects.filter(structure=structure).delete()
+    terms = []
+    for entry in snapshot["terminology"]:
+        normalized = glossary_key(entry["text"])
+        terms.append(
+            PublishedTerm(
+                structure=structure,
+                language=entry["language"],
+                term_type=entry["type"],
+                text=entry["text"],
+                normalized=normalized,
+                initial=term_initial(normalized),
+                is_fictitious=snapshot["is_fictitious"],
+            )
+        )
+    PublishedTerm.objects.bulk_create(terms)
 
 
 def unproject_structure(structure: AnatomicalStructure) -> None:
     PublishedStructure.objects.filter(structure=structure).delete()
     PublishedHierarchyEdge.objects.filter(child=structure).delete()
     PublishedVariant.objects.filter(structure=structure).delete()
+    PublishedTerm.objects.filter(structure=structure).delete()
+    unproject_citations(VersionedEntityType.STRUCTURE, structure.pk)
 
 
 def project_relationship(
@@ -86,9 +116,14 @@ def project_relationship(
             "data": snapshot,
             "is_fictitious": snapshot["is_fictitious"],
             "published_at": published_at,
+            **initial_review_state(relationship),
         },
+    )
+    project_citations(
+        VersionedEntityType.RELATIONSHIP, relationship.pk, snapshot_source_ids(snapshot)
     )
 
 
 def unproject_relationship(relationship: StructureRelationship) -> None:
     PublishedRelationship.objects.filter(relationship=relationship).delete()
+    unproject_citations(VersionedEntityType.RELATIONSHIP, relationship.pk)

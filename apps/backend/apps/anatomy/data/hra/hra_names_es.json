@@ -1,0 +1,787 @@
+{
+  "_aviso": "PROPUESTA del proyecto preparada con ayuda de IA, pendiente de revisión académica (ADR 0025, 0032 y 0039): nombres en español de las estructuras del cuerpo femenino del Human Reference Atlas sin traducción en la TA2 de Z-Anatomy. Los discos y sus núcleos siguen la convención del esqueleto («Disco intervertebral C2-C3»).",
+  "names": {
+    "FMA0329299": {
+      "en": "Inferior pancreaticoduodenal vein",
+      "es": "Vena pancreaticoduodenal inferior"
+    },
+    "FMA10459": {
+      "en": "Nucleus pulposus of intervertebral disk of first thoracic vertebra",
+      "es": "Núcleo pulposo del disco intervertebral T1-T2"
+    },
+    "FMA13117": {
+      "en": "Cartilage of main bronchus",
+      "es": "Cartílago del bronquio principal"
+    },
+    "FMA13188": {
+      "en": "Apical bronchopulmonary segment",
+      "es": "Segmento broncopulmonar apical"
+    },
+    "FMA13189": {
+      "en": "Posterior bronchopulmonary segment",
+      "es": "Segmento broncopulmonar posterior"
+    },
+    "FMA13190": {
+      "en": "Anterior bronchopulmonary segment",
+      "es": "Segmento broncopulmonar anterior"
+    },
+    "FMA13191": {
+      "en": "Superior bronchopulmonary segment",
+      "es": "Segmento broncopulmonar superior"
+    },
+    "FMA13192": {
+      "en": "Medial basal bronchopulmonary segment",
+      "es": "Segmento broncopulmonar basal medial"
+    },
+    "FMA13193": {
+      "en": "Anterior basal bronchopulmonary segment",
+      "es": "Segmento broncopulmonar basal anterior"
+    },
+    "FMA13194": {
+      "en": "Lateral basal bronchopulmonary segment",
+      "es": "Segmento broncopulmonar basal lateral"
+    },
+    "FMA13195": {
+      "en": "Posterior basal bronchopulmonary segment",
+      "es": "Segmento broncopulmonar basal posterior"
+    },
+    "FMA13268": {
+      "en": "Posterior basal segmental bronchus",
+      "es": "Bronquio segmentario basal posterior"
+    },
+    "FMA13269": {
+      "en": "Lateral basal segmental bronchus",
+      "es": "Bronquio segmentario basal lateral"
+    },
+    "FMA13270": {
+      "en": "Apical segmental bronchus",
+      "es": "Bronquio segmentario apical"
+    },
+    "FMA13271": {
+      "en": "Anterior segmental bronchus",
+      "es": "Bronquio segmentario anterior"
+    },
+    "FMA13272": {
+      "en": "Posterior segmental bronchus",
+      "es": "Bronquio segmentario posterior"
+    },
+    "FMA13273": {
+      "en": "Superior segmental bronchus",
+      "es": "Bronquio segmentario superior"
+    },
+    "FMA13275": {
+      "en": "Medial basal segmental bronchus",
+      "es": "Bronquio segmentario basal medial"
+    },
+    "FMA13276": {
+      "en": "Anterior basal segmental bronchus",
+      "es": "Bronquio segmentario basal anterior"
+    },
+    "FMA13364": {
+      "en": "Quadrate lobe of liver",
+      "es": "Lóbulo cuadrado del hígado"
+    },
+    "FMA13497": {
+      "en": "Nucleus pulposus of intervertebral disk of second thoracic vertebra",
+      "es": "Núcleo pulposo del disco intervertebral T2-T3"
+    },
+    "FMA13509": {
+      "en": "Intervertebral disk of twelfth thoracic vertebra",
+      "es": "Disco intervertebral T12-L1"
+    },
+    "FMA13510": {
+      "en": "Nucleus pulposus of intervertebral disk of third thoracic vertebra",
+      "es": "Núcleo pulposo del disco intervertebral T3-T4"
+    },
+    "FMA13511": {
+      "en": "Nucleus pulposus of intervertebral disk of fourth thoracic vertebra",
+      "es": "Núcleo pulposo del disco intervertebral T4-T5"
+    },
+    "FMA13512": {
+      "en": "Nucleus pulposus of intervertebral disk of fifth thoracic vertebra",
+      "es": "Núcleo pulposo del disco intervertebral T5-T6"
+    },
+    "FMA13513": {
+      "en": "Nucleus pulposus of intervertebral disk of sixth thoracic vertebra",
+      "es": "Núcleo pulposo del disco intervertebral T6-T7"
+    },
+    "FMA13514": {
+      "en": "Nucleus pulposus of intervertebral disk of seventh thoracic vertebra",
+      "es": "Núcleo pulposo del disco intervertebral T7-T8"
+    },
+    "FMA13515": {
+      "en": "Nucleus pulposus of intervertebral disk of eighth thoracic vertebra",
+      "es": "Núcleo pulposo del disco intervertebral T8-T9"
+    },
+    "FMA13516": {
+      "en": "Nucleus pulposus of intervertebral disk of ninth thoracic vertebra",
+      "es": "Núcleo pulposo del disco intervertebral T9-T10"
+    },
+    "FMA13517": {
+      "en": "Nucleus pulposus of intervertebral disk of tenth thoracic vertebra",
+      "es": "Núcleo pulposo del disco intervertebral T10-T11"
+    },
+    "FMA13518": {
+      "en": "Nucleus pulposus of intervertebral disk of eleventh thoracic vertebra",
+      "es": "Núcleo pulposo del disco intervertebral T11-T12"
+    },
+    "FMA13519": {
+      "en": "Nucleus pulposus of intervertebral disk of twelfth thoracic vertebra",
+      "es": "Núcleo pulposo del disco intervertebral T12-L1"
+    },
+    "FMA13894": {
+      "en": "Intervertebral disk of lumbar vertebra",
+      "es": "Disco intervertebral lumbar"
+    },
+    "FMA13905": {
+      "en": "Posterior ventricular branch of circumflex coronary artery",
+      "es": "Rama ventricular posterior de la arteria coronaria circunfleja"
+    },
+    "FMA14080": {
+      "en": "Ligamentum venosum of liver",
+      "es": "Ligamento venoso del hígado"
+    },
+    "FMA14486": {
+      "en": "Esophageal impression of liver",
+      "es": "Impresión esofágica del hígado"
+    },
+    "FMA14541": {
+      "en": "Cecum",
+      "es": "Ciego"
+    },
+    "FMA14555": {
+      "en": "Colic flexure",
+      "es": "Flexura cólica",
+      "synonyms_es": [
+        "Ángulo cólico"
+      ]
+    },
+    "FMA14650": {
+      "en": "Omentum",
+      "es": "Epiplón",
+      "synonyms_es": [
+        "Omento"
+      ]
+    },
+    "FMA14667": {
+      "en": "Common bile duct",
+      "es": "Conducto colédoco"
+    },
+    "FMA14769": {
+      "en": "Hepatic artery",
+      "es": "Arteria hepática"
+    },
+    "FMA14927": {
+      "en": "Duodenal ampulla",
+      "es": "Ampolla duodenal",
+      "synonyms_es": [
+        "Bulbo duodenal"
+      ]
+    },
+    "FMA15046": {
+      "en": "Epiploic appendage of transverse colon",
+      "es": "Apéndice omental del colon transverso",
+      "synonyms_es": [
+        "Apéndice epiploico del colon transverso"
+      ]
+    },
+    "FMA15077": {
+      "en": "Sphincter of hepatopancreatic ampulla",
+      "es": "Esfínter de la ampolla hepatopancreática",
+      "synonyms_es": [
+        "Esfínter de Oddi"
+      ]
+    },
+    "FMA15403": {
+      "en": "Cystic vein",
+      "es": "Vena cística"
+    },
+    "FMA15613": {
+      "en": "Major calyx",
+      "es": "Cáliz renal mayor"
+    },
+    "FMA15614": {
+      "en": "Minor calyx",
+      "es": "Cáliz renal menor"
+    },
+    "FMA15821": {
+      "en": "Triangular ligament",
+      "es": "Ligamento triangular del hígado"
+    },
+    "FMA15973": {
+      "en": "Ileocecal valve",
+      "es": "Válvula ileocecal"
+    },
+    "FMA16003": {
+      "en": "Main pancreatic duct",
+      "es": "Conducto pancreático principal",
+      "synonyms_es": [
+        "Conducto de Wirsung"
+      ]
+    },
+    "FMA16063": {
+      "en": "Nucleus pulposus of intervertebral disk of first lumbar vertebra",
+      "es": "Núcleo pulposo del disco intervertebral L1-L2"
+    },
+    "FMA16064": {
+      "en": "Nucleus pulposus of intervertebral disk of second lumbar vertebra",
+      "es": "Núcleo pulposo del disco intervertebral L2-L3"
+    },
+    "FMA16065": {
+      "en": "Nucleus pulposus of intervertebral disk of third lumbar vertebra",
+      "es": "Núcleo pulposo del disco intervertebral L3-L4"
+    },
+    "FMA16066": {
+      "en": "Nucleus pulposus of intervertebral disk of fourth lumbar vertebra",
+      "es": "Núcleo pulposo del disco intervertebral L4-L5"
+    },
+    "FMA16067": {
+      "en": "Nucleus pulposus of intervertebral disk of fifth lumbar vertebra",
+      "es": "Núcleo pulposo del disco intervertebral L5-S1"
+    },
+    "FMA17633": {
+      "en": "Renal column",
+      "es": "Columna renal"
+    },
+    "FMA17747": {
+      "en": "Internal cervical os",
+      "es": "Ostio interno del útero",
+      "synonyms_es": [
+        "Orificio cervical interno"
+      ]
+    },
+    "FMA18308": {
+      "en": "Fimbria of uterine tube",
+      "es": "Fimbria de la tuba uterina",
+      "synonyms_es": [
+        "Fimbria de la trompa uterina"
+      ]
+    },
+    "FMA18893": {
+      "en": "Middle rectal vein",
+      "es": "Vena rectal media"
+    },
+    "FMA18896": {
+      "en": "Uterine vein",
+      "es": "Vena uterina"
+    },
+    "FMA21242": {
+      "en": "Inferior rectal vein",
+      "es": "Vena rectal inferior"
+    },
+    "FMA223675": {
+      "en": "Areola of female breast",
+      "es": "Areola de la mama femenina"
+    },
+    "FMA224876": {
+      "en": "Anterior wall of uterus",
+      "es": "Pared anterior del útero"
+    },
+    "FMA224878": {
+      "en": "Posterior wall of uterus",
+      "es": "Pared posterior del útero"
+    },
+    "FMA24926": {
+      "en": "Nucleus pulposus of intervertebral disk of axis",
+      "es": "Núcleo pulposo del disco intervertebral C2-C3"
+    },
+    "FMA24927": {
+      "en": "Nucleus pulposus of intervertebral disk of third cervical vertebra",
+      "es": "Núcleo pulposo del disco intervertebral C3-C4"
+    },
+    "FMA24928": {
+      "en": "Nucleus pulposus of intervertebral disk of fourth cervical vertebra",
+      "es": "Núcleo pulposo del disco intervertebral C4-C5"
+    },
+    "FMA24929": {
+      "en": "Nucleus pulposus of intervertebral disk of fifth cervical vertebra",
+      "es": "Núcleo pulposo del disco intervertebral C5-C6"
+    },
+    "FMA24930": {
+      "en": "Nucleus pulposus of intervertebral disk of sixth cervical vertebra",
+      "es": "Núcleo pulposo del disco intervertebral C6-C7"
+    },
+    "FMA24931": {
+      "en": "Nucleus pulposus of intervertebral disk of seventh cervical vertebra",
+      "es": "Núcleo pulposo del disco intervertebral C7-T1"
+    },
+    "FMA256625": {
+      "en": "S1 segment",
+      "es": "Segmento S1 de la médula espinal"
+    },
+    "FMA256627": {
+      "en": "S2 segment",
+      "es": "Segmento S2 de la médula espinal"
+    },
+    "FMA256629": {
+      "en": "S3 segment",
+      "es": "Segmento S3 de la médula espinal"
+    },
+    "FMA256631": {
+      "en": "S4 segment",
+      "es": "Segmento S4 de la médula espinal"
+    },
+    "FMA261236": {
+      "en": "Humor of right vitreous body",
+      "es": "Humor del cuerpo vítreo derecho"
+    },
+    "FMA261238": {
+      "en": "Humor of left vitreous body",
+      "es": "Humor del cuerpo vítreo izquierdo"
+    },
+    "FMA268634": {
+      "en": "White matter of forebrain",
+      "es": "Sustancia blanca del prosencéfalo"
+    },
+    "FMA268636": {
+      "en": "White matter of hindbrain",
+      "es": "Sustancia blanca del rombencéfalo"
+    },
+    "FMA273129": {
+      "en": "Inferior occipital gyrus",
+      "es": "Giro occipital inferior"
+    },
+    "FMA273508": {
+      "en": "Anterior segment of paracentral lobule",
+      "es": "Segmento anterior del lobulillo paracentral"
+    },
+    "FMA274504": {
+      "en": "Frontomarginal gyrus",
+      "es": "Giro frontomarginal"
+    },
+    "FMA275030": {
+      "en": "Body of hippocampus",
+      "es": "Cuerpo del hipocampo"
+    },
+    "FMA275036": {
+      "en": "Head of hippocampus",
+      "es": "Cabeza del hipocampo"
+    },
+    "FMA275042": {
+      "en": "Tail of hippocampus",
+      "es": "Cola del hipocampo"
+    },
+    "FMA322904": {
+      "en": "Left posterior descending branch of circumflex branch of left coronary artery",
+      "es": "Rama descendente posterior izquierda de la rama circunfleja de la arteria coronaria izquierda"
+    },
+    "FMA33188": {
+      "en": "Articular cartilage of distal epiphysis of femur",
+      "es": "Cartílago articular de la epífisis distal del fémur"
+    },
+    "FMA3862": {
+      "en": "Anterior interventricular branch of left coronary artery",
+      "es": "Rama interventricular anterior de la arteria coronaria izquierda",
+      "synonyms_es": [
+        "Arteria descendente anterior"
+      ]
+    },
+    "FMA3902": {
+      "en": "Left marginal artery",
+      "es": "Arteria marginal izquierda"
+    },
+    "FMA46900": {
+      "en": "Common tendon of quadriceps femoris",
+      "es": "Tendón común del cuádriceps femoral",
+      "synonyms_es": [
+        "Tendón del cuádriceps"
+      ]
+    },
+    "FMA49955": {
+      "en": "Long posterior ciliary artery",
+      "es": "Arteria ciliar posterior larga"
+    },
+    "FMA51873": {
+      "en": "Scleral venous sinus",
+      "es": "Seno venoso de la esclera",
+      "synonyms_es": [
+        "Conducto de Schlemm"
+      ]
+    },
+    "FMA54646": {
+      "en": "Superior surface of tongue",
+      "es": "Cara superior de la lengua",
+      "synonyms_es": [
+        "Dorso de la lengua"
+      ]
+    },
+    "FMA54821": {
+      "en": "Fungiform papilla of tongue",
+      "es": "Papila fungiforme de la lengua"
+    },
+    "FMA54822": {
+      "en": "Vallate papilla of tongue",
+      "es": "Papila circunvalada de la lengua",
+      "synonyms_es": [
+        "Papila caliciforme"
+      ]
+    },
+    "FMA55634": {
+      "en": "Maxillary dental arcade",
+      "es": "Arcada dental maxilar"
+    },
+    "FMA55635": {
+      "en": "Mandibular dental arcade",
+      "es": "Arcada dental mandibular"
+    },
+    "FMA58040": {
+      "en": "Suspensory ligament of breast",
+      "es": "Ligamento suspensorio de la mama",
+      "synonyms_es": [
+        "Ligamentos de Cooper"
+      ]
+    },
+    "FMA58070": {
+      "en": "Interlobar adipose tissue of mammary gland",
+      "es": "Tejido adiposo interlobar de la glándula mamaria"
+    },
+    "FMA58088": {
+      "en": "Lactiferous sinus",
+      "es": "Seno lactífero"
+    },
+    "FMA58091": {
+      "en": "Areolar tubercle",
+      "es": "Tubérculo areolar",
+      "synonyms_es": [
+        "Tubérculo de Montgomery"
+      ]
+    },
+    "FMA58820": {
+      "en": "Aqueous humor of right eyeball",
+      "es": "Humor acuoso del globo ocular derecho"
+    },
+    "FMA58821": {
+      "en": "Aqueous humor of left eyeball",
+      "es": "Humor acuoso del globo ocular izquierdo"
+    },
+    "FMA59026": {
+      "en": "Palpebral conjunctiva of upper eyelid",
+      "es": "Conjuntiva palpebral del párpado superior"
+    },
+    "FMA59027": {
+      "en": "Palpebral conjunctiva of lower eyelid",
+      "es": "Conjuntiva palpebral del párpado inferior"
+    },
+    "FMA59784": {
+      "en": "Mucosa of soft palate",
+      "es": "Mucosa del paladar blando"
+    },
+    "FMA59785": {
+      "en": "Buccal mucosa",
+      "es": "Mucosa bucal",
+      "synonyms_es": [
+        "Mucosa de la mejilla"
+      ]
+    },
+    "FMA61861": {
+      "en": "Anterior amygdaloid area",
+      "es": "Área amigdalina anterior"
+    },
+    "FMA61901": {
+      "en": "Superior occipital gyrus",
+      "es": "Giro occipital superior"
+    },
+    "FMA61916": {
+      "en": "Anterior cingulate gyrus",
+      "es": "Giro cingular anterior"
+    },
+    "FMA61924": {
+      "en": "Posterior cingulate gyrus",
+      "es": "Giro cingular posterior"
+    },
+    "FMA62088": {
+      "en": "Lactiferous gland",
+      "es": "Lóbulo de la glándula mamaria",
+      "synonyms_es": [
+        "Glándula lactífera"
+      ]
+    },
+    "FMA62102": {
+      "en": "Main lactiferous duct",
+      "es": "Conducto lactífero principal"
+    },
+    "FMA62165": {
+      "en": "Centromedian nucleus",
+      "es": "Núcleo centromediano del tálamo"
+    },
+    "FMA62166": {
+      "en": "Parafascicular nucleus",
+      "es": "Núcleo parafascicular del tálamo"
+    },
+    "FMA62186": {
+      "en": "Ventral lateral nucleus",
+      "es": "Núcleo ventral lateral del tálamo"
+    },
+    "FMA62214": {
+      "en": "Dorsal nucleus of lateral geniculate body",
+      "es": "Núcleo dorsal del cuerpo geniculado lateral"
+    },
+    "FMA62418": {
+      "en": "Lateral orbital gyrus",
+      "es": "Giro orbitario lateral"
+    },
+    "FMA62419": {
+      "en": "Medial orbital gyrus",
+      "es": "Giro orbitario medial"
+    },
+    "FMA62421": {
+      "en": "T1 segment",
+      "es": "Segmento T1 de la médula espinal"
+    },
+    "FMA62422": {
+      "en": "T2 segment",
+      "es": "Segmento T2 de la médula espinal"
+    },
+    "FMA62659": {
+      "en": "Cartilage of lobar bronchus",
+      "es": "Cartílago del bronquio lobar"
+    },
+    "FMA62662": {
+      "en": "Cartilage of segmental bronchus",
+      "es": "Cartílago del bronquio segmentario"
+    },
+    "FMA64019": {
+      "en": "Articular disk of knee joint",
+      "es": "Menisco de la rodilla",
+      "synonyms_es": [
+        "Disco articular de la rodilla"
+      ]
+    },
+    "FMA67966": {
+      "en": "Posterior segment of parahippocampal gyrus",
+      "es": "Segmento posterior del giro parahipocampal"
+    },
+    "FMA67990": {
+      "en": "Trigonal muscle of urinary bladder",
+      "es": "Músculo del trígono vesical"
+    },
+    "FMA70441": {
+      "en": "Anterior segmental hepatic artery",
+      "es": "Arteria hepática segmentaria anterior"
+    },
+    "FMA70444": {
+      "en": "Posterior segmental hepatic artery",
+      "es": "Arteria hepática segmentaria posterior"
+    },
+    "FMA71033": {
+      "en": "Occipital fusiform gyrus (OF)",
+      "es": "Giro fusiforme occipital"
+    },
+    "FMA71037": {
+      "en": "Paracingulate gyrus (PAC)",
+      "es": "Giro paracingular"
+    },
+    "FMA71039": {
+      "en": "Parahippocampal gyrus, anterior division (PHa)",
+      "es": "División anterior del giro parahipocampal"
+    },
+    "FMA71043": {
+      "en": "Planum polare (PP)",
+      "es": "Plano polar"
+    },
+    "FMA71045": {
+      "en": "Planum temporale (PT)",
+      "es": "Plano temporal"
+    },
+    "FMA71169": {
+      "en": "T3 segment",
+      "es": "Segmento T3 de la médula espinal"
+    },
+    "FMA71170": {
+      "en": "T4 segment",
+      "es": "Segmento T4 de la médula espinal"
+    },
+    "FMA71171": {
+      "en": "T5 segment",
+      "es": "Segmento T5 de la médula espinal"
+    },
+    "FMA71172": {
+      "en": "T6 segment",
+      "es": "Segmento T6 de la médula espinal"
+    },
+    "FMA71173": {
+      "en": "T7 segment",
+      "es": "Segmento T7 de la médula espinal"
+    },
+    "FMA71174": {
+      "en": "T8 segment",
+      "es": "Segmento T8 de la médula espinal"
+    },
+    "FMA71175": {
+      "en": "T9 segment",
+      "es": "Segmento T9 de la médula espinal"
+    },
+    "FMA71176": {
+      "en": "T10 segment",
+      "es": "Segmento T10 de la médula espinal"
+    },
+    "FMA71177": {
+      "en": "T11 segment",
+      "es": "Segmento T11 de la médula espinal"
+    },
+    "FMA71178": {
+      "en": "T12 segment",
+      "es": "Segmento T12 de la médula espinal"
+    },
+    "FMA71179": {
+      "en": "C1 segment",
+      "es": "Segmento C1 de la médula espinal"
+    },
+    "FMA71180": {
+      "en": "C2 segment",
+      "es": "Segmento C2 de la médula espinal"
+    },
+    "FMA71181": {
+      "en": "C3 segment",
+      "es": "Segmento C3 de la médula espinal"
+    },
+    "FMA71182": {
+      "en": "C4 segment",
+      "es": "Segmento C4 de la médula espinal"
+    },
+    "FMA71183": {
+      "en": "C5 segment",
+      "es": "Segmento C5 de la médula espinal"
+    },
+    "FMA71184": {
+      "en": "C6 segment",
+      "es": "Segmento C6 de la médula espinal"
+    },
+    "FMA71185": {
+      "en": "C7 segment",
+      "es": "Segmento C7 de la médula espinal"
+    },
+    "FMA71186": {
+      "en": "C8 segment",
+      "es": "Segmento C8 de la médula espinal"
+    },
+    "FMA71187": {
+      "en": "L1 segment",
+      "es": "Segmento L1 de la médula espinal"
+    },
+    "FMA71188": {
+      "en": "L2 segment",
+      "es": "Segmento L2 de la médula espinal"
+    },
+    "FMA71189": {
+      "en": "L3 segment",
+      "es": "Segmento L3 de la médula espinal"
+    },
+    "FMA71190": {
+      "en": "L4 segment",
+      "es": "Segmento L4 de la médula espinal"
+    },
+    "FMA71191": {
+      "en": "L5 segment",
+      "es": "Segmento L5 de la médula espinal"
+    },
+    "FMA7267": {
+      "en": "Posteromedial head of posterior papillary muscle of left ventricle",
+      "es": "Cabeza posteromedial del músculo papilar posterior del ventrículo izquierdo"
+    },
+    "FMA7360": {
+      "en": "Medial bronchopulmonary segment",
+      "es": "Segmento broncopulmonar medial"
+    },
+    "FMA7361": {
+      "en": "Lateral bronchopulmonary segment",
+      "es": "Segmento broncopulmonar lateral"
+    },
+    "FMA7374": {
+      "en": "Superior lingular bronchopulmonary segment",
+      "es": "Segmento broncopulmonar lingular superior"
+    },
+    "FMA7375": {
+      "en": "Inferior lingular bronchopulmonary segment",
+      "es": "Segmento broncopulmonar lingular inferior"
+    },
+    "FMA7402": {
+      "en": "Lateral segmental bronchus",
+      "es": "Bronquio segmentario lateral"
+    },
+    "FMA7403": {
+      "en": "Medial segmental bronchus",
+      "es": "Bronquio segmentario medial"
+    },
+    "FMA74285": {
+      "en": "Outer cortex of kidney",
+      "es": "Corteza externa del riñón"
+    },
+    "FMA7430": {
+      "en": "Superior lingular bronchus",
+      "es": "Bronquio lingular superior"
+    },
+    "FMA7431": {
+      "en": "Inferior lingular bronchus",
+      "es": "Bronquio lingular inferior"
+    },
+    "FMA7434": {
+      "en": "Tracheal cartilage",
+      "es": "Cartílago traqueal"
+    },
+    "FMA74520": {
+      "en": "Frontal horn of lateral ventricle",
+      "es": "Asta frontal del ventrículo lateral",
+      "synonyms_es": [
+        "Asta anterior del ventrículo lateral"
+      ]
+    },
+    "FMA77607": {
+      "en": "Amygdalohippocampal area",
+      "es": "Área amigdalohipocampal"
+    },
+    "FMA77660": {
+      "en": "Trabecular tissue of sclera",
+      "es": "Tejido trabecular de la esclera",
+      "synonyms_es": [
+        "Malla trabecular"
+      ]
+    },
+    "FMA80183": {
+      "en": "Intermediate orbital gyrus",
+      "es": "Giro orbitario intermedio"
+    },
+    "FMA83700": {
+      "en": "Occipital horn of lateral ventricle",
+      "es": "Asta occipital del ventrículo lateral",
+      "synonyms_es": [
+        "Asta posterior del ventrículo lateral"
+      ]
+    },
+    "FMA83701": {
+      "en": "Temporal horn of lateral ventricle",
+      "es": "Asta temporal del ventrículo lateral",
+      "synonyms_es": [
+        "Asta inferior del ventrículo lateral"
+      ]
+    },
+    "FMA83849": {
+      "en": "Mamillothalamic tract",
+      "es": "Tracto mamilotalámico"
+    },
+    "FMA86592": {
+      "en": "Floor of mouth",
+      "es": "Suelo de la boca"
+    },
+    "FMA9592": {
+      "en": "Dura mater",
+      "es": "Duramadre"
+    },
+    "UBERON:0004725": {
+      "en": "Piriform cortex",
+      "es": "Corteza piriforme"
+    },
+    "UBERON:0011191": {
+      "en": "Ophthalmic vein",
+      "es": "Vena oftálmica"
+    },
+    "UBERON:0014455": {
+      "en": "Subcutaneous abdominal adipose tissue",
+      "es": "Tejido adiposo subcutáneo abdominal"
+    },
+    "UBERON:0014899": {
+      "en": "Anterolateral ligament of knee",
+      "es": "Ligamento anterolateral de la rodilla"
+    }
+  }
+}

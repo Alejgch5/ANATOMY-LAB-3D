@@ -157,6 +157,16 @@ export class ModelRegistry {
     return box;
   }
 
+  /** Lateralidad de la instancia (nodo) a la que pertenece una malla del modelo. */
+  lateralityOf(mesh: Mesh): Laterality | null {
+    const id = mesh.userData.structureId as string | undefined;
+    if (!id) return null;
+    return (
+      (this.instances.get(id) ?? []).find((instance) => instance.meshes.includes(mesh))
+        ?.laterality ?? null
+    );
+  }
+
   /** Centro y lado de cada instancia (nodo) de la estructura: las pares tienen dos. */
   instanceAnchors(id: string): InstanceAnchor[] {
     return (this.instances.get(id) ?? []).flatMap(({ meshes, laterality }) => {

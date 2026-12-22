@@ -5,7 +5,14 @@ import re
 import pytest
 from django.test import override_settings
 
-from apps.assets.choices import AssetStatus, Laterality, MappingStatus, ProvenanceStatus, TriState
+from apps.assets.choices import (
+    AssetStatus,
+    AssetType,
+    Laterality,
+    MappingStatus,
+    ProvenanceStatus,
+    TriState,
+)
 from apps.assets.models import AssetStructureMapping, ProvenanceRecord
 from apps.assets.services import (
     AssetError,
@@ -24,14 +31,21 @@ from .factories import make_asset, make_provenance
 pytestmark = pytest.mark.django_db
 
 
-def test_the_phase_one_register_is_seeded_and_nothing_is_approved() -> None:
-    codes = list(ProvenanceRecord.objects.values_list("code", "status"))
+def test_the_register_is_seeded_and_nothing_is_approved() -> None:
+    records = list(ProvenanceRecord.objects.values_list("code", "material", "status"))
 
-    assert codes == [(f"PRV-000{n}", ProvenanceStatus.EVALUATING) for n in range(1, 5)]
+    # Las cuatro fuentes de la Fase 1, FMA (ADR 0036) y el Human Reference Atlas (ADR 0039):
+    # nada aprobado de antemano.
+    assert [code for code, _, _ in records[:4]] == [f"PRV-000{n}" for n in range(1, 5)]
+    assert [material for _, material, _ in records[4:]] == [
+        "Foundational Model of Anatomy (FMA)",
+        "Human Reference Atlas: 3D Reference Organ Set for United, Female (v1.10)",
+    ]
+    assert {status for _, _, status in records} == {ProvenanceStatus.EVALUATING}
     # La secuencia no se deshace entre pruebas: solo se comprueba que sigue a las semillas.
     code = make_provenance().code
     assert re.fullmatch(r"PRV-\d{4}", code)
-    assert code > "PRV-0004"
+    assert code > records[-1][0]
 
 
 def test_only_system_admins_approve_and_every_step_is_required(editor, superuser) -> None:
@@ -56,18 +70,69 @@ def test_only_system_admins_approve_and_every_step_is_required(editor, superuser
     assert record.approved_by == superuser
 
 
-def test_initial_3d_sources_keep_their_evaluation_from_official_sources() -> None:
-    # Evaluación del 9-12-2026 (migración 0004): nada aprobado y lo no verificado, como tal.
+def test_z_anatomy_is_verified_but_only_a_system_administrator_approves_it() -> None:
+    # Verificación del 15-12-2026 (migración 0009, ADR 0038): la revisión anterior a 2027, con lo
+    # excluido y lo que su licencia de referencia exige; sigue en evaluación.
     z_anatomy = ProvenanceRecord.objects.get(code="PRV-0001")
     assert z_anatomy.status == ProvenanceStatus.EVALUATING
     assert (z_anatomy.license_name, z_anatomy.license_version) == ("CC BY-SA", "4.0")
     assert "CC BY-NC-SA 4.0" in z_anatomy.restrictions
     assert "EXCLUIDOS" in z_anatomy.restrictions
-    assert z_anatomy.redistribution == TriState.UNKNOWN
+    assert "código de la aplicación" in z_anatomy.restrictions
+    assert (z_anatomy.commercial_use, z_anatomy.share_alike, z_anatomy.redistribution) == (
+        TriState.YES,
+        TriState.YES,
+        TriState.YES,
+    )
+    assert z_anatomy.checksum_sha256.startswith("e0296885")
+    assert z_anatomy.approval_errors() == []
+
+
+def test_the_human_reference_atlas_is_verified_but_only_a_system_administrator_approves_it() -> (
+    None
+):
+    # Verificación del 16-12-2026 (migración 0010, ADR 0039): CC BY 4.0, con los componentes de
+    # otro origen y lo que no se usa; sigue en evaluación.
+    hra = ProvenanceRecord.objects.get(
+        source_url="https://lod.humanatlas.io/ref-organ/united-female/v1.10"
+    )
+    assert hra.code == "PRV-0006"
+    assert hra.status == ProvenanceStatus.EVALUATING
+    assert hra.license_label == "CC BY 4.0"
+    assert (hra.commercial_use, hra.share_alike, hra.redistribution) == (
+        TriState.YES,
+        TriState.NO,
+        TriState.YES,
+    )
+    assert "NO SE USAN" in hra.restrictions
+    assert "datos de ratón" in hra.restrictions
+    assert hra.checksum_sha256.startswith("95f0c3d2")
+    assert "10.48539/HBM637.DWBM.744" in hra.attribution_text
+    assert hra.approval_errors() == []
+
+
+def test_bodyparts3d_is_verified_but_only_a_system_administrator_approves_it() -> None:
+    # Verificación del 13-12-2026 (migración 0006): completa, pero sigue en evaluación.
     bodyparts = ProvenanceRecord.objects.get(code="PRV-0002")
     assert bodyparts.status == ProvenanceStatus.EVALUATING
-    assert bodyparts.license_name == "Por verificar en la fuente oficial"
-    assert bodyparts.share_alike == TriState.UNKNOWN
+    assert bodyparts.license_label == "CC BY 4.0"
+    assert (bodyparts.commercial_use, bodyparts.share_alike, bodyparts.redistribution) == (
+        TriState.YES,
+        TriState.NO,
+        TriState.YES,
+    )
+    assert bodyparts.checksum_sha256.startswith("ac7d9ab0")
+    assert bodyparts.approval_errors() == []
+
+
+def test_openstax_is_recorded_as_non_commercial_and_closed_to_ai() -> None:
+    # Verificación del 14-12-2026 (migración 0006): la licencia ya no es CC BY 4.0.
+    openstax = ProvenanceRecord.objects.get(code="PRV-0004")
+    assert openstax.status == ProvenanceStatus.EVALUATING
+    assert openstax.license_label == "CC BY-NC-SA 4.0"
+    assert openstax.commercial_use == TriState.NO
+    assert "large language models" in openstax.restrictions
+    assert "NO USAR" in openstax.notes
 
 
 def test_rejection_needs_a_reason(superuser) -> None:
@@ -102,6 +167,19 @@ def test_assets_need_approved_commercial_provenance_and_files(editor, superuser)
 
     asset = approve_asset(make_asset(approved), editor)
     assert asset.status == AssetStatus.APPROVED
+
+
+def test_images_need_alternative_text_to_be_approved(editor, superuser) -> None:
+    approved = approve_provenance(make_provenance(), superuser)
+    image = make_asset(approved, title="[FICTICIO] Esquema", asset_type=AssetType.IMAGE)
+
+    with pytest.raises(AssetError) as excinfo:
+        approve_asset(image, editor)
+    assert excinfo.value.messages == ["Escribe el texto alternativo de la imagen (español)."]
+
+    image.alt_text_es = "[FICTICIO] Esquema del brazo"
+    image.save()
+    assert approve_asset(image, editor).status == AssetStatus.APPROVED
 
 
 def test_withdrawing_provenance_retires_its_assets(editor, superuser) -> None:

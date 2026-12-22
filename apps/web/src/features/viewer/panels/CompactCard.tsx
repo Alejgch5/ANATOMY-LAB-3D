@@ -1,3 +1,4 @@
+import { buildCardModel, type SectionId } from '@anatomy-lab/anatomy-domain';
 import type { AnatomyViewer, RelatedItem } from '@anatomy-lab/viewer-core';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
@@ -13,7 +14,6 @@ import {
   type StructureRenderer,
 } from '../../atlas/card/CardSections';
 import { valueText } from '../../atlas/card/format';
-import { buildCardModel, type SectionId } from '../../atlas/card/sections';
 import { atlasPaths } from '../../atlas/paths';
 import { localName } from '../../atlas/text';
 import { CheckboxField, PanelSection, SmallButton } from './controls';

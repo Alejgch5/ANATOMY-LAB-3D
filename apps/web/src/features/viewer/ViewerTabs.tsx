@@ -8,7 +8,9 @@ export interface ViewerTab {
 
 /** Pestañas accesibles (patrón WAI-ARIA: flechas, Inicio y Fin cambian de pestaña). */
 export function ViewerTabs({ tabs, label }: { tabs: ViewerTab[]; label: string }) {
-  const [active, setActive] = useState(tabs[0]?.id ?? '');
+  const [selected, setActive] = useState(tabs[0]?.id ?? '');
+  // Si la pestaña elegida desaparece (p. ej., al salir de la guía), se muestra la primera.
+  const active = tabs.some((tab) => tab.id === selected) ? selected : (tabs[0]?.id ?? '');
   const prefix = useId();
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
 

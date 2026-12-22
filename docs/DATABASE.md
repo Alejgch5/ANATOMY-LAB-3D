@@ -1,8 +1,9 @@
 # Base de datos
 
-> PostgreSQL 17. Esquema actual: Fase 1 (cuentas y roles) y Fase 2 (conocimiento anatómico,
-> referencias, activos 3D y auditoría). Las tablas de fases posteriores figuran como
-> **previstas**.
+> PostgreSQL 17. Esquema actual: Fase 1 (cuentas y roles), Fase 2 (conocimiento anatómico,
+> referencias, activos 3D y auditoría), Fase 5 (aprendizaje, progreso, glosario y
+> bibliografía citada), Fase 6 (revisión académica y evaluaciones), Fase 7 (sincronización) y
+> Fase 8 (instituciones y cursos). Las tablas de fases posteriores figuran como **previstas**.
 
 ## Convenciones
 
@@ -57,14 +58,15 @@ erDiagram
 
 Modelo `apps.accounts.User` (hereda de `AbstractUser` sin `username`).
 
-| Columna                                 | Tipo           | Notas                                                                                          |
-| --------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------- |
-| `id`                                    | `uuid` PK      | Generado por la aplicación (`uuid4`)                                                           |
-| `email`                                 | `varchar(254)` | Identificador de acceso; se guarda en minúsculas                                               |
-| `password`                              | `varchar(128)` | Hash Argon2id (PBKDF2 solo para verificar hashes antiguos)                                     |
-| `first_name`, `last_name`               | `varchar(150)` | Obligatorios en el registro                                                                    |
-| `is_active`, `is_staff`, `is_superuser` | `boolean`      | Estado y acceso a la administración                                                            |
-| `date_joined`, `last_login`             | `timestamptz`  | `last_login` se actualiza en cada inicio de sesión (señal `user_logged_in`), no al registrarse |
+| Columna                                 | Tipo                | Notas                                                                                          |
+| --------------------------------------- | ------------------- | ---------------------------------------------------------------------------------------------- |
+| `id`                                    | `uuid` PK           | Generado por la aplicación (`uuid4`)                                                           |
+| `email`                                 | `varchar(254)`      | Identificador de acceso; se guarda en minúsculas                                               |
+| `password`                              | `varchar(128)`      | Hash Argon2id (PBKDF2 solo para verificar hashes antiguos)                                     |
+| `first_name`, `last_name`               | `varchar(150)`      | Obligatorios en el registro                                                                    |
+| `is_active`, `is_staff`, `is_superuser` | `boolean`           | Estado y acceso a la administración                                                            |
+| `date_joined`, `last_login`             | `timestamptz`       | `last_login` se actualiza en cada inicio de sesión (señal `user_logged_in`), no al registrarse |
+| `email_verified_at`                     | `timestamptz`, nulo | Cuándo se verificó el correo (Fase 5, ADR 0028); se vacía si cambia la dirección               |
 
 Restricciones e índices: `users_pkey`, `users_email_key` (`UNIQUE (email)`),
 `users_email_ci_unique` (`UNIQUE (lower(email))`, evita duplicados que solo difieren en
@@ -73,7 +75,8 @@ mayúsculas) y `users_email_..._like` (búsquedas por prefijo).
 ### `roles`
 
 Catálogo de roles de plataforma, creado por la migración de datos `0002_seed_roles`:
-`STUDENT`, `TEACHER`, `ANATOMY_EDITOR`, `INSTITUTION_ADMIN` y `SYSTEM_ADMIN`. `VISITOR` no
+`STUDENT`, `TEACHER`, `ANATOMY_EDITOR`, `INSTITUTION_ADMIN` y `SYSTEM_ADMIN`; la Fase 6 añade
+`ACADEMIC_REVIEWER` (`accounts.0004`, [ADR 0032](decisions/0032-revision-academica-progresiva.md)). `VISITOR` no
 se guarda: es cualquier petición anónima ([ADR 0005](decisions/0005-roles-en-tablas.md)).
 
 ### `user_roles`
@@ -137,27 +140,157 @@ relaciones o hijos, fuentes citadas, procedencias con activos); `CASCADE` en las
 una unidad. La regla «solo se borra lo nunca publicado» la aplican los servicios y la
 administración.
 
+## Esquema de la Fase 5: aprendizaje y progreso
+
+Detalle en los ADR [0029](decisions/0029-contenido-de-aprendizaje-y-su-publicacion.md),
+[0030](decisions/0030-escenas-de-los-pasos-y-guia-en-el-visor.md) y
+[0031](decisions/0031-progreso-del-estudiante-y-privacidad.md). Migraciones `learning.0001`,
+`progress.0001`, `anatomy.0003` y `0004`, `references.0002`, `assets.0005` y `accounts.0003`;
+las de las tablas de lectura rellenan los datos ya publicados.
+
+| Grupo       | Tablas                                                                                                                                                                                             | Notas                                                                                                                                                                                                              |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Actividades | `learning_items` (común), `lessons` + `lesson_sections`, `guided_tours` + `tour_stops`, `dissection_guides` + `dissection_steps` (+ `dissection_step_removals`, `dissection_step_identifications`) | Herencia multitabla: cada tipo comparte la clave primaria de `learning_items`. Slug único; los pasos se ordenan por `order`. Las escenas son `jsonb` validado por la aplicación (ADR 0030)                         |
+| Enlaces     | `learning_item_structures`, `learning_citations`                                                                                                                                                   | Estructuras clave ordenadas (`UNIQUE (item, structure)`) y citas con localizador                                                                                                                                   |
+| Lectura     | `published_learning_items`, `published_terms`, `published_citations`                                                                                                                               | Solo las escribe la publicación. `published_learning_items` tiene índices GIN en `structure_ids` y de trigramas en `search_text`; `published_terms` es el glosario y `published_citations`, quién cita cada fuente |
+| Progreso    | `learning_progress`, `structure_mastery`                                                                                                                                                           | `UNIQUE (user, item)` y `UNIQUE (user, structure)`; índice por usuario y última actividad. `CASCADE` al borrar el usuario (ADR 0031)                                                                               |
+| Imágenes    | `anatomical_assets`: columnas `alt_text_es`, `alt_text_en`, `caption_es` y `caption_en`                                                                                                            | Las imágenes son activos de tipo `IMAGE`; para aprobarlas se exige `alt_text_es`                                                                                                                                   |
+
+Correspondencia con la sección 10 del documento maestro: `lessons`, `learning_progress` y
+`structure_mastery` existen con ese nombre. `learning_resources` no es una tabla aparte: las
+actividades son `learning_items` (lecciones, recorridos y disecciones comparten sus datos) y
+las imágenes, activos de tipo `IMAGE` con su procedencia, como los modelos 3D. Las tablas de
+pasos, enlaces y lectura son ampliaciones.
+
+## Esquema de la Fase 6: revisión académica y primer contenido real
+
+Detalle en los ADR [0032](decisions/0032-revision-academica-progresiva.md) y
+[0033](decisions/0033-esqueleto-real-de-bodyparts3d.md). Migraciones `review.0001`,
+`accounts.0004`, `core.0002`, `anatomy.0005` y `0006`, `learning.0002` y `0003` y
+`assets.0006`.
+
+| Grupo              | Tablas o columnas                                                                                                                                    | Notas                                                                                                                                                                                                                                                                                     |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Revisión académica | `academic_reviewer_profiles`, `academic_reviews`                                                                                                     | Perfil (titulación, centro, especialidad) 1:1 con el usuario. Historial inmutable por versión publicada (tipo y id de la unidad, versión, revisor, decisión, aspectos `text[]`, observaciones, correcciones); `CHECK`: devolver u observar exige observaciones; índice por unidad y fecha |
+| Lectura publicada  | `published_structures`, `published_relationships` y `published_learning_items`: `academic_status`, `academic_reviewed_at` y `prepared_by` (`uuid[]`) | Estado de la revisión de la versión publicada (con índice) y quién la envió y verificó, que no puede revisarla. Las migraciones de datos dejan lo ficticio como «no aplicable» y lo real como pendiente                                                                                   |
+| Auditoría          | `audit_logs.action`: `ACADEMIC_REVIEW`                                                                                                               | Cada revisión registrada                                                                                                                                                                                                                                                                  |
+| Procedencia        | `provenance_records` (datos)                                                                                                                         | PRV-0002 (BodyParts3D) con los datos verificados el 13-12-2026; PRV-0004 (OpenStax) corregido a CC BY-NC-SA 4.0                                                                                                                                                                           |
+
+El primer contenido real (el esqueleto: 147 estructuras, un activo con tres archivos y 242
+nodos mapeados) no lo crea una migración sino `import_bodyparts3d_skeleton`, que publica por el
+flujo editorial.
+
+### Laboratorio de evaluación y casos clínicos
+
+Detalle en el [ADR 0040](decisions/0040-laboratorio-de-evaluacion.md). Migraciones
+`assessments.0001` y `0002`, `progress.0002`, `learning.0004`, `anatomy.0007` y `review.0002`.
+
+| Grupo          | Tablas o columnas                                                                                                             | Notas                                                                                                                                                                                                                                                                                   |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Evaluaciones   | `assessments`                                                                                                                 | Configuración (tipos `text[]`, sistemas y regiones `text[]`, modelo 3D, número de preguntas, tiempos, modo, umbral, publicada). Sin afirmaciones anatómicas: sin flujo de cuatro ojos                                                                                                   |
+| Intentos       | `assessment_attempts`, `assessment_items`                                                                                     | El intento (usuario, evaluación o caso, ajustes `jsonb`, semilla, plazo, estado, puntuación) y cada pregunta congelada con su clave de corrección, su retroalimentación, la clasificación de la estructura y la respuesta. `UNIQUE (attempt, position)`. `CASCADE` al borrar el usuario |
+| Dominio        | `structure_mastery`: `times_assessed`, `times_correct`, `correct_streak`, `last_assessed_at`, `mastered_at`; nivel `MASTERED` | Tres respuestas correctas seguidas la dejan dominada; un fallo la devuelve a su nivel anterior                                                                                                                                                                                          |
+| Casos clínicos | `clinical_cases` (herencia de `learning_items`), `clinical_questions`                                                         | Presentación bilingüe; preguntas ordenadas con opciones de la A a la E, la correcta, la explicación y la estructura opcional (`PROTECT`). Versiones con el tipo `CASE` en `content_versions` y `academic_reviews`                                                                       |
+
+Correspondencia con la sección 10 del documento maestro: `quizzes` y `spotter_exams` son
+`assessments` (el modo y los tipos de pregunta); `questions` y `spotter_items`, las preguntas
+congeladas de `assessment_items` (se generan en cada intento); `answers`, las opciones de cada
+pregunta; `attempts`, `assessment_attempts`; `responses`, la respuesta guardada en cada
+pregunta; y `grades`, la puntuación del intento. `clinical_cases` y `clinical_questions` existen
+con ese nombre, en la aplicación `learning`.
+
+## Esquema de la Fase 8: instituciones y cursos
+
+Detalle en los ADR [0045](decisions/0045-instituciones-membresias-e-invitaciones.md),
+[0046](decisions/0046-cursos-grupos-y-evaluaciones-institucionales.md) y
+[0047](decisions/0047-datos-de-estudiantes-en-las-instituciones.md). Migraciones
+`institutions.0001` y `assessments.0003`.
+
+```mermaid
+erDiagram
+  institutions ||--o{ memberships : "tiene"
+  users ||--o{ memberships : "es miembro"
+  institutions ||--o{ institution_invitations : "invita"
+  institutions ||--o{ courses : "ofrece"
+  courses ||--o{ course_groups : "divide en"
+  courses ||--o{ enrollments : "inscribe"
+  users ||--o{ enrollments : "participa"
+  course_groups |o--o{ enrollments : "agrupa (estudiantes)"
+  courses ||--o{ course_modules : "organiza"
+  course_modules ||--o{ course_items : "contiene"
+  course_items }o--o| learning_items : "actividad (PROTECT)"
+  course_items |o--o| assessments : "evaluación del curso (PROTECT)"
+  course_items }o--o{ course_groups : "course_item_groups"
+```
+
+| Tabla                     | Contenido                                                                                                                                                                    | Restricciones                                                                                               |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `institutions`            | Nombre, país (ISO 3166-1 alfa-2), web, dominios de correo (`text[]`, opcionales), activa y `is_fictitious`                                                                   | La crea la administración del sistema                                                                       |
+| `memberships`             | Usuario, institución y rol (`STUDENT`, `TEACHER`, `INSTITUTION_ADMIN`), quién lo concedió y cuándo                                                                           | `UNIQUE (institution, user, role)`: una fila por rol                                                        |
+| `institution_invitations` | Correo (minúsculas), rol, quién invita, caducidad (14 días) y aceptada, rechazada o anulada                                                                                  | Una sola invitación abierta por institución, correo y rol (`UNIQUE` condicional)                            |
+| `courses`                 | Institución, título, código de la asignatura, periodo, descripción, estado (`DRAFT`, `ACTIVE`, `ARCHIVED`), código para entrar y si admite entrar                            | `join_code` único: 8 caracteres sin 0, O, 1, I ni L                                                         |
+| `course_groups`           | Grupos dentro del curso                                                                                                                                                      | Nombre único en el curso                                                                                    |
+| `enrollments`             | Usuario, curso, rol (`TEACHER` o `STUDENT`) y grupo                                                                                                                          | `UNIQUE (course, user)`; `CHECK`: solo los estudiantes tienen grupo                                         |
+| `course_modules`          | Módulos ordenados (`position`)                                                                                                                                               | —                                                                                                           |
+| `course_items`            | Elemento ordenado del módulo: actividad publicada o evaluación del curso; indicaciones, ventana (`available_from`, `due_at`), intentos (1-20) y cuándo se ven los resultados | `CHECK`: el tipo concuerda con su destino; la evaluación es 1:1 (`OneToOne`) y las dos claves son `PROTECT` |
+| `course_item_groups`      | Grupos a los que va un elemento (ninguno: todo el curso)                                                                                                                     | —                                                                                                           |
+
+En `assessments`, `scope` (`PUBLIC` o `COURSE`): las evaluaciones del curso no salen en el
+laboratorio público. En `assessment_attempts`, `results_available_at` y `mastery_pending`: el
+dominio de las estructuras se aplica cuando se pueden ver los resultados (tarea periódica
+`assessments.release-results`). La auditoría (`audit_logs`) registra invitaciones, roles,
+cursos, grupos, docentes y elementos.
+
+## Esquema de la Fase 9: planes, suscripciones y licencias
+
+Detalle en los ADR [0048](decisions/0048-planes-y-permisos-premium.md),
+[0049](decisions/0049-suscripciones-y-pagos.md) y
+[0050](decisions/0050-licencias-institucionales.md). Migraciones `subscriptions.0001` y
+`learning.0005`. **Ninguna tabla guarda datos de tarjetas**: solo referencias del proveedor.
+
+```mermaid
+erDiagram
+  users ||--o{ billing_customers : "cliente en el proveedor"
+  users ||--o{ subscriptions : "suscribe"
+  users ||--o{ checkout_sessions : "paga"
+  checkout_sessions }o--o| subscriptions : "crea"
+  institutions ||--o{ institution_licenses : "contrata"
+```
+
+| Tabla                  | Contenido                                                                                                                                                                                   | Restricciones                                                                                                                 |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `billing_customers`    | Usuario, proveedor y su referencia del cliente                                                                                                                                              | `UNIQUE (provider, provider_customer_id)` y `UNIQUE (user, provider)`                                                         |
+| `subscriptions`        | Usuario, plan (`PLUS`), proveedor (`manual` para las concesiones), referencia, estado, fin del periodo, cancelación al final, fechas de cancelación y fin, último evento, quién la concedió | Una sola abierta por persona (`UNIQUE` condicional sobre `TRIALING`, `ACTIVE`, `PAST_DUE`); referencia única si no está vacía |
+| `checkout_sessions`    | Sesión de pago: usuario, plan, proveedor, referencia, `url`, estado (`OPEN`, `COMPLETED`, `FAILED`, `CANCELED`, `EXPIRED`), caducidad y la suscripción creada                               | —                                                                                                                             |
+| `billing_events`       | Eventos firmados del proveedor: identificador, tipo, cuerpo (`jsonb`) y resultado                                                                                                           | `UNIQUE (provider, event_id)`: cada evento se aplica una vez                                                                  |
+| `institution_licenses` | Institución, inicio y fin, plazas de estudiantes y docentes (vacías: sin límite), `includes_plus`, suspendida, referencia del contrato, notas y quién la registró                           | `CHECK`: el fin no es anterior al inicio                                                                                      |
+
+En `learning_items` y `published_learning_items`, `access` (`FREE` o `PLUS`, por defecto `FREE`):
+la instantánea publicada lleva el acceso de la versión. La tarea periódica `subscriptions.expire`
+(cada hora) cierra las suscripciones vencidas y las de cobro fallido tras 7 días de gracia. La
+auditoría (`audit_logs`) registra los pagos empezados, las cancelaciones y los eventos aplicados.
+
 ## Tablas previstas
 
 ### Educativas (Fases 5, 6 y 8)
 
-| Tablas                                                                                                 | Fase | Módulo                 |
-| ------------------------------------------------------------------------------------------------------ | ---- | ---------------------- |
-| `users`, `roles` (+ `user_roles`)                                                                      | 1    | `accounts` (hecho)     |
-| `profiles`                                                                                             | 5    | `accounts`             |
-| `learning_resources`, `lessons`, `learning_progress`, `structure_mastery`                              | 5    | `learning`, `progress` |
-| `quizzes`, `questions`, `answers`, `spotter_exams`, `spotter_items`, `attempts`, `responses`, `grades` | 6    | `assessments`          |
-| `clinical_cases`, `clinical_questions`                                                                 | 6    | `clinical`             |
-| `institutions`, `memberships`, `courses`, `course_modules`, `enrollments`                              | 8    | `institutions`         |
+| Tablas                                                                                                 | Fase                                                     | Módulo                                                          |
+| ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- | --------------------------------------------------------------- |
+| `users`, `roles` (+ `user_roles`)                                                                      | 1                                                        | `accounts` (hecho)                                              |
+| `lessons`, `learning_progress`, `structure_mastery` (y `learning_resources`, ver la Fase 5)            | 5                                                        | `learning`, `progress` (hecho)                                  |
+| `profiles`                                                                                             | Por decidir: hoy no hay datos de perfil fuera de `users` | `accounts`                                                      |
+| `quizzes`, `questions`, `answers`, `spotter_exams`, `spotter_items`, `attempts`, `responses`, `grades` | 6                                                        | `assessments` (hecho, con otros nombres)                        |
+| `clinical_cases`, `clinical_questions`                                                                 | 6                                                        | `learning` (hecho)                                              |
+| `institutions`, `memberships`, `courses`, `course_modules`, `enrollments`                              | 8                                                        | `institutions` (hecho; además invitaciones, grupos y elementos) |
 
 Fases y módulos **propuestos**.
 
 ### Referencia y administración pendientes
 
-| Tablas                      | Fase             | Módulo                                                                  |
-| --------------------------- | ---------------- | ----------------------------------------------------------------------- |
-| `notifications`             | **Propuesta**: 8 | `notifications`                                                         |
-| `subscriptions`, `payments` | 9                | `subscriptions` (sin datos de tarjetas: solo referencias del proveedor) |
+| Tablas                      | Fase                                                                       | Módulo                                                                                    |
+| --------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `notifications`             | **Propuesta**: tras la 8 (la Fase 8 solo envía el correo de la invitación) | `notifications`                                                                           |
+| `subscriptions`, `payments` | 9                                                                          | `subscriptions` (hecho: suscripciones, sesiones de pago y eventos; sin datos de tarjetas) |
 
 ## Búsqueda
 

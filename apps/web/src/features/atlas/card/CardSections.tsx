@@ -1,3 +1,9 @@
+import {
+  type CardSection,
+  groupRelations,
+  type LandmarkLike,
+  sectionIsEmpty,
+} from '@anatomy-lab/anatomy-domain';
 import type { StructureRelation, StructureType } from '@anatomy-lab/api-client';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
@@ -6,7 +12,6 @@ import { type MessageKey, useLocale, useT } from '../../../i18n';
 import { atlasPaths } from '../paths';
 import { choiceName, localName, type LocalizedText } from '../text';
 import { valueText } from './format';
-import { type CardSection, groupRelations, type LandmarkLike, sectionIsEmpty } from './sections';
 
 /** Estructura enlazable desde la ficha (relacionada o vecina de la jerarquía). */
 export interface StructureRef {

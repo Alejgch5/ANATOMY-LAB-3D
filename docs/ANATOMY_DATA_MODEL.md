@@ -134,8 +134,21 @@ vistas inversas. Las relaciones pueden precisar el **accidente** de cada extremo
 **región de contexto** y una **nota de contexto** (las relaciones espaciales dependen del
 nivel). Las simétricas se guardan una sola vez.
 
+**Fuente de las relaciones reales:** FMA 5.1.0 (ADR 0036). Cada relación importada cita la
+base de datos FMA con las aserciones que la respaldan; las clases con lado de FMA se asignan a
+la estructura genérica y las que quedarían reflexivas (izquierda con derecha) no se guardan.
+Hoy, 909 relaciones en todo el cuerpo: `articulates_with` → `ARTICULATES_WITH`,
+`has_origin` → `ORIGINATES_FROM`, `has_insertion` → `INSERTS_INTO`, `attaches_to` →
+`ATTACHED_TO`, `nerve_supply` → `INNERVATES` (sin calificador: FMA no distingue fibras),
+`arterial_supply` → `SUPPLIES`, `venous_drainage` y `tributary_of` → `DRAINS_TO` (venoso),
+`branch_of` → `BRANCH_OF` y `continuous_distally_with` → `CONTINUES_AS`. La ficha agrupa las
+uniones sin origen ni inserción precisados y la inervación sin calificar en secciones propias.
+Los nervios con nombre que la inervación necesita y que BodyParts3D no modela son estructuras
+sin modelo 3D (sin mapeo en ningún activo).
+
 **Pendiente del revisor:**
 
+- las relaciones importadas de FMA y su correspondencia con las estructuras genéricas;
 - la interpretación de `SUPPLIES` como irrigación;
 - los calificadores;
 - `ANASTOMOSES_WITH`;
@@ -213,8 +226,10 @@ los gestionan en la administración y queda registrado quién los resuelve y cu�
 - `python manage.py seed_fictitious_content` crea una red ficticia publicada: 12 estructuras
   con detalles por tipo (trayectos, acción, articulación con sus superficies, accidentes), 20
   relaciones (inervación motora y sensitiva, irrigación, drenaje, origen e inserción con su
-  accidente, ramas, vecindad...) y un activo con 20 nodos (desde la Fase 4). Solo funciona
-  donde `ANATOMY_ALLOW_FICTITIOUS_CONTENT` está activado; producción lo prohíbe siempre.
+  accidente, ramas, vecindad...) y un activo con 20 nodos (desde la Fase 4). Desde la Fase 5
+  añade una imagen (esquema geométrico con texto alternativo), dos lecciones, un recorrido
+  guiado y una disección guiada que **no es un protocolo de disección**. Solo funciona donde
+  `ANATOMY_ALLOW_FICTITIOUS_CONTENT` está activado; producción lo prohíbe siempre.
 - Las pruebas validan la estructura y las reglas de los datos, no su veracidad anatómica.
 
 ## De los datos a la ficha (Fase 4)
@@ -225,6 +240,16 @@ inserción, inervación, territorios...) y el resto de los detalles por tipo. La
 completa y las secciones propuestas están en el
 [ADR 0022](decisions/0022-ficha-por-tipo-a-partir-de-relaciones-tipadas.md), pendiente, como
 las reglas de este documento, del revisor anatómico.
+
+## Del contenido anatómico al aprendizaje (Fase 5)
+
+Las actividades de aprendizaje (lecciones, recorridos guiados y disecciones guiadas) no
+duplican conocimiento anatómico: enlazan con estructuras publicadas, que aportan sus nombres,
+y con el modelo 3D y su mapeo de nodos, que determina qué puede mostrar cada escena. Al
+publicar una actividad se guardan los nombres vigentes en ese momento
+([ADR 0029](decisions/0029-contenido-de-aprendizaje-y-su-publicacion.md)). El glosario son los
+nombres publicados de las estructuras, y la bibliografía de la biblioteca, las fuentes que cita
+el contenido publicado: ninguno de los dos se edita aparte.
 
 ## Cuestiones abiertas (revisor anatómico)
 

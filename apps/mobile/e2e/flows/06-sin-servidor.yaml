@@ -1,0 +1,58 @@
+# Sin servidor (la CI lo detiene antes): atlas, visor y actividad con lo descargado; el avance
+# queda en la cola local.
+appId: com.anatomylab3d.app
+name: Sin conexión con el servidor
+---
+- launchApp
+- runFlow: ../subflows/app-lista.yaml
+- tapOn:
+    id: atlas-search
+- inputText: 'nervio de ejemplo'
+- extendedWaitUntil:
+    visible: '\[FICTICIO\] Nervio de ejemplo.*'
+    timeout: 30000
+# Se vuelve a abrir la app: el teclado tapa la barra de pestañas.
+- launchApp
+- runFlow: ../subflows/app-lista.yaml
+- tapOn:
+    id: tab-models
+- tapOn: '.*Modelo de ejemplo del brazo.*'
+- runFlow: ../subflows/esperar-visor.yaml
+- runFlow: ../subflows/tocar-estructura.yaml
+- takeScreenshot: 06-visor-sin-servidor
+- launchApp
+- runFlow: ../subflows/app-lista.yaml
+- tapOn:
+    id: tab-learn
+- assertVisible: 'Sin conexión: se muestran las actividades descargadas.'
+# El recorrido es la última fila de la lista: en iOS su centro puede caer bajo la barra de
+# pestañas (el toque iría a «Aprender»). Se desplaza hasta tenerlo en el centro, como haría una
+# persona, y se toca por su identificador.
+- scrollUntilVisible:
+    element:
+      id: activity-ficticio-recorrido-nervio
+    direction: DOWN
+    timeout: 20000
+    visibilityPercentage: 100
+    centerElement: true
+- tapOn:
+    id: activity-ficticio-recorrido-nervio
+- extendedWaitUntil:
+    visible: 'Paso .* de 4'
+    timeout: 60000
+- scrollUntilVisible:
+    element: 'Sin conexión: tu avance se guarda en el dispositivo y se enviará después.'
+    direction: DOWN
+    timeout: 20000
+- takeScreenshot: 06-actividad-sin-servidor
+- launchApp
+- runFlow: ../subflows/app-lista.yaml
+- tapOn:
+    id: tab-account
+- tapOn:
+    id: open-downloads
+- assertVisible: '.* pendientes? de enviar\.'
+- scrollUntilVisible:
+    element: 'Sin conexión: solo se muestran los modelos descargados.'
+    direction: DOWN
+    timeout: 20000

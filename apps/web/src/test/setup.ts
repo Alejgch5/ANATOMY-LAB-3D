@@ -13,6 +13,9 @@ const initialSession = useSessionStore.getInitialState();
 
 beforeEach(() => {
   localStorage.clear();
+  // El indicador de sesión del backend: con él, el arranque intenta renovar la sesión (lo que
+  // cada prueba simula). services/session.test.ts prueba el caso sin indicador.
+  document.cookie = 'alab_has_session=1; path=/';
   usePreferencesStore.setState(initialPreferences, true);
   useSessionStore.setState(initialSession, true);
   document.documentElement.className = 'dark';

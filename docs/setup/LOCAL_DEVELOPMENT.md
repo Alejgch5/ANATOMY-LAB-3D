@@ -188,12 +188,174 @@ archivo nuevo con los datos antiguos):
 docker compose exec backend python manage.py seed_fictitious_content --reset
 ```
 
+### Institución ficticia (plataforma universitaria, Fase 8)
+
+Después de los datos ficticios, `seed_fictitious_institution` crea «[FICTICIO] Universidad de
+Ejemplo» con un curso activo (código `ANATEJEM`), dos grupos, dos módulos con actividades y una
+evaluación del curso, y tres cuentas: `admin.universidad@example.com` (administración
+institucional), `docente.universidad@example.com` (docente) y `estudiante.universidad@example.com`
+(estudiante del grupo A). Muestra las contraseñas al crearlas; `--password` fija una para las
+tres (la CI usa la de las pruebas) y `--reset` la recrea:
+
+```powershell
+docker compose exec backend python manage.py seed_fictitious_institution
+```
+
+La institución ficticia tiene una licencia Institution FICTICIA vigente, sin límite de plazas y
+con Plus (Fase 9, ADR 0050); sin licencia vigente, una institución queda en solo lectura.
+Como el resto de datos ficticios, solo funciona con `ANATOMY_ALLOW_FICTITIOUS_CONTENT` (nunca en
+producción). `seed_fictitious_content --reset` borra antes las instituciones ficticias. Las
+instituciones reales las crea un administrador del sistema en la administración de Django; el
+resto (invitaciones, cursos, grupos) se hace desde la web (`/app/courses`). Los correos de las
+invitaciones llegan, como los demás, a `apps/backend/tmp/emails`.
+
+### Planes y pagos simulados (Fase 9)
+
+En desarrollo el cobro está activado con el **proveedor simulado**
+(`BILLING_PROVIDER=simulated`): `/plans` muestra los planes (sin precios) y «Hazte Plus» abre
+`/billing/simulated/<id>`, una página que no cobra ni pide datos de pago, donde se elige el
+resultado (pago correcto, rechazado o cancelado). El resultado se firma y se procesa como un
+webhook real, así que el flujo es el de producción salvo la página del proveedor. «Mi plan»
+está en `/app/subscription`.
+
+La lección FICTICIA «capas» es del plan Plus: sin el plan se ve su muestra. Además de pagar,
+Plus se obtiene:
+
+- por concesión manual: en la administración de Django, «Suscripciones» → añadir, con el
+  proveedor `manual` (sin fecha de fin o con ella);
+- por la licencia de una institución con `includes_plus` (la institución ficticia tiene una
+  vigente: sus miembros tienen Plus);
+- por ser personal de la plataforma (administración del sistema, edición o revisión académica).
+
+Variables (por defecto en desarrollo): `BILLING_ENABLED` (`True`), `BILLING_PROVIDER`
+(`simulated`), `BILLING_SIMULATED_ALLOWED` (`True`), `BILLING_SIMULATED_WEBHOOK_SECRET` (un
+valor de desarrollo, no secreto), `BILLING_SIMULATED_PERIOD_DAYS` (30),
+`BILLING_CHECKOUT_TTL_MINUTES` (60) y `BILLING_GRACE_DAYS` (7). En producción el cobro está
+desactivado por defecto y el simulado prohibido: no se cobra nada hasta elegir un proveedor
+real (ADR 0049).
+
+### Esqueleto real (BodyParts3D 4.0)
+
+La primera entrega anatómica **real** (Fase 6): 147 estructuras del esqueleto, el modelo 3D con
+tres niveles de detalle y sus 242 nodos. El comando publica por el flujo de cuatro ojos con dos
+cuentas editoras distintas y, si la procedencia PRV-0002 aún está en evaluación, la aprueba un
+administrador del sistema. En desarrollo sirven las cuentas que crea `seed_fictitious_content`:
+
+```powershell
+docker compose exec backend python manage.py import_bodyparts3d_skeleton --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
+```
+
+Es idempotente (una segunda ejecución no cambia nada). El contenido es real, con la revisión
+académica **pendiente** y visible en la ficha. Los archivos GLB se sirven desde
+`apps/web/dev-assets/bodyparts3d/esqueleto/v1/`. Detalle en
+[apps/backend/apps/anatomy/data/bodyparts3d/README.md](../../apps/backend/apps/anatomy/data/bodyparts3d/README.md).
+
+El cuerpo completo (todos los sistemas, ADR 0037) se importa después del esqueleto (reutiliza
+sus estructuras) y tarda alrededor de un minuto:
+
+```powershell
+docker compose exec backend python manage.py import_bodyparts3d_body --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
+```
+
+La anatomía que BodyParts3D no tiene (nervios periféricos, músculos, vasos...) está en el cuerpo
+de Z-Anatomy (CC BY-SA 4.0, uso académico; ADR 0038), que se importa después del cuerpo de
+BodyParts3D (reutiliza sus estructuras) y tarda alrededor de un minuto:
+
+```powershell
+docker compose exec backend python manage.py import_z_anatomy --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
+```
+
+La anatomía femenina está en el cuerpo femenino del Human Reference Atlas (CC BY 4.0; ADR 0039),
+que se importa después de Z-Anatomy (reutiliza estructuras de BodyParts3D y de Z-Anatomy) y tarda
+menos de un minuto (su ficha de procedencia la aprueba un administrador del sistema):
+
+```powershell
+docker compose exec backend python manage.py import_hra --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
+```
+
+Las relaciones (articulaciones, origen, inserción, inervación, irrigación, ramas...) son de FMA
+5.1.0 (ADR 0036). Se publican al final, con los nervios sin modelo 3D que necesita la
+inervación (la ficha de procedencia de FMA, PRV-0005, la aprueba un administrador del sistema):
+
+```powershell
+docker compose exec backend python manage.py import_fma_relations --editor editora.ficticia@example.com --verifier revisor.ficticio@example.com --approver sistemas.ficticio@example.com
+```
+
 ### Atlas
 
 Abre <http://localhost:5173/atlas>: buscador, exploración por sistemas y regiones, fichas
 completas en `/atlas/structures/<id>` y, desde cada ficha, «Ver en el modelo 3D», que abre el
 visor con la estructura seleccionada (`?estructura=<id>`). El buscador de la cabecera está en
 todas las páginas.
+
+### Aprendizaje y biblioteca (Fase 5)
+
+Con los datos ficticios hay dos lecciones, un recorrido y una disección guiada, todos
+FICTICIOS:
+
+- <http://localhost:5173/learning>: catálogo; cada actividad se lee entera sin 3D y «Empezar en
+  el visor 3D» abre la guía (`/viewer/<id>?leccion=<slug>&paso=2`, o `?recorrido=` y
+  `?diseccion=`).
+- <http://localhost:5173/library>: glosario, imágenes y bibliografía citada.
+- <http://localhost:5173/app/progress>: «Mi progreso» (con sesión).
+
+Las actividades se editan en la administración, como el contenido anatómico
+([guía editorial](../anatomy/EDITORIAL_GUIDE.md#10-actividades-de-aprendizaje)).
+
+### Laboratorio de evaluación (Fase 6)
+
+Con los datos ficticios hay dos evaluaciones publicadas sobre el modelo ficticio (una práctica
+y un spotter cronometrado) y un caso clínico, todos FICTICIOS; con la anatomía real importada,
+la práctica libre genera preguntas sobre ella:
+
+- <http://localhost:5173/evaluations>: evaluaciones publicadas, casos clínicos y práctica libre
+  (con sesión).
+- <http://localhost:5173/learning/cases/ficticio-caso-nervio>: el caso clínico ficticio.
+- <http://localhost:5173/evaluations/statistics>: resultados y estadísticas (con sesión).
+
+Las evaluaciones se configuran en la administración
+([guía editorial](../anatomy/EDITORIAL_GUIDE.md#11-evaluaciones)).
+
+### App móvil (Fase 7)
+
+La app ([apps/mobile](../../apps/mobile/README.md)) usa el mismo backend.
+
+1. Con el stack en marcha, abre Metro:
+
+   ```powershell
+   pnpm --filter @anatomy-lab/mobile start
+   ```
+
+2. Abre la app con Expo Go (el teléfono en la misma red) o en un emulador de Android o un
+   simulador de iOS.
+   - La app toma la dirección del equipo de Metro: la API en el puerto 8000 y los modelos en el 5173.
+   - En el emulador de Android, el equipo es `10.0.2.2`.
+   - Para otras direcciones: `EXPO_PUBLIC_API_URL` y `EXPO_PUBLIC_ASSET_URL`.
+3. El backend de desarrollo admite `localhost`, `127.0.0.1` y `backend`. Para probar desde un
+   teléfono o desde el emulador, añade su dirección a `DJANGO_ALLOWED_HOSTS` en `.env`, por
+   ejemplo `DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,backend,10.0.2.2,192.168.1.20`.
+4. Para una compilación nativa propia, `pnpm exec expo prebuild` (desde `apps/mobile`) genera
+   `android/` e `ios/`. iOS necesita macOS y Xcode.
+
+Las pruebas de la app (`pnpm --filter @anatomy-lab/mobile test`) no necesitan el stack. Las de
+Android e iOS corren en la CI ([ADR 0044](../decisions/0044-pruebas-de-la-app-en-android-e-ios.md)).
+
+### Correos en desarrollo
+
+En desarrollo no se envían correos: Django guarda cada uno como archivo en
+`apps/backend/tmp/emails/` (carpeta ignorada por Git), que el contenedor monta desde el
+repositorio. Para seguir un enlace de verificación o de restablecimiento, abre el último
+archivo y copia la dirección (`http://localhost:5173/verify-email?token=...` o
+`/reset-password?token=...`):
+
+```powershell
+Get-ChildItem apps/backend/tmp/emails | Sort-Object LastWriteTime | Select-Object -Last 1 | Get-Content
+```
+
+Los correos los envía el worker de Celery: si no aparecen, revisa
+`docker compose logs -f worker`. Como máximo se envía uno de cada tipo por cuenta y minuto.
+Las peticiones de cuenta (registro, inicio de sesión y enlaces) admiten 30 por minuto en
+desarrollo y 10 en producción.
 
 ### Visor 3D
 
@@ -264,41 +426,50 @@ El servidor de Vite reenvía `/api` a `API_PROXY_TARGET` (por defecto
 
 ## 7. Comandos habituales
 
-| Tarea                                 | Comando                                                                                            |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Comprobación completa del frontend    | `pnpm verify` (formato, lint, tipos, pruebas y build)                                              |
-| Pruebas de la web                     | `pnpm --filter @anatomy-lab/web test`                                                              |
-| Cobertura de la web                   | `pnpm --filter @anatomy-lab/web test:coverage`                                                     |
-| Pruebas del backend (Docker)          | `docker compose exec backend pytest`                                                               |
-| Pruebas del backend (nativo)          | `cd apps\backend; pytest` (con `db` y `redis` en marcha)                                           |
-| Lint del backend                      | `ruff check .` y `ruff format --check .` en `apps/backend`                                         |
-| Comprobaciones de Django              | `python manage.py check --fail-level WARNING`                                                      |
-| Migraciones pendientes                | `python manage.py makemigrations --check --dry-run`                                                |
-| Regenerar el contrato OpenAPI y tipos | Ver [API_SPECIFICATION](../API_SPECIFICATION.md#regenerar-el-contrato)                             |
-| Pruebas E2E (con el stack levantado)  | `pnpm --filter @anatomy-lab/e2e browsers:install` (una vez) y `pnpm e2e`                           |
-| Registros de un servicio              | `docker compose logs -f backend` (o `web`, `worker`, `db`, `redis`)                                |
-| Consola de Django                     | `docker compose exec backend python manage.py shell`                                               |
-| Consola de PostgreSQL                 | `docker compose exec db psql -U anatomy_lab -d anatomy_lab`                                        |
-| Comprobar Celery                      | `docker compose exec worker celery -A config inspect ping`                                         |
-| Datos ficticios de desarrollo         | `docker compose exec backend python manage.py seed_fictitious_content` (`--reset` para recrearlos) |
-| Pruebas del núcleo del visor 3D       | `pnpm --filter @anatomy-lab/viewer-core test` (`test:coverage` con umbral)                         |
-| Modelo ficticio y herramientas 3D     | `pnpm --filter @anatomy-lab/asset-tools test` / `generate:fictitious` / `inspect <archivo.glb>`    |
-| Registros del planificador            | `docker compose logs -f beat`                                                                      |
+| Tarea                                 | Comando                                                                                                                                                    |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Comprobación completa del frontend    | `pnpm verify` (formato, lint, tipos, pruebas y build)                                                                                                      |
+| Pruebas de la web                     | `pnpm --filter @anatomy-lab/web test`                                                                                                                      |
+| Cobertura de la web                   | `pnpm --filter @anatomy-lab/web test:coverage`                                                                                                             |
+| Pruebas del backend (Docker)          | `docker compose exec backend pytest`                                                                                                                       |
+| Pruebas del backend (nativo)          | `cd apps\backend; pytest` (con `db` y `redis` en marcha)                                                                                                   |
+| Lint del backend                      | `ruff check .` y `ruff format --check .` en `apps/backend`                                                                                                 |
+| Comprobaciones de Django              | `python manage.py check --fail-level WARNING`                                                                                                              |
+| Migraciones pendientes                | `python manage.py makemigrations --check --dry-run`                                                                                                        |
+| Regenerar el contrato OpenAPI y tipos | Ver [API_SPECIFICATION](../API_SPECIFICATION.md#regenerar-el-contrato)                                                                                     |
+| Pruebas E2E (con el stack levantado)  | `pnpm --filter @anatomy-lab/e2e browsers:install` (una vez) y `pnpm e2e`                                                                                   |
+| Registros de un servicio              | `docker compose logs -f backend` (o `web`, `worker`, `db`, `redis`)                                                                                        |
+| Consola de Django                     | `docker compose exec backend python manage.py shell`                                                                                                       |
+| Consola de PostgreSQL                 | `docker compose exec db psql -U anatomy_lab -d anatomy_lab`                                                                                                |
+| Comprobar Celery                      | `docker compose exec worker celery -A config inspect ping`                                                                                                 |
+| Datos ficticios de desarrollo         | `docker compose exec backend python manage.py seed_fictitious_content` (`--reset` para recrearlos)                                                         |
+| Institución ficticia (Fase 8)         | `docker compose exec backend python manage.py seed_fictitious_institution` (`--reset`, `--password`)                                                       |
+| Pruebas del núcleo del visor 3D       | `pnpm --filter @anatomy-lab/viewer-core test` (`test:coverage` con umbral)                                                                                 |
+| Modelo ficticio y herramientas 3D     | `pnpm --filter @anatomy-lab/asset-tools test` / `generate:fictitious` / `inspect <archivo.glb>`                                                            |
+| Registros del planificador            | `docker compose logs -f beat`                                                                                                                              |
+| Latido del planificador (Fase 10)     | <http://localhost:8000/api/v1/health/scheduler/> (`200` si `beat` y un worker funcionan)                                                                   |
+| Presupuesto de tamaño de la web       | `pnpm --filter @anatomy-lab/web build` y `pnpm --filter @anatomy-lab/web size`                                                                             |
+| Imágenes de producción (Fase 10)      | `docker build --target production -f infrastructure/docker/<backend o web>/Dockerfile ...` ([DEPLOYMENT](../DEPLOYMENT.md#forma-a-un-servidor-con-docker)) |
+| Web de producción con su CSP          | Ver «Web de producción con su CSP» en [TESTING](../TESTING.md#cómo-ejecutarlas)                                                                            |
 
 ## 8. Direcciones y servicios
 
-| Servicio                 | Dirección                                          | Notas                                                                              |
-| ------------------------ | -------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Web                      | <http://localhost:5173>                            | React + Vite con recarga en caliente                                               |
-| Estado del sistema       | <http://localhost:5173/status>                     | Consulta `/api/v1/health/`                                                         |
-| API                      | <http://localhost:8000/api/v1/>                    | También accesible a través de la web (`/api`)                                      |
-| Documentación API        | <http://localhost:8000/api/v1/docs/>               | Swagger UI (solo con `API_DOCS_ENABLED=true`)                                      |
-| Esquema OpenAPI          | <http://localhost:8000/api/v1/schema/>             | Ídem                                                                               |
-| Administración editorial | <http://localhost:8000/admin/>                     | Por roles (ANATOMY_EDITOR, SYSTEM_ADMIN); ruta configurable con `DJANGO_ADMIN_URL` |
-| API anatómica            | <http://localhost:5173/api/v1/anatomy/structures/> | Lectura pública del contenido publicado                                            |
-| Visor 3D                 | <http://localhost:5173/viewer>                     | Requiere `seed_fictitious_content`; modelo ficticio en `/dev-assets/`              |
-| PostgreSQL               | `localhost:5432`                                   | Usuario y base `anatomy_lab` (solo desarrollo)                                     |
-| Redis                    | `localhost:6379`                                   | DB 0 caché, DB 1 Celery, DB 15 pruebas                                             |
+| Servicio                 | Dirección                                          | Notas                                                                                        |
+| ------------------------ | -------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Web                      | <http://localhost:5173>                            | React + Vite con recarga en caliente                                                         |
+| Estado del sistema       | <http://localhost:5173/status>                     | Consulta `/api/v1/health/`                                                                   |
+| API                      | <http://localhost:8000/api/v1/>                    | También accesible a través de la web (`/api`)                                                |
+| Documentación API        | <http://localhost:8000/api/v1/docs/>               | Swagger UI (solo con `API_DOCS_ENABLED=true`)                                                |
+| Esquema OpenAPI          | <http://localhost:8000/api/v1/schema/>             | Ídem                                                                                         |
+| Administración editorial | <http://localhost:8000/admin/>                     | Por roles (ANATOMY_EDITOR, SYSTEM_ADMIN); ruta configurable con `DJANGO_ADMIN_URL`           |
+| API anatómica            | <http://localhost:5173/api/v1/anatomy/structures/> | Lectura pública del contenido publicado                                                      |
+| Visor 3D                 | <http://localhost:5173/viewer>                     | `seed_fictitious_content` (modelo ficticio) e `import_bodyparts3d_skeleton` (esqueleto real) |
+| Aprendizaje              | <http://localhost:5173/learning>                   | Requiere `seed_fictitious_content`; actividades ficticias                                    |
+| Evaluaciones             | <http://localhost:5173/evaluations>                | Evaluaciones y caso ficticios; práctica libre con sesión                                     |
+| Biblioteca               | <http://localhost:5173/library>                    | Glosario, imágenes y bibliografía citada                                                     |
+| Correos de desarrollo    | `apps/backend/tmp/emails/`                         | Un archivo por envío (verificación y restablecimiento)                                       |
+| PostgreSQL               | `localhost:5432`                                   | Usuario y base `anatomy_lab` (solo desarrollo)                                               |
+| Redis                    | `localhost:6379`                                   | DB 0 caché, DB 1 Celery, DB 15 pruebas                                                       |
 
 Los puertos publicados se cambian en `.env` (`POSTGRES_HOST_PORT`, `REDIS_HOST_PORT`,
 `BACKEND_HOST_PORT`, `WEB_HOST_PORT`).

@@ -19,3 +19,17 @@ class HealthSerializer(serializers.Serializer):
     version = serializers.CharField()
     timestamp = serializers.DateTimeField()
     checks = HealthChecksSerializer()
+
+
+class LiveSerializer(serializers.Serializer):
+    status = serializers.ChoiceField(choices=HEALTH_STATUS_CHOICES)
+    version = serializers.CharField()
+
+
+class SchedulerHealthSerializer(serializers.Serializer):
+    status = serializers.ChoiceField(choices=HEALTH_STATUS_CHOICES)
+    last_heartbeat = serializers.DateTimeField(
+        allow_null=True, help_text="Último latido de las tareas periódicas (null: ninguno)."
+    )
+    age_seconds = serializers.FloatField(allow_null=True)
+    max_age_seconds = serializers.IntegerField()

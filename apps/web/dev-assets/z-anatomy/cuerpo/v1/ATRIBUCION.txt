@@ -1,0 +1,23 @@
+ANATOMY LAB 3D: cuerpo humano a partir de Z-Anatomy (ADR 0038)
+
+Atribución: "Z-Anatomy" - CC-BY-SA 4.0; "BodyParts3D" - The Database Center for Life Science - CC-BY 4.0; "Cranial Nerves and Foramina" - University of Dundee, CAHID - CC-BY 4.0
+Licencia: Creative Commons Attribution-ShareAlike 4.0 International (https://creativecommons.org/licenses/by-sa/4.0/).
+Fuente: Z-Anatomy, the libre 3D atlas of anatomy, https://github.com/Z-Anatomy/models-of-human-anatomy, revisión 9a4ec0a5c449c1594404eb8cf37634cb29e43379 (2026-12-14), obtenida el 2026-12-15.
+Modelo: Z-Anatomy/Startup.blend (Blender 3.5, 2023-05-02), SHA-256 9f08a17ea0115fed80b2a73ecdf0a1bc2ab2f6956f37c593ce23d513ea35afcd.
+Autores: Kousaku Okubo (modelo original BodyParts3D) y Gauthier Kervyn (diseño, 3D y anatomía).
+Traducción española de las estructuras: Carlos Torres Villar (Z-Anatomy).
+Licencia de referencia de Z-Anatomy: Z-LICENSE (https://docs.google.com/document/d/1peWW_7IiVgTTAwcI_auv38YSJ6qGWRuTMxzzhkRpXIk).
+
+Modificaciones realizadas por ANATOMY LAB 3D:
+- Exportación del modelo de Blender de Z-Anatomy (Startup.blend, Blender 3.5) con Blender 4.0.2, sin ejecutar sus scripts: la geometría evaluada de cada objeto en coordenadas del mundo, con las curvas (nervios, vasos) convertidas en tubos con su propio grosor.
+- Selección de los objetos de los sistemas anatómicos: sin etiquetas, regiones de superficie, áreas de inserción ni referencias; sin el sistema nervioso central ni los componentes no comerciales o sin licencia («Brainder», «White matter», oído interno y riñón).
+- Conversión a glTF binario (GLB), una malla por objeto con el nombre del objeto de Z-Anatomy.
+- Cambio de ejes (giro de −90° alrededor de X: +Y superior, +Z anterior), sin reflexión ni cambio de escala.
+- Normales por vértice calculadas por ANATOMY LAB 3D.
+- Tres niveles de detalle simplificados con meshoptimizer (los tubos de las curvas, también en el alto).
+- Compresión de la geometría con Draco (KHR_draco_mesh_compression).
+- Materiales propios por tejido.
+
+Este modelo adaptado se distribuye con la misma licencia (CC BY-SA 4.0).
+La correspondencia de los objetos con las estructuras usa FMA 5.1.0 (Structural Informatics
+Group, University of Washington; CC BY 4.0) y los nombres de los objetos de Z-Anatomy.

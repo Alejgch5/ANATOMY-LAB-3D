@@ -4,6 +4,8 @@ from django.contrib import admin
 from django.http import HttpRequest
 from django.utils.translation import gettext_lazy as _
 
+from apps.review.admin_mixins import AcademicStatusFilter
+
 from ..models import (
     AnatomicalCitation,
     AnatomicalLandmark,
@@ -186,6 +188,7 @@ class AnatomicalStructureAdmin(EditorialAdminMixin, admin.ModelAdmin):
         "is_fictitious",
         "systems",
         "regions",
+        AcademicStatusFilter,
     )
     search_fields = ("code", "names__text")
     ordering = ("code",)

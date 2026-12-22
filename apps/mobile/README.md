@@ -1,53 +1,80 @@
 # apps/mobile: aplicación Android e iOS
 
-> **Estado: no iniciada.** La aplicación móvil se desarrolla en la **Fase 7** del
-> [plan del proyecto](../../docs/ROADMAP.md). Esta carpeta existe en la Fase 1 para fijar
-> la estructura del monorepositorio y las decisiones que hay que tomar antes de empezar.
+App de ANATOMY LAB 3D para Android e iOS (Fase 7 del [plan](../../docs/ROADMAP.md)).
 
-## Stack previsto
+- Pestañas: atlas con fichas anatómicas, visor 3D táctil, aprendizaje y evaluaciones, progreso
+  académico y cuenta.
+- Funciones transversales: descargas sin conexión y sincronización del progreso.
 
-| Ámbito         | Elección                                        | Motivo                                                     |
-| -------------- | ----------------------------------------------- | ---------------------------------------------------------- |
-| Framework      | React Native con Expo (SDK estable del momento) | Documento maestro; un solo código para Android e iOS.      |
-| Lenguaje       | TypeScript estricto                             | Mismo nivel de rigor que la web.                           |
-| Cliente de API | `@anatomy-lab/api-client`                       | Mismo contrato OpenAPI tipado que la web.                  |
-| Estado y datos | Zustand y TanStack Query                        | Mismos patrones que la web.                                |
-| Credenciales   | `expo-secure-store` (Keychain y Keystore)       | Requisito de seguridad: almacenamiento seguro en el móvil. |
-| Visor 3D       | **Pendiente del spike** (ver abajo)             | No se asume que React Three Fiber funcione bien en móvil.  |
+## Stack
 
-Antes de empezar se extraerán a `packages/` las piezas compartidas con la web (textos e
-i18n, validaciones y tokens de diseño), como se propone en
-[docs/ARCHITECTURE.md](../../docs/ARCHITECTURE.md).
+| Ámbito             | Elección                                                                                              | Decisión                                                                         |
+| ------------------ | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Framework          | React Native 0.88 con Expo SDK 58 y expo-router                                                       | [ADR 0041](../../docs/decisions/0041-visor-movil-en-webview-con-viewer-core.md)  |
+| Lenguaje           | TypeScript estricto                                                                                   | —                                                                                |
+| Datos y estado     | TanStack Query y Zustand, como la web                                                                 | —                                                                                |
+| Cliente de API     | `@anatomy-lab/api-client` (el mismo contrato OpenAPI que la web)                                      | [ADR 0006](../../docs/decisions/0006-contrato-openapi-cliente-generado.md)       |
+| Dominio compartido | `@anatomy-lab/anatomy-domain`: ficha por tipo, vocabulario del atlas, ayudas de las evaluaciones      | —                                                                                |
+| Visor 3D           | El núcleo de la web (`viewer-core`) en una WebView (`packages/viewer-bridge`) con un protocolo tipado | [ADR 0041](../../docs/decisions/0041-visor-movil-en-webview-con-viewer-core.md)  |
+| Sesión             | Refresh token en `expo-secure-store` (Keychain y Keystore); access token solo en memoria              | [ADR 0042](../../docs/decisions/0042-sesion-en-la-app-nativa.md)                 |
+| Sin conexión       | Paquetes por modelo 3D y cola de progreso idempotente                                                 | [ADR 0043](../../docs/decisions/0043-contenido-sin-conexion-y-sincronizacion.md) |
+| Pruebas nativas    | Maestro en el emulador de Android y el simulador de iOS de la CI                                      | [ADR 0044](../../docs/decisions/0044-pruebas-de-la-app-en-android-e-ios.md)      |
 
-## Decisión pendiente: sesión en la aplicación nativa
+## Estructura
 
-La web guarda el refresh token en una cookie `httpOnly` (ver
-[docs/SECURITY.md](../../docs/SECURITY.md)). En una aplicación nativa ese mecanismo no es
-el adecuado: el refresh token debe guardarse en `expo-secure-store` y enviarse de forma
-explícita. Hará falta una variante de los endpoints de `/api/v1/auth/` para clientes
-nativos que devuelva el refresh token en el cuerpo de la respuesta. Se documentará en un
-ADR al inicio de la Fase 7, con su análisis de riesgos.
+```
+app/                 pantallas (expo-router): pestañas, ficha, visor, actividad, intento, descargas
+src/components/      componentes de interfaz (tokens de docs/DESIGN_SYSTEM.md, objetivos táctiles de 44 pt)
+src/features/        atlas, visor, aprendizaje, evaluaciones, progreso, cuenta y descargas
+src/offline/         almacenamiento, paquetes, caché de modelos, contenido descargado y cola de progreso
+src/services/        configuración, clientes HTTP, sesión, llavero y sincronización
+src/stores/          preferencias, sesión, estado de la sincronización
+src/i18n/            español e inglés con claves tipadas
+e2e/                 flujos de Maestro y scripts de la CI nativa
+__mocks__/           dobles de los módulos nativos para Jest
+```
 
-## Spike técnico del visor 3D (inicio de la Fase 7)
+## Desarrollo local
 
-El documento maestro pide no dar por hecho que React Three Fiber funcione en móvil y
-usar Unity solo con justificación. Antes de escribir el visor móvil se comparan cuatro
-opciones con el mismo modelo de referencia:
+Requisitos: el stack de desarrollo en marcha ([docs/setup](../../docs/setup/LOCAL_DEVELOPMENT.md))
+y Expo Go o una compilación de desarrollo en el dispositivo o el emulador.
 
-| Opción                                                             | A favor                                  | En contra                                                                              |
-| ------------------------------------------------------------------ | ---------------------------------------- | -------------------------------------------------------------------------------------- |
-| React Three Fiber nativo (`@react-three/fiber/native` + `expo-gl`) | Reutiliza el código de escenas de la web | Rendimiento y compatibilidad de `expo-gl` (texturas comprimidas, WebGL2) por verificar |
-| `react-native-filament` (motor Filament)                           | Rendimiento nativo, PBR y glTF           | API distinta de Three.js: no se comparte código con la web                             |
-| Visor web dentro de un `WebView`                                   | Máxima reutilización del visor web       | Límites de memoria (sobre todo en iOS), puente de mensajes, sin conexión               |
-| Unity como biblioteca                                              | Máximo rendimiento y herramientas 3D     | Peso, licencias, dos motores que mantener y compilaciones complejas                    |
+```bash
+pnpm --filter @anatomy-lab/mobile start
+```
 
-**Criterios de evaluación** (medidos en un Android de gama media y en un iPhone):
+- **Direcciones.** La app toma la del backend de Metro: la API en el puerto 8000 y los modelos
+  en el 5173 de la misma máquina.
+  - Se pueden fijar con `EXPO_PUBLIC_API_URL` y `EXPO_PUBLIC_ASSET_URL`.
+  - En el emulador de Android, el anfitrión es `10.0.2.2`.
+- **Página del visor.** `pnpm viewer:build` la genera en `packages/viewer-bridge/dist`. `start`
+  y `export` la generan antes.
+- **Compilación nativa.** `expo prebuild` crea las carpetas `android/` e `ios/`, que no se
+  versionan.
+  - `APP_VARIANT=e2e` añade la variante de pruebas: HTTP hacia el backend de la máquina, solo
+    para la CI.
+  - `EXPO_PUBLIC_E2E_TRACE=1` al empaquetar añade trazas de diagnóstico en el registro del
+    sistema (montajes del visor y de las actividades). La CI lo activa; en las demás
+    compilaciones no hacen nada.
 
-- Carga de un glTF de referencia con compresión Draco o Meshopt y texturas KTX2.
-- 60 fps de objetivo (mínimo aceptable: 30 fps estables) al rotar, hacer zoom y desplazar.
-- Selección de estructuras por raycasting, aislamiento, transparencia y capas.
-- Memoria máxima, tiempo de arranque y tamaño del paquete instalable.
-- Funcionamiento sin conexión con modelos descargados.
-- Coste de mantenimiento y reutilización de código con `apps/web`.
+## Pruebas
 
-El resultado se registrará como ADR en `docs/decisions/` antes de implementar el visor.
+| Orden                                                  | Qué comprueba                                                                                                                                                                  |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm --filter @anatomy-lab/mobile test`               | Jest con jest-expo y Testing Library: servicios, almacenamiento sin conexión, cola de progreso, pantallas y visor (con una WebView simulada que habla el protocolo del puente) |
+| `pnpm --filter @anatomy-lab/mobile lint` y `typecheck` | ESLint (con las reglas de React) y TypeScript                                                                                                                                  |
+| `pnpm --filter @anatomy-lab/mobile export`             | Paquetes Hermes de Android e iOS (también en la CI principal)                                                                                                                  |
+| Flujo «App móvil (Android e iOS)» de la CI             | Compilación nativa, flujos táctiles de Maestro, memoria con el visor abierto y uso sin servidor ([ADR 0044](../../docs/decisions/0044-pruebas-de-la-app-en-android-e-ios.md))  |
+
+## Lo que no está en la app
+
+- **Necesitan conexión**: las evaluaciones y los casos clínicos (los corrige el servidor), las
+  estadísticas, el registro y la cuenta.
+- **Solo en la web**, por ahora:
+  - el alcance por sistema o región y los límites de tiempo de la práctica libre;
+  - la biblioteca (glosario y bibliografía);
+  - las herramientas editoriales.
+- **Publicación en las tiendas**: falta lo que debe decidir el responsable.
+  - Las cuentas de desarrollador de Apple y Google.
+  - La firma.
+  - El identificador definitivo: `com.anatomylab3d.app` es provisional.

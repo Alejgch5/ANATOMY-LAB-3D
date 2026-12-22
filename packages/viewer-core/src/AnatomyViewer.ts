@@ -19,11 +19,13 @@ import {
   type ViewerState,
   ViewerStore,
 } from './store';
+import { type SceneState, sceneStructureIds } from './scene';
 import { isMesh, materialsOf } from './three-utils';
 import type {
   CameraView,
   IsolationMode,
   LabelsMode,
+  Laterality,
   Locale,
   ManifestFile,
   PlaneAxis,
@@ -57,8 +59,8 @@ const PLANE_AXES: readonly PlaneAxis[] = ['SAGITTAL', 'CORONAL', 'TRANSVERSE'];
 const MAX_BENCHMARKS = 5;
 
 export interface ViewerEvents extends Record<string, unknown> {
-  /** Estructura pulsada en el modelo (null = clic en el vacío). */
-  pick: { structureId: string | null; additive: boolean };
+  /** Estructura pulsada en el modelo (null = clic en el vacío) y lateralidad del nodo. */
+  pick: { structureId: string | null; additive: boolean; laterality: Laterality | null };
   error: LoadError;
   loaded: { url: string; lod: string; fromCache: boolean };
   /** Hay que pintar otro fotograma (pintado bajo demanda). */
@@ -585,6 +587,7 @@ export class AnatomyViewer {
 
   select(id: string | null, additive = false): void {
     if (id !== null && !this.registry.has(id)) return;
+    this.store.update({ pickedSide: null });
     this.selection.select(id, additive);
   }
 
@@ -605,10 +608,14 @@ export class AnatomyViewer {
   /** Selección desde coordenadas normalizadas (-1 a 1). Devuelve la estructura pulsada. */
   pickAt(ndc: Vector2, additive = false): string | null {
     if (!this.attachment) return null;
-    const id = this.raycast.pick(ndc, this.attachment.camera)?.structureId ?? null;
+    const hit = this.raycast.pick(ndc, this.attachment.camera);
+    const id = hit?.structureId ?? null;
+    const laterality = hit ? this.registry.lateralityOf(hit.mesh) : null;
+    const side = laterality === 'LEFT' || laterality === 'RIGHT' ? laterality : null;
+    this.store.update({ pickedSide: id && side ? { structureId: id, laterality: side } : null });
     if (id) this.selection.select(id, additive);
     else if (!additive) this.selection.clear();
-    this.events.emit('pick', { structureId: id, additive });
+    this.events.emit('pick', { structureId: id, additive, laterality });
     return id;
   }
 
@@ -717,6 +724,12 @@ export class AnatomyViewer {
 
   /** Vuelve al estado inicial del modelo: todo visible, opaco, sin cortes ni selección. */
   resetAll(): void {
+    this.resetState();
+    void this.frameAll();
+  }
+
+  /** Estado inicial del modelo sin mover la cámara. */
+  private resetState(): void {
     this.showAll();
     this.resetPlanes();
     this.transparency.reset();
@@ -727,7 +740,32 @@ export class AnatomyViewer {
     this.selection.clear();
     this.store.update({ structureOpacity: {} });
     this.syncVisibility();
-    void this.frameAll();
+  }
+
+  /**
+   * Aplica la escena de un paso guiado (ADR 0030): parte del estado inicial del modelo y
+   * aplica ocultaciones, aislamiento, disección, selección, etiquetas y cámara. Las
+   * estructuras que no están en el modelo se ignoran y se devuelven para avisar.
+   */
+  async applyScene(scene: SceneState): Promise<string[]> {
+    const missing = sceneStructureIds(scene).filter((id) => !this.registry.has(id));
+    const known = (values: readonly string[] | undefined) =>
+      (values ?? []).filter((id) => this.registry.has(id));
+    this.resetState();
+    const hidden = known(scene.hide);
+    if (hidden.length > 0) this.visibility.hide(hidden);
+    const isolated = known(scene.isolate?.ids);
+    if (scene.isolate && isolated.length > 0) this.visibility.isolate(isolated, scene.isolate.mode);
+    if (scene.dissectionLevel !== undefined) this.dissection.setLevel(scene.dissectionLevel);
+    this.syncVisibility();
+    this.selection.set(known(scene.select));
+    if (scene.labels) this.setLabels(scene.labels);
+    const focus = known(scene.focus);
+    // Incluye las estructuras ocultas: encuadrar lo que se acaba de retirar tiene sentido.
+    const box = focus.length > 0 ? this.registry.box(focus) : this.scene.modelBox();
+    if (scene.view) await this.cameraManager?.setView(scene.view, box);
+    else if (focus.length > 0) await this.cameraManager?.frame(box);
+    return missing;
   }
 
   // --- Relaciones y etiquetas ----------------------------------------------------------------

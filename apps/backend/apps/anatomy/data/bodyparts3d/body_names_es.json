@@ -1,0 +1,4563 @@
+{
+  "_aviso": "PROPUESTA del proyecto preparada con ayuda de IA, pendiente de revisión académica (ADR 0025, 0032 y 0037): nombres en español de las estructuras de BodyParts3D 4.0 que no son del esqueleto, por concepto FMA. Nombre preferido según la terminología anatómica internacional en español y, como sinónimos, los tradicionales. «en» es la etiqueta de FMA 5.1.0, como referencia.",
+  "names": {
+    "FMA3736": {
+      "en": "Ascending aorta",
+      "es": "Aorta ascendente",
+      "synonyms_es": []
+    },
+    "FMA3768": {
+      "en": "Arch of aorta",
+      "es": "Arco de la aorta",
+      "synonyms_es": []
+    },
+    "FMA3784": {
+      "en": "Descending aorta",
+      "es": "Aorta descendente",
+      "synonyms_es": []
+    },
+    "FMA3789": {
+      "en": "Abdominal aorta",
+      "es": "Aorta abdominal",
+      "synonyms_es": []
+    },
+    "FMA3807": {
+      "en": "Conus branch of right coronary artery",
+      "es": "Rama del cono de la arteria coronaria derecha",
+      "synonyms_es": []
+    },
+    "FMA3815": {
+      "en": "First anterior ventricular branch of right coronary artery",
+      "es": "Primera rama ventricular anterior de la arteria coronaria derecha",
+      "synonyms_es": []
+    },
+    "FMA3818": {
+      "en": "Marginal branch of right coronary artery",
+      "es": "Rama marginal de la arteria coronaria derecha",
+      "synonyms_es": []
+    },
+    "FMA3837": {
+      "en": "First posterior ventricular branch of right coronary artery",
+      "es": "Primera rama ventricular posterior de la arteria coronaria derecha",
+      "synonyms_es": []
+    },
+    "FMA3840": {
+      "en": "Posterior interventricular branch of right coronary artery",
+      "es": "Rama interventricular posterior de la arteria coronaria derecha",
+      "synonyms_es": []
+    },
+    "FMA3847": {
+      "en": "First septal branch of right posterior interventricular artery",
+      "es": "Primera rama septal de la arteria interventricular posterior derecha",
+      "synonyms_es": []
+    },
+    "FMA3848": {
+      "en": "Second septal branch of right posterior interventricular artery",
+      "es": "Segunda rama septal de la arteria interventricular posterior derecha",
+      "synonyms_es": []
+    },
+    "FMA3860": {
+      "en": "Diagonal branch of anterior descending branch of left coronary artery",
+      "es": "Rama diagonal de la rama descendente anterior de la arteria coronaria izquierda",
+      "synonyms_es": []
+    },
+    "FMA3868": {
+      "en": "Conus branch of anterior interventricular branch of left coronary artery",
+      "es": "Rama del cono de la rama interventricular anterior de la arteria coronaria izquierda",
+      "synonyms_es": []
+    },
+    "FMA3872": {
+      "en": "First right anterior branch of anterior interventricular branch of left coronary artery",
+      "es": "Primera rama anterior derecha de la rama interventricular anterior de la arteria coronaria izquierda",
+      "synonyms_es": []
+    },
+    "FMA3874": {
+      "en": "Second right anterior branch of anterior interventricular branch of left coronary artery",
+      "es": "Segunda rama anterior derecha de la rama interventricular anterior de la arteria coronaria izquierda",
+      "synonyms_es": []
+    },
+    "FMA3876": {
+      "en": "Third right anterior branch of anterior interventricular branch of left coronary artery",
+      "es": "Tercera rama anterior derecha de la rama interventricular anterior de la arteria coronaria izquierda",
+      "synonyms_es": []
+    },
+    "FMA3892": {
+      "en": "Septal branch of anterior interventricular artery",
+      "es": "Rama septal de la arteria interventricular anterior",
+      "synonyms_es": []
+    },
+    "FMA3895": {
+      "en": "Circumflex branch of left coronary artery",
+      "es": "Rama circunfleja de la arteria coronaria izquierda",
+      "synonyms_es": []
+    },
+    "FMA3932": {
+      "en": "Brachiocephalic artery",
+      "es": "Tronco braquiocefálico",
+      "synonyms_es": [
+        "Arteria braquiocefálica"
+      ]
+    },
+    "FMA3939": {
+      "en": "Common carotid artery",
+      "es": "Arteria carótida común",
+      "synonyms_es": []
+    },
+    "FMA3947": {
+      "en": "Internal carotid artery",
+      "es": "Arteria carótida interna",
+      "synonyms_es": []
+    },
+    "FMA3951": {
+      "en": "Subclavian artery",
+      "es": "Arteria subclavia",
+      "synonyms_es": []
+    },
+    "FMA3956": {
+      "en": "Vertebral artery",
+      "es": "Arteria vertebral",
+      "synonyms_es": []
+    },
+    "FMA3960": {
+      "en": "Internal thoracic artery",
+      "es": "Arteria torácica interna",
+      "synonyms_es": []
+    },
+    "FMA3990": {
+      "en": "Thyrocervical trunk",
+      "es": "Tronco tirocervical",
+      "synonyms_es": []
+    },
+    "FMA3994": {
+      "en": "Second posterior intercostal artery",
+      "es": "Segunda arteria intercostal posterior",
+      "synonyms_es": []
+    },
+    "FMA4088": {
+      "en": "Left superior intercostal artery",
+      "es": "Arteria intercostal superior izquierda",
+      "synonyms_es": []
+    },
+    "FMA4149": {
+      "en": "Esophageal artery",
+      "es": "Arteria esofágica",
+      "synonyms_es": []
+    },
+    "FMA4613": {
+      "en": "Subcostal artery",
+      "es": "Arteria subcostal",
+      "synonyms_es": []
+    },
+    "FMA4706": {
+      "en": "Coronary sinus",
+      "es": "Seno coronario",
+      "synonyms_es": []
+    },
+    "FMA4707": {
+      "en": "Great cardiac vein",
+      "es": "Vena cardíaca magna",
+      "synonyms_es": []
+    },
+    "FMA4708": {
+      "en": "Left marginal vein",
+      "es": "Vena marginal izquierda",
+      "synonyms_es": []
+    },
+    "FMA4712": {
+      "en": "Posterior vein of left ventricle",
+      "es": "Vena posterior del ventrículo izquierdo",
+      "synonyms_es": []
+    },
+    "FMA4713": {
+      "en": "Middle cardiac vein",
+      "es": "Vena cardíaca media",
+      "synonyms_es": []
+    },
+    "FMA4714": {
+      "en": "Small cardiac vein",
+      "es": "Vena cardíaca menor",
+      "synonyms_es": []
+    },
+    "FMA4716": {
+      "en": "Right marginal vein",
+      "es": "Vena marginal derecha",
+      "synonyms_es": []
+    },
+    "FMA4720": {
+      "en": "Superior vena cava",
+      "es": "Vena cava superior",
+      "synonyms_es": []
+    },
+    "FMA4723": {
+      "en": "Brachiocephalic vein",
+      "es": "Vena braquiocefálica",
+      "synonyms_es": []
+    },
+    "FMA4724": {
+      "en": "Internal jugular vein",
+      "es": "Vena yugular interna",
+      "synonyms_es": []
+    },
+    "FMA4725": {
+      "en": "Subclavian vein",
+      "es": "Vena subclavia",
+      "synonyms_es": []
+    },
+    "FMA4729": {
+      "en": "Internal thoracic vein",
+      "es": "Vena torácica interna",
+      "synonyms_es": []
+    },
+    "FMA4731": {
+      "en": "Superior epigastric vein",
+      "es": "Vena epigástrica superior",
+      "synonyms_es": []
+    },
+    "FMA4732": {
+      "en": "Musculophrenic vein",
+      "es": "Vena musculofrénica",
+      "synonyms_es": []
+    },
+    "FMA4797": {
+      "en": "Left superior intercostal vein",
+      "es": "Vena intercostal superior izquierda",
+      "synonyms_es": []
+    },
+    "FMA4838": {
+      "en": "Azygos vein",
+      "es": "Vena ácigos",
+      "synonyms_es": []
+    },
+    "FMA4877": {
+      "en": "Right superior intercostal vein",
+      "es": "Vena intercostal superior derecha",
+      "synonyms_es": []
+    },
+    "FMA4944": {
+      "en": "Hemiazygos vein",
+      "es": "Vena hemiácigos",
+      "synonyms_es": []
+    },
+    "FMA5011": {
+      "en": "Accessory hemiazygos vein",
+      "es": "Vena hemiácigos accesoria",
+      "synonyms_es": []
+    },
+    "FMA5042": {
+      "en": "Right superior intercostal artery",
+      "es": "Arteria intercostal superior derecha",
+      "synonyms_es": []
+    },
+    "FMA6964": {
+      "en": "Ciliary ganglion",
+      "es": "Ganglio ciliar",
+      "synonyms_es": []
+    },
+    "FMA7041": {
+      "en": "Short ciliary nerve",
+      "es": "Nervio ciliar corto",
+      "synonyms_es": []
+    },
+    "FMA7131": {
+      "en": "Esophagus",
+      "es": "Esófago",
+      "synonyms_es": []
+    },
+    "FMA7148": {
+      "en": "Stomach",
+      "es": "Estómago",
+      "synonyms_es": []
+    },
+    "FMA7163": {
+      "en": "Skin",
+      "es": "Piel",
+      "synonyms_es": []
+    },
+    "FMA7196": {
+      "en": "Spleen",
+      "es": "Bazo",
+      "synonyms_es": []
+    },
+    "FMA7198": {
+      "en": "Pancreas",
+      "es": "Páncreas",
+      "synonyms_es": []
+    },
+    "FMA7202": {
+      "en": "Gallbladder",
+      "es": "Vesícula biliar",
+      "synonyms_es": []
+    },
+    "FMA7203": {
+      "en": "Kidney",
+      "es": "Riñón",
+      "synonyms_es": []
+    },
+    "FMA7206": {
+      "en": "Duodenum",
+      "es": "Duodeno",
+      "synonyms_es": []
+    },
+    "FMA7210": {
+      "en": "Testis",
+      "es": "Testículo",
+      "synonyms_es": []
+    },
+    "FMA7238": {
+      "en": "Anterior leaflet of tricuspid valve",
+      "es": "Valva anterior de la válvula tricúspide",
+      "synonyms_es": []
+    },
+    "FMA7239": {
+      "en": "Posterior leaflet of tricuspid valve",
+      "es": "Valva posterior de la válvula tricúspide",
+      "synonyms_es": []
+    },
+    "FMA7240": {
+      "en": "Septal leaflet of tricuspid valve",
+      "es": "Valva septal de la válvula tricúspide",
+      "synonyms_es": []
+    },
+    "FMA7242": {
+      "en": "Anterior leaflet of mitral valve",
+      "es": "Valva anterior de la válvula mitral",
+      "synonyms_es": []
+    },
+    "FMA7243": {
+      "en": "Posterior leaflet of mitral valve",
+      "es": "Valva posterior de la válvula mitral",
+      "synonyms_es": []
+    },
+    "FMA7247": {
+      "en": "Left anterior cusp of pulmonary valve",
+      "es": "Valva semilunar anterior izquierda de la válvula pulmonar",
+      "synonyms_es": []
+    },
+    "FMA7249": {
+      "en": "Right anterior cusp of pulmonary valve",
+      "es": "Valva semilunar anterior derecha de la válvula pulmonar",
+      "synonyms_es": []
+    },
+    "FMA7250": {
+      "en": "Posterior cusp of pulmonary valve",
+      "es": "Valva posterior de la válvula pulmonar",
+      "synonyms_es": []
+    },
+    "FMA7252": {
+      "en": "Right posterior cusp of aortic valve",
+      "es": "Valva semilunar posterior derecha de la válvula aórtica",
+      "synonyms_es": []
+    },
+    "FMA7253": {
+      "en": "Anterior cusp of aortic valve",
+      "es": "Valva anterior de la válvula aórtica",
+      "synonyms_es": []
+    },
+    "FMA7254": {
+      "en": "Left posterior cusp of aortic valve",
+      "es": "Valva semilunar posterior izquierda de la válvula aórtica",
+      "synonyms_es": []
+    },
+    "FMA7260": {
+      "en": "Anterior papillary muscle of right ventricle",
+      "es": "Músculo papilar anterior del ventrículo derecho",
+      "synonyms_es": []
+    },
+    "FMA7261": {
+      "en": "Posterior papillary muscle of right ventricle",
+      "es": "Músculo papilar posterior del ventrículo derecho",
+      "synonyms_es": []
+    },
+    "FMA7262": {
+      "en": "Septal papillary muscle of right ventricle",
+      "es": "Músculo papilar septal del ventrículo derecho",
+      "synonyms_es": []
+    },
+    "FMA7264": {
+      "en": "Anterior papillary muscle of left ventricle",
+      "es": "Músculo papilar anterior del ventrículo izquierdo",
+      "synonyms_es": []
+    },
+    "FMA7265": {
+      "en": "Anterolateral head of lateral papillary muscle of left ventricle",
+      "es": "Cabeza anterolateral del músculo papilar lateral del ventrículo izquierdo",
+      "synonyms_es": []
+    },
+    "FMA7394": {
+      "en": "Trachea",
+      "es": "Tráquea",
+      "synonyms_es": []
+    },
+    "FMA7405": {
+      "en": "Main bronchus",
+      "es": "Bronquio principal",
+      "synonyms_es": []
+    },
+    "FMA8612": {
+      "en": "Pulmonary trunk",
+      "es": "Tronco pulmonar",
+      "synonyms_es": []
+    },
+    "FMA8639": {
+      "en": "Superior lingular artery",
+      "es": "Arteria lingular superior",
+      "synonyms_es": []
+    },
+    "FMA8640": {
+      "en": "Inferior lingular artery",
+      "es": "Arteria lingular inferior",
+      "synonyms_es": []
+    },
+    "FMA8668": {
+      "en": "Superior lingular vein",
+      "es": "Vena lingular superior",
+      "synonyms_es": []
+    },
+    "FMA8669": {
+      "en": "Inferior lingular vein",
+      "es": "Vena lingular inferior",
+      "synonyms_es": []
+    },
+    "FMA8683": {
+      "en": "Superior part of anterior segmental vein",
+      "es": "Parte superior de la vena segmentaria anterior",
+      "synonyms_es": []
+    },
+    "FMA8693": {
+      "en": "Inferior part of anterior segmental vein",
+      "es": "Parte inferior de la vena segmentaria anterior",
+      "synonyms_es": []
+    },
+    "FMA8702": {
+      "en": "Upper lobar artery",
+      "es": "Arteria lobar superior",
+      "synonyms_es": []
+    },
+    "FMA8707": {
+      "en": "Apical segmental artery",
+      "es": "Arteria segmentaria apical",
+      "synonyms_es": []
+    },
+    "FMA8714": {
+      "en": "Superior segmental artery",
+      "es": "Arteria segmentaria superior",
+      "synonyms_es": []
+    },
+    "FMA8716": {
+      "en": "Medial basal segmental artery",
+      "es": "Arteria segmentaria basal medial",
+      "synonyms_es": []
+    },
+    "FMA8717": {
+      "en": "Anterior basal segmental artery",
+      "es": "Arteria segmentaria basal anterior",
+      "synonyms_es": []
+    },
+    "FMA8718": {
+      "en": "Lateral basal segmental artery",
+      "es": "Arteria segmentaria basal lateral",
+      "synonyms_es": []
+    },
+    "FMA8719": {
+      "en": "Posterior basal segmental artery",
+      "es": "Arteria segmentaria basal posterior",
+      "synonyms_es": []
+    },
+    "FMA9600": {
+      "en": "Prostate",
+      "es": "Próstata",
+      "synonyms_es": []
+    },
+    "FMA9604": {
+      "en": "Adrenal gland",
+      "es": "Glándula suprarrenal",
+      "synonyms_es": []
+    },
+    "FMA9615": {
+      "en": "Cricoid cartilage",
+      "es": "Cartílago cricoides",
+      "synonyms_es": []
+    },
+    "FMA9625": {
+      "en": "Stylohyoid",
+      "es": "Estilohioideo",
+      "synonyms_es": []
+    },
+    "FMA9629": {
+      "en": "Supraspinatus",
+      "es": "Supraespinoso",
+      "synonyms_es": []
+    },
+    "FMA9703": {
+      "en": "Nasolacrimal duct",
+      "es": "Conducto nasolagrimal",
+      "synonyms_es": []
+    },
+    "FMA9704": {
+      "en": "Ureter",
+      "es": "Uréter",
+      "synonyms_es": []
+    },
+    "FMA9756": {
+      "en": "External intercostal muscle",
+      "es": "Músculo intercostal externo",
+      "synonyms_es": []
+    },
+    "FMA9757": {
+      "en": "Internal intercostal muscle",
+      "es": "Músculo intercostal interno",
+      "synonyms_es": []
+    },
+    "FMA9758": {
+      "en": "Innermost intercostal muscle",
+      "es": "Músculo intercostal íntimo",
+      "synonyms_es": []
+    },
+    "FMA9760": {
+      "en": "Transversus thoracis",
+      "es": "Transverso del tórax",
+      "synonyms_es": []
+    },
+    "FMA10419": {
+      "en": "Pancreatic duct",
+      "es": "Conducto pancreático",
+      "synonyms_es": []
+    },
+    "FMA10636": {
+      "en": "Costocervical trunk",
+      "es": "Tronco costocervical",
+      "synonyms_es": []
+    },
+    "FMA10645": {
+      "en": "Musculophrenic artery",
+      "es": "Arteria musculofrénica",
+      "synonyms_es": []
+    },
+    "FMA10646": {
+      "en": "Superior epigastric artery",
+      "es": "Arteria epigástrica superior",
+      "synonyms_es": []
+    },
+    "FMA10659": {
+      "en": "Deep cervical artery",
+      "es": "Arteria cervical profunda",
+      "synonyms_es": []
+    },
+    "FMA10662": {
+      "en": "Inferior thyroid artery",
+      "es": "Arteria tiroidea inferior",
+      "synonyms_es": []
+    },
+    "FMA10663": {
+      "en": "Suprascapular artery",
+      "es": "Arteria supraescapular",
+      "synonyms_es": []
+    },
+    "FMA10664": {
+      "en": "Transverse cervical artery",
+      "es": "Arteria cervical transversa",
+      "synonyms_es": []
+    },
+    "FMA10665": {
+      "en": "Superficial cervical artery",
+      "es": "Arteria cervical superficial",
+      "synonyms_es": []
+    },
+    "FMA10951": {
+      "en": "Inferior vena cava",
+      "es": "Vena cava inferior",
+      "synonyms_es": []
+    },
+    "FMA11336": {
+      "en": "Linea alba",
+      "es": "Línea alba",
+      "synonyms_es": []
+    },
+    "FMA11338": {
+      "en": "Ileocecal junction",
+      "es": "Unión ileocecal",
+      "synonyms_es": []
+    },
+    "FMA12845": {
+      "en": "Subcostal vein",
+      "es": "Vena subcostal",
+      "synonyms_es": []
+    },
+    "FMA12858": {
+      "en": "Ascending lumbar vein",
+      "es": "Vena lumbar ascendente",
+      "synonyms_es": []
+    },
+    "FMA13109": {
+      "en": "Pectoralis minor",
+      "es": "Pectoral menor",
+      "synonyms_es": []
+    },
+    "FMA13237": {
+      "en": "Cavity of atrium",
+      "es": "Cavidad auricular",
+      "synonyms_es": []
+    },
+    "FMA13238": {
+      "en": "Cavity of ventricle",
+      "es": "Cavidad ventricular",
+      "synonyms_es": []
+    },
+    "FMA13278": {
+      "en": "Anterior segmental artery",
+      "es": "Arteria segmentaria anterior",
+      "synonyms_es": []
+    },
+    "FMA13280": {
+      "en": "Posterior segmental artery",
+      "es": "Arteria segmentaria posterior",
+      "synonyms_es": []
+    },
+    "FMA13289": {
+      "en": "Medial basal segmental vein",
+      "es": "Vena segmentaria basal medial",
+      "synonyms_es": []
+    },
+    "FMA13290": {
+      "en": "Anterior basal segmental vein",
+      "es": "Vena segmentaria basal anterior",
+      "synonyms_es": []
+    },
+    "FMA13291": {
+      "en": "Lateral basal segmental vein",
+      "es": "Vena segmentaria basal lateral",
+      "synonyms_es": []
+    },
+    "FMA13292": {
+      "en": "Posterior basal segmental vein",
+      "es": "Vena segmentaria basal posterior",
+      "synonyms_es": []
+    },
+    "FMA13295": {
+      "en": "Diaphragm",
+      "es": "Diafragma",
+      "synonyms_es": []
+    },
+    "FMA13324": {
+      "en": "Cephalic vein",
+      "es": "Vena cefálica",
+      "synonyms_es": []
+    },
+    "FMA13329": {
+      "en": "Axillary vein",
+      "es": "Vena axilar",
+      "synonyms_es": []
+    },
+    "FMA13335": {
+      "en": "External oblique",
+      "es": "Oblicuo externo del abdomen",
+      "synonyms_es": []
+    },
+    "FMA13341": {
+      "en": "Sternohyoid",
+      "es": "Esternohioideo",
+      "synonyms_es": []
+    },
+    "FMA13342": {
+      "en": "Omohyoid",
+      "es": "Omohioideo",
+      "synonyms_es": []
+    },
+    "FMA13343": {
+      "en": "Sternothyroid",
+      "es": "Esternotiroideo",
+      "synonyms_es": []
+    },
+    "FMA13344": {
+      "en": "Thyrohyoid",
+      "es": "Tirohioideo",
+      "synonyms_es": []
+    },
+    "FMA13365": {
+      "en": "Caudate lobe of liver",
+      "es": "Lóbulo caudado del hígado",
+      "synonyms_es": []
+    },
+    "FMA13379": {
+      "en": "Rhomboid major",
+      "es": "Romboides mayor",
+      "synonyms_es": []
+    },
+    "FMA13380": {
+      "en": "Rhomboid minor",
+      "es": "Romboides menor",
+      "synonyms_es": []
+    },
+    "FMA13385": {
+      "en": "Scalenus anterior",
+      "es": "Escaleno anterior",
+      "synonyms_es": []
+    },
+    "FMA13386": {
+      "en": "Scalenus medius",
+      "es": "Escaleno medio",
+      "synonyms_es": []
+    },
+    "FMA13387": {
+      "en": "Scalenus posterior",
+      "es": "Escaleno posterior",
+      "synonyms_es": []
+    },
+    "FMA13397": {
+      "en": "Serratus anterior",
+      "es": "Serrato anterior",
+      "synonyms_es": []
+    },
+    "FMA13401": {
+      "en": "Serratus posterior superior",
+      "es": "Serrato posterior superior",
+      "synonyms_es": []
+    },
+    "FMA13402": {
+      "en": "Serratus posterior inferior",
+      "es": "Serrato posterior inferior",
+      "synonyms_es": []
+    },
+    "FMA13407": {
+      "en": "Sternocleidomastoid",
+      "es": "Esternocleidomastoideo",
+      "synonyms_es": []
+    },
+    "FMA13410": {
+      "en": "Subclavius",
+      "es": "Subclavio",
+      "synonyms_es": []
+    },
+    "FMA13413": {
+      "en": "Subscapularis",
+      "es": "Subescapular",
+      "synonyms_es": []
+    },
+    "FMA13442": {
+      "en": "Anterior segmental vein",
+      "es": "Vena segmentaria anterior",
+      "synonyms_es": []
+    },
+    "FMA13443": {
+      "en": "Posterior segmental vein",
+      "es": "Vena segmentaria posterior",
+      "synonyms_es": []
+    },
+    "FMA13444": {
+      "en": "Apical segmental vein",
+      "es": "Vena segmentaria apical",
+      "synonyms_es": []
+    },
+    "FMA13445": {
+      "en": "Superior segmental vein",
+      "es": "Vena segmentaria superior",
+      "synonyms_es": []
+    },
+    "FMA13883": {
+      "en": "Wall of atrium",
+      "es": "Pared auricular",
+      "synonyms_es": []
+    },
+    "FMA13884": {
+      "en": "Wall of ventricle",
+      "es": "Pared ventricular",
+      "synonyms_es": []
+    },
+    "FMA13889": {
+      "en": "Pituitary gland",
+      "es": "Hipófisis",
+      "synonyms_es": [
+        "Glándula pituitaria"
+      ]
+    },
+    "FMA14177": {
+      "en": "Bronchial branch of arch of aorta",
+      "es": "Rama bronquial del arco de la aorta",
+      "synonyms_es": []
+    },
+    "FMA14319": {
+      "en": "Suprascapular vein",
+      "es": "Vena supraescapular",
+      "synonyms_es": []
+    },
+    "FMA14331": {
+      "en": "Splenic vein",
+      "es": "Vena esplénica",
+      "synonyms_es": []
+    },
+    "FMA14332": {
+      "en": "Superior mesenteric vein",
+      "es": "Vena mesentérica superior",
+      "synonyms_es": []
+    },
+    "FMA14333": {
+      "en": "Common iliac vein",
+      "es": "Vena ilíaca común",
+      "synonyms_es": []
+    },
+    "FMA14334": {
+      "en": "Renal vein",
+      "es": "Vena renal",
+      "synonyms_es": []
+    },
+    "FMA14337": {
+      "en": "Hepatic vein",
+      "es": "Vena hepática",
+      "synonyms_es": []
+    },
+    "FMA14340": {
+      "en": "Middle hepatic vein",
+      "es": "Vena hepática media",
+      "synonyms_es": []
+    },
+    "FMA14344": {
+      "en": "Testicular vein",
+      "es": "Vena testicular",
+      "synonyms_es": []
+    },
+    "FMA14348": {
+      "en": "Suprarenal vein",
+      "es": "Vena suprarrenal",
+      "synonyms_es": []
+    },
+    "FMA14539": {
+      "en": "Cystic duct",
+      "es": "Conducto cístico",
+      "synonyms_es": []
+    },
+    "FMA14542": {
+      "en": "Appendix",
+      "es": "Apéndice vermiforme",
+      "synonyms_es": [
+        "Apéndice"
+      ]
+    },
+    "FMA14544": {
+      "en": "Rectum",
+      "es": "Recto",
+      "synonyms_es": []
+    },
+    "FMA14545": {
+      "en": "Ascending colon",
+      "es": "Colon ascendente",
+      "synonyms_es": []
+    },
+    "FMA14546": {
+      "en": "Transverse colon",
+      "es": "Colon transverso",
+      "synonyms_es": []
+    },
+    "FMA14547": {
+      "en": "Descending colon",
+      "es": "Colon descendente",
+      "synonyms_es": []
+    },
+    "FMA14643": {
+      "en": "Mesentery of small intestine",
+      "es": "Mesenterio del intestino delgado",
+      "synonyms_es": []
+    },
+    "FMA14647": {
+      "en": "Transverse mesocolon",
+      "es": "Mesocolon transverso",
+      "synonyms_es": []
+    },
+    "FMA14668": {
+      "en": "Common hepatic duct",
+      "es": "Conducto hepático común",
+      "synonyms_es": []
+    },
+    "FMA14669": {
+      "en": "Right hepatic duct",
+      "es": "Conducto hepático derecho",
+      "synonyms_es": []
+    },
+    "FMA14670": {
+      "en": "Left hepatic duct",
+      "es": "Conducto hepático izquierdo",
+      "synonyms_es": []
+    },
+    "FMA14734": {
+      "en": "Inferior phrenic artery",
+      "es": "Arteria frénica inferior",
+      "synonyms_es": []
+    },
+    "FMA14735": {
+      "en": "Lumbar artery",
+      "es": "Arteria lumbar",
+      "synonyms_es": []
+    },
+    "FMA14749": {
+      "en": "Superior mesenteric artery",
+      "es": "Arteria mesentérica superior",
+      "synonyms_es": []
+    },
+    "FMA14750": {
+      "en": "Inferior mesenteric artery",
+      "es": "Arteria mesentérica inferior",
+      "synonyms_es": []
+    },
+    "FMA14751": {
+      "en": "Renal artery",
+      "es": "Arteria renal",
+      "synonyms_es": []
+    },
+    "FMA14754": {
+      "en": "Middle suprarenal artery",
+      "es": "Arteria suprarrenal media",
+      "synonyms_es": []
+    },
+    "FMA14758": {
+      "en": "Testicular artery",
+      "es": "Arteria testicular",
+      "synonyms_es": []
+    },
+    "FMA14764": {
+      "en": "Common iliac artery",
+      "es": "Arteria ilíaca común",
+      "synonyms_es": []
+    },
+    "FMA14768": {
+      "en": "Left gastric artery",
+      "es": "Arteria gástrica izquierda",
+      "synonyms_es": []
+    },
+    "FMA14771": {
+      "en": "Common hepatic artery",
+      "es": "Arteria hepática común",
+      "synonyms_es": []
+    },
+    "FMA14772": {
+      "en": "Hepatic artery proper",
+      "es": "Arteria hepática propia",
+      "synonyms_es": []
+    },
+    "FMA14773": {
+      "en": "Splenic artery",
+      "es": "Arteria esplénica",
+      "synonyms_es": []
+    },
+    "FMA14776": {
+      "en": "Right gastric artery",
+      "es": "Arteria gástrica derecha",
+      "synonyms_es": []
+    },
+    "FMA14781": {
+      "en": "Right gastro-epiploic artery",
+      "es": "Arteria gastroomental derecha",
+      "synonyms_es": [
+        "Arteria gastroepiploica derecha"
+      ]
+    },
+    "FMA14782": {
+      "en": "Anterior superior pancreaticoduodenal artery",
+      "es": "Arteria pancreaticoduodenal superior anterior",
+      "synonyms_es": []
+    },
+    "FMA14784": {
+      "en": "Posterior superior pancreaticoduodenal artery",
+      "es": "Arteria pancreaticoduodenal superior posterior",
+      "synonyms_es": []
+    },
+    "FMA14787": {
+      "en": "Dorsal pancreatic artery",
+      "es": "Arteria pancreática dorsal",
+      "synonyms_es": []
+    },
+    "FMA14790": {
+      "en": "Inferior pancreatic artery",
+      "es": "Arteria pancreática inferior",
+      "synonyms_es": []
+    },
+    "FMA14792": {
+      "en": "Great pancreatic artery",
+      "es": "Arteria pancreática magna",
+      "synonyms_es": []
+    },
+    "FMA14793": {
+      "en": "Caudal pancreatic artery",
+      "es": "Arteria pancreática caudal",
+      "synonyms_es": []
+    },
+    "FMA14796": {
+      "en": "Left gastro-epiploic artery",
+      "es": "Arteria gastroomental izquierda",
+      "synonyms_es": [
+        "Arteria gastroepiploica izquierda"
+      ]
+    },
+    "FMA14805": {
+      "en": "Inferior pancreaticoduodenal artery",
+      "es": "Arteria pancreaticoduodenal inferior",
+      "synonyms_es": []
+    },
+    "FMA14809": {
+      "en": "Ileal artery",
+      "es": "Arteria ileal",
+      "synonyms_es": []
+    },
+    "FMA14810": {
+      "en": "Middle colic artery",
+      "es": "Arteria cólica media",
+      "synonyms_es": []
+    },
+    "FMA14811": {
+      "en": "Right colic artery",
+      "es": "Arteria cólica derecha",
+      "synonyms_es": []
+    },
+    "FMA14812": {
+      "en": "Celiac trunk",
+      "es": "Tronco celíaco",
+      "synonyms_es": []
+    },
+    "FMA14815": {
+      "en": "Ileocolic artery",
+      "es": "Arteria ileocólica",
+      "synonyms_es": []
+    },
+    "FMA14816": {
+      "en": "Anterior cecal artery",
+      "es": "Arteria cecal anterior",
+      "synonyms_es": []
+    },
+    "FMA14817": {
+      "en": "Posterior cecal artery",
+      "es": "Arteria cecal posterior",
+      "synonyms_es": []
+    },
+    "FMA14818": {
+      "en": "Appendicular artery",
+      "es": "Arteria apendicular",
+      "synonyms_es": []
+    },
+    "FMA14819": {
+      "en": "Ileal branch of inferior branch of ileocolic artery",
+      "es": "Rama ileal de la rama inferior de la arteria ileocólica",
+      "synonyms_es": []
+    },
+    "FMA14820": {
+      "en": "Ascending branch of inferior branch of ileocolic artery",
+      "es": "Rama ascendente de la rama inferior de la arteria ileocólica",
+      "synonyms_es": []
+    },
+    "FMA14824": {
+      "en": "Marginal colic artery",
+      "es": "Arteria cólica marginal",
+      "synonyms_es": []
+    },
+    "FMA14826": {
+      "en": "Left colic artery",
+      "es": "Arteria cólica izquierda",
+      "synonyms_es": []
+    },
+    "FMA14828": {
+      "en": "Ascending branch of left colic artery",
+      "es": "Rama ascendente de la arteria cólica izquierda",
+      "synonyms_es": []
+    },
+    "FMA14829": {
+      "en": "Descending branch of left colic artery",
+      "es": "Rama descendente de la arteria cólica izquierda",
+      "synonyms_es": []
+    },
+    "FMA14830": {
+      "en": "Sigmoid artery",
+      "es": "Arteria sigmoidea",
+      "synonyms_es": []
+    },
+    "FMA14831": {
+      "en": "Marginal artery of colon",
+      "es": "Arteria marginal del colon",
+      "synonyms_es": []
+    },
+    "FMA14832": {
+      "en": "Superior rectal artery",
+      "es": "Arteria rectal superior",
+      "synonyms_es": []
+    },
+    "FMA14964": {
+      "en": "Proximal part of ileum",
+      "es": "Parte proximal del íleon",
+      "synonyms_es": []
+    },
+    "FMA14965": {
+      "en": "Middle part of ileum",
+      "es": "Parte media del íleon",
+      "synonyms_es": []
+    },
+    "FMA14966": {
+      "en": "Distal part of ileum",
+      "es": "Parte distal del íleon",
+      "synonyms_es": []
+    },
+    "FMA15042": {
+      "en": "Taenia mesocolica",
+      "es": "Tenia mesocólica",
+      "synonyms_es": []
+    },
+    "FMA15043": {
+      "en": "Taenia omentalis",
+      "es": "Tenia omental",
+      "synonyms_es": []
+    },
+    "FMA15044": {
+      "en": "Taenia libera",
+      "es": "Tenia libre",
+      "synonyms_es": []
+    },
+    "FMA15370": {
+      "en": "Lumbar vein",
+      "es": "Vena lumbar",
+      "synonyms_es": []
+    },
+    "FMA15390": {
+      "en": "Left gastroepiploic vein",
+      "es": "Vena gastroomental izquierda",
+      "synonyms_es": [
+        "Vena gastroepiploica izquierda"
+      ]
+    },
+    "FMA15391": {
+      "en": "Inferior mesenteric vein",
+      "es": "Vena mesentérica inferior",
+      "synonyms_es": []
+    },
+    "FMA15393": {
+      "en": "Superior rectal vein",
+      "es": "Vena rectal superior",
+      "synonyms_es": []
+    },
+    "FMA15394": {
+      "en": "Left colic vein",
+      "es": "Vena cólica izquierda",
+      "synonyms_es": []
+    },
+    "FMA15395": {
+      "en": "Sigmoid vein",
+      "es": "Vena sigmoidea",
+      "synonyms_es": []
+    },
+    "FMA15397": {
+      "en": "Right gastroepiploic vein",
+      "es": "Vena gastroomental derecha",
+      "synonyms_es": [
+        "Vena gastroepiploica derecha"
+      ]
+    },
+    "FMA15398": {
+      "en": "Pancreaticoduodenal vein",
+      "es": "Vena pancreaticoduodenal",
+      "synonyms_es": []
+    },
+    "FMA15399": {
+      "en": "Left gastric vein",
+      "es": "Vena gástrica izquierda",
+      "synonyms_es": []
+    },
+    "FMA15400": {
+      "en": "Right gastric vein",
+      "es": "Vena gástrica derecha",
+      "synonyms_es": []
+    },
+    "FMA15405": {
+      "en": "Ileal vein",
+      "es": "Vena ileal",
+      "synonyms_es": []
+    },
+    "FMA15406": {
+      "en": "Middle colic vein",
+      "es": "Vena cólica media",
+      "synonyms_es": []
+    },
+    "FMA15407": {
+      "en": "Right colic vein",
+      "es": "Vena cólica derecha",
+      "synonyms_es": []
+    },
+    "FMA15408": {
+      "en": "Ileocolic vein",
+      "es": "Vena ileocólica",
+      "synonyms_es": []
+    },
+    "FMA15414": {
+      "en": "Right portal vein",
+      "es": "Vena porta derecha",
+      "synonyms_es": []
+    },
+    "FMA15415": {
+      "en": "Left portal vein",
+      "es": "Vena porta izquierda",
+      "synonyms_es": []
+    },
+    "FMA15420": {
+      "en": "Anterior superior segmental branch of right portal vein",
+      "es": "Rama segmentaria superior anterior de la vena porta derecha",
+      "synonyms_es": []
+    },
+    "FMA15421": {
+      "en": "Anterior inferior segmental branch of right portal vein",
+      "es": "Rama segmentaria inferior anterior de la vena porta derecha",
+      "synonyms_es": []
+    },
+    "FMA15423": {
+      "en": "Posterior superior segmental branch of right portal vein",
+      "es": "Rama segmentaria superior posterior de la vena porta derecha",
+      "synonyms_es": []
+    },
+    "FMA15424": {
+      "en": "Posterior inferior segmental branch of right portal vein",
+      "es": "Rama segmentaria inferior posterior de la vena porta derecha",
+      "synonyms_es": []
+    },
+    "FMA15425": {
+      "en": "Caudate lobe branch of left portal vein",
+      "es": "Rama del lóbulo caudado de la vena porta izquierda",
+      "synonyms_es": []
+    },
+    "FMA15428": {
+      "en": "Medial superior segmental branch of left portal vein",
+      "es": "Rama segmentaria superior medial de la vena porta izquierda",
+      "synonyms_es": []
+    },
+    "FMA15429": {
+      "en": "Medial inferior segmental branch of left portal vein",
+      "es": "Rama segmentaria inferior medial de la vena porta izquierda",
+      "synonyms_es": []
+    },
+    "FMA15431": {
+      "en": "Lateral superior segmental branch of left portal vein",
+      "es": "Rama segmentaria superior lateral de la vena porta izquierda",
+      "synonyms_es": []
+    },
+    "FMA15432": {
+      "en": "Lateral inferior segmental branch of left portal vein",
+      "es": "Rama segmentaria inferior lateral de la vena porta izquierda",
+      "synonyms_es": []
+    },
+    "FMA15739": {
+      "en": "Hepatovenous segment II",
+      "es": "Segmento hepático II",
+      "synonyms_es": [
+        "Segmento hepatovenoso II"
+      ]
+    },
+    "FMA15741": {
+      "en": "Hepatovenous segment III",
+      "es": "Segmento hepático III",
+      "synonyms_es": [
+        "Segmento hepatovenoso III"
+      ]
+    },
+    "FMA15742": {
+      "en": "Hepatovenous segment IV",
+      "es": "Segmento hepático IV",
+      "synonyms_es": [
+        "Segmento hepatovenoso IV"
+      ]
+    },
+    "FMA15743": {
+      "en": "Hepatovenous segment V",
+      "es": "Segmento hepático V",
+      "synonyms_es": [
+        "Segmento hepatovenoso V"
+      ]
+    },
+    "FMA15744": {
+      "en": "Hepatovenous segment VI",
+      "es": "Segmento hepático VI",
+      "synonyms_es": [
+        "Segmento hepatovenoso VI"
+      ]
+    },
+    "FMA15745": {
+      "en": "Hepatovenous segment VII",
+      "es": "Segmento hepático VII",
+      "synonyms_es": [
+        "Segmento hepatovenoso VII"
+      ]
+    },
+    "FMA15746": {
+      "en": "Hepatovenous segment VIII",
+      "es": "Segmento hepático VIII",
+      "synonyms_es": [
+        "Segmento hepatovenoso VIII"
+      ]
+    },
+    "FMA15747": {
+      "en": "Hepatovenous segment IX",
+      "es": "Segmento hepático IX",
+      "synonyms_es": [
+        "Segmento hepatovenoso IX"
+      ]
+    },
+    "FMA15793": {
+      "en": "Tributary of middle hepatic vein",
+      "es": "Tributaria de la vena hepática media",
+      "synonyms_es": []
+    },
+    "FMA15796": {
+      "en": "Posterior superior segmental tributary of right hepatic vein",
+      "es": "Tributaria segmentaria superior posterior de la vena hepática derecha",
+      "synonyms_es": []
+    },
+    "FMA15797": {
+      "en": "Posterior inferior segmental tributary of right hepatic vein",
+      "es": "Tributaria segmentaria inferior posterior de la vena hepática derecha",
+      "synonyms_es": []
+    },
+    "FMA15798": {
+      "en": "Anterior superior segmental tributary of right hepatic vein",
+      "es": "Tributaria segmentaria superior anterior de la vena hepática derecha",
+      "synonyms_es": []
+    },
+    "FMA15800": {
+      "en": "Anterior inferior segmental tributary of middle hepatic vein",
+      "es": "Tributaria segmentaria inferior anterior de la vena hepática media",
+      "synonyms_es": []
+    },
+    "FMA15801": {
+      "en": "Medial inferior segmental tributary of middle hepatic vein",
+      "es": "Tributaria segmentaria inferior medial de la vena hepática media",
+      "synonyms_es": []
+    },
+    "FMA15802": {
+      "en": "Medial superior segmental tributary of left hepatic vein",
+      "es": "Tributaria segmentaria superior medial de la vena hepática izquierda",
+      "synonyms_es": []
+    },
+    "FMA15803": {
+      "en": "Lateral superior segmental tributary of left hepatic vein",
+      "es": "Tributaria segmentaria superior lateral de la vena hepática izquierda",
+      "synonyms_es": []
+    },
+    "FMA15804": {
+      "en": "Lateral inferior segmental tributary of left hepatic vein",
+      "es": "Tributaria segmentaria inferior lateral de la vena hepática izquierda",
+      "synonyms_es": []
+    },
+    "FMA15900": {
+      "en": "Urinary bladder",
+      "es": "Vejiga urinaria",
+      "synonyms_es": []
+    },
+    "FMA16549": {
+      "en": "Mesoappendix",
+      "es": "Mesoapéndice",
+      "synonyms_es": []
+    },
+    "FMA16981": {
+      "en": "Proximal part of jejunum",
+      "es": "Parte proximal del yeyuno",
+      "synonyms_es": []
+    },
+    "FMA16982": {
+      "en": "Middle part of jejunum",
+      "es": "Parte media del yeyuno",
+      "synonyms_es": []
+    },
+    "FMA16983": {
+      "en": "Distal part of jejunum",
+      "es": "Parte distal del yeyuno",
+      "synonyms_es": []
+    },
+    "FMA18060": {
+      "en": "Psoas major",
+      "es": "Psoas mayor",
+      "synonyms_es": []
+    },
+    "FMA18247": {
+      "en": "Glans penis",
+      "es": "Glande del pene",
+      "synonyms_es": []
+    },
+    "FMA18255": {
+      "en": "Epididymis",
+      "es": "Epidídimo",
+      "synonyms_es": []
+    },
+    "FMA18805": {
+      "en": "External iliac artery",
+      "es": "Arteria ilíaca externa",
+      "synonyms_es": []
+    },
+    "FMA18808": {
+      "en": "Internal iliac artery",
+      "es": "Arteria ilíaca interna",
+      "synonyms_es": []
+    },
+    "FMA18883": {
+      "en": "External iliac vein",
+      "es": "Vena ilíaca externa",
+      "synonyms_es": []
+    },
+    "FMA18884": {
+      "en": "Internal iliac vein",
+      "es": "Vena ilíaca interna",
+      "synonyms_es": []
+    },
+    "FMA18902": {
+      "en": "Iliolumbar vein",
+      "es": "Vena iliolumbar",
+      "synonyms_es": []
+    },
+    "FMA18905": {
+      "en": "Lateral sacral vein",
+      "es": "Vena sacra lateral",
+      "synonyms_es": []
+    },
+    "FMA18908": {
+      "en": "Superior gluteal vein",
+      "es": "Vena glútea superior",
+      "synonyms_es": []
+    },
+    "FMA18911": {
+      "en": "Inferior gluteal vein",
+      "es": "Vena glútea inferior",
+      "synonyms_es": []
+    },
+    "FMA18914": {
+      "en": "Obturator vein",
+      "es": "Vena obturatriz",
+      "synonyms_es": []
+    },
+    "FMA18917": {
+      "en": "Internal pudendal vein",
+      "es": "Vena pudenda interna",
+      "synonyms_es": []
+    },
+    "FMA19082": {
+      "en": "Piriformis",
+      "es": "Piriforme",
+      "synonyms_es": []
+    },
+    "FMA19088": {
+      "en": "Coccygeus",
+      "es": "Coccígeo",
+      "synonyms_es": []
+    },
+    "FMA19090": {
+      "en": "Pubococcygeus",
+      "es": "Pubococcígeo",
+      "synonyms_es": []
+    },
+    "FMA19091": {
+      "en": "Puborectalis",
+      "es": "Puborrectal",
+      "synonyms_es": []
+    },
+    "FMA19092": {
+      "en": "Iliococcygeus",
+      "es": "Iliococcígeo",
+      "synonyms_es": []
+    },
+    "FMA19234": {
+      "en": "Deferent duct",
+      "es": "Conducto deferente",
+      "synonyms_es": []
+    },
+    "FMA19386": {
+      "en": "Seminal vesicle",
+      "es": "Vesícula seminal",
+      "synonyms_es": []
+    },
+    "FMA19617": {
+      "en": "Corpus spongiosum of penis",
+      "es": "Cuerpo esponjoso del pene",
+      "synonyms_es": []
+    },
+    "FMA19618": {
+      "en": "Corpus cavernosum of penis",
+      "es": "Cuerpo cavernoso del pene",
+      "synonyms_es": []
+    },
+    "FMA19667": {
+      "en": "Urethra",
+      "es": "Uretra",
+      "synonyms_es": []
+    },
+    "FMA19795": {
+      "en": "Dorsal artery of penis",
+      "es": "Arteria dorsal del pene",
+      "synonyms_es": []
+    },
+    "FMA20289": {
+      "en": "Lacrimal sac",
+      "es": "Saco lagrimal",
+      "synonyms_es": []
+    },
+    "FMA20686": {
+      "en": "Inferior epigastric artery",
+      "es": "Arteria epigástrica inferior",
+      "synonyms_es": []
+    },
+    "FMA20734": {
+      "en": "Superficial epigastric artery",
+      "es": "Arteria epigástrica superficial",
+      "synonyms_es": []
+    },
+    "FMA20798": {
+      "en": "Lateral circumflex femoral artery",
+      "es": "Arteria circunfleja femoral lateral",
+      "synonyms_es": []
+    },
+    "FMA20805": {
+      "en": "Descending branch of lateral circumflex femoral artery",
+      "es": "Rama descendente de la arteria circunfleja femoral lateral",
+      "synonyms_es": []
+    },
+    "FMA21162": {
+      "en": "Inferior epigastric vein",
+      "es": "Vena epigástrica inferior",
+      "synonyms_es": []
+    },
+    "FMA21185": {
+      "en": "Femoral vein",
+      "es": "Vena femoral",
+      "synonyms_es": []
+    },
+    "FMA21354": {
+      "en": "Deep dorsal vein of penis",
+      "es": "Vena dorsal profunda del pene",
+      "synonyms_es": []
+    },
+    "FMA21376": {
+      "en": "Great saphenous vein",
+      "es": "Vena safena magna",
+      "synonyms_es": [
+        "Vena safena mayor",
+        "Vena safena interna"
+      ]
+    },
+    "FMA21384": {
+      "en": "Superficial dorsal vein of penis",
+      "es": "Vena dorsal superficial del pene",
+      "synonyms_es": []
+    },
+    "FMA21930": {
+      "en": "External anal sphincter",
+      "es": "Esfínter externo del ano",
+      "synonyms_es": []
+    },
+    "FMA22298": {
+      "en": "Obturator internus",
+      "es": "Obturador interno",
+      "synonyms_es": []
+    },
+    "FMA22299": {
+      "en": "Obturator externus",
+      "es": "Obturador externo",
+      "synonyms_es": []
+    },
+    "FMA22310": {
+      "en": "Iliacus",
+      "es": "Ilíaco",
+      "synonyms_es": []
+    },
+    "FMA22314": {
+      "en": "Gluteus maximus",
+      "es": "Glúteo mayor",
+      "synonyms_es": []
+    },
+    "FMA22315": {
+      "en": "Gluteus medius",
+      "es": "Glúteo medio",
+      "synonyms_es": []
+    },
+    "FMA22317": {
+      "en": "Gluteus minimus",
+      "es": "Glúteo menor",
+      "synonyms_es": []
+    },
+    "FMA22318": {
+      "en": "Gemellus superior",
+      "es": "Gemelo superior",
+      "synonyms_es": []
+    },
+    "FMA22320": {
+      "en": "Gemellus inferior",
+      "es": "Gemelo inferior",
+      "synonyms_es": []
+    },
+    "FMA22321": {
+      "en": "Quadratus femoris",
+      "es": "Cuadrado femoral",
+      "synonyms_es": []
+    },
+    "FMA22353": {
+      "en": "Sartorius",
+      "es": "Sartorio",
+      "synonyms_es": []
+    },
+    "FMA22357": {
+      "en": "Semitendinosus",
+      "es": "Semitendinoso",
+      "synonyms_es": []
+    },
+    "FMA22423": {
+      "en": "Tensor fasciae latae",
+      "es": "Tensor de la fascia lata",
+      "synonyms_es": []
+    },
+    "FMA22430": {
+      "en": "Rectus femoris",
+      "es": "Recto femoral",
+      "synonyms_es": []
+    },
+    "FMA22431": {
+      "en": "Vastus lateralis",
+      "es": "Vasto lateral",
+      "synonyms_es": []
+    },
+    "FMA22432": {
+      "en": "Vastus medialis",
+      "es": "Vasto medial",
+      "synonyms_es": []
+    },
+    "FMA22433": {
+      "en": "Vastus intermedius",
+      "es": "Vasto intermedio",
+      "synonyms_es": []
+    },
+    "FMA22438": {
+      "en": "Semimembranosus",
+      "es": "Semimembranoso",
+      "synonyms_es": []
+    },
+    "FMA22440": {
+      "en": "Pectineus",
+      "es": "Pectíneo",
+      "synonyms_es": []
+    },
+    "FMA22441": {
+      "en": "Adductor longus",
+      "es": "Aductor largo",
+      "synonyms_es": []
+    },
+    "FMA22442": {
+      "en": "Adductor brevis",
+      "es": "Aductor corto",
+      "synonyms_es": []
+    },
+    "FMA22443": {
+      "en": "Adductor magnus",
+      "es": "Aductor mayor",
+      "synonyms_es": []
+    },
+    "FMA22506": {
+      "en": "Descending genicular artery",
+      "es": "Arteria descendente de la rodilla",
+      "synonyms_es": []
+    },
+    "FMA22532": {
+      "en": "Tibialis anterior",
+      "es": "Tibial anterior",
+      "synonyms_es": []
+    },
+    "FMA22533": {
+      "en": "Extensor hallucis longus",
+      "es": "Extensor largo del dedo gordo",
+      "synonyms_es": []
+    },
+    "FMA22534": {
+      "en": "Extensor digitorum longus",
+      "es": "Extensor largo de los dedos",
+      "synonyms_es": []
+    },
+    "FMA22536": {
+      "en": "Middle genicular artery",
+      "es": "Arteria media de la rodilla",
+      "synonyms_es": []
+    },
+    "FMA22538": {
+      "en": "Fibularis tertius",
+      "es": "Fibular tercero",
+      "synonyms_es": [
+        "Peroneo tercero"
+      ]
+    },
+    "FMA22539": {
+      "en": "Fibularis longus",
+      "es": "Fibular largo",
+      "synonyms_es": [
+        "Peroneo largo"
+      ]
+    },
+    "FMA22540": {
+      "en": "Fibularis brevis",
+      "es": "Fibular corto",
+      "synonyms_es": [
+        "Peroneo corto"
+      ]
+    },
+    "FMA22542": {
+      "en": "Soleus",
+      "es": "Sóleo",
+      "synonyms_es": []
+    },
+    "FMA22543": {
+      "en": "Plantaris",
+      "es": "Plantar",
+      "synonyms_es": []
+    },
+    "FMA22586": {
+      "en": "Right medial superior genicular artery",
+      "es": "Arteria superior medial de la rodilla derecha",
+      "synonyms_es": []
+    },
+    "FMA22587": {
+      "en": "Left medial superior genicular artery",
+      "es": "Arteria superior medial de la rodilla izquierda",
+      "synonyms_es": []
+    },
+    "FMA22588": {
+      "en": "Right lateral superior genicular artery",
+      "es": "Arteria superior lateral de la rodilla derecha",
+      "synonyms_es": []
+    },
+    "FMA22589": {
+      "en": "Left lateral superior genicular artery",
+      "es": "Arteria superior lateral de la rodilla izquierda",
+      "synonyms_es": []
+    },
+    "FMA22590": {
+      "en": "Popliteus",
+      "es": "Poplíteo",
+      "synonyms_es": []
+    },
+    "FMA22593": {
+      "en": "Flexor hallucis longus",
+      "es": "Flexor largo del dedo gordo",
+      "synonyms_es": []
+    },
+    "FMA22653": {
+      "en": "Splenius capitis",
+      "es": "Esplenio de la cabeza",
+      "synonyms_es": []
+    },
+    "FMA22654": {
+      "en": "Axillary artery",
+      "es": "Arteria axilar",
+      "synonyms_es": []
+    },
+    "FMA22674": {
+      "en": "Lateral thoracic artery",
+      "es": "Arteria torácica lateral",
+      "synonyms_es": []
+    },
+    "FMA22677": {
+      "en": "Subscapular artery",
+      "es": "Arteria subescapular",
+      "synonyms_es": []
+    },
+    "FMA22680": {
+      "en": "Anterior circumflex humeral artery",
+      "es": "Arteria circunfleja humeral anterior",
+      "synonyms_es": []
+    },
+    "FMA22681": {
+      "en": "Splenius cervicis",
+      "es": "Esplenio del cuello",
+      "synonyms_es": []
+    },
+    "FMA22684": {
+      "en": "Posterior circumflex humeral artery",
+      "es": "Arteria circunfleja humeral posterior",
+      "synonyms_es": []
+    },
+    "FMA22689": {
+      "en": "Brachial artery",
+      "es": "Arteria braquial",
+      "synonyms_es": []
+    },
+    "FMA22695": {
+      "en": "Deep brachial artery",
+      "es": "Arteria braquial profunda",
+      "synonyms_es": []
+    },
+    "FMA22702": {
+      "en": "Iliocostalis lumborum",
+      "es": "Iliocostal lumbar",
+      "synonyms_es": []
+    },
+    "FMA22703": {
+      "en": "Iliocostalis thoracis",
+      "es": "Iliocostal torácico",
+      "synonyms_es": []
+    },
+    "FMA22704": {
+      "en": "Iliocostalis cervicis",
+      "es": "Iliocostal cervical",
+      "synonyms_es": []
+    },
+    "FMA22706": {
+      "en": "Superior ulnar collateral artery",
+      "es": "Arteria colateral ulnar superior",
+      "synonyms_es": []
+    },
+    "FMA22709": {
+      "en": "Longissimus thoracis",
+      "es": "Longísimo del tórax",
+      "synonyms_es": []
+    },
+    "FMA22710": {
+      "en": "Inferior ulnar collateral artery",
+      "es": "Arteria colateral ulnar inferior",
+      "synonyms_es": []
+    },
+    "FMA22711": {
+      "en": "Longissimus cervicis",
+      "es": "Longísimo del cuello",
+      "synonyms_es": []
+    },
+    "FMA22714": {
+      "en": "Longissimus capitis",
+      "es": "Longísimo de la cabeza",
+      "synonyms_es": []
+    },
+    "FMA22730": {
+      "en": "Radial artery",
+      "es": "Arteria radial",
+      "synonyms_es": []
+    },
+    "FMA22748": {
+      "en": "Radial recurrent artery",
+      "es": "Arteria recurrente radial",
+      "synonyms_es": []
+    },
+    "FMA22755": {
+      "en": "Dorsal carpal branch of radial artery",
+      "es": "Rama carpiana dorsal de la arteria radial",
+      "synonyms_es": []
+    },
+    "FMA22762": {
+      "en": "Arteria princeps pollicis",
+      "es": "Arteria principal del pulgar",
+      "synonyms_es": []
+    },
+    "FMA22763": {
+      "en": "Arteria radialis indicis",
+      "es": "Arteria radial del índice",
+      "synonyms_es": []
+    },
+    "FMA22765": {
+      "en": "Spinalis thoracis",
+      "es": "Espinoso del tórax",
+      "synonyms_es": []
+    },
+    "FMA22796": {
+      "en": "Ulnar artery",
+      "es": "Arteria ulnar",
+      "synonyms_es": [
+        "Arteria cubital"
+      ]
+    },
+    "FMA22800": {
+      "en": "Anterior ulnar recurrent artery",
+      "es": "Arteria recurrente ulnar anterior",
+      "synonyms_es": []
+    },
+    "FMA22803": {
+      "en": "Posterior ulnar recurrent artery",
+      "es": "Arteria recurrente ulnar posterior",
+      "synonyms_es": []
+    },
+    "FMA22806": {
+      "en": "Common interosseous artery",
+      "es": "Arteria interósea común",
+      "synonyms_es": []
+    },
+    "FMA22810": {
+      "en": "Anterior interosseous artery",
+      "es": "Arteria interósea anterior",
+      "synonyms_es": []
+    },
+    "FMA22820": {
+      "en": "Dorsal carpal branch of ulnar artery",
+      "es": "Rama carpiana dorsal de la arteria ulnar",
+      "synonyms_es": []
+    },
+    "FMA22828": {
+      "en": "Semispinalis thoracis",
+      "es": "Semiespinoso del tórax",
+      "synonyms_es": []
+    },
+    "FMA22829": {
+      "en": "Semispinalis cervicis",
+      "es": "Semiespinoso del cuello",
+      "synonyms_es": []
+    },
+    "FMA22830": {
+      "en": "Semispinalis capitis",
+      "es": "Semiespinoso de la cabeza",
+      "synonyms_es": []
+    },
+    "FMA22834": {
+      "en": "Superficial palmar arterial arch",
+      "es": "Arco palmar superficial",
+      "synonyms_es": []
+    },
+    "FMA22839": {
+      "en": "Right deep palmar arch",
+      "es": "Arco palmar profundo derecho",
+      "synonyms_es": []
+    },
+    "FMA22840": {
+      "en": "Left deep palmar arch",
+      "es": "Arco palmar profundo izquierdo",
+      "synonyms_es": []
+    },
+    "FMA22846": {
+      "en": "Interspinalis thoracis",
+      "es": "Interespinoso torácico",
+      "synonyms_es": []
+    },
+    "FMA22850": {
+      "en": "Lateral lumbar intertransversarius",
+      "es": "Intertransverso lateral lumbar",
+      "synonyms_es": []
+    },
+    "FMA22851": {
+      "en": "Medial lumbar intertransversarius",
+      "es": "Intertransverso medial lumbar",
+      "synonyms_es": []
+    },
+    "FMA22854": {
+      "en": "First common palmar digital artery",
+      "es": "Primera arteria digital palmar común",
+      "synonyms_es": []
+    },
+    "FMA22855": {
+      "en": "Second common palmar digital artery",
+      "es": "Segunda arteria digital palmar común",
+      "synonyms_es": []
+    },
+    "FMA22857": {
+      "en": "Lateral proper palmar digital artery of middle finger",
+      "es": "Arteria digital palmar propia lateral del dedo medio",
+      "synonyms_es": []
+    },
+    "FMA22863": {
+      "en": "Palmar metacarpal artery",
+      "es": "Arteria metacarpiana palmar",
+      "synonyms_es": []
+    },
+    "FMA22908": {
+      "en": "Basilic vein",
+      "es": "Vena basílica",
+      "synonyms_es": []
+    },
+    "FMA22911": {
+      "en": "Deep palmar venous arch",
+      "es": "Arco venoso palmar profundo",
+      "synonyms_es": []
+    },
+    "FMA22914": {
+      "en": "Superficial palmar venous arch",
+      "es": "Arco venoso palmar superficial",
+      "synonyms_es": []
+    },
+    "FMA22919": {
+      "en": "Palmar metacarpal vein",
+      "es": "Vena metacarpiana palmar",
+      "synonyms_es": []
+    },
+    "FMA22923": {
+      "en": "Common palmar digital vein",
+      "es": "Vena digital palmar común",
+      "synonyms_es": []
+    },
+    "FMA22927": {
+      "en": "Proper palmar digital vein of index finger",
+      "es": "Vena digital palmar propia del dedo índice",
+      "synonyms_es": []
+    },
+    "FMA22928": {
+      "en": "Proper palmar digital vein of middle finger",
+      "es": "Vena digital palmar propia del dedo medio",
+      "synonyms_es": []
+    },
+    "FMA22929": {
+      "en": "Proper palmar digital vein of ring finger",
+      "es": "Vena digital palmar propia del dedo anular",
+      "synonyms_es": []
+    },
+    "FMA22947": {
+      "en": "Radial vein",
+      "es": "Vena radial",
+      "synonyms_es": []
+    },
+    "FMA22950": {
+      "en": "Ulnar vein",
+      "es": "Vena ulnar",
+      "synonyms_es": [
+        "Vena cubital"
+      ]
+    },
+    "FMA22954": {
+      "en": "Dorsal metacarpal vein",
+      "es": "Vena metacarpiana dorsal",
+      "synonyms_es": []
+    },
+    "FMA22963": {
+      "en": "Median cubital vein",
+      "es": "Vena mediana del codo",
+      "synonyms_es": []
+    },
+    "FMA22967": {
+      "en": "Median antebrachial vein",
+      "es": "Vena mediana del antebrazo",
+      "synonyms_es": []
+    },
+    "FMA23046": {
+      "en": "Medial proper palmar digital artery of ring finger",
+      "es": "Arteria digital palmar propia medial del dedo anular",
+      "synonyms_es": []
+    },
+    "FMA23047": {
+      "en": "Medial proper palmar digital artery of index finger",
+      "es": "Arteria digital palmar propia medial del dedo índice",
+      "synonyms_es": []
+    },
+    "FMA23048": {
+      "en": "Lateral proper palmar digital artery of little finger",
+      "es": "Arteria digital palmar propia lateral del dedo meñique",
+      "synonyms_es": []
+    },
+    "FMA23062": {
+      "en": "Pectoral branch of thoraco-acromial artery",
+      "es": "Rama pectoral de la arteria toracoacromial",
+      "synonyms_es": []
+    },
+    "FMA23065": {
+      "en": "Acromial branch of thoraco-acromial artery",
+      "es": "Rama acromial de la arteria toracoacromial",
+      "synonyms_es": []
+    },
+    "FMA23067": {
+      "en": "Deltoid branch of thoraco-acromial artery",
+      "es": "Rama deltoidea de la arteria toracoacromial",
+      "synonyms_es": []
+    },
+    "FMA23082": {
+      "en": "Cervical rotator",
+      "es": "Rotador cervical",
+      "synonyms_es": []
+    },
+    "FMA23083": {
+      "en": "Thoracic rotator",
+      "es": "Rotador torácico",
+      "synonyms_es": []
+    },
+    "FMA23084": {
+      "en": "Lumbar rotator",
+      "es": "Rotador lumbar",
+      "synonyms_es": []
+    },
+    "FMA23113": {
+      "en": "Subscapular vein",
+      "es": "Vena subescapular",
+      "synonyms_es": []
+    },
+    "FMA23124": {
+      "en": "Middle collateral branch of right deep brachial artery",
+      "es": "Rama colateral media de la arteria braquial profunda derecha",
+      "synonyms_es": []
+    },
+    "FMA23125": {
+      "en": "Middle collateral branch of left deep brachial artery",
+      "es": "Rama colateral media de la arteria braquial profunda izquierda",
+      "synonyms_es": []
+    },
+    "FMA23126": {
+      "en": "Radial collateral branch of right deep brachial artery",
+      "es": "Rama colateral radial de la arteria braquial profunda derecha",
+      "synonyms_es": []
+    },
+    "FMA23127": {
+      "en": "Radial collateral branch of left deep brachial artery",
+      "es": "Rama colateral radial de la arteria braquial profunda izquierda",
+      "synonyms_es": []
+    },
+    "FMA23179": {
+      "en": "Circumflex scapular artery",
+      "es": "Arteria circunfleja de la escápula",
+      "synonyms_es": []
+    },
+    "FMA23706": {
+      "en": "Interosseous membrane of forearm",
+      "es": "Membrana interósea del antebrazo",
+      "synonyms_es": []
+    },
+    "FMA32519": {
+      "en": "Levator scapulae",
+      "es": "Elevador de la escápula",
+      "synonyms_es": []
+    },
+    "FMA32525": {
+      "en": "Rectus capitis posterior major",
+      "es": "Recto posterior mayor de la cabeza",
+      "synonyms_es": []
+    },
+    "FMA32526": {
+      "en": "Rectus capitis posterior minor",
+      "es": "Recto posterior menor de la cabeza",
+      "synonyms_es": []
+    },
+    "FMA32527": {
+      "en": "Obliquus capitis superior",
+      "es": "Oblicuo superior de la cabeza",
+      "synonyms_es": []
+    },
+    "FMA32528": {
+      "en": "Obliquus capitis inferior",
+      "es": "Oblicuo inferior de la cabeza",
+      "synonyms_es": []
+    },
+    "FMA32546": {
+      "en": "Infraspinatus",
+      "es": "Infraespinoso",
+      "synonyms_es": []
+    },
+    "FMA32549": {
+      "en": "Teres major",
+      "es": "Redondo mayor",
+      "synonyms_es": []
+    },
+    "FMA32550": {
+      "en": "Teres minor",
+      "es": "Redondo menor",
+      "synonyms_es": []
+    },
+    "FMA32555": {
+      "en": "Ascending part of trapezius",
+      "es": "Porción ascendente del trapecio",
+      "synonyms_es": []
+    },
+    "FMA32556": {
+      "en": "Transverse part of trapezius",
+      "es": "Porción transversa del trapecio",
+      "synonyms_es": []
+    },
+    "FMA32557": {
+      "en": "Descending part of trapezius",
+      "es": "Porción descendente del trapecio",
+      "synonyms_es": []
+    },
+    "FMA34677": {
+      "en": "Clavicular part of deltoid",
+      "es": "Porción clavicular del deltoides",
+      "synonyms_es": []
+    },
+    "FMA34678": {
+      "en": "Acromial part of deltoid",
+      "es": "Porción acromial del deltoides",
+      "synonyms_es": []
+    },
+    "FMA34679": {
+      "en": "Spinal part of deltoid",
+      "es": "Porción espinal del deltoides",
+      "synonyms_es": []
+    },
+    "FMA34687": {
+      "en": "Clavicular part of pectoralis major",
+      "es": "Porción clavicular del pectoral mayor",
+      "synonyms_es": []
+    },
+    "FMA34696": {
+      "en": "Sternocostal part of pectoralis major",
+      "es": "Porción esternocostal del pectoral mayor",
+      "synonyms_es": []
+    },
+    "FMA34699": {
+      "en": "Abdominal part of pectoralis major",
+      "es": "Porción abdominal del pectoral mayor",
+      "synonyms_es": []
+    },
+    "FMA35187": {
+      "en": "Interosseous membrane of leg",
+      "es": "Membrana interósea de la pierna",
+      "synonyms_es": []
+    },
+    "FMA37373": {
+      "en": "Abductor pollicis brevis",
+      "es": "Abductor corto del pulgar",
+      "synonyms_es": []
+    },
+    "FMA37378": {
+      "en": "Flexor pollicis brevis",
+      "es": "Flexor corto del pulgar",
+      "synonyms_es": []
+    },
+    "FMA37379": {
+      "en": "Opponens pollicis",
+      "es": "Oponente del pulgar",
+      "synonyms_es": []
+    },
+    "FMA37382": {
+      "en": "Abductor digiti minimi of hand",
+      "es": "Abductor del dedo meñique de la mano",
+      "synonyms_es": []
+    },
+    "FMA37383": {
+      "en": "Flexor digiti minimi brevis of hand",
+      "es": "Flexor corto del dedo meñique de la mano",
+      "synonyms_es": []
+    },
+    "FMA37384": {
+      "en": "Opponens digiti minimi of hand",
+      "es": "Oponente del dedo meñique de la mano",
+      "synonyms_es": []
+    },
+    "FMA37448": {
+      "en": "Abductor hallucis",
+      "es": "Abductor del dedo gordo",
+      "synonyms_es": []
+    },
+    "FMA37450": {
+      "en": "Flexor digitorum brevis",
+      "es": "Flexor corto de los dedos",
+      "synonyms_es": []
+    },
+    "FMA37451": {
+      "en": "Abductor digiti minimi of foot",
+      "es": "Abductor del dedo pequeño del pie",
+      "synonyms_es": []
+    },
+    "FMA37452": {
+      "en": "Flexor accessorius",
+      "es": "Cuadrado plantar",
+      "synonyms_es": [
+        "Flexor accesorio de los dedos"
+      ]
+    },
+    "FMA37455": {
+      "en": "Flexor digiti minimi brevis of foot",
+      "es": "Flexor corto del dedo pequeño del pie",
+      "synonyms_es": []
+    },
+    "FMA37479": {
+      "en": "First lumbrical of foot",
+      "es": "Primer lumbrical del pie",
+      "synonyms_es": []
+    },
+    "FMA37480": {
+      "en": "Second lumbrical of foot",
+      "es": "Segundo lumbrical del pie",
+      "synonyms_es": []
+    },
+    "FMA37481": {
+      "en": "Third lumbrical of foot",
+      "es": "Tercer lumbrical del pie",
+      "synonyms_es": []
+    },
+    "FMA37482": {
+      "en": "Fourth lumbrical of foot",
+      "es": "Cuarto lumbrical del pie",
+      "synonyms_es": []
+    },
+    "FMA37664": {
+      "en": "Coracobrachialis",
+      "es": "Coracobraquial",
+      "synonyms_es": []
+    },
+    "FMA37667": {
+      "en": "Brachialis",
+      "es": "Braquial",
+      "synonyms_es": []
+    },
+    "FMA37682": {
+      "en": "Short head of biceps brachii",
+      "es": "Cabeza corta del bíceps braquial",
+      "synonyms_es": []
+    },
+    "FMA37683": {
+      "en": "Long head of biceps brachii",
+      "es": "Cabeza larga del bíceps braquial",
+      "synonyms_es": []
+    },
+    "FMA37692": {
+      "en": "Long head of triceps brachii",
+      "es": "Cabeza larga del tríceps braquial",
+      "synonyms_es": []
+    },
+    "FMA37693": {
+      "en": "Medial head of triceps brachii",
+      "es": "Cabeza medial del tríceps braquial",
+      "synonyms_es": []
+    },
+    "FMA37694": {
+      "en": "Lateral head of triceps brachii",
+      "es": "Cabeza lateral del tríceps braquial",
+      "synonyms_es": []
+    },
+    "FMA37704": {
+      "en": "Anconeus",
+      "es": "Ancóneo",
+      "synonyms_es": []
+    },
+    "FMA37738": {
+      "en": "First plantar interosseous of foot",
+      "es": "Primer interóseo plantar del pie",
+      "synonyms_es": []
+    },
+    "FMA37739": {
+      "en": "Second plantar interosseous of foot",
+      "es": "Segundo interóseo plantar del pie",
+      "synonyms_es": []
+    },
+    "FMA37740": {
+      "en": "Third plantar interosseous of foot",
+      "es": "Tercer interóseo plantar del pie",
+      "synonyms_es": []
+    },
+    "FMA38453": {
+      "en": "Pronator quadratus",
+      "es": "Pronador cuadrado",
+      "synonyms_es": []
+    },
+    "FMA38459": {
+      "en": "Flexor carpi radialis",
+      "es": "Flexor radial del carpo",
+      "synonyms_es": [
+        "Palmar mayor"
+      ]
+    },
+    "FMA38462": {
+      "en": "Palmaris longus",
+      "es": "Palmar largo",
+      "synonyms_es": []
+    },
+    "FMA38469": {
+      "en": "Flexor digitorum superficialis",
+      "es": "Flexor superficial de los dedos",
+      "synonyms_es": []
+    },
+    "FMA38478": {
+      "en": "Flexor digitorum profundus",
+      "es": "Flexor profundo de los dedos",
+      "synonyms_es": []
+    },
+    "FMA38481": {
+      "en": "Flexor pollicis longus",
+      "es": "Flexor largo del pulgar",
+      "synonyms_es": []
+    },
+    "FMA38485": {
+      "en": "Brachioradialis",
+      "es": "Braquiorradial",
+      "synonyms_es": []
+    },
+    "FMA38494": {
+      "en": "Extensor carpi radialis longus",
+      "es": "Extensor radial largo del carpo",
+      "synonyms_es": []
+    },
+    "FMA38497": {
+      "en": "Extensor carpi radialis brevis",
+      "es": "Extensor radial corto del carpo",
+      "synonyms_es": []
+    },
+    "FMA38500": {
+      "en": "Extensor digitorum",
+      "es": "Extensor de los dedos",
+      "synonyms_es": []
+    },
+    "FMA38503": {
+      "en": "Extensor digiti minimi",
+      "es": "Extensor del dedo meñique",
+      "synonyms_es": []
+    },
+    "FMA38506": {
+      "en": "Extensor carpi ulnaris",
+      "es": "Extensor ulnar del carpo",
+      "synonyms_es": [
+        "Cubital posterior"
+      ]
+    },
+    "FMA38512": {
+      "en": "Supinator",
+      "es": "Supinador",
+      "synonyms_es": []
+    },
+    "FMA38515": {
+      "en": "Abductor pollicis longus",
+      "es": "Abductor largo del pulgar",
+      "synonyms_es": []
+    },
+    "FMA38518": {
+      "en": "Extensor pollicis brevis",
+      "es": "Extensor corto del pulgar",
+      "synonyms_es": []
+    },
+    "FMA38521": {
+      "en": "Extensor pollicis longus",
+      "es": "Extensor largo del pulgar",
+      "synonyms_es": []
+    },
+    "FMA38524": {
+      "en": "Extensor indicis",
+      "es": "Extensor del índice",
+      "synonyms_es": []
+    },
+    "FMA38558": {
+      "en": "Humeral head of pronator teres",
+      "es": "Cabeza humeral del pronador redondo",
+      "synonyms_es": []
+    },
+    "FMA38559": {
+      "en": "Ulnar head of pronator teres",
+      "es": "Cabeza ulnar del pronador redondo",
+      "synonyms_es": []
+    },
+    "FMA38615": {
+      "en": "Humeral head of flexor carpi ulnaris",
+      "es": "Cabeza humeral del flexor ulnar del carpo",
+      "synonyms_es": []
+    },
+    "FMA38616": {
+      "en": "Ulnar head of flexor carpi ulnaris",
+      "es": "Cabeza ulnar del flexor ulnar del carpo",
+      "synonyms_es": []
+    },
+    "FMA39988": {
+      "en": "Flexor retinaculum of wrist",
+      "es": "Retináculo de los músculos flexores de la muñeca",
+      "synonyms_es": []
+    },
+    "FMA43882": {
+      "en": "Gracilis",
+      "es": "Grácil",
+      "synonyms_es": []
+    },
+    "FMA43885": {
+      "en": "Adductor minimus",
+      "es": "Aductor mínimo",
+      "synonyms_es": []
+    },
+    "FMA43888": {
+      "en": "Inferior lateral genicular artery",
+      "es": "Arteria inferior lateral de la rodilla",
+      "synonyms_es": []
+    },
+    "FMA43889": {
+      "en": "Inferior medial genicular artery",
+      "es": "Arteria inferior medial de la rodilla",
+      "synonyms_es": []
+    },
+    "FMA43894": {
+      "en": "Anterior tibial artery",
+      "es": "Arteria tibial anterior",
+      "synonyms_es": []
+    },
+    "FMA43895": {
+      "en": "Posterior tibial artery",
+      "es": "Arteria tibial posterior",
+      "synonyms_es": []
+    },
+    "FMA43902": {
+      "en": "Anterior tibial recurrent artery",
+      "es": "Arteria recurrente tibial anterior",
+      "synonyms_es": []
+    },
+    "FMA43915": {
+      "en": "Dorsalis pedis artery",
+      "es": "Arteria dorsal del pie",
+      "synonyms_es": []
+    },
+    "FMA43925": {
+      "en": "Medial plantar artery",
+      "es": "Arteria plantar medial",
+      "synonyms_es": []
+    },
+    "FMA43926": {
+      "en": "Lateral plantar artery",
+      "es": "Arteria plantar lateral",
+      "synonyms_es": []
+    },
+    "FMA43933": {
+      "en": "Superficial medial plantar artery",
+      "es": "Arteria plantar medial superficial",
+      "synonyms_es": []
+    },
+    "FMA43942": {
+      "en": "Plantar arch",
+      "es": "Arco plantar",
+      "synonyms_es": []
+    },
+    "FMA43956": {
+      "en": "Plantar metatarsal artery",
+      "es": "Arteria metatarsiana plantar",
+      "synonyms_es": []
+    },
+    "FMA44248": {
+      "en": "Long plantar ligament",
+      "es": "Ligamento plantar largo",
+      "synonyms_es": []
+    },
+    "FMA44318": {
+      "en": "Superficial epigastric vein",
+      "es": "Vena epigástrica superficial",
+      "synonyms_es": []
+    },
+    "FMA44325": {
+      "en": "Medial circumflex femoral vein",
+      "es": "Vena circunfleja femoral medial",
+      "synonyms_es": []
+    },
+    "FMA44326": {
+      "en": "Lateral circumflex femoral vein",
+      "es": "Vena circunfleja femoral lateral",
+      "synonyms_es": []
+    },
+    "FMA44327": {
+      "en": "Popliteal vein",
+      "es": "Vena poplítea",
+      "synonyms_es": []
+    },
+    "FMA44331": {
+      "en": "Anterior tibial vein",
+      "es": "Vena tibial anterior",
+      "synonyms_es": []
+    },
+    "FMA44332": {
+      "en": "Posterior tibial vein",
+      "es": "Vena tibial posterior",
+      "synonyms_es": []
+    },
+    "FMA44333": {
+      "en": "Small saphenous vein",
+      "es": "Vena safena menor",
+      "synonyms_es": [
+        "Vena safena externa"
+      ]
+    },
+    "FMA44356": {
+      "en": "Dorsal venous arch of foot",
+      "es": "Arco venoso dorsal del pie",
+      "synonyms_es": []
+    },
+    "FMA44489": {
+      "en": "Plantar venous arch of foot",
+      "es": "Arco venoso plantar del pie",
+      "synonyms_es": []
+    },
+    "FMA44499": {
+      "en": "Tributary of plantar venous arch",
+      "es": "Tributaria del arco venoso plantar",
+      "synonyms_es": []
+    },
+    "FMA44504": {
+      "en": "Plantar metatarsal vein",
+      "es": "Vena metatarsiana plantar",
+      "synonyms_es": []
+    },
+    "FMA44558": {
+      "en": "Fibular vein",
+      "es": "Vena fibular",
+      "synonyms_es": [
+        "Vena peronea"
+      ]
+    },
+    "FMA44559": {
+      "en": "Genicular vein",
+      "es": "Vena de la rodilla",
+      "synonyms_es": []
+    },
+    "FMA44594": {
+      "en": "Arcuate artery",
+      "es": "Arteria arqueada",
+      "synonyms_es": []
+    },
+    "FMA44595": {
+      "en": "Lateral tarsal artery",
+      "es": "Arteria tarsiana lateral",
+      "synonyms_es": []
+    },
+    "FMA44660": {
+      "en": "Dorsal digital artery of foot",
+      "es": "Arteria digital dorsal del pie",
+      "synonyms_es": []
+    },
+    "FMA45738": {
+      "en": "Platysma",
+      "es": "Platisma",
+      "synonyms_es": [
+        "Cutáneo del cuello"
+      ]
+    },
+    "FMA45887": {
+      "en": "Long head of biceps femoris",
+      "es": "Cabeza larga del bíceps femoral",
+      "synonyms_es": []
+    },
+    "FMA45890": {
+      "en": "Short head of biceps femoris",
+      "es": "Cabeza corta del bíceps femoral",
+      "synonyms_es": []
+    },
+    "FMA45956": {
+      "en": "Medial head of gastrocnemius",
+      "es": "Cabeza medial del gastrocnemio",
+      "synonyms_es": []
+    },
+    "FMA45959": {
+      "en": "Lateral head of gastrocnemius",
+      "es": "Cabeza lateral del gastrocnemio",
+      "synonyms_es": []
+    },
+    "FMA45969": {
+      "en": "Medial head of flexor hallucis brevis",
+      "es": "Cabeza medial del flexor corto del dedo gordo",
+      "synonyms_es": []
+    },
+    "FMA45970": {
+      "en": "Lateral head of flexor hallucis brevis",
+      "es": "Cabeza lateral del flexor corto del dedo gordo",
+      "synonyms_es": []
+    },
+    "FMA46014": {
+      "en": "Oblique head of adductor hallucis",
+      "es": "Cabeza oblicua del aductor del dedo gordo",
+      "synonyms_es": []
+    },
+    "FMA46015": {
+      "en": "Transverse head of adductor hallucis",
+      "es": "Cabeza transversa del aductor del dedo gordo",
+      "synonyms_es": []
+    },
+    "FMA46104": {
+      "en": "Superficial head of flexor pollicis brevis",
+      "es": "Cabeza superficial del flexor corto del pulgar",
+      "synonyms_es": []
+    },
+    "FMA46119": {
+      "en": "Oblique head of adductor pollicis",
+      "es": "Cabeza oblicua del aductor del pulgar",
+      "synonyms_es": []
+    },
+    "FMA46120": {
+      "en": "Transverse head of adductor pollicis",
+      "es": "Cabeza transversa del aductor del pulgar",
+      "synonyms_es": []
+    },
+    "FMA46280": {
+      "en": "Superior oblique part of longus colli",
+      "es": "Porción oblicua superior del largo del cuello",
+      "synonyms_es": []
+    },
+    "FMA46281": {
+      "en": "Inferior oblique part of longus colli",
+      "es": "Porción oblicua inferior del largo del cuello",
+      "synonyms_es": []
+    },
+    "FMA46282": {
+      "en": "Vertical intermediate part of longus colli",
+      "es": "Porción vertical intermedia del largo del cuello",
+      "synonyms_es": []
+    },
+    "FMA46291": {
+      "en": "Digastric",
+      "es": "Digástrico",
+      "synonyms_es": []
+    },
+    "FMA46308": {
+      "en": "Longus capitis",
+      "es": "Largo de la cabeza",
+      "synonyms_es": []
+    },
+    "FMA46312": {
+      "en": "Rectus capitis anterior",
+      "es": "Recto anterior de la cabeza",
+      "synonyms_es": []
+    },
+    "FMA46316": {
+      "en": "Rectus capitis lateralis",
+      "es": "Recto lateral de la cabeza",
+      "synonyms_es": []
+    },
+    "FMA46320": {
+      "en": "Mylohyoid",
+      "es": "Milohioideo",
+      "synonyms_es": []
+    },
+    "FMA46325": {
+      "en": "Geniohyoid",
+      "es": "Genihioideo",
+      "synonyms_es": []
+    },
+    "FMA46442": {
+      "en": "Tendinous arch of levator ani",
+      "es": "Arco tendinoso del elevador del ano",
+      "synonyms_es": []
+    },
+    "FMA46576": {
+      "en": "Posterior crico-arytenoid",
+      "es": "Cricoaritenoideo posterior",
+      "synonyms_es": []
+    },
+    "FMA46579": {
+      "en": "Lateral crico-arytenoid",
+      "es": "Cricoaritenoideo lateral",
+      "synonyms_es": []
+    },
+    "FMA46582": {
+      "en": "Transverse arytenoid",
+      "es": "Aritenoideo transverso",
+      "synonyms_es": []
+    },
+    "FMA46583": {
+      "en": "Oblique arytenoid",
+      "es": "Aritenoideo oblicuo",
+      "synonyms_es": []
+    },
+    "FMA46588": {
+      "en": "Thyro-arytenoid",
+      "es": "Tiroaritenoideo",
+      "synonyms_es": []
+    },
+    "FMA46591": {
+      "en": "Vocalis",
+      "es": "Vocal",
+      "synonyms_es": []
+    },
+    "FMA46602": {
+      "en": "Aryepiglotticus",
+      "es": "Ariepiglótico",
+      "synonyms_es": []
+    },
+    "FMA46609": {
+      "en": "Straight part of cricothyroid",
+      "es": "Porción recta del cricotiroideo",
+      "synonyms_es": []
+    },
+    "FMA46610": {
+      "en": "Oblique part of cricothyroid",
+      "es": "Porción oblicua del cricotiroideo",
+      "synonyms_es": []
+    },
+    "FMA46621": {
+      "en": "Superior pharyngeal constrictor",
+      "es": "Constrictor superior de la faringe",
+      "synonyms_es": []
+    },
+    "FMA46622": {
+      "en": "Middle pharyngeal constrictor",
+      "es": "Constrictor medio de la faringe",
+      "synonyms_es": []
+    },
+    "FMA46623": {
+      "en": "Inferior pharyngeal constrictor",
+      "es": "Constrictor inferior de la faringe",
+      "synonyms_es": []
+    },
+    "FMA46664": {
+      "en": "Stylopharyngeus",
+      "es": "Estilofaríngeo",
+      "synonyms_es": []
+    },
+    "FMA46665": {
+      "en": "Salpingopharyngeus",
+      "es": "Salpingofaríngeo",
+      "synonyms_es": []
+    },
+    "FMA46666": {
+      "en": "Palatopharyngeus",
+      "es": "Palatofaríngeo",
+      "synonyms_es": []
+    },
+    "FMA46690": {
+      "en": "Genioglossus",
+      "es": "Geniogloso",
+      "synonyms_es": []
+    },
+    "FMA46691": {
+      "en": "Hyoglossus",
+      "es": "Hiogloso",
+      "synonyms_es": []
+    },
+    "FMA46727": {
+      "en": "Levator veli palatini",
+      "es": "Elevador del velo del paladar",
+      "synonyms_es": []
+    },
+    "FMA46730": {
+      "en": "Tensor veli palatini",
+      "es": "Tensor del velo del paladar",
+      "synonyms_es": []
+    },
+    "FMA46733": {
+      "en": "Uvular muscle",
+      "es": "Músculo de la úvula",
+      "synonyms_es": []
+    },
+    "FMA49035": {
+      "en": "Superior rectus",
+      "es": "Recto superior del ojo",
+      "synonyms_es": []
+    },
+    "FMA49036": {
+      "en": "Inferior rectus",
+      "es": "Recto inferior del ojo",
+      "synonyms_es": []
+    },
+    "FMA49037": {
+      "en": "Medial rectus",
+      "es": "Recto medial del ojo",
+      "synonyms_es": []
+    },
+    "FMA49038": {
+      "en": "Lateral rectus",
+      "es": "Recto lateral del ojo",
+      "synonyms_es": []
+    },
+    "FMA49039": {
+      "en": "Superior oblique",
+      "es": "Oblicuo superior del ojo",
+      "synonyms_es": []
+    },
+    "FMA49040": {
+      "en": "Inferior oblique",
+      "es": "Oblicuo inferior del ojo",
+      "synonyms_es": []
+    },
+    "FMA49041": {
+      "en": "Levator palpebrae superioris",
+      "es": "Elevador del párpado superior",
+      "synonyms_es": []
+    },
+    "FMA49065": {
+      "en": "Trochlea of superior oblique",
+      "es": "Tróclea del oblicuo superior",
+      "synonyms_es": []
+    },
+    "FMA49071": {
+      "en": "Common tendinous ring",
+      "es": "Anillo tendinoso común",
+      "synonyms_es": []
+    },
+    "FMA49143": {
+      "en": "Check ligament of lateral rectus",
+      "es": "Ligamento de contención del recto lateral",
+      "synonyms_es": []
+    },
+    "FMA49146": {
+      "en": "Check ligament of medial rectus",
+      "es": "Ligamento de contención del recto medial",
+      "synonyms_es": []
+    },
+    "FMA49868": {
+      "en": "Ophthalmic artery",
+      "es": "Arteria oftálmica",
+      "synonyms_es": []
+    },
+    "FMA49908": {
+      "en": "Superior pulmonary venous tree",
+      "es": "Árbol venoso pulmonar superior",
+      "synonyms_es": []
+    },
+    "FMA49910": {
+      "en": "Inferior pulmonary venous tree",
+      "es": "Árbol venoso pulmonar inferior",
+      "synonyms_es": []
+    },
+    "FMA50028": {
+      "en": "Anterior cerebral artery",
+      "es": "Arteria cerebral anterior",
+      "synonyms_es": []
+    },
+    "FMA50084": {
+      "en": "Posterior communicating artery",
+      "es": "Arteria comunicante posterior",
+      "synonyms_es": []
+    },
+    "FMA50087": {
+      "en": "Anterior choroidal artery",
+      "es": "Arteria coroidea anterior",
+      "synonyms_es": []
+    },
+    "FMA50119": {
+      "en": "Branch of anterior choroidal artery to posterior limb of internal capsule",
+      "es": "Rama de la arteria coroidea anterior para el brazo posterior de la cápsula interna",
+      "synonyms_es": []
+    },
+    "FMA50169": {
+      "en": "Anterior communicating artery",
+      "es": "Arteria comunicante anterior",
+      "synonyms_es": []
+    },
+    "FMA50328": {
+      "en": "Medial frontobasal artery",
+      "es": "Arteria frontobasal medial",
+      "synonyms_es": []
+    },
+    "FMA50330": {
+      "en": "Callosomarginal artery",
+      "es": "Arteria callosomarginal",
+      "synonyms_es": []
+    },
+    "FMA50333": {
+      "en": "Intermediomedial branch of callosomarginal artery",
+      "es": "Rama intermediomedial de la arteria callosomarginal",
+      "synonyms_es": []
+    },
+    "FMA50334": {
+      "en": "Posteromedial branch of callosomarginal artery",
+      "es": "Rama posteromedial de la arteria callosomarginal",
+      "synonyms_es": []
+    },
+    "FMA50336": {
+      "en": "Paracentral branch of callosomarginal artery",
+      "es": "Rama paracentral de la arteria callosomarginal",
+      "synonyms_es": []
+    },
+    "FMA50337": {
+      "en": "Pericallosal artery",
+      "es": "Arteria pericallosa",
+      "synonyms_es": []
+    },
+    "FMA50339": {
+      "en": "Precuneal branch of pericallosal artery",
+      "es": "Rama precuneal de la arteria pericallosa",
+      "synonyms_es": []
+    },
+    "FMA50365": {
+      "en": "Sphenoid part of middle cerebral artery",
+      "es": "Parte esfenoidal de la arteria cerebral media",
+      "synonyms_es": []
+    },
+    "FMA50368": {
+      "en": "Insular part of middle cerebral artery",
+      "es": "Parte insular de la arteria cerebral media",
+      "synonyms_es": []
+    },
+    "FMA50376": {
+      "en": "Anterolateral central branch of middle cerebral artery",
+      "es": "Rama central anterolateral de la arteria cerebral media",
+      "synonyms_es": []
+    },
+    "FMA50379": {
+      "en": "Polar temporal artery",
+      "es": "Arteria temporal polar",
+      "synonyms_es": []
+    },
+    "FMA50382": {
+      "en": "Anterior temporal artery",
+      "es": "Arteria temporal anterior",
+      "synonyms_es": []
+    },
+    "FMA50427": {
+      "en": "Hypothalamic branch of posterior communicating artery",
+      "es": "Rama hipotalámica de la arteria comunicante posterior",
+      "synonyms_es": []
+    },
+    "FMA50437": {
+      "en": "Prefrontal artery",
+      "es": "Arteria prefrontal",
+      "synonyms_es": []
+    },
+    "FMA50442": {
+      "en": "Lateral frontobasal artery",
+      "es": "Arteria frontobasal lateral",
+      "synonyms_es": []
+    },
+    "FMA50466": {
+      "en": "Middle temporal branch of middle cerebral artery",
+      "es": "Rama temporal media de la arteria cerebral media",
+      "synonyms_es": []
+    },
+    "FMA50469": {
+      "en": "Posterior temporal branch of middle cerebral artery",
+      "es": "Rama temporal posterior de la arteria cerebral media",
+      "synonyms_es": []
+    },
+    "FMA50472": {
+      "en": "Temporo-occipital branch of middle cerebral artery",
+      "es": "Rama temporooccipital de la arteria cerebral media",
+      "synonyms_es": []
+    },
+    "FMA50475": {
+      "en": "Branch of middle cerebral artery to angular gyrus",
+      "es": "Rama de la arteria cerebral media para el giro angular",
+      "synonyms_es": []
+    },
+    "FMA50479": {
+      "en": "Artery of precentral sulcus",
+      "es": "Arteria del surco precentral",
+      "synonyms_es": []
+    },
+    "FMA50482": {
+      "en": "Artery of postcentral sulcus",
+      "es": "Arteria del surco poscentral",
+      "synonyms_es": []
+    },
+    "FMA50485": {
+      "en": "Anterior parietal artery",
+      "es": "Arteria parietal anterior",
+      "synonyms_es": []
+    },
+    "FMA50488": {
+      "en": "Posterior parietal artery",
+      "es": "Arteria parietal posterior",
+      "synonyms_es": []
+    },
+    "FMA50518": {
+      "en": "Posterior inferior cerebellar artery",
+      "es": "Arteria cerebelosa inferior posterior",
+      "synonyms_es": []
+    },
+    "FMA50531": {
+      "en": "Anterior spinal artery",
+      "es": "Arteria espinal anterior",
+      "synonyms_es": []
+    },
+    "FMA50542": {
+      "en": "Basilar artery",
+      "es": "Arteria basilar",
+      "synonyms_es": []
+    },
+    "FMA50544": {
+      "en": "Anterior inferior cerebellar artery",
+      "es": "Arteria cerebelosa inferior anterior",
+      "synonyms_es": []
+    },
+    "FMA50564": {
+      "en": "Medial branch of pontine artery",
+      "es": "Rama medial de la arteria pontina",
+      "synonyms_es": []
+    },
+    "FMA50565": {
+      "en": "Lateral branch of pontine artery",
+      "es": "Rama lateral de la arteria pontina",
+      "synonyms_es": []
+    },
+    "FMA50573": {
+      "en": "Superior cerebellar artery",
+      "es": "Arteria cerebelosa superior",
+      "synonyms_es": []
+    },
+    "FMA50578": {
+      "en": "Lateral branch of right superior cerebellar artery",
+      "es": "Rama lateral de la arteria cerebelosa superior derecha",
+      "synonyms_es": []
+    },
+    "FMA50579": {
+      "en": "Lateral branch of left superior cerebellar artery",
+      "es": "Rama lateral de la arteria cerebelosa superior izquierda",
+      "synonyms_es": []
+    },
+    "FMA50580": {
+      "en": "Medial branch of superior cerebellar artery",
+      "es": "Rama medial de la arteria cerebelosa superior",
+      "synonyms_es": []
+    },
+    "FMA50587": {
+      "en": "Posteromedial central branch of posterior cerebral artery",
+      "es": "Rama central posteromedial de la arteria cerebral posterior",
+      "synonyms_es": []
+    },
+    "FMA50590": {
+      "en": "Precommunicating part of posterior cerebral artery",
+      "es": "Parte precomunicante de la arteria cerebral posterior",
+      "synonyms_es": []
+    },
+    "FMA50591": {
+      "en": "Postcommunicating part of posterior cerebral artery",
+      "es": "Parte poscomunicante de la arteria cerebral posterior",
+      "synonyms_es": []
+    },
+    "FMA50624": {
+      "en": "Thalamoperforating artery",
+      "es": "Arteria talamoperforante",
+      "synonyms_es": []
+    },
+    "FMA50629": {
+      "en": "Thalamogeniculate artery",
+      "es": "Arteria talamogeniculada",
+      "synonyms_es": []
+    },
+    "FMA50630": {
+      "en": "Posterior medial choroidal artery",
+      "es": "Arteria coroidea posterior medial",
+      "synonyms_es": []
+    },
+    "FMA50633": {
+      "en": "Lateral occipital artery",
+      "es": "Arteria occipital lateral",
+      "synonyms_es": []
+    },
+    "FMA50638": {
+      "en": "Medial occipital artery",
+      "es": "Arteria occipital medial",
+      "synonyms_es": []
+    },
+    "FMA50648": {
+      "en": "Anterior temporal branch of lateral occipital artery",
+      "es": "Rama temporal anterior de la arteria occipital lateral",
+      "synonyms_es": []
+    },
+    "FMA50649": {
+      "en": "Middle temporal branch of lateral occipital artery",
+      "es": "Rama temporal media de la arteria occipital lateral",
+      "synonyms_es": []
+    },
+    "FMA50652": {
+      "en": "Splenial artery",
+      "es": "Arteria esplenial",
+      "synonyms_es": []
+    },
+    "FMA50695": {
+      "en": "Superior vermian branch of medial branch of superior cerebellar artery",
+      "es": "Rama vermiana superior de la rama medial de la arteria cerebelosa superior",
+      "synonyms_es": []
+    },
+    "FMA50735": {
+      "en": "Hepatic portal vein",
+      "es": "Vena porta hepática",
+      "synonyms_es": []
+    },
+    "FMA50737": {
+      "en": "Celiac artery",
+      "es": "Arteria celíaca",
+      "synonyms_es": []
+    },
+    "FMA50863": {
+      "en": "Optic nerve",
+      "es": "Nervio óptico",
+      "synonyms_es": []
+    },
+    "FMA50865": {
+      "en": "Trochlear nerve",
+      "es": "Nervio troclear",
+      "synonyms_es": []
+    },
+    "FMA51041": {
+      "en": "Deep femoral vein",
+      "es": "Vena femoral profunda",
+      "synonyms_es": []
+    },
+    "FMA51048": {
+      "en": "Iliotibial tract",
+      "es": "Tracto iliotibial",
+      "synonyms_es": []
+    },
+    "FMA51061": {
+      "en": "Calcaneal tendon",
+      "es": "Tendón calcáneo",
+      "synonyms_es": [
+        "Tendón de Aquiles"
+      ]
+    },
+    "FMA51071": {
+      "en": "Flexor digitorum longus",
+      "es": "Flexor largo de los dedos",
+      "synonyms_es": []
+    },
+    "FMA51099": {
+      "en": "Tibialis posterior",
+      "es": "Tibial posterior",
+      "synonyms_es": []
+    },
+    "FMA51141": {
+      "en": "Extensor hallucis brevis",
+      "es": "Extensor corto del dedo gordo",
+      "synonyms_es": []
+    },
+    "FMA52572": {
+      "en": "Superior branch of oculomotor nerve",
+      "es": "Ramo superior del nervio oculomotor",
+      "synonyms_es": []
+    },
+    "FMA52573": {
+      "en": "Inferior branch of oculomotor nerve",
+      "es": "Ramo inferior del nervio oculomotor",
+      "synonyms_es": []
+    },
+    "FMA52621": {
+      "en": "Ophthalmic nerve",
+      "es": "Nervio oftálmico",
+      "synonyms_es": []
+    },
+    "FMA52628": {
+      "en": "Lacrimal nerve",
+      "es": "Nervio lagrimal",
+      "synonyms_es": []
+    },
+    "FMA52638": {
+      "en": "Frontal nerve",
+      "es": "Nervio frontal",
+      "synonyms_es": []
+    },
+    "FMA52642": {
+      "en": "Supratrochlear nerve",
+      "es": "Nervio supratroclear",
+      "synonyms_es": []
+    },
+    "FMA52655": {
+      "en": "Supra-orbital nerve",
+      "es": "Nervio supraorbitario",
+      "synonyms_es": []
+    },
+    "FMA52668": {
+      "en": "Nasociliary nerve",
+      "es": "Nervio nasociliar",
+      "synonyms_es": []
+    },
+    "FMA52672": {
+      "en": "Communicating branch of nasociliary nerve with ciliary ganglion",
+      "es": "Ramo comunicante del nervio nasociliar con el ganglio ciliar",
+      "synonyms_es": []
+    },
+    "FMA52675": {
+      "en": "Anterior ethmoidal nerve",
+      "es": "Nervio etmoidal anterior",
+      "synonyms_es": []
+    },
+    "FMA52691": {
+      "en": "Long ciliary nerve",
+      "es": "Nervio ciliar largo",
+      "synonyms_es": []
+    },
+    "FMA52693": {
+      "en": "Infratrochlear nerve",
+      "es": "Nervio infratroclear",
+      "synonyms_es": []
+    },
+    "FMA52714": {
+      "en": "Posterior ethmoidal nerve",
+      "es": "Nervio etmoidal posterior",
+      "synonyms_es": []
+    },
+    "FMA52781": {
+      "en": "External ear",
+      "es": "Oreja",
+      "synonyms_es": [
+        "Pabellón auricular"
+      ]
+    },
+    "FMA54158": {
+      "en": "Tendon of levator palpebrae superioris",
+      "es": "Tendón del elevador del párpado superior",
+      "synonyms_es": []
+    },
+    "FMA54237": {
+      "en": "Eyebrow",
+      "es": "Ceja",
+      "synonyms_es": []
+    },
+    "FMA54241": {
+      "en": "Hair of head",
+      "es": "Cabello",
+      "synonyms_es": []
+    },
+    "FMA54319": {
+      "en": "Pubic hair",
+      "es": "Vello púbico",
+      "synonyms_es": []
+    },
+    "FMA54640": {
+      "en": "Tongue",
+      "es": "Lengua",
+      "synonyms_es": []
+    },
+    "FMA55077": {
+      "en": "Pharyngeal raphe",
+      "es": "Rafe faríngeo",
+      "synonyms_es": []
+    },
+    "FMA55093": {
+      "en": "Submandibular gland",
+      "es": "Glándula submandibular",
+      "synonyms_es": []
+    },
+    "FMA55099": {
+      "en": "Thyroid cartilage",
+      "es": "Cartílago tiroides",
+      "synonyms_es": []
+    },
+    "FMA55109": {
+      "en": "Arytenoid cartilage",
+      "es": "Cartílago aritenoides",
+      "synonyms_es": []
+    },
+    "FMA55110": {
+      "en": "Corniculate cartilage",
+      "es": "Cartílago corniculado",
+      "synonyms_es": []
+    },
+    "FMA55111": {
+      "en": "Cuneiform cartilage",
+      "es": "Cartílago cuneiforme",
+      "synonyms_es": []
+    },
+    "FMA55130": {
+      "en": "Epiglottis",
+      "es": "Epiglotis",
+      "synonyms_es": []
+    },
+    "FMA55132": {
+      "en": "Thyrohyoid membrane",
+      "es": "Membrana tirohioidea",
+      "synonyms_es": []
+    },
+    "FMA55138": {
+      "en": "Median thyrohyoid ligament",
+      "es": "Ligamento tirohioideo medio",
+      "synonyms_es": []
+    },
+    "FMA55139": {
+      "en": "Lateral thyrohyoid ligament",
+      "es": "Ligamento tirohioideo lateral",
+      "synonyms_es": []
+    },
+    "FMA55227": {
+      "en": "Hyo-epiglottic ligament",
+      "es": "Ligamento hioepiglótico",
+      "synonyms_es": []
+    },
+    "FMA55230": {
+      "en": "Thyro-epiglottic ligament",
+      "es": "Ligamento tiroepiglótico",
+      "synonyms_es": []
+    },
+    "FMA55237": {
+      "en": "Median cricothyroid ligament",
+      "es": "Ligamento cricotiroideo medio",
+      "synonyms_es": []
+    },
+    "FMA55244": {
+      "en": "Vocal ligament",
+      "es": "Ligamento vocal",
+      "synonyms_es": []
+    },
+    "FMA55250": {
+      "en": "Conus elasticus",
+      "es": "Cono elástico",
+      "synonyms_es": []
+    },
+    "FMA55618": {
+      "en": "Pterygomandibular raphe",
+      "es": "Rafe pterigomandibular",
+      "synonyms_es": []
+    },
+    "FMA55714": {
+      "en": "Secondary upper canine tooth",
+      "es": "Canino superior permanente",
+      "synonyms_es": []
+    },
+    "FMA55715": {
+      "en": "Secondary lower canine tooth",
+      "es": "Canino inferior permanente",
+      "synonyms_es": []
+    },
+    "FMA55722": {
+      "en": "Secondary upper central incisor tooth",
+      "es": "Incisivo central superior permanente",
+      "synonyms_es": []
+    },
+    "FMA55723": {
+      "en": "Secondary lower central incisor tooth",
+      "es": "Incisivo central inferior permanente",
+      "synonyms_es": []
+    },
+    "FMA55724": {
+      "en": "Secondary upper lateral incisor tooth",
+      "es": "Incisivo lateral superior permanente",
+      "synonyms_es": []
+    },
+    "FMA55725": {
+      "en": "Secondary lower lateral incisor tooth",
+      "es": "Incisivo lateral inferior permanente",
+      "synonyms_es": []
+    },
+    "FMA55801": {
+      "en": "First maxillary premolar tooth",
+      "es": "Primer premolar superior",
+      "synonyms_es": []
+    },
+    "FMA55802": {
+      "en": "Second maxillary premolar tooth",
+      "es": "Segundo premolar superior",
+      "synonyms_es": []
+    },
+    "FMA55803": {
+      "en": "First mandibular premolar tooth",
+      "es": "Primer premolar inferior",
+      "synonyms_es": []
+    },
+    "FMA55804": {
+      "en": "Second mandibular premolar tooth",
+      "es": "Segundo premolar inferior",
+      "synonyms_es": []
+    },
+    "FMA55811": {
+      "en": "Secondary first upper molar tooth",
+      "es": "Primer molar superior permanente",
+      "synonyms_es": []
+    },
+    "FMA55812": {
+      "en": "Secondary second upper molar tooth",
+      "es": "Segundo molar superior permanente",
+      "synonyms_es": []
+    },
+    "FMA55814": {
+      "en": "Secondary first mandibular molar tooth",
+      "es": "Primer molar inferior permanente",
+      "synonyms_es": []
+    },
+    "FMA55815": {
+      "en": "Secondary second mandibular molar tooth",
+      "es": "Segundo molar inferior permanente",
+      "synonyms_es": []
+    },
+    "FMA58078": {
+      "en": "Anterior chamber of eyeball",
+      "es": "Cámara anterior del globo ocular",
+      "synonyms_es": []
+    },
+    "FMA58235": {
+      "en": "Iris",
+      "es": "Iris",
+      "synonyms_es": []
+    },
+    "FMA58238": {
+      "en": "Cornea",
+      "es": "Córnea",
+      "synonyms_es": []
+    },
+    "FMA58241": {
+      "en": "Lens",
+      "es": "Cristalino",
+      "synonyms_es": []
+    },
+    "FMA58245": {
+      "en": "Lacrimal canaliculus",
+      "es": "Canalículo lagrimal",
+      "synonyms_es": []
+    },
+    "FMA58269": {
+      "en": "Sclera",
+      "es": "Esclera",
+      "synonyms_es": [
+        "Esclerótica"
+      ]
+    },
+    "FMA58298": {
+      "en": "Choroid",
+      "es": "Coroides",
+      "synonyms_es": []
+    },
+    "FMA58431": {
+      "en": "Corona ciliaris",
+      "es": "Corona ciliar",
+      "synonyms_es": []
+    },
+    "FMA58604": {
+      "en": "Optic part of retina",
+      "es": "Porción óptica de la retina",
+      "synonyms_es": []
+    },
+    "FMA58827": {
+      "en": "Vitreous body",
+      "es": "Cuerpo vítreo",
+      "synonyms_es": []
+    },
+    "FMA58838": {
+      "en": "Suspensory ligament of lens",
+      "es": "Ligamento suspensorio del cristalino",
+      "synonyms_es": []
+    },
+    "FMA59087": {
+      "en": "Tarsal plate of upper eyelid",
+      "es": "Tarso del párpado superior",
+      "synonyms_es": []
+    },
+    "FMA59088": {
+      "en": "Tarsal plate of lower eyelid",
+      "es": "Tarso del párpado inferior",
+      "synonyms_es": []
+    },
+    "FMA59101": {
+      "en": "Lacrimal gland",
+      "es": "Glándula lagrimal",
+      "synonyms_es": []
+    },
+    "FMA59402": {
+      "en": "Lacrimal lake",
+      "es": "Lago lagrimal",
+      "synonyms_es": []
+    },
+    "FMA59503": {
+      "en": "Septal nasal cartilage",
+      "es": "Cartílago del tabique nasal",
+      "synonyms_es": []
+    },
+    "FMA59504": {
+      "en": "Major alar cartilage",
+      "es": "Cartílago alar mayor",
+      "synonyms_es": []
+    },
+    "FMA59511": {
+      "en": "Lateral nasal cartilage",
+      "es": "Cartílago nasal lateral",
+      "synonyms_es": []
+    },
+    "FMA59763": {
+      "en": "Maxillary gingiva",
+      "es": "Encía maxilar",
+      "synonyms_es": []
+    },
+    "FMA59764": {
+      "en": "Mandibular gingiva",
+      "es": "Encía mandibular",
+      "synonyms_es": []
+    },
+    "FMA59791": {
+      "en": "Sublingual gland",
+      "es": "Glándula sublingual",
+      "synonyms_es": []
+    },
+    "FMA59816": {
+      "en": "Lip",
+      "es": "Labio",
+      "synonyms_es": []
+    },
+    "FMA61833": {
+      "en": "Caudate nucleus",
+      "es": "Núcleo caudado",
+      "synonyms_es": []
+    },
+    "FMA61834": {
+      "en": "Putamen",
+      "es": "Putamen",
+      "synonyms_es": []
+    },
+    "FMA61835": {
+      "en": "Globus pallidus",
+      "es": "Globo pálido",
+      "synonyms_es": []
+    },
+    "FMA61841": {
+      "en": "Amygdala",
+      "es": "Cuerpo amigdalino",
+      "synonyms_es": []
+    },
+    "FMA61842": {
+      "en": "Septum of telencephalon",
+      "es": "Septo del telencéfalo",
+      "synonyms_es": []
+    },
+    "FMA61857": {
+      "en": "Superior frontal gyrus",
+      "es": "Giro frontal superior",
+      "synonyms_es": []
+    },
+    "FMA61859": {
+      "en": "Middle frontal gyrus",
+      "es": "Giro frontal medio",
+      "synonyms_es": []
+    },
+    "FMA61860": {
+      "en": "Inferior frontal gyrus",
+      "es": "Giro frontal inferior",
+      "synonyms_es": []
+    },
+    "FMA61894": {
+      "en": "Precentral gyrus",
+      "es": "Giro precentral",
+      "synonyms_es": []
+    },
+    "FMA61896": {
+      "en": "Postcentral gyrus",
+      "es": "Giro poscentral",
+      "synonyms_es": []
+    },
+    "FMA61897": {
+      "en": "Supramarginal gyrus",
+      "es": "Giro supramarginal",
+      "synonyms_es": []
+    },
+    "FMA61898": {
+      "en": "Angular gyrus",
+      "es": "Giro angular",
+      "synonyms_es": []
+    },
+    "FMA61899": {
+      "en": "Superior parietal lobule",
+      "es": "Lobulillo parietal superior",
+      "synonyms_es": []
+    },
+    "FMA61906": {
+      "en": "Middle temporal gyrus",
+      "es": "Giro temporal medio",
+      "synonyms_es": []
+    },
+    "FMA61907": {
+      "en": "Inferior temporal gyrus",
+      "es": "Giro temporal inferior",
+      "synonyms_es": []
+    },
+    "FMA61908": {
+      "en": "Fusiform gyrus",
+      "es": "Giro fusiforme",
+      "synonyms_es": []
+    },
+    "FMA61918": {
+      "en": "Parahippocampal gyrus",
+      "es": "Giro parahipocampal",
+      "synonyms_es": []
+    },
+    "FMA61934": {
+      "en": "Choroid plexus of cerebral hemisphere",
+      "es": "Plexo coroideo del hemisferio cerebral",
+      "synonyms_es": []
+    },
+    "FMA61950": {
+      "en": "Internal capsule",
+      "es": "Cápsula interna",
+      "synonyms_es": []
+    },
+    "FMA61961": {
+      "en": "Anterior commissure",
+      "es": "Comisura anterior",
+      "synonyms_es": []
+    },
+    "FMA61965": {
+      "en": "Fornix of forebrain",
+      "es": "Fórnix",
+      "synonyms_es": []
+    },
+    "FMA61970": {
+      "en": "Commissure of fornix of forebrain",
+      "es": "Comisura del fórnix",
+      "synonyms_es": []
+    },
+    "FMA61974": {
+      "en": "Stria terminalis",
+      "es": "Estría terminal",
+      "synonyms_es": []
+    },
+    "FMA61975": {
+      "en": "Lamina terminalis",
+      "es": "Lámina terminal",
+      "synonyms_es": []
+    },
+    "FMA61993": {
+      "en": "Midbrain",
+      "es": "Mesencéfalo",
+      "synonyms_es": []
+    },
+    "FMA62004": {
+      "en": "Medulla oblongata",
+      "es": "Bulbo raquídeo",
+      "synonyms_es": [
+        "Médula oblonga"
+      ]
+    },
+    "FMA62007": {
+      "en": "Thalamus",
+      "es": "Tálamo",
+      "synonyms_es": []
+    },
+    "FMA62008": {
+      "en": "Hypothalamus",
+      "es": "Hipotálamo",
+      "synonyms_es": []
+    },
+    "FMA62032": {
+      "en": "Habenula",
+      "es": "Habénula",
+      "synonyms_es": []
+    },
+    "FMA62033": {
+      "en": "Pineal body",
+      "es": "Glándula pineal",
+      "synonyms_es": [
+        "Cuerpo pineal",
+        "Epífisis"
+      ]
+    },
+    "FMA62045": {
+      "en": "Optic chiasm",
+      "es": "Quiasma óptico",
+      "synonyms_es": []
+    },
+    "FMA62046": {
+      "en": "Optic tract",
+      "es": "Tracto óptico",
+      "synonyms_es": []
+    },
+    "FMA62072": {
+      "en": "Posterior commissure",
+      "es": "Comisura posterior",
+      "synonyms_es": []
+    },
+    "FMA62080": {
+      "en": "Stria medullaris of thalamus",
+      "es": "Estría medular del tálamo",
+      "synonyms_es": []
+    },
+    "FMA62209": {
+      "en": "Lateral geniculate body",
+      "es": "Cuerpo geniculado lateral",
+      "synonyms_es": []
+    },
+    "FMA62211": {
+      "en": "Medial geniculate body",
+      "es": "Cuerpo geniculado medial",
+      "synonyms_es": []
+    },
+    "FMA62327": {
+      "en": "Tuber cinereum",
+      "es": "Tuber cinereum",
+      "synonyms_es": []
+    },
+    "FMA62394": {
+      "en": "Cerebral peduncle",
+      "es": "Pedúnculo cerebral",
+      "synonyms_es": []
+    },
+    "FMA62403": {
+      "en": "Superior colliculus",
+      "es": "Colículo superior",
+      "synonyms_es": []
+    },
+    "FMA62404": {
+      "en": "Inferior colliculus",
+      "es": "Colículo inferior",
+      "synonyms_es": []
+    },
+    "FMA62434": {
+      "en": "Cingulate gyrus",
+      "es": "Giro del cíngulo",
+      "synonyms_es": []
+    },
+    "FMA62493": {
+      "en": "Hippocampus proper",
+      "es": "Hipocampo propiamente dicho",
+      "synonyms_es": []
+    },
+    "FMA63103": {
+      "en": "Pancreatic duct tree",
+      "es": "Árbol de conductos pancreáticos",
+      "synonyms_es": []
+    },
+    "FMA63120": {
+      "en": "Parenchyma of pancreas",
+      "es": "Parénquima del páncreas",
+      "synonyms_es": []
+    },
+    "FMA63822": {
+      "en": "Set of posterior intercostal arteries",
+      "es": "Conjunto de arterias intercostales posteriores",
+      "synonyms_es": []
+    },
+    "FMA65410": {
+      "en": "Intermediate tendon",
+      "es": "Tendón intermedio",
+      "synonyms_es": []
+    },
+    "FMA66241": {
+      "en": "First posterior intercostal artery",
+      "es": "Primera arteria intercostal posterior",
+      "synonyms_es": []
+    },
+    "FMA66320": {
+      "en": "Thoracodorsal artery",
+      "es": "Arteria toracodorsal",
+      "synonyms_es": []
+    },
+    "FMA66326": {
+      "en": "Pulmonary artery",
+      "es": "Arteria pulmonar",
+      "synonyms_es": []
+    },
+    "FMA66358": {
+      "en": "Trunk of superior mesenteric artery",
+      "es": "Tronco de la arteria mesentérica superior",
+      "synonyms_es": []
+    },
+    "FMA66362": {
+      "en": "Trunk of renal artery",
+      "es": "Tronco de la arteria renal",
+      "synonyms_es": []
+    },
+    "FMA66403": {
+      "en": "Anterior interventricular vein",
+      "es": "Vena interventricular anterior",
+      "synonyms_es": []
+    },
+    "FMA66562": {
+      "en": "Trunk of thoraco-acromial artery",
+      "es": "Tronco de la arteria toracoacromial",
+      "synonyms_es": []
+    },
+    "FMA67325": {
+      "en": "Occipital lobe",
+      "es": "Lóbulo occipital",
+      "synonyms_es": []
+    },
+    "FMA67329": {
+      "en": "Insula",
+      "es": "Ínsula",
+      "synonyms_es": []
+    },
+    "FMA67943": {
+      "en": "Pons",
+      "es": "Puente",
+      "synonyms_es": [
+        "Protuberancia"
+      ]
+    },
+    "FMA67944": {
+      "en": "Cerebellum",
+      "es": "Cerebelo",
+      "synonyms_es": []
+    },
+    "FMA67977": {
+      "en": "Dorsal venous network of hand",
+      "es": "Red venosa dorsal de la mano",
+      "synonyms_es": []
+    },
+    "FMA68068": {
+      "en": "Inferior phrenic vein",
+      "es": "Vena frénica inferior",
+      "synonyms_es": []
+    },
+    "FMA68109": {
+      "en": "Bronchial artery",
+      "es": "Arteria bronquial",
+      "synonyms_es": []
+    },
+    "FMA68214": {
+      "en": "Medial segmental bronchial tree",
+      "es": "Árbol bronquial segmentario medial",
+      "synonyms_es": []
+    },
+    "FMA68215": {
+      "en": "Lateral segmental bronchial tree",
+      "es": "Árbol bronquial segmentario lateral",
+      "synonyms_es": []
+    },
+    "FMA68219": {
+      "en": "Anterior basal segmental bronchial tree",
+      "es": "Árbol bronquial segmentario basal anterior",
+      "synonyms_es": []
+    },
+    "FMA68226": {
+      "en": "Superior lingular bronchial tree",
+      "es": "Árbol bronquial lingular superior",
+      "synonyms_es": []
+    },
+    "FMA68227": {
+      "en": "Inferior lingular bronchial tree",
+      "es": "Árbol bronquial lingular inferior",
+      "synonyms_es": []
+    },
+    "FMA68229": {
+      "en": "Posterior basal segmental bronchial tree",
+      "es": "Árbol bronquial segmentario basal posterior",
+      "synonyms_es": []
+    },
+    "FMA68234": {
+      "en": "Apical segmental bronchial tree",
+      "es": "Árbol bronquial segmentario apical",
+      "synonyms_es": []
+    },
+    "FMA68235": {
+      "en": "Anterior segmental bronchial tree",
+      "es": "Árbol bronquial segmentario anterior",
+      "synonyms_es": []
+    },
+    "FMA68236": {
+      "en": "Posterior segmental bronchial tree",
+      "es": "Árbol bronquial segmentario posterior",
+      "synonyms_es": []
+    },
+    "FMA68237": {
+      "en": "Superior segmental bronchial tree",
+      "es": "Árbol bronquial segmentario superior",
+      "synonyms_es": []
+    },
+    "FMA68320": {
+      "en": "Medial basal segmental bronchial tree",
+      "es": "Árbol bronquial segmentario basal medial",
+      "synonyms_es": []
+    },
+    "FMA68322": {
+      "en": "Lateral basal segmental bronchial tree",
+      "es": "Árbol bronquial segmentario basal lateral",
+      "synonyms_es": []
+    },
+    "FMA68418": {
+      "en": "Right main bronchus proper",
+      "es": "Bronquio principal derecho propiamente dicho",
+      "synonyms_es": []
+    },
+    "FMA68661": {
+      "en": "Apical part of apical segmental artery",
+      "es": "Parte apical de la arteria segmentaria apical",
+      "synonyms_es": []
+    },
+    "FMA68664": {
+      "en": "Anterior part of apical segmental artery",
+      "es": "Parte anterior de la arteria segmentaria apical",
+      "synonyms_es": []
+    },
+    "FMA68669": {
+      "en": "Apical part of posterior segmental artery",
+      "es": "Parte apical de la arteria segmentaria posterior",
+      "synonyms_es": []
+    },
+    "FMA68672": {
+      "en": "Posterior part of posterior segmental artery",
+      "es": "Parte posterior de la arteria segmentaria posterior",
+      "synonyms_es": []
+    },
+    "FMA68677": {
+      "en": "Posterior branch of right anterior segmental artery",
+      "es": "Rama posterior de la arteria segmentaria anterior derecha",
+      "synonyms_es": []
+    },
+    "FMA68682": {
+      "en": "Anterior branch of anterior segmental artery",
+      "es": "Rama anterior de la arteria segmentaria anterior",
+      "synonyms_es": []
+    },
+    "FMA68690": {
+      "en": "Posterior branch of lateral segmental artery",
+      "es": "Rama posterior de la arteria segmentaria lateral",
+      "synonyms_es": []
+    },
+    "FMA68691": {
+      "en": "Anterior branch of lateral segmental artery",
+      "es": "Rama anterior de la arteria segmentaria lateral",
+      "synonyms_es": []
+    },
+    "FMA68693": {
+      "en": "Superior branch of medial segmental artery",
+      "es": "Rama superior de la arteria segmentaria medial",
+      "synonyms_es": []
+    },
+    "FMA68694": {
+      "en": "Inferior branch of medial segmental artery",
+      "es": "Rama inferior de la arteria segmentaria medial",
+      "synonyms_es": []
+    },
+    "FMA68704": {
+      "en": "Medial branch of superior segmental artery",
+      "es": "Rama medial de la arteria segmentaria superior",
+      "synonyms_es": []
+    },
+    "FMA68708": {
+      "en": "Superior branch of superior segmental artery",
+      "es": "Rama superior de la arteria segmentaria superior",
+      "synonyms_es": []
+    },
+    "FMA68711": {
+      "en": "Lateral branch of superior segmental artery",
+      "es": "Rama lateral de la arteria segmentaria superior",
+      "synonyms_es": []
+    },
+    "FMA68721": {
+      "en": "Lateral branch of anterior basal segmental artery",
+      "es": "Rama lateral de la arteria segmentaria basal anterior",
+      "synonyms_es": []
+    },
+    "FMA68722": {
+      "en": "Basal branch of anterior basal segmental artery",
+      "es": "Rama basal de la arteria segmentaria basal anterior",
+      "synonyms_es": []
+    },
+    "FMA68728": {
+      "en": "Lateral branch of right lateral basal segmental artery",
+      "es": "Rama lateral de la arteria segmentaria basal lateral derecha",
+      "synonyms_es": []
+    },
+    "FMA68734": {
+      "en": "Accessory subsuperior branch of posterior basal segmental artery",
+      "es": "Rama subsuperior accesoria de la arteria segmentaria basal posterior",
+      "synonyms_es": []
+    },
+    "FMA68737": {
+      "en": "Laterobasal branch of posterior basal segmental artery",
+      "es": "Rama laterobasal de la arteria segmentaria basal posterior",
+      "synonyms_es": []
+    },
+    "FMA68740": {
+      "en": "Mediobasal branch of posterior basal segmental artery",
+      "es": "Rama mediobasal de la arteria segmentaria basal posterior",
+      "synonyms_es": []
+    },
+    "FMA68879": {
+      "en": "Trunk of apical segmental vein",
+      "es": "Tronco de la vena segmentaria apical",
+      "synonyms_es": []
+    },
+    "FMA68919": {
+      "en": "Apical part of apical segmental vein",
+      "es": "Parte apical de la vena segmentaria apical",
+      "synonyms_es": []
+    },
+    "FMA68920": {
+      "en": "Anterior part of apical segmental vein",
+      "es": "Parte anterior de la vena segmentaria apical",
+      "synonyms_es": []
+    },
+    "FMA68944": {
+      "en": "Posterior part of lateral segmental vein",
+      "es": "Parte posterior de la vena segmentaria lateral",
+      "synonyms_es": []
+    },
+    "FMA68945": {
+      "en": "Anterior part of lateral segmental vein",
+      "es": "Parte anterior de la vena segmentaria lateral",
+      "synonyms_es": []
+    },
+    "FMA68982": {
+      "en": "Superior part of medial segmental vein",
+      "es": "Parte superior de la vena segmentaria medial",
+      "synonyms_es": []
+    },
+    "FMA68983": {
+      "en": "Inferior part of medial segmental vein",
+      "es": "Parte inferior de la vena segmentaria medial",
+      "synonyms_es": []
+    },
+    "FMA69264": {
+      "en": "Inferior suprarenal artery",
+      "es": "Arteria suprarrenal inferior",
+      "synonyms_es": []
+    },
+    "FMA69513": {
+      "en": "Deep plantar artery",
+      "es": "Arteria plantar profunda",
+      "synonyms_es": []
+    },
+    "FMA69517": {
+      "en": "Distal perforating artery",
+      "es": "Arteria perforante distal",
+      "synonyms_es": []
+    },
+    "FMA70248": {
+      "en": "Femoral artery",
+      "es": "Arteria femoral",
+      "synonyms_es": []
+    },
+    "FMA70442": {
+      "en": "Anterior superior segmental hepatic artery",
+      "es": "Arteria segmentaria hepática superior anterior",
+      "synonyms_es": []
+    },
+    "FMA70443": {
+      "en": "Anterior inferior segmental hepatic artery",
+      "es": "Arteria segmentaria hepática inferior anterior",
+      "synonyms_es": []
+    },
+    "FMA70445": {
+      "en": "Posterior superior segmental hepatic artery",
+      "es": "Arteria segmentaria hepática superior posterior",
+      "synonyms_es": []
+    },
+    "FMA70446": {
+      "en": "Posterior inferior segmental hepatic artery",
+      "es": "Arteria segmentaria hepática inferior posterior",
+      "synonyms_es": []
+    },
+    "FMA70447": {
+      "en": "Caudate lobe branch of right hepatic artery",
+      "es": "Rama del lóbulo caudado de la arteria hepática derecha",
+      "synonyms_es": []
+    },
+    "FMA70449": {
+      "en": "Medial superior segmental hepatic artery",
+      "es": "Arteria segmentaria hepática superior medial",
+      "synonyms_es": []
+    },
+    "FMA70450": {
+      "en": "Medial inferior segmental hepatic artery",
+      "es": "Arteria segmentaria hepática inferior medial",
+      "synonyms_es": []
+    },
+    "FMA70452": {
+      "en": "Lateral superior segmental hepatic artery",
+      "es": "Arteria segmentaria hepática superior lateral",
+      "synonyms_es": []
+    },
+    "FMA70453": {
+      "en": "Lateral inferior segmental hepatic artery",
+      "es": "Arteria segmentaria hepática inferior lateral",
+      "synonyms_es": []
+    },
+    "FMA70455": {
+      "en": "Caudate lobe branch of left hepatic artery",
+      "es": "Rama del lóbulo caudado de la arteria hepática izquierda",
+      "synonyms_es": []
+    },
+    "FMA70479": {
+      "en": "Anterior inferior pancreaticoduodenal artery",
+      "es": "Arteria pancreaticoduodenal inferior anterior",
+      "synonyms_es": []
+    },
+    "FMA70480": {
+      "en": "Posterior inferior pancreaticoduodenal artery",
+      "es": "Arteria pancreaticoduodenal inferior posterior",
+      "synonyms_es": []
+    },
+    "FMA70485": {
+      "en": "Anterior division of renal artery",
+      "es": "División anterior de la arteria renal",
+      "synonyms_es": []
+    },
+    "FMA70488": {
+      "en": "Posterior division of renal artery",
+      "es": "División posterior de la arteria renal",
+      "synonyms_es": []
+    },
+    "FMA70491": {
+      "en": "Ureteric segment of renal artery",
+      "es": "Segmento ureteral de la arteria renal",
+      "synonyms_es": []
+    },
+    "FMA70701": {
+      "en": "Anterior part of superior temporal gyrus",
+      "es": "Parte anterior del giro temporal superior",
+      "synonyms_es": []
+    },
+    "FMA70703": {
+      "en": "Posterior part of superior temporal gyrus",
+      "es": "Parte posterior del giro temporal superior",
+      "synonyms_es": []
+    },
+    "FMA70800": {
+      "en": "Set of dorsal metacarpal arteries",
+      "es": "Conjunto de arterias metacarpianas dorsales",
+      "synonyms_es": []
+    },
+    "FMA70801": {
+      "en": "Set of dorsal digital arteries",
+      "es": "Conjunto de arterias digitales dorsales",
+      "synonyms_es": []
+    },
+    "FMA70815": {
+      "en": "Set of perforating arteries",
+      "es": "Conjunto de arterias perforantes",
+      "synonyms_es": []
+    },
+    "FMA70821": {
+      "en": "Set of common plantar digital arteries",
+      "es": "Conjunto de arterias digitales plantares comunes",
+      "synonyms_es": []
+    },
+    "FMA70839": {
+      "en": "Set of anterior intercostal veins",
+      "es": "Conjunto de venas intercostales anteriores",
+      "synonyms_es": []
+    },
+    "FMA70917": {
+      "en": "Set of dorsal digital veins",
+      "es": "Conjunto de venas digitales dorsales",
+      "synonyms_es": []
+    },
+    "FMA70919": {
+      "en": "Set of plantar digital veins",
+      "es": "Conjunto de venas digitales plantares",
+      "synonyms_es": []
+    },
+    "FMA70922": {
+      "en": "Set of perforating veins",
+      "es": "Conjunto de venas perforantes",
+      "synonyms_es": []
+    },
+    "FMA71114": {
+      "en": "Brachium of inferior colliculus",
+      "es": "Brazo del colículo inferior",
+      "synonyms_es": []
+    },
+    "FMA71193": {
+      "en": "Lobe of thymus",
+      "es": "Lóbulo del timo",
+      "synonyms_es": []
+    },
+    "FMA71210": {
+      "en": "Lateral thoracic vein",
+      "es": "Vena torácica lateral",
+      "synonyms_es": []
+    },
+    "FMA71213": {
+      "en": "Thoracodorsal vein",
+      "es": "Vena toracodorsal",
+      "synonyms_es": []
+    },
+    "FMA71307": {
+      "en": "Set of interspinales lumborum",
+      "es": "Conjunto de interespinosos lumbares",
+      "synonyms_es": []
+    },
+    "FMA71309": {
+      "en": "Set of interspinales cervicis",
+      "es": "Conjunto de interespinosos cervicales",
+      "synonyms_es": []
+    },
+    "FMA71313": {
+      "en": "Set of levatores costarum longi",
+      "es": "Conjunto de elevadores largos de las costillas",
+      "synonyms_es": []
+    },
+    "FMA71314": {
+      "en": "Set of levatores costarum breves",
+      "es": "Conjunto de elevadores cortos de las costillas",
+      "synonyms_es": []
+    },
+    "FMA71318": {
+      "en": "Set of lumbricals of hand",
+      "es": "Conjunto de lumbricales de la mano",
+      "synonyms_es": []
+    },
+    "FMA71319": {
+      "en": "Set of dorsal interossei of hand",
+      "es": "Conjunto de interóseos dorsales de la mano",
+      "synonyms_es": []
+    },
+    "FMA71320": {
+      "en": "Set of palmar interossei of hand",
+      "es": "Conjunto de interóseos palmares de la mano",
+      "synonyms_es": []
+    },
+    "FMA71442": {
+      "en": "Set of anterior cervical intertransversarii",
+      "es": "Conjunto de intertransversos cervicales anteriores",
+      "synonyms_es": []
+    },
+    "FMA71443": {
+      "en": "Set of posterior cervical intertransversarii",
+      "es": "Conjunto de intertransversos cervicales posteriores",
+      "synonyms_es": []
+    },
+    "FMA71502": {
+      "en": "Set of posterior temporal branches of lateral occipital artery",
+      "es": "Conjunto de ramas temporales posteriores de la arteria occipital lateral",
+      "synonyms_es": []
+    },
+    "FMA71537": {
+      "en": "Set of oesophageal branches of thoracic aorta",
+      "es": "Conjunto de ramas esofágicas de la aorta torácica",
+      "synonyms_es": []
+    },
+    "FMA71562": {
+      "en": "Set of calcaneal branches of posterior tibial artery",
+      "es": "Conjunto de ramas calcáneas de la arteria tibial posterior",
+      "synonyms_es": []
+    },
+    "FMA71564": {
+      "en": "Set of plantar digital arteries proper",
+      "es": "Conjunto de arterias digitales plantares propias",
+      "synonyms_es": []
+    },
+    "FMA71708": {
+      "en": "Right lobe branch of right hepatic artery",
+      "es": "Rama del lóbulo derecho de la arteria hepática derecha",
+      "synonyms_es": []
+    },
+    "FMA71710": {
+      "en": "Left lobe branch of left hepatic artery",
+      "es": "Rama del lóbulo izquierdo de la arteria hepática izquierda",
+      "synonyms_es": []
+    },
+    "FMA71867": {
+      "en": "Anterior superior tributary of right hepatic biliary tree",
+      "es": "Tributaria anterosuperior del árbol biliar hepático derecho",
+      "synonyms_es": []
+    },
+    "FMA71868": {
+      "en": "Anterior inferior tributary of right hepatic biliary tree",
+      "es": "Tributaria anteroinferior del árbol biliar hepático derecho",
+      "synonyms_es": []
+    },
+    "FMA71869": {
+      "en": "Posterior superior tributary of right hepatic biliary tree",
+      "es": "Tributaria posterosuperior del árbol biliar hepático derecho",
+      "synonyms_es": []
+    },
+    "FMA71870": {
+      "en": "Posterior inferior tributary of right hepatic biliary tree",
+      "es": "Tributaria posteroinferior del árbol biliar hepático derecho",
+      "synonyms_es": []
+    },
+    "FMA71885": {
+      "en": "Medial superior tributary of left hepatic biliary tree",
+      "es": "Tributaria mediosuperior del árbol biliar hepático izquierdo",
+      "synonyms_es": []
+    },
+    "FMA71886": {
+      "en": "Medial inferior tributary of left hepatic biliary tree",
+      "es": "Tributaria medioinferior del árbol biliar hepático izquierdo",
+      "synonyms_es": []
+    },
+    "FMA71887": {
+      "en": "Lateral superior tributary of left hepatic biliary tree",
+      "es": "Tributaria laterosuperior del árbol biliar hepático izquierdo",
+      "synonyms_es": []
+    },
+    "FMA71888": {
+      "en": "Lateral inferior tributary of left hepatic biliary tree",
+      "es": "Tributaria lateroinferior del árbol biliar hepático izquierdo",
+      "synonyms_es": []
+    },
+    "FMA71889": {
+      "en": "Caudate lobe tributary of left hepatic biliary tree",
+      "es": "Tributaria del lóbulo caudado del árbol biliar hepático izquierdo",
+      "synonyms_es": []
+    },
+    "FMA71904": {
+      "en": "Pre-hepatic portal vein",
+      "es": "Vena porta prehepática",
+      "synonyms_es": []
+    },
+    "FMA72308": {
+      "en": "Stylohyoid ligament",
+      "es": "Ligamento estilohioideo",
+      "synonyms_es": []
+    },
+    "FMA72417": {
+      "en": "Brachium of superior colliculus",
+      "es": "Brazo del colículo superior",
+      "synonyms_es": []
+    },
+    "FMA74877": {
+      "en": "Mammillary body",
+      "es": "Cuerpo mamilar",
+      "synonyms_es": []
+    },
+    "FMA74912": {
+      "en": "Trunk of anterior interventricular branch of left coronary artery",
+      "es": "Tronco de la rama interventricular anterior de la arteria coronaria izquierda",
+      "synonyms_es": []
+    },
+    "FMA75351": {
+      "en": "Interventricular foramen",
+      "es": "Agujero interventricular",
+      "synonyms_es": [
+        "Agujero de Monro"
+      ]
+    },
+    "FMA76127": {
+      "en": "Trunk of inferior terminal branch of middle cerebral artery",
+      "es": "Tronco de la rama terminal inferior de la arteria cerebral media",
+      "synonyms_es": []
+    },
+    "FMA76574": {
+      "en": "Trunk of gastroduodenal artery",
+      "es": "Tronco de la arteria gastroduodenal",
+      "synonyms_es": []
+    },
+    "FMA76582": {
+      "en": "Trunk of hepatic artery",
+      "es": "Tronco de la arteria hepática",
+      "synonyms_es": []
+    },
+    "FMA76767": {
+      "en": "Anterior cardiac vein",
+      "es": "Vena cardíaca anterior",
+      "synonyms_es": []
+    },
+    "FMA76903": {
+      "en": "Left duct of caudate lobe of liver",
+      "es": "Conducto izquierdo del lóbulo caudado del hígado",
+      "synonyms_es": []
+    },
+    "FMA77144": {
+      "en": "Recurrent interosseous artery",
+      "es": "Arteria interósea recurrente",
+      "synonyms_es": []
+    },
+    "FMA77155": {
+      "en": "Popliteal artery",
+      "es": "Arteria poplítea",
+      "synonyms_es": []
+    },
+    "FMA77168": {
+      "en": "Median sacral vein",
+      "es": "Vena sacra media",
+      "synonyms_es": []
+    },
+    "FMA77179": {
+      "en": "Spinalis",
+      "es": "Espinoso",
+      "synonyms_es": []
+    },
+    "FMA77439": {
+      "en": "Artery of central sulcus",
+      "es": "Arteria del surco central",
+      "synonyms_es": []
+    },
+    "FMA77498": {
+      "en": "Circumflex scapular vein",
+      "es": "Vena circunfleja de la escápula",
+      "synonyms_es": []
+    },
+    "FMA77499": {
+      "en": "Anterior circumflex humeral vein",
+      "es": "Vena circunfleja humeral anterior",
+      "synonyms_es": []
+    },
+    "FMA78021": {
+      "en": "Medial brachial vein",
+      "es": "Vena braquial medial",
+      "synonyms_es": []
+    },
+    "FMA78121": {
+      "en": "Superior phrenic vein",
+      "es": "Vena frénica superior",
+      "synonyms_es": []
+    },
+    "FMA78448": {
+      "en": "Lateral ventricle",
+      "es": "Ventrículo lateral",
+      "synonyms_es": []
+    },
+    "FMA78454": {
+      "en": "Third ventricle",
+      "es": "Tercer ventrículo",
+      "synonyms_es": []
+    },
+    "FMA78467": {
+      "en": "Cerebral aqueduct",
+      "es": "Acueducto del mesencéfalo",
+      "synonyms_es": [
+        "Acueducto cerebral",
+        "Acueducto de Silvio"
+      ]
+    },
+    "FMA78469": {
+      "en": "Fourth ventricle",
+      "es": "Cuarto ventrículo",
+      "synonyms_es": []
+    },
+    "FMA78497": {
+      "en": "Central canal of spinal cord",
+      "es": "Conducto central de la médula espinal",
+      "synonyms_es": []
+    },
+    "FMA79658": {
+      "en": "Dorsal scapular artery",
+      "es": "Arteria dorsal de la escápula",
+      "synonyms_es": []
+    },
+    "FMA82695": {
+      "en": "Trunk of right portal vein",
+      "es": "Tronco de la vena porta derecha",
+      "synonyms_es": []
+    },
+    "FMA82697": {
+      "en": "Trunk of left portal vein",
+      "es": "Tronco de la vena porta izquierda",
+      "synonyms_es": []
+    },
+    "FMA82706": {
+      "en": "Caudate lobe branch of right portal vein",
+      "es": "Rama del lóbulo caudado de la vena porta derecha",
+      "synonyms_es": []
+    },
+    "FMA83740": {
+      "en": "Interpeduncular fossa",
+      "es": "Fosa interpeduncular",
+      "synonyms_es": []
+    },
+    "FMA83966": {
+      "en": "Tentorium cerebelli",
+      "es": "Tienda del cerebelo",
+      "synonyms_es": []
+    },
+    "FMA85095": {
+      "en": "Proper palmar digital vein of little finger",
+      "es": "Vena digital palmar propia del dedo meñique",
+      "synonyms_es": []
+    },
+    "FMA85107": {
+      "en": "Third common palmar digital artery",
+      "es": "Tercera arteria digital palmar común",
+      "synonyms_es": []
+    },
+    "FMA85108": {
+      "en": "Fourth common palmar digital artery",
+      "es": "Cuarta arteria digital palmar común",
+      "synonyms_es": []
+    },
+    "FMA85111": {
+      "en": "Medial proper palmar digital artery of middle finger",
+      "es": "Arteria digital palmar propia medial del dedo medio",
+      "synonyms_es": []
+    },
+    "FMA85114": {
+      "en": "Lateral proper palmar digital artery of ring finger",
+      "es": "Arteria digital palmar propia lateral del dedo anular",
+      "synonyms_es": []
+    },
+    "FMA86033": {
+      "en": "Opponens digiti minimi of foot",
+      "es": "Oponente del dedo pequeño del pie",
+      "synonyms_es": []
+    },
+    "FMA86340": {
+      "en": "Superior segmental branch of right renal artery",
+      "es": "Rama segmentaria superior de la arteria renal derecha",
+      "synonyms_es": []
+    },
+    "FMA86341": {
+      "en": "Superior segmental branch of left renal artery",
+      "es": "Rama segmentaria superior de la arteria renal izquierda",
+      "synonyms_es": []
+    },
+    "FMA86346": {
+      "en": "Inferior segmental branch of right renal artery",
+      "es": "Rama segmentaria inferior de la arteria renal derecha",
+      "synonyms_es": []
+    },
+    "FMA86347": {
+      "en": "Inferior segmental branch of left renal artery",
+      "es": "Rama segmentaria inferior de la arteria renal izquierda",
+      "synonyms_es": []
+    },
+    "FMA86348": {
+      "en": "Posterior segmental branch of right renal artery",
+      "es": "Rama segmentaria posterior de la arteria renal derecha",
+      "synonyms_es": []
+    },
+    "FMA86349": {
+      "en": "Posterior segmental branch of left renal artery",
+      "es": "Rama segmentaria posterior de la arteria renal izquierda",
+      "synonyms_es": []
+    },
+    "FMA86464": {
+      "en": "Corpus callosum",
+      "es": "Cuerpo calloso",
+      "synonyms_es": []
+    },
+    "FMA87217": {
+      "en": "Descending thoracic aorta",
+      "es": "Aorta torácica descendente",
+      "synonyms_es": []
+    },
+    "FMA87218": {
+      "en": "Trunk of coronary artery",
+      "es": "Tronco de la arteria coronaria",
+      "synonyms_es": []
+    },
+    "FMA256194": {
+      "en": "Orbital gyrus",
+      "es": "Giro orbitario",
+      "synonyms_es": []
+    },
+    "FMA260791": {
+      "en": "White matter of right cerebral hemisphere",
+      "es": "Sustancia blanca del hemisferio cerebral derecho",
+      "synonyms_es": []
+    },
+    "FMA260794": {
+      "en": "White matter of left cerebral hemisphere",
+      "es": "Sustancia blanca del hemisferio cerebral izquierdo",
+      "synonyms_es": []
+    }
+  }
+}

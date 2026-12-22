@@ -109,6 +109,7 @@ export { ModelRegistry } from './managers/ModelRegistry';
 export {
   CLICK_TOLERANCE_PX,
   PointerInput,
+  TOUCH_CLICK_TOLERANCE_PX,
   type PointerInputHandlers,
 } from './managers/PointerInput';
 export { type PickResult, RaycastManager } from './managers/RaycastManager';
@@ -131,6 +132,7 @@ export {
   type StructureFilter,
   VisibilityController,
 } from './managers/VisibilityController';
+export { sanitizeScene, type SceneState, sceneStructureIds } from './scene';
 export { isLine, isMesh, isTexture, materialsOf } from './three-utils';
 export { createCameraControls } from './adapters/cameraControls';
 export { type BrowserGltfParser, createGltfParser, type GltfParserOptions } from './adapters/gltf';

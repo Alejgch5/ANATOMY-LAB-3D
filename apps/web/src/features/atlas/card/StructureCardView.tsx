@@ -1,3 +1,4 @@
+import { buildCardModel } from '@anatomy-lab/anatomy-domain';
 import type {
   AnatomicalRegion,
   AnatomicalSystem,
@@ -8,12 +9,12 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 
 import { useLocale, useT } from '../../../i18n';
+import { AcademicReviewNotice } from '../components/AcademicReviewNotice';
 import { atlasPaths } from '../paths';
 import { catalogName, choiceName, layerName, localName, typeName } from '../text';
 import { Bibliography } from './Bibliography';
 import { CardSections, Heading, RelationGroups, type StructureRenderer } from './CardSections';
 import { preferredName, valueText } from './format';
-import { buildCardModel } from './sections';
 
 const NAME_TYPES = ['synonyms', 'eponyms', 'abbreviations', 'obsolete'] as const;
 
@@ -98,6 +99,13 @@ export function StructureCardView({
   const description = localName(card.description, locale);
   const functionText = localName(card.function, locale);
   const clinical = localName(card.clinical_notes, locale);
+  // Relaciones de contenido real todavía sin aprobar en la revisión académica (ADR 0032).
+  const reviewable = (relations ?? []).filter(
+    (relation) => relation.academic_review.status !== 'NOT_APPLICABLE',
+  );
+  const unreviewed = reviewable.filter(
+    (relation) => relation.academic_review.status !== 'APPROVED',
+  ).length;
 
   const facts: [string, ReactNode][] = [
     [t('atlas.card.type'), typeName(t, card.type)],
@@ -150,6 +158,7 @@ export function StructureCardView({
             {t('atlas.fictitious')}
           </p>
         ) : null}
+        <AcademicReviewNotice review={card.academic_review} />
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
           {facts.map(([label, value]) => (
             <div key={label} className="contents">
@@ -170,6 +179,14 @@ export function StructureCardView({
 
       <section className="space-y-4 rounded-xl border border-border bg-surface-raised p-4">
         <p className="text-xs text-fg-muted">{t('atlas.card.proposal')}</p>
+        {unreviewed > 0 ? (
+          <p className="text-xs text-fg-muted">
+            {t('atlas.academicReview.relations', {
+              count: unreviewed,
+              total: reviewable.length,
+            })}
+          </p>
+        ) : null}
         {relationsStatus === 'pending' ? (
           <p className="text-sm text-fg-muted">{t('atlas.card.relationsLoading')}</p>
         ) : null}

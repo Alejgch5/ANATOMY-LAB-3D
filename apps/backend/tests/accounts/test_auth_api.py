@@ -7,6 +7,7 @@ from django.conf import settings
 from rest_framework.test import APIClient
 from rest_framework.throttling import ScopedRateThrottle
 
+from apps.accounts.cookies import SESSION_HINT_COOKIE
 from apps.accounts.models import User
 from apps.accounts.roles import RoleCode
 from tests.conftest import TEST_PASSWORD, login
@@ -52,6 +53,13 @@ def test_register_creates_student_and_starts_session(api_client: APIClient) -> N
     assert cookie["secure"]
     assert cookie["samesite"] == "Strict"
     assert cookie["path"] == "/api/v1/auth/"
+    # El indicador de sesión: legible por la web, sin secreto, con la misma vida.
+    hint = response.cookies[SESSION_HINT_COOKIE]
+    assert hint.value == "1"
+    assert not hint["httponly"]
+    assert hint["path"] == "/"
+    assert hint["samesite"] == "Strict"
+    assert hint["max-age"] == cookie["max-age"]
     assert User.objects.get(email="nuevo.ficticio@example.com").check_password(
         NEW_ACCOUNT["password"]
     )
@@ -140,6 +148,27 @@ def test_login_is_rate_limited(api_client: APIClient, student: User) -> None:
     assert statuses == [401, 401, 401, 429]
 
 
+@pytest.mark.parametrize("num_proxies", [0, 1])
+def test_login_rate_limit_cannot_be_evaded_with_a_forged_forwarded_for(
+    api_client: APIClient, student: User, settings, num_proxies: int
+) -> None:
+    # Con el número de proxies configurado (obligatorio en producción), la IP del cliente es
+    # la que añade el último proxy de confianza: la que invente el cliente no cuenta.
+    settings.REST_FRAMEWORK = {**settings.REST_FRAMEWORK, "NUM_PROXIES": num_proxies}
+    rates = {**settings.REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"], "auth": "3/minute"}
+    with mock.patch.object(ScopedRateThrottle, "THROTTLE_RATES", rates):
+        statuses = [
+            api_client.post(
+                LOGIN_URL,
+                {"email": student.email, "password": "mala"},
+                HTTP_X_FORWARDED_FOR=f"203.0.113.{attempt}, 198.51.100.7",
+            ).status_code
+            for attempt in range(4)
+        ]
+
+    assert statuses == [401, 401, 401, 429]
+
+
 def test_login_messages_follow_accept_language(api_client: APIClient, student: User) -> None:
     spanish = api_client.post(
         LOGIN_URL,
@@ -178,6 +207,7 @@ def test_refresh_rotates_token_and_blacklists_previous_one(
     assert reused.status_code == 401
     assert reused.json()["code"] == "token_not_valid"
     assert reused.cookies[COOKIE].value == ""
+    assert reused.cookies[SESSION_HINT_COOKIE].value == ""  # La web deja de intentarlo.
 
 
 def test_refresh_without_cookie_returns_401(api_client: APIClient) -> None:
@@ -224,6 +254,7 @@ def test_logout_revokes_refresh_token_and_clears_cookie(
     response = api_client.post(LOGOUT_URL)
     assert response.status_code == 204
     assert response.cookies[COOKIE].value == ""
+    assert response.cookies[SESSION_HINT_COOKIE].value == ""
 
     replay = APIClient(headers={"X-Requested-With": "XMLHttpRequest"})
     replay.cookies[COOKIE] = refresh_cookie
@@ -245,6 +276,8 @@ def test_me_returns_authenticated_user(api_client: APIClient, editor: User) -> N
     assert response.json() == {
         "id": str(editor.id),
         "email": editor.email,
+        "email_verified": False,
+        "email_verification_required": False,
         "first_name": "Eduardo",
         "last_name": "Prueba",
         "roles": [RoleCode.ANATOMY_EDITOR, RoleCode.STUDENT],

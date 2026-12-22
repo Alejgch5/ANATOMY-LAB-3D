@@ -11,3 +11,17 @@ packages:
 peerDependencyRules:
   allowedVersions:
     openapi-typescript>typescript: '6'
+
+# React Native 0.88.2 (Expo SDK 58) espera @react-native/metro-config 0.88.2; sin esta regla pnpm
+# instala la última versión para las dependencias opcionales que la piden (apps/mobile).
+overrides:
+  '@react-native/metro-config': 0.88.2
+
+# Auditoría de dependencias de la CI (Fase 10): `pnpm audit --prod --audit-level high`. Avisos
+# revisados y aceptados, cada uno con su motivo y la fecha de revisión.
+auditConfig:
+  ignoreGhsas:
+    # plist (recursión sin límite al leer un plist binario): solo lo usa @expo/config-plugins al
+    # preparar el proyecto nativo de la app, con archivos del propio repositorio; no llega a la
+    # web ni a la app instalada. Desaparece al actualizar Expo. Revisado el 22-12-2026.
+    - GHSA-rwwr-mcmf-whxp

@@ -1,0 +1,13 @@
+# Espera a que el visor tenga el modelo cargado: la WebView montada (descarga y página listas)
+# y sin el aviso de carga (modelo en pantalla). Sirve para el visor y para las actividades.
+appId: com.anatomylab3d.app
+---
+- extendedWaitUntil:
+    visible:
+      id: viewer-webview
+    timeout: 180000
+- extendedWaitUntil:
+    notVisible: 'Cargando el modelo…'
+    timeout: 180000
+- assertNotVisible: '.*WebGL.*'
+- assertNotVisible: 'No se pudo cargar el modelo.*'

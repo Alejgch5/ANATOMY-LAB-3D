@@ -215,6 +215,18 @@ describe('SelectionManager', () => {
   });
 });
 
+describe('ModelRegistry: lateralidad de cada malla', () => {
+  it('cada malla sabe de qué instancia (nodo) y lado es', () => {
+    const { registry, firstMesh, context } = setup();
+    const [left, right] = registry.meshesOf(IDS.muscle);
+    if (!left || !right) throw new Error('el músculo ficticio es par');
+    expect(registry.lateralityOf(left)).toBe('LEFT');
+    expect(registry.lateralityOf(right)).toBe('RIGHT');
+    expect(registry.lateralityOf(firstMesh(IDS.bone))).toBe('NOT_APPLICABLE');
+    expect(registry.lateralityOf(context())).toBeNull();
+  });
+});
+
 describe('RaycastManager', () => {
   const center = new Vector2(0, 0);
 

@@ -200,6 +200,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/anatomy/terms/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Glosario: términos de la terminología publicada */
+        get: operations["anatomy_terms_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/anatomy/terms/index/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Índice alfabético del glosario */
+        get: operations["anatomy_terms_index_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/anatomy/variants/": {
         parameters: {
             query?: never;
@@ -211,6 +245,201 @@ export interface paths {
         get: operations["anatomy_variants_list"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assessments/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Evaluaciones publicadas */
+        get: operations["assessments_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assessments/{slug}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Una evaluación publicada */
+        get: operations["assessments_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assessments/attempts/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Historial de intentos del usuario */
+        get: operations["assessments_attempts_list"];
+        put?: never;
+        /**
+         * Empezar un intento
+         * @description De una evaluación publicada (``assessment``), de una práctica libre (``practice``) o de un caso clínico publicado (``case``). Las preguntas se generan (o se toman del caso) y se congelan. Responde 400 con el código not_enough_content si no hay datos suficientes.
+         */
+        post: operations["assessments_attempts_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assessments/attempts/{attempt_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Un intento con sus preguntas
+         * @description La retroalimentación de cada pregunta aparece al contestarla en práctica y al terminar en examen. Un intento cuyo plazo ha vencido se cierra al consultarlo.
+         */
+        get: operations["assessments_attempts_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assessments/attempts/{attempt_id}/finish/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Terminar un intento
+         * @description Calcula la puntuación y muestra la retroalimentación. Es idempotente.
+         */
+        post: operations["assessments_attempts_finish_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assessments/attempts/{attempt_id}/items/{position}/answer/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Contestar una pregunta
+         * @description ``option`` (opción múltiple), ``structure_id`` (identificación 3D) o ``text`` (spotter). En práctica la respuesta es definitiva y trae la retroalimentación; en examen puede cambiarse hasta terminar, salvo si se acabó el tiempo de la estación.
+         */
+        put: operations["assessments_attempts_items_answer_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assessments/attempts/{attempt_id}/items/{position}/open/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Mostrar una pregunta
+         * @description Empieza a contar el tiempo de la estación (spotter).
+         */
+        post: operations["assessments_attempts_items_open_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assessments/statistics/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Estadísticas del usuario
+         * @description Aciertos por tipo de pregunta, sistema y región, errores frecuentes, estructuras dominadas e intentos recientes. Cuentan las respuestas de práctica y las de exámenes terminados. Por sistema, por región y los errores frecuentes son del plan Plus: sin él llegan vacíos con `advanced_locked: true` (ADR 0048).
+         */
+        get: operations["assessments_statistics_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/email/verification/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reenviar el enlace de verificación
+         * @description Envía de nuevo el enlace al correo de la cuenta autenticada. Como máximo uno por minuto: una petición antes de tiempo responde igual, pero no envía otro.
+         */
+        post: operations["auth_email_verification_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/email/verify/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Verificar el correo
+         * @description Confirma el correo con el token del enlace. Es idempotente.
+         */
+        post: operations["auth_email_verify"];
         delete?: never;
         options?: never;
         head?: never;
@@ -257,6 +486,126 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/native/login/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Iniciar sesión desde la app nativa
+         * @description Devuelve el access token y el refresh token en el cuerpo (ADR 0042).
+         */
+        post: operations["auth_native_login"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/native/logout/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cerrar la sesión de la app nativa
+         * @description Invalida el refresh token recibido. Es idempotente.
+         */
+        post: operations["auth_native_logout"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/native/refresh/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Renovar la sesión de la app nativa
+         * @description Invalida el refresh token recibido y emite un par nuevo (rotación). Presentar un refresh token ya rotado cierra todas las sesiones del usuario (ADR 0017).
+         */
+        post: operations["auth_native_refresh"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/native/register/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Crear una cuenta desde la app nativa
+         * @description Como auth_register, pero devuelve también el refresh token en el cuerpo y no establece ninguna cookie (ADR 0042).
+         */
+        post: operations["auth_native_register"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/password/reset/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Pedir el restablecimiento de la contraseña
+         * @description Envía un enlace de un solo uso si existe una cuenta activa con ese correo. La respuesta es siempre la misma: no revela si la cuenta existe.
+         */
+        post: operations["auth_password_reset_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/password/reset/confirm/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Elegir una contraseña nueva
+         * @description Cambia la contraseña con el token del enlace y cierra todas las sesiones de la cuenta. El enlace deja de valer al usarlo.
+         */
+        post: operations["auth_password_reset_confirm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/refresh/": {
         parameters: {
             query?: never;
@@ -288,9 +637,556 @@ export interface paths {
         put?: never;
         /**
          * Crear una cuenta
-         * @description Crea una cuenta con el rol STUDENT e inicia la sesión.
+         * @description Crea una cuenta con el rol STUDENT, inicia la sesión y envía el enlace para verificar el correo.
          */
         post: operations["auth_register"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/checkout/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Empezar el pago de Plus
+         * @description Devuelve la página de pago del proveedor (`url`). La suscripción se activa cuando llega su evento firmado. `503 billing_unavailable` si el cobro no está activo.
+         */
+        post: operations["billing_checkout_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/me/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Mi plan
+         * @description Plan efectivo, de dónde viene, funciones y suscripción.
+         */
+        get: operations["billing_me_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/plans/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Planes y funciones
+         * @description Catálogo público: Free, Plus e Institution. Sin precios (sección 13).
+         */
+        get: operations["billing_plans_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/simulated/checkout/{session_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Pago simulado (solo desarrollo)
+         * @description Solo con el proveedor simulado (desarrollo y pruebas); si no, 404.
+         */
+        get: operations["billing_simulated_checkout_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/simulated/checkout/{session_id}/complete/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Resultado del pago simulado (solo desarrollo)
+         * @description Convierte el resultado elegido (`paid`, `declined` o `canceled`) en un evento firmado y lo procesa como cualquier evento del proveedor.
+         */
+        post: operations["billing_simulated_checkout_complete_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/subscription/cancel/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancelar Plus al final del periodo */
+        post: operations["billing_subscription_cancel_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/subscription/resume/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Deshacer la cancelación de Plus */
+        post: operations["billing_subscription_resume_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/webhooks/{provider}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Eventos del proveedor de pagos
+         * @description Firmados por el proveedor (el simulado: HMAC-SHA256 con marca de tiempo en `X-Simulated-Signature`). Idempotentes: un evento repetido no hace nada.
+         */
+        post: operations["billing_webhooks_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Mis cursos
+         * @description Los que da el usuario y en los que está inscrito (los borradores, solo docentes).
+         */
+        get: operations["courses_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Un curso con su contenido */
+        get: operations["courses_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Cambiar los datos del curso
+         * @description Sus docentes y la administración institucional.
+         */
+        patch: operations["courses_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/gradebook/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Calificaciones del curso
+         * @description Solo sus docentes: estudiantes por elementos (ADR 0047).
+         */
+        get: operations["courses_gradebook_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/gradebook.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Calificaciones del curso en CSV
+         * @description Contiene datos personales de los estudiantes del curso.
+         */
+        get: operations["courses_gradebook.csv_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/groups/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Crear un grupo */
+        post: operations["courses_groups_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/groups/{group_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Borrar un grupo
+         * @description Sus estudiantes quedan sin grupo y sus elementos, para todo el curso.
+         */
+        delete: operations["courses_groups_destroy"];
+        options?: never;
+        head?: never;
+        /** Renombrar un grupo */
+        patch: operations["courses_groups_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/items/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Añadir un elemento a un módulo
+         * @description Una actividad publicada (``activity_kind`` y ``activity_slug``) o una evaluación del curso (``assessment``), con fechas, intentos, resultados y grupos.
+         */
+        post: operations["courses_items_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/items/{item_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Quitar un elemento
+         * @description Los intentos de una evaluación siguen en el historial de cada estudiante.
+         */
+        delete: operations["courses_items_destroy"];
+        options?: never;
+        head?: never;
+        /**
+         * Cambiar un elemento
+         * @description Si ya hay intentos de la evaluación, de su configuración solo cambian el título, la descripción y el tiempo (409 has_attempts).
+         */
+        patch: operations["courses_items_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/items/{item_id}/attempts/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Empezar (o retomar) una evaluación del curso
+         * @description Solo los estudiantes del curso a los que va dirigida, dentro de su ventana y con intentos disponibles. Se contesta y se termina con /assessments/attempts/.
+         */
+        post: operations["courses_items_attempts_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/join-code/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Generar otro código de inscripción */
+        post: operations["courses_join_code_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/leave/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Salir del curso
+         * @description Sus docentes dejan de ver los datos del estudiante (ADR 0047).
+         */
+        post: operations["courses_leave_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/modules/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Añadir un módulo */
+        post: operations["courses_modules_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/modules/{module_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Borrar un módulo y sus elementos */
+        delete: operations["courses_modules_destroy"];
+        options?: never;
+        head?: never;
+        /** Cambiar un módulo (título, descripción u orden) */
+        patch: operations["courses_modules_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/progress/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Mi progreso en el curso
+         * @description Estado del estudiante en cada elemento dirigido a su grupo. Las puntuaciones de los exámenes con los resultados al cerrar aparecen al llegar su fecha límite.
+         */
+        get: operations["courses_progress_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/statistics/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Estadísticas del curso
+         * @description Solo sus docentes: por elemento y de las respuestas a sus evaluaciones.
+         */
+        get: operations["courses_statistics_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/students/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Estudiantes del curso
+         * @description Solo sus docentes.
+         */
+        get: operations["courses_students_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/students/{user_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Dar de baja a un estudiante del curso */
+        delete: operations["courses_students_destroy"];
+        options?: never;
+        head?: never;
+        /** Cambiar de grupo a un estudiante */
+        patch: operations["courses_students_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/teachers/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Añadir un docente al curso
+         * @description Tiene que ser docente de la institución.
+         */
+        post: operations["courses_teachers_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/teachers/{user_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Quitar un docente del curso
+         * @description Responde 409 last_teacher si es el último.
+         */
+        delete: operations["courses_teachers_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/join/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Entrar en un curso con su código
+         * @description El estudiante pasa a ser estudiante del curso y de su institución. Si la institución limita los dominios de correo, exige un correo verificado de esos dominios (403 email_not_verified o email_domain).
+         */
+        post: operations["courses_join_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -312,6 +1208,789 @@ export interface paths {
          *     healthchecks de Docker y la página de estado del frontend.
          */
         get: operations["health_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/health/live/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * El proceso responde
+         * @description El proceso responde (sin comprobar dependencias): para reiniciar un contenedor colgado.
+         *
+         *     No toca la base de datos ni Redis, así que no reinicia el backend cuando lo que falla es
+         *     una dependencia (ADR 0053).
+         */
+        get: operations["health_live"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/health/scheduler/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Tareas periódicas (beat y workers)
+         * @description Último latido de las tareas periódicas: 503 si es antiguo o no hay (ADR 0053).
+         */
+        get: operations["health_scheduler"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Instituciones del usuario
+         * @description Las instituciones de las que es miembro, con sus roles en cada una.
+         */
+        get: operations["institutions_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutions/{institution_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Una institución */
+        get: operations["institutions_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutions/{institution_id}/courses/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Cursos de la institución
+         * @description La administración ve todos; un docente, los que da. Crear un curso lo pueden hacer sus docentes y su administración: quien lo crea queda como docente.
+         */
+        get: operations["institutions_courses_list"];
+        put?: never;
+        /** Crear un curso */
+        post: operations["institutions_courses_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutions/{institution_id}/invitations/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Invitaciones pendientes de la institución */
+        get: operations["institutions_invitations_list"];
+        put?: never;
+        /**
+         * Invitar a la institución
+         * @description Envía un correo con un enlace a la web. La invitación caduca a los 14 días y se acepta con la sesión de ese correo, verificado.
+         */
+        post: operations["institutions_invitations_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutions/{institution_id}/invitations/{invitation_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Retirar una invitación */
+        delete: operations["institutions_invitations_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutions/{institution_id}/members/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Miembros de la institución
+         * @description Solo la administración institucional. Paginada.
+         */
+        get: operations["institutions_members_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutions/{institution_id}/members/{user_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Dar de baja a un miembro
+         * @description Sale de la institución y de todos sus cursos.
+         */
+        delete: operations["institutions_members_destroy"];
+        options?: never;
+        head?: never;
+        /**
+         * Cambiar los roles de un miembro
+         * @description Responde 409 last_admin si dejaría la institución sin administración. Quien pierde el rol de docente o de estudiante sale de los cursos con ese papel.
+         */
+        patch: operations["institutions_members_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/institutions/{institution_id}/report.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Informe de la institución en CSV
+         * @description Cifras agregadas por curso, sin datos individuales (ADR 0047 y 0050). Solo la administración institucional; disponible también sin licencia vigente.
+         */
+        get: operations["institutions_report.csv_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutions/{institution_id}/statistics/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Estadísticas de la institución
+         * @description Solo cifras agregadas (ADR 0047). Solo la administración institucional.
+         */
+        get: operations["institutions_statistics_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutions/{institution_id}/teachers/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Docentes de la institución
+         * @description Para elegir docentes de un curso. La ven sus docentes y su administración.
+         */
+        get: operations["institutions_teachers_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutions/invitations/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Mis invitaciones pendientes
+         * @description Invitaciones abiertas al correo del usuario. Exige el correo verificado (403 email_not_verified): es la prueba de que el correo es suyo.
+         */
+        get: operations["institutions_my_invitations_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutions/invitations/{invitation_id}/accept/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Aceptar una invitación */
+        post: operations["institutions_invitations_accept_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutions/invitations/{invitation_id}/decline/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rechazar una invitación */
+        post: operations["institutions_invitations_decline_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning/cases/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Casos clínicos publicados
+         * @description Lista de actividades publicadas; ``kind`` la limita a un tipo.
+         */
+        get: operations["learning_cases_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning/cases/{slug}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Caso clínico publicado
+         * @description Pone en el contexto si la persona tiene Plus (las actividades Plus llegan como muestra).
+         */
+        get: operations["learning_cases_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning/dissections/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Disecciones guiadas publicadas
+         * @description Lista de actividades publicadas; ``kind`` la limita a un tipo.
+         */
+        get: operations["learning_dissections_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning/dissections/{slug}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Disección guiada publicada
+         * @description Pone en el contexto si la persona tiene Plus (las actividades Plus llegan como muestra).
+         */
+        get: operations["learning_dissections_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning/items/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Actividades publicadas
+         * @description Lista de actividades publicadas; ``kind`` la limita a un tipo.
+         */
+        get: operations["learning_items_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning/lessons/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lecciones publicadas
+         * @description Lista de actividades publicadas; ``kind`` la limita a un tipo.
+         */
+        get: operations["learning_lessons_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning/lessons/{slug}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lección publicada
+         * @description Pone en el contexto si la persona tiene Plus (las actividades Plus llegan como muestra).
+         */
+        get: operations["learning_lessons_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning/tours/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Recorridos publicados
+         * @description Lista de actividades publicadas; ``kind`` la limita a un tipo.
+         */
+        get: operations["learning_tours_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning/tours/{slug}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Recorrido publicado
+         * @description Pone en el contexto si la persona tiene Plus (las actividades Plus llegan como muestra).
+         */
+        get: operations["learning_tours_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/offline/packs/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Paquetes sin conexión disponibles */
+        get: operations["offline_packs_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/offline/packs/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Paquete sin conexión de un modelo 3D */
+        get: operations["offline_packs_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/offline/packs/{id}/content/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Contenido de un paquete sin conexión
+         * @description JSON canónico del paquete. Su SHA-256 es ``content_version`` (también en ``ETag``).
+         */
+        get: operations["offline_packs_content_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/activities/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Historial de actividades del usuario */
+        get: operations["progress_activities_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/activities/dissections/{slug}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Progreso en una actividad
+         * @description Si no la ha empezado, responde con el estado NOT_STARTED.
+         */
+        get: operations["progress_activities_dissections_retrieve"];
+        /**
+         * Registrar el paso actual
+         * @description Guarda el paso en que está el usuario y lo marca como visto.
+         */
+        put: operations["progress_activities_dissections_update"];
+        post?: never;
+        /**
+         * Volver a empezar una actividad
+         * @description Vuelve al primer paso; conserva cuántas veces se completó y cuándo.
+         */
+        delete: operations["progress_activities_dissections_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/activities/dissections/{slug}/complete/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Completar una actividad
+         * @description Marca la actividad como completada y sus estructuras clave como estudiadas. Es idempotente hasta que se vuelva a empezar.
+         */
+        post: operations["progress_activities_dissections_complete_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/activities/lessons/{slug}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Progreso en una actividad
+         * @description Si no la ha empezado, responde con el estado NOT_STARTED.
+         */
+        get: operations["progress_activities_lessons_retrieve"];
+        /**
+         * Registrar el paso actual
+         * @description Guarda el paso en que está el usuario y lo marca como visto.
+         */
+        put: operations["progress_activities_lessons_update"];
+        post?: never;
+        /**
+         * Volver a empezar una actividad
+         * @description Vuelve al primer paso; conserva cuántas veces se completó y cuándo.
+         */
+        delete: operations["progress_activities_lessons_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/activities/lessons/{slug}/complete/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Completar una actividad
+         * @description Marca la actividad como completada y sus estructuras clave como estudiadas. Es idempotente hasta que se vuelva a empezar.
+         */
+        post: operations["progress_activities_lessons_complete_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/activities/tours/{slug}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Progreso en una actividad
+         * @description Si no la ha empezado, responde con el estado NOT_STARTED.
+         */
+        get: operations["progress_activities_tours_retrieve"];
+        /**
+         * Registrar el paso actual
+         * @description Guarda el paso en que está el usuario y lo marca como visto.
+         */
+        put: operations["progress_activities_tours_update"];
+        post?: never;
+        /**
+         * Volver a empezar una actividad
+         * @description Vuelve al primer paso; conserva cuántas veces se completó y cuándo.
+         */
+        delete: operations["progress_activities_tours_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/activities/tours/{slug}/complete/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Completar una actividad
+         * @description Marca la actividad como completada y sus estructuras clave como estudiadas. Es idempotente hasta que se vuelva a empezar.
+         */
+        post: operations["progress_activities_tours_complete_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/dashboard/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Panel de progreso
+         * @description Totales por tipo de actividad, estructuras vistas, estudiadas y dominadas, actividades en curso y completadas, y recomendaciones con su motivo.
+         */
+        get: operations["progress_dashboard_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/structures/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Estructuras vistas, estudiadas y dominadas por el usuario */
+        get: operations["progress_structures_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/sync/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Sincronizar el progreso hecho sin conexión
+         * @description La app móvil envía en lotes los pasos vistos y las actividades completadas sin conexión. Es idempotente: un evento ya recibido no se aplica dos veces (ADR 0043).
+         */
+        post: operations["progress_sync_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/references/sources/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bibliografía: fuentes citadas por el contenido publicado */
+        get: operations["references_sources_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/references/sources/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Fuente citada y contenido publicado que la cita */
+        get: operations["references_sources_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -342,6 +2021,45 @@ export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         /**
+         * @description Revisión académica de la versión publicada (ADR 0032). ``PENDING``: publicada sin
+         *     revisar todavía; ``CHANGES_REQUESTED``: devuelta para corrección; ``NOT_APPLICABLE``:
+         *     datos ficticios.
+         */
+        AcademicReviewState: {
+            status: components["schemas"]["AcademicReviewStateStatusEnum"];
+            /** Format: date-time */
+            reviewed_at: string | null;
+        };
+        /**
+         * @description * `NOT_APPLICABLE` - No aplicable (datos ficticios)
+         *     * `PENDING` - Pendiente de revisión académica
+         *     * `CHANGES_REQUESTED` - Devuelto para corrección
+         *     * `APPROVED` - Aprobado por un revisor académico
+         * @enum {string}
+         */
+        AcademicReviewStateStatusEnum: "NOT_APPLICABLE" | "PENDING" | "CHANGES_REQUESTED" | "APPROVED";
+        AcceptedNames: {
+            es: string[];
+            en: string[];
+        };
+        AccountMessage: {
+            /** @description Mensaje para mostrar al usuario. */
+            detail: string;
+        };
+        AccountTokenRequest: {
+            /** @description Token del enlace recibido por correo. */
+            token: string;
+        };
+        ActivityRef: {
+            kind: components["schemas"]["LearningKindEnum"];
+            slug: string;
+            title: components["schemas"]["BilingualText"];
+            level: string;
+            estimated_minutes: number;
+            step_count: number;
+            is_fictitious: boolean;
+        };
+        /**
          * @description * `SKIN` - Piel
          *     * `SUBCUTANEOUS_TISSUE` - Tejido subcutáneo
          *     * `FASCIA` - Fascia
@@ -358,11 +2076,67 @@ export interface components {
          * @enum {string}
          */
         AnatomicalLayerEnum: "SKIN" | "SUBCUTANEOUS_TISSUE" | "FASCIA" | "MUSCLES" | "TENDONS" | "LIGAMENTS" | "BONES" | "JOINTS" | "NERVES" | "ARTERIES" | "VEINS" | "ORGANS" | "LYMPHATIC";
+        /**
+         * @description Respuesta: ``option`` (opción múltiple), ``structure_id`` (identificación 3D) o
+         *     ``text`` (spotter).
+         */
+        Answer: {
+            option?: string;
+            /** Format: uuid */
+            structure_id?: string;
+            text?: string;
+        };
+        /**
+         * @description Respuesta: ``option`` (opción múltiple), ``structure_id`` (identificación 3D) o
+         *     ``text`` (spotter).
+         */
+        AnswerRequest: {
+            option?: string;
+            /** Format: uuid */
+            structure_id?: string;
+            text?: string;
+        };
+        Assessment: {
+            slug: string;
+            readonly title: components["schemas"]["BilingualText"];
+            readonly description: components["schemas"]["BilingualText"];
+            mode: components["schemas"]["AssessmentModeEnum"];
+            kinds: components["schemas"]["QuestionKindEnum"][];
+            system_codes: string[];
+            region_codes: string[];
+            asset: components["schemas"]["AttemptAsset"] | null;
+            question_count: number;
+            time_limit_minutes: number | null;
+            station_seconds: number | null;
+            passing_percent: number | null;
+            is_fictitious: boolean;
+        };
+        /** @description Curso al que pertenece una evaluación del curso (ADR 0046). */
+        AssessmentCourseRef: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+        };
+        /**
+         * @description * `PRACTICE` - Práctica (retroalimentación tras cada respuesta)
+         *     * `EXAM` - Examen (retroalimentación al terminar)
+         * @enum {string}
+         */
+        AssessmentModeEnum: "PRACTICE" | "EXAM";
+        AssessmentRef: {
+            slug: string;
+            readonly title: components["schemas"]["BilingualText"];
+            readonly course: components["schemas"]["AssessmentCourseRef"] | null;
+        };
         Asset: {
             /** Format: uuid */
             id: string;
             title: string;
             type: components["schemas"]["AssetTypeEnum"];
+            /** @description Texto alternativo (imágenes). */
+            readonly alt_text: components["schemas"]["BilingualText"];
+            /** @description Pie de imagen. */
+            readonly caption: components["schemas"]["BilingualText"];
             region: string | null;
             readonly layer: (components["schemas"]["AnatomicalLayerEnum"] | components["schemas"]["NullEnum"]) | null;
             version: string;
@@ -388,6 +2162,11 @@ export interface components {
             node: string;
             laterality: components["schemas"]["LateralityEnum"];
         };
+        AssetRef: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+        };
         /**
          * @description * `MODEL_3D` - Modelo 3D
          *     * `TEXTURE` - Textura
@@ -395,6 +2174,119 @@ export interface components {
          * @enum {string}
          */
         AssetTypeEnum: "MODEL_3D" | "TEXTURE" | "IMAGE";
+        Attempt: {
+            /** Format: uuid */
+            id: string;
+            mode: components["schemas"]["AssessmentModeEnum"];
+            status: components["schemas"]["AttemptStatusEnum"];
+            assessment: components["schemas"]["AssessmentRef"] | null;
+            readonly case: components["schemas"]["CaseRef"] | null;
+            asset: components["schemas"]["AttemptAsset"] | null;
+            settings: components["schemas"]["AttemptSettings"];
+            /** @description Preguntas generadas. */
+            question_count: number;
+            answered_count: number;
+            /** @description null en un examen en curso: se conoce al terminar. */
+            readonly correct_count: number | null;
+            /** Format: double */
+            score_percent: number | null;
+            passing_percent: number | null;
+            passed: boolean | null;
+            /** Format: date-time */
+            started_at: string;
+            /** Format: date-time */
+            deadline: string | null;
+            /** Format: date-time */
+            finished_at: string | null;
+            /**
+             * Format: date-time
+             * @description Evaluaciones de un curso con los resultados al cerrar: hasta esta hora no se ven la puntuación ni las respuestas correctas.
+             */
+            results_available_at: string | null;
+            is_fictitious: boolean;
+            readonly items: components["schemas"]["AttemptItem"][];
+        };
+        AttemptAsset: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            version: string;
+        };
+        AttemptItem: {
+            position: number;
+            kind: components["schemas"]["QuestionKindEnum"];
+            prompt: components["schemas"]["BilingualText"];
+            options: components["schemas"]["Option"][];
+            /** @description Spotter: estructuras que hay que resaltar en el visor. */
+            highlight: string[];
+            academic_status: components["schemas"]["AcademicReviewStateStatusEnum"];
+            station_seconds: number | null;
+            /** Format: date-time */
+            opened_at: string | null;
+            answer: components["schemas"]["Answer"] | null;
+            /** Format: date-time */
+            answered_at: string | null;
+            readonly feedback: components["schemas"]["Feedback"] | null;
+        };
+        AttemptSettings: {
+            kinds: components["schemas"]["QuestionKindEnum"][];
+            system_codes: string[];
+            region_codes: string[];
+            /** @description Preguntas pedidas. */
+            question_count: number;
+            time_limit_minutes: number | null;
+            station_seconds: number | null;
+            passing_percent: number | null;
+        };
+        /**
+         * @description * `IN_PROGRESS` - En curso
+         *     * `FINISHED` - Terminado
+         *     * `EXPIRED` - Tiempo agotado
+         * @enum {string}
+         */
+        AttemptStatusEnum: "IN_PROGRESS" | "FINISHED" | "EXPIRED";
+        AttemptSummary: {
+            /** Format: uuid */
+            id: string;
+            mode: components["schemas"]["AssessmentModeEnum"];
+            status: components["schemas"]["AttemptStatusEnum"];
+            assessment: components["schemas"]["AssessmentRef"] | null;
+            readonly case: components["schemas"]["CaseRef"] | null;
+            asset: components["schemas"]["AttemptAsset"] | null;
+            settings: components["schemas"]["AttemptSettings"];
+            /** @description Preguntas generadas. */
+            question_count: number;
+            answered_count: number;
+            /** @description null en un examen en curso: se conoce al terminar. */
+            readonly correct_count: number | null;
+            /** Format: double */
+            score_percent: number | null;
+            passing_percent: number | null;
+            passed: boolean | null;
+            /** Format: date-time */
+            started_at: string;
+            /** Format: date-time */
+            deadline: string | null;
+            /** Format: date-time */
+            finished_at: string | null;
+            /**
+             * Format: date-time
+             * @description Evaluaciones de un curso con los resultados al cerrar: hasta esta hora no se ven la puntuación ni las respuestas correctas.
+             */
+            results_available_at: string | null;
+            is_fictitious: boolean;
+        };
+        AttemptTotals: {
+            in_progress: number;
+            finished: number;
+            expired: number;
+        };
+        /**
+         * @description * `INDIVIDUAL` - INDIVIDUAL
+         *     * `INSTITUTION` - INSTITUTION
+         * @enum {string}
+         */
+        AudienceEnum: "INDIVIDUAL" | "INSTITUTION";
         /**
          * @description Sesión iniciada: access token y datos del usuario.
          *
@@ -411,11 +2303,67 @@ export interface components {
             es: string;
             en: string;
         };
+        BillingStatus: {
+            enabled: boolean;
+            provider: string;
+            simulated: boolean;
+        };
+        /**
+         * @description * `ANTERIOR` - Anterior
+         *     * `POSTERIOR` - Posterior
+         *     * `LEFT` - Lateral izquierda
+         *     * `RIGHT` - Lateral derecha
+         *     * `SUPERIOR` - Superior
+         *     * `INFERIOR` - Inferior
+         * @enum {string}
+         */
+        CameraViewEnum: "ANTERIOR" | "POSTERIOR" | "LEFT" | "RIGHT" | "SUPERIOR" | "INFERIOR";
+        CaseOption: {
+            id: string;
+            text: components["schemas"]["BilingualText"];
+        };
+        /**
+         * @description Pregunta de un caso clínico sin la respuesta ni la explicación: se revelan al
+         *     resolverlo en el laboratorio de evaluación (ADR 0040).
+         */
+        CaseQuestion: {
+            prompt: components["schemas"]["BilingualText"];
+            options: components["schemas"]["CaseOption"][];
+            structure: components["schemas"]["StructureRef"] | null;
+        };
+        /** @description Caso clínico del intento: su presentación se lee durante las preguntas. */
+        CaseRef: {
+            slug: string;
+            title: components["schemas"]["BilingualText"];
+            presentation: components["schemas"]["BilingualText"];
+        };
         CheckResult: {
             status: components["schemas"]["HealthStatusEnum"];
             /** Format: double */
             latency_ms: number;
         };
+        CheckoutRequestRequest: {
+            plan: components["schemas"]["PlanEnum"];
+        };
+        CheckoutSession: {
+            /** Format: uuid */
+            id: string;
+            plan: components["schemas"]["PlanEnum"];
+            provider: string;
+            status: components["schemas"]["CheckoutStatusEnum"];
+            url: string;
+            /** Format: date-time */
+            expires_at: string;
+        };
+        /**
+         * @description * `OPEN` - Abierto
+         *     * `COMPLETED` - Completada
+         *     * `FAILED` - Pago rechazado
+         *     * `CANCELED` - Cancelada
+         *     * `EXPIRED` - Caducada
+         * @enum {string}
+         */
+        CheckoutStatusEnum: "OPEN" | "COMPLETED" | "FAILED" | "CANCELED" | "EXPIRED";
         Citation: {
             source: components["schemas"]["SourceReference"];
             scope: string;
@@ -424,6 +2372,56 @@ export interface components {
             landmark_id: string | null;
             /** Format: uuid */
             variant_id: string | null;
+        };
+        CitedBy: {
+            structures: components["schemas"]["CitingStructure"][];
+            activities: components["schemas"]["CitingActivity"][];
+        };
+        CitedSource: {
+            /** Format: uuid */
+            id: string;
+            type: components["schemas"]["SourceTypeEnum"];
+            citation: string;
+            title: string;
+            authors: string;
+            year: number | null;
+            doi: string;
+            pmid: string;
+            isbn: string;
+            url: string;
+            is_fictitious: boolean;
+            structure_count: number;
+            relationship_count: number;
+            activity_count: number;
+        };
+        CitedSourceDetail: {
+            /** Format: uuid */
+            id: string;
+            type: components["schemas"]["SourceTypeEnum"];
+            citation: string;
+            title: string;
+            authors: string;
+            year: number | null;
+            doi: string;
+            pmid: string;
+            isbn: string;
+            url: string;
+            is_fictitious: boolean;
+            structure_count: number;
+            relationship_count: number;
+            activity_count: number;
+            readonly cited_by: components["schemas"]["CitedBy"];
+        };
+        CitingActivity: {
+            kind: components["schemas"]["LearningKindEnum"];
+            slug: string;
+            title: components["schemas"]["BilingualText"];
+        };
+        CitingStructure: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            name: components["schemas"]["BilingualText"];
         };
         ContentReportCreate: {
             /** Format: uuid */
@@ -449,6 +2447,222 @@ export interface components {
             /** Mensaje */
             message: string;
         };
+        CourseAssessment: {
+            /** Format: uuid */
+            id: string;
+            title: components["schemas"]["BilingualText"];
+            description: components["schemas"]["BilingualText"];
+            mode: components["schemas"]["AssessmentModeEnum"];
+            kinds: components["schemas"]["QuestionKindEnum"][];
+            system_codes: string[];
+            region_codes: string[];
+            asset: components["schemas"]["AttemptAsset"] | null;
+            question_count: number;
+            time_limit_minutes: number | null;
+            station_seconds: number | null;
+            passing_percent: number | null;
+        };
+        /** @description Configuración de una evaluación del curso (el mismo motor del laboratorio). */
+        CourseAssessmentConfigRequest: {
+            title: string;
+            description?: string;
+            kinds: components["schemas"]["QuestionKindEnum"][];
+            system_codes?: string[];
+            region_codes?: string[];
+            /** Format: uuid */
+            asset?: string | null;
+            question_count?: number;
+            mode?: components["schemas"]["AssessmentModeEnum"];
+            time_limit_minutes?: number | null;
+            station_seconds?: number | null;
+            passing_percent?: number | null;
+        };
+        /** @description Los mismos campos, todos opcionales (cambios parciales de la configuración). */
+        CourseAssessmentConfigUpdateRequest: {
+            title?: string;
+            description?: string;
+            kinds?: components["schemas"]["QuestionKindEnum"][];
+            system_codes?: string[];
+            region_codes?: string[];
+            /** Format: uuid */
+            asset?: string | null;
+            question_count?: number;
+            mode?: components["schemas"]["AssessmentModeEnum"];
+            time_limit_minutes?: number | null;
+            station_seconds?: number | null;
+            passing_percent?: number | null;
+        };
+        CourseCounts: {
+            students: number;
+            teachers: number;
+            items: number;
+        };
+        CourseDetail: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            code: string;
+            term: string;
+            status: components["schemas"]["CourseStatusEnum"];
+            institution: components["schemas"]["InstitutionRef"];
+            /**
+             * @description null para la administración institucional que no da el curso.
+             *
+             *     * `TEACHER` - Docente
+             *     * `STUDENT` - Estudiante
+             */
+            my_role: (components["schemas"]["CourseRoleEnum"] | components["schemas"]["NullEnum"]) | null;
+            counts: components["schemas"]["CourseCounts"];
+            description: string;
+            join_enabled: boolean;
+            /** @description Solo para los docentes y la administración. */
+            join_code: string | null;
+            teachers: components["schemas"]["Person"][];
+            /** @description Al estudiante, solo el suyo. */
+            groups: components["schemas"]["Group"][];
+            /** Format: uuid */
+            my_group: string | null;
+            can_teach: boolean;
+            can_administer: boolean;
+            /** @description La institución tiene licencia vigente; si no, el curso es de solo lectura. */
+            licensed: boolean;
+            modules: components["schemas"]["Module"][];
+        };
+        CourseFrequentError: {
+            structure: components["schemas"]["CourseStructureName"];
+            errors: number;
+        };
+        CourseItem: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            module: string;
+            position: number;
+            kind: components["schemas"]["CourseItemKindEnum"];
+            /** @description Indicaciones del docente. */
+            notes: string;
+            /** Format: date-time */
+            available_from: string | null;
+            /** Format: date-time */
+            due_at: string | null;
+            max_attempts: number | null;
+            results_visibility: components["schemas"]["ResultsVisibilityEnum"];
+            readonly group_ids: string[];
+            readonly is_open: boolean;
+            readonly activity: components["schemas"]["ActivityRef"] | null;
+            readonly assessment: components["schemas"]["CourseAssessment"] | null;
+        };
+        CourseItemCreateRequest: {
+            /** Format: uuid */
+            module: string;
+            kind: components["schemas"]["CourseItemKindEnum"];
+            /**
+             * @description Actividades: su tipo.
+             *
+             *     * `LESSON` - Lección
+             *     * `TOUR` - Recorrido guiado
+             *     * `DISSECTION` - Disección guiada
+             *     * `CASE` - Caso clínico
+             */
+            activity_kind?: components["schemas"]["LearningKindEnum"];
+            /** @description Actividades: su identificador. */
+            activity_slug?: string;
+            /** @description Evaluaciones: su configuración. */
+            assessment?: components["schemas"]["CourseAssessmentConfigRequest"];
+            notes?: string;
+            /** Format: date-time */
+            available_from?: string | null;
+            /** Format: date-time */
+            due_at?: string | null;
+            max_attempts?: number | null;
+            results_visibility?: components["schemas"]["ResultsVisibilityEnum"];
+            groups?: string[];
+        };
+        /**
+         * @description * `ACTIVITY` - Actividad de aprendizaje
+         *     * `ASSESSMENT` - Evaluación del curso
+         * @enum {string}
+         */
+        CourseItemKindEnum: "ACTIVITY" | "ASSESSMENT";
+        CourseKindCount: {
+            kind: components["schemas"]["QuestionKindEnum"];
+            answered: number;
+            correct: number;
+        };
+        /**
+         * @description * `TEACHER` - Docente
+         *     * `STUDENT` - Estudiante
+         * @enum {string}
+         */
+        CourseRoleEnum: "TEACHER" | "STUDENT";
+        CourseStatistics: {
+            students: number;
+            items: components["schemas"]["ItemStatistics"][];
+            by_kind: components["schemas"]["CourseKindCount"][];
+            by_system: components["schemas"]["NamedCount"][];
+            by_region: components["schemas"]["NamedCount"][];
+            frequent_errors: components["schemas"]["CourseFrequentError"][];
+        };
+        CourseStatisticsRow: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            status: components["schemas"]["CourseStatusEnum"];
+            students: number;
+            teachers: number;
+            /**
+             * Format: double
+             * @description Porcentaje de elementos hechos.
+             */
+            completion: number | null;
+            /** Format: double */
+            average_score: number | null;
+        };
+        /**
+         * @description * `DRAFT` - Borrador
+         *     * `ACTIVE` - Activo
+         *     * `ARCHIVED` - Archivado
+         * @enum {string}
+         */
+        CourseStatusEnum: "DRAFT" | "ACTIVE" | "ARCHIVED";
+        CourseStructureName: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            name: components["schemas"]["BilingualText"];
+        };
+        CourseSummary: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            code: string;
+            term: string;
+            status: components["schemas"]["CourseStatusEnum"];
+            institution: components["schemas"]["InstitutionRef"];
+            /**
+             * @description null para la administración institucional que no da el curso.
+             *
+             *     * `TEACHER` - Docente
+             *     * `STUDENT` - Estudiante
+             */
+            my_role: (components["schemas"]["CourseRoleEnum"] | components["schemas"]["NullEnum"]) | null;
+            counts: components["schemas"]["CourseCounts"];
+        };
+        CourseWriteRequest: {
+            title: string;
+            code?: string;
+            term?: string;
+            description?: string;
+            status?: components["schemas"]["CourseStatusEnum"];
+            join_enabled?: boolean;
+        };
+        Dashboard: {
+            continue: components["schemas"]["Progress"][];
+            totals: components["schemas"]["Totals"];
+            structures: components["schemas"]["StructureTotals"];
+            recent: components["schemas"]["Progress"][];
+            readonly recommendations: components["schemas"]["Recommendation"][];
+        };
         /**
          * @description * `muscle` - Músculo
          *     * `nerve` - Nervio
@@ -465,6 +2679,9 @@ export interface components {
             readonly name: components["schemas"]["TrilingualName"];
             readonly description: components["schemas"]["BilingualText"];
             display_order: number;
+        };
+        EmailVerificationResult: {
+            email_verified: boolean;
         };
         /**
          * @description * `STRUCTURE` - Estructura
@@ -496,6 +2713,40 @@ export interface components {
          */
         ExternalIdSystemEnum: "TA2" | "TA98" | "FMA" | "OTHER";
         /**
+         * @description * `FUNDAMENTAL_CONTENT` - Contenido anatómico fundamental
+         *     * `BASIC_3D` - Exploración 3D básica
+         *     * `CARDS` - Fichas anatómicas
+         *     * `SEARCH` - Búsqueda
+         *     * `QUIZZES` - Cuestionarios
+         *     * `BASIC_PROGRESS` - Progreso básico
+         *     * `ADVANCED_DISSECTION` - Disección avanzada
+         *     * `ADVANCED_TOOLS` - Herramientas avanzadas
+         *     * `COMPLEMENTARY_CONTENT` - Contenido complementario
+         *     * `EXTENDED_CLINICAL_CASES` - Casos clínicos ampliados
+         *     * `EXTENDED_TUTOR` - Tutor educativo ampliado
+         *     * `EXTENDED_OFFLINE` - Descargas sin conexión ampliadas
+         *     * `ADVANCED_STATISTICS` - Estadísticas avanzadas
+         *     * `TEACHER_PANEL` - Panel docente
+         *     * `COURSES` - Cursos
+         *     * `GROUPS` - Grupos
+         *     * `INSTITUTIONAL_ASSESSMENTS` - Evaluaciones institucionales
+         *     * `REPORTS` - Informes
+         *     * `USER_ADMINISTRATION` - Administración de usuarios
+         *     * `ACADEMIC_TOOLS` - Herramientas académicas
+         * @enum {string}
+         */
+        FeatureEnum: "FUNDAMENTAL_CONTENT" | "BASIC_3D" | "CARDS" | "SEARCH" | "QUIZZES" | "BASIC_PROGRESS" | "ADVANCED_DISSECTION" | "ADVANCED_TOOLS" | "COMPLEMENTARY_CONTENT" | "EXTENDED_CLINICAL_CASES" | "EXTENDED_TUTOR" | "EXTENDED_OFFLINE" | "ADVANCED_STATISTICS" | "TEACHER_PANEL" | "COURSES" | "GROUPS" | "INSTITUTIONAL_ASSESSMENTS" | "REPORTS" | "USER_ADMINISTRATION" | "ACADEMIC_TOOLS";
+        Feedback: {
+            /** @description null: la pregunta quedó sin contestar. */
+            is_correct: boolean | null;
+            correct_options: string[];
+            /** @description Estructuras de la respuesta (la preguntada y la correcta), para sus fichas. */
+            structures: components["schemas"]["StructureRef"][];
+            accepted_names: components["schemas"]["AcceptedNames"] | null;
+            explanation: components["schemas"]["BilingualText"];
+            sources: components["schemas"]["Source"][];
+        };
+        /**
          * @description * `GLB` - GLB
          *     * `GLTF` - glTF
          *     * `KTX2` - KTX2
@@ -505,6 +2756,90 @@ export interface components {
          * @enum {string}
          */
         FileFormatEnum: "GLB" | "GLTF" | "KTX2" | "PNG" | "JPEG" | "WEBP";
+        FrequentError: {
+            structure: components["schemas"]["StructureRef"];
+            errors: number;
+            /** Format: date-time */
+            last_error_at: string;
+        };
+        GlossaryLetter: {
+            /** @description Letra a-z, o «#» para lo que no empieza por letra. */
+            letter: string;
+            count: number;
+        };
+        GlossaryStructure: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            name: components["schemas"]["BilingualText"];
+        };
+        GlossaryTerm: {
+            text: string;
+            language: components["schemas"]["NameLanguageEnum"];
+            type: components["schemas"]["NameTypeEnum"];
+            readonly structure: components["schemas"]["GlossaryStructure"];
+            is_fictitious: boolean;
+        };
+        /** @description Estado de un estudiante en un elemento: actividad o evaluación. */
+        GradeCell: {
+            /** @description Actividades: NOT_STARTED, IN_PROGRESS o COMPLETED. */
+            status?: string;
+            position?: number | null;
+            step_count?: number | null;
+            /** Format: date-time */
+            completed_at?: string | null;
+            late?: boolean;
+            /** @description Evaluaciones. */
+            attempts?: number;
+            max_attempts?: number | null;
+            /** Format: double */
+            best_score?: number | null;
+            passed?: boolean | null;
+            /** Format: date-time */
+            last_attempt_at?: string | null;
+            /** Format: uuid */
+            in_progress_attempt?: string | null;
+            results_hidden?: boolean;
+            /** Format: date-time */
+            results_available_at?: string | null;
+        };
+        Gradebook: {
+            items: components["schemas"]["GradebookItem"][];
+            students: components["schemas"]["GradebookRow"][];
+        };
+        GradebookItem: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["CourseItemKindEnum"];
+            /** Format: uuid */
+            module: string;
+            title: components["schemas"]["BilingualText"] | null;
+            /** Format: date-time */
+            due_at: string | null;
+            group_ids: string[];
+        };
+        GradebookRow: {
+            user: components["schemas"]["UserRef"];
+            group: components["schemas"]["GroupRef"] | null;
+            /** @description Una por elemento; null si no va dirigido a su grupo. */
+            cells: components["schemas"]["GradeCell"][];
+            done: number;
+            total: number;
+        };
+        Group: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            student_count: number;
+        };
+        GroupRef: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        GroupWriteRequest: {
+            name: string;
+        };
         Health: {
             status: components["schemas"]["HealthStatusEnum"];
             service: string;
@@ -537,6 +2872,146 @@ export interface components {
          * @enum {string}
          */
         HierarchyTypeEnum: "PART_OF" | "IS_A";
+        ImageAttribution: {
+            license: string;
+            license_url: string;
+            attribution: string;
+        };
+        ImageFile: {
+            lod: components["schemas"]["LevelOfDetailEnum"];
+            format: components["schemas"]["FileFormatEnum"];
+            readonly url: string | null;
+            size_bytes: number | null;
+        };
+        Institution: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            country: string;
+            website: string;
+            email_domains: string[];
+            is_active: boolean;
+            is_fictitious: boolean;
+            /** @description Roles del usuario en la institución. */
+            my_roles: components["schemas"]["InstitutionRoleEnum"][];
+            /** @description Tiene una licencia Institution vigente; si no, está en solo lectura. */
+            licensed: boolean;
+            /** @description Solo para la administración y el profesorado. */
+            license: components["schemas"]["InstitutionLicense"] | null;
+        };
+        /** @description Licencia vigente (ADR 0050): la ven la administración y el profesorado. */
+        InstitutionLicense: {
+            /** Format: date */
+            starts_on: string;
+            /** Format: date */
+            ends_on: string | null;
+            max_students: number | null;
+            max_teachers: number | null;
+            /** @description Plazas de estudiante ocupadas. */
+            students: number;
+            /** @description Plazas de docente ocupadas. */
+            teachers: number;
+            includes_plus: boolean;
+        };
+        InstitutionRef: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            is_fictitious: boolean;
+        };
+        /**
+         * @description * `STUDENT` - Estudiante
+         *     * `TEACHER` - Docente
+         *     * `INSTITUTION_ADMIN` - Administrador institucional
+         * @enum {string}
+         */
+        InstitutionRoleEnum: "STUDENT" | "TEACHER" | "INSTITUTION_ADMIN";
+        InstitutionStatistics: {
+            members: components["schemas"]["RoleCounts"];
+            courses: components["schemas"]["StatusCounts"];
+            /** @description En cursos activos. */
+            students_enrolled: number;
+            /** @description Con actividad reciente en el contenido de los cursos. */
+            students_active: number;
+            active_days: number;
+            per_course: components["schemas"]["CourseStatisticsRow"][];
+        };
+        Invitation: {
+            /** Format: uuid */
+            id: string;
+            institution: components["schemas"]["InstitutionRef"];
+            /** Format: email */
+            email: string;
+            role: components["schemas"]["InstitutionRoleEnum"];
+            status: components["schemas"]["InvitationStatusEnum"];
+            invited_by: components["schemas"]["Person"] | null;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            expires_at: string;
+        };
+        InvitationCreateRequest: {
+            /** Format: email */
+            email: string;
+            role: components["schemas"]["InstitutionRoleEnum"];
+        };
+        /**
+         * @description * `PENDING` - Pendiente
+         *     * `ACCEPTED` - Aceptada
+         *     * `DECLINED` - Rechazada
+         *     * `REVOKED` - Retirada
+         *     * `EXPIRED` - Caducada
+         * @enum {string}
+         */
+        InvitationStatusEnum: "PENDING" | "ACCEPTED" | "DECLINED" | "REVOKED" | "EXPIRED";
+        Isolation: {
+            ids: string[];
+            mode: components["schemas"]["IsolationModeEnum"];
+        };
+        /**
+         * @description * `hide` - hide
+         *     * `ghost` - ghost
+         * @enum {string}
+         */
+        IsolationModeEnum: "hide" | "ghost";
+        ItemStatistics: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["CourseItemKindEnum"];
+            /** Format: uuid */
+            module: string;
+            title: components["schemas"]["BilingualText"] | null;
+            /** Format: date-time */
+            due_at: string | null;
+            group_ids: string[];
+            students: number;
+            started: number;
+            completed: number;
+            /** Format: double */
+            average_score?: number | null;
+            /** Format: double */
+            pass_rate?: number | null;
+        };
+        JoinRequest: {
+            code: string;
+        };
+        KindCount: {
+            key: components["schemas"]["QuestionKindEnum"];
+            answered: number;
+            correct: number;
+        };
+        KindTotals: {
+            available: number;
+            in_progress: number;
+            completed: number;
+        };
+        /**
+         * @description * `none` - none
+         *     * `selection` - selection
+         *     * `all` - all
+         * @enum {string}
+         */
+        LabelsEnum: "none" | "selection" | "all";
         Landmark: {
             /** Format: uuid */
             id: string;
@@ -586,12 +3061,147 @@ export interface components {
          */
         LateralityEnum: "LEFT" | "RIGHT" | "MIDLINE" | "NOT_APPLICABLE";
         /**
+         * @description * `FREE` - Gratuita (para todos)
+         *     * `PLUS` - Plan Plus
+         * @enum {string}
+         */
+        LearningAccessEnum: "FREE" | "PLUS";
+        LearningCitation: {
+            /** Format: uuid */
+            id: string;
+            type: string;
+            citation: string;
+            title: string;
+            authors: string;
+            year: number | null;
+            doi: string;
+            pmid: string;
+            isbn: string;
+            url: string;
+            is_fictitious: boolean;
+            locator: string;
+        };
+        LearningItemDetail: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["LearningKindEnum"];
+            slug: string;
+            version: number;
+            readonly title: components["schemas"]["BilingualText"];
+            readonly summary: components["schemas"]["BilingualText"];
+            level: components["schemas"]["LearningLevelEnum"];
+            estimated_minutes: number;
+            readonly region: components["schemas"]["RegionRef"] | null;
+            readonly asset: components["schemas"]["AssetRef"] | null;
+            readonly structures: components["schemas"]["StructureRef"][];
+            step_count: number;
+            is_fictitious: boolean;
+            readonly academic_review: components["schemas"]["AcademicReviewState"];
+            /** Format: date-time */
+            published_at: string;
+            /**
+             * @description FREE, o PLUS (contenido del plan Plus).
+             *
+             *     * `FREE` - Gratuita (para todos)
+             *     * `PLUS` - Plan Plus
+             */
+            access: components["schemas"]["LearningAccessEnum"];
+            /** @description Plus sin el plan: muestra sin pasos, preguntas, presentación ni objetivos. */
+            readonly locked: boolean;
+            /** @description Lecciones. */
+            readonly objectives: components["schemas"]["Objectives"] | null;
+            /** @description Casos clínicos. */
+            readonly presentation: components["schemas"]["BilingualText"] | null;
+            /** @description Casos clínicos (sin respuestas). */
+            readonly questions: components["schemas"]["CaseQuestion"][];
+            readonly steps: components["schemas"]["LearningStep"][];
+            readonly citations: components["schemas"]["LearningCitation"][];
+        };
+        LearningItemSummary: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["LearningKindEnum"];
+            slug: string;
+            version: number;
+            readonly title: components["schemas"]["BilingualText"];
+            readonly summary: components["schemas"]["BilingualText"];
+            level: components["schemas"]["LearningLevelEnum"];
+            estimated_minutes: number;
+            readonly region: components["schemas"]["RegionRef"] | null;
+            readonly asset: components["schemas"]["AssetRef"] | null;
+            readonly structures: components["schemas"]["StructureRef"][];
+            step_count: number;
+            is_fictitious: boolean;
+            readonly academic_review: components["schemas"]["AcademicReviewState"];
+            /** Format: date-time */
+            published_at: string;
+            /**
+             * @description FREE, o PLUS (contenido del plan Plus).
+             *
+             *     * `FREE` - Gratuita (para todos)
+             *     * `PLUS` - Plan Plus
+             */
+            access: components["schemas"]["LearningAccessEnum"];
+            /** @description Plus sin el plan: muestra sin pasos, preguntas, presentación ni objetivos. */
+            readonly locked: boolean;
+        };
+        /**
+         * @description * `LESSON` - Lección
+         *     * `TOUR` - Recorrido guiado
+         *     * `DISSECTION` - Disección guiada
+         *     * `CASE` - Caso clínico
+         * @enum {string}
+         */
+        LearningKindEnum: "LESSON" | "TOUR" | "DISSECTION" | "CASE";
+        /**
+         * @description * `INTRODUCTORY` - Introductorio
+         *     * `INTERMEDIATE` - Intermedio
+         *     * `ADVANCED` - Avanzado
+         * @enum {string}
+         */
+        LearningLevelEnum: "INTRODUCTORY" | "INTERMEDIATE" | "ADVANCED";
+        /** @description Paso de una actividad: sección de lección, parada de recorrido o paso de disección. */
+        LearningStep: {
+            title: components["schemas"]["BilingualText"];
+            body: components["schemas"]["BilingualText"];
+            scene: components["schemas"]["Scene"] | null;
+            /** @description Lecciones. */
+            image?: components["schemas"]["LessonImage"] | null;
+            /** @description Recorridos: estructura de la parada. */
+            structure?: components["schemas"]["StructureRef"] | null;
+            /** @description Disecciones: estructuras retiradas en el paso. */
+            remove?: components["schemas"]["StructureRef"][];
+            /** @description Disecciones: estructuras que hay que identificar. */
+            identify?: components["schemas"]["StructureRef"][];
+        };
+        LessonImage: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            alt_text: components["schemas"]["BilingualText"];
+            caption: components["schemas"]["BilingualText"];
+            files: components["schemas"]["ImageFile"][];
+            attribution: components["schemas"]["ImageAttribution"];
+            is_fictitious: boolean;
+        };
+        /**
          * @description * `HIGH` - Alto
          *     * `MEDIUM` - Medio
          *     * `LOW` - Bajo
          * @enum {string}
          */
         LevelOfDetailEnum: "HIGH" | "MEDIUM" | "LOW";
+        LicenseSummary: {
+            /** Format: date */
+            starts_on: string;
+            /** Format: date */
+            ends_on: string | null;
+            includes_plus: boolean;
+        };
+        Live: {
+            status: components["schemas"]["HealthStatusEnum"];
+            version: string;
+        };
         LoginRequest: {
             /** Format: email */
             email: string;
@@ -641,9 +3251,76 @@ export interface components {
             license_url: string | null;
             attribution: string;
         };
+        MasteryTotals: {
+            seen: number;
+            studied: number;
+            mastered: number;
+        };
+        Member: {
+            user: components["schemas"]["UserRef"];
+            roles: components["schemas"]["InstitutionRoleEnum"][];
+            /** Format: date-time */
+            joined_at: string;
+        };
+        MemberRoles: {
+            roles: components["schemas"]["InstitutionRoleEnum"][];
+        };
         Membership: {
             code: string;
             is_primary: boolean;
+        };
+        Module: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            description: string;
+            position: number;
+            items: components["schemas"]["CourseItem"][];
+        };
+        ModuleWriteRequest: {
+            title: string;
+            description?: string;
+            position?: number;
+        };
+        MyPlan: {
+            /**
+             * @description FREE o PLUS.
+             *
+             *     * `FREE` - Free
+             *     * `PLUS` - Plus
+             *     * `INSTITUTION` - Institution
+             */
+            plan: components["schemas"]["PlanEnum"];
+            source: components["schemas"]["PlanSourceEnum"];
+            features: components["schemas"]["FeatureEnum"][];
+            subscription: components["schemas"]["Subscription"] | null;
+            institutions: components["schemas"]["PlusInstitution"][];
+            billing_available: boolean;
+        };
+        /** @description Estado de un estudiante en un elemento: actividad o evaluación. */
+        MyProgressEntry: {
+            /** @description Actividades: NOT_STARTED, IN_PROGRESS o COMPLETED. */
+            status?: string;
+            position?: number | null;
+            step_count?: number | null;
+            /** Format: date-time */
+            completed_at?: string | null;
+            late?: boolean;
+            /** @description Evaluaciones. */
+            attempts?: number;
+            max_attempts?: number | null;
+            /** Format: double */
+            best_score?: number | null;
+            passed?: boolean | null;
+            /** Format: date-time */
+            last_attempt_at?: string | null;
+            /** Format: uuid */
+            in_progress_attempt?: string | null;
+            results_hidden?: boolean;
+            /** Format: date-time */
+            results_available_at?: string | null;
+            /** Format: uuid */
+            item: string;
         };
         /**
          * @description * `es` - Español
@@ -661,6 +3338,12 @@ export interface components {
          * @enum {string}
          */
         NameTypeEnum: "PREFERRED" | "SYNONYM" | "EPONYM" | "ABBREVIATION" | "OBSOLETE";
+        NamedCount: {
+            key: string;
+            name: components["schemas"]["BilingualText"];
+            answered: number;
+            correct: number;
+        };
         NamesOfLanguage: {
             preferred: string;
             synonyms: string[];
@@ -668,8 +3351,100 @@ export interface components {
             abbreviations: string[];
             obsolete: string[];
         };
+        NativeRefreshRequest: {
+            /** @description Refresh token vigente de la app. */
+            refresh: string;
+        };
+        /**
+         * @description Sesión de la app nativa: como la de la web, pero con el refresh token en el cuerpo.
+         *
+         *     La app lo guarda en el almacenamiento seguro del dispositivo (Keychain o Keystore) y lo
+         *     envía al renovar o cerrar la sesión (ADR 0042). Nunca se establece una cookie.
+         */
+        NativeSession: {
+            /** @description Access token JWT. Enviar como 'Authorization: Bearer <token>'. */
+            access: string;
+            /** @description Segundos de validez del access token. */
+            access_expires_in: number;
+            /** @description Refresh token JWT. Guardarlo solo en el almacenamiento seguro del dispositivo; se rota en cada renovación. */
+            refresh: string;
+            /** @description Segundos de validez del refresh token. */
+            refresh_expires_in: number;
+            user: components["schemas"]["User"];
+        };
         /** @enum {unknown} */
         NullEnum: null;
+        Objectives: {
+            es: string[];
+            en: string[];
+        };
+        Option: {
+            id: string;
+            label: components["schemas"]["BilingualText"];
+        };
+        /**
+         * @description * `paid` - paid
+         *     * `declined` - declined
+         *     * `canceled` - canceled
+         * @enum {string}
+         */
+        OutcomeEnum: "paid" | "declined" | "canceled";
+        Pack: {
+            /**
+             * Format: uuid
+             * @description Identificador del modelo 3D.
+             */
+            id: string;
+            title: string;
+            /** @description Versión del modelo 3D. */
+            asset_version: string;
+            region: string | null;
+            is_fictitious: boolean;
+            /** @description SHA-256 del contenido: fichas, relaciones, catálogos y actividades. */
+            content_version: string;
+            /** @description Tamaño del contenido sin comprimir. */
+            content_bytes: number;
+            /** @description Fichas que incluye. */
+            structures: number;
+            /** @description Actividades de aprendizaje que incluye. */
+            activities: number;
+            /** @description Versión del formato del contenido. */
+            format_version: number;
+            /** @description Archivos del modelo por nivel de detalle. */
+            files: components["schemas"]["ManifestFile"][];
+            provenance: components["schemas"]["ManifestProvenance"];
+        };
+        /** @description Contenido del paquete (documentado para el cliente generado; se sirve ya serializado). */
+        PackContent: {
+            format_version: number;
+            /** Format: uuid */
+            asset_id: string;
+            manifest: components["schemas"]["Manifest"];
+            structures: components["schemas"]["StructureCard"][];
+            /** @description Relaciones de cada estructura del paquete, por su identificador. */
+            relations: {
+                [key: string]: components["schemas"]["StructureRelation"][];
+            };
+            systems: components["schemas"]["System"][];
+            regions: components["schemas"]["Region"][];
+            relationship_types: components["schemas"]["RelationshipType"][];
+            activities: components["schemas"]["LearningItemDetail"][];
+        };
+        PaginatedAssessmentList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Assessment"][];
+        };
         PaginatedAssetList: {
             /** @example 123 */
             count: number;
@@ -684,6 +3459,105 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Asset"][];
+        };
+        PaginatedAttemptSummaryList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["AttemptSummary"][];
+        };
+        PaginatedCitedSourceList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["CitedSource"][];
+        };
+        PaginatedGlossaryTermList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["GlossaryTerm"][];
+        };
+        PaginatedLearningItemSummaryList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["LearningItemSummary"][];
+        };
+        /** @description Página de miembros (misma forma que el resto de listas paginadas de la API). */
+        PaginatedMemberList: {
+            count: number;
+            /** Format: uri */
+            next?: string | null;
+            /** Format: uri */
+            previous?: string | null;
+            results: components["schemas"]["Member"][];
+        };
+        PaginatedProgressList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Progress"][];
+        };
+        PaginatedStructureProgressList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["StructureProgress"][];
         };
         PaginatedStructureRelationList: {
             /** @example 123 */
@@ -730,6 +3604,170 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Variant"][];
         };
+        PasswordResetConfirmRequest: {
+            /** @description Token del enlace recibido por correo. */
+            token: string;
+            password: string;
+        };
+        PasswordResetRequestRequest: {
+            /** Format: email */
+            email: string;
+        };
+        PatchedCourseItemUpdateRequest: {
+            /** Format: uuid */
+            module?: string;
+            position?: number;
+            notes?: string;
+            /** Format: date-time */
+            available_from?: string | null;
+            /** Format: date-time */
+            due_at?: string | null;
+            max_attempts?: number | null;
+            results_visibility?: components["schemas"]["ResultsVisibilityEnum"];
+            groups?: string[];
+            assessment?: components["schemas"]["CourseAssessmentConfigUpdateRequest"];
+        };
+        PatchedCourseWriteRequest: {
+            title?: string;
+            code?: string;
+            term?: string;
+            description?: string;
+            status?: components["schemas"]["CourseStatusEnum"];
+            join_enabled?: boolean;
+        };
+        PatchedGroupWriteRequest: {
+            name?: string;
+        };
+        PatchedMemberRolesRequest: {
+            roles?: components["schemas"]["InstitutionRoleEnum"][];
+        };
+        PatchedModuleWriteRequest: {
+            title?: string;
+            description?: string;
+            position?: number;
+        };
+        PatchedStudentUpdateRequest: {
+            /** Format: uuid */
+            group?: string | null;
+        };
+        /** @description Nombre de un docente (lo ven también sus estudiantes; sin el correo). */
+        Person: {
+            /** Format: uuid */
+            id: string;
+            first_name: string;
+            last_name: string;
+        };
+        Plan: {
+            code: components["schemas"]["PlanEnum"];
+            audience: components["schemas"]["AudienceEnum"];
+            /** @description Se contrata en la web (Institution, por contrato). */
+            self_service: boolean;
+            /** @description Ahora mismo se puede pagar en la web. */
+            purchasable: boolean;
+            /** @description Siempre null: los precios no están fijados (sección 13). */
+            price: unknown;
+            features: components["schemas"]["PlanFeature"][];
+        };
+        /**
+         * @description * `FREE` - Free
+         *     * `PLUS` - Plus
+         *     * `INSTITUTION` - Institution
+         * @enum {string}
+         */
+        PlanEnum: "FREE" | "PLUS" | "INSTITUTION";
+        PlanFeature: {
+            code: components["schemas"]["FeatureEnum"];
+            /** @description False: anunciada como «próximamente». */
+            available: boolean;
+        };
+        /**
+         * @description * `NONE` - Plan Free
+         *     * `SUBSCRIPTION` - Suscripción propia
+         *     * `MANUAL` - Concedido por la plataforma
+         *     * `INSTITUTION` - Licencia institucional
+         *     * `STAFF` - Personal de la plataforma
+         * @enum {string}
+         */
+        PlanSourceEnum: "NONE" | "SUBSCRIPTION" | "MANUAL" | "INSTITUTION" | "STAFF";
+        Plans: {
+            billing: components["schemas"]["BillingStatus"];
+            plans: components["schemas"]["Plan"][];
+        };
+        PlusInstitution: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            license: components["schemas"]["LicenseSummary"] | null;
+        };
+        /** @description Ajustes de una práctica libre. */
+        PracticeSettingsRequest: {
+            kinds: components["schemas"]["QuestionKindEnum"][];
+            system_codes?: string[];
+            region_codes?: string[];
+            /**
+             * Format: uuid
+             * @description Modelo 3D aprobado; obligatorio para identificación 3D y spotter.
+             */
+            asset?: string | null;
+            /** @default 10 */
+            question_count: number;
+            /** @default PRACTICE */
+            mode: components["schemas"]["AssessmentModeEnum"];
+            time_limit_minutes?: number | null;
+            station_seconds?: number | null;
+            /**
+             * @description Solo en desarrollo: preguntas sobre los datos FICTICIOS (sin modelo 3D).
+             * @default false
+             */
+            fictitious: boolean;
+        };
+        /** @description Progreso de una actividad. ``item`` es null si la actividad ya no está publicada. */
+        Progress: {
+            readonly item: components["schemas"]["LearningItemSummary"] | null;
+            status: components["schemas"]["ProgressStatusEnum"];
+            /** @description Paso actual (0 = el primero). */
+            position: number;
+            completed_steps: number[];
+            readonly step_count: number | null;
+            completion_count: number;
+            item_version: number | null;
+            /** @description Se publicó una versión nueva desde la que siguió el usuario. */
+            readonly outdated: boolean;
+            /** Format: date-time */
+            started_at: string | null;
+            /** Format: date-time */
+            completed_at: string | null;
+            /** Format: date-time */
+            last_activity_at: string | null;
+        };
+        /**
+         * @description * `NOT_STARTED` - Not started
+         *     * `IN_PROGRESS` - En curso
+         *     * `COMPLETED` - Completada
+         * @enum {string}
+         */
+        ProgressStatusEnum: "NOT_STARTED" | "IN_PROGRESS" | "COMPLETED";
+        /**
+         * @description * `SYSTEM` - Sistema de una estructura
+         *     * `REGION` - Región de una estructura
+         *     * `RELATION` - Relación anatómica
+         *     * `IDENTIFY_3D` - Identificación en el modelo 3D
+         *     * `SPOTTER` - Spotter (nombrar la estructura resaltada)
+         *     * `CLINICAL` - Caso clínico
+         * @enum {string}
+         */
+        QuestionKindEnum: "SYSTEM" | "REGION" | "RELATION" | "IDENTIFY_3D" | "SPOTTER" | "CLINICAL";
+        Recommendation: {
+            item: components["schemas"]["LearningItemSummary"];
+            reason: components["schemas"]["RecommendationReasonEnum"];
+        };
+        /**
+         * @description * `SAME_REGION` - Same region as your last activity
+         *     * `RELATED_STRUCTURES` - Shares structures you have studied
+         *     * `NEW` - Not started yet
+         * @enum {string}
+         */
+        RecommendationReasonEnum: "SAME_REGION" | "RELATED_STRUCTURES" | "NEW";
         Region: {
             code: string;
             readonly name: components["schemas"]["TrilingualName"];
@@ -740,6 +3778,10 @@ export interface components {
             parent: string | null;
             /** @description Estructuras publicadas en esta región o en sus subregiones (sin repetir). */
             readonly total_structure_count: number;
+        };
+        RegionRef: {
+            code: string;
+            name: components["schemas"]["BilingualText"];
         };
         RegisterRequest: {
             /** Format: email */
@@ -812,14 +3854,57 @@ export interface components {
          */
         ReportStatusEnum: "OPEN" | "IN_REVIEW" | "RESOLVED" | "REJECTED";
         /**
+         * @description * `IMMEDIATE` - Según el modo
+         *     * `AFTER_CLOSE` - Al cerrar la ventana
+         * @enum {string}
+         */
+        ResultsVisibilityEnum: "IMMEDIATE" | "AFTER_CLOSE";
+        /**
          * @description * `STUDENT` - Estudiante
          *     * `TEACHER` - Docente
          *     * `ANATOMY_EDITOR` - Editor anatómico
+         *     * `ACADEMIC_REVIEWER` - Revisor académico
          *     * `INSTITUTION_ADMIN` - Administrador institucional
          *     * `SYSTEM_ADMIN` - Administrador del sistema
          * @enum {string}
          */
-        RoleCodeEnum: "STUDENT" | "TEACHER" | "ANATOMY_EDITOR" | "INSTITUTION_ADMIN" | "SYSTEM_ADMIN";
+        RoleCodeEnum: "STUDENT" | "TEACHER" | "ANATOMY_EDITOR" | "ACADEMIC_REVIEWER" | "INSTITUTION_ADMIN" | "SYSTEM_ADMIN";
+        RoleCounts: {
+            STUDENT: number;
+            TEACHER: number;
+            INSTITUTION_ADMIN: number;
+        };
+        /** @description Escena del visor (ADR 0030). Las claves ausentes no cambian nada. */
+        Scene: {
+            view?: components["schemas"]["CameraViewEnum"];
+            focus?: string[];
+            select?: string[];
+            hide?: string[];
+            isolate?: components["schemas"]["Isolation"];
+            dissection_level?: number;
+            labels?: components["schemas"]["LabelsEnum"];
+        };
+        SchedulerHealth: {
+            status: components["schemas"]["HealthStatusEnum"];
+            /**
+             * Format: date-time
+             * @description Último latido de las tareas periódicas (null: ninguno).
+             */
+            last_heartbeat: string | null;
+            /** Format: double */
+            age_seconds: number | null;
+            max_age_seconds: number;
+        };
+        SimulatedOutcomeRequest: {
+            outcome: components["schemas"]["OutcomeEnum"];
+        };
+        Source: {
+            title: string;
+            citation: string;
+            locator: string;
+            scope: string;
+            url: string;
+        };
         SourceReference: {
             /** Format: uuid */
             id: string;
@@ -833,6 +3918,49 @@ export interface components {
             isbn: string;
             url: string;
             is_fictitious: boolean;
+        };
+        /**
+         * @description * `BOOK` - Libro
+         *     * `JOURNAL_ARTICLE` - Artículo de revista
+         *     * `ATLAS` - Atlas
+         *     * `TERMINOLOGY` - Estándar terminológico
+         *     * `WEBSITE` - Sitio web
+         *     * `DATABASE` - Base de datos
+         *     * `OTHER` - Otro
+         * @enum {string}
+         */
+        SourceTypeEnum: "BOOK" | "JOURNAL_ARTICLE" | "ATLAS" | "TERMINOLOGY" | "WEBSITE" | "DATABASE" | "OTHER";
+        StartAttemptRequest: {
+            /** @description Evaluación publicada que se quiere hacer. */
+            assessment?: string;
+            /** @description O una práctica libre. */
+            practice?: components["schemas"]["PracticeSettingsRequest"];
+            /** @description O un caso clínico publicado. */
+            case?: string;
+        };
+        Statistics: {
+            attempts: components["schemas"]["AttemptTotals"];
+            answered: number;
+            correct: number;
+            /** Format: double */
+            accuracy_percent: number | null;
+            by_kind: components["schemas"]["KindCount"][];
+            /** @description Plan Free: sin sistema, región ni errores frecuentes (son de Plus). */
+            advanced_locked: boolean;
+            by_system: components["schemas"]["NamedCount"][];
+            by_region: components["schemas"]["NamedCount"][];
+            frequent_errors: components["schemas"]["FrequentError"][];
+            mastery: components["schemas"]["MasteryTotals"];
+            recent: components["schemas"]["AttemptSummary"][];
+        };
+        StatusCounts: {
+            DRAFT: number;
+            ACTIVE: number;
+            ARCHIVED: number;
+        };
+        StepRequest: {
+            /** @description Paso que el usuario ha visto. */
+            position: number;
         };
         StructureAsset: {
             asset: components["schemas"]["Asset"];
@@ -862,6 +3990,7 @@ export interface components {
             external_ids: components["schemas"]["ExternalId"][];
             citations: components["schemas"]["Citation"][];
             is_fictitious: boolean;
+            academic_review: components["schemas"]["AcademicReviewState"];
             /** Format: date-time */
             published_at: string;
         };
@@ -888,6 +4017,37 @@ export interface components {
             en: components["schemas"]["NamesOfLanguage"];
             la: components["schemas"]["NamesOfLanguage"];
         };
+        StructureProgress: {
+            readonly structure: components["schemas"]["StructureRef"];
+            level: components["schemas"]["StructureProgressLevelEnum"];
+            times_studied: number;
+            /** Format: date-time */
+            first_seen_at: string;
+            /** Format: date-time */
+            last_seen_at: string;
+            /** Format: date-time */
+            studied_at: string | null;
+            times_assessed: number;
+            times_correct: number;
+            correct_streak: number;
+            /** Format: date-time */
+            last_assessed_at: string | null;
+            /** Format: date-time */
+            mastered_at: string | null;
+        };
+        /**
+         * @description * `SEEN` - Vista
+         *     * `STUDIED` - Estudiada
+         *     * `MASTERED` - Dominada
+         * @enum {string}
+         */
+        StructureProgressLevelEnum: "SEEN" | "STUDIED" | "MASTERED";
+        StructureRef: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            name: components["schemas"]["BilingualText"];
+        };
         /** @description Relación vista desde la estructura consultada (con el tipo inverso si es entrante). */
         StructureRelation: {
             /** Format: uuid */
@@ -907,6 +4067,7 @@ export interface components {
             citations: components["schemas"]["Citation"][];
             version: number;
             is_fictitious: boolean;
+            academic_review: components["schemas"]["AcademicReviewState"];
         };
         StructureSummary: {
             /** Format: uuid */
@@ -920,6 +4081,11 @@ export interface components {
             regions: string[];
             version: number;
             is_fictitious?: boolean;
+        };
+        StructureTotals: {
+            seen: number;
+            studied: number;
+            mastered: number;
         };
         /**
          * @description * `MUSCLE` - Músculo
@@ -947,6 +4113,107 @@ export interface components {
          * @enum {string}
          */
         StructureTypeEnum: "MUSCLE" | "NERVE" | "BONE" | "JOINT" | "ARTERY" | "VEIN" | "ORGAN" | "LIGAMENT" | "CARTILAGE" | "TENDON" | "FASCIA" | "GLAND" | "LYMPH_NODE" | "VESSEL" | "TISSUE" | "PLEXUS" | "GANGLION" | "NUCLEUS" | "TRACT" | "MEMBRANE" | "SPACE" | "COMPARTMENT";
+        Student: {
+            user: components["schemas"]["UserRef"];
+            group: components["schemas"]["Group"] | null;
+            /** Format: date-time */
+            joined_at: string;
+        };
+        Subscription: {
+            plan: components["schemas"]["PlanEnum"];
+            provider: string;
+            status: components["schemas"]["SubscriptionStatusEnum"];
+            /** Format: date-time */
+            current_period_end: string | null;
+            /** Format: date-time */
+            readonly access_until: string | null;
+            cancel_at_period_end: boolean;
+            /** Format: date-time */
+            created_at: string;
+        };
+        /**
+         * @description * `TRIALING` - Prueba
+         *     * `ACTIVE` - Activo
+         *     * `PAST_DUE` - Cobro fallido
+         *     * `CANCELED` - Cancelada
+         *     * `EXPIRED` - Caducada
+         * @enum {string}
+         */
+        SubscriptionStatusEnum: "TRIALING" | "ACTIVE" | "PAST_DUE" | "CANCELED" | "EXPIRED";
+        /**
+         * @description * `LESSON` - Lección
+         *     * `TOUR` - Recorrido guiado
+         *     * `DISSECTION` - Disección guiada
+         * @enum {string}
+         */
+        SyncEventKindEnum: "LESSON" | "TOUR" | "DISSECTION";
+        SyncEventRequest: {
+            /**
+             * Format: uuid
+             * @description Identificador único del evento, generado por la app.
+             */
+            id: string;
+            type: components["schemas"]["SyncEventTypeEnum"];
+            kind: components["schemas"]["SyncEventKindEnum"];
+            slug: string;
+            /** @description Versión de la actividad que se siguió (obligatoria en STEP). */
+            version?: number | null;
+            /** @description Paso visto, desde 0 (obligatorio en STEP). */
+            position?: number | null;
+            /**
+             * Format: date-time
+             * @description Cuándo ocurrió en el dispositivo.
+             */
+            occurred_at: string;
+        };
+        /**
+         * @description * `APPLIED` - Aplicado
+         *     * `REJECTED` - Rechazado
+         * @enum {string}
+         */
+        SyncEventStatusEnum: "APPLIED" | "REJECTED";
+        /**
+         * @description * `STEP` - Paso visto
+         *     * `COMPLETE` - Actividad completada
+         * @enum {string}
+         */
+        SyncEventTypeEnum: "STEP" | "COMPLETE";
+        SyncRequestRequest: {
+            events: components["schemas"]["SyncEventRequest"][];
+        };
+        SyncResponse: {
+            results: components["schemas"]["SyncResult"][];
+        };
+        SyncResult: {
+            /** Format: uuid */
+            id: string;
+            status: components["schemas"]["SyncResultStatusEnum"];
+            reason: (components["schemas"]["SyncResultReasonEnum"] | components["schemas"]["NullEnum"]) | null;
+            /**
+             * @description Con DUPLICATE: el resultado que tuvo cuando se recibió por primera vez.
+             *
+             *     * `APPLIED` - Aplicado
+             *     * `REJECTED` - Rechazado
+             */
+            previous: (components["schemas"]["SyncEventStatusEnum"] | components["schemas"]["NullEnum"]) | null;
+        };
+        /**
+         * @description * `not_published` - not_published
+         *     * `stale_version` - stale_version
+         *     * `step_out_of_range` - step_out_of_range
+         *     * `future` - future
+         *     * `too_old` - too_old
+         *     * `plus_required` - plus_required
+         * @enum {string}
+         */
+        SyncResultReasonEnum: "not_published" | "stale_version" | "step_out_of_range" | "future" | "too_old" | "plus_required";
+        /**
+         * @description * `APPLIED` - Aplicado
+         *     * `REJECTED` - Rechazado
+         *     * `DUPLICATE` - Duplicate
+         * @enum {string}
+         */
+        SyncResultStatusEnum: "APPLIED" | "REJECTED" | "DUPLICATE";
         System: {
             code: string;
             readonly name: components["schemas"]["TrilingualName"];
@@ -955,12 +4222,24 @@ export interface components {
             /** @description Estructuras publicadas en esta categoría. */
             readonly structure_count: number;
         };
+        TeacherAddRequest: {
+            /**
+             * Format: uuid
+             * @description Docente de la institución.
+             */
+            user: string;
+        };
         TerminologyEntry: {
             language: components["schemas"]["NameLanguageEnum"];
             type: components["schemas"]["NameTypeEnum"];
             text: string;
             source: components["schemas"]["SourceReference"] | null;
             source_locator: string;
+        };
+        Totals: {
+            LESSON: components["schemas"]["KindTotals"];
+            TOUR: components["schemas"]["KindTotals"];
+            DISSECTION: components["schemas"]["KindTotals"];
         };
         TrilingualName: {
             es: string;
@@ -975,6 +4254,10 @@ export interface components {
              * Format: email
              */
             readonly email: string;
+            /** @description El usuario confirmó su correo con el enlace enviado. */
+            readonly email_verified: boolean;
+            /** @description Guardar el progreso y reportar errores exigen el correo confirmado (registro abierto a usuarios reales). */
+            readonly email_verification_required: boolean;
             /** Nombre */
             readonly first_name: string;
             /** Apellidos */
@@ -986,6 +4269,14 @@ export interface components {
              * Format: date-time
              */
             readonly date_joined: string;
+        };
+        UserRef: {
+            /** Format: uuid */
+            id: string;
+            first_name: string;
+            last_name: string;
+            /** Format: email */
+            email: string;
         };
         Variant: {
             /** Format: uuid */
@@ -1006,6 +4297,9 @@ export interface components {
             /** Format: decimal */
             prevalence_percent: string | null;
             clinical_significance: components["schemas"]["BilingualText"];
+        };
+        WebhookResult: {
+            result: string;
         };
     };
     responses: never;
@@ -1045,6 +4339,16 @@ export interface operations {
                 region?: string;
                 /** @description Un término de búsqueda. */
                 search?: string;
+                /** @description Activos con un nodo verificado de esta estructura (p. ej., sus imágenes). */
+                structure?: string;
+                /**
+                 * @description Tipo de activo.
+                 *
+                 *     * `MODEL_3D` - Modelo 3D
+                 *     * `TEXTURE` - Textura
+                 *     * `IMAGE` - Imagen
+                 */
+                type?: "IMAGE" | "MODEL_3D" | "TEXTURE";
             };
             header?: never;
             path?: never;
@@ -1378,6 +4682,71 @@ export interface operations {
             };
         };
     };
+    anatomy_terms_list: {
+        parameters: {
+            query?: {
+                /**
+                 * @description * `es` - Español
+                 *     * `en` - Inglés
+                 *     * `la` - Latín
+                 */
+                language?: "en" | "es" | "la";
+                /** @description Letra inicial (a-z) o # para el resto. */
+                letter?: string;
+                /** @description Qué campo usar para ordenar los resultados. */
+                ordering?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /**
+                 * @description * `PREFERRED` - Nombre preferido
+                 *     * `SYNONYM` - Sinónimo
+                 *     * `EPONYM` - Epónimo
+                 *     * `ABBREVIATION` - Abreviatura
+                 *     * `OBSOLETE` - Término en desuso
+                 */
+                type?: ("ABBREVIATION" | "EPONYM" | "OBSOLETE" | "PREFERRED" | "SYNONYM")[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedGlossaryTermList"];
+                };
+            };
+        };
+    };
+    anatomy_terms_index_list: {
+        parameters: {
+            query?: {
+                language?: "en" | "es" | "la";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GlossaryLetter"][];
+                };
+            };
+        };
+    };
     anatomy_variants_list: {
         parameters: {
             query?: {
@@ -1400,6 +4769,419 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PaginatedVariantList"];
+                };
+            };
+        };
+    };
+    assessments_list: {
+        parameters: {
+            query?: {
+                /** @description Qué campo usar para ordenar los resultados. */
+                ordering?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Un término de búsqueda. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAssessmentList"];
+                };
+            };
+        };
+    };
+    assessments_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Assessment"];
+                };
+            };
+        };
+    };
+    assessments_attempts_list: {
+        parameters: {
+            query?: {
+                /** @description Qué campo usar para ordenar los resultados. */
+                ordering?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Un término de búsqueda. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAttemptSummaryList"];
+                };
+            };
+        };
+    };
+    assessments_attempts_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["StartAttemptRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Attempt"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    assessments_attempts_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attempt_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Attempt"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    assessments_attempts_finish_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attempt_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Attempt"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    assessments_attempts_items_answer_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attempt_id: string;
+                /** @description 0 = la primera */
+                position: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["AnswerRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttemptItem"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    assessments_attempts_items_open_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attempt_id: string;
+                /** @description 0 = la primera */
+                position: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttemptItem"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    assessments_statistics_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Statistics"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    auth_email_verification_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountMessage"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    auth_email_verify: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AccountTokenRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmailVerificationResult"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };
@@ -1482,6 +5264,246 @@ export interface operations {
                 content?: never;
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    auth_native_login: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoginRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NativeSession"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    auth_native_logout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NativeRefreshRequest"];
+            };
+        };
+        responses: {
+            /** @description Sesión cerrada. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    auth_native_refresh: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NativeRefreshRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NativeSession"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    auth_native_register: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NativeSession"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    auth_password_reset_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PasswordResetRequestRequest"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountMessage"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    auth_password_reset_confirm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PasswordResetConfirmRequest"];
+            };
+        };
+        responses: {
+            /** @description Contraseña cambiada. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1587,6 +5609,1452 @@ export interface operations {
             };
         };
     };
+    billing_checkout_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CheckoutRequestRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CheckoutSession"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    billing_me_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyPlan"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    billing_plans_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Plans"];
+                };
+            };
+        };
+    };
+    billing_simulated_checkout_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CheckoutSession"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    billing_simulated_checkout_complete_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SimulatedOutcomeRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CheckoutSession"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    billing_subscription_cancel_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyPlan"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    billing_subscription_resume_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyPlan"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    billing_webhooks_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebhookResult"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseSummary"][];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseDetail"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedCourseWriteRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseDetail"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_gradebook_retrieve: {
+        parameters: {
+            query?: {
+                /** @description Filtrar por grupo. */
+                group?: string;
+            };
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Gradebook"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "courses_gradebook.csv_retrieve": {
+        parameters: {
+            query?: {
+                /** @description Filtrar por grupo. */
+                group?: string;
+            };
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_groups_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GroupWriteRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Group"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_groups_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_groups_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedGroupWriteRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Group"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_items_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CourseItemCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseItem"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_items_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_items_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedCourseItemUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseItem"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_items_attempts_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Attempt"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_join_code_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseDetail"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_leave_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_modules_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ModuleWriteRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseDetail"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_modules_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+                module_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_modules_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+                module_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedModuleWriteRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseDetail"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_progress_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyProgressEntry"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_statistics_retrieve: {
+        parameters: {
+            query?: {
+                /** @description Filtrar por grupo. */
+                group?: string;
+            };
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseStatistics"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_students_list: {
+        parameters: {
+            query?: {
+                /** @description Filtrar por grupo. */
+                group?: string;
+            };
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Student"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_students_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_students_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedStudentUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_teachers_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TeacherAddRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseDetail"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_teachers_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_join_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["JoinRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseDetail"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     health_retrieve: {
         parameters: {
             query?: never;
@@ -1610,6 +7078,1833 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Health"];
+                };
+            };
+        };
+    };
+    health_live: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Live"];
+                };
+            };
+        };
+    };
+    health_scheduler: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchedulerHealth"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchedulerHealth"];
+                };
+            };
+        };
+    };
+    institutions_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Institution"][];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                institution_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Institution"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_courses_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                institution_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseSummary"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_courses_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                institution_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CourseWriteRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseSummary"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_invitations_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                institution_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Invitation"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_invitations_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                institution_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InvitationCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Invitation"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_invitations_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                institution_id: string;
+                invitation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_members_retrieve: {
+        parameters: {
+            query?: {
+                page?: number;
+                /** @description Hasta 100. */
+                page_size?: number;
+                role?: "INSTITUTION_ADMIN" | "STUDENT" | "TEACHER";
+                /** @description Nombre o correo. */
+                search?: string;
+            };
+            header?: never;
+            path: {
+                institution_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedMemberList"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_members_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                institution_id: string;
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_members_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                institution_id: string;
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedMemberRolesRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemberRoles"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "institutions_report.csv_retrieve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                institution_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_statistics_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                institution_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstitutionStatistics"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_teachers_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                institution_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserRef"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_my_invitations_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Invitation"][];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_invitations_accept_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invitation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Institution"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_invitations_decline_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invitation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    learning_cases_list: {
+        parameters: {
+            query?: {
+                /**
+                 * @description * `LESSON` - Lección
+                 *     * `TOUR` - Recorrido guiado
+                 *     * `DISSECTION` - Disección guiada
+                 *     * `CASE` - Caso clínico
+                 */
+                kind?: ("CASE" | "DISSECTION" | "LESSON" | "TOUR")[];
+                /**
+                 * @description * `INTRODUCTORY` - Introductorio
+                 *     * `INTERMEDIATE` - Intermedio
+                 *     * `ADVANCED` - Avanzado
+                 */
+                level?: ("ADVANCED" | "INTERMEDIATE" | "INTRODUCTORY")[];
+                /** @description Qué campo usar para ordenar los resultados. */
+                ordering?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Código de la región (incluye sus subregiones). */
+                region?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Actividades que usan esta estructura (como estructura clave o en algún paso). */
+                structure?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedLearningItemSummaryList"];
+                };
+            };
+        };
+    };
+    learning_cases_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearningItemDetail"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    learning_dissections_list: {
+        parameters: {
+            query?: {
+                /**
+                 * @description * `LESSON` - Lección
+                 *     * `TOUR` - Recorrido guiado
+                 *     * `DISSECTION` - Disección guiada
+                 *     * `CASE` - Caso clínico
+                 */
+                kind?: ("CASE" | "DISSECTION" | "LESSON" | "TOUR")[];
+                /**
+                 * @description * `INTRODUCTORY` - Introductorio
+                 *     * `INTERMEDIATE` - Intermedio
+                 *     * `ADVANCED` - Avanzado
+                 */
+                level?: ("ADVANCED" | "INTERMEDIATE" | "INTRODUCTORY")[];
+                /** @description Qué campo usar para ordenar los resultados. */
+                ordering?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Código de la región (incluye sus subregiones). */
+                region?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Actividades que usan esta estructura (como estructura clave o en algún paso). */
+                structure?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedLearningItemSummaryList"];
+                };
+            };
+        };
+    };
+    learning_dissections_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearningItemDetail"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    learning_items_list: {
+        parameters: {
+            query?: {
+                /**
+                 * @description * `LESSON` - Lección
+                 *     * `TOUR` - Recorrido guiado
+                 *     * `DISSECTION` - Disección guiada
+                 *     * `CASE` - Caso clínico
+                 */
+                kind?: ("CASE" | "DISSECTION" | "LESSON" | "TOUR")[];
+                /**
+                 * @description * `INTRODUCTORY` - Introductorio
+                 *     * `INTERMEDIATE` - Intermedio
+                 *     * `ADVANCED` - Avanzado
+                 */
+                level?: ("ADVANCED" | "INTERMEDIATE" | "INTRODUCTORY")[];
+                /** @description Qué campo usar para ordenar los resultados. */
+                ordering?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Código de la región (incluye sus subregiones). */
+                region?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Actividades que usan esta estructura (como estructura clave o en algún paso). */
+                structure?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedLearningItemSummaryList"];
+                };
+            };
+        };
+    };
+    learning_lessons_list: {
+        parameters: {
+            query?: {
+                /**
+                 * @description * `LESSON` - Lección
+                 *     * `TOUR` - Recorrido guiado
+                 *     * `DISSECTION` - Disección guiada
+                 *     * `CASE` - Caso clínico
+                 */
+                kind?: ("CASE" | "DISSECTION" | "LESSON" | "TOUR")[];
+                /**
+                 * @description * `INTRODUCTORY` - Introductorio
+                 *     * `INTERMEDIATE` - Intermedio
+                 *     * `ADVANCED` - Avanzado
+                 */
+                level?: ("ADVANCED" | "INTERMEDIATE" | "INTRODUCTORY")[];
+                /** @description Qué campo usar para ordenar los resultados. */
+                ordering?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Código de la región (incluye sus subregiones). */
+                region?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Actividades que usan esta estructura (como estructura clave o en algún paso). */
+                structure?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedLearningItemSummaryList"];
+                };
+            };
+        };
+    };
+    learning_lessons_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearningItemDetail"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    learning_tours_list: {
+        parameters: {
+            query?: {
+                /**
+                 * @description * `LESSON` - Lección
+                 *     * `TOUR` - Recorrido guiado
+                 *     * `DISSECTION` - Disección guiada
+                 *     * `CASE` - Caso clínico
+                 */
+                kind?: ("CASE" | "DISSECTION" | "LESSON" | "TOUR")[];
+                /**
+                 * @description * `INTRODUCTORY` - Introductorio
+                 *     * `INTERMEDIATE` - Intermedio
+                 *     * `ADVANCED` - Avanzado
+                 */
+                level?: ("ADVANCED" | "INTERMEDIATE" | "INTRODUCTORY")[];
+                /** @description Qué campo usar para ordenar los resultados. */
+                ordering?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Código de la región (incluye sus subregiones). */
+                region?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Actividades que usan esta estructura (como estructura clave o en algún paso). */
+                structure?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedLearningItemSummaryList"];
+                };
+            };
+        };
+    };
+    learning_tours_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearningItemDetail"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    offline_packs_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Pack"][];
+                };
+            };
+        };
+    };
+    offline_packs_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Pack"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    offline_packs_content_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackContent"];
+                };
+            };
+            /** @description Sin cambios desde la versión indicada. */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_activities_list: {
+        parameters: {
+            query?: {
+                /** @description Qué campo usar para ordenar los resultados. */
+                ordering?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Un término de búsqueda. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedProgressList"];
+                };
+            };
+        };
+    };
+    progress_activities_dissections_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_activities_dissections_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StepRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_activities_dissections_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_activities_dissections_complete_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_activities_lessons_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_activities_lessons_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StepRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_activities_lessons_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_activities_lessons_complete_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_activities_tours_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_activities_tours_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StepRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_activities_tours_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_activities_tours_complete_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_dashboard_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Dashboard"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    progress_structures_list: {
+        parameters: {
+            query?: {
+                /** @description Qué campo usar para ordenar los resultados. */
+                ordering?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Un término de búsqueda. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedStructureProgressList"];
+                };
+            };
+        };
+    };
+    progress_sync_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SyncRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SyncResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    references_sources_list: {
+        parameters: {
+            query?: {
+                /** @description Qué campo usar para ordenar los resultados. */
+                ordering?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /**
+                 * @description * `BOOK` - Libro
+                 *     * `JOURNAL_ARTICLE` - Artículo de revista
+                 *     * `ATLAS` - Atlas
+                 *     * `TERMINOLOGY` - Estándar terminológico
+                 *     * `WEBSITE` - Sitio web
+                 *     * `DATABASE` - Base de datos
+                 *     * `OTHER` - Otro
+                 */
+                type?: ("ATLAS" | "BOOK" | "DATABASE" | "JOURNAL_ARTICLE" | "OTHER" | "TERMINOLOGY" | "WEBSITE")[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedCitedSourceList"];
+                };
+            };
+        };
+    };
+    references_sources_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CitedSourceDetail"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };

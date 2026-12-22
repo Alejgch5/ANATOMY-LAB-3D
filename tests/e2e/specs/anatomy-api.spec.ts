@@ -34,7 +34,9 @@ test('solo se sirve contenido publicado y los errores siguen el formato uniforme
   const list = await request.get('/api/v1/anatomy/structures/?page_size=100');
   expect(list.ok()).toBe(true);
   const body = (await list.json()) as { count: number; results: { is_fictitious: boolean }[] };
-  expect(body.count).toBe(body.results.length);
+  // Con el esqueleto real importado hay más de una página (100 por página como máximo).
+  expect(body.count).toBeGreaterThan(0);
+  expect(body.results.length).toBe(Math.min(body.count, 100));
 
   const missing = await request.get(
     '/api/v1/anatomy/structures/00000000-0000-4000-8000-000000000000/',

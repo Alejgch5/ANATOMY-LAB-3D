@@ -53,3 +53,11 @@ registro convierte la revisión en algo comprobable: qué está revisado, por qu
   editor distinto del autor puede verificar.
 - Cada propuesta del registro que se apruebe o cambie se refleja en su ADR o en el código, con
   referencia a la revisión.
+
+## Actualización del 13-12-2026
+
+El responsable autorizó el rol de revisor académico y pidió que la revisión sea progresiva y no
+bloquee el desarrollo ni la integración de modelos 3D. Se implementa como revisión paralela a la
+publicación, con estado visible por versión: ver [ADR 0032](0032-revision-academica-progresiva.md).
+Queda sustituida la consecuencia «no se publica contenido anatómico real hasta que haya
+revisor». Sigue pendiente identificar a la persona.

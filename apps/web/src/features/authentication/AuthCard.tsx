@@ -11,6 +11,7 @@ export function AuthCard({
   title: string;
   subtitle: string;
   children: ReactNode;
+  /** Enlace secundario bajo la tarjeta; se omite si es null. */
   footer: ReactNode;
 }) {
   return (
@@ -23,7 +24,7 @@ export function AuthCard({
         </div>
         {children}
       </div>
-      <p className="mt-6 text-center text-sm text-fg-muted">{footer}</p>
+      {footer ? <p className="mt-6 text-center text-sm text-fg-muted">{footer}</p> : null}
     </div>
   );
 }

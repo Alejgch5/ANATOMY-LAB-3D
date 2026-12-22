@@ -11,7 +11,14 @@ un plexo que no está en el modelo 3D y bibliografía.
 
 El activo 3D es el modelo geométrico ficticio de tools/asset-pipeline: sus archivos
 (HIGH y LOW), tamaños, sumas SHA-256 y nodos mapeados se leen de fictitious_model.json,
-que escribe el propio generador.
+que escribe el propio generador, igual que el esquema PNG de la biblioteca.
+
+Para la Fase 5 añade dos lecciones, un recorrido guiado y una disección guiada, publicados
+con el flujo editorial. El orden de la disección es un ejemplo para desarrollar el visor:
+no es un protocolo de disección validado.
+
+Para el laboratorio de evaluación (Fase 6) añade dos evaluaciones publicadas sobre el modelo
+ficticio, una práctica y un spotter cronometrado, y un caso clínico inventado (ADR 0040).
 
     python manage.py seed_fictitious_content [--reset]
 """
@@ -24,11 +31,19 @@ from typing import Any
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
+from django.utils import timezone
 
 from apps.accounts.models import User
 from apps.accounts.roles import RoleCode
 from apps.accounts.services import assign_role
-from apps.assets.choices import Laterality, MappingStatus, MaterialType, TriState
+from apps.assets.choices import (
+    AssetType,
+    FileFormat,
+    Laterality,
+    MappingStatus,
+    MaterialType,
+    TriState,
+)
 from apps.assets.models import AnatomicalAsset, AssetFile, AssetStructureMapping, ProvenanceRecord
 from apps.assets.services import approve_asset, approve_provenance, set_mapping_status
 from apps.core.editorial import EditorialAction
@@ -185,6 +200,202 @@ VEIN_COURSE = bilingual(
 # Archivos y nodos del modelo geométrico ficticio (lo escribe tools/asset-pipeline).
 MODEL_DATA = Path(__file__).with_name("fictitious_model.json")
 
+# --- Aprendizaje (Fase 5) ---------------------------------------------------------------------
+# Las escenas usan claves de STRUCTURES; el comando las traduce a identificadores.
+
+IMAGE = {
+    "title": "[FICTICIO] Esquema de ejemplo del brazo",
+    "alt_es": (
+        "[FICTICIO] Esquema geométrico de un brazo: piel, hueso, dos músculos, una "
+        "articulación, un nervio, una arteria y una vena dibujados como formas simples."
+    ),
+    "alt_en": (
+        "[FICTITIOUS] Geometric diagram of an arm: skin, bone, two muscles, a joint, a nerve, "
+        "an artery and a vein drawn as simple shapes."
+    ),
+    "caption_es": (
+        "[FICTICIO] Esquema sin valor anatómico. Piel (beige), hueso (crema), músculo A "
+        "(rojo), músculo B (teja), articulación (azul claro), nervio (amarillo), arteria "
+        "(rojo intenso) y vena (azul)."
+    ),
+    "caption_en": (
+        "[FICTITIOUS] Diagram with no anatomical value. Skin (beige), bone (cream), muscle A "
+        "(red), muscle B (terracotta), joint (light blue), nerve (yellow), artery (bright red) "
+        "and vein (blue)."
+    ),
+}
+
+LESSONS = (
+    {
+        "slug": "ficticio-leccion-brazo",
+        "title": (
+            "[FICTICIO] Lección de ejemplo: el brazo",
+            "[FICTITIOUS] Example lesson: the arm",
+        ),
+        "summary": (
+            "[FICTICIO] Presenta las estructuras del modelo de ejemplo. No es contenido "
+            "anatómico validado.",
+            "[FICTITIOUS] Introduces the structures of the example model. Not validated "
+            "anatomical content.",
+        ),
+        "level": "INTRODUCTORY",
+        "minutes": 10,
+        "objectives": (
+            "[FICTICIO] Localizar el músculo de ejemplo A en el modelo.\n"
+            "[FICTICIO] Relacionar el nervio de ejemplo con los músculos que inerva."
+        ),
+        "key": ("muscle", "nerve"),
+        "sections": (
+            ("[FICTICIO] Presentación", "[FICTICIO] Texto de ejemplo de la lección.", None, False),
+            (
+                "[FICTICIO] El músculo de ejemplo A",
+                "[FICTICIO] Texto de ejemplo sobre el músculo.\n\n[FICTICIO] Segundo párrafo.",
+                {"view": "ANTERIOR", "select": ["muscle"], "focus": ["muscle"]},
+                False,
+            ),
+            (
+                "[FICTICIO] Su inervación",
+                "[FICTICIO] El nervio de ejemplo inerva los dos músculos de ejemplo.",
+                {"select": ["nerve", "muscle", "muscle_b"], "focus": ["nerve"]},
+                False,
+            ),
+            ("[FICTICIO] Esquema", "[FICTICIO] Las mismas estructuras en un esquema.", None, True),
+        ),
+    },
+    {
+        "slug": "ficticio-leccion-capas",
+        # Contenido complementario del plan Plus de ejemplo (ADR 0048).
+        "access": "PLUS",
+        "title": ("[FICTICIO] Lección de ejemplo: capas", "[FICTITIOUS] Example lesson: layers"),
+        "summary": (
+            "[FICTICIO] De la superficie al plano muscular del modelo de ejemplo.",
+            "[FICTITIOUS] From the surface to the muscle plane of the example model.",
+        ),
+        "level": "INTERMEDIATE",
+        "minutes": 8,
+        "objectives": "[FICTICIO] Distinguir las capas del modelo de ejemplo.",
+        "key": ("skin", "fascia", "muscle"),
+        "sections": (
+            (
+                "[FICTICIO] La superficie",
+                "[FICTICIO] La piel de ejemplo cubre el modelo.",
+                {"view": "ANTERIOR", "dissection_level": 0, "select": ["skin"]},
+                False,
+            ),
+            (
+                "[FICTICIO] Bajo la piel",
+                "[FICTICIO] Al retirar la primera capa aparece la fascia de ejemplo.",
+                {"dissection_level": 1, "select": ["fascia"]},
+                False,
+            ),
+            (
+                "[FICTICIO] El plano muscular",
+                "[FICTICIO] Con dos capas retiradas se ve el músculo de ejemplo A.",
+                {"dissection_level": 2, "select": ["muscle"]},
+                False,
+            ),
+        ),
+    },
+)
+
+TOUR = {
+    "slug": "ficticio-recorrido-nervio",
+    "title": ("[FICTICIO] Recorrido de ejemplo del nervio", "[FICTITIOUS] Example nerve tour"),
+    "summary": (
+        "[FICTICIO] Sigue el nervio de ejemplo hasta los músculos y la piel que inerva.",
+        "[FICTITIOUS] Follows the example nerve to the muscles and skin it supplies.",
+    ),
+    "level": "INTRODUCTORY",
+    "minutes": 5,
+    "key": ("nerve",),
+    "stops": (
+        ("nerve", "", "[FICTICIO] Punto de partida del nervio de ejemplo.", {"view": "ANTERIOR"}),
+        ("muscle", "[FICTICIO] Primer músculo inervado", "[FICTICIO] Inerva el músculo A.", None),
+        ("muscle_b", "[FICTICIO] Segundo músculo inervado", "[FICTICIO] Y el músculo B.", None),
+        (
+            "skin",
+            "[FICTICIO] Territorio cutáneo",
+            "[FICTICIO] Termina en la piel de ejemplo.",
+            None,
+        ),
+    ),
+}
+
+DISSECTION = {
+    "slug": "ficticio-diseccion-brazo",
+    "title": ("[FICTICIO] Disección de ejemplo del brazo", "[FICTITIOUS] Example arm dissection"),
+    "summary": (
+        "[FICTICIO] Orden de ejemplo para desarrollar el visor: NO es un protocolo de "
+        "disección validado.",
+        "[FICTITIOUS] Example order to develop the viewer: NOT a validated dissection protocol.",
+    ),
+    "level": "INTERMEDIATE",
+    "minutes": 12,
+    "key": ("muscle", "nerve"),
+    "steps": (
+        ("[FICTICIO] Retirar la piel", "[FICTICIO] Paso de ejemplo.", ("skin",), (), "ANTERIOR"),
+        (
+            "[FICTICIO] Retirar la fascia",
+            "[FICTICIO] Paso de ejemplo: aparece el músculo A.",
+            ("fascia",),
+            ("muscle",),
+            None,
+        ),
+        (
+            "[FICTICIO] Identificar el nervio y los vasos",
+            "[FICTICIO] Paso de ejemplo: localiza el nervio, la arteria y la vena.",
+            (),
+            ("nerve", "artery", "vein"),
+            None,
+        ),
+    ),
+}
+
+# Caso clínico de la Fase 6 (ADR 0040): todo es FICTICIO, también la clínica; no describe a
+# ningún paciente ni un criterio diagnóstico real.
+CASE = {
+    "slug": "ficticio-caso-nervio",
+    "title": ("[FICTICIO] Caso de ejemplo: el nervio de ejemplo", "[FICTITIOUS] Example case"),
+    "summary": (
+        "[FICTICIO] Caso inventado para desarrollar el laboratorio de evaluación.",
+        "[FICTITIOUS] Made-up case to develop the assessment lab.",
+    ),
+    "level": "INTRODUCTORY",
+    "minutes": 5,
+    "key": ("nerve", "muscle"),
+    "presentation": (
+        "[FICTICIO] Paciente inventado que no puede contraer el músculo de ejemplo A tras un "
+        "golpe ficticio en el brazo. La piel de ejemplo conserva la sensibilidad.",
+        "[FICTITIOUS] Made-up patient who cannot contract example muscle A after a fictitious "
+        "blow to the arm. The example skin keeps its sensitivity.",
+    ),
+    "questions": (
+        (
+            "[FICTICIO] ¿Qué estructura es la más probablemente lesionada?",
+            (
+                "[FICTICIO] El nervio de ejemplo",
+                "[FICTICIO] El hueso de ejemplo A",
+                "[FICTICIO] La vena de ejemplo",
+            ),
+            "a",
+            "[FICTICIO] En los datos ficticios, el nervio de ejemplo inerva el músculo A.",
+            "nerve",
+        ),
+        (
+            "[FICTICIO] ¿Qué otro músculo comparte esa inervación?",
+            (
+                "[FICTICIO] Ninguno",
+                "[FICTICIO] El músculo de ejemplo B",
+                "[FICTICIO] La fascia de ejemplo",
+                "[FICTICIO] La arteria de ejemplo",
+            ),
+            "b",
+            "[FICTICIO] El nervio de ejemplo inerva también el músculo B en los datos ficticios.",
+            "muscle_b",
+        ),
+    ),
+}
+
 
 class Command(BaseCommand):
     help = "Crea contenido anatómico FICTICIO publicado (solo desarrollo y pruebas)."
@@ -217,8 +428,13 @@ class Command(BaseCommand):
             user = User.objects.filter(email=email).first()
             if user is None:
                 password = secrets.token_urlsafe(12)
+                # Las crea el propio comando: el correo (example.com) se da por verificado.
                 user = User.objects.create_user(
-                    email=email, password=password, first_name=first_name, last_name="Ficticia"
+                    email=email,
+                    password=password,
+                    first_name=first_name,
+                    last_name="Ficticia",
+                    email_verified_at=timezone.now(),
                 )
                 self.stdout.write(f"Cuenta de desarrollo: {email} · contraseña: {password}")
             assign_role(user, role)
@@ -288,7 +504,10 @@ class Command(BaseCommand):
             AnatomicalCitation.objects.create(source=source, relationship=relationship)
             self._publish(relationship, editor, reviewer)
 
-        self._asset(structures, editor, admin)
+        model = self._asset(structures, editor, admin)
+        self._assessments(model, editor)
+        image = self._image(structures, editor, admin)
+        self._learning(structures, source, image, editor, reviewer)
 
     def _structure(
         self, label_es, label_en, kind, system, region, layer, source, editor
@@ -374,7 +593,9 @@ class Command(BaseCommand):
         unit = apply_transition(unit, EditorialAction.VERIFY, reviewer)
         apply_transition(unit, EditorialAction.PUBLISH, reviewer)
 
-    def _asset(self, structures: dict[str, AnatomicalStructure], editor: User, admin: User) -> None:
+    def _asset(
+        self, structures: dict[str, AnatomicalStructure], editor: User, admin: User
+    ) -> AnatomicalAsset:
         provenance = ProvenanceRecord.objects.create(
             material="[FICTICIO] Modelo de ejemplo del brazo",
             material_type=MaterialType.MODEL_3D,
@@ -419,13 +640,225 @@ class Command(BaseCommand):
                 laterality=Laterality(item["laterality"]),
             )
             set_mapping_status(mapping, editor, MappingStatus.VERIFIED)
+        return asset
+
+    def _assessments(self, asset: AnatomicalAsset, editor: User) -> None:
+        from apps.assessments.choices import AssessmentMode, QuestionKind
+        from apps.assessments.models import Assessment
+
+        now = timezone.now()
+        common = {
+            "asset": asset,
+            "is_published": True,
+            "published_at": now,
+            "created_by": editor,
+            "is_fictitious": True,
+        }
+        Assessment.objects.create(
+            slug="practica-ficticia-del-brazo",
+            title_es="[FICTICIO] Práctica de ejemplo del brazo",
+            title_en="[FICTITIOUS] Example arm practice",
+            description_es="[FICTICIO] Preguntas de sistema, región e identificación 3D "
+            "generadas con los datos ficticios.",
+            description_en="[FICTITIOUS] System, region and 3D identification questions "
+            "generated from the fictitious data.",
+            mode=AssessmentMode.PRACTICE,
+            kinds=[QuestionKind.SYSTEM, QuestionKind.REGION, QuestionKind.IDENTIFY_3D],
+            question_count=6,
+            **common,
+        )
+        Assessment.objects.create(
+            slug="spotter-ficticio-cronometrado",
+            title_es="[FICTICIO] Spotter de ejemplo cronometrado",
+            title_en="[FICTITIOUS] Example timed spotter",
+            description_es="[FICTICIO] Cuatro estaciones de 45 segundos sobre el modelo ficticio.",
+            description_en="[FICTITIOUS] Four 45-second stations on the fictitious model.",
+            mode=AssessmentMode.EXAM,
+            kinds=[QuestionKind.SPOTTER],
+            question_count=4,
+            time_limit_minutes=10,
+            station_seconds=45,
+            passing_percent=50,
+            **common,
+        )
+
+    def _image(
+        self, structures: dict[str, AnatomicalStructure], editor: User, admin: User
+    ) -> AnatomicalAsset:
+        """Esquema PNG de la biblioteca: activo de tipo imagen con su leyenda mapeada."""
+        provenance = ProvenanceRecord.objects.create(
+            material="[FICTICIO] Esquema de ejemplo del brazo",
+            material_type=MaterialType.IMAGE,
+            author="Autoría Ficticia",
+            source_url="https://example.com/esquema-ficticio",
+            license_name="[FICTICIO] Licencia de prueba",
+            license_url="https://example.com/licencia-ficticia",
+            attribution_text="[FICTICIO] Esquema de prueba sin valor anatómico.",
+            modifications="[FICTICIO] Ninguna: el esquema lo genera el propio proyecto.",
+            commercial_use=TriState.YES,
+            share_alike=TriState.NO,
+            redistribution=TriState.YES,
+            material_version="0.0.1",
+            is_fictitious=True,
+            created_by=editor,
+        )
+        approve_provenance(provenance, admin, note="Datos ficticios de desarrollo.")
+        data = json.loads(MODEL_DATA.read_text(encoding="utf-8"))["images"][0]
+        image = AnatomicalAsset.objects.create(
+            title=IMAGE["title"],
+            asset_type=AssetType.IMAGE,
+            region_id="arm",
+            alt_text_es=IMAGE["alt_es"],
+            alt_text_en=IMAGE["alt_en"],
+            caption_es=IMAGE["caption_es"],
+            caption_en=IMAGE["caption_en"],
+            provenance=provenance,
+            proposed_by=editor,
+            is_fictitious=True,
+        )
+        AssetFile.objects.create(
+            asset=image,
+            file_format=FileFormat.PNG,
+            storage_key=data["storage_key"],
+            size_bytes=data["size_bytes"],
+            checksum_sha256=data["checksum_sha256"],
+        )
+        approve_asset(image, editor)
+        for entry in data["legend"]:
+            mapping = AssetStructureMapping.objects.create(
+                asset=image, node_name=entry["key"], structure=structures[entry["structure"]]
+            )
+            set_mapping_status(mapping, editor, MappingStatus.VERIFIED)
+        return image
+
+    def _learning(self, structures, source, image, editor: User, reviewer: User) -> None:
+        from apps.learning.models import (
+            ClinicalCase,
+            ClinicalQuestion,
+            DissectionGuide,
+            DissectionStep,
+            GuidedTour,
+            LearningCitation,
+            LearningItemStructure,
+            Lesson,
+            LessonSection,
+            TourStop,
+        )
+
+        model = AnatomicalAsset.objects.get(
+            title="[FICTICIO] Modelo de ejemplo del brazo", is_fictitious=True
+        )
+
+        def ids(keys) -> list[str]:
+            return [str(structures[key].pk) for key in keys]
+
+        def scene(data):
+            if not data:
+                return None
+            return {
+                key: ids(value) if key in ("focus", "select", "hide") else value
+                for key, value in data.items()
+            }
+
+        def base(cls, spec, **extra):
+            item = cls.objects.create(
+                slug=spec["slug"],
+                title_es=spec["title"][0],
+                title_en=spec["title"][1],
+                summary_es=spec["summary"][0],
+                summary_en=spec["summary"][1],
+                level=spec["level"],
+                estimated_minutes=spec["minutes"],
+                access=spec.get("access", "FREE"),
+                region_id="arm",
+                asset=model,
+                is_fictitious=True,
+                created_by=editor,
+                **extra,
+            )
+            for order, key in enumerate(spec["key"]):
+                LearningItemStructure.objects.create(
+                    item=item, structure=structures[key], order=order
+                )
+            LearningCitation.objects.create(item=item, source=source, locator="cap. 1")
+            return item
+
+        for spec in LESSONS:
+            lesson = base(Lesson, spec, objectives_es=spec["objectives"])
+            for order, (heading, body, data, with_image) in enumerate(spec["sections"]):
+                LessonSection.objects.create(
+                    lesson=lesson,
+                    order=order,
+                    heading_es=heading,
+                    body_es=body,
+                    scene=scene(data),
+                    image=image if with_image else None,
+                )
+            self._publish(lesson, editor, reviewer)
+
+        tour = base(GuidedTour, TOUR)
+        for order, (key, title, body, data) in enumerate(TOUR["stops"]):
+            TourStop.objects.create(
+                tour=tour,
+                order=order,
+                structure=structures[key],
+                title_es=title,
+                body_es=body,
+                scene=scene(data),
+            )
+        self._publish(tour, editor, reviewer)
+
+        guide = base(DissectionGuide, DISSECTION)
+        for order, (title, body, remove, identify, view) in enumerate(DISSECTION["steps"]):
+            step = DissectionStep.objects.create(
+                guide=guide,
+                order=order,
+                title_es=title,
+                instructions_es=body,
+                scene={"view": view} if view else None,
+            )
+            step.remove.set([structures[key] for key in remove])
+            step.identify.set([structures[key] for key in identify])
+        self._publish(guide, editor, reviewer)
+
+        case = base(
+            ClinicalCase,
+            CASE,
+            presentation_es=CASE["presentation"][0],
+            presentation_en=CASE["presentation"][1],
+        )
+        for order, (prompt, options, correct, explanation, key) in enumerate(CASE["questions"]):
+            ClinicalQuestion.objects.create(
+                case=case,
+                order=order,
+                prompt_es=prompt,
+                **{
+                    f"option_{letter}_es": text
+                    for letter, text in zip("abcde", options, strict=False)
+                },
+                correct_option=correct,
+                explanation_es=explanation,
+                structure=structures[key],
+            )
+        self._publish(case, editor, reviewer)
 
     # --- Limpieza ---------------------------------------------------------------------------
 
     def _reset(self) -> None:
+        from apps.assessments.models import Assessment, Attempt
+        from apps.institutions.models import Institution
+        from apps.learning.models import LearningItem
         from apps.references.models import BibliographicSource
 
         with transaction.atomic():
+            # Los cursos ficticios protegen las actividades y evaluaciones que usan: van primero.
+            Institution.objects.filter(is_fictitious=True).delete()
+            Attempt.objects.filter(is_fictitious=True).delete()
+            Assessment.objects.filter(is_fictitious=True).delete()
+            items = LearningItem.objects.filter(is_fictitious=True)
+            item_ids = list(items.values_list("pk", flat=True))
+            items.delete()
+            ContentVersion.objects.filter(entity_id__in=item_ids).delete()
             structures = AnatomicalStructure.objects.filter(is_fictitious=True)
             structure_ids = list(structures.values_list("pk", flat=True))
             relationships = StructureRelationship.objects.filter(is_fictitious=True)

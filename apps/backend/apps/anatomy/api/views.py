@@ -16,6 +16,7 @@ from rest_framework import generics
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.throttling import ScopedRateThrottle
 
+from apps.accounts.permissions import HasVerifiedEmailWhenRequired
 from apps.core.exceptions import ErrorResponseSerializer
 
 from ..choices import RelationDirection, RelationshipCategory
@@ -30,6 +31,7 @@ from ..models import (
     RelationshipType,
 )
 from . import serializers as s
+from .cards import relation_view, sort_relations, structure_card, structure_reference
 from .filters import PublishedStructureFilter
 
 PUBLIC = (AllowAny,)
@@ -67,15 +69,6 @@ def published_region_totals() -> dict[str, int]:
             """
         )
         return dict(cursor.fetchall())
-
-
-def structure_reference(published: PublishedStructure) -> dict[str, Any]:
-    return {
-        "id": published.structure_id,
-        "code": published.code,
-        "type": published.structure_type,
-        "name": s.trilingual(published),
-    }
 
 
 # --- Catálogos ------------------------------------------------------------------------------
@@ -148,16 +141,6 @@ class StructureListView(generics.ListAPIView):
         return queryset
 
 
-def _neighbours(edges, attribute: str) -> list[dict[str, Any]]:
-    return [
-        {
-            **structure_reference(getattr(edge, attribute).published),
-            "hierarchy_type": edge.hierarchy_type,
-        }
-        for edge in edges
-    ]
-
-
 @extend_schema(
     tags=TAGS,
     summary="Ficha de una estructura",
@@ -178,45 +161,7 @@ class StructureDetailView(generics.RetrieveAPIView):
         children = PublishedHierarchyEdge.objects.filter(
             parent_id=published.structure_id, child__published__isnull=False
         ).select_related("child__published")
-        return {
-            **published.card,
-            "parents": _neighbours(parents, "parent"),
-            "children": _neighbours(children, "child"),
-            "published_at": published.published_at,
-        }
-
-
-def _relation_view(relationship: PublishedRelationship, structure_id: UUID, kind) -> dict[str, Any]:
-    data = relationship.data
-    outgoing = relationship.source_id == structure_id
-    if outgoing:
-        code, label = kind.code, {"es": kind.label_es, "en": kind.label_en}
-        related, own, other = relationship.target, data["source_landmark"], data["target_landmark"]
-    else:
-        code, label = kind.inverse_code, {"es": kind.inverse_label_es, "en": kind.inverse_label_en}
-        related, own, other = relationship.source, data["target_landmark"], data["source_landmark"]
-    if kind.is_symmetric:
-        direction = RelationDirection.SYMMETRIC
-    else:
-        direction = RelationDirection.OUTGOING if outgoing else RelationDirection.INCOMING
-    return {
-        "id": relationship.relationship_id,
-        "type": code,
-        "canonical_type": kind.code,
-        "direction": direction,
-        "category": kind.category,
-        "label": label,
-        "related_structure": structure_reference(related.published),
-        "modality": data["modality"],
-        "structure_landmark": own,
-        "related_landmark": other,
-        "context": data["context"],
-        "description": data["description"],
-        "citations": data["citations"],
-        "version": relationship.version,
-        "is_fictitious": relationship.is_fictitious,
-        "_order": (kind.display_order, related.published.name_es),
-    }
+        return structure_card(published, parents, children)
 
 
 @extend_schema(
@@ -250,7 +195,7 @@ class StructureRelationsView(generics.ListAPIView):
             target__published__isnull=False,
         ).select_related("source__published", "target__published")
         items = [
-            _relation_view(relationship, structure_id, kinds[relationship.relationship_type_id])
+            relation_view(relationship, structure_id, kinds[relationship.relationship_type_id])
             for relationship in relationships
         ]
         filters = {key: request.query_params.get(key) for key in ("type", "category", "direction")}
@@ -259,8 +204,7 @@ class StructureRelationsView(generics.ListAPIView):
             for item in items
             if all(not value or item[key] == value for key, value in filters.items())
         ]
-        items.sort(key=lambda item: item.pop("_order"))
-        page = self.paginate_queryset(items)
+        page = self.paginate_queryset(sort_relations(items))
         return self.get_paginated_response(self.get_serializer(page, many=True).data)
 
 
@@ -316,7 +260,7 @@ class VariantListView(generics.ListAPIView):
     responses={201: s.ContentReportCreateSerializer, 400: ERROR, 401: ERROR, 429: ERROR},
 )
 class ContentReportCreateView(generics.CreateAPIView):
-    permission_classes = (IsAuthenticated,)
+    permission_classes = (IsAuthenticated, HasVerifiedEmailWhenRequired)
     throttle_classes = (ScopedRateThrottle,)
     throttle_scope = "reports"
     serializer_class = s.ContentReportCreateSerializer

@@ -7,3 +7,8 @@
 htmlcov
 staticfiles
 media
+# Producción (ADR 0052): ni pruebas, ni datos locales, ni archivos de entorno.
+tests
+tmp
+.env
+.env.*

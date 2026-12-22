@@ -12,7 +12,7 @@ from ..models import AnatomicalCitation, AnatomicalStructure, StructureRelations
 from ..rules import DETAIL_KIND_BY_TYPE, relationship_errors
 
 
-def _citation_errors(citations: list[AnatomicalCitation], unit_is_fictitious: bool) -> list[str]:
+def citation_errors(citations: list[AnatomicalCitation], unit_is_fictitious: bool) -> list[str]:
     if not citations:
         return [_("Add at least one citation of a bibliographic source.")]
     errors = []
@@ -61,7 +61,7 @@ def structure_submission_errors(structure: AnatomicalStructure) -> list[str]:
         if fictitious_parents.exists():
             errors.append(_("Real content cannot belong to a fictitious structure."))
     citations = list(structure.citations.select_related("source"))
-    errors.extend(_citation_errors(citations, structure.is_fictitious))
+    errors.extend(citation_errors(citations, structure.is_fictitious))
     return errors
 
 
@@ -79,7 +79,7 @@ def relationship_submission_errors(relationship: StructureRelationship) -> list[
     ):
         errors.append(_("A real relationship cannot connect fictitious structures."))
     citations = list(relationship.citations.select_related("source"))
-    errors.extend(_citation_errors(citations, relationship.is_fictitious))
+    errors.extend(citation_errors(citations, relationship.is_fictitious))
     return errors
 
 

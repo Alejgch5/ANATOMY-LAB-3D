@@ -2,15 +2,386 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 [versionado semántico](https://semver.org/lang/es/). La versión del contrato de la API
-(hoy `1.3.0`) se versiona por separado ([API_SPECIFICATION](API_SPECIFICATION.md)).
+(hoy `1.10.0`) se versiona por separado ([API_SPECIFICATION](API_SPECIFICATION.md)).
 
 ## [Sin publicar]
 
-Decisiones del responsable del proyecto del 9 de diciembre de 2026 y primera ejecución de la
-CI en GitHub. La Fase 5 empezará cuando se autorice.
+### Fase 10: producción
+
+Producto preparado para el lanzamiento: imágenes de producción, seguridad, rendimiento,
+monitorización, copias de seguridad y documentación final. Contrato de la API 1.10.0,
+compatible ([informe de la Fase 10](reports/PHASE_10_REPORT.md)). **No se ha desplegado nada**:
+los proveedores, el dominio y los secretos los decide y crea el responsable.
+
+#### Añadido
+
+- **Demostración pública** ([ADR 0055](decisions/0055-demostracion-publica.md),
+  [DEMO](DEMO.md)): `infrastructure/demo/install.sh` la instala en un servidor Ubuntu con un solo
+  comando (Docker, secretos generados en el servidor, imágenes de producción, Caddy con HTTPS
+  automático en `<ip>.sslip.io`, anatomía real y ejemplos FICTICIOS, cuentas de demostración e
+  instantánea), con `update.sh` y el reinicio nocturno `reset.sh`. Ajustes `config.settings.demo`
+  (producción con los ejemplos, el pago simulado y sin correos) y la orden `setup_demo`. La CI lo
+  prueba en cada envío (trabajo «Demostración pública»).
+- `shellcheck` de todos los scripts de shell en el trabajo «Seguridad» de la CI.
+- **Imágenes de producción** ([ADR 0052](decisions/0052-imagenes-de-produccion.md)): backend con
+  Gunicorn y WhiteNoise (uid 10001, salud HTTP con `manage.py healthcheck --http`) y web con
+  Nginx sin privilegios (SPA, caché por tipo de archivo, `.glb` y `.wasm` con su tipo, proxy a
+  la API con `X-Request-ID` y cabeceras de seguridad con una **CSP estricta**).
+- **Compose de producción** para un servidor con Docker (`infrastructure/production/`): web,
+  backend, worker, `beat`, migraciones como paso de publicación y, con el perfil `autonomo`,
+  PostgreSQL y Redis; con su `.env.example` y la prueba de humo `smoke-test.sh`
+  ([ADR 0051](decisions/0051-produccion-topologia-y-proveedores.md)).
+- **Observabilidad** ([ADR 0053](decisions/0053-observabilidad.md)): registros JSON con
+  `request_id` (Django, Celery, Gunicorn y Nginx), cabecera `X-Request-ID`,
+  `GET /api/v1/health/live/`, `GET /api/v1/health/scheduler/` con la tarea `core.heartbeat` y
+  seguimiento de errores opcional con Sentry (`SENTRY_DSN`) sin datos personales.
+- **Copias de seguridad** ([ADR 0054](decisions/0054-copias-de-seguridad-y-restauracion.md)):
+  `scripts/backup/` (copia cifrada con age y subida opcional a otra cuenta S3, restauración solo
+  en una base de datos vacía y comparación de recuentos).
+- **CI**: trabajo «Producción» (imágenes, compose, migraciones, prueba de humo, latido y
+  `check --deploy`), trabajo «Seguridad» (gitleaks en todo el historial, pip-audit y
+  `pnpm audit`), E2E sobre la web de producción con la CSP vigilada (`E2E_FAIL_ON_CSP=1`),
+  copia y restauración en cada envío y presupuesto de tamaño de la web.
+- **Rendimiento**: presupuesto de consultas SQL de los endpoints principales
+  (`tests/core/test_query_budget.py`), `pnpm --filter @anatomy-lab/web size` y la prueba de
+  carga `scripts/perf/load_test.py`, con sus líneas base en [TESTING](TESTING.md#rendimiento).
+- `robots.txt` de la web.
+- Documentación: [DEPLOYMENT](DEPLOYMENT.md) reescrito como guía de despliegue y el
+  [manual de operación](OPERATIONS.md).
+
+#### Cambiado
+
+- La web solo renueva la sesión al arrancar si existe el **indicador** `alab_has_session` (sin
+  secreto) que el backend pone junto a la cookie del refresh token: una visita anónima ya no
+  produce un `401`. Quien tuviera una sesión abierta antes de esta versión tiene que volver a
+  entrar una vez.
+- El script que aplica el tema antes de pintar pasa de `index.html` a `/theme-init.js` (la CSP
+  no admite scripts en línea).
+- `DJANGO_ADMIN_URL` vacía equivale a `admin/`: la administración nunca se monta en la raíz. Y
+  producción exige que cuelgue de `admin/` (p. ej., `admin/gestion-xxxxxxxx/`): la web solo
+  reenvía `/api/`, `/admin/` y `/static/` al backend, así que fuera de ahí era inaccesible.
+- La prueba de humo de producción admite una URL HTTPS detrás de un proxy con TLS propio y la
+  ruta de la administración (`ADMIN_PATH`); dos comprobaciones con `grep -q` en tubería dejan de
+  depender de una carrera con `pipefail`.
+- Producción calla el aviso W021 de `check --deploy` solo mientras la precarga HSTS esté
+  desactivada, para que cualquier otro aviso haga fallar la comprobación.
+- La página de planes reserva el sitio de las tarjetas mientras cargan (sin saltos).
+- `sentry-sdk` 3.1 y `whitenoise` 6.12 en las dependencias del backend.
+
+### Fase 9: modelo de negocio
+
+Free, Plus, Institution, suscripciones, pagos y permisos premium. Contrato de la API 1.9.0,
+compatible ([informe de la Fase 9](reports/PHASE_9_REPORT.md)).
+
+#### Añadido
+
+- **Planes y permisos premium** ([ADR 0048](decisions/0048-planes-y-permisos-premium.md)):
+  catálogo Free, Plus e Institution sin precios; «Mi plan» con su origen (suscripción,
+  concesión manual, licencia institucional o personal de la plataforma) y una sola fuente de
+  verdad en el backend (`apps/subscriptions/entitlements.py`).
+- **Suscripciones y pagos** ([ADR 0049](decisions/0049-suscripciones-y-pagos.md)): app
+  `subscriptions` con clientes, suscripciones, sesiones de pago y eventos del proveedor;
+  proveedor por adaptador con webhooks firmados (HMAC-SHA256) e idempotentes; cancelación al
+  final del periodo, gracia de 7 días tras un cobro fallido y tarea periódica
+  `subscriptions.expire`. **Proveedor simulado** solo para desarrollo y pruebas. Sin datos de
+  tarjetas.
+- **Licencias institucionales** ([ADR 0050](decisions/0050-licencias-institucionales.md)):
+  fechas, plazas de estudiantes y docentes, Plus para los miembros y suspensión; sin licencia
+  vigente, la institución queda en solo lectura (`license_required`) y sin plazas, `seats_exhausted`;
+  informe agregado `GET /institutions/{id}/report.csv`.
+- **Web**: `/plans` (sin precios), «Mi plan» (`/app/subscription`), la página del pago simulado,
+  avisos Plus en el catálogo, las actividades y las estadísticas, y la licencia con el informe
+  en la administración institucional.
+- **App móvil**: el plan en «Cuenta» y los avisos Plus en las actividades y los casos, sin
+  compras dentro de la app.
+- Datos FICTICIOS: la lección «capas» es del plan Plus y la institución ficticia tiene una
+  licencia vigente con Plus.
+- Pruebas: 50 del backend, 18 de la web, 5 de la app, la E2E `billing.spec.ts` (Free → Plus con
+  el pago simulado) y la auditoría de accesibilidad de las páginas nuevas.
+
+#### Cambiado
+
+- `learning`: campo `access` (`FREE` o `PLUS`) en las actividades y su instantánea publicada;
+  `locked` en las respuestas. Sin Plus, el progreso y los casos de una actividad Plus responden
+  `403 plus_required` y la sincronización los rechaza con ese motivo.
+- `assessments`: las estadísticas avanzadas (por sistema, por región y errores frecuentes) son
+  de Plus (`advanced_locked`).
+- `institutions`: `licensed` y `license` en la institución y `licensed` en el curso; crear y
+  avanzar exigen una licencia vigente.
+- La web y la app piden las actividades con la sesión, cuando ya se sabe quién mira, y las
+  guardan por persona: la respuesta depende del plan.
+- Producción se niega a arrancar con el proveedor simulado o con el cobro activado sin un
+  proveedor real.
+
+#### Corregido
+
+- **App móvil**: las peticiones del cliente con sesión fallaban en el dispositivo como si no
+  hubiera conexión. Con Expo SDK 58, el `fetch` global es el de `expo/fetch`, cuyas respuestas
+  no son instancias de `Response`, y openapi-fetch rechazaba el middleware que las devolvía. El
+  token y la renovación tras un 401 van ahora en el `fetch` del cliente.
+- Pagos: volver a pagar justo al terminar el periodo, entregas simultáneas del mismo evento y
+  altas simultáneas con plazas limitadas.
+
+### Fase 8: plataforma universitaria
+
+Instituciones, docentes, grupos, cursos y evaluaciones institucionales. Contrato de la API
+1.8.0, compatible ([informe de la Fase 8](reports/PHASE_8_REPORT.md)).
+
+#### Añadido
+
+- **Instituciones** ([ADR 0045](decisions/0045-instituciones-membresias-e-invitaciones.md)):
+  las crea la administración del sistema; membresías por rol (estudiante, docente y
+  administración institucional) e invitaciones por correo que se aceptan con la sesión del
+  correo invitado, ya verificado. Dominios de correo opcionales.
+- **Cursos** ([ADR 0046](decisions/0046-cursos-grupos-y-evaluaciones-institucionales.md)):
+  borrador, activo o archivado; código de 8 caracteres para entrar; profesorado; grupos dentro
+  del curso; módulos ordenados con actividades publicadas o evaluaciones del curso (ventana,
+  intentos, grupos, resultados al cerrar el plazo).
+- **Calificaciones** por estudiante y elemento, sin nota final ponderada, con exportación CSV;
+  estadísticas del curso (por elemento, tipo de pregunta, sistema, región y errores) y
+  estadísticas institucionales agregadas.
+- **Datos de estudiantes minimizados**
+  ([ADR 0047](decisions/0047-datos-de-estudiantes-en-las-instituciones.md)): el profesorado solo
+  ve el trabajo de su curso y la administración, cifras agregadas. La política legal queda
+  pendiente del responsable.
+- **Web**: «Mis cursos», invitaciones, vista del estudiante, panel docente con pestañas y
+  administración institucional; componentes accesibles de pestañas y de confirmación.
+- `seed_fictitious_institution`: «[FICTICIO] Universidad de Ejemplo» con un curso de ejemplo
+  (código `ANATEJEM`) y tres cuentas de desarrollo.
+- Pruebas: 61 del backend, 31 de la web, la E2E `university.spec.ts` y la auditoría de
+  accesibilidad de las páginas nuevas.
+
+#### Cambiado
+
+- `assessments`: alcance (`PUBLIC` o `COURSE`), resultados ocultos hasta una hora
+  (`results_available_at`) con el dominio de las estructuras aplazado (tarea
+  `assessments.release-results`) y el curso de la evaluación en cada intento (`course`).
+- El esquema OpenAPI describe como paginada la lista de miembros, como ya respondía.
+- La insignia de desarrollo y el panel mencionan la Fase 8 y «Mis cursos».
+
+#### Corregido
+
+- La fábrica de intentos de prueba compartida no tenía `results_available_at` y rompía la
+  comprobación de tipos del frontend en la CI.
+
+### Fase 7: aplicación móvil
+
+Aplicación Android e iOS con Expo SDK 58 y React Native 0.88 (`apps/mobile`). Contrato de la
+API 1.7.0, compatible. Fase completada: los 8 flujos de Maestro pasan en el emulador de Android
+y en el simulador de iOS ([informe de la Fase 7](reports/PHASE_7_REPORT.md)).
+
+#### Añadido
+
+- **Visor 3D móvil** ([ADR 0041](decisions/0041-visor-movil-en-webview-con-viewer-core.md)).
+  El núcleo de la web en una WebView (`packages/viewer-bridge`): una página HTML con three.js
+  y el decodificador Draco incluidos, cargada desde el dispositivo.
+  - Protocolo tipado de comandos y eventos, validado en los dos lados.
+  - La app descarga y comprueba los modelos; la página solo lee archivos locales.
+  - Toques con tolerancia táctil, selección, aislamiento, capas, vistas y escenas de los
+    pasos (con aviso de lo que falta en el modelo).
+- **Sesión de la app nativa** ([ADR 0042](decisions/0042-sesion-en-la-app-nativa.md)).
+  - `/api/v1/auth/native/{register,login,refresh,logout}/`, con el refresh token en el cuerpo.
+  - La app lo guarda en el llavero del dispositivo (`expo-secure-store`, solo en ese
+    dispositivo). El access token vive solo en memoria.
+  - Renovación única y modo sin conexión con el usuario guardado.
+- **Contenido sin conexión** ([ADR 0043](decisions/0043-contenido-sin-conexion-y-sincronizacion.md)).
+  - `/api/v1/offline/packs/`: un paquete por modelo 3D con fichas, relaciones, catálogos y
+    actividades, y versión de contenido por SHA-256 (ETag y gzip).
+  - Pantalla Descargas: descarga comprobada con SHA-256, actualización solo de lo que cambió,
+    espacio ocupado y libre, borrado y caché del visor.
+  - Atlas, fichas, visor y actividades funcionan sin conexión con lo descargado.
+- **Sincronización del progreso** (`POST /api/v1/progress/sync/`): eventos con identificador de
+  la app, idempotentes, aplicados con su fecha y con el resultado de cada uno (aplicado,
+  repetido o rechazado con su motivo).
+  - Cola local por usuario, que nunca se envía con la sesión de otra persona.
+  - Se envía al registrar un paso, al abrir la sesión, al recuperar la conexión y al volver a la
+    app.
+- **App**:
+  - Pestañas: atlas con búsqueda, sistemas y regiones; modelos 3D; aprender; progreso; cuenta.
+  - Fichas por tipo.
+  - Actividades guiadas con el visor.
+  - Evaluaciones publicadas, casos clínicos y práctica libre: opción múltiple, identificación
+    tocando el modelo y spotter con estaciones cronometradas.
+  - Progreso, ajustes (idioma, tema y detalle de los modelos) y créditos, en español e inglés.
+- **Dominio compartido** (`packages/anatomy-domain`): la ficha por tipo, el vocabulario del
+  atlas, las ayudas de las evaluaciones y los datos FICTICIOS de prueba, que usan la web y la
+  app.
+- **Pruebas en Android e iOS** ([ADR 0044](decisions/0044-pruebas-de-la-app-en-android-e-ios.md)):
+  - flujo de CI con el emulador de Android y el simulador de iOS;
+  - flujos táctiles de Maestro;
+  - memoria con el visor abierto;
+  - recorrido sin servidor y reconexión.
+
+#### Cambiado
+
+- El núcleo del visor acepta una tolerancia de clic por tipo de puntero (10 px en táctil) y un
+  `LoadingManager` en el analizador glTF.
+- La CI principal prueba el dominio compartido, el puente del visor y la app (Jest) y empaqueta
+  la app para Android e iOS.
+
+#### Corregido
+
+Errores que encontraron las pruebas en el emulador y el simulador:
+
+- Una actividad guiada empezada se reiniciaba en bucle cuando su progreso se volvía a pedir
+  tras una sincronización (cada montaje guardaba el paso y sincronizaba otra vez). Ahora solo la
+  primera carga muestra el indicador; hay una prueba de regresión con el cliente de consultas de
+  la app.
+- El paso de la actividad va en la dirección: si la pantalla se vuelve a montar, sigue en él.
+- Si el sistema cierra el proceso de la WebView del visor, se monta una nueva (en Android, la
+  anterior no se puede recargar).
+- El último campo de los formularios de sesión envía el formulario con la tecla Intro.
+
+### Fase 6: anatomía real y laboratorio de evaluación
+
+Fase 6, anatomía real y laboratorio de evaluación (decisiones del responsable del 13-12-2026,
+del 15-12-2026 y del 16-12-2026: FMA como fuente de las relaciones, toda la anatomía en esta
+fase y la anatomía femenina con el Human Reference Atlas). Contrato de la API 1.6.0,
+compatible. La anatomía disponible en las fuentes verificadas está completa y el entregable de
+la fase, el laboratorio de evaluación, también ([informe de la Fase 6](reports/PHASE_6_REPORT.md)).
 
 ### Añadido
 
+- **Laboratorio de evaluación** (ADR 0040; app `assessments`, `/evaluations`): preguntas que se
+  generan desde la anatomía publicada (sistema y región de una estructura, relaciones de FMA,
+  identificación con un clic en el modelo 3D y spotter con la estructura resaltada y el nombre
+  escrito), con distractores que no pueden ser respuestas correctas ni sus parientes y, en las
+  relaciones, de otra región. Evaluaciones que configura el equipo editorial en la
+  administración y práctica libre; intentos congelados con la semilla del sorteo; corrección en
+  el servidor (la clave no sale de él); práctica con retroalimentación inmediata y examen con
+  plazo y tiempo por estación aplicados por el servidor; retroalimentación con la explicación,
+  las fichas y las fuentes; resultados y estadísticas por tipo, sistema y región, errores
+  frecuentes e historial (`/evaluations/statistics`). Visor del examen sin nombres ni etiquetas.
+- **Estructuras dominadas:** tres respuestas correctas seguidas sobre una estructura la dejan
+  «dominada»; un fallo la devuelve a su nivel anterior. Aparece en «Mi progreso».
+- **Casos clínicos** (ADR 0040): un tipo de actividad más (`CASE`, `clinical_cases` y
+  `clinical_questions`) con flujo editorial y revisión académica; la API pública no muestra sus
+  respuestas, que se revelan al resolverlo en el laboratorio. Por ahora solo hay uno FICTICIO
+  de desarrollo.
+- Dos evaluaciones y un caso clínico FICTICIOS en `seed_fictitious_content`, y E2E del
+  laboratorio (spotter cronometrado, práctica con anatomía real, estadísticas y caso clínico).
+
+- **Esqueleto humano real de BodyParts3D 4.0** (CC BY 4.0; ADR 0033): pipeline OBJ → GLB
+  determinista con 242 nodos y tres niveles de detalle con Draco; 147 estructuras reales
+  publicadas por el flujo de cuatro ojos con `import_bodyparts3d_skeleton` (nombres, forma,
+  regiones, sistemas, FMA y citas verificables), activo aprobado y mapeo verificado con
+  lateralidad. Revisión académica pendiente y visible.
+- **Revisión académica progresiva** (ADR 0032): rol `ACADEMIC_REVIEWER` con perfil y titulación,
+  historial inmutable por versión, decisiones (aprobar, devolver con observaciones y
+  correcciones, observar), independencia respecto a quien preparó la versión, formulario e
+  historial en la administración y estado `academic_review` en la API y la web.
+- **Relaciones de FMA 5.1.0** (CC BY 4.0, PRV-0005; ADR 0036): extractor reproducible desde el
+  OWL oficial (`extract_fma_relations`, solo tras comprobar su SHA-256) e importación por el
+  flujo de cuatro ojos (`import_fma_relations`), con las aserciones de FMA en cada cita. Primeras
+  relaciones: las articulaciones del esqueleto (173 con el cuerpo completo), visibles en la ficha
+  («Articulaciones») y en el visor.
+- **Cuerpo humano completo de BodyParts3D 4.0** (ADR 0037): 2229 mallas en un activo con
+  capas (piel, músculos, tendones, fascias, ligamentos, huesos, arterias, venas, nervios, órganos
+  y linfáticos) y 897 estructuras nuevas (músculos, vasos, sistema nervioso central, vísceras,
+  órganos de los sentidos y piel), curadas de forma reproducible (`curate_bodyparts3d_body`) y
+  publicadas por el flujo de cuatro ojos (`import_bodyparts3d_body`), con su revisión académica
+  pendiente.
+- **Relaciones de FMA en todo el cuerpo:** 1366 relaciones (articulaciones, origen, inserción,
+  uniones, inervación, irrigación, ramas, drenaje venoso y continuidad), también entre las
+  estructuras de Z-Anatomy y del Human Reference Atlas, y 59 nervios con nombre que siguen sin
+  modelo 3D; la ficha muestra las
+  uniones y la inervación que FMA no precisa.
+- **Cuerpo humano de Z-Anatomy** (CC BY-SA 4.0, uso académico; ADR 0038): un segundo modelo
+  completo con la anatomía que BodyParts3D 4.0 no tiene (nervios periféricos y sus ramos, plexos,
+  músculos como el dorsal ancho, el recto del abdomen, el masetero o el temporal, arterias, venas,
+  ligamentos y nódulos linfáticos): 2583 nodos, 997 estructuras nuevas con nombres de la TA2 de
+  Z-Anatomy y las 495 de BodyParts3D mapeadas también a él. Exportación con Blender
+  (`blender/export_z_anatomy.py`), `curate_z_anatomy`, `generate:zanatomy` e `import_z_anatomy`,
+  por el flujo de cuatro ojos y con la revisión académica pendiente.
+- **Cuerpo femenino del Human Reference Atlas** (CC BY 4.0; ADR 0039): un tercer modelo, el
+  cuerpo de la mujer del Visible Human, con el aparato reproductor femenino (útero y sus partes,
+  ovarios, tubas uterinas, vagina, ligamentos del útero y del ovario), la mama, los vasos
+  uterinos, el encéfalo (atlas de Allen), la médula espinal por segmentos, las vísceras, la
+  columna, la pelvis y las rodillas: 832 nodos mapeados a 523 estructuras (315 nuevas y 208 de
+  BodyParts3D y Z-Anatomy) y 95 mallas de contexto sin identidad. Correspondencia por el
+  crosswalk del HRA, Uberon (copia del HRA) y FMA 5.1.0, con seis correcciones documentadas del
+  crosswalk y el lado por la posición; `curate_hra`, `generate:hra` e `import_hra`, por el flujo
+  de cuatro ojos y con la revisión académica pendiente.
+- **Visor:** al pulsar un hueso par, el panel indica el lado pulsado.
+- **Correo con Resend** (ADR 0034): adaptador desacoplado `apps.core.mail.ResendEmailBackend`
+  (clave por entorno) y verificación del correo obligatoria al abrir el registro
+  (`ACCOUNTS_REQUIRE_VERIFIED_EMAIL`): las cuentas sin verificar no guardan progreso ni
+  reportan.
+- **E2E** del esqueleto real, del cuerpo completo, del cuerpo de Z-Anatomy y del cuerpo femenino
+  del HRA, y en **Chromium,
+  Firefox y WebKit** en la CI (ADR 0035).
+- **Mediciones** del esqueleto, del cuerpo completo, del cuerpo de Z-Anatomy y del cuerpo
+  femenino del HRA (docs/performance/SKELETON_MEASUREMENTS.md, BODY_MEASUREMENTS.md,
+  Z_ANATOMY_MEASUREMENTS.md y HRA_MEASUREMENTS.md).
+
+### Cambiado
+
+- Contrato de la API 1.6.0: `/api/v1/assessments/`, `/api/v1/learning/cases/`, el nivel
+  `MASTERED` y los contadores de evaluación en el progreso (compatible).
+- Completar una actividad ya no baja a «estudiada» una estructura dominada.
+- La licencia se muestra con su versión («CC BY 4.0») en el manifiesto y la API.
+- Neuroanatomía: aprobada desde la Fase 3 (aclaración del 13-12-2026); se corrigió la
+  documentación que la daba por propuesta.
+- Las E2E existentes ya no suponen que solo hay contenido ficticio.
+- La auditoría de accesibilidad de las E2E espera a que la página no tenga peticiones en curso.
+
+### Corregido
+
+- Traducciones al español que faltaban en los filtros del glosario y de la bibliografía.
+- La auditoría de accesibilidad cerraba Firefox 159 en la CI (SIGSEGV del proceso de contenido)
+  al resolver axe las referencias ARIA con la API de reflexión de elementos; en Firefox se
+  audita sin esa API, que la aplicación no usa (docs/TESTING.md, limitación 4).
+
+### Retirado
+
+- `openstax.org` de la red del entorno de desarrollo (15-12-2026): OpenStax no se usa.
+
+### Seguridad
+
+- Producción no arranca sin `RESEND_API_KEY` ni con un remitente de buzón gratuito o sin
+  dominio.
+- PRV-0004 (OpenStax) corregido: CC BY-NC-SA 4.0 y prohibición de ingerirlo en modelos de
+  lenguaje; no se usa.
+
+## [0.5.0] - 2026-12-13
+
+Fase 5 (Aprendizaje): **plataforma académica funcional**. Incluye también las decisiones del
+responsable del 9 de diciembre de 2026 y las correcciones de la primera CI en GitHub, que se
+fusionaron en `main` con las Fases 1 a 4. Contrato de la API 1.4.0, compatible. **Todo el
+contenido anatómico y didáctico sigue siendo FICTICIO** y está marcado como tal.
+
+### Añadido
+
+- **Lecciones, recorridos guiados y disecciones guiadas** (ADR 0029): modelo con pasos,
+  estructuras clave, imágenes y citas; validación para enviar a revisión; flujo editorial con
+  cuatro ojos; instantáneas y modelo de lectura; API pública `/learning/`.
+- **Guía en el visor 3D** (ADR 0030): escenas declarativas por paso (vista, encuadre,
+  selección, ocultar, aislar, disección y etiquetas), `sanitizeScene` y
+  `AnatomyViewer.applyScene` en el núcleo; pestaña «Guía» con `?leccion=`, `?recorrido=`,
+  `?diseccion=` y `?paso=`, anuncios para lectores de pantalla y guardado del paso.
+- **Web de aprendizaje:** catálogo `/learning` con filtros y estado del usuario, página de
+  cada actividad legible sin 3D, «Aprende más» en la ficha de cada estructura.
+- **Biblioteca** `/library`: glosario con índice alfabético y búsqueda (`/anatomy/terms/`),
+  imágenes con licencia y bibliografía citada con dónde se cita (`/references/sources/`).
+- **Progreso** (ADR 0031): por actividad (paso actual, pasos vistos, finalizaciones), por
+  estructura (vista y estudiada) y recomendaciones explicables; «Mi progreso» en
+  `/app/progress`.
+- **Verificación del correo y restablecimiento de la contraseña** (ADR 0028): enlaces
+  firmados, correos asíncronos con Celery en el idioma de la petición, sin enumeración de
+  cuentas, cierre de todas las sesiones al cambiar la contraseña; páginas `/forgot-password`,
+  `/reset-password` y `/verify-email`, y aviso en el panel. En desarrollo, los correos se
+  guardan en `apps/backend/tmp/emails/`.
+- **Configuración** `/settings`: tema, idioma, preferencias del visor 3D y cuenta.
+- Imágenes como activos de tipo `IMAGE` con texto alternativo y pie bilingües; el texto
+  alternativo en español es obligatorio para aprobarlas.
+- Datos ficticios: un esquema PNG generado por el proyecto, dos lecciones, un recorrido y una
+  disección guiada (que **no es un protocolo de disección**).
+- Plurales en la interfaz («1 paso», «4 pasos») con `Intl.PluralRules` (actualización del
+  ADR 0007).
+- E2E: verificación del correo y contraseña olvidada con los correos reales del entorno de
+  desarrollo, aprendizaje sin sesión y con sesión (guía con WebGL, progreso) y **auditoría de
+  accesibilidad con axe** (WCAG 2.1 A y AA) en las pantallas principales, en los dos temas.
+- ADR 0028 a 0031; propuestas RA-12 a RA-16 en el registro de revisión académica.
 - ADR 0025 (revisión académica), 0026 (fuentes 3D iniciales y Blender) y 0027 (perfiles de
   referencia y objetivos de rendimiento).
 - [Registro de revisión académica](anatomy/ACADEMIC_REVIEW.md) con las propuestas generadas
@@ -23,8 +394,26 @@ CI en GitHub. La Fase 5 empezará cuando se autorice.
 - Pruebas E2E con diagnóstico del navegador, y la CI vuelca los registros de Docker cuando
   algo falla.
 
+### Cambiado
+
+- La navegación incluye «Aprendizaje», «Biblioteca», «Mi progreso» (con sesión) y el acceso a
+  la configuración; «Mi panel» ya no queda marcado dentro de `/app/progress`.
+- El manifiesto del visor y los modelos 3D de una estructura solo sirven activos `MODEL_3D`, y
+  la lista de modelos del visor los pide así: las imágenes nunca llegan al visor.
+- En desarrollo, las peticiones de cuenta admiten 30 por minuto (10 en producción) para poder
+  repetir las E2E.
+- El tono `warning` del tema claro pasa de `#b45309` a `#92400e`.
+- Los cursos (`GET /learning/courses/`) pasan de la Fase 5 a la 8, con las instituciones.
+
 ### Corregido
 
+- **Seguridad:** sin `DJANGO_NUM_PROXIES`, DRF tomaba la IP del cliente de la cabecera
+  `X-Forwarded-For` tal como llegaba y se podían esquivar los límites de peticiones (también
+  el de inicio de sesión). Producción exige ahora un valor explícito.
+- **Accesibilidad** (encontrado por la auditoría con axe): nombres accesibles del logotipo y
+  de los botones de idioma que no contenían su texto visible (WCAG 2.5.3); contraste en el tema claro de la marca FICTICIO (4,08:1) y de las tarjetas del atlas sin contenido (4:1), y, por la prueba de contraste ampliada, de las insignias de marca (4,41:1); enlaces dentro de un texto que solo se distinguían
+  por el color (WCAG 1.4.1); etiquetas de los filtros que envolvían el control.
+- El aviso de restablecimiento de la API trataba de usted; ahora tutea, como la web.
 - La CI de GitHub fallaba porque los GLB ficticios se habían generado con Node 22. Se
   regeneran con Node 24 (`.nvmrc`), y la prueba de regeneración idéntica solo se exige con esa
   versión.

@@ -1,8 +1,8 @@
+import type { SectionValue } from '@anatomy-lab/anatomy-domain';
 import type { StructureCard } from '@anatomy-lab/api-client';
 
 import type { Locale, Translate } from '../../../i18n';
 import { choiceName, localName } from '../text';
-import type { SectionValue } from './sections';
 
 /** Texto de un valor de la ficha: los de catálogo se traducen; los literales, tal cual. */
 export function valueText(t: Translate, value: SectionValue): string {

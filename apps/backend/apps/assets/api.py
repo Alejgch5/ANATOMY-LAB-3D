@@ -10,7 +10,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
 from apps.anatomy.api.filters import region_with_descendants
-from apps.anatomy.api.serializers import TrilingualNameSerializer
+from apps.anatomy.api.serializers import BilingualTextSerializer, TrilingualNameSerializer
 from apps.anatomy.choices import AnatomicalLayer, StructureType
 from apps.anatomy.models import PublishedStructure
 from apps.core.exceptions import ErrorResponseSerializer
@@ -34,7 +34,7 @@ class AssetFileSerializer(serializers.Serializer):
 
 class AssetAttributionSerializer(serializers.Serializer):
     code = serializers.CharField()
-    license = serializers.CharField(source="license_name")
+    license = serializers.CharField(source="license_label")
     license_url = serializers.CharField(allow_blank=True)
     attribution = serializers.CharField(source="attribution_text")
 
@@ -43,6 +43,8 @@ class AssetSerializer(serializers.Serializer):
     id = serializers.UUIDField()
     title = serializers.CharField()
     type = serializers.ChoiceField(source="asset_type", choices=AssetType.choices)
+    alt_text = serializers.SerializerMethodField(help_text="Texto alternativo (imágenes).")
+    caption = serializers.SerializerMethodField(help_text="Pie de imagen.")
     region = serializers.CharField(source="region_id", allow_null=True)
     layer = serializers.SerializerMethodField()
     version = serializers.CharField()
@@ -53,6 +55,14 @@ class AssetSerializer(serializers.Serializer):
     @extend_schema_field(serializers.ChoiceField(choices=AnatomicalLayer.choices, allow_null=True))
     def get_layer(self, obj: AnatomicalAsset) -> str | None:
         return obj.layer or None
+
+    @extend_schema_field(BilingualTextSerializer)
+    def get_alt_text(self, obj: AnatomicalAsset) -> dict[str, str]:
+        return {"es": obj.alt_text_es, "en": obj.alt_text_en}
+
+    @extend_schema_field(BilingualTextSerializer)
+    def get_caption(self, obj: AnatomicalAsset) -> dict[str, str]:
+        return {"es": obj.caption_es, "en": obj.caption_en}
 
 
 class AssetNodeSerializer(serializers.Serializer):
@@ -117,6 +127,13 @@ class AssetFilter(django_filters.FilterSet):
         method="filter_region", label="Código de región (incluye sus subregiones)."
     )
     layer = django_filters.ChoiceFilter(choices=AnatomicalLayer.choices)
+    type = django_filters.ChoiceFilter(
+        field_name="asset_type", choices=AssetType.choices, label="Tipo de activo."
+    )
+    structure = django_filters.UUIDFilter(
+        method="filter_structure",
+        label="Activos con un nodo verificado de esta estructura (p. ej., sus imágenes).",
+    )
 
     class Meta:
         model = AnatomicalAsset
@@ -124,6 +141,11 @@ class AssetFilter(django_filters.FilterSet):
 
     def filter_region(self, queryset, name: str, value: str):
         return queryset.filter(region_id__in=region_with_descendants(value))
+
+    def filter_structure(self, queryset, name: str, value):
+        return queryset.filter(
+            mappings__structure_id=value, mappings__status=MappingStatus.VERIFIED
+        ).distinct()
 
 
 def approved_assets():
@@ -160,7 +182,8 @@ class AssetManifestView(generics.GenericAPIView):
     serializer_class = ManifestSerializer
 
     def get_queryset(self):
-        return approved_assets()
+        # Solo los modelos 3D tienen manifiesto (las imágenes no se abren en el visor).
+        return approved_assets().filter(asset_type=AssetType.MODEL_3D)
 
     def get(self, request, id) -> Response:
         asset = get_object_or_404(self.get_queryset(), pk=id)
@@ -186,6 +209,7 @@ class StructureAssetsView(generics.ListAPIView):
         assets = (
             approved_assets()
             .filter(
+                asset_type=AssetType.MODEL_3D,
                 mappings__structure_id=published.structure_id,
                 mappings__status=MappingStatus.VERIFIED,
             )

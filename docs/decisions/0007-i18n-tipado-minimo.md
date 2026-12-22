@@ -38,3 +38,12 @@ Con dos idiomas y pocos textos, una solución de unas decenas de líneas da tipa
   claves.
 - El contenido anatómico multilingüe vive en la base de datos, no en estos catálogos.
 - Se extraerá a un paquete compartido cuando lo necesite la app móvil (Fase 7).
+
+## Actualización (Fase 5, 2026-12-13)
+
+Los textos con cantidades decían «1 pasos» o «Estudiada 1 veces». Sin cambiar de solución, un
+texto puede ser ahora un objeto `{ one, other }`: `t()` elige la forma con `Intl.PluralRules`
+a partir del valor `count` (español e inglés solo distinguen «una unidad» y «el resto», 0
+incluido). Las pruebas del catálogo comprueban que ambos idiomas tienen las dos formas, con los
+mismos marcadores. Los textos con varias cantidades se redactan sin depender del plural
+(«Citas: 12 en estructuras · 1 en relaciones»). Sigue sin haber pluralización ICU completa.

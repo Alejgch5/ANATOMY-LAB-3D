@@ -11,7 +11,9 @@ from django.http import HttpRequest
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
+from apps.accounts.roles import RoleCode
 from apps.core.admin import (
+    EDITOR_ROLES,
     ActionError,
     AuditedAdminMixin,
     ObjectAction,
@@ -19,6 +21,7 @@ from apps.core.admin import (
     RoleBasedAdminMixin,
 )
 from apps.core.editorial import NOTE_REQUIRED, EditorialAction
+from apps.review.admin_mixins import AcademicReviewAdminMixin
 
 from ..services.editorial import EditorialError, apply_transition, available_actions
 
@@ -41,13 +44,19 @@ EDITORIAL_FIELDSET = (
     gettext_lazy("Editorial workflow"),
     {"classes": ("collapse",), "fields": EDITORIAL_FIELDS},
 )
+# El revisor académico consulta el contenido completo, pero no lo edita (ADR 0032).
+VIEW_ROLES = (*EDITOR_ROLES, RoleCode.ACADEMIC_REVIEWER)
 NOTE_LABELS = {
     EditorialAction.REQUEST_CHANGES: gettext_lazy("Changes requested"),
     EditorialAction.DEPRECATE: gettext_lazy("Reason for deprecation"),
 }
 
 
-class EditorialAdminMixin(ObjectActionsAdminMixin, AuditedAdminMixin, RoleBasedAdminMixin):
+class EditorialAdminMixin(
+    AcademicReviewAdminMixin, ObjectActionsAdminMixin, AuditedAdminMixin, RoleBasedAdminMixin
+):
+    view_roles = VIEW_ROLES
+
     def has_change_permission(self, request: HttpRequest, obj: Any = None) -> bool:
         return super().has_change_permission(request, obj) and (obj is None or obj.is_editable)
 
@@ -86,6 +95,8 @@ class EditorialAdminMixin(ObjectActionsAdminMixin, AuditedAdminMixin, RoleBasedA
         ]
         if obj.is_fictitious:
             summary.append((_("Data"), _("Fictitious (development and tests only)")))
+        # Revisión académica de la versión publicada (AcademicReviewAdminMixin).
+        summary += super().get_status_summary(request, obj)
         if not obj.is_editable:
             summary.append(
                 (
@@ -100,6 +111,7 @@ class EditorialInlineMixin(RoleBasedAdminMixin):
     """Las tablas en línea siguen el estado de la unidad editorial a la que pertenecen."""
 
     extra = 0
+    view_roles = VIEW_ROLES
 
     @staticmethod
     def _editable(obj: Any) -> bool:

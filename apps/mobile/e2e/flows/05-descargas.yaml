@@ -1,0 +1,31 @@
+# Descarga del modelo ficticio con su contenido y estado de la sincronización.
+appId: com.anatomylab3d.app
+name: Descargas sin conexión
+---
+- launchApp
+- runFlow: ../subflows/app-lista.yaml
+- tapOn:
+    id: tab-account
+# El plan llega después de abrir la cuenta y la alarga: se espera antes de tocar (ver 07).
+- extendedWaitUntil:
+    visible:
+      id: my-plan
+    timeout: 60000
+- waitForAnimationToEnd
+- tapOn:
+    id: open-downloads
+- extendedWaitUntil:
+    visible: 'Todo el progreso está sincronizado.'
+    timeout: 60000
+# Hay un botón por modelo: su nombre accesible dice cuál descarga.
+# En iOS el botón puede quedar junto al borde inferior, sin verse entero: basta con la mitad.
+- scrollUntilVisible:
+    element: 'Descargar: .*Modelo de ejemplo del brazo.*'
+    direction: DOWN
+    timeout: 30000
+    visibilityPercentage: 50
+- tapOn: 'Descargar: .*Modelo de ejemplo del brazo.*'
+- extendedWaitUntil:
+    visible: 'Al día'
+    timeout: 120000
+- takeScreenshot: 05-descargado

@@ -24,6 +24,7 @@ class AuditAction(models.TextChoices):
     ROLE_GRANTED = "ROLE_GRANTED", _("Role granted")
     ROLE_REVOKED = "ROLE_REVOKED", _("Role revoked")
     SECURITY = "SECURITY", _("Security event")
+    ACADEMIC_REVIEW = "ACADEMIC_REVIEW", _("Academic review")
 
 
 class AuditLog(models.Model):

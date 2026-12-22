@@ -244,7 +244,8 @@ test.describe('primera demostración funcional (sección 25)', () => {
   test('del buscador a la ficha completa y de la ficha al modelo 3D', async ({ page }) => {
     test.setTimeout(90_000);
     await page.goto('/');
-    await page.getByRole('combobox', { name: 'Buscar en el atlas' }).fill('nervio');
+    // Con la anatomía real hay muchos nervios: se busca el ficticio por su nombre.
+    await page.getByRole('combobox', { name: 'Buscar en el atlas' }).fill('nervio de ejemplo');
     await page.getByRole('option', { name: /^\[FICTICIO\] Nervio de ejemplo/ }).click();
 
     await expect(

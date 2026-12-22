@@ -2,7 +2,11 @@ import type { Vector2 } from 'three';
 import { describe, expect, it, vi } from 'vitest';
 
 import { BenchmarkRunner, MIN_BENCHMARK_MS } from '../src/managers/BenchmarkRunner';
-import { CLICK_TOLERANCE_PX, PointerInput } from '../src/managers/PointerInput';
+import {
+  CLICK_TOLERANCE_PX,
+  PointerInput,
+  TOUCH_CLICK_TOLERANCE_PX,
+} from '../src/managers/PointerInput';
 import { FakeElement } from './helpers';
 
 function setup(width = 100) {
@@ -60,6 +64,19 @@ describe('PointerInput', () => {
     expect(handlers.click).toHaveBeenCalledTimes(1);
     element.pointer('pointerup', { pointerId: 9 }); // soltar sin pulsar
     expect(handlers.click).toHaveBeenCalledTimes(1);
+  });
+
+  it('con el dedo la tolerancia es mayor: un temblor de unos píxeles sigue siendo un toque', () => {
+    const { element, handlers } = setup();
+    const touch = { pointerId: 4, pointerType: 'touch' };
+    element.pointer('pointerdown', touch);
+    element.pointer('pointermove', { ...touch, clientX: 50 + CLICK_TOLERANCE_PX + 2 });
+    element.pointer('pointerup', { ...touch, clientX: 50 + CLICK_TOLERANCE_PX + 2 });
+    expect(handlers.click).toHaveBeenCalledTimes(1);
+    element.pointer('pointerdown', touch);
+    element.pointer('pointermove', { ...touch, clientX: 50 + TOUCH_CLICK_TOLERANCE_PX + 1 });
+    element.pointer('pointerup', { ...touch, clientX: 50 + TOUCH_CLICK_TOLERANCE_PX + 1 });
+    expect(handlers.click).toHaveBeenCalledTimes(1); // arrastre: gira la cámara
   });
 
   it('el paso del ratón pide resaltado y al salir se limpia', () => {

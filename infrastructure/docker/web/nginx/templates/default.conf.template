@@ -1,0 +1,74 @@
+# Servidor de la web (ADR 0052). Variables: ${BACKEND_UPSTREAM}, ${ASSETS_ORIGIN} y
+# ${NGINX_LOCAL_RESOLVERS} (la imagen oficial la rellena con los DNS del contenedor).
+
+# Identificador de petición: el del proxy anterior si es seguro; si no, uno nuevo (ADR 0053).
+map $http_x_request_id $request_id_out {
+    "~^[A-Za-z0-9._:-]{1,64}$" $http_x_request_id;
+    default $request_id;
+}
+
+# Protocolo original: el que indica la CDN o el proxy que termina TLS; si no, el de aquí.
+map $http_x_forwarded_proto $forwarded_proto {
+    "" $scheme;
+    default $http_x_forwarded_proto;
+}
+
+server {
+    listen 8080 default_server;
+    server_name _;
+    root /usr/share/nginx/html;
+
+    # El backend se resuelve en cada petición: sigue funcionando si su contenedor cambia de IP.
+    resolver ${NGINX_LOCAL_RESOLVERS} valid=10s ipv6=off;
+
+    location = /healthz {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok\n";
+    }
+
+    # API, administración de Django y sus estáticos (WhiteNoise): mismo origen que la web.
+    location ~ ^/(api|admin|static)/ {
+        set $backend_upstream http://${BACKEND_UPSTREAM};
+        proxy_pass $backend_upstream;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $forwarded_proto;
+        proxy_set_header X-Request-ID $request_id_out;
+        proxy_read_timeout 90s;
+        client_max_body_size 10m;
+    }
+
+    # Modelos 3D, si se sirven desde aquí (un VPS sin CDN): su tipo y caché larga (las rutas
+    # llevan la versión). `types` dentro de la location solo afecta a estos archivos.
+    location ~* \.glb$ {
+        include /etc/nginx/conf.d/security-headers.inc;
+        types {
+            model/gltf-binary glb;
+        }
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        try_files $uri =404;
+    }
+
+    # Recursos con huella en el nombre: caché inmutable de un año.
+    location /assets/ {
+        include /etc/nginx/conf.d/security-headers.inc;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        try_files $uri =404;
+    }
+
+    # Decodificadores Draco y Basis (WebAssembly): sin huella, caché de un día.
+    location /decoders/ {
+        include /etc/nginx/conf.d/security-headers.inc;
+        add_header Cache-Control "public, max-age=86400" always;
+        try_files $uri =404;
+    }
+
+    # La SPA: index.html sin caché y cualquier ruta de la web vuelve a él.
+    location / {
+        include /etc/nginx/conf.d/security-headers.inc;
+        add_header Cache-Control "no-cache" always;
+        try_files $uri $uri/ /index.html;
+    }
+}

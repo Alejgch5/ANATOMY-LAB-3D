@@ -1,0 +1,8 @@
+# ANATOMY LAB 3D: el atlas, el aprendizaje y la biblioteca son públicos; el área personal, la
+# API y la administración no se indexan.
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /app/
+Disallow: /admin/
+Disallow: /billing/

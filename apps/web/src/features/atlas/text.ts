@@ -1,12 +1,10 @@
+import type { ChoiceGroup, LocalizedText } from '@anatomy-lab/anatomy-domain';
 import type { AnatomicalRegion, AnatomicalSystem, StructureType } from '@anatomy-lab/api-client';
 
 import type { Locale, MessageKey, Translate } from '../../i18n';
 
-/** Texto con versión en español e inglés (nombres trilingües incluidos). */
-export interface LocalizedText {
-  es: string;
-  en: string;
-}
+// Textos con versión en español e inglés y grupos de catálogo: del paquete compartido.
+export type { ChoiceGroup, LocalizedText };
 
 /** Texto en el idioma de la interfaz; si falta, en español; si no, el valor de respaldo. */
 export function localName(
@@ -30,17 +28,6 @@ function translated(t: Translate, key: string, value: string): string {
 export function typeName(t: Translate, type: string): string {
   return translated(t, `viewer.types.${type}`, type);
 }
-
-export type ChoiceGroup =
-  | 'fiberTypes'
-  | 'boneShapes'
-  | 'jointClasses'
-  | 'synovialSubtypes'
-  | 'ligamentTypes'
-  | 'landmarkTypes'
-  | 'modalities'
-  | 'externalIds'
-  | 'hierarchy';
 
 /** Nombre de un valor de catálogo del modelo anatómico (tipo de fibra, de articulación...). */
 export function choiceName(t: Translate, group: ChoiceGroup, value: string): string {

@@ -30,7 +30,14 @@ venv/
 htmlcov/
 apps/backend/staticfiles/
 apps/backend/media/
+# Correos de desarrollo (backend de archivos) y otros temporales del backend.
+apps/backend/tmp/
 celerybeat-schedule*
+
+# --- App móvil (Expo): carpetas que genera la CLI; android/ e ios/ salen de `expo prebuild` ---
+apps/mobile/.expo/
+apps/mobile/android/
+apps/mobile/ios/
 
 # --- Playwright ---
 tests/e2e/test-results/

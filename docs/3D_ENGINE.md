@@ -1,15 +1,18 @@
 # Motor 3D anatómico
 
-> **Implementado en la Fase 3 (versión 0.3.0) e integrado con el atlas en la Fase 4 (versión
-> 0.4.0).** El visor funciona con WebGL real y cubre las 20 funciones obligatorias de la
-> sección 8.2; desde la Fase 4 muestra la ficha de cada estructura, sus relaciones y su
-> recorrido, y se abre desde el atlas con una estructura seleccionada. Hoy solo muestra un
+> **Implementado en la Fase 3 (versión 0.3.0), integrado con el atlas en la Fase 4 (versión
+> 0.4.0) y con el aprendizaje en la Fase 5 (versión 0.5.0).** El visor funciona con WebGL real
+> y cubre las 20 funciones obligatorias de la sección 8.2; desde la Fase 4 muestra la ficha de
+> cada estructura, sus relaciones y su recorrido, y se abre desde el atlas con una estructura
+> seleccionada; desde la Fase 5 reproduce las escenas de lecciones, recorridos y disecciones
+> guiadas. Hoy solo muestra un
 > **modelo geométrico FICTICIO** de prueba: no hay modelos anatómicos con licencia aprobada
 > ([LICENSING](LICENSING.md)). Decisiones: ADR [0018](decisions/0018-nucleo-del-visor-independiente-de-react.md),
 > [0019](decisions/0019-convencion-de-ejes-y-orden-de-diseccion.md),
 > [0020](decisions/0020-modelo-ficticio-herramientas-de-activos-y-decodificadores.md),
-> [0021](decisions/0021-pintado-bajo-demanda-calidad-adaptativa-y-metricas.md) y
-> [0024](decisions/0024-distribucion-del-visor-ficha-barra-inferior-y-arbol.md).
+> [0021](decisions/0021-pintado-bajo-demanda-calidad-adaptativa-y-metricas.md),
+> [0024](decisions/0024-distribucion-del-visor-ficha-barra-inferior-y-arbol.md) y
+> [0030](decisions/0030-escenas-de-los-pasos-y-guia-en-el-visor.md).
 
 ## Requisitos y dónde se cumplen
 
@@ -273,6 +276,68 @@ con un enlace a la ficha completa.
 - **Árbol anatómico:** la pestaña «Estructuras» ofrece la vista Lista o Árbol (regiones del
   catálogo con las estructuras del modelo según su región principal).
 
+## Escenas guiadas (Fase 5)
+
+Cada paso de una lección, un recorrido o una disección guiada trae una **escena**: qué vista,
+qué estructuras se encuadran, seleccionan, ocultan o aíslan, cuántas capas se retiran y qué
+etiquetas se muestran ([ADR 0030](decisions/0030-escenas-de-los-pasos-y-guia-en-el-visor.md)).
+
+- `sanitizeScene(valor)` (`src/scene.ts`) convierte lo recibido de la red en un `SceneState`
+  válido: descarta claves desconocidas, identificadores mal formados y valores fuera de rango.
+- `AnatomyViewer.applyScene(escena)` restablece el estado inicial del modelo (no parte del
+  paso anterior), aplica la escena y devuelve las estructuras que no están en el modelo, para
+  avisar de ello. Encuadra lo indicado en `focus` aunque esté oculto (encuadrar lo que se acaba
+  de retirar tiene sentido) y respeta la preferencia de menos movimiento.
+- La web (`apps/web/src/features/viewer/guide/`) mantiene la guía en el espacio de trabajo del
+  visor: la pestaña «Guía» muestra el paso (texto, lo que se retira y se identifica, imagen),
+  la dirección refleja `?paso=` y, con sesión, cada paso se guarda en el progreso.
+
+## Visor del examen (Fase 6)
+
+El laboratorio de evaluación usa el mismo núcleo en un visor propio
+(`apps/web/src/features/assessments/components/QuizViewer.tsx`, cargado solo si hay preguntas
+3D; [ADR 0040](decisions/0040-laboratorio-de-evaluacion.md)): **sin nombres** (etiquetas en
+`none`, sin ficha ni árbol de estructuras), con el panel de capas para despejar el modelo. En el
+**spotter**, el resaltado (`setSelection`) es la pregunta y se encuadra una vez por estación
+(`frameStructures`); un clic no lo cambia. En la **identificación**, el clic (evento `pick`) es
+la respuesta; al contestar, el modelo resalta la respuesta correcta. El modelo se carga una vez
+por intento y se conserva entre preguntas.
+
+## Visor de la app móvil (Fase 7)
+
+La app reutiliza el mismo núcleo en una WebView
+([ADR 0041](decisions/0041-visor-movil-en-webview-con-viewer-core.md),
+[mediciones](performance/MOBILE_SPIKE.md)). El paquete `packages/viewer-bridge` tiene tres
+piezas:
+
+- **Página** (`src/page/`). Un único `viewer.html` con three.js, `viewer-core` y el decodificador
+  Draco incluidos (WebAssembly en base64 con `LoadingManager`). La app lo copia a su carpeta de
+  documentos y lo carga con `file://`.
+  - Dibuja bajo demanda.
+  - Solo lee archivos locales (el manifiesto y los GLB que la app ya descargó y comprobó).
+  - Los ajustes (calidad y idioma) llegan antes de cargar la página.
+- **Protocolo** (`src/protocol.ts`), en los dos sentidos, en un sobre con origen y versión. Los
+  mensajes se validan al recibirlos: identificadores UUID, como mucho 100 por lista, y URL
+  locales para los manifiestos.
+  - Comandos de la app a la página: `load`, `select`, `setSelection`, `lockSelection`, `frame`,
+    `frameAll`, `hide`, `show`, `showAll`, `isolate`, `clearIsolation`, `setLayerVisible`,
+    `setLayerOpacity`, `setView`, `applyScene` y `resetAll`.
+  - Eventos de la página a la app: `ready` (con soporte de WebGL), `state` (resumen del estado,
+    solo cuando cambia), `pick`, `loaded`, `scene` (estructuras de la escena que no están en el
+    modelo) y `error`.
+- **Controlador** (`src/page/controller.ts`): traduce cada comando a la fachada del núcleo y
+  publica sus eventos.
+  - La **selección fijada** (`lockSelection`) sirve para el spotter y la identificación: tocar
+    el modelo no la cambia, pero la página avisa de qué se tocó.
+
+**Tacto.** `PointerInput` acepta una tolerancia de clic por tipo de puntero: 10 px en táctil,
+para que un toque con algo de desplazamiento siga siendo un toque.
+
+**Calidad.** En el móvil, LOW por defecto y MEDIUM si el usuario lo elige; HIGH no se ofrece.
+
+**Fallos.** Si el sistema cierra el proceso web por falta de memoria, la app recarga la página y
+vuelve a pedir el modelo.
+
 ## Cámara y teclado
 
 camera-controls aporta rotación, zoom hacia el cursor y desplazamiento, con amortiguación. Al
@@ -373,7 +438,9 @@ aprobar un activo real.
 ## Cadena de producción de activos reales (pendiente de modelos con licencia)
 
 Fuentes iniciales en evaluación: Z-Anatomy y BodyParts3D
-([ADR 0026](decisions/0026-fuentes-de-activos-3d-y-preparacion-con-blender.md)).
+([ADR 0026](decisions/0026-fuentes-de-activos-3d-y-preparacion-con-blender.md)). Incorporadas
+después: BodyParts3D 4.0 (ADR 0033 y 0037), Z-Anatomy (ADR 0038) y el cuerpo femenino del Human
+Reference Atlas (ADR 0039), cada una con su generador en `tools/asset-pipeline`.
 
 1. Registro de procedencia aprobado ([LICENSING](LICENSING.md)), con las modificaciones y los
    permisos de redistribución: sin él no se importa nada.
@@ -416,13 +483,16 @@ Fuentes iniciales en evaluación: Z-Anatomy y BodyParts3D
 
 ## Pruebas
 
-| Nivel       | Herramienta                        | Qué se prueba                                                                                                                                                                                                                    |
-| ----------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Unitario    | Vitest (Node)                      | Los 18 componentes y la fachada sobre objetos reales de Three.js, sin WebGL (96 pruebas, 99 % de sentencias)                                                                                                                     |
-| Componente  | Vitest + Testing Library (jsdom)   | Página del visor con el núcleo real y un lienzo simulado: paneles, selección, ficha compacta, enlace profundo, recorrido, árbol, barra rápida, capas, cortes, calidad, exportación, teclado y errores                            |
-| Activos     | Vitest (Node)                      | Modelo ficticio: nodos, convención de ejes, Draco, GLB versionados y metadatos coincidentes, regeneración idéntica                                                                                                               |
-| E2E         | Playwright con WebGL (SwiftShader) | Carga progresiva con Draco, clic en el modelo, disección, relaciones, plano, etiquetas, búsqueda y métricas; calidad baja solo con LOW; primera demostración (13 pasos de la sección 25) y del atlas al visor con `?estructura=` |
-| Rendimiento | Protocolo en dispositivos reales   | [MEASUREMENT_PROTOCOL](performance/MEASUREMENT_PROTOCOL.md)                                                                                                                                                                      |
+| Nivel        | Herramienta                           | Qué se prueba                                                                                                                                                                                                                                                                                                                                |
+| ------------ | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unitario     | Vitest (Node)                         | Los 18 componentes y la fachada sobre objetos reales de Three.js, sin WebGL y las escenas guiadas (102 pruebas, 99 % de sentencias)                                                                                                                                                                                                          |
+| Componente   | Vitest + Testing Library (jsdom)      | Página del visor con el núcleo real y un lienzo simulado: paneles, selección, ficha compacta, enlace profundo, recorrido, árbol, barra rápida, guía de actividades (escena aplicada, paso en la dirección, progreso), capas, cortes, calidad, exportación, teclado y errores                                                                 |
+| Activos      | Vitest (Node)                         | Modelo ficticio: nodos, convención de ejes, Draco, GLB versionados y metadatos coincidentes, regeneración idéntica                                                                                                                                                                                                                           |
+| E2E          | Playwright con WebGL (SwiftShader)    | Carga progresiva con Draco, clic en el modelo, disección, relaciones, plano, etiquetas, búsqueda y métricas; calidad baja solo con LOW; primera demostración (13 pasos de la sección 25) del atlas al visor con `?estructura=`, guía de una disección (la escena retira la piel y la imagen cambia) y recorrido retomado en el paso guardado |
+| Puente móvil | Vitest (Node, jsdom)                  | Protocolo (comandos y eventos válidos e inválidos, sobres, scripts) y controlador con un doble del núcleo: carga del manifiesto local, selección fijada, estado sin repeticiones, escenas y lo que falta (`packages/viewer-bridge`)                                                                                                          |
+| App móvil    | Jest con una WebView simulada         | La app habla el protocolo con una página simulada: carga, selección, capas, recarga tras el cierre del proceso web, preguntas 3D y escenas de las actividades                                                                                                                                                                                |
+| Dispositivo  | Maestro en el emulador y el simulador | Toques reales sobre el visor en Android e iOS: seleccionar, aislar, girar y abrir la ficha, y memoria con el visor abierto ([ADR 0044](decisions/0044-pruebas-de-la-app-en-android-e-ios.md))                                                                                                                                                |
+| Rendimiento  | Protocolo en dispositivos reales      | [MEASUREMENT_PROTOCOL](performance/MEASUREMENT_PROTOCOL.md)                                                                                                                                                                                                                                                                                  |
 
 ## Limitaciones conocidas
 
@@ -438,10 +508,11 @@ Fuentes iniciales en evaluación: Z-Anatomy y BodyParts3D
   texturas.
 - **Aviso de dependencia:** React Three Fiber 9.8 usa `THREE.Clock`, que Three.js r187 marca como
   obsoleto (aviso en consola, sin efecto). Desaparecerá cuando R3F lo actualice.
-- **Sin caché persistente:** no hay caché sin conexión (IndexedDB o service worker). Llegará con
-  la sincronización móvil (Fase 8).
-- **Móvil nativo:** no se asume que React Three Fiber funcione en React Native. El núcleo no
-  depende de React y podrá reutilizarse; la tecnología se decidirá con un spike en la Fase 7.
+- **Sin caché persistente en la web:** la web no guarda modelos sin conexión (IndexedDB o
+  service worker). La app móvil sí: tiene paquetes descargados y una caché de modelos (ADR 0043).
+- **Móvil nativo:** el visor de la app es el núcleo en una WebView. React Three Fiber para
+  navegador no funciona en React Native (sin `Worker` para Draco, entre otras cosas), y nada
+  justifica Unity (ADR 0041).
 
 ## Cuestiones abiertas
 

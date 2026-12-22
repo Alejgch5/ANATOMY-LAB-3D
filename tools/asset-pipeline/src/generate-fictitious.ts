@@ -9,8 +9,8 @@
  * Hay que ejecutarlo con la versión de Node del proyecto (.nvmrc): otra versión de V8 puede
  * producir bytes distintos y la CI, que usa esa versión, rechazaría los archivos.
  *
- * Escribe los GLB en apps/web/dev-assets/ y los metadatos que usa
- * seed_fictitious_content (tamaño, SHA-256 y nodos mapeados).
+ * Escribe los GLB y el esquema PNG de la biblioteca en apps/web/dev-assets/ y los
+ * metadatos que usa seed_fictitious_content (tamaño, SHA-256, nodos mapeados y leyenda).
  */
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
@@ -25,6 +25,7 @@ import {
   mappedNodes,
   unmappedNodes,
 } from './fictitiousModel.ts';
+import { fictitiousDiagramPng, IMAGE_HEIGHT, IMAGE_WIDTH, LEGEND } from './fictitiousImage.ts';
 import { inspectGlb, sha256 } from './inspect.ts';
 import { createIO } from './io.ts';
 import { DEV_ASSETS_DIR, FICTITIOUS_STORAGE_PREFIX, SEED_DATA_FILE } from './paths.ts';
@@ -36,6 +37,32 @@ export interface GeneratedFile {
   checksum_sha256: string;
   compression: string;
   triangles: number;
+}
+
+export interface GeneratedImage {
+  storage_key: string;
+  size_bytes: number;
+  checksum_sha256: string;
+  width: number;
+  height: number;
+  legend: { key: string; structure: string }[];
+}
+
+export const IMAGE_STORAGE_KEY = `${FICTITIOUS_STORAGE_PREFIX}/esquema-anterior.png`;
+
+export async function generateImage(): Promise<GeneratedImage> {
+  const bytes = fictitiousDiagramPng();
+  const path = `${DEV_ASSETS_DIR}/${IMAGE_STORAGE_KEY}`;
+  await mkdir(dirname(path), { recursive: true });
+  await writeFile(path, bytes);
+  return {
+    storage_key: IMAGE_STORAGE_KEY,
+    size_bytes: bytes.byteLength,
+    checksum_sha256: sha256(bytes),
+    width: IMAGE_WIDTH,
+    height: IMAGE_HEIGHT,
+    legend: LEGEND.map(({ key, structure }) => ({ key, structure })),
+  };
 }
 
 export async function generateGlb(detail: Detail): Promise<Uint8Array> {
@@ -77,6 +104,7 @@ export async function generateAll(): Promise<GeneratedFile[]> {
     files,
     nodes: mappedNodes(),
     unmapped_nodes: unmappedNodes(),
+    images: [await generateImage()],
   };
   await writeFile(SEED_DATA_FILE, `${JSON.stringify(seed, null, 2)}\n`);
   return files;

@@ -1,0 +1,85 @@
+# Registro con una cuenta FICTICIA nueva, recorrido guiado completo con el visor y progreso.
+appId: com.anatomylab3d.app
+name: Registro y actividad guiada
+---
+- launchApp
+- runFlow: ../subflows/app-lista.yaml
+- tapOn:
+    id: tab-account
+- tapOn: 'Crear una cuenta'
+- tapOn:
+    id: auth-first_name
+- inputText: 'Prueba'
+- tapOn:
+    id: auth-last_name
+- inputText: 'Movil'
+- tapOn:
+    id: auth-email
+- inputText: ${EMAIL}
+- tapOn:
+    id: auth-password
+- inputText: 'Ficticia-Segura-2026!'
+# Intro en el último campo envía el formulario (el botón puede quedar bajo el teclado).
+- pressKey: Enter
+- extendedWaitUntil:
+    visible:
+      id: signed-in-as
+    timeout: 30000
+# iOS ofrece guardar la contraseña tras el registro: su hoja «Save Password?» tapa la app (y
+# XCTest solo ve la hoja). Se cierra con «Not Now» si aparece.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          text: 'Not Now'
+          optional: true
+# Android: el recorrido se toca en la lista de Aprender. iOS: se abre con su enlace profundo, que
+# así también se prueba (la lista de Aprender se toca en iOS en el flujo sin servidor).
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn:
+          id: tab-learn
+      # Se lleva la fila al centro antes de tocarla: si queda junto a la barra de pestañas,
+      # el toque iría a la pestaña.
+      - scrollUntilVisible:
+          element:
+            id: activity-ficticio-recorrido-nervio
+          direction: DOWN
+          timeout: 20000
+          visibilityPercentage: 100
+          centerElement: true
+      - tapOn:
+          id: activity-ficticio-recorrido-nervio
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - openLink: 'anatomylab3d://activities/TOUR/ficticio-recorrido-nervio'
+      # Por si el sistema pide confirmación para abrir el enlace en la app.
+      - runFlow:
+          when:
+            visible: 'Open'
+          commands:
+            - tapOn: 'Open'
+- extendedWaitUntil:
+    visible: 'Paso 1 de 4'
+    timeout: 60000
+- runFlow: ../subflows/esperar-visor.yaml
+- tapOn:
+    id: step-next
+- assertVisible: 'Paso 2 de 4'
+- tapOn:
+    id: step-next
+- tapOn:
+    id: step-next
+- assertVisible: 'Paso 4 de 4'
+- tapOn:
+    id: activity-finish
+- scrollUntilVisible:
+    element: 'Actividad completada.*'
+    direction: DOWN
+    timeout: 20000
+- takeScreenshot: 04-actividad-completada

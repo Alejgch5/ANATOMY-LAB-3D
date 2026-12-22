@@ -218,10 +218,13 @@ React Native, navegación, visor, descargas y sincronización
    - control de versiones (solo se actualiza lo que cambió) y gestión del espacio;
    - borrado y caché de modelos;
    - cola de progreso sincronizada al recuperar la conexión.
-5. **Pruebas en Android e iOS** ([ADR 0044](decisions/0044-pruebas-de-la-app-en-android-e-ios.md)):
+5. **Pruebas en Android e iOS — en curso** ([ADR 0044](decisions/0044-pruebas-de-la-app-en-android-e-ios.md),
+   [informe](reports/PHASE_7_REPORT.md)):
    - flujos táctiles de Maestro en el emulador y el simulador de la CI;
    - memoria con el visor abierto;
-   - recorrido sin servidor.
+   - recorrido sin servidor;
+   - Android: pasan los 8 flujos. iOS: pasan 5; las correcciones de los otros tres esperan un
+     ejecutor de macOS (GitHub no lo asignó en los dos últimos intentos).
 
 Pendiente de decisiones del responsable: los dispositivos de referencia (medidas en
 dispositivos reales), las cuentas de desarrollador de Apple y Google, la firma y el

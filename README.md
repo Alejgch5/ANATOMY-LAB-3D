@@ -4,7 +4,7 @@ Plataforma universitaria integral para estudiar anatomía humana con modelos
 tridimensionales interactivos y académicamente fundamentados. Web, Android e iOS.
 _Explora. Comprende. Relaciona. Aprende._
 
-> **Estado: Fase 7 en curso: aplicación móvil.**
+> **Estado: Fase 7 completada: aplicación móvil.**
 >
 > - **Base** (Fases 1 a 6): autenticación, base de conocimiento con flujo editorial, visor 3D,
 >   atlas, aprendizaje, biblioteca, progreso y laboratorio de evaluación.
@@ -19,7 +19,7 @@ _Explora. Comprende. Relaciona. Aprende._
 >   - descargas sin conexión con versiones y gestión del espacio;
 >   - sincronización del progreso al recuperar la conexión.
 > - **Pruebas**: Jest para la app y, en la CI, flujos táctiles de Maestro en el emulador de
->   Android y el simulador de iOS.
+>   Android y el simulador de iOS (pasan los 8 en las dos plataformas).
 > - Las lecciones, las evaluaciones de ejemplo y los casos siguen siendo FICTICIOS de
 >   desarrollo.
 >

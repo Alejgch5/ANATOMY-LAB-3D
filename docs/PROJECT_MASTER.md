@@ -2,7 +2,7 @@
 
 > Resumen operativo del documento maestro de desarrollo (v1.0, diciembre de 2026) y estado
 > actual del proyecto. Es el punto de entrada a la documentación; el detalle vive en los
-> documentos enlazados. Última actualización: Fase 7, aplicación móvil (21 de diciembre de 2026).
+> documentos enlazados. Última actualización: Fase 7, aplicación móvil (22 de diciembre de 2026).
 
 ## Visión
 
@@ -48,16 +48,16 @@ producción. Detalle en [ARCHITECTURE](ARCHITECTURE.md).
 
 ## Estado actual
 
-| Fase | Nombre                     | Estado                                                                                                                                                                         |
-| ---- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1    | Fundamentos                | **Completada** (pendiente de verificación en Windows 11 por el equipo)                                                                                                         |
-| 2    | Modelo anatómico           | **Completada** ([informe](reports/PHASE_2_REPORT.md))                                                                                                                          |
-| 3    | Motor 3D                   | **Completada** ([informe](reports/PHASE_3_REPORT.md))                                                                                                                          |
-| 4    | Integración                | **Completada** ([informe](reports/PHASE_4_REPORT.md)): primera demostración funcional con datos ficticios                                                                      |
-| 5    | Aprendizaje                | **Completada** ([informe](reports/PHASE_5_REPORT.md)): plataforma académica funcional con contenido didáctico ficticio                                                         |
-| 6    | Evaluaciones               | **Completada** ([informe](reports/PHASE_6_REPORT.md)): anatomía real y laboratorio de evaluación; casos clínicos ficticios                                                     |
-| 7    | Aplicación móvil           | **En curso** (autorizada el 21-12-2026; [informe](reports/PHASE_7_REPORT.md)): app Android e iOS con visor 3D, aprendizaje, evaluaciones, progreso, descargas y sincronización |
-| 8-10 | Universidades → Producción | No iniciadas; requieren autorización                                                                                                                                           |
+| Fase | Nombre                     | Estado                                                                                                                                                                                 |
+| ---- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Fundamentos                | **Completada** (pendiente de verificación en Windows 11 por el equipo)                                                                                                                 |
+| 2    | Modelo anatómico           | **Completada** ([informe](reports/PHASE_2_REPORT.md))                                                                                                                                  |
+| 3    | Motor 3D                   | **Completada** ([informe](reports/PHASE_3_REPORT.md))                                                                                                                                  |
+| 4    | Integración                | **Completada** ([informe](reports/PHASE_4_REPORT.md)): primera demostración funcional con datos ficticios                                                                              |
+| 5    | Aprendizaje                | **Completada** ([informe](reports/PHASE_5_REPORT.md)): plataforma académica funcional con contenido didáctico ficticio                                                                 |
+| 6    | Evaluaciones               | **Completada** ([informe](reports/PHASE_6_REPORT.md)): anatomía real y laboratorio de evaluación; casos clínicos ficticios                                                             |
+| 7    | Aplicación móvil           | **Completada** ([informe](reports/PHASE_7_REPORT.md)): app Android e iOS con visor 3D, aprendizaje, evaluaciones, progreso, descargas y sincronización, probada en las dos plataformas |
+| 8-10 | Universidades → Producción | No iniciadas; requieren autorización                                                                                                                                                   |
 
 Lo que existe hoy:
 

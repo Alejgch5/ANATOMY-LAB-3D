@@ -143,9 +143,10 @@ quedan 14 días como artefactos.
 - El toque en el modelo prueba varios puntos hasta seleccionar una estructura, porque el encuadre
   depende del tamaño de la pantalla. Comprueba que el toque llega al visor y selecciona, no una
   estructura concreta.
-- Con WebGL por software, el emulador de Android cierra a veces el proceso web del visor durante
-  el recorrido guiado. La app monta una WebView nueva (la que pierde su proceso no se puede
-  recargar) y conserva el paso de la actividad en la dirección.
+- El emulador de Android registró cierres del proceso web del visor durante el recorrido
+  guiado. Las trazas los mostraban junto a cada montaje del bucle de la actividad, ya corregido.
+  Si el sistema cierra ese proceso, la app monta una WebView nueva (la que lo pierde no se puede
+  recargar) y la actividad conserva su paso en la dirección.
 
 ## Consecuencias
 

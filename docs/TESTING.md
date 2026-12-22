@@ -184,7 +184,8 @@ flujo de CI «App móvil (Android e iOS)» compila la variante de pruebas y ejec
 Maestro de `apps/mobile/e2e/flows`: pestañas, atlas y ficha, visor táctil con el modelo
 FICTICIO y con el cuerpo real, registro y recorrido guiado, descargas, sin servidor y
 reconexión. Mide la memoria con el visor abierto. Los resultados (resumen, capturas, JUnit y
-registros) quedan en la ejecución.
+registros) quedan en la ejecución. Al cerrar la Fase 7 pasan los 8 flujos en las dos
+plataformas ([informe](reports/PHASE_7_REPORT.md)).
 
 ### Extremo a extremo (`tests/e2e`)
 

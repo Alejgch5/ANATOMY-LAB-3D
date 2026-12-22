@@ -9,7 +9,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 ### Fase 7: aplicación móvil
 
 Aplicación Android e iOS con Expo SDK 58 y React Native 0.88 (`apps/mobile`). Contrato de la
-API 1.7.0, compatible ([informe de la Fase 7](reports/PHASE_7_REPORT.md)).
+API 1.7.0, compatible. Fase completada: los 8 flujos de Maestro pasan en el emulador de Android
+y en el simulador de iOS ([informe de la Fase 7](reports/PHASE_7_REPORT.md)).
 
 #### Añadido
 

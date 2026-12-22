@@ -14,7 +14,7 @@
 | 4    | Integración      | Atlas 3D conectado a la base de datos (**primera demostración**) | **Completada** ([informe](reports/PHASE_4_REPORT.md)) |
 | 5    | Aprendizaje      | Plataforma académica funcional                                   | **Completada** ([informe](reports/PHASE_5_REPORT.md)) |
 | 6    | Evaluaciones     | Laboratorio de evaluación                                        | **Completada** ([informe](reports/PHASE_6_REPORT.md)) |
-| 7    | Aplicación móvil | Aplicación móvil funcional                                       | **En curso** ([avance](reports/PHASE_7_REPORT.md))    |
+| 7    | Aplicación móvil | Aplicación móvil funcional                                       | **Completada** ([informe](reports/PHASE_7_REPORT.md)) |
 | 8    | Universidades    | Plataforma universitaria                                         | Pendiente                                             |
 | 9    | Monetización     | Modelo de negocio implementado                                   | Pendiente                                             |
 | 10   | Producción       | Producto preparado para el lanzamiento                           | Pendiente                                             |
@@ -192,7 +192,7 @@ verificación obligatoria al abrir el registro (ADR 0034) y E2E en tres navegado
 Los cursos siguen en la Fase 8; los exámenes institucionales vigilados, también (necesitan
 modelos sin nombres y otras medidas: ADR 0040).
 
-### Fase 7. Aplicación móvil
+### Fase 7. Aplicación móvil (completada)
 
 React Native, navegación, visor, descargas y sincronización
 ([apps/mobile](../apps/mobile/README.md)).
@@ -218,14 +218,12 @@ React Native, navegación, visor, descargas y sincronización
    - control de versiones (solo se actualiza lo que cambió) y gestión del espacio;
    - borrado y caché de modelos;
    - cola de progreso sincronizada al recuperar la conexión.
-5. **Pruebas en Android e iOS — en curso** ([ADR 0044](decisions/0044-pruebas-de-la-app-en-android-e-ios.md),
+5. **Pruebas en Android e iOS — hechas** ([ADR 0044](decisions/0044-pruebas-de-la-app-en-android-e-ios.md),
    [informe](reports/PHASE_7_REPORT.md)):
    - flujos táctiles de Maestro en el emulador y el simulador de la CI;
    - memoria con el visor abierto;
    - recorrido sin servidor;
-   - Android: pasan los 8 flujos. iOS: pasan 7; la corrección del que falta (la hoja «Save
-     Password?» del sistema tapaba la app tras el registro) se verifica en la siguiente
-     ejecución.
+   - los 8 flujos pasan en Android y en iOS (en Android, en cuatro ejecuciones seguidas).
 
 Pendiente de decisiones del responsable: los dispositivos de referencia (medidas en
 dispositivos reales), las cuentas de desarrollador de Apple y Google, la firma y el

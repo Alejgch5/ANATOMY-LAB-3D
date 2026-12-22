@@ -4,11 +4,9 @@
 > funcional** («React Native. Navegación. Visor. Descargas. Sincronización»). El responsable
 > autorizó la fase el 21-12-2026. Estructura según la metodología obligatoria (sección 23).
 >
-> **Estado: en curso.** Todo lo funcional está hecho y probado en Android (8 de 8 flujos en tres
-> ejecuciones seguidas). En iOS pasan 7 de 8 en la última ejecución completa. En el que falta,
-> el registro y recorrido guiado, la hoja «Save Password?» del sistema tapaba la app tras el
-> registro: la corrección está subida y se verifica en la siguiente ejecución. La fase se dará
-> por terminada cuando pase.
+> **Estado: terminada.** La app funciona en Android e iOS y las pruebas nativas pasan en las dos
+> plataformas: los 8 flujos de Maestro en el emulador de Android y en el simulador de iOS
+> (ejecución 50956574933). En Android, además, en cuatro ejecuciones seguidas.
 
 ## Resumen
 
@@ -23,10 +21,10 @@
 | Contenido descargable (módulo 12)                                                 | **Hecho.** Paquetes por modelo: descarga comprobada (SHA-256), control de versiones, gestión del espacio, borrado y caché                                          | ADR 0043                                               |
 | Sincronización                                                                    | **Hecho.** Cola de progreso idempotente por usuario; envío al recuperar la conexión                                                                                | ADR 0043                                               |
 | Almacenamiento seguro de credenciales                                             | **Hecho.** Refresh token en el llavero (solo en el dispositivo); access token en memoria                                                                           | ADR 0042                                               |
-| Pruebas en Android                                                                | **Hecho.** 8 de 8 flujos de Maestro con la app release en el emulador (API 35), en tres ejecuciones seguidas                                                       | ADR 0044                                               |
-| Pruebas en iOS                                                                    | **En curso.** 7 de 8 flujos en el simulador (iOS 26.5) en la última ejecución completa; falta el registro y recorrido guiado (corrección subida)                   | ADR 0044                                               |
+| Pruebas en Android                                                                | **Hecho.** 8 de 8 flujos de Maestro con la app release en el emulador (API 35), en cuatro ejecuciones seguidas                                                     | ADR 0044                                               |
+| Pruebas en iOS                                                                    | **Hecho.** 8 de 8 flujos de Maestro con la app release en el simulador (iOS 26.5)                                                                                  | ADR 0044                                               |
 | Pruebas de memoria                                                                | **Hecho** en el emulador y en el simulador, con el visor abierto (sección 9); en teléfonos reales, cuando se fijen los dispositivos de referencia                  | ADR 0044                                               |
-| Pruebas de interacción táctil                                                     | **Hecho.** Toques y arrastres en el visor, pestañas, listas, formularios y botones; completas en Android y, salvo el recorrido guiado, también en iOS              | ADR 0044                                               |
+| Pruebas de interacción táctil                                                     | **Hecho.** Toques y arrastres en el visor, pestañas, listas, formularios, enlaces y botones, en las dos plataformas                                                | ADR 0044                                               |
 
 ## 1. Objetivo
 
@@ -116,32 +114,33 @@ conexión.
 
 ## 9. Pruebas
 
-| Suite                                     | Resultado al cerrar la fase                                                                                        |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Backend                                   | 419 pruebas, 97,27 % de cobertura                                                                                  |
-| Web                                       | 240 pruebas                                                                                                        |
-| Núcleo del visor                          | 105 pruebas                                                                                                        |
-| Dominio compartido (`anatomy-domain`)     | 15 pruebas                                                                                                         |
-| Puente del visor (`viewer-bridge`)        | 24 pruebas, 97,9 % de cobertura                                                                                    |
-| App (Jest y React Native Testing Library) | 118 pruebas, 81,77 % de sentencias                                                                                 |
-| E2E de la web                             | 48 por navegador en la CI (Chromium, Firefox y WebKit)                                                             |
-| Android (emulador, Maestro)               | 8 de 8 en las ejecuciones 50932969024, 50941977281 y 50947824847                                                   |
-| iOS (simulador, Maestro)                  | 7 de 8 en la última ejecución completa (50947824847): falla el registro y recorrido guiado (hoja «Save Password?») |
+| Suite                                     | Resultado al cerrar la fase                                                   |
+| ----------------------------------------- | ----------------------------------------------------------------------------- |
+| Backend                                   | 419 pruebas, 97,27 % de cobertura                                             |
+| Web                                       | 240 pruebas                                                                   |
+| Núcleo del visor                          | 105 pruebas                                                                   |
+| Dominio compartido (`anatomy-domain`)     | 15 pruebas                                                                    |
+| Puente del visor (`viewer-bridge`)        | 24 pruebas, 97,9 % de cobertura                                               |
+| App (Jest y React Native Testing Library) | 118 pruebas, 81,77 % de sentencias                                            |
+| E2E de la web                             | 48 por navegador en la CI (Chromium, Firefox y WebKit)                        |
+| Android (emulador, Maestro)               | 8 de 8 en las ejecuciones 50932969024, 50941977281, 50947824847 y 50956574933 |
+| iOS (simulador, Maestro)                  | 8 de 8 en la ejecución 50956574933                                            |
 
 Memoria con el visor abierto (CI, dispositivos virtuales con WebGL por software):
 
 | Plataforma (medida)                 | Modelo en el visor                       | App       | WebView o WebKit |
 | ----------------------------------- | ---------------------------------------- | --------- | ---------------- |
-| Android 15, emulador Pixel 7 (PSS)  | FICTICIO de desarrollo                   | 131,5 MiB | 76,7 MiB         |
-| Android 15, emulador Pixel 7 (PSS)  | Cuerpo humano de BodyParts3D, nivel bajo | 185,2 MiB | 207,2 MiB        |
-| iOS 26.5, simulador de iPhone (RSS) | FICTICIO de desarrollo                   | 259,9 MiB | 261,3 MiB        |
-| iOS 26.5, simulador de iPhone (RSS) | Cuerpo humano de BodyParts3D, nivel bajo | 172,7 MiB | 241,0 MiB        |
+| Android 15, emulador Pixel 7 (PSS)  | FICTICIO de desarrollo                   | 128,1 MiB | 77,2 MiB         |
+| Android 15, emulador Pixel 7 (PSS)  | Cuerpo humano de BodyParts3D, nivel bajo | 187,3 MiB | 209,7 MiB        |
+| iOS 26.5, simulador de iPhone (RSS) | FICTICIO de desarrollo                   | 279,8 MiB | 275,3 MiB        |
+| iOS 26.5, simulador de iPhone (RSS) | Cuerpo humano de BodyParts3D, nivel bajo | 205,6 MiB | 275,7 MiB        |
 
-Android, de la décima ejecución (la novena y la undécima difieren menos de un 3 %); iOS, de la
-undécima. En iOS el RSS varía más entre ejecuciones: con el cuerpo, WebKit midió 241,0 MiB en la
-undécima y 337,6 MiB en la novena. `dumpsys meminfo` y `ps` dan KiB; aquí se pasan a MiB
-(1 MiB = 1024 KiB). En Android, la columna de la WebView suma sus procesos aislados; en iOS, la
-de WebKit suma los procesos de contenido y de GPU.
+Cifras de la duodécima ejecución, la misma en las dos plataformas. En Android, entre la novena
+y la duodécima, la app varía menos de un 3 % y la WebView hasta un 6 % (con el modelo FICTICIO,
+entre 73,0 y 77,7 MiB). En iOS el RSS varía más: con el cuerpo, WebKit midió entre 241,0 y
+337,6 MiB. `dumpsys meminfo` y `ps` dan KiB; aquí se pasan a MiB (1 MiB = 1024 KiB). En Android,
+la columna de la WebView suma sus procesos aislados; en iOS, la de WebKit suma los procesos de
+contenido y de GPU.
 
 ## 10. Resultado esperado
 
@@ -159,8 +158,9 @@ y el mismo núcleo 3D, funciona sin conexión con el contenido descargado y no p
   sesión de otra cuenta.
 - Visor: si el sistema cierra el proceso de la WebView, se monta una nueva y se vuelve a cargar
   el modelo. Sin WebGL, se muestra el aviso.
-- CI: los ejecutores de macOS pueden no estar disponibles (GitHub canceló un trabajo de iOS sin
-  empezar). El emulador puede mostrar avisos de «no responde» del sistema; el script los cierra.
+- CI: puede no haber ejecutores de macOS disponibles. GitHub canceló sin empezar tres trabajos
+  de iOS (también un relanzamiento); se vuelven a ejecutar con la siguiente ejecución. El
+  emulador puede mostrar avisos de «no responde» del sistema; el script los cierra.
 
 ## 12. Cómo verificar que funciona
 
@@ -189,6 +189,7 @@ CHANGELOG y README.
 | 9         | **8 de 8**                                   | 5 de 8                                  | iOS abre el recorrido sin visitar Aprender; desplazamiento en Descargas                                                                                |
 | 10        | **8 de 8**                                   | Sin ejecutor de macOS (dos intentos)    | —                                                                                                                                                      |
 | 11        | **8 de 8**                                   | 7 de 8                                  | Se cierra la hoja «Save Password?» de iOS tras el registro                                                                                             |
+| 12        | **8 de 8**                                   | **8 de 8**                              | —                                                                                                                                                      |
 
 ## Hallazgos
 
@@ -246,7 +247,6 @@ pendiente y de datos FICTICIOS.
 
 ## Limitaciones de la verificación
 
-- En iOS falta por verificar el registro y recorrido guiado (ver el estado al principio).
 - Las pruebas nativas usan un emulador y un simulador con WebGL por software, no teléfonos: valen
   el funcionamiento, la interacción táctil y la memoria relativa, no los FPS.
 - La memoria se mide como PSS en Android y como RSS en iOS (el RSS incluye memoria compartida):
@@ -257,6 +257,5 @@ pendiente y de datos FICTICIOS.
 
 ## Siguiente paso
 
-Verificar en iOS el flujo pendiente en la siguiente ejecución y,
-con la fase terminada, revisión por el responsable del proyecto, sus decisiones pendientes y,
-si procede, autorización de la Fase 8 (universidades).
+Revisión de la fase por el responsable del proyecto, sus decisiones pendientes y, si procede,
+autorización de la Fase 8 (universidades).

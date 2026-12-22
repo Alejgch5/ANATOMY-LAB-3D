@@ -309,6 +309,38 @@ def test_a_second_paid_checkout_does_not_duplicate_the_subscription(client, stud
     assert Subscription.objects.filter(user=student).count() == 1
 
 
+def test_paying_again_right_after_the_period_ends_gives_plus(client, student) -> None:
+    # El periodo terminó, pero la tarea horaria todavía no cerró la suscripción: volver a pagar
+    # no puede chocar con la regla de una sola suscripción abierta.
+    old = paid(client)
+    Subscription.objects.filter(pk=old.pk).update(
+        current_period_end=timezone.now() - timedelta(minutes=5)
+    )
+    assert client.get(f"{BILLING}/me/").json()["plan"] == "FREE"
+
+    renewed = complete(client, checkout(client)["id"]).json()
+    assert renewed["status"] == CheckoutStatus.COMPLETED
+    old.refresh_from_db()
+    assert old.status == SubscriptionStatus.EXPIRED
+    assert old.ended_at is not None
+    current = Subscription.objects.get(user=student, status=SubscriptionStatus.ACTIVE)
+    assert current.pk != old.pk
+    assert client.get(f"{BILLING}/me/").json()["plan"] == "PLUS"
+
+
+def test_reopening_a_second_subscription_is_recorded_not_applied(client, student) -> None:
+    ended = paid(client)
+    send(event(ended, EventType.SUBSCRIPTION_CANCELED, minutes=1))
+    assert complete(client, checkout(client)["id"]).json()["status"] == CheckoutStatus.COMPLETED
+    reopen = event(ended, EventType.SUBSCRIPTION_UPDATED, minutes=2, status="ACTIVE")
+
+    assert send(reopen).json() == {"result": "duplicate_subscription"}
+    ended.refresh_from_db()
+    assert ended.status == SubscriptionStatus.CANCELED
+    assert Subscription.objects.filter(user=student, status=SubscriptionStatus.ACTIVE).count() == 1
+    assert BillingEvent.objects.get(event_id=reopen.id).result == "duplicate_subscription"
+
+
 # --- Red de seguridad -------------------------------------------------------------------------
 
 

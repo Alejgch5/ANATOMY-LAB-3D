@@ -161,7 +161,7 @@ Documentado en los módulos, en los ADR 0048 a 0050 y en
 
 | Suite                                  | Resultado al cerrar la fase                                                                                            |
 | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Backend                                | 528 pruebas (48 nuevas), 97,29 % de cobertura (local)                                                                  |
+| Backend                                | 530 pruebas (50 nuevas), 97,29 % de cobertura (local y CI)                                                             |
 | Web                                    | 289 pruebas (18 nuevas), 96,57 % de sentencias y 86,81 % de ramas (local)                                              |
 | Núcleo del visor, dominio, puente, API | 105, 15, 24 y 3 pruebas, sin cambios (el dominio, con el campo nuevo en sus datos de prueba)                           |
 | App móvil                              | 122 pruebas (4 nuevas)                                                                                                 |
@@ -212,7 +212,9 @@ y este informe.
 
 ## Ejecuciones de la CI
 
-Se completa con las ejecuciones del envío de la fase.
+| Commit    | Ejecución   | Resultado                                                                                                                                                                                                                                                  |
+| --------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `a677bc7` | 50995774435 | Backend en verde (528 pruebas, 97,29 %). El frontend falló en una prueba nueva mal sincronizada (el pago cancelado: comprobaba el aviso antes de que se pintara la página de los planes; corregida en el commit siguiente) y las E2E no llegaron a empezar |
 
 ## Hallazgos
 
@@ -229,6 +231,20 @@ Corregidos durante la fase:
   con el cobro activado sin un proveedor real.
 - **Estadísticas.** Una prueba existente esperaba las estadísticas avanzadas para un usuario
   Free; ahora comprueba el bloqueo y, con Plus, los datos.
+
+- **Revisión del código de los pagos** (después del primer envío):
+  - quien volvía a pagar justo al terminar su periodo, antes de que la tarea horaria cerrara la
+    suscripción, chocaba con la regla de una sola suscripción abierta y se quedaba sin Plus tras
+    pagar. Ahora el pago completado cierra antes las suscripciones que ya no dan acceso;
+  - dos entregas simultáneas del mismo evento daban un error 500 en la segunda. Ahora el evento
+    se registra primero y la segunda espera y se trata como repetida;
+  - un evento que reabriera una segunda suscripción se registra sin aplicarse, en vez de fallar;
+  - dos altas simultáneas podían superar en una las plazas de la licencia. Ahora se hacen de una
+    en una (bloqueo de la licencia).
+- **Prueba mal sincronizada** (la detectó la CI). La prueba del pago cancelado volvía a la página
+  del pago antes de que se pintara la de los planes y podía leer el aviso de la página anterior.
+  Ahora espera a la página de los planes. También se precisó la prueba de la marca Plus en el
+  catálogo, que podía darse por buena con la página anterior.
 
 Observado:
 

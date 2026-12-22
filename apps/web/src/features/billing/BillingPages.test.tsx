@@ -144,9 +144,17 @@ describe('pago simulado (/billing/simulated/:id)', () => {
 
     await user.click(await screen.findByRole('button', { name: 'Cancelar' }));
     await waitFor(() => expect(currentPath(router)).toBe('/plans?pago=cancelado'));
+    // Se espera a que se pinte la página de los planes: la del pago, ya cerrada, puede seguir
+    // en pantalla un instante tras cambiar la dirección.
+    expect(
+      await screen.findByText('Has cancelado el pago: no se ha cobrado nada.'),
+    ).toBeInTheDocument();
 
     await router.navigate(`/billing/simulated/${SESSION_ID}`);
-    expect(await screen.findByText('Este pago ya no está abierto.')).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.getByText('Este pago ya no está abierto.')).toBeInTheDocument(),
+    );
+    expect(screen.queryByRole('button', { name: 'Cancelar' })).not.toBeInTheDocument();
   });
 });
 
@@ -262,8 +270,14 @@ describe('contenido Plus bloqueado', () => {
       screen.getByRole('heading', { name: 'Estructuras clave (fichas gratuitas)' }),
     ).toBeInTheDocument();
 
+    // En el catálogo, la tarjeta de la actividad lleva la marca Plus.
     await router.navigate('/learning');
-    expect(await screen.findAllByText('Plus')).not.toHaveLength(0);
+    await screen.findByRole('heading', { name: 'Aprendizaje', level: 1 });
+    const card = (
+      await screen.findByRole('link', { name: '[FICTICIO] Lección de ejemplo del brazo' })
+    ).closest('article');
+    expect(card).not.toBeNull();
+    expect(within(card as HTMLElement).getByText('Plus')).toBeInTheDocument();
   });
 
   it('al recargar con sesión, la actividad se pide con el token y llega entera', async () => {

@@ -150,6 +150,23 @@ def _record(subscription: Subscription, changes: dict[str, Any]) -> None:
     audit.record(None, AuditAction.UPDATE, subscription, changes=changes)
 
 
+def _close_stale(user: Any, now: datetime) -> None:
+    """Cierra las suscripciones abiertas que ya no dan acceso (la tarea horaria aún no pasó).
+
+    Sin esto, quien vuelve a pagar justo después de terminar su periodo chocaría con la regla
+    de una sola suscripción abierta por persona y se quedaría sin Plus tras pagar.
+    """
+    for subscription in Subscription.objects.select_for_update().filter(
+        user=user, status__in=OPEN_STATUSES
+    ):
+        if not subscription.grants_access(now):
+            before = subscription.status
+            subscription.status = SubscriptionStatus.EXPIRED
+            subscription.ended_at = now
+            subscription.save(update_fields=["status", "ended_at", "updated_at"])
+            _record(subscription, {"status": [before, SubscriptionStatus.EXPIRED]})
+
+
 def _checkout_completed(provider: str, event: ProviderEvent) -> str:
     session = (
         CheckoutSession.objects.select_for_update()
@@ -160,6 +177,7 @@ def _checkout_completed(provider: str, event: ProviderEvent) -> str:
         return "unknown_checkout"
     if session.status != CheckoutStatus.OPEN:
         return "checkout_closed"
+    _close_stale(session.user, max(event.occurred_at, timezone.now()))
     if event.customer:
         BillingCustomer.objects.update_or_create(
             user=session.user,
@@ -224,15 +242,35 @@ def _subscription_changed(provider: str, event: ProviderEvent) -> str:
         )
         subscription.cancel_at_period_end = event.cancel_at_period_end
     subscription.last_event_at = event.occurred_at
-    subscription.save()
+    try:
+        with transaction.atomic():
+            subscription.save()
+    except IntegrityError:
+        # Reactivar esta chocaría con otra suscripción abierta de la misma persona.
+        logger.warning("Evento que reabriría una segunda suscripción: %s", subscription.pk)
+        return "duplicate_subscription"
     _record(subscription, {"status": [before, subscription.status], "event": event.type})
     return "applied"
 
 
 @transaction.atomic
 def process_event(provider: str, event: ProviderEvent) -> str:
-    """Aplica un evento normalizado una sola vez (los repetidos no hacen nada)."""
-    if BillingEvent.objects.filter(provider=provider, event_id=event.id).exists():
+    """Aplica un evento normalizado una sola vez (los repetidos no hacen nada).
+
+    El registro del evento se crea primero: si llegan dos entregas a la vez, la segunda espera
+    a la primera en la restricción única y, al confirmarse esta, se trata como repetida.
+    """
+    try:
+        with transaction.atomic():
+            record = BillingEvent.objects.create(
+                provider=provider,
+                event_id=event.id,
+                type=event.type,
+                occurred_at=event.occurred_at,
+                payload=event.as_payload(),
+                result="processing",
+            )
+    except IntegrityError:
         return "duplicate"
     if event.type == EventType.CHECKOUT_COMPLETED:
         result = _checkout_completed(provider, event)
@@ -242,14 +280,8 @@ def process_event(provider: str, event: ProviderEvent) -> str:
         result = _checkout_closed(provider, event, CheckoutStatus.CANCELED)
     else:
         result = _subscription_changed(provider, event)
-    BillingEvent.objects.create(
-        provider=provider,
-        event_id=event.id,
-        type=event.type,
-        occurred_at=event.occurred_at,
-        payload=event.as_payload(),
-        result=result,
-    )
+    record.result = result
+    record.save(update_fields=["result"])
     return result
 
 

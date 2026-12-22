@@ -6,6 +6,7 @@ Sin licencia vigente, la institución queda en solo lectura: se ve todo y se pue
 
 from typing import Any
 
+from django.db import transaction
 from django.utils.translation import gettext_lazy as _
 
 from apps.subscriptions.entitlements import active_license
@@ -47,6 +48,10 @@ def check_seat(institution: Institution, user: Any, role: str) -> None:
         return
     if Membership.objects.filter(institution=institution, user=user, role=role).exists():
         return
+    # Las altas simultáneas se hacen de una en una: sin el bloqueo, dos podrían pasar a la vez
+    # el recuento y superar el límite de plazas.
+    if transaction.get_connection().in_atomic_block:
+        InstitutionLicense.objects.select_for_update().filter(pk=license_.pk).first()
     used = Membership.objects.filter(institution=institution, role=role).count()
     if used >= limit:
         raise ConflictError(

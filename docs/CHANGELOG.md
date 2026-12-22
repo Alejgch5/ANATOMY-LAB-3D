@@ -34,7 +34,7 @@ compatible ([informe de la Fase 9](reports/PHASE_9_REPORT.md)).
   compras dentro de la app.
 - Datos FICTICIOS: la lección «capas» es del plan Plus y la institución ficticia tiene una
   licencia vigente con Plus.
-- Pruebas: 48 del backend, 18 de la web, 4 de la app, la E2E `billing.spec.ts` (Free → Plus con
+- Pruebas: 50 del backend, 18 de la web, 4 de la app, la E2E `billing.spec.ts` (Free → Plus con
   el pago simulado) y la auditoría de accesibilidad de las páginas nuevas.
 
 #### Cambiado

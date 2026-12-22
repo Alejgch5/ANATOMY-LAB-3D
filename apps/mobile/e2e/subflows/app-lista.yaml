@@ -1,0 +1,15 @@
+# Tras abrir la app: cierra el aviso «… isn't responding» del sistema si tapa la pantalla (el
+# emulador de Android lo muestra a veces con el lanzador recién arrancado; en iOS no aparece) y
+# espera a que la app esté lista para tocarla: abre siempre en el atlas. Sin esta espera, en iOS
+# un toque en las pestañas durante el arranque se perdió.
+appId: com.anatomylab3d.app
+---
+- runFlow:
+    when:
+      visible: ".*isn't responding"
+    commands:
+      - tapOn: 'Wait'
+- extendedWaitUntil:
+    visible:
+      id: atlas-search
+    timeout: 120000

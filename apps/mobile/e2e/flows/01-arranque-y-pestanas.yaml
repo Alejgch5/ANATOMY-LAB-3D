@@ -4,11 +4,7 @@ name: Arranque y pestañas
 ---
 - launchApp:
     clearState: true
-- runFlow: ../subflows/avisos-del-sistema.yaml
-- extendedWaitUntil:
-    visible:
-      id: atlas-search
-    timeout: 120000
+- runFlow: ../subflows/app-lista.yaml
 # Los flujos están escritos en español y el dispositivo de la CI está en inglés: se elige el
 # idioma en la cuenta (la preferencia se conserva en los flujos siguientes).
 - tapOn:

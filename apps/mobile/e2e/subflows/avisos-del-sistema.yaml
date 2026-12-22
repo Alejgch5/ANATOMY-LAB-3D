@@ -1,9 +1,0 @@
-# Cierra el aviso «… isn't responding» del sistema si tapa la pantalla (el emulador lo muestra a
-# veces con el lanzador recién arrancado). En iOS no aparece y no hace nada.
-appId: com.anatomylab3d.app
----
-- runFlow:
-    when:
-      visible: ".*isn't responding"
-    commands:
-      - tapOn: 'Wait'

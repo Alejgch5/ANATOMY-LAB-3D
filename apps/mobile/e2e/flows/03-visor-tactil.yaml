@@ -5,7 +5,7 @@ appId: com.anatomylab3d.app
 name: Visor táctil (modelo ficticio)
 ---
 - launchApp
-- runFlow: ../subflows/avisos-del-sistema.yaml
+- runFlow: ../subflows/app-lista.yaml
 - tapOn:
     id: tab-models
 - tapOn: '.*Modelo de ejemplo del brazo.*'

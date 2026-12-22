@@ -97,6 +97,8 @@ ejecuta en las PR que tocan la app, el backend o los paquetes, y en `main`. Tien
 - Android: el emulador recién arrancado muestra a veces el aviso «Pixel Launcher isn't
   responding» sobre la app. El script desactiva esos avisos (`hide_error_dialogs`) y cierra el
   que aparezca entre flujos; cada flujo también lo cierra tras abrir la app.
+- Tras abrir la app, cada flujo espera a que el atlas esté listo antes de tocarla
+  (`subflows/app-lista.yaml`): en iOS, un toque en las pestañas durante el arranque se perdió.
 
 ### Diagnóstico
 

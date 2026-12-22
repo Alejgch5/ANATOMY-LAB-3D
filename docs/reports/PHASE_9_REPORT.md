@@ -212,9 +212,13 @@ y este informe.
 
 ## Ejecuciones de la CI
 
-| Commit    | Ejecución   | Resultado                                                                                                                                                                                                                                                  |
-| --------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `a677bc7` | 50995774435 | Backend en verde (528 pruebas, 97,29 %). El frontend falló en una prueba nueva mal sincronizada (el pago cancelado: comprobaba el aviso antes de que se pintara la página de los planes; corregida en el commit siguiente) y las E2E no llegaron a empezar |
+| Commit    | Ejecución   | Resultado                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| --------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `a677bc7` | 50995774435 | Backend en verde (528 pruebas, 97,29 %). El frontend falló en una prueba nueva mal sincronizada (el pago cancelado: comprobaba el aviso antes de que se pintara la página de los planes; corregida en el commit siguiente) y las E2E no llegaron a empezar                                                                                                                                                                                                                                                                                                                                                         |
+| `bd2e157` | 50997248843 | **Todo en verde**: backend (530 pruebas, 97,30 %), frontend (web 289 pruebas, 96,57 % de sentencias y 86,89 % de ramas) y E2E en Chromium, Firefox y WebKit (55 de 55 en cada uno)                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `bd2e157` | 50997248831 | App móvil: Android, 6 de 8 flujos. Fallaron «Arranque y pestañas» y «Registro y actividad guiada»: la lista de Aprender decía «sin conexión» porque el cliente con sesión fallaba en el dispositivo (corregido en `a792245`). iOS, cancelado por el envío siguiente                                                                                                                                                                                                                                                                                                                                                |
+| `a792245` | 51006274128 | **Todo en verde**: backend (530 pruebas, 97,30 %), frontend (web 289 pruebas, 96,57 % y 86,85 %) y E2E en los tres navegadores (55 de 55 en cada uno)                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `a792245` | 51006273939 | App móvil: **Android, 8 de 8 flujos** (memoria con el visor: app 135 MB y WebView 75 MB con el modelo ficticio; app 190 MB y WebView 213 MB con el cuerpo humano). iOS, **6 de 8**: fallaron «Sin conexión con el servidor» y «Reconexión y sincronización». El flujo tocaba el recorrido, la última fila de Aprender, y en el simulador su centro caía bajo la barra de pestañas (la marca Plus nueva alarga una fila de la lista): el toque iba a la pestaña. La segunda depende del progreso de la primera. El flujo ahora desplaza la fila al centro antes de tocarla (corregido en el commit de este informe) |
 
 ## Hallazgos
 
@@ -252,6 +256,10 @@ Corregidos durante la fase:
   - un evento que reabriera una segunda suscripción se registra sin aplicarse, en vez de fallar;
   - dos altas simultáneas podían superar en una las plazas de la licencia. Ahora se hacen de una
     en una (bloqueo de la licencia).
+- **Flujos de Maestro frágiles en iOS** (los detectó la CI en `a792245`). Tocaban el recorrido,
+  la última fila de Aprender, por su texto; en el simulador de iOS el centro de la fila caía bajo
+  la barra de pestañas porque la marca Plus alarga otra fila, y el toque iba a la pestaña. Ahora
+  desplazan la fila al centro y la tocan por su identificador. La app no cambia.
 - **Prueba mal sincronizada** (la detectó la CI). La prueba del pago cancelado volvía a la página
   del pago antes de que se pintara la de los planes y podía leer el aviso de la página anterior.
   Ahora espera a la página de los planes. También se precisó la prueba de la marca Plus en el
@@ -316,4 +324,8 @@ Fase 10 (producción).
 
 ## Estado de la CI
 
-Se completa con las ejecuciones del envío de la fase.
+- CI principal de `a792245`: en verde (backend, frontend y E2E en los tres navegadores).
+- App móvil de `a792245`: Android pasa los 8 flujos; iOS, 6 de 8 por un toque del flujo bajo la
+  barra de pestañas (corregido en el commit de este informe, que vuelve a lanzar los dos).
+- El commit de este informe vuelve a lanzar las dos ejecuciones: cambia la documentación y dos
+  flujos de Maestro, no el código.

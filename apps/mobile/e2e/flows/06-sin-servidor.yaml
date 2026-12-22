@@ -25,7 +25,18 @@ name: Sin conexión con el servidor
 - tapOn:
     id: tab-learn
 - assertVisible: 'Sin conexión: se muestran las actividades descargadas.'
-- tapOn: '.*Recorrido de ejemplo del nervio.*'
+# El recorrido es la última fila de la lista: en iOS su centro puede caer bajo la barra de
+# pestañas (el toque iría a «Aprender»). Se desplaza hasta tenerlo en el centro, como haría una
+# persona, y se toca por su identificador.
+- scrollUntilVisible:
+    element:
+      id: activity-ficticio-recorrido-nervio
+    direction: DOWN
+    timeout: 20000
+    visibilityPercentage: 100
+    centerElement: true
+- tapOn:
+    id: activity-ficticio-recorrido-nervio
 - extendedWaitUntil:
     visible: 'Paso .* de 4'
     timeout: 60000

@@ -42,7 +42,17 @@ name: Registro y actividad guiada
     commands:
       - tapOn:
           id: tab-learn
-      - tapOn: '.*Recorrido de ejemplo del nervio.*'
+      # Se lleva la fila al centro antes de tocarla: si queda junto a la barra de pestañas,
+      # el toque iría a la pestaña.
+      - scrollUntilVisible:
+          element:
+            id: activity-ficticio-recorrido-nervio
+          direction: DOWN
+          timeout: 20000
+          visibilityPercentage: 100
+          centerElement: true
+      - tapOn:
+          id: activity-ficticio-recorrido-nervio
 - runFlow:
     when:
       platform: iOS

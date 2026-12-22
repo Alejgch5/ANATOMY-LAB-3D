@@ -223,8 +223,9 @@ React Native, navegación, visor, descargas y sincronización
    - flujos táctiles de Maestro en el emulador y el simulador de la CI;
    - memoria con el visor abierto;
    - recorrido sin servidor;
-   - Android: pasan los 8 flujos. iOS: pasan 5; las correcciones de los otros tres esperan un
-     ejecutor de macOS (GitHub no lo asignó en los dos últimos intentos).
+   - Android: pasan los 8 flujos. iOS: pasan 7; la corrección del que falta (la hoja «Save
+     Password?» del sistema tapaba la app tras el registro) se verifica en la siguiente
+     ejecución.
 
 Pendiente de decisiones del responsable: los dispositivos de referencia (medidas en
 dispositivos reales), las cuentas de desarrollador de Apple y Google, la firma y el

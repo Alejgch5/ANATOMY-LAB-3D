@@ -81,10 +81,11 @@ ejecuta en las PR que tocan la app, el backend o los paquetes, y en `main`. Tien
 4. Visor 3D con el cuerpo humano real (nivel de detalle bajo).
 5. Registro de una cuenta FICTICIA y recorrido guiado completo, con la escena de cada paso. En
    Android el recorrido se abre desde la lista de Aprender. En iOS se abre con su enlace
-   profundo, sin visitar esa pestaña: con la pestaña Aprender con sesión montada, XCTest no
-   obtuvo el árbol de accesibilidad ni de ella ni de la actividad abierta encima (solo la barra
-   de estado, aunque la app ya había pedido sus datos); sin conexión, sí. El diagnóstico de iOS
-   muestra la profundidad del árbol y los mensajes del controlador de XCTest.
+   profundo, que así también se prueba (el sistema lo confirma con un aviso «Open»); la lista de
+   Aprender se toca en iOS en el flujo sin servidor.
+   - Tras el registro, iOS ofrece guardar la contraseña con la hoja «Save Password?», que tapa
+     la app: XCTest solo ve la hoja y la barra de estado. El flujo la cierra con «Not Now». Esta
+     hoja explicaba los fallos de iOS que se atribuyeron primero a la pestaña Aprender.
 6. Descarga del modelo FICTICIO con su contenido.
 7. **Sin servidor**: la CI detiene el backend y comprueba el atlas, el visor y la actividad con
    lo descargado. El avance queda en la cola local.
@@ -108,7 +109,8 @@ Los artefactos de GitHub Actions no se pueden descargar desde el entorno de desa
 nube. Por eso, al arrancar la app y tras cada flujo que falla, el script escribe en el registro
 del trabajo:
 
-- los textos e identificadores en pantalla;
+- los textos e identificadores en pantalla (en iOS, con la profundidad y el número de elementos
+  del árbol, y los mensajes del controlador de XCTest de Maestro);
 - los errores de la app (logcat o el registro del simulador);
 - las últimas peticiones al backend y las últimas órdenes de Maestro;
 - en Android, las trazas de la variante de pruebas (`EXPO_PUBLIC_E2E_TRACE=1`): cuándo se montan

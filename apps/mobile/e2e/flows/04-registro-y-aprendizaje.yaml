@@ -25,10 +25,17 @@ name: Registro y actividad guiada
     visible:
       id: signed-in-as
     timeout: 30000
-# Android: el recorrido se toca en la lista de Aprender. iOS: con la pestaña Aprender con sesión
-# montada, XCTest no obtuvo el árbol de accesibilidad ni de esa pestaña ni de la actividad
-# abierta encima: solo la barra de estado (ejecuciones 7 y 9); sin conexión, sí lo obtuvo. Por
-# eso en iOS el recorrido se abre con su enlace profundo, sin visitar esa pestaña.
+# iOS ofrece guardar la contraseña tras el registro: su hoja «Save Password?» tapa la app (y
+# XCTest solo ve la hoja). Se cierra con «Not Now» si aparece.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          text: 'Not Now'
+          optional: true
+# Android: el recorrido se toca en la lista de Aprender. iOS: se abre con su enlace profundo, que
+# así también se prueba (la lista de Aprender se toca en iOS en el flujo sin servidor).
 - runFlow:
     when:
       platform: Android

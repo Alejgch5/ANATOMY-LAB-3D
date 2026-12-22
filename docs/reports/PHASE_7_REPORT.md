@@ -4,28 +4,29 @@
 > funcional** («React Native. Navegación. Visor. Descargas. Sincronización»). El responsable
 > autorizó la fase el 21-12-2026. Estructura según la metodología obligatoria (sección 23).
 >
-> **Estado: en curso.** Todo lo funcional está hecho y probado en Android. En iOS pasan 5 de los
-> 8 flujos en la última ejecución completa. Las correcciones de los otros tres están subidas,
-> pero GitHub no ha asignado ejecutor de macOS en los dos últimos intentos (falta de capacidad).
-> La fase se dará por terminada cuando pasen en iOS.
+> **Estado: en curso.** Todo lo funcional está hecho y probado en Android (8 de 8 flujos en tres
+> ejecuciones seguidas). En iOS pasan 7 de 8 en la última ejecución completa. En el que falta,
+> el registro y recorrido guiado, la hoja «Save Password?» del sistema tapaba la app tras el
+> registro: la corrección está subida y se verifica en la siguiente ejecución. La fase se dará
+> por terminada cuando pase.
 
 ## Resumen
 
-| Requisito (documento maestro)                                                     | Resultado                                                                                                                                                             | Detalle                                                |
-| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| React Native con Expo y TypeScript                                                | **Hecho.** Expo SDK 58, React Native 0.88, expo-router, TypeScript estricto                                                                                           | `apps/mobile`                                          |
-| Experiencia 3D diseñada y probada para React Native; Unity solo con justificación | **Hecho.** Spike medido: el núcleo de la web en una WebView (`viewer-bridge`); React Three Fiber para navegador no funciona en React Native y nada justifica Unity    | ADR 0041, [mediciones](../performance/MOBILE_SPIKE.md) |
-| Navegación táctil y fichas anatómicas                                             | **Hecho.** Pestañas, atlas con búsqueda, sistemas y regiones, fichas por tipo con relaciones                                                                          | —                                                      |
-| Exploración 3D                                                                    | **Hecho.** Visor táctil: tocar para seleccionar, aislar, capas, vistas, ficha desde la selección                                                                      | ADR 0041                                               |
-| Cuestionarios                                                                     | **Hecho.** Evaluaciones publicadas, casos clínicos y práctica libre: opción múltiple, identificación tocando el modelo y spotter con estaciones                       | ADR 0040                                               |
-| Progreso académico                                                                | **Hecho.** Panel de progreso y actividades guiadas con la escena de cada paso                                                                                         | —                                                      |
-| Contenido descargable (módulo 12)                                                 | **Hecho.** Paquetes por modelo: descarga comprobada (SHA-256), control de versiones, gestión del espacio, borrado y caché                                             | ADR 0043                                               |
-| Sincronización                                                                    | **Hecho.** Cola de progreso idempotente por usuario; envío al recuperar la conexión                                                                                   | ADR 0043                                               |
-| Almacenamiento seguro de credenciales                                             | **Hecho.** Refresh token en el llavero (solo en el dispositivo); access token en memoria                                                                              | ADR 0042                                               |
-| Pruebas en Android                                                                | **Hecho.** 8 de 8 flujos de Maestro con la app release en el emulador (API 35), en dos ejecuciones seguidas                                                           | ADR 0044                                               |
-| Pruebas en iOS                                                                    | **En curso.** 5 de 8 flujos en el simulador (iOS 26.5) en la última ejecución completa; las correcciones de los otros tres esperan un ejecutor de macOS               | ADR 0044                                               |
-| Pruebas de memoria                                                                | **Hecho** en el emulador y en el simulador, con el visor abierto (sección 9); en teléfonos reales, cuando se fijen los dispositivos de referencia                     | ADR 0044                                               |
-| Pruebas de interacción táctil                                                     | **Hecho.** Toques y arrastres en el visor, pestañas, listas, formularios y botones; completas en Android y, salvo el recorrido guiado y las descargas, también en iOS | ADR 0044                                               |
+| Requisito (documento maestro)                                                     | Resultado                                                                                                                                                          | Detalle                                                |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ |
+| React Native con Expo y TypeScript                                                | **Hecho.** Expo SDK 58, React Native 0.88, expo-router, TypeScript estricto                                                                                        | `apps/mobile`                                          |
+| Experiencia 3D diseñada y probada para React Native; Unity solo con justificación | **Hecho.** Spike medido: el núcleo de la web en una WebView (`viewer-bridge`); React Three Fiber para navegador no funciona en React Native y nada justifica Unity | ADR 0041, [mediciones](../performance/MOBILE_SPIKE.md) |
+| Navegación táctil y fichas anatómicas                                             | **Hecho.** Pestañas, atlas con búsqueda, sistemas y regiones, fichas por tipo con relaciones                                                                       | —                                                      |
+| Exploración 3D                                                                    | **Hecho.** Visor táctil: tocar para seleccionar, aislar, capas, vistas, ficha desde la selección                                                                   | ADR 0041                                               |
+| Cuestionarios                                                                     | **Hecho.** Evaluaciones publicadas, casos clínicos y práctica libre: opción múltiple, identificación tocando el modelo y spotter con estaciones                    | ADR 0040                                               |
+| Progreso académico                                                                | **Hecho.** Panel de progreso y actividades guiadas con la escena de cada paso                                                                                      | —                                                      |
+| Contenido descargable (módulo 12)                                                 | **Hecho.** Paquetes por modelo: descarga comprobada (SHA-256), control de versiones, gestión del espacio, borrado y caché                                          | ADR 0043                                               |
+| Sincronización                                                                    | **Hecho.** Cola de progreso idempotente por usuario; envío al recuperar la conexión                                                                                | ADR 0043                                               |
+| Almacenamiento seguro de credenciales                                             | **Hecho.** Refresh token en el llavero (solo en el dispositivo); access token en memoria                                                                           | ADR 0042                                               |
+| Pruebas en Android                                                                | **Hecho.** 8 de 8 flujos de Maestro con la app release en el emulador (API 35), en tres ejecuciones seguidas                                                       | ADR 0044                                               |
+| Pruebas en iOS                                                                    | **En curso.** 7 de 8 flujos en el simulador (iOS 26.5) en la última ejecución completa; falta el registro y recorrido guiado (corrección subida)                   | ADR 0044                                               |
+| Pruebas de memoria                                                                | **Hecho** en el emulador y en el simulador, con el visor abierto (sección 9); en teléfonos reales, cuando se fijen los dispositivos de referencia                  | ADR 0044                                               |
+| Pruebas de interacción táctil                                                     | **Hecho.** Toques y arrastres en el visor, pestañas, listas, formularios y botones; completas en Android y, salvo el recorrido guiado, también en iOS              | ADR 0044                                               |
 
 ## 1. Objetivo
 
@@ -115,17 +116,17 @@ conexión.
 
 ## 9. Pruebas
 
-| Suite                                     | Resultado al cerrar la fase                                                                                                                                                            |
-| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Backend                                   | 419 pruebas, 97,27 % de cobertura                                                                                                                                                      |
-| Web                                       | 240 pruebas                                                                                                                                                                            |
-| Núcleo del visor                          | 105 pruebas                                                                                                                                                                            |
-| Dominio compartido (`anatomy-domain`)     | 15 pruebas                                                                                                                                                                             |
-| Puente del visor (`viewer-bridge`)        | 24 pruebas, 97,9 % de cobertura                                                                                                                                                        |
-| App (Jest y React Native Testing Library) | 118 pruebas, 81,77 % de sentencias                                                                                                                                                     |
-| E2E de la web                             | 48 por navegador en la CI (Chromium, Firefox y WebKit)                                                                                                                                 |
-| Android (emulador, Maestro)               | 8 de 8 flujos en las ejecuciones 50932969024 y 50941977281                                                                                                                             |
-| iOS (simulador, Maestro)                  | 5 de 8 en la última ejecución completa (50932969024): pasan arranque, atlas, los dos visores y reconexión; fallan el recorrido guiado y las descargas, y sin conexión depende de ellas |
+| Suite                                     | Resultado al cerrar la fase                                                                                        |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Backend                                   | 419 pruebas, 97,27 % de cobertura                                                                                  |
+| Web                                       | 240 pruebas                                                                                                        |
+| Núcleo del visor                          | 105 pruebas                                                                                                        |
+| Dominio compartido (`anatomy-domain`)     | 15 pruebas                                                                                                         |
+| Puente del visor (`viewer-bridge`)        | 24 pruebas, 97,9 % de cobertura                                                                                    |
+| App (Jest y React Native Testing Library) | 118 pruebas, 81,77 % de sentencias                                                                                 |
+| E2E de la web                             | 48 por navegador en la CI (Chromium, Firefox y WebKit)                                                             |
+| Android (emulador, Maestro)               | 8 de 8 en las ejecuciones 50932969024, 50941977281 y 50947824847                                                   |
+| iOS (simulador, Maestro)                  | 7 de 8 en la última ejecución completa (50947824847): falla el registro y recorrido guiado (hoja «Save Password?») |
 
 Memoria con el visor abierto (CI, dispositivos virtuales con WebGL por software):
 
@@ -133,13 +134,14 @@ Memoria con el visor abierto (CI, dispositivos virtuales con WebGL por software)
 | ----------------------------------- | ---------------------------------------- | --------- | ---------------- |
 | Android 15, emulador Pixel 7 (PSS)  | FICTICIO de desarrollo                   | 131,5 MiB | 76,7 MiB         |
 | Android 15, emulador Pixel 7 (PSS)  | Cuerpo humano de BodyParts3D, nivel bajo | 185,2 MiB | 207,2 MiB        |
-| iOS 26.5, simulador de iPhone (RSS) | FICTICIO de desarrollo                   | 255,1 MiB | 238,3 MiB        |
-| iOS 26.5, simulador de iPhone (RSS) | Cuerpo humano de BodyParts3D, nivel bajo | 198,0 MiB | 249,0 MiB        |
+| iOS 26.5, simulador de iPhone (RSS) | FICTICIO de desarrollo                   | 259,9 MiB | 261,3 MiB        |
+| iOS 26.5, simulador de iPhone (RSS) | Cuerpo humano de BodyParts3D, nivel bajo | 172,7 MiB | 241,0 MiB        |
 
-Android, de la décima ejecución (la novena difiere menos de un 3 %); iOS, de la novena.
-`dumpsys meminfo` y `ps` dan KiB; aquí se pasan a MiB (1 MiB = 1024 KiB). En Android, la columna
-de la WebView suma sus procesos aislados; en iOS, la de WebKit suma los procesos de contenido y
-de GPU.
+Android, de la décima ejecución (la novena y la undécima difieren menos de un 3 %); iOS, de la
+undécima. En iOS el RSS varía más entre ejecuciones: con el cuerpo, WebKit midió 241,0 MiB en la
+undécima y 337,6 MiB en la novena. `dumpsys meminfo` y `ps` dan KiB; aquí se pasan a MiB
+(1 MiB = 1024 KiB). En Android, la columna de la WebView suma sus procesos aislados; en iOS, la
+de WebKit suma los procesos de contenido y de GPU.
 
 ## 10. Resultado esperado
 
@@ -186,6 +188,7 @@ CHANGELOG y README.
 | 8         | 7 de 8 (con trazas)                          | 5 de 8                                  | Bucle de montajes del reproductor; esperar a la app tras abrirla                                                                                       |
 | 9         | **8 de 8**                                   | 5 de 8                                  | iOS abre el recorrido sin visitar Aprender; desplazamiento en Descargas                                                                                |
 | 10        | **8 de 8**                                   | Sin ejecutor de macOS (dos intentos)    | —                                                                                                                                                      |
+| 11        | **8 de 8**                                   | 7 de 8                                  | Se cierra la hoja «Save Password?» de iOS tras el registro                                                                                             |
 
 ## Hallazgos
 
@@ -207,9 +210,11 @@ CHANGELOG y README.
   recorrido guiado; las trazas los mostraban junto a cada nuevo montaje del reproductor del bucle
   anterior. Además, si el sistema cierra ese proceso, la app monta una WebView nueva (la que lo
   pierde no se puede recargar) y la actividad conserva su paso en la dirección.
-- **XCTest y la pestaña Aprender**: en iOS, XCTest no obtuvo el árbol de accesibilidad de esa
-  pestaña con sesión; el flujo abre el recorrido por su enlace profundo, que el sistema confirma
-  con un aviso «Open».
+- **Hoja «Save Password?» de iOS**: tras el registro, iOS ofrece guardar la contraseña con una
+  hoja que tapa la app, y XCTest solo ve la hoja y la barra de estado. Al principio se atribuyó
+  el fallo a la pestaña Aprender; el diagnóstico de la jerarquía mostró la hoja. El flujo la
+  cierra con «Not Now». El recorrido se abre en iOS por su enlace profundo, que el sistema
+  confirma con un aviso «Open».
 - **Idioma del dispositivo**: los dispositivos de la CI están en inglés y la app sigue el idioma
   del sistema; los flujos eligen el español en la cuenta.
 
@@ -241,8 +246,7 @@ pendiente y de datos FICTICIOS.
 
 ## Limitaciones de la verificación
 
-- En iOS faltan por verificar el recorrido guiado, las descargas y el uso sin servidor (ver el
-  estado al principio).
+- En iOS falta por verificar el registro y recorrido guiado (ver el estado al principio).
 - Las pruebas nativas usan un emulador y un simulador con WebGL por software, no teléfonos: valen
   el funcionamiento, la interacción táctil y la memoria relativa, no los FPS.
 - La memoria se mide como PSS en Android y como RSS en iOS (el RSS incluye memoria compartida):
@@ -253,6 +257,6 @@ pendiente y de datos FICTICIOS.
 
 ## Siguiente paso
 
-Verificar en iOS los tres flujos pendientes en cuanto GitHub asigne un ejecutor de macOS y,
+Verificar en iOS el flujo pendiente en la siguiente ejecución y,
 con la fase terminada, revisión por el responsable del proyecto, sus decisiones pendientes y,
 si procede, autorización de la Fase 8 (universidades).

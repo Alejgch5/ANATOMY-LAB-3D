@@ -29,7 +29,7 @@ if _ENV_FILE.is_file():
 APP_NAME = "ANATOMY LAB 3D"
 APP_VERSION = "0.5.0"
 # Versión del contrato OpenAPI de /api/v1/ (independiente de la versión de la app).
-API_CONTRACT_VERSION = "1.7.0"
+API_CONTRACT_VERSION = "1.8.0"
 
 # --- Núcleo --------------------------------------------------------------------
 DEBUG = env.bool("DJANGO_DEBUG", default=False)
@@ -64,6 +64,7 @@ INSTALLED_APPS = [
     "apps.assessments",
     "apps.offline",
     "apps.review",
+    "apps.institutions",
 ]
 
 MIDDLEWARE = [
@@ -169,6 +170,10 @@ THROTTLE_RATES = {
     "auth": env("THROTTLE_RATE_AUTH", default="10/minute"),
     # Reportes de errores de contenido enviados por los usuarios.
     "reports": env("THROTTLE_RATE_REPORTS", default="20/hour"),
+    # Invitaciones a una institución (cada una envía un correo; ADR 0045).
+    "invitations": env("THROTTLE_RATE_INVITATIONS", default="60/hour"),
+    # Entrar en un curso con su código (evita probar códigos a ciegas; ADR 0046).
+    "join": env("THROTTLE_RATE_JOIN", default="20/hour"),
 }
 
 REST_FRAMEWORK = {
@@ -298,6 +303,12 @@ SPECTACULAR_SETTINGS = {
         "AssessmentModeEnum": "apps.assessments.choices.AssessmentMode",
         "AttemptStatusEnum": "apps.assessments.choices.AttemptStatus",
         "IsolationModeEnum": "apps.learning.scenes.ISOLATION_MODES",
+        "InstitutionRoleEnum": "apps.institutions.choices.InstitutionRole",
+        "CourseStatusEnum": "apps.institutions.choices.CourseStatus",
+        "CourseRoleEnum": "apps.institutions.choices.CourseRole",
+        "CourseItemKindEnum": "apps.institutions.choices.CourseItemKind",
+        "ResultsVisibilityEnum": "apps.institutions.choices.ResultsVisibility",
+        "InvitationStatusEnum": "apps.institutions.choices.InvitationStatus",
     },
 }
 
@@ -315,6 +326,11 @@ CELERY_BEAT_SCHEDULE = {
     "accounts.flush-expired-tokens": {
         "task": "accounts.flush_expired_tokens",
         "schedule": crontab(hour=3, minute=17),
+    },
+    # Exámenes de curso con los resultados al cerrar la ventana (ADR 0046).
+    "assessments.release-results": {
+        "task": "assessments.release_results",
+        "schedule": crontab(minute="*/10"),
     },
 }
 

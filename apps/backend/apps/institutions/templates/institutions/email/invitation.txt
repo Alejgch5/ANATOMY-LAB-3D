@@ -1,0 +1,12 @@
+{% load i18n %}{% autoescape off %}{% translate "Hello," %}
+
+{% if inviter %}{% blocktranslate %}{{ inviter }} has invited you to join {{ institution }} on {{ app_name }} as {{ role }}.{% endblocktranslate %}{% else %}{% blocktranslate %}You have been invited to join {{ institution }} on {{ app_name }} as {{ role }}.{% endblocktranslate %}{% endif %}
+
+{% translate "Sign in with this email address (or create an account with it), confirm the address and accept the invitation here:" %}
+
+{{ link }}
+
+{% blocktranslate %}The invitation expires in {{ days }} days. If you were not expecting it, ignore this message.{% endblocktranslate %}
+
+{{ app_name }}
+{% endautoescape %}

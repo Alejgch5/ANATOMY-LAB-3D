@@ -95,6 +95,37 @@ export type SyncEventKind = Schemas['SyncEventKindEnum'];
 export type SyncResult = Schemas['SyncResult'];
 export type SyncResultReason = Schemas['SyncResultReasonEnum'];
 
+// Plataforma universitaria (Fase 8): instituciones (ADR 0045), cursos y evaluaciones del curso
+// (ADR 0046), con los datos de estudiantes minimizados (ADR 0047).
+export type InstitutionRole = Schemas['InstitutionRoleEnum'];
+export type Institution = Schemas['Institution'];
+export type InstitutionMember = Schemas['Member'];
+export type InstitutionInvitation = Schemas['Invitation'];
+export type InvitationStatus = Schemas['InvitationStatusEnum'];
+export type InstitutionStatistics = Schemas['InstitutionStatistics'];
+export type UserRef = Schemas['UserRef'];
+export type CourseStatus = Schemas['CourseStatusEnum'];
+export type CourseRole = Schemas['CourseRoleEnum'];
+export type CourseSummary = Schemas['CourseSummary'];
+export type CourseDetail = Schemas['CourseDetail'];
+export type CourseModule = Schemas['Module'];
+export type CourseItem = Schemas['CourseItem'];
+export type CourseItemKind = Schemas['CourseItemKindEnum'];
+export type CourseAssessment = Schemas['CourseAssessment'];
+export type CourseAssessmentConfig = Schemas['CourseAssessmentConfigRequest'];
+export type CourseItemCreateRequest = Schemas['CourseItemCreateRequest'];
+export type CourseItemUpdateRequest = Schemas['PatchedCourseItemUpdateRequest'];
+export type CourseWriteRequest = Schemas['CourseWriteRequest'];
+export type ResultsVisibility = Schemas['ResultsVisibilityEnum'];
+export type CourseGroup = Schemas['Group'];
+export type CourseStudent = Schemas['Student'];
+export type GradeCell = Schemas['GradeCell'];
+export type Gradebook = Schemas['Gradebook'];
+export type GradebookItem = Schemas['GradebookItem'];
+export type GradebookRow = Schemas['GradebookRow'];
+export type MyProgressEntry = Schemas['MyProgressEntry'];
+export type CourseStatistics = Schemas['CourseStatistics'];
+
 /** Cabecera anti-CSRF obligatoria en los endpoints de /api/v1/auth/. */
 export const CSRF_GUARD_HEADERS = { 'X-Requested-With': 'XMLHttpRequest' } as const;
 

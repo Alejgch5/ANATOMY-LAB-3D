@@ -18,7 +18,7 @@ from apps.assets.choices import AssetStatus, AssetType
 from apps.assets.models import AnatomicalAsset
 from apps.core.admin import AuditedAdminMixin, RoleBasedAdminMixin
 
-from .choices import QuestionKind
+from .choices import AssessmentScope, QuestionKind
 from .models import Assessment
 
 
@@ -117,6 +117,10 @@ class AssessmentAdmin(AuditedAdminMixin, RoleBasedAdminMixin, admin.ModelAdmin):
             },
         ),
     )
+
+    def get_queryset(self, request: HttpRequest):
+        # Las evaluaciones de los cursos las gestiona cada docente desde su curso (ADR 0046).
+        return super().get_queryset(request).filter(scope=AssessmentScope.PUBLIC)
 
     def save_model(self, request: HttpRequest, obj: Assessment, form: Any, change: bool) -> None:
         if obj.is_published and obj.published_at is None:

@@ -31,6 +31,15 @@ class AssessmentMode(models.TextChoices):
     EXAM = "EXAM", _("Exam (feedback at the end)")
 
 
+class AssessmentScope(models.TextChoices):
+    """Dónde se usa una evaluación (ADR 0046)."""
+
+    # Configurada por el equipo editorial: aparece en el laboratorio cuando se publica.
+    PUBLIC = "PUBLIC", _("Public (assessment lab)")
+    # Configurada por un docente para su curso: solo la empiezan sus estudiantes desde el curso.
+    COURSE = "COURSE", _("Course")
+
+
 class AttemptStatus(models.TextChoices):
     IN_PROGRESS = "IN_PROGRESS", _("In progress")
     FINISHED = "FINISHED", _("Finished")

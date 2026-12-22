@@ -24,6 +24,7 @@ from django.core.exceptions import ValidationError
 from django.core.serializers.json import DjangoJSONEncoder
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from apps.anatomy.models import (
@@ -36,7 +37,14 @@ from apps.assets.choices import AssetStatus, AssetType
 from apps.assets.models import AnatomicalAsset
 from apps.core.models import TimeStampedModel
 
-from .choices import GENERATED_KINDS, MODEL_KINDS, AssessmentMode, AttemptStatus, QuestionKind
+from .choices import (
+    GENERATED_KINDS,
+    MODEL_KINDS,
+    AssessmentMode,
+    AssessmentScope,
+    AttemptStatus,
+    QuestionKind,
+)
 
 MAX_QUESTIONS = 100
 # Segmentos de /api/v1/assessments/ que no pueden ser el identificador de una evaluación.
@@ -105,6 +113,16 @@ class Assessment(TimeStampedModel):
         blank=True,
         validators=[MinValueValidator(1), MaxValueValidator(100)],
         help_text=_("Empty: the result is shown without a pass mark."),
+    )
+    scope = models.CharField(
+        _("scope"),
+        max_length=8,
+        choices=AssessmentScope.choices,
+        default=AssessmentScope.PUBLIC,
+        help_text=_(
+            "Public assessments appear in the assessment lab when published; course assessments "
+            "are configured by a teacher and only the students of the course can take them."
+        ),
     )
     is_published = models.BooleanField(_("published"), default=False)
     published_at = models.DateTimeField(_("published at"), null=True, blank=True)
@@ -222,6 +240,12 @@ class Attempt(models.Model):
     started_at = models.DateTimeField(_("started at"))
     deadline = models.DateTimeField(_("deadline"), null=True, blank=True)
     finished_at = models.DateTimeField(_("finished at"), null=True, blank=True)
+    # Evaluaciones de un curso con los resultados al cerrar la ventana (ADR 0046): hasta esta
+    # hora, el estudiante no ve la puntuación ni las respuestas correctas.
+    results_available_at = models.DateTimeField(_("results available at"), null=True, blank=True)
+    # El dominio por estructura de un examen con los resultados ocultos se registra cuando
+    # se pueden ver (tarea assessments.release_results): antes los delataría.
+    mastery_pending = models.BooleanField(_("mastery pending"), default=False)
     is_fictitious = models.BooleanField(_("fictitious data"), default=False)
 
     class Meta:
@@ -236,15 +260,35 @@ class Attempt(models.Model):
     def __str__(self) -> str:
         return f"{self.user} · {self.started_at:%Y-%m-%d %H:%M} · {self.status}"
 
+    def results_hidden(self, now=None) -> bool:
+        """True mientras los resultados de este intento todavía no se pueden ver."""
+        if self.results_available_at is None:
+            return False
+        return (now or timezone.now()) < self.results_available_at
+
     @property
-    def score_percent(self) -> float | None:
+    def raw_score_percent(self) -> float | None:
+        """Puntuación aunque los resultados estén ocultos (la ven los docentes del curso)."""
         if self.status == AttemptStatus.IN_PROGRESS or not self.question_count:
             return None
         return round(100 * self.correct_count / self.question_count, 1)
 
     @property
+    def score_percent(self) -> float | None:
+        if self.results_hidden():
+            return None
+        return self.raw_score_percent
+
+    @property
     def passed(self) -> bool | None:
         score = self.score_percent
+        if score is None or self.passing_percent is None:
+            return None
+        return score >= self.passing_percent
+
+    @property
+    def raw_passed(self) -> bool | None:
+        score = self.raw_score_percent
         if score is None or self.passing_percent is None:
             return None
         return score >= self.passing_percent

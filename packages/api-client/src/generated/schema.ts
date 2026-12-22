@@ -646,6 +646,399 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/courses/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Mis cursos
+         * @description Los que da el usuario y en los que está inscrito (los borradores, solo docentes).
+         */
+        get: operations["courses_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Un curso con su contenido */
+        get: operations["courses_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Cambiar los datos del curso
+         * @description Sus docentes y la administración institucional.
+         */
+        patch: operations["courses_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/gradebook/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Calificaciones del curso
+         * @description Solo sus docentes: estudiantes por elementos (ADR 0047).
+         */
+        get: operations["courses_gradebook_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/gradebook.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Calificaciones del curso en CSV
+         * @description Contiene datos personales de los estudiantes del curso.
+         */
+        get: operations["courses_gradebook.csv_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/groups/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Crear un grupo */
+        post: operations["courses_groups_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/groups/{group_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Borrar un grupo
+         * @description Sus estudiantes quedan sin grupo y sus elementos, para todo el curso.
+         */
+        delete: operations["courses_groups_destroy"];
+        options?: never;
+        head?: never;
+        /** Renombrar un grupo */
+        patch: operations["courses_groups_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/items/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Añadir un elemento a un módulo
+         * @description Una actividad publicada (``activity_kind`` y ``activity_slug``) o una evaluación del curso (``assessment``), con fechas, intentos, resultados y grupos.
+         */
+        post: operations["courses_items_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/items/{item_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Quitar un elemento
+         * @description Los intentos de una evaluación siguen en el historial de cada estudiante.
+         */
+        delete: operations["courses_items_destroy"];
+        options?: never;
+        head?: never;
+        /**
+         * Cambiar un elemento
+         * @description Si ya hay intentos de la evaluación, de su configuración solo cambian el título, la descripción y el tiempo (409 has_attempts).
+         */
+        patch: operations["courses_items_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/items/{item_id}/attempts/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Empezar (o retomar) una evaluación del curso
+         * @description Solo los estudiantes del curso a los que va dirigida, dentro de su ventana y con intentos disponibles. Se contesta y se termina con /assessments/attempts/.
+         */
+        post: operations["courses_items_attempts_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/join-code/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Generar otro código de inscripción */
+        post: operations["courses_join_code_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/leave/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Salir del curso
+         * @description Sus docentes dejan de ver los datos del estudiante (ADR 0047).
+         */
+        post: operations["courses_leave_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/modules/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Añadir un módulo */
+        post: operations["courses_modules_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/modules/{module_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Borrar un módulo y sus elementos */
+        delete: operations["courses_modules_destroy"];
+        options?: never;
+        head?: never;
+        /** Cambiar un módulo (título, descripción u orden) */
+        patch: operations["courses_modules_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/progress/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Mi progreso en el curso
+         * @description Estado del estudiante en cada elemento dirigido a su grupo. Las puntuaciones de los exámenes con los resultados al cerrar aparecen al llegar su fecha límite.
+         */
+        get: operations["courses_progress_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/statistics/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Estadísticas del curso
+         * @description Solo sus docentes: por elemento y de las respuestas a sus evaluaciones.
+         */
+        get: operations["courses_statistics_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/students/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Estudiantes del curso
+         * @description Solo sus docentes.
+         */
+        get: operations["courses_students_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/students/{user_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Dar de baja a un estudiante del curso */
+        delete: operations["courses_students_destroy"];
+        options?: never;
+        head?: never;
+        /** Cambiar de grupo a un estudiante */
+        patch: operations["courses_students_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/teachers/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Añadir un docente al curso
+         * @description Tiene que ser docente de la institución.
+         */
+        post: operations["courses_teachers_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/teachers/{user_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Quitar un docente del curso
+         * @description Responde 409 last_teacher si es el último.
+         */
+        delete: operations["courses_teachers_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/join/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Entrar en un curso con su código
+         * @description El estudiante pasa a ser estudiante del curso y de su institución. Si la institución limita los dominios de correo, exige un correo verificado de esos dominios (403 email_not_verified o email_domain).
+         */
+        post: operations["courses_join_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/health/": {
         parameters: {
             query?: never;
@@ -663,6 +1056,240 @@ export interface paths {
         get: operations["health_retrieve"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Instituciones del usuario
+         * @description Las instituciones de las que es miembro, con sus roles en cada una.
+         */
+        get: operations["institutions_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutions/{institution_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Una institución */
+        get: operations["institutions_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutions/{institution_id}/courses/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Cursos de la institución
+         * @description La administración ve todos; un docente, los que da. Crear un curso lo pueden hacer sus docentes y su administración: quien lo crea queda como docente.
+         */
+        get: operations["institutions_courses_list"];
+        put?: never;
+        /** Crear un curso */
+        post: operations["institutions_courses_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutions/{institution_id}/invitations/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Invitaciones pendientes de la institución */
+        get: operations["institutions_invitations_list"];
+        put?: never;
+        /**
+         * Invitar a la institución
+         * @description Envía un correo con un enlace a la web. La invitación caduca a los 14 días y se acepta con la sesión de ese correo, verificado.
+         */
+        post: operations["institutions_invitations_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutions/{institution_id}/invitations/{invitation_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Retirar una invitación */
+        delete: operations["institutions_invitations_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutions/{institution_id}/members/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Miembros de la institución
+         * @description Solo la administración institucional. Paginada.
+         */
+        get: operations["institutions_members_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutions/{institution_id}/members/{user_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Dar de baja a un miembro
+         * @description Sale de la institución y de todos sus cursos.
+         */
+        delete: operations["institutions_members_destroy"];
+        options?: never;
+        head?: never;
+        /**
+         * Cambiar los roles de un miembro
+         * @description Responde 409 last_admin si dejaría la institución sin administración. Quien pierde el rol de docente o de estudiante sale de los cursos con ese papel.
+         */
+        patch: operations["institutions_members_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/institutions/{institution_id}/statistics/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Estadísticas de la institución
+         * @description Solo cifras agregadas (ADR 0047). Solo la administración institucional.
+         */
+        get: operations["institutions_statistics_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutions/{institution_id}/teachers/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Docentes de la institución
+         * @description Para elegir docentes de un curso. La ven sus docentes y su administración.
+         */
+        get: operations["institutions_teachers_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutions/invitations/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Mis invitaciones pendientes
+         * @description Invitaciones abiertas al correo del usuario. Exige el correo verificado (403 email_not_verified): es la prueba de que el correo es suyo.
+         */
+        get: operations["institutions_my_invitations_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutions/invitations/{invitation_id}/accept/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Aceptar una invitación */
+        post: operations["institutions_invitations_accept_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutions/invitations/{invitation_id}/decline/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rechazar una invitación */
+        post: operations["institutions_invitations_decline_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1194,6 +1821,15 @@ export interface components {
             /** @description Token del enlace recibido por correo. */
             token: string;
         };
+        ActivityRef: {
+            kind: components["schemas"]["LearningKindEnum"];
+            slug: string;
+            title: components["schemas"]["BilingualText"];
+            level: string;
+            estimated_minutes: number;
+            step_count: number;
+            is_fictitious: boolean;
+        };
         /**
          * @description * `SKIN` - Piel
          *     * `SUBCUTANEOUS_TISSUE` - Tejido subcutáneo
@@ -1326,6 +1962,11 @@ export interface components {
             deadline: string | null;
             /** Format: date-time */
             finished_at: string | null;
+            /**
+             * Format: date-time
+             * @description Evaluaciones de un curso con los resultados al cerrar: hasta esta hora no se ven la puntuación ni las respuestas correctas.
+             */
+            results_available_at: string | null;
             is_fictitious: boolean;
             readonly items: components["schemas"]["AttemptItem"][];
         };
@@ -1392,6 +2033,11 @@ export interface components {
             deadline: string | null;
             /** Format: date-time */
             finished_at: string | null;
+            /**
+             * Format: date-time
+             * @description Evaluaciones de un curso con los resultados al cerrar: hasta esta hora no se ven la puntuación ni las respuestas correctas.
+             */
+            results_available_at: string | null;
             is_fictitious: boolean;
         };
         AttemptTotals: {
@@ -1532,6 +2178,213 @@ export interface components {
             /** Mensaje */
             message: string;
         };
+        CourseAssessment: {
+            /** Format: uuid */
+            id: string;
+            title: components["schemas"]["BilingualText"];
+            description: components["schemas"]["BilingualText"];
+            mode: components["schemas"]["AssessmentModeEnum"];
+            kinds: components["schemas"]["QuestionKindEnum"][];
+            system_codes: string[];
+            region_codes: string[];
+            asset: components["schemas"]["AttemptAsset"] | null;
+            question_count: number;
+            time_limit_minutes: number | null;
+            station_seconds: number | null;
+            passing_percent: number | null;
+        };
+        /** @description Configuración de una evaluación del curso (el mismo motor del laboratorio). */
+        CourseAssessmentConfigRequest: {
+            title: string;
+            description?: string;
+            kinds: components["schemas"]["QuestionKindEnum"][];
+            system_codes?: string[];
+            region_codes?: string[];
+            /** Format: uuid */
+            asset?: string | null;
+            question_count?: number;
+            mode?: components["schemas"]["AssessmentModeEnum"];
+            time_limit_minutes?: number | null;
+            station_seconds?: number | null;
+            passing_percent?: number | null;
+        };
+        /** @description Los mismos campos, todos opcionales (cambios parciales de la configuración). */
+        CourseAssessmentConfigUpdateRequest: {
+            title?: string;
+            description?: string;
+            kinds?: components["schemas"]["QuestionKindEnum"][];
+            system_codes?: string[];
+            region_codes?: string[];
+            /** Format: uuid */
+            asset?: string | null;
+            question_count?: number;
+            mode?: components["schemas"]["AssessmentModeEnum"];
+            time_limit_minutes?: number | null;
+            station_seconds?: number | null;
+            passing_percent?: number | null;
+        };
+        CourseCounts: {
+            students: number;
+            teachers: number;
+            items: number;
+        };
+        CourseDetail: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            code: string;
+            term: string;
+            status: components["schemas"]["CourseStatusEnum"];
+            institution: components["schemas"]["InstitutionRef"];
+            /**
+             * @description null para la administración institucional que no da el curso.
+             *
+             *     * `TEACHER` - Docente
+             *     * `STUDENT` - Estudiante
+             */
+            my_role: (components["schemas"]["CourseRoleEnum"] | components["schemas"]["NullEnum"]) | null;
+            counts: components["schemas"]["CourseCounts"];
+            description: string;
+            join_enabled: boolean;
+            /** @description Solo para los docentes y la administración. */
+            join_code: string | null;
+            teachers: components["schemas"]["Person"][];
+            /** @description Al estudiante, solo el suyo. */
+            groups: components["schemas"]["Group"][];
+            /** Format: uuid */
+            my_group: string | null;
+            can_teach: boolean;
+            can_administer: boolean;
+            modules: components["schemas"]["Module"][];
+        };
+        CourseFrequentError: {
+            structure: components["schemas"]["CourseStructureName"];
+            errors: number;
+        };
+        CourseItem: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            module: string;
+            position: number;
+            kind: components["schemas"]["CourseItemKindEnum"];
+            /** @description Indicaciones del docente. */
+            notes: string;
+            /** Format: date-time */
+            available_from: string | null;
+            /** Format: date-time */
+            due_at: string | null;
+            max_attempts: number | null;
+            results_visibility: components["schemas"]["ResultsVisibilityEnum"];
+            readonly group_ids: string[];
+            readonly is_open: boolean;
+            readonly activity: components["schemas"]["ActivityRef"] | null;
+            readonly assessment: components["schemas"]["CourseAssessment"] | null;
+        };
+        CourseItemCreateRequest: {
+            /** Format: uuid */
+            module: string;
+            kind: components["schemas"]["CourseItemKindEnum"];
+            /**
+             * @description Actividades: su tipo.
+             *
+             *     * `LESSON` - Lección
+             *     * `TOUR` - Recorrido guiado
+             *     * `DISSECTION` - Disección guiada
+             *     * `CASE` - Caso clínico
+             */
+            activity_kind?: components["schemas"]["LearningKindEnum"];
+            /** @description Actividades: su identificador. */
+            activity_slug?: string;
+            /** @description Evaluaciones: su configuración. */
+            assessment?: components["schemas"]["CourseAssessmentConfigRequest"];
+            notes?: string;
+            /** Format: date-time */
+            available_from?: string | null;
+            /** Format: date-time */
+            due_at?: string | null;
+            max_attempts?: number | null;
+            results_visibility?: components["schemas"]["ResultsVisibilityEnum"];
+            groups?: string[];
+        };
+        /**
+         * @description * `ACTIVITY` - Actividad de aprendizaje
+         *     * `ASSESSMENT` - Evaluación del curso
+         * @enum {string}
+         */
+        CourseItemKindEnum: "ACTIVITY" | "ASSESSMENT";
+        CourseKindCount: {
+            kind: components["schemas"]["QuestionKindEnum"];
+            answered: number;
+            correct: number;
+        };
+        /**
+         * @description * `TEACHER` - Docente
+         *     * `STUDENT` - Estudiante
+         * @enum {string}
+         */
+        CourseRoleEnum: "TEACHER" | "STUDENT";
+        CourseStatistics: {
+            students: number;
+            items: components["schemas"]["ItemStatistics"][];
+            by_kind: components["schemas"]["CourseKindCount"][];
+            by_system: components["schemas"]["NamedCount"][];
+            by_region: components["schemas"]["NamedCount"][];
+            frequent_errors: components["schemas"]["CourseFrequentError"][];
+        };
+        CourseStatisticsRow: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            status: components["schemas"]["CourseStatusEnum"];
+            students: number;
+            teachers: number;
+            /**
+             * Format: double
+             * @description Porcentaje de elementos hechos.
+             */
+            completion: number | null;
+            /** Format: double */
+            average_score: number | null;
+        };
+        /**
+         * @description * `DRAFT` - Borrador
+         *     * `ACTIVE` - Activo
+         *     * `ARCHIVED` - Archivado
+         * @enum {string}
+         */
+        CourseStatusEnum: "DRAFT" | "ACTIVE" | "ARCHIVED";
+        CourseStructureName: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            name: components["schemas"]["BilingualText"];
+        };
+        CourseSummary: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            code: string;
+            term: string;
+            status: components["schemas"]["CourseStatusEnum"];
+            institution: components["schemas"]["InstitutionRef"];
+            /**
+             * @description null para la administración institucional que no da el curso.
+             *
+             *     * `TEACHER` - Docente
+             *     * `STUDENT` - Estudiante
+             */
+            my_role: (components["schemas"]["CourseRoleEnum"] | components["schemas"]["NullEnum"]) | null;
+            counts: components["schemas"]["CourseCounts"];
+        };
+        CourseWriteRequest: {
+            title: string;
+            code?: string;
+            term?: string;
+            description?: string;
+            status?: components["schemas"]["CourseStatusEnum"];
+            join_enabled?: boolean;
+        };
         Dashboard: {
             continue: components["schemas"]["Progress"][];
             totals: components["schemas"]["Totals"];
@@ -1632,6 +2485,66 @@ export interface components {
             readonly structure: components["schemas"]["GlossaryStructure"];
             is_fictitious: boolean;
         };
+        /** @description Estado de un estudiante en un elemento: actividad o evaluación. */
+        GradeCell: {
+            /** @description Actividades: NOT_STARTED, IN_PROGRESS o COMPLETED. */
+            status?: string;
+            position?: number | null;
+            step_count?: number | null;
+            /** Format: date-time */
+            completed_at?: string | null;
+            late?: boolean;
+            /** @description Evaluaciones. */
+            attempts?: number;
+            max_attempts?: number | null;
+            /** Format: double */
+            best_score?: number | null;
+            passed?: boolean | null;
+            /** Format: date-time */
+            last_attempt_at?: string | null;
+            /** Format: uuid */
+            in_progress_attempt?: string | null;
+            results_hidden?: boolean;
+            /** Format: date-time */
+            results_available_at?: string | null;
+        };
+        Gradebook: {
+            items: components["schemas"]["GradebookItem"][];
+            students: components["schemas"]["GradebookRow"][];
+        };
+        GradebookItem: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["CourseItemKindEnum"];
+            /** Format: uuid */
+            module: string;
+            title: components["schemas"]["BilingualText"] | null;
+            /** Format: date-time */
+            due_at: string | null;
+            group_ids: string[];
+        };
+        GradebookRow: {
+            user: components["schemas"]["UserRef"];
+            group: components["schemas"]["GroupRef"] | null;
+            /** @description Una por elemento; null si no va dirigido a su grupo. */
+            cells: components["schemas"]["GradeCell"][];
+            done: number;
+            total: number;
+        };
+        Group: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            student_count: number;
+        };
+        GroupRef: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        GroupWriteRequest: {
+            name: string;
+        };
         Health: {
             status: components["schemas"]["HealthStatusEnum"];
             service: string;
@@ -1675,6 +2588,69 @@ export interface components {
             readonly url: string | null;
             size_bytes: number | null;
         };
+        Institution: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            country: string;
+            website: string;
+            email_domains: string[];
+            is_active: boolean;
+            is_fictitious: boolean;
+            /** @description Roles del usuario en la institución. */
+            my_roles: components["schemas"]["InstitutionRoleEnum"][];
+        };
+        InstitutionRef: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            is_fictitious: boolean;
+        };
+        /**
+         * @description * `STUDENT` - Estudiante
+         *     * `TEACHER` - Docente
+         *     * `INSTITUTION_ADMIN` - Administrador institucional
+         * @enum {string}
+         */
+        InstitutionRoleEnum: "STUDENT" | "TEACHER" | "INSTITUTION_ADMIN";
+        InstitutionStatistics: {
+            members: components["schemas"]["RoleCounts"];
+            courses: components["schemas"]["StatusCounts"];
+            /** @description En cursos activos. */
+            students_enrolled: number;
+            /** @description Con actividad reciente en el contenido de los cursos. */
+            students_active: number;
+            active_days: number;
+            per_course: components["schemas"]["CourseStatisticsRow"][];
+        };
+        Invitation: {
+            /** Format: uuid */
+            id: string;
+            institution: components["schemas"]["InstitutionRef"];
+            /** Format: email */
+            email: string;
+            role: components["schemas"]["InstitutionRoleEnum"];
+            status: components["schemas"]["InvitationStatusEnum"];
+            invited_by: components["schemas"]["Person"] | null;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            expires_at: string;
+        };
+        InvitationCreateRequest: {
+            /** Format: email */
+            email: string;
+            role: components["schemas"]["InstitutionRoleEnum"];
+        };
+        /**
+         * @description * `PENDING` - Pendiente
+         *     * `ACCEPTED` - Aceptada
+         *     * `DECLINED` - Rechazada
+         *     * `REVOKED` - Retirada
+         *     * `EXPIRED` - Caducada
+         * @enum {string}
+         */
+        InvitationStatusEnum: "PENDING" | "ACCEPTED" | "DECLINED" | "REVOKED" | "EXPIRED";
         Isolation: {
             ids: string[];
             mode: components["schemas"]["IsolationModeEnum"];
@@ -1685,6 +2661,27 @@ export interface components {
          * @enum {string}
          */
         IsolationModeEnum: "hide" | "ghost";
+        ItemStatistics: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["CourseItemKindEnum"];
+            /** Format: uuid */
+            module: string;
+            title: components["schemas"]["BilingualText"] | null;
+            /** Format: date-time */
+            due_at: string | null;
+            group_ids: string[];
+            students: number;
+            started: number;
+            completed: number;
+            /** Format: double */
+            average_score?: number | null;
+            /** Format: double */
+            pass_rate?: number | null;
+        };
+        JoinRequest: {
+            code: string;
+        };
         KindCount: {
             key: components["schemas"]["QuestionKindEnum"];
             answered: number;
@@ -1911,9 +2908,56 @@ export interface components {
             studied: number;
             mastered: number;
         };
+        Member: {
+            user: components["schemas"]["UserRef"];
+            roles: components["schemas"]["InstitutionRoleEnum"][];
+            /** Format: date-time */
+            joined_at: string;
+        };
+        MemberRoles: {
+            roles: components["schemas"]["InstitutionRoleEnum"][];
+        };
         Membership: {
             code: string;
             is_primary: boolean;
+        };
+        Module: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            description: string;
+            position: number;
+            items: components["schemas"]["CourseItem"][];
+        };
+        ModuleWriteRequest: {
+            title: string;
+            description?: string;
+            position?: number;
+        };
+        /** @description Estado de un estudiante en un elemento: actividad o evaluación. */
+        MyProgressEntry: {
+            /** @description Actividades: NOT_STARTED, IN_PROGRESS o COMPLETED. */
+            status?: string;
+            position?: number | null;
+            step_count?: number | null;
+            /** Format: date-time */
+            completed_at?: string | null;
+            late?: boolean;
+            /** @description Evaluaciones. */
+            attempts?: number;
+            max_attempts?: number | null;
+            /** Format: double */
+            best_score?: number | null;
+            passed?: boolean | null;
+            /** Format: date-time */
+            last_attempt_at?: string | null;
+            /** Format: uuid */
+            in_progress_attempt?: string | null;
+            results_hidden?: boolean;
+            /** Format: date-time */
+            results_available_at?: string | null;
+            /** Format: uuid */
+            item: string;
         };
         /**
          * @description * `es` - Español
@@ -2190,6 +3234,50 @@ export interface components {
             /** Format: email */
             email: string;
         };
+        PatchedCourseItemUpdateRequest: {
+            /** Format: uuid */
+            module?: string;
+            position?: number;
+            notes?: string;
+            /** Format: date-time */
+            available_from?: string | null;
+            /** Format: date-time */
+            due_at?: string | null;
+            max_attempts?: number | null;
+            results_visibility?: components["schemas"]["ResultsVisibilityEnum"];
+            groups?: string[];
+            assessment?: components["schemas"]["CourseAssessmentConfigUpdateRequest"];
+        };
+        PatchedCourseWriteRequest: {
+            title?: string;
+            code?: string;
+            term?: string;
+            description?: string;
+            status?: components["schemas"]["CourseStatusEnum"];
+            join_enabled?: boolean;
+        };
+        PatchedGroupWriteRequest: {
+            name?: string;
+        };
+        PatchedMemberRolesRequest: {
+            roles?: components["schemas"]["InstitutionRoleEnum"][];
+        };
+        PatchedModuleWriteRequest: {
+            title?: string;
+            description?: string;
+            position?: number;
+        };
+        PatchedStudentUpdateRequest: {
+            /** Format: uuid */
+            group?: string | null;
+        };
+        /** @description Nombre de un docente (lo ven también sus estudiantes; sin el correo). */
+        Person: {
+            /** Format: uuid */
+            id: string;
+            first_name: string;
+            last_name: string;
+        };
         /** @description Ajustes de una práctica libre. */
         PracticeSettingsRequest: {
             kinds: components["schemas"]["QuestionKindEnum"][];
@@ -2345,6 +3433,12 @@ export interface components {
          */
         ReportStatusEnum: "OPEN" | "IN_REVIEW" | "RESOLVED" | "REJECTED";
         /**
+         * @description * `IMMEDIATE` - Según el modo
+         *     * `AFTER_CLOSE` - Al cerrar la ventana
+         * @enum {string}
+         */
+        ResultsVisibilityEnum: "IMMEDIATE" | "AFTER_CLOSE";
+        /**
          * @description * `STUDENT` - Estudiante
          *     * `TEACHER` - Docente
          *     * `ANATOMY_EDITOR` - Editor anatómico
@@ -2354,6 +3448,11 @@ export interface components {
          * @enum {string}
          */
         RoleCodeEnum: "STUDENT" | "TEACHER" | "ANATOMY_EDITOR" | "ACADEMIC_REVIEWER" | "INSTITUTION_ADMIN" | "SYSTEM_ADMIN";
+        RoleCounts: {
+            STUDENT: number;
+            TEACHER: number;
+            INSTITUTION_ADMIN: number;
+        };
         /** @description Escena del visor (ADR 0030). Las claves ausentes no cambian nada. */
         Scene: {
             view?: components["schemas"]["CameraViewEnum"];
@@ -2416,6 +3515,11 @@ export interface components {
             frequent_errors: components["schemas"]["FrequentError"][];
             mastery: components["schemas"]["MasteryTotals"];
             recent: components["schemas"]["AttemptSummary"][];
+        };
+        StatusCounts: {
+            DRAFT: number;
+            ACTIVE: number;
+            ARCHIVED: number;
         };
         StepRequest: {
             /** @description Paso que el usuario ha visto. */
@@ -2572,6 +3676,12 @@ export interface components {
          * @enum {string}
          */
         StructureTypeEnum: "MUSCLE" | "NERVE" | "BONE" | "JOINT" | "ARTERY" | "VEIN" | "ORGAN" | "LIGAMENT" | "CARTILAGE" | "TENDON" | "FASCIA" | "GLAND" | "LYMPH_NODE" | "VESSEL" | "TISSUE" | "PLEXUS" | "GANGLION" | "NUCLEUS" | "TRACT" | "MEMBRANE" | "SPACE" | "COMPARTMENT";
+        Student: {
+            user: components["schemas"]["UserRef"];
+            group: components["schemas"]["Group"] | null;
+            /** Format: date-time */
+            joined_at: string;
+        };
         /**
          * @description * `LESSON` - Lección
          *     * `TOUR` - Recorrido guiado
@@ -2653,6 +3763,13 @@ export interface components {
             /** @description Estructuras publicadas en esta categoría. */
             readonly structure_count: number;
         };
+        TeacherAddRequest: {
+            /**
+             * Format: uuid
+             * @description Docente de la institución.
+             */
+            user: string;
+        };
         TerminologyEntry: {
             language: components["schemas"]["NameLanguageEnum"];
             type: components["schemas"]["NameTypeEnum"];
@@ -2693,6 +3810,14 @@ export interface components {
              * Format: date-time
              */
             readonly date_joined: string;
+        };
+        UserRef: {
+            /** Format: uuid */
+            id: string;
+            first_name: string;
+            last_name: string;
+            /** Format: email */
+            email: string;
         };
         Variant: {
             /** Format: uuid */
@@ -4022,6 +5147,1190 @@ export interface operations {
             };
         };
     };
+    courses_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseSummary"][];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseDetail"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedCourseWriteRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseDetail"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_gradebook_retrieve: {
+        parameters: {
+            query?: {
+                /** @description Filtrar por grupo. */
+                group?: string;
+            };
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Gradebook"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "courses_gradebook.csv_retrieve": {
+        parameters: {
+            query?: {
+                /** @description Filtrar por grupo. */
+                group?: string;
+            };
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_groups_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GroupWriteRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Group"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_groups_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_groups_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedGroupWriteRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Group"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_items_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CourseItemCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseItem"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_items_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_items_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedCourseItemUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseItem"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_items_attempts_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Attempt"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_join_code_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseDetail"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_leave_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_modules_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ModuleWriteRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseDetail"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_modules_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+                module_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_modules_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+                module_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedModuleWriteRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseDetail"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_progress_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyProgressEntry"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_statistics_retrieve: {
+        parameters: {
+            query?: {
+                /** @description Filtrar por grupo. */
+                group?: string;
+            };
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseStatistics"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_students_list: {
+        parameters: {
+            query?: {
+                /** @description Filtrar por grupo. */
+                group?: string;
+            };
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Student"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_students_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_students_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedStudentUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_teachers_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TeacherAddRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseDetail"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_teachers_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    courses_join_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["JoinRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseDetail"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     health_retrieve: {
         parameters: {
             query?: never;
@@ -4045,6 +6354,645 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Health"];
+                };
+            };
+        };
+    };
+    institutions_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Institution"][];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                institution_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Institution"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_courses_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                institution_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseSummary"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_courses_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                institution_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CourseWriteRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseSummary"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_invitations_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                institution_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Invitation"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_invitations_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                institution_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InvitationCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Invitation"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_invitations_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                institution_id: string;
+                invitation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_members_list: {
+        parameters: {
+            query?: {
+                role?: "INSTITUTION_ADMIN" | "STUDENT" | "TEACHER";
+                /** @description Nombre o correo. */
+                search?: string;
+            };
+            header?: never;
+            path: {
+                institution_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Member"][];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_members_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                institution_id: string;
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_members_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                institution_id: string;
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedMemberRolesRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemberRoles"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_statistics_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                institution_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstitutionStatistics"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_teachers_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                institution_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserRef"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_my_invitations_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Invitation"][];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_invitations_accept_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invitation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Institution"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    institutions_invitations_decline_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invitation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };

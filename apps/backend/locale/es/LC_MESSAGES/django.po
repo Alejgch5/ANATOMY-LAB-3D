@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anatomy-lab-backend 0.2.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 10:05+0000\n"
+"POT-Creation-Date: 2026-12-22 04:25+0000\n"
 "PO-Revision-Date: 2026-12-08 00:00+0000\n"
 "Last-Translator: ANATOMY LAB 3D\n"
 "Language-Team: Español\n"
@@ -1219,6 +1219,12 @@ msgstr "Práctica (retroalimentación tras cada respuesta)"
 msgid "Exam (feedback at the end)"
 msgstr "Examen (retroalimentación al terminar)"
 
+msgid "Public (assessment lab)"
+msgstr "Pública (laboratorio de evaluación)"
+
+msgid "Course"
+msgstr "Curso"
+
 msgid "In progress"
 msgstr "En curso"
 
@@ -1258,6 +1264,15 @@ msgstr "porcentaje para aprobar"
 
 msgid "Empty: the result is shown without a pass mark."
 msgstr "Vacío: el resultado se muestra sin umbral de aprobado."
+
+msgid "scope"
+msgstr "alcance"
+
+msgid ""
+"Public assessments appear in the assessment lab when published; course "
+"assessments are configured by a teacher and only the students of the course "
+"can take them."
+msgstr "Las evaluaciones públicas aparecen en el laboratorio al publicarse; las de curso las configura un docente y solo las hacen los estudiantes del curso."
 
 msgid "published"
 msgstr "publicada"
@@ -1315,6 +1330,12 @@ msgstr "plazo"
 
 msgid "finished at"
 msgstr "terminado el"
+
+msgid "results available at"
+msgstr "resultados visibles desde"
+
+msgid "mastery pending"
+msgstr "dominio pendiente"
 
 msgid "assessment attempt"
 msgstr "intento de evaluación"
@@ -1900,6 +1921,414 @@ msgstr "No se encontró el recurso solicitado."
 msgid "An unexpected error occurred."
 msgstr "Se produjo un error inesperado."
 
+msgid "Choose a published activity."
+msgstr "Elige una actividad publicada."
+
+msgid "Configure the assessment."
+msgstr "Configura la evaluación."
+
+msgid "Institutions and courses"
+msgstr "Instituciones y cursos"
+
+msgid "Active"
+msgstr "Activo"
+
+msgid "Archived"
+msgstr "Archivado"
+
+msgid "Learning activity"
+msgstr "Actividad de aprendizaje"
+
+msgid "Course assessment"
+msgstr "Evaluación del curso"
+
+msgid "As the mode allows"
+msgstr "Según el modo"
+
+msgid "When the window closes"
+msgstr "Al cerrar la ventana"
+
+msgid "Pending"
+msgstr "Pendiente"
+
+msgid "Accepted"
+msgstr "Aceptada"
+
+msgid "Declined"
+msgstr "Rechazada"
+
+msgid "Revoked"
+msgstr "Retirada"
+
+msgid "Expired"
+msgstr "Caducada"
+
+msgid "You do not have permission to do this."
+msgstr "No tienes permiso para hacer esto."
+
+msgid "The course is archived: reactivate it to edit it."
+msgstr "El curso está archivado: reactívalo para editarlo."
+
+msgid "Try again in a moment."
+msgstr "Inténtalo de nuevo en un momento."
+
+msgid "No course has this code."
+msgstr "Ningún curso tiene este código."
+
+msgid "This course is not admitting students now."
+msgstr "Este curso no admite estudiantes ahora."
+
+msgid "Confirm your email address to join the courses of this institution."
+msgstr "Confirma tu correo electrónico para entrar en los cursos de esta institución."
+
+#, python-format
+msgid "This course is only for email addresses of %(domains)s."
+msgstr "Este curso es solo para correos de %(domains)s."
+
+msgid "You already teach this course."
+msgstr "Ya das este curso."
+
+msgid "You are not a student of this course."
+msgstr "No eres estudiante de este curso."
+
+msgid "Only teachers of the institution can teach its courses."
+msgstr "Solo los docentes de la institución pueden dar sus cursos."
+
+msgid "This person is a student of the course."
+msgstr "Esta persona es estudiante del curso."
+
+msgid "This person does not teach the course."
+msgstr "Esta persona no da el curso."
+
+msgid "The course needs at least one teacher."
+msgstr "El curso necesita al menos un docente."
+
+msgid "This person is not a student of the course."
+msgstr "Esta persona no es estudiante del curso."
+
+msgid "The group belongs to another course."
+msgstr "El grupo es de otro curso."
+
+msgid "Write a name."
+msgstr "Escribe un nombre."
+
+msgid "There is already a group with that name."
+msgstr "Ya hay un grupo con ese nombre."
+
+msgid "There is no published activity with that identifier."
+msgstr "No hay ninguna actividad publicada con ese identificador."
+
+msgid "A group belongs to another course."
+msgstr "Un grupo es de otro curso."
+
+msgid "Only assessments have a configuration."
+msgstr "Solo las evaluaciones tienen configuración."
+
+msgid ""
+"Students have already taken this assessment: only its title, description and "
+"time can change."
+msgstr "Los estudiantes ya han hecho esta evaluación: solo pueden cambiar su título, su descripción y su tiempo."
+
+msgid "The module belongs to another course."
+msgstr "El módulo es de otro curso."
+
+msgid "Only the students of the course can take it."
+msgstr "Solo la pueden hacer los estudiantes del curso."
+
+msgid "The course is not active."
+msgstr "El curso no está activo."
+
+msgid "This item is not an assessment."
+msgstr "Este elemento no es una evaluación."
+
+msgid "This assessment is for another group."
+msgstr "Esta evaluación es para otro grupo."
+
+msgid "This assessment is not open yet."
+msgstr "Esta evaluación todavía no está abierta."
+
+msgid "The deadline for this assessment has passed."
+msgstr "Ha pasado la fecha límite de esta evaluación."
+
+msgid "You have used all your attempts."
+msgstr "Has usado todos tus intentos."
+
+msgid "Completed (late)"
+msgstr "Completada (con retraso)"
+
+msgid "Completed"
+msgstr "Completada"
+
+#, python-format
+msgid "In progress (%(position)s/%(total)s)"
+msgstr "En curso (%(position)s/%(total)s)"
+
+msgid "Not started"
+msgstr "Sin empezar"
+
+msgid "Not taken"
+msgstr "Sin hacer"
+
+msgid "Unavailable"
+msgstr "No disponible"
+
+msgid "Last name"
+msgstr "Apellidos"
+
+msgid "First name"
+msgstr "Nombre"
+
+msgid "Email"
+msgstr "Correo"
+
+msgid "Group"
+msgstr "Grupo"
+
+msgid "Done"
+msgstr "Hechos"
+
+msgid "The institution is inactive."
+msgstr "La institución está desactivada."
+
+msgid "Choose a valid role."
+msgstr "Elige un rol válido."
+
+msgid "This person already has that role in the institution."
+msgstr "Esta persona ya tiene ese rol en la institución."
+
+msgid "There is already a pending invitation for that address."
+msgstr "Ya hay una invitación pendiente para ese correo."
+
+msgid "This invitation is no longer pending."
+msgstr "Esta invitación ya no está pendiente."
+
+msgid "Confirm your email address to see and accept invitations."
+msgstr "Confirma tu correo electrónico para ver y aceptar invitaciones."
+
+msgid "This invitation does not exist."
+msgstr "Esta invitación no existe."
+
+msgid "Choose at least one role."
+msgstr "Elige al menos un rol."
+
+msgid "This person is not a member of the institution."
+msgstr "Esta persona no es miembro de la institución."
+
+msgid "The institution needs at least one administrator."
+msgstr "La institución necesita al menos una persona administradora."
+
+msgid "country"
+msgstr "país"
+
+msgid "ISO 3166-1 alpha-2 code (for example, ES or MX)."
+msgstr "Código ISO 3166-1 alfa-2 (por ejemplo, ES o MX)."
+
+msgid "website"
+msgstr "sitio web"
+
+msgid "email domains"
+msgstr "dominios de correo"
+
+msgid ""
+"If set, joining a course with its code requires a verified email address of "
+"one of these domains (or their subdomains)."
+msgstr "Si los hay, para entrar en un curso con su código hace falta un correo verificado de uno de estos dominios (o de sus subdominios)."
+
+msgid "An inactive institution can be consulted but admits no changes."
+msgstr "Una institución desactivada se puede consultar, pero no admite cambios."
+
+msgid "institution"
+msgstr "institución"
+
+msgid "institutions"
+msgstr "instituciones"
+
+msgid "Use the two-letter ISO 3166-1 code."
+msgstr "Usa el código ISO 3166-1 de dos letras."
+
+#, python-format
+msgid "“%(domain)s” is not a valid domain."
+msgstr "«%(domain)s» no es un dominio válido."
+
+msgid "membership"
+msgstr "membresía"
+
+msgid "memberships"
+msgstr "membresías"
+
+msgid "invited by"
+msgstr "invitado por"
+
+msgid "expires at"
+msgstr "caduca el"
+
+msgid "accepted at"
+msgstr "aceptada el"
+
+msgid "accepted by"
+msgstr "aceptada por"
+
+msgid "declined at"
+msgstr "rechazada el"
+
+msgid "revoked at"
+msgstr "retirada el"
+
+msgid "invitation"
+msgstr "invitación"
+
+msgid "invitations"
+msgstr "invitaciones"
+
+msgid "subject code"
+msgstr "código de la asignatura"
+
+msgid "For example, ANAT-101."
+msgstr "Por ejemplo, ANAT-101."
+
+msgid "academic term"
+msgstr "periodo académico"
+
+msgid "For example, 2026-2027."
+msgstr "Por ejemplo, 2026-2027."
+
+msgid "join code"
+msgstr "código de inscripción"
+
+msgid "joining with the code enabled"
+msgstr "inscripción con el código activada"
+
+msgid "Students can join an active course with its code."
+msgstr "Los estudiantes pueden entrar en un curso activo con su código."
+
+msgid "course"
+msgstr "curso"
+
+msgid "courses"
+msgstr "cursos"
+
+msgid "course group"
+msgstr "grupo del curso"
+
+msgid "course groups"
+msgstr "grupos del curso"
+
+msgid "group"
+msgstr "grupo"
+
+msgid "joined at"
+msgstr "inscrito el"
+
+msgid "added by"
+msgstr "añadido por"
+
+msgid "Empty when the student joined with the code."
+msgstr "Vacío si el estudiante entró con el código."
+
+msgid "enrollment"
+msgstr "inscripción"
+
+msgid "enrollments"
+msgstr "inscripciones"
+
+msgid "course module"
+msgstr "módulo del curso"
+
+msgid "course modules"
+msgstr "módulos del curso"
+
+msgid "module"
+msgstr "módulo"
+
+msgid "learning activity"
+msgstr "actividad de aprendizaje"
+
+msgid "course assessment"
+msgstr "evaluación del curso"
+
+msgid "teacher's notes"
+msgstr "indicaciones del docente"
+
+msgid "Instructions from the teacher, shown as such to the students."
+msgstr "Indicaciones del docente; los estudiantes las ven como suyas."
+
+msgid "available from"
+msgstr "disponible desde"
+
+msgid "due date"
+msgstr "fecha límite"
+
+msgid "Assessments cannot be started after this date."
+msgstr "Las evaluaciones no se pueden empezar después de esta fecha."
+
+msgid "maximum attempts"
+msgstr "intentos máximos"
+
+msgid "Empty: no limit."
+msgstr "Vacío: sin límite."
+
+msgid "results"
+msgstr "resultados"
+
+msgid "groups"
+msgstr "grupos"
+
+msgid "Empty: for the whole course."
+msgstr "Vacío: para todo el curso."
+
+msgid "course item"
+msgstr "elemento del curso"
+
+msgid "course items"
+msgstr "elementos del curso"
+
+msgid "The due date must be after the opening date."
+msgstr "La fecha límite tiene que ser posterior a la de apertura."
+
+msgid "Only assessments have attempts."
+msgstr "Solo las evaluaciones tienen intentos."
+
+msgid "Only assessments have results."
+msgstr "Solo las evaluaciones tienen resultados."
+
+msgid "Results at the close need a due date."
+msgstr "Los resultados al cerrar necesitan una fecha límite."
+
+msgid "Only exams can show the results at the close: practice gives feedback."
+msgstr "Solo los exámenes pueden mostrar los resultados al cerrar: la práctica corrige cada respuesta."
+
+#, python-format
+msgid "Invitation to %(institution)s on %(app_name)s"
+msgstr "Invitación a %(institution)s en %(app_name)s"
+
+msgid "Hello,"
+msgstr "Hola:"
+
+#, python-format
+msgid ""
+"%(inviter)s has invited you to join %(institution)s on %(app_name)s as "
+"%(role)s."
+msgstr "%(inviter)s te ha invitado a %(institution)s en %(app_name)s con el rol de %(role)s."
+
+#, python-format
+msgid ""
+"You have been invited to join %(institution)s on %(app_name)s as %(role)s."
+msgstr "Te han invitado a %(institution)s en %(app_name)s con el rol de %(role)s."
+
+msgid ""
+"Sign in with this email address (or create an account with it), confirm the "
+"address and accept the invitation here:"
+msgstr "Inicia sesión con este correo (o crea una cuenta con él), confírmalo y acepta la invitación aquí:"
+
+msgid "See my invitations"
+msgstr "Ver mis invitaciones"
+
+#, python-format
+msgid ""
+"The invitation expires in %(days)s days. If you were not expecting it, "
+"ignore this message."
+msgstr "La invitación caduca dentro de %(days)s días. Si no la esperabas, ignora este mensaje."
+
 msgid "Dissection order"
 msgstr "Orden de disección"
 
@@ -1997,9 +2426,6 @@ msgstr "Modelo en el que se muestran las escenas 3D de la actividad."
 
 msgid "key structures"
 msgstr "estructuras clave"
-
-msgid "learning activity"
-msgstr "actividad de aprendizaje"
 
 msgid "learning activities"
 msgstr "actividades de aprendizaje"
@@ -2312,9 +2738,6 @@ msgstr "Este paso no existe."
 msgid "Progress"
 msgstr "Progreso"
 
-msgid "Completed"
-msgstr "Completada"
-
 msgid "Seen"
 msgstr "Vista"
 
@@ -2578,9 +3001,6 @@ msgstr ""
 
 msgid "qualification"
 msgstr "titulación"
-
-msgid "institution"
-msgstr "institución"
 
 msgid "specialty"
 msgstr "especialidad"

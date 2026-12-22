@@ -843,10 +843,13 @@ class Command(BaseCommand):
 
     def _reset(self) -> None:
         from apps.assessments.models import Assessment, Attempt
+        from apps.institutions.models import Institution
         from apps.learning.models import LearningItem
         from apps.references.models import BibliographicSource
 
         with transaction.atomic():
+            # Los cursos ficticios protegen las actividades y evaluaciones que usan: van primero.
+            Institution.objects.filter(is_fictitious=True).delete()
             Attempt.objects.filter(is_fictitious=True).delete()
             Assessment.objects.filter(is_fictitious=True).delete()
             items = LearningItem.objects.filter(is_fictitious=True)

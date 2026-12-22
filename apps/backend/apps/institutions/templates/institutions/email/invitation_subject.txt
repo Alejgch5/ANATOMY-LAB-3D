@@ -1,0 +1,1 @@
+{% load i18n %}{% blocktranslate %}Invitation to {{ institution }} on {{ app_name }}{% endblocktranslate %}

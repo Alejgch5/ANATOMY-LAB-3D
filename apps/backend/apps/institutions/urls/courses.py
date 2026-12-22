@@ -1,0 +1,71 @@
+from django.urls import path
+
+from ..api.courses import (
+    CourseDetailView,
+    CourseGroupDetailView,
+    CourseGroupListView,
+    CourseItemAttemptView,
+    CourseItemDetailView,
+    CourseItemListView,
+    CourseJoinCodeView,
+    CourseListView,
+    CourseModuleDetailView,
+    CourseModuleListView,
+    CourseProgressView,
+    CourseStatisticsView,
+    CourseStudentDetailView,
+    CourseStudentListView,
+    CourseTeacherDetailView,
+    CourseTeacherListView,
+    GradebookCsvView,
+    GradebookView,
+    JoinCourseView,
+    LeaveCourseView,
+)
+
+urlpatterns = [
+    path("", CourseListView.as_view(), name="courses"),
+    path("join/", JoinCourseView.as_view(), name="course-join"),
+    path("<uuid:course_id>/", CourseDetailView.as_view(), name="course"),
+    path("<uuid:course_id>/join-code/", CourseJoinCodeView.as_view(), name="course-join-code"),
+    path("<uuid:course_id>/leave/", LeaveCourseView.as_view(), name="course-leave"),
+    path("<uuid:course_id>/teachers/", CourseTeacherListView.as_view(), name="course-teachers"),
+    path(
+        "<uuid:course_id>/teachers/<uuid:user_id>/",
+        CourseTeacherDetailView.as_view(),
+        name="course-teacher",
+    ),
+    path("<uuid:course_id>/students/", CourseStudentListView.as_view(), name="course-students"),
+    path(
+        "<uuid:course_id>/students/<uuid:user_id>/",
+        CourseStudentDetailView.as_view(),
+        name="course-student",
+    ),
+    path("<uuid:course_id>/groups/", CourseGroupListView.as_view(), name="course-groups"),
+    path(
+        "<uuid:course_id>/groups/<uuid:group_id>/",
+        CourseGroupDetailView.as_view(),
+        name="course-group",
+    ),
+    path("<uuid:course_id>/modules/", CourseModuleListView.as_view(), name="course-modules"),
+    path(
+        "<uuid:course_id>/modules/<uuid:module_id>/",
+        CourseModuleDetailView.as_view(),
+        name="course-module",
+    ),
+    path("<uuid:course_id>/items/", CourseItemListView.as_view(), name="course-items"),
+    path(
+        "<uuid:course_id>/items/<uuid:item_id>/",
+        CourseItemDetailView.as_view(),
+        name="course-item",
+    ),
+    path(
+        "<uuid:course_id>/items/<uuid:item_id>/attempts/",
+        CourseItemAttemptView.as_view(),
+        name="course-item-attempts",
+    ),
+    path("<uuid:course_id>/progress/", CourseProgressView.as_view(), name="course-progress"),
+    path("<uuid:course_id>/gradebook/", GradebookView.as_view(), name="course-gradebook"),
+    path("<uuid:course_id>/gradebook.csv", GradebookCsvView.as_view(), name="course-gradebook-csv"),
+    path("<uuid:course_id>/statistics/", CourseStatisticsView.as_view(), name="course-statistics"),
+]

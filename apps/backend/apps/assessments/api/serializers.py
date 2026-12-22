@@ -264,6 +264,13 @@ class AttemptSummarySerializer(serializers.Serializer):
     started_at = serializers.DateTimeField()
     deadline = serializers.DateTimeField(allow_null=True)
     finished_at = serializers.DateTimeField(allow_null=True)
+    results_available_at = serializers.DateTimeField(
+        allow_null=True,
+        help_text=(
+            "Evaluaciones de un curso con los resultados al cerrar: hasta esta hora no se ven "
+            "la puntuación ni las respuestas correctas."
+        ),
+    )
     is_fictitious = serializers.BooleanField()
 
     @extend_schema_field(CaseRefSerializer(allow_null=True))
@@ -280,6 +287,8 @@ class AttemptSummarySerializer(serializers.Serializer):
     @extend_schema_field(serializers.IntegerField(allow_null=True))
     def get_correct_count(self, attempt: Attempt) -> int | None:
         if attempt.mode == AssessmentMode.EXAM and attempt.status == AttemptStatus.IN_PROGRESS:
+            return None
+        if attempt.results_hidden():
             return None
         return attempt.correct_count
 

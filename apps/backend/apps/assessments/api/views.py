@@ -18,6 +18,7 @@ from apps.learning.choices import LearningKind
 from apps.learning.models import PublishedLearningItem
 
 from .. import services
+from ..choices import AssessmentScope
 from ..models import Assessment, Attempt, AttemptItem
 from .serializers import (
     AnswerSerializer,
@@ -58,7 +59,10 @@ def _raise(error: services.AssessmentError) -> None:
 
 
 def published_assessments():
-    queryset = Assessment.objects.filter(is_published=True).select_related("asset")
+    # Las evaluaciones de un curso solo se empiezan desde su curso (ADR 0046).
+    queryset = Assessment.objects.filter(
+        is_published=True, scope=AssessmentScope.PUBLIC
+    ).select_related("asset")
     if not services.fictitious_allowed():
         queryset = queryset.filter(is_fictitious=False)
     return queryset

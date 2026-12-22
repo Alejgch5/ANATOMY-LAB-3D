@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: ANATOMY LAB 3D API
-  version: 1.7.0
+  version: 1.8.0
   description: 'API REST de ANATOMY LAB 3D. Todas las rutas usan el prefijo /api/v1/.
     Los errores siguen un formato uniforme: {code, detail, errors?}.'
 paths:
@@ -1440,6 +1440,1136 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: ''
+  /api/v1/courses/:
+    get:
+      operationId: courses_list
+      description: Los que da el usuario y en los que está inscrito (los borradores,
+        solo docentes).
+      summary: Mis cursos
+      tags:
+      - courses
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CourseSummary'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/courses/{course_id}/:
+    get:
+      operationId: courses_retrieve
+      summary: Un curso con su contenido
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - courses
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseDetail'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+    patch:
+      operationId: courses_partial_update
+      description: Sus docentes y la administración institucional.
+      summary: Cambiar los datos del curso
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - courses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCourseWriteRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseDetail'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/courses/{course_id}/gradebook/:
+    get:
+      operationId: courses_gradebook_retrieve
+      description: 'Solo sus docentes: estudiantes por elementos (ADR 0047).'
+      summary: Calificaciones del curso
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: query
+        name: group
+        schema:
+          type: string
+          format: uuid
+        description: Filtrar por grupo.
+      tags:
+      - courses
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Gradebook'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/courses/{course_id}/gradebook.csv:
+    get:
+      operationId: courses_gradebook.csv_retrieve
+      description: Contiene datos personales de los estudiantes del curso.
+      summary: Calificaciones del curso en CSV
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: query
+        name: group
+        schema:
+          type: string
+          format: uuid
+        description: Filtrar por grupo.
+      tags:
+      - courses
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            text/csv:
+              schema:
+                type: string
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/courses/{course_id}/groups/:
+    post:
+      operationId: courses_groups_create
+      summary: Crear un grupo
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - courses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GroupWriteRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Group'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/courses/{course_id}/groups/{group_id}/:
+    patch:
+      operationId: courses_groups_partial_update
+      summary: Renombrar un grupo
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: group_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - courses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedGroupWriteRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Group'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+    delete:
+      operationId: courses_groups_destroy
+      description: Sus estudiantes quedan sin grupo y sus elementos, para todo el
+        curso.
+      summary: Borrar un grupo
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: group_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - courses
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/courses/{course_id}/items/:
+    post:
+      operationId: courses_items_create
+      description: Una actividad publicada (``activity_kind`` y ``activity_slug``)
+        o una evaluación del curso (``assessment``), con fechas, intentos, resultados
+        y grupos.
+      summary: Añadir un elemento a un módulo
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - courses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseItemCreateRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseItem'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/courses/{course_id}/items/{item_id}/:
+    patch:
+      operationId: courses_items_partial_update
+      description: Si ya hay intentos de la evaluación, de su configuración solo cambian
+        el título, la descripción y el tiempo (409 has_attempts).
+      summary: Cambiar un elemento
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: item_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - courses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCourseItemUpdateRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseItem'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+    delete:
+      operationId: courses_items_destroy
+      description: Los intentos de una evaluación siguen en el historial de cada estudiante.
+      summary: Quitar un elemento
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: item_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - courses
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/courses/{course_id}/items/{item_id}/attempts/:
+    post:
+      operationId: courses_items_attempts_create
+      description: Solo los estudiantes del curso a los que va dirigida, dentro de
+        su ventana y con intentos disponibles. Se contesta y se termina con /assessments/attempts/.
+      summary: Empezar (o retomar) una evaluación del curso
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: item_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - courses
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Attempt'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/courses/{course_id}/join-code/:
+    post:
+      operationId: courses_join_code_create
+      summary: Generar otro código de inscripción
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - courses
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseDetail'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/courses/{course_id}/leave/:
+    post:
+      operationId: courses_leave_create
+      description: Sus docentes dejan de ver los datos del estudiante (ADR 0047).
+      summary: Salir del curso
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - courses
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/courses/{course_id}/modules/:
+    post:
+      operationId: courses_modules_create
+      summary: Añadir un módulo
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - courses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModuleWriteRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseDetail'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/courses/{course_id}/modules/{module_id}/:
+    patch:
+      operationId: courses_modules_partial_update
+      summary: Cambiar un módulo (título, descripción u orden)
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: module_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - courses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedModuleWriteRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseDetail'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+    delete:
+      operationId: courses_modules_destroy
+      summary: Borrar un módulo y sus elementos
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: module_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - courses
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/courses/{course_id}/progress/:
+    get:
+      operationId: courses_progress_list
+      description: Estado del estudiante en cada elemento dirigido a su grupo. Las
+        puntuaciones de los exámenes con los resultados al cerrar aparecen al llegar
+        su fecha límite.
+      summary: Mi progreso en el curso
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - courses
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MyProgressEntry'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/courses/{course_id}/statistics/:
+    get:
+      operationId: courses_statistics_retrieve
+      description: 'Solo sus docentes: por elemento y de las respuestas a sus evaluaciones.'
+      summary: Estadísticas del curso
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: query
+        name: group
+        schema:
+          type: string
+          format: uuid
+        description: Filtrar por grupo.
+      tags:
+      - courses
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseStatistics'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/courses/{course_id}/students/:
+    get:
+      operationId: courses_students_list
+      description: Solo sus docentes.
+      summary: Estudiantes del curso
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: query
+        name: group
+        schema:
+          type: string
+          format: uuid
+        description: Filtrar por grupo.
+      tags:
+      - courses
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Student'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/courses/{course_id}/students/{user_id}/:
+    patch:
+      operationId: courses_students_partial_update
+      summary: Cambiar de grupo a un estudiante
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: user_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - courses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedStudentUpdateRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+    delete:
+      operationId: courses_students_destroy
+      summary: Dar de baja a un estudiante del curso
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: user_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - courses
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/courses/{course_id}/teachers/:
+    post:
+      operationId: courses_teachers_create
+      description: Tiene que ser docente de la institución.
+      summary: Añadir un docente al curso
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - courses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TeacherAddRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseDetail'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/courses/{course_id}/teachers/{user_id}/:
+    delete:
+      operationId: courses_teachers_destroy
+      description: Responde 409 last_teacher si es el último.
+      summary: Quitar un docente del curso
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: user_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - courses
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/courses/join/:
+    post:
+      operationId: courses_join_create
+      description: El estudiante pasa a ser estudiante del curso y de su institución.
+        Si la institución limita los dominios de correo, exige un correo verificado
+        de esos dominios (403 email_not_verified o email_domain).
+      summary: Entrar en un curso con su código
+      tags:
+      - courses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JoinRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseDetail'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
   /api/v1/health/:
     get:
       operationId: health_retrieve
@@ -1463,6 +2593,617 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Health'
+          description: ''
+  /api/v1/institutions/:
+    get:
+      operationId: institutions_list
+      description: Las instituciones de las que es miembro, con sus roles en cada
+        una.
+      summary: Instituciones del usuario
+      tags:
+      - institutions
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Institution'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/institutions/{institution_id}/:
+    get:
+      operationId: institutions_retrieve
+      summary: Una institución
+      parameters:
+      - in: path
+        name: institution_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutions
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Institution'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/institutions/{institution_id}/courses/:
+    get:
+      operationId: institutions_courses_list
+      description: 'La administración ve todos; un docente, los que da. Crear un curso
+        lo pueden hacer sus docentes y su administración: quien lo crea queda como
+        docente.'
+      summary: Cursos de la institución
+      parameters:
+      - in: path
+        name: institution_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutions
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CourseSummary'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+    post:
+      operationId: institutions_courses_create
+      summary: Crear un curso
+      parameters:
+      - in: path
+        name: institution_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseWriteRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseSummary'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/institutions/{institution_id}/invitations/:
+    get:
+      operationId: institutions_invitations_list
+      summary: Invitaciones pendientes de la institución
+      parameters:
+      - in: path
+        name: institution_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutions
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Invitation'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+    post:
+      operationId: institutions_invitations_create
+      description: Envía un correo con un enlace a la web. La invitación caduca a
+        los 14 días y se acepta con la sesión de ese correo, verificado.
+      summary: Invitar a la institución
+      parameters:
+      - in: path
+        name: institution_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvitationCreateRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invitation'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/institutions/{institution_id}/invitations/{invitation_id}/:
+    delete:
+      operationId: institutions_invitations_destroy
+      summary: Retirar una invitación
+      parameters:
+      - in: path
+        name: institution_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: invitation_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutions
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/institutions/{institution_id}/members/:
+    get:
+      operationId: institutions_members_list
+      description: Solo la administración institucional. Paginada.
+      summary: Miembros de la institución
+      parameters:
+      - in: path
+        name: institution_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: query
+        name: role
+        schema:
+          type: string
+          enum:
+          - INSTITUTION_ADMIN
+          - STUDENT
+          - TEACHER
+      - in: query
+        name: search
+        schema:
+          type: string
+        description: Nombre o correo.
+      tags:
+      - institutions
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Member'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/institutions/{institution_id}/members/{user_id}/:
+    patch:
+      operationId: institutions_members_partial_update
+      description: Responde 409 last_admin si dejaría la institución sin administración.
+        Quien pierde el rol de docente o de estudiante sale de los cursos con ese
+        papel.
+      summary: Cambiar los roles de un miembro
+      parameters:
+      - in: path
+        name: institution_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: user_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedMemberRolesRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MemberRoles'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+    delete:
+      operationId: institutions_members_destroy
+      description: Sale de la institución y de todos sus cursos.
+      summary: Dar de baja a un miembro
+      parameters:
+      - in: path
+        name: institution_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: user_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutions
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/institutions/{institution_id}/statistics/:
+    get:
+      operationId: institutions_statistics_retrieve
+      description: Solo cifras agregadas (ADR 0047). Solo la administración institucional.
+      summary: Estadísticas de la institución
+      parameters:
+      - in: path
+        name: institution_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutions
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InstitutionStatistics'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/institutions/{institution_id}/teachers/:
+    get:
+      operationId: institutions_teachers_list
+      description: Para elegir docentes de un curso. La ven sus docentes y su administración.
+      summary: Docentes de la institución
+      parameters:
+      - in: path
+        name: institution_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutions
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserRef'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/institutions/invitations/:
+    get:
+      operationId: institutions_my_invitations_list
+      description: 'Invitaciones abiertas al correo del usuario. Exige el correo verificado
+        (403 email_not_verified): es la prueba de que el correo es suyo.'
+      summary: Mis invitaciones pendientes
+      tags:
+      - institutions
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Invitation'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/institutions/invitations/{invitation_id}/accept/:
+    post:
+      operationId: institutions_invitations_accept_create
+      summary: Aceptar una invitación
+      parameters:
+      - in: path
+        name: invitation_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutions
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Institution'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/institutions/invitations/{invitation_id}/decline/:
+    post:
+      operationId: institutions_invitations_decline_create
+      summary: Rechazar una invitación
+      parameters:
+      - in: path
+        name: invitation_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutions
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
           description: ''
   /api/v1/learning/cases/:
     get:
@@ -2860,6 +4601,32 @@ components:
           maxLength: 512
       required:
       - token
+    ActivityRef:
+      type: object
+      properties:
+        kind:
+          $ref: '#/components/schemas/LearningKindEnum'
+        slug:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+        title:
+          $ref: '#/components/schemas/BilingualText'
+        level:
+          type: string
+        estimated_minutes:
+          type: integer
+        step_count:
+          type: integer
+        is_fictitious:
+          type: boolean
+      required:
+      - estimated_minutes
+      - is_fictitious
+      - kind
+      - level
+      - slug
+      - step_count
+      - title
     AnatomicalLayerEnum:
       enum:
       - SKIN
@@ -3179,6 +4946,12 @@ components:
           type: string
           format: date-time
           nullable: true
+        results_available_at:
+          type: string
+          format: date-time
+          nullable: true
+          description: 'Evaluaciones de un curso con los resultados al cerrar: hasta
+            esta hora no se ven la puntuación ni las respuestas correctas.'
         is_fictitious:
           type: boolean
         items:
@@ -3201,6 +4974,7 @@ components:
       - passed
       - passing_percent
       - question_count
+      - results_available_at
       - score_percent
       - settings
       - started_at
@@ -3373,6 +5147,12 @@ components:
           type: string
           format: date-time
           nullable: true
+        results_available_at:
+          type: string
+          format: date-time
+          nullable: true
+          description: 'Evaluaciones de un curso con los resultados al cerrar: hasta
+            esta hora no se ven la puntuación ni las respuestas correctas.'
         is_fictitious:
           type: boolean
       required:
@@ -3389,6 +5169,7 @@ components:
       - passed
       - passing_percent
       - question_count
+      - results_available_at
       - score_percent
       - settings
       - started_at
@@ -3729,6 +5510,551 @@ components:
       - message
       - target_id
       - target_type
+    CourseAssessment:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          $ref: '#/components/schemas/BilingualText'
+        description:
+          $ref: '#/components/schemas/BilingualText'
+        mode:
+          $ref: '#/components/schemas/AssessmentModeEnum'
+        kinds:
+          type: array
+          items:
+            $ref: '#/components/schemas/QuestionKindEnum'
+        system_codes:
+          type: array
+          items:
+            type: string
+        region_codes:
+          type: array
+          items:
+            type: string
+        asset:
+          allOf:
+          - $ref: '#/components/schemas/AttemptAsset'
+          nullable: true
+        question_count:
+          type: integer
+        time_limit_minutes:
+          type: integer
+          nullable: true
+        station_seconds:
+          type: integer
+          nullable: true
+        passing_percent:
+          type: integer
+          nullable: true
+      required:
+      - asset
+      - description
+      - id
+      - kinds
+      - mode
+      - passing_percent
+      - question_count
+      - region_codes
+      - station_seconds
+      - system_codes
+      - time_limit_minutes
+      - title
+    CourseAssessmentConfigRequest:
+      type: object
+      description: Configuración de una evaluación del curso (el mismo motor del laboratorio).
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+        kinds:
+          type: array
+          items:
+            $ref: '#/components/schemas/QuestionKindEnum'
+          minItems: 1
+        system_codes:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 64
+        region_codes:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 64
+        asset:
+          type: string
+          format: uuid
+          nullable: true
+        question_count:
+          type: integer
+          maximum: 100
+          minimum: 1
+        mode:
+          $ref: '#/components/schemas/AssessmentModeEnum'
+        time_limit_minutes:
+          type: integer
+          maximum: 300
+          minimum: 1
+          nullable: true
+        station_seconds:
+          type: integer
+          maximum: 600
+          minimum: 10
+          nullable: true
+        passing_percent:
+          type: integer
+          maximum: 100
+          minimum: 1
+          nullable: true
+      required:
+      - kinds
+      - title
+    CourseAssessmentConfigUpdateRequest:
+      type: object
+      description: Los mismos campos, todos opcionales (cambios parciales de la configuración).
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+        kinds:
+          type: array
+          items:
+            $ref: '#/components/schemas/QuestionKindEnum'
+          minItems: 1
+        system_codes:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 64
+        region_codes:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 64
+        asset:
+          type: string
+          format: uuid
+          nullable: true
+        question_count:
+          type: integer
+          maximum: 100
+          minimum: 1
+        mode:
+          $ref: '#/components/schemas/AssessmentModeEnum'
+        time_limit_minutes:
+          type: integer
+          maximum: 300
+          minimum: 1
+          nullable: true
+        station_seconds:
+          type: integer
+          maximum: 600
+          minimum: 10
+          nullable: true
+        passing_percent:
+          type: integer
+          maximum: 100
+          minimum: 1
+          nullable: true
+    CourseCounts:
+      type: object
+      properties:
+        students:
+          type: integer
+        teachers:
+          type: integer
+        items:
+          type: integer
+      required:
+      - items
+      - students
+      - teachers
+    CourseDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        code:
+          type: string
+        term:
+          type: string
+        status:
+          $ref: '#/components/schemas/CourseStatusEnum'
+        institution:
+          $ref: '#/components/schemas/InstitutionRef'
+        my_role:
+          nullable: true
+          description: |-
+            null para la administración institucional que no da el curso.
+
+            * `TEACHER` - Docente
+            * `STUDENT` - Estudiante
+          oneOf:
+          - $ref: '#/components/schemas/CourseRoleEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        counts:
+          $ref: '#/components/schemas/CourseCounts'
+        description:
+          type: string
+        join_enabled:
+          type: boolean
+        join_code:
+          type: string
+          nullable: true
+          description: Solo para los docentes y la administración.
+        teachers:
+          type: array
+          items:
+            $ref: '#/components/schemas/Person'
+        groups:
+          type: array
+          items:
+            $ref: '#/components/schemas/Group'
+          description: Al estudiante, solo el suyo.
+        my_group:
+          type: string
+          format: uuid
+          nullable: true
+        can_teach:
+          type: boolean
+        can_administer:
+          type: boolean
+        modules:
+          type: array
+          items:
+            $ref: '#/components/schemas/Module'
+      required:
+      - can_administer
+      - can_teach
+      - code
+      - counts
+      - description
+      - groups
+      - id
+      - institution
+      - join_code
+      - join_enabled
+      - modules
+      - my_group
+      - my_role
+      - status
+      - teachers
+      - term
+      - title
+    CourseFrequentError:
+      type: object
+      properties:
+        structure:
+          $ref: '#/components/schemas/CourseStructureName'
+        errors:
+          type: integer
+      required:
+      - errors
+      - structure
+    CourseItem:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        module:
+          type: string
+          format: uuid
+        position:
+          type: integer
+        kind:
+          $ref: '#/components/schemas/CourseItemKindEnum'
+        notes:
+          type: string
+          description: Indicaciones del docente.
+        available_from:
+          type: string
+          format: date-time
+          nullable: true
+        due_at:
+          type: string
+          format: date-time
+          nullable: true
+        max_attempts:
+          type: integer
+          nullable: true
+        results_visibility:
+          $ref: '#/components/schemas/ResultsVisibilityEnum'
+        group_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          readOnly: true
+        is_open:
+          type: boolean
+          readOnly: true
+        activity:
+          allOf:
+          - $ref: '#/components/schemas/ActivityRef'
+          nullable: true
+          readOnly: true
+        assessment:
+          allOf:
+          - $ref: '#/components/schemas/CourseAssessment'
+          nullable: true
+          readOnly: true
+      required:
+      - activity
+      - assessment
+      - available_from
+      - due_at
+      - group_ids
+      - id
+      - is_open
+      - kind
+      - max_attempts
+      - module
+      - notes
+      - position
+      - results_visibility
+    CourseItemCreateRequest:
+      type: object
+      properties:
+        module:
+          type: string
+          format: uuid
+        kind:
+          $ref: '#/components/schemas/CourseItemKindEnum'
+        activity_kind:
+          allOf:
+          - $ref: '#/components/schemas/LearningKindEnum'
+          description: |-
+            Actividades: su tipo.
+
+            * `LESSON` - Lección
+            * `TOUR` - Recorrido guiado
+            * `DISSECTION` - Disección guiada
+            * `CASE` - Caso clínico
+        activity_slug:
+          type: string
+          minLength: 1
+          description: 'Actividades: su identificador.'
+          pattern: ^[-a-zA-Z0-9_]+$
+        assessment:
+          allOf:
+          - $ref: '#/components/schemas/CourseAssessmentConfigRequest'
+          description: 'Evaluaciones: su configuración.'
+        notes:
+          type: string
+        available_from:
+          type: string
+          format: date-time
+          nullable: true
+        due_at:
+          type: string
+          format: date-time
+          nullable: true
+        max_attempts:
+          type: integer
+          maximum: 20
+          minimum: 1
+          nullable: true
+        results_visibility:
+          $ref: '#/components/schemas/ResultsVisibilityEnum'
+        groups:
+          type: array
+          items:
+            type: string
+            format: uuid
+      required:
+      - kind
+      - module
+    CourseItemKindEnum:
+      enum:
+      - ACTIVITY
+      - ASSESSMENT
+      type: string
+      description: |-
+        * `ACTIVITY` - Actividad de aprendizaje
+        * `ASSESSMENT` - Evaluación del curso
+    CourseKindCount:
+      type: object
+      properties:
+        kind:
+          $ref: '#/components/schemas/QuestionKindEnum'
+        answered:
+          type: integer
+        correct:
+          type: integer
+      required:
+      - answered
+      - correct
+      - kind
+    CourseRoleEnum:
+      enum:
+      - TEACHER
+      - STUDENT
+      type: string
+      description: |-
+        * `TEACHER` - Docente
+        * `STUDENT` - Estudiante
+    CourseStatistics:
+      type: object
+      properties:
+        students:
+          type: integer
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ItemStatistics'
+        by_kind:
+          type: array
+          items:
+            $ref: '#/components/schemas/CourseKindCount'
+        by_system:
+          type: array
+          items:
+            $ref: '#/components/schemas/NamedCount'
+        by_region:
+          type: array
+          items:
+            $ref: '#/components/schemas/NamedCount'
+        frequent_errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/CourseFrequentError'
+      required:
+      - by_kind
+      - by_region
+      - by_system
+      - frequent_errors
+      - items
+      - students
+    CourseStatisticsRow:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        status:
+          $ref: '#/components/schemas/CourseStatusEnum'
+        students:
+          type: integer
+        teachers:
+          type: integer
+        completion:
+          type: number
+          format: double
+          nullable: true
+          description: Porcentaje de elementos hechos.
+        average_score:
+          type: number
+          format: double
+          nullable: true
+      required:
+      - average_score
+      - completion
+      - id
+      - status
+      - students
+      - teachers
+      - title
+    CourseStatusEnum:
+      enum:
+      - DRAFT
+      - ACTIVE
+      - ARCHIVED
+      type: string
+      description: |-
+        * `DRAFT` - Borrador
+        * `ACTIVE` - Activo
+        * `ARCHIVED` - Archivado
+    CourseStructureName:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        name:
+          $ref: '#/components/schemas/BilingualText'
+      required:
+      - code
+      - id
+      - name
+    CourseSummary:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        code:
+          type: string
+        term:
+          type: string
+        status:
+          $ref: '#/components/schemas/CourseStatusEnum'
+        institution:
+          $ref: '#/components/schemas/InstitutionRef'
+        my_role:
+          nullable: true
+          description: |-
+            null para la administración institucional que no da el curso.
+
+            * `TEACHER` - Docente
+            * `STUDENT` - Estudiante
+          oneOf:
+          - $ref: '#/components/schemas/CourseRoleEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        counts:
+          $ref: '#/components/schemas/CourseCounts'
+      required:
+      - code
+      - counts
+      - id
+      - institution
+      - my_role
+      - status
+      - term
+      - title
+    CourseWriteRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        code:
+          type: string
+          maxLength: 40
+        term:
+          type: string
+          maxLength: 80
+        description:
+          type: string
+        status:
+          $ref: '#/components/schemas/CourseStatusEnum'
+        join_enabled:
+          type: boolean
+      required:
+      - title
     Dashboard:
       type: object
       properties:
@@ -3960,6 +6286,155 @@ components:
       - structure
       - text
       - type
+    GradeCell:
+      type: object
+      description: 'Estado de un estudiante en un elemento: actividad o evaluación.'
+      properties:
+        status:
+          type: string
+          description: 'Actividades: NOT_STARTED, IN_PROGRESS o COMPLETED.'
+        position:
+          type: integer
+          nullable: true
+        step_count:
+          type: integer
+          nullable: true
+        completed_at:
+          type: string
+          format: date-time
+          nullable: true
+        late:
+          type: boolean
+        attempts:
+          type: integer
+          description: Evaluaciones.
+        max_attempts:
+          type: integer
+          nullable: true
+        best_score:
+          type: number
+          format: double
+          nullable: true
+        passed:
+          type: boolean
+          nullable: true
+        last_attempt_at:
+          type: string
+          format: date-time
+          nullable: true
+        in_progress_attempt:
+          type: string
+          format: uuid
+          nullable: true
+        results_hidden:
+          type: boolean
+        results_available_at:
+          type: string
+          format: date-time
+          nullable: true
+    Gradebook:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/GradebookItem'
+        students:
+          type: array
+          items:
+            $ref: '#/components/schemas/GradebookRow'
+      required:
+      - items
+      - students
+    GradebookItem:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        kind:
+          $ref: '#/components/schemas/CourseItemKindEnum'
+        module:
+          type: string
+          format: uuid
+        title:
+          allOf:
+          - $ref: '#/components/schemas/BilingualText'
+          nullable: true
+        due_at:
+          type: string
+          format: date-time
+          nullable: true
+        group_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+      required:
+      - due_at
+      - group_ids
+      - id
+      - kind
+      - module
+      - title
+    GradebookRow:
+      type: object
+      properties:
+        user:
+          $ref: '#/components/schemas/UserRef'
+        group:
+          allOf:
+          - $ref: '#/components/schemas/GroupRef'
+          nullable: true
+        cells:
+          type: array
+          items:
+            $ref: '#/components/schemas/GradeCell'
+          description: Una por elemento; null si no va dirigido a su grupo.
+        done:
+          type: integer
+        total:
+          type: integer
+      required:
+      - cells
+      - done
+      - group
+      - total
+      - user
+    Group:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        student_count:
+          type: integer
+      required:
+      - id
+      - name
+      - student_count
+    GroupRef:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+      required:
+      - id
+      - name
+    GroupWriteRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+      required:
+      - name
     Health:
       type: object
       properties:
@@ -4058,6 +6533,150 @@ components:
       - lod
       - size_bytes
       - url
+    Institution:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        country:
+          type: string
+        website:
+          type: string
+        email_domains:
+          type: array
+          items:
+            type: string
+        is_active:
+          type: boolean
+        is_fictitious:
+          type: boolean
+        my_roles:
+          type: array
+          items:
+            $ref: '#/components/schemas/InstitutionRoleEnum'
+          description: Roles del usuario en la institución.
+      required:
+      - country
+      - email_domains
+      - id
+      - is_active
+      - is_fictitious
+      - my_roles
+      - name
+      - website
+    InstitutionRef:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        is_fictitious:
+          type: boolean
+      required:
+      - id
+      - is_fictitious
+      - name
+    InstitutionRoleEnum:
+      enum:
+      - STUDENT
+      - TEACHER
+      - INSTITUTION_ADMIN
+      type: string
+      description: |-
+        * `STUDENT` - Estudiante
+        * `TEACHER` - Docente
+        * `INSTITUTION_ADMIN` - Administrador institucional
+    InstitutionStatistics:
+      type: object
+      properties:
+        members:
+          $ref: '#/components/schemas/RoleCounts'
+        courses:
+          $ref: '#/components/schemas/StatusCounts'
+        students_enrolled:
+          type: integer
+          description: En cursos activos.
+        students_active:
+          type: integer
+          description: Con actividad reciente en el contenido de los cursos.
+        active_days:
+          type: integer
+        per_course:
+          type: array
+          items:
+            $ref: '#/components/schemas/CourseStatisticsRow'
+      required:
+      - active_days
+      - courses
+      - members
+      - per_course
+      - students_active
+      - students_enrolled
+    Invitation:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        institution:
+          $ref: '#/components/schemas/InstitutionRef'
+        email:
+          type: string
+          format: email
+        role:
+          $ref: '#/components/schemas/InstitutionRoleEnum'
+        status:
+          $ref: '#/components/schemas/InvitationStatusEnum'
+        invited_by:
+          allOf:
+          - $ref: '#/components/schemas/Person'
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+        expires_at:
+          type: string
+          format: date-time
+      required:
+      - created_at
+      - email
+      - expires_at
+      - id
+      - institution
+      - invited_by
+      - role
+      - status
+    InvitationCreateRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+        role:
+          $ref: '#/components/schemas/InstitutionRoleEnum'
+      required:
+      - email
+      - role
+    InvitationStatusEnum:
+      enum:
+      - PENDING
+      - ACCEPTED
+      - DECLINED
+      - REVOKED
+      - EXPIRED
+      type: string
+      description: |-
+        * `PENDING` - Pendiente
+        * `ACCEPTED` - Aceptada
+        * `DECLINED` - Rechazada
+        * `REVOKED` - Retirada
+        * `EXPIRED` - Caducada
     Isolation:
       type: object
       properties:
@@ -4079,6 +6698,63 @@ components:
       description: |-
         * `hide` - hide
         * `ghost` - ghost
+    ItemStatistics:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        kind:
+          $ref: '#/components/schemas/CourseItemKindEnum'
+        module:
+          type: string
+          format: uuid
+        title:
+          allOf:
+          - $ref: '#/components/schemas/BilingualText'
+          nullable: true
+        due_at:
+          type: string
+          format: date-time
+          nullable: true
+        group_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+        students:
+          type: integer
+        started:
+          type: integer
+        completed:
+          type: integer
+        average_score:
+          type: number
+          format: double
+          nullable: true
+        pass_rate:
+          type: number
+          format: double
+          nullable: true
+      required:
+      - completed
+      - due_at
+      - group_ids
+      - id
+      - kind
+      - module
+      - started
+      - students
+      - title
+    JoinRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 20
+      required:
+      - code
     KindCount:
       type: object
       properties:
@@ -4685,6 +7361,32 @@ components:
       - mastered
       - seen
       - studied
+    Member:
+      type: object
+      properties:
+        user:
+          $ref: '#/components/schemas/UserRef'
+        roles:
+          type: array
+          items:
+            $ref: '#/components/schemas/InstitutionRoleEnum'
+        joined_at:
+          type: string
+          format: date-time
+      required:
+      - joined_at
+      - roles
+      - user
+    MemberRoles:
+      type: object
+      properties:
+        roles:
+          type: array
+          items:
+            $ref: '#/components/schemas/InstitutionRoleEnum'
+          minItems: 1
+      required:
+      - roles
     Membership:
       type: object
       properties:
@@ -4695,6 +7397,93 @@ components:
       required:
       - code
       - is_primary
+    Module:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        description:
+          type: string
+        position:
+          type: integer
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CourseItem'
+      required:
+      - description
+      - id
+      - items
+      - position
+      - title
+    ModuleWriteRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+        position:
+          type: integer
+          minimum: 0
+      required:
+      - title
+    MyProgressEntry:
+      type: object
+      description: 'Estado de un estudiante en un elemento: actividad o evaluación.'
+      properties:
+        status:
+          type: string
+          description: 'Actividades: NOT_STARTED, IN_PROGRESS o COMPLETED.'
+        position:
+          type: integer
+          nullable: true
+        step_count:
+          type: integer
+          nullable: true
+        completed_at:
+          type: string
+          format: date-time
+          nullable: true
+        late:
+          type: boolean
+        attempts:
+          type: integer
+          description: Evaluaciones.
+        max_attempts:
+          type: integer
+          nullable: true
+        best_score:
+          type: number
+          format: double
+          nullable: true
+        passed:
+          type: boolean
+          nullable: true
+        last_attempt_at:
+          type: string
+          format: date-time
+          nullable: true
+        in_progress_attempt:
+          type: string
+          format: uuid
+          nullable: true
+        results_hidden:
+          type: boolean
+        results_available_at:
+          type: string
+          format: date-time
+          nullable: true
+        item:
+          type: string
+          format: uuid
+      required:
+      - item
     NameLanguageEnum:
       enum:
       - es
@@ -5208,6 +7997,107 @@ components:
           maxLength: 254
       required:
       - email
+    PatchedCourseItemUpdateRequest:
+      type: object
+      properties:
+        module:
+          type: string
+          format: uuid
+        position:
+          type: integer
+          minimum: 0
+        notes:
+          type: string
+        available_from:
+          type: string
+          format: date-time
+          nullable: true
+        due_at:
+          type: string
+          format: date-time
+          nullable: true
+        max_attempts:
+          type: integer
+          maximum: 20
+          minimum: 1
+          nullable: true
+        results_visibility:
+          $ref: '#/components/schemas/ResultsVisibilityEnum'
+        groups:
+          type: array
+          items:
+            type: string
+            format: uuid
+        assessment:
+          $ref: '#/components/schemas/CourseAssessmentConfigUpdateRequest'
+    PatchedCourseWriteRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        code:
+          type: string
+          maxLength: 40
+        term:
+          type: string
+          maxLength: 80
+        description:
+          type: string
+        status:
+          $ref: '#/components/schemas/CourseStatusEnum'
+        join_enabled:
+          type: boolean
+    PatchedGroupWriteRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+    PatchedMemberRolesRequest:
+      type: object
+      properties:
+        roles:
+          type: array
+          items:
+            $ref: '#/components/schemas/InstitutionRoleEnum'
+          minItems: 1
+    PatchedModuleWriteRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+        position:
+          type: integer
+          minimum: 0
+    PatchedStudentUpdateRequest:
+      type: object
+      properties:
+        group:
+          type: string
+          format: uuid
+          nullable: true
+    Person:
+      type: object
+      description: Nombre de un docente (lo ven también sus estudiantes; sin el correo).
+      properties:
+        id:
+          type: string
+          format: uuid
+        first_name:
+          type: string
+        last_name:
+          type: string
+      required:
+      - first_name
+      - id
+      - last_name
     PracticeSettingsRequest:
       type: object
       description: Ajustes de una práctica libre.
@@ -5562,6 +8452,14 @@ components:
         * `IN_REVIEW` - En revisión
         * `RESOLVED` - Resuelto
         * `REJECTED` - Rechazado
+    ResultsVisibilityEnum:
+      enum:
+      - IMMEDIATE
+      - AFTER_CLOSE
+      type: string
+      description: |-
+        * `IMMEDIATE` - Según el modo
+        * `AFTER_CLOSE` - Al cerrar la ventana
     RoleCodeEnum:
       enum:
       - STUDENT
@@ -5578,6 +8476,19 @@ components:
         * `ACADEMIC_REVIEWER` - Revisor académico
         * `INSTITUTION_ADMIN` - Administrador institucional
         * `SYSTEM_ADMIN` - Administrador del sistema
+    RoleCounts:
+      type: object
+      properties:
+        STUDENT:
+          type: integer
+        TEACHER:
+          type: integer
+        INSTITUTION_ADMIN:
+          type: integer
+      required:
+      - INSTITUTION_ADMIN
+      - STUDENT
+      - TEACHER
     Scene:
       type: object
       description: Escena del visor (ADR 0030). Las claves ausentes no cambian nada.
@@ -5744,6 +8655,19 @@ components:
       - frequent_errors
       - mastery
       - recent
+    StatusCounts:
+      type: object
+      properties:
+        DRAFT:
+          type: integer
+        ACTIVE:
+          type: integer
+        ARCHIVED:
+          type: integer
+      required:
+      - ACTIVE
+      - ARCHIVED
+      - DRAFT
     StepRequest:
       type: object
       properties:
@@ -6168,6 +9092,22 @@ components:
         * `MEMBRANE` - Membrana
         * `SPACE` - Espacio o cavidad
         * `COMPARTMENT` - Compartimento
+    Student:
+      type: object
+      properties:
+        user:
+          $ref: '#/components/schemas/UserRef'
+        group:
+          allOf:
+          - $ref: '#/components/schemas/Group'
+          nullable: true
+        joined_at:
+          type: string
+          format: date-time
+      required:
+      - group
+      - joined_at
+      - user
     SyncEventKindEnum:
       enum:
       - LESSON
@@ -6328,6 +9268,15 @@ components:
       - display_order
       - name
       - structure_count
+    TeacherAddRequest:
+      type: object
+      properties:
+        user:
+          type: string
+          format: uuid
+          description: Docente de la institución.
+      required:
+      - user
     TerminologyEntry:
       type: object
       properties:
@@ -6424,6 +9373,24 @@ components:
       - id
       - last_name
       - roles
+    UserRef:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        first_name:
+          type: string
+        last_name:
+          type: string
+        email:
+          type: string
+          format: email
+      required:
+      - email
+      - first_name
+      - id
+      - last_name
     Variant:
       type: object
       properties:

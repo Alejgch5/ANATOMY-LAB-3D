@@ -97,11 +97,17 @@ def start(
     options: dict[str, Any],
     assessment: Assessment | None = None,
     seed: int | None = None,
+    *,
+    deadline_cap: Any = None,
+    results_available_at: Any = None,
 ) -> Attempt:
     """Genera las preguntas y abre el intento.
 
     ``options`` son los ajustes ya validados (de una evaluación con ``settings_of`` o de una
     práctica libre): tipos, alcance, modelo, número de preguntas, modo, tiempos y umbral.
+    Las evaluaciones de un curso (ADR 0046) limitan el plazo con la fecha límite de su elemento
+    (``deadline_cap``) y pueden ocultar los resultados hasta una hora
+    (``results_available_at``).
     """
     asset: AnatomicalAsset | None = options.get("asset")
     fictitious = asset.is_fictitious if asset else bool(options.get("fictitious"))
@@ -122,6 +128,9 @@ def start(
     now = timezone.now()
     time_limit = options.get("time_limit_minutes")
     station_seconds = options.get("station_seconds")
+    deadline = now + timedelta(minutes=time_limit) if time_limit else None
+    if deadline_cap is not None:
+        deadline = min(deadline, deadline_cap) if deadline else deadline_cap
     with transaction.atomic():
         attempt = Attempt.objects.create(
             user=user,
@@ -141,7 +150,8 @@ def start(
             question_count=len(questions),
             passing_percent=options.get("passing_percent"),
             started_at=now,
-            deadline=now + timedelta(minutes=time_limit) if time_limit else None,
+            deadline=deadline,
+            results_available_at=results_available_at,
             is_fictitious=fictitious,
         )
         AttemptItem.objects.bulk_create(
@@ -267,9 +277,40 @@ def _close(attempt: Attempt, status: str, now) -> None:
     attempt.status = status
     attempt.finished_at = now
     attempt.correct_count = attempt.items.filter(is_correct=True).count()
-    attempt.save(update_fields=["status", "finished_at", "correct_count"])
+    fields = ["status", "finished_at", "correct_count"]
     if attempt.mode == AssessmentMode.EXAM:
-        _record_mastery(attempt.user, list(attempt.items.filter(answered_at__isnull=False)), now)
+        if attempt.results_hidden(now):
+            # Se registra al poder verse los resultados (release_results).
+            attempt.mastery_pending = True
+            fields.append("mastery_pending")
+        else:
+            _record_mastery(
+                attempt.user, list(attempt.items.filter(answered_at__isnull=False)), now
+            )
+    attempt.save(update_fields=fields)
+
+
+def release_results(now=None) -> int:
+    """Registra el dominio de los exámenes cuyos resultados ya se pueden ver.
+
+    Lo ejecuta periódicamente la tarea ``assessments.release_results``. Devuelve cuántos
+    intentos ha liberado.
+    """
+    now = now or timezone.now()
+    released = 0
+    pending = Attempt.objects.filter(mastery_pending=True, results_available_at__lte=now)
+    for attempt_id in pending.values_list("id", flat=True):
+        with transaction.atomic():
+            attempt = Attempt.objects.select_for_update().get(pk=attempt_id)
+            if not attempt.mastery_pending:
+                continue
+            _record_mastery(
+                attempt.user, list(attempt.items.filter(answered_at__isnull=False)), now
+            )
+            attempt.mastery_pending = False
+            attempt.save(update_fields=["mastery_pending"])
+            released += 1
+    return released
 
 
 def refresh(attempt: Attempt, now=None) -> Attempt:
@@ -373,6 +414,8 @@ def finish(user: Any, attempt_id: Any) -> Attempt:
 
 def feedback_visible(item: AttemptItem) -> bool:
     attempt = item.attempt
+    if attempt.results_hidden():
+        return False
     if attempt.status != AttemptStatus.IN_PROGRESS:
         return True
     return attempt.mode == AssessmentMode.PRACTICE and item.answered_at is not None
@@ -382,9 +425,16 @@ def feedback_visible(item: AttemptItem) -> bool:
 
 
 def counted_items(user: Any):
-    """Respuestas que cuentan: las de práctica y las de exámenes ya terminados."""
-    return AttemptItem.objects.filter(attempt__user=user, answered_at__isnull=False).filter(
-        Q(attempt__mode=AssessmentMode.PRACTICE) | ~Q(attempt__status=AttemptStatus.IN_PROGRESS)
+    """Respuestas que cuentan: las de práctica y las de exámenes ya terminados.
+
+    No cuentan las de los exámenes cuyos resultados todavía no se pueden ver (ADR 0046).
+    """
+    return (
+        AttemptItem.objects.filter(attempt__user=user, answered_at__isnull=False)
+        .filter(
+            Q(attempt__mode=AssessmentMode.PRACTICE) | ~Q(attempt__status=AttemptStatus.IN_PROGRESS)
+        )
+        .exclude(attempt__results_available_at__gt=timezone.now())
     )
 
 

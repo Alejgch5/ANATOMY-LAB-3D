@@ -20,6 +20,8 @@ urlpatterns = [
     path("assessments/", include("apps.assessments.urls")),
     path("offline/", include("apps.offline.urls")),
     path("references/", include("apps.references.urls")),
+    path("institutions/", include("apps.institutions.urls.institutions")),
+    path("courses/", include("apps.institutions.urls.courses")),
 ]
 
 if settings.API_DOCS_ENABLED:

@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: ANATOMY LAB 3D API
-  version: 1.9.0
+  version: 1.10.0
   description: 'API REST de ANATOMY LAB 3D. Todas las rutas usan el prefijo /api/v1/.
     Los errores siguen un formato uniforme: {code, detail, errors?}.'
 paths:
@@ -2831,6 +2831,45 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Health'
+          description: ''
+  /api/v1/health/live/:
+    get:
+      operationId: health_live
+      description: |-
+        El proceso responde (sin comprobar dependencias): para reiniciar un contenedor colgado.
+
+        No toca la base de datos ni Redis, así que no reinicia el backend cuando lo que falla es
+        una dependencia (ADR 0053).
+      summary: El proceso responde
+      tags:
+      - system
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Live'
+          description: ''
+  /api/v1/health/scheduler/:
+    get:
+      operationId: health_scheduler
+      description: 'Último latido de las tareas periódicas: 503 si es antiguo o no
+        hay (ADR 0053).'
+      summary: Tareas periódicas (beat y workers)
+      tags:
+      - system
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SchedulerHealth'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SchedulerHealth'
           description: ''
   /api/v1/institutions/:
     get:
@@ -7713,6 +7752,16 @@ components:
       - ends_on
       - includes_plus
       - starts_on
+    Live:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/HealthStatusEnum'
+        version:
+          type: string
+      required:
+      - status
+      - version
     LoginRequest:
       type: object
       properties:
@@ -9194,6 +9243,27 @@ components:
           type: integer
         labels:
           $ref: '#/components/schemas/LabelsEnum'
+    SchedulerHealth:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/HealthStatusEnum'
+        last_heartbeat:
+          type: string
+          format: date-time
+          nullable: true
+          description: 'Último latido de las tareas periódicas (null: ninguno).'
+        age_seconds:
+          type: number
+          format: double
+          nullable: true
+        max_age_seconds:
+          type: integer
+      required:
+      - age_seconds
+      - last_heartbeat
+      - max_age_seconds
+      - status
     SimulatedOutcomeRequest:
       type: object
       properties:

@@ -1,9 +1,9 @@
 # Pruebas
 
-> Estrategia y ejecución de las pruebas. Las cifras del inventario son de la última ejecución
-> completa en GitHub Actions: Fase 8, 22 de diciembre de 2026 (commit `11b3dda`, ejecución
-> 50980947127). Las de la app
-> móvil son de la Fase 7 (21 de diciembre de 2026, entorno de desarrollo): la Fase 8 no la cambia.
+> Estrategia y ejecución de las pruebas. Las cifras del inventario son de la Fase 10 (22 de
+> diciembre de 2026): las del backend y la web, de la ejecución local completa; las de la CI de
+> cada envío se anotan en el [informe de la Fase 10](reports/PHASE_10_REPORT.md). Las de la app
+> móvil son de la Fase 9, que es la última que la cambia.
 
 ## Principios
 
@@ -20,8 +20,8 @@
 
 | Suite                                    | Herramientas                                                         | Pruebas                                                                     | Cobertura                         | Umbral en la CI  |
 | ---------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------- | ---------------- |
-| Backend                                  | pytest, pytest-django, pytest-cov                                    | 530                                                                         | 97,29 %                           |
-| Web                                      | Vitest, React Testing Library, jsdom                                 | 289                                                                         | 96,57 % sentencias, 86,81 % ramas |
+| Backend                                  | pytest, pytest-django, pytest-cov                                    | 568                                                                         | 97,27 %                           |
+| Web                                      | Vitest, React Testing Library, jsdom                                 | 291                                                                         | 96,58 % sentencias, 86,82 % ramas |
 | Núcleo del visor                         | Vitest (Node, sin WebGL)                                             | 105                                                                         | 99,72 % sentencias, 93,9 % ramas  | Igual que la web |
 | Dominio compartido (`anatomy-domain`)    | Vitest (Node)                                                        | 15                                                                          | 97,19 % sentencias, 91,66 % ramas | Igual que la web |
 | Puente del visor móvil (`viewer-bridge`) | Vitest                                                               | 24                                                                          | 97,92 % sentencias, 97,47 % ramas | Igual que la web |
@@ -57,7 +57,9 @@
 | `core/test_health.py`                                | Estado con PostgreSQL y Redis reales y respuestas 503 ante fallos                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `core/test_errors.py`                                | Formato uniforme en 404, 405 y 500 (sin detalles internos), límite de paginación                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `core/test_audit.py`                                 | Auditoría: secretos ocultos y valores acotados                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `core/test_infrastructure.py`                        | Ajustes de prueba activos, tarea de Celery, esquema OpenAPI válido y completo, Swagger, administración, validaciones de los ajustes de producción (clave, hosts, `WEB_APP_URL` HTTPS, `DJANGO_NUM_PROXIES`, clave de Resend, remitente con dominio propio y cobro sin el proveedor simulado ni sin un proveedor real) y `check --deploy`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `core/test_infrastructure.py`                        | Ajustes de prueba activos, tarea de Celery, esquema OpenAPI válido y completo, Swagger, administración, validaciones de los ajustes de producción (clave, hosts, `WEB_APP_URL` HTTPS, `DJANGO_NUM_PROXIES`, clave de Resend, remitente con dominio propio y cobro sin el proveedor simulado ni sin un proveedor real), `check --deploy` (también con `--fail-level WARNING`) y, desde la Fase 10, lo de la imagen de producción: WhiteNoise y registros JSON, orden de los middleware, rutas de salud sin redirección, seguimiento de errores solo con DSN, `collectstatic` con los ajustes del build (manifiesto, huellas y gzip) y la ruta de la administración nunca en la raíz                                                                                                                                                                                                                                                                                                                           |
+| `core/test_observability.py`                         | Fase 10 (ADR 0053): identificador de petición (cabecera, entrante válido o no, en los registros), formato JSON, eventos de error sin datos personales ni secretos, opciones de privacidad del seguimiento de errores, salud de vida y del planificador (latido reciente, antiguo o ausente, caché caída) y la orden `healthcheck` (directa, con fallos y `--http` contra un servidor real)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `core/test_query_budget.py`                          | Fase 10: presupuesto de consultas SQL de los endpoints públicos y del curso; listar más resultados o tener más módulos y elementos no cuesta más consultas (sin N+1)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `core/test_mail.py`                                  | Adaptador de Resend sin red: cuerpo de la API (texto, HTML, copias, respuesta y cabeceras), autorización e `Idempotency-Key`, rechazo y caída de la red, adjuntos, clave y URL HTTPS obligatorias                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `accounts/test_verified_email_requirement.py`        | Verificación obligatoria al abrir el registro: desactivada en desarrollo, `403 email_not_verified` al guardar el progreso o reportar sin verificar, lectura permitida y cuentas verificadas sin restricciones                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | `review/test_review.py`                              | Revisión académica: estado por versión (pendiente, aprobada, devuelta, no aplicable), solo revisores con titulación, independencia de quien preparó la versión, observaciones y aspectos obligatorios, historial y auditoría, restricción de la base de datos, API (ficha, relaciones y actividades) y administración (lectura sin edición, formulario, historial de solo lectura, filtro)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
@@ -221,7 +223,8 @@ plataformas ([informe](reports/PHASE_7_REPORT.md)).
 1. La portada carga y el estado del sistema consulta el backend real.
 2. El tema y el idioma se aplican y se recuerdan al recargar.
 3. Recorrido de la cuenta: registro con aviso de verificación, sesión que sobrevive a la
-   recarga sin JWT en el almacenamiento, atributos de la cookie, **verificación del correo con
+   recarga sin JWT en el almacenamiento, atributos de la cookie y del indicador de sesión (que
+   se borran al cerrarla), **verificación del correo con
    el enlace recibido**, cierre de sesión, **contraseña olvidada con el enlace recibido**,
    redirección con `?next=`, la contraseña anterior ya no sirve e inicio de sesión con la
    nueva. Los enlaces se leen del buzón de desarrollo (`support/mail.ts`): en desarrollo,
@@ -366,8 +369,25 @@ pnpm e2e
 
 Variables de las E2E: `E2E_BASE_URL` (por defecto `http://localhost:5173`),
 `E2E_CHROMIUM_EXECUTABLE` (navegador ya instalado, opcional), `E2E_BROWSERS` (navegadores
-separados por comas: `chromium`, `firefox`, `webkit`; por defecto solo `chromium`) y
-`E2E_MAIL_DIR` (buzón de desarrollo; por defecto `apps/backend/tmp/emails`).
+separados por comas: `chromium`, `firefox`, `webkit`; por defecto solo `chromium`),
+`E2E_MAIL_DIR` (buzón de desarrollo; por defecto `apps/backend/tmp/emails`) y
+`E2E_FAIL_ON_CSP=1` (cada prueba falla si la página infringe la Content-Security-Policy: un
+evento `securitypolicyviolation` o un aviso de CSP en la consola).
+
+**Web de producción con su CSP** (Fase 10): con el stack de desarrollo en marcha, se construye
+la imagen web, se pone delante del mismo backend y se prueba con la CSP vigilada:
+
+```bash
+docker build --target production -f infrastructure/docker/web/Dockerfile -t anatomy-lab-3d/web:prod .
+```
+
+```bash
+docker run -d --name web-produccion --network anatomy-lab-3d_default -e BACKEND_UPSTREAM=backend:8000 -v "$PWD/apps/web/dev-assets:/usr/share/nginx/html/dev-assets:ro" -p 8080:8080 anatomy-lab-3d/web:prod
+```
+
+```bash
+E2E_BASE_URL=http://localhost:8080 E2E_FAIL_ON_CSP=1 pnpm --filter @anatomy-lab/e2e exec playwright test specs/viewer.spec.ts specs/accessibility.spec.ts
+```
 
 **Navegadores** (decisión del responsable del 13-12-2026): en local se prueba con Chromium; la
 CI de GitHub Actions ejecuta las mismas E2E en Chromium, Firefox y WebKit, cada uno en su
@@ -385,11 +405,13 @@ primer `docker compose up`: ver la limitación 2 de la [integración continua](#
 `.github/workflows/ci.yml` se ejecuta en cada push a `main`, en cada pull request y bajo
 demanda. Un push nuevo a la misma rama cancela la ejecución en curso.
 
-| Trabajo  | Pasos                                                                                                                                                                                                                                                        |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Backend  | PostgreSQL 17 y Redis 7 como servicios; Ruff (lint y formato); `check --fail-level WARNING`; migraciones pendientes; pytest con cobertura; esquema OpenAPI sin cambios pendientes                                                                            |
-| Frontend | Formato, lint, tipos, tipos de la API sin cambios pendientes, pruebas con cobertura de la web y del núcleo del visor, pruebas del cliente de la API y de las herramientas de activos, y build                                                                |
-| E2E      | Tras los dos anteriores: dependencias de las E2E y Chromium en el anfitrión, `docker compose up --build --wait`, datos ficticios, comprobación de que Vite sirve los módulos de la web, Playwright con WebGL por software, y registros y artefactos si falla |
+| Trabajo    | Pasos                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Backend    | PostgreSQL 17 y Redis 7 como servicios; Ruff (lint y formato); `check --fail-level WARNING`; migraciones pendientes; pytest con cobertura; esquema OpenAPI sin cambios pendientes                                                                                                                                                                                                                                                                                                                   |
+| Frontend   | Formato, lint, tipos, tipos de la API sin cambios pendientes, pruebas con cobertura de la web y del núcleo del visor, pruebas del cliente de la API y de las herramientas de activos, build y **presupuesto de tamaño de la web** (Fase 10)                                                                                                                                                                                                                                                         |
+| E2E        | Tras los dos anteriores: dependencias de las E2E y el navegador en el anfitrión, `docker compose up --build --wait`, datos ficticios y reales, comprobación de que Vite sirve los módulos de la web, Playwright con WebGL por software; después, la **imagen web de producción** delante del mismo backend y 45 pruebas (6 especificaciones) con la CSP vigilada; en Chromium, la **copia cifrada de la base de datos y su restauración** en otra vacía (ADR 0054); registros y artefactos si falla |
+| Producción | Tras backend y frontend (Fase 10): las dos imágenes de producción, el compose de producción con secretos ficticios de un solo uso, migraciones como paso aparte, servicios sanos, prueba de humo (`smoke-test.sh`), latido de las tareas periódicas y `check --deploy` dentro de la imagen                                                                                                                                                                                                          |
+| Seguridad  | Fase 10: gitleaks sobre todo el historial, pip-audit de las dependencias de Python y `pnpm audit --prod --audit-level high`                                                                                                                                                                                                                                                                                                                                                                         |
 
 `.github/workflows/mobile.yml` («App móvil (Android e iOS)», ADR 0044) se ejecuta en las pull
 requests que tocan la app, el backend o los paquetes, y en `main`:
@@ -499,6 +521,50 @@ solo para la CI, sin fusión automática.
      propia ejecución.
    - Por eso los scripts escriben en el registro del trabajo lo necesario para diagnosticar.
 
+## Rendimiento
+
+Fase 10. Lo que vigila la CI y las líneas base medidas el 22-12-2026 (el visor 3D tiene sus
+propias mediciones en [performance](performance/MEASUREMENT_PROTOCOL.md) y en los informes de
+las Fases 3 y 6).
+
+- **Consultas SQL** (`tests/core/test_query_budget.py`): los endpoints públicos hacen de 0 a 4
+  consultas y los del curso de 10 a 20; ninguno crece con los resultados, los módulos o los
+  elementos. Se comprobó que la prueba detecta una consulta N+1 introducida a propósito (27 → 45
+  consultas al crecer el curso).
+- **Tamaño de la web** (`pnpm --filter @anatomy-lab/web size`, en gzip, tras el build):
+
+  | Parte                                           | Medido    | Límite  |
+  | ----------------------------------------------- | --------- | ------- |
+  | Primera visita (JavaScript de entrada y CSS)    | 195,5 KiB | 215 KiB |
+  | Visor 3D (fragmento que se descarga al abrirlo) | 307,6 KiB | 340 KiB |
+  | JavaScript total                                | 508,0 KiB | 560 KiB |
+
+- **Lighthouse 12** (móvil simulado, imagen web de producción delante del backend de
+  desarrollo, Chromium 1243):
+
+  | Página      | Rendimiento | Accesibilidad | Buenas prácticas | SEO      | FCP   | LCP   | TBT    | CLS       |
+  | ----------- | ----------- | ------------- | ---------------- | -------- | ----- | ----- | ------ | --------- |
+  | `/`         | 96          | 100           | 100 (antes 96)   | 100 (91) | 2,1 s | 2,3 s | 80 ms  | 0         |
+  | `/atlas`    | 96          | 100           | 100 (96)         | 100 (91) | 2,1 s | 2,1 s | 50 ms  | 0,076     |
+  | `/learning` | 94          | 100           | 100 (96)         | 100 (91) | 2,2 s | 2,6 s | 110 ms | 0         |
+  | `/plans`    | 96 (87)     | 100           | 100 (96)         | 100 (91) | 2,2 s | 2,2 s | 90 ms  | 0 (0,192) |
+
+  Entre paréntesis, la primera medición. Se corrigieron el `401` de la web sin sesión (consola),
+  `robots.txt` (se servía `index.html`) y el salto del pie en `/plans` mientras cargan los planes.
+
+- **Carga de la API** (`scripts/perf/load_test.py`, rutas públicas con el contenido real de
+  2427 estructuras, compose de producción con 8 procesos de Gunicorn; todo, también el generador
+  de carga, en la misma máquina de 4 vCPU, con los límites de peticiones subidos solo para la
+  medición):
+
+  | Conexiones | Peticiones/s | p50    | p95    | p99    | Errores |
+  | ---------- | ------------ | ------ | ------ | ------ | ------- |
+  | 8          | 307          | 23 ms  | 58 ms  | 80 ms  | 0       |
+  | 32         | 209          | 110 ms | 410 ms | 625 ms | 0       |
+
+  Con 32 conexiones el servidor ya está saturado (la latencia crece y el rendimiento baja). Es
+  una línea base para dimensionar, no una prueba con tráfico real.
+
 ## Pendientes y propuestas
 
 | Pendiente                                                                                                                                                                               | Fase                                                                  |
@@ -507,5 +573,5 @@ solo para la CI, sin fusión automática.
 | Revisión con lectores de pantalla (NVDA, VoiceOver) y con usuarios; axe ya cubre lo automático (Fase 5)                                                                                 | Antes del lanzamiento                                                 |
 | Mediciones de rendimiento en dispositivos reales ([protocolo](performance/MEASUREMENT_PROTOCOL.md))                                                                                     | Faltan los dispositivos                                               |
 | Medir la app en dispositivos reales (memoria y FPS): el emulador y el simulador solo detectan regresiones (ADR 0044)                                                                    | Faltan los dispositivos de referencia                                 |
-| Pruebas de carga de la API                                                                                                                                                              | 10                                                                    |
+| Prueba de carga en _staging_ con el proveedor elegido (la línea base local está en [Rendimiento](#rendimiento))                                                                         | Al desplegar                                                          |
 | Ejecutar `scripts/verify-environment.ps1` en Windows 11                                                                                                                                 | Cierre de la Fase 1 (equipo)                                          |

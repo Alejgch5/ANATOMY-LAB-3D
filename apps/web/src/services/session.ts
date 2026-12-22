@@ -43,9 +43,25 @@ export function refreshSession(): Promise<AuthSession | null> {
   return refreshInFlight;
 }
 
+/**
+ * Indicador sin secreto que el backend pone junto a la cookie del refresh token (que la web no
+ * puede leer): si no está, no hay sesión que renovar.
+ */
+const SESSION_HINT = 'alab_has_session=1';
+
+export function hasSessionHint(): boolean {
+  return document.cookie.split(';').some((cookie) => cookie.trim() === SESSION_HINT);
+}
+
 /** Recupera la sesión al arrancar la aplicación (p. ej., tras recargar la página). */
 export async function bootstrapSession(): Promise<void> {
   if (useSessionStore.getState().status !== 'unknown') {
+    return;
+  }
+  // Sin sesión no se pregunta: una visita anónima no produce un 401 en la consola ni en los
+  // registros del servidor (ADR 0053).
+  if (!hasSessionHint()) {
+    useSessionStore.getState().clearSession();
     return;
   }
   try {

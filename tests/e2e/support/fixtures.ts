@@ -8,7 +8,44 @@ export { expect } from '@playwright/test';
  * la salida (visibles en el registro de la CI sin descargar artefactos) y los adjunta al
  * informe.
  */
-export const test = base.extend<{ browserDiagnostics: void }>({
+// Mensajes de consola de una infracción de la CSP en Chromium, Firefox y WebKit.
+const CSP_CONSOLE = /Content[ -]Security[ -]Policy/i;
+
+export const test = base.extend<{ browserDiagnostics: void; cspGuard: void }>({
+  /**
+   * Con E2E_FAIL_ON_CSP=1 (la web de producción servida por Nginx con su Content-Security-Policy,
+   * ADR 0052), la prueba falla si la página infringe la CSP: así se comprueba que la política no
+   * rompe nada (visor, decodificadores, workers) en cada navegador.
+   */
+  cspGuard: [
+    async ({ page }, use) => {
+      if (process.env.E2E_FAIL_ON_CSP !== '1') {
+        await use();
+        return;
+      }
+      await page.addInitScript(() => {
+        const violations: string[] = [];
+        Object.defineProperty(window, '__e2eCspViolations', { value: violations });
+        document.addEventListener('securitypolicyviolation', (event) => {
+          violations.push(`${event.violatedDirective} ← ${event.blockedURI || 'en línea'}`);
+        });
+      });
+      const consoleViolations: string[] = [];
+      page.on('console', (message) => {
+        if (CSP_CONSOLE.test(message.text())) consoleViolations.push(message.text());
+      });
+      await use();
+      const recorded = await page
+        .evaluate(() => (window as unknown as { __e2eCspViolations?: string[] }).__e2eCspViolations)
+        .catch(() => undefined);
+      const all = [...(recorded ?? []), ...consoleViolations];
+      if (all.length > 0) {
+        throw new Error(`La página infringe la Content-Security-Policy:\n${all.join('\n')}`);
+      }
+    },
+    { auto: true },
+  ],
+
   browserDiagnostics: [
     async ({ page }, use, testInfo) => {
       // Cuenta los borrados del lienzo WebGL (uno o más por fotograma pintado): permite saber,

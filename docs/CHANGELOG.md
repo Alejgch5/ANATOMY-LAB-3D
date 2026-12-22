@@ -2,9 +2,58 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 [versionado semántico](https://semver.org/lang/es/). La versión del contrato de la API
-(hoy `1.9.0`) se versiona por separado ([API_SPECIFICATION](API_SPECIFICATION.md)).
+(hoy `1.10.0`) se versiona por separado ([API_SPECIFICATION](API_SPECIFICATION.md)).
 
 ## [Sin publicar]
+
+### Fase 10: producción
+
+Producto preparado para el lanzamiento: imágenes de producción, seguridad, rendimiento,
+monitorización, copias de seguridad y documentación final. Contrato de la API 1.10.0,
+compatible ([informe de la Fase 10](reports/PHASE_10_REPORT.md)). **No se ha desplegado nada**:
+los proveedores, el dominio y los secretos los decide y crea el responsable.
+
+#### Añadido
+
+- **Imágenes de producción** ([ADR 0052](decisions/0052-imagenes-de-produccion.md)): backend con
+  Gunicorn y WhiteNoise (uid 10001, salud HTTP con `manage.py healthcheck --http`) y web con
+  Nginx sin privilegios (SPA, caché por tipo de archivo, `.glb` y `.wasm` con su tipo, proxy a
+  la API con `X-Request-ID` y cabeceras de seguridad con una **CSP estricta**).
+- **Compose de producción** para un servidor con Docker (`infrastructure/production/`): web,
+  backend, worker, `beat`, migraciones como paso de publicación y, con el perfil `autonomo`,
+  PostgreSQL y Redis; con su `.env.example` y la prueba de humo `smoke-test.sh`
+  ([ADR 0051](decisions/0051-produccion-topologia-y-proveedores.md)).
+- **Observabilidad** ([ADR 0053](decisions/0053-observabilidad.md)): registros JSON con
+  `request_id` (Django, Celery, Gunicorn y Nginx), cabecera `X-Request-ID`,
+  `GET /api/v1/health/live/`, `GET /api/v1/health/scheduler/` con la tarea `core.heartbeat` y
+  seguimiento de errores opcional con Sentry (`SENTRY_DSN`) sin datos personales.
+- **Copias de seguridad** ([ADR 0054](decisions/0054-copias-de-seguridad-y-restauracion.md)):
+  `scripts/backup/` (copia cifrada con age y subida opcional a otra cuenta S3, restauración solo
+  en una base de datos vacía y comparación de recuentos).
+- **CI**: trabajo «Producción» (imágenes, compose, migraciones, prueba de humo, latido y
+  `check --deploy`), trabajo «Seguridad» (gitleaks en todo el historial, pip-audit y
+  `pnpm audit`), E2E sobre la web de producción con la CSP vigilada (`E2E_FAIL_ON_CSP=1`),
+  copia y restauración en cada envío y presupuesto de tamaño de la web.
+- **Rendimiento**: presupuesto de consultas SQL de los endpoints principales
+  (`tests/core/test_query_budget.py`), `pnpm --filter @anatomy-lab/web size` y la prueba de
+  carga `scripts/perf/load_test.py`, con sus líneas base en [TESTING](TESTING.md#rendimiento).
+- `robots.txt` de la web.
+- Documentación: [DEPLOYMENT](DEPLOYMENT.md) reescrito como guía de despliegue y el
+  [manual de operación](OPERATIONS.md).
+
+#### Cambiado
+
+- La web solo renueva la sesión al arrancar si existe el **indicador** `alab_has_session` (sin
+  secreto) que el backend pone junto a la cookie del refresh token: una visita anónima ya no
+  produce un `401`. Quien tuviera una sesión abierta antes de esta versión tiene que volver a
+  entrar una vez.
+- El script que aplica el tema antes de pintar pasa de `index.html` a `/theme-init.js` (la CSP
+  no admite scripts en línea).
+- `DJANGO_ADMIN_URL` vacía equivale a `admin/`: la administración nunca se monta en la raíz.
+- Producción calla el aviso W021 de `check --deploy` solo mientras la precarga HSTS esté
+  desactivada, para que cualquier otro aviso haga fallar la comprobación.
+- La página de planes reserva el sitio de las tarjetas mientras cargan (sin saltos).
+- `sentry-sdk` 3.1 y `whitenoise` 6.12 en las dependencias del backend.
 
 ### Fase 9: modelo de negocio
 

@@ -1,0 +1,13 @@
+# Búsqueda de secretos en la CI (Fase 10): las reglas por defecto de gitleaks y una excepción
+# acotada a las contraseñas FICTICIAS de las pruebas del backend (no son secretos). Cualquier
+# otra coincidencia, en cualquier commit, hace fallar la CI.
+title = "ANATOMY LAB 3D"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Contraseñas FICTICIAS de las pruebas del backend"
+condition = "AND"
+paths = ['''(^|/)apps/backend/tests/.+\.py$''']
+regexes = ['''^(Clave-Ficticia-Larga-2026|Otra-Clave-Ficticia-2026)$''']

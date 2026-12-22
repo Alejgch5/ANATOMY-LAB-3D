@@ -1,6 +1,6 @@
 # Especificación de la API
 
-> API REST de ANATOMY LAB 3D, versión del contrato **1.9.0** (1.0.0 en la Fase 1; la Fase 2
+> API REST de ANATOMY LAB 3D, versión del contrato **1.10.0** (1.0.0 en la Fase 1; la Fase 2
 > añade el módulo anatómico, la Fase 3 el nombre de la estructura en cada nodo del
 > manifiesto, la Fase 4 el recuento de regiones con sus subregiones y el filtro de activos
 > por región con subregiones, la Fase 5 los correos de la cuenta, el aprendizaje, el
@@ -8,28 +8,30 @@
 > académica, la verificación obligatoria del correo, el laboratorio de evaluación, los casos
 > clínicos y las estructuras dominadas, la Fase 7 la sesión de la app nativa, los paquetes
 > sin conexión y la sincronización del progreso, la Fase 8 las instituciones, los cursos y las
-> evaluaciones del curso, y la Fase 9 los planes, las suscripciones, los pagos con un proveedor
-> por adaptador y las licencias institucionales, sin cambios incompatibles). La fuente de verdad es el
+> evaluaciones del curso, la Fase 9 los planes, las suscripciones, los pagos con un proveedor
+> por adaptador y las licencias institucionales, y la Fase 10 la salud de vida y de las tareas
+> periódicas y el identificador de petición, sin cambios incompatibles). La fuente de verdad es el
 > esquema OpenAPI que genera el backend: `packages/api-client/openapi/schema.yaml`. Este
 > documento explica las convenciones y resume los endpoints. Los ejemplos son respuestas
 > reales del entorno de desarrollo con datos ficticios.
 
 ## Convenciones
 
-| Aspecto                   | Convención                                                                                                                               |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Prefijo y versión         | `/api/v1/`. Un cambio incompatible exige `/api/v2/`; los compatibles suben la versión menor del contrato                                 |
-| Formato                   | JSON (UTF-8) en peticiones y respuestas; nombres de campo en `snake_case`                                                                |
-| Autenticación             | `Authorization: Bearer <access token>` (JWT, 10 minutos). El refresh token viaja en la cookie `httpOnly` `alab_refresh`                  |
-| Protección CSRF           | Los endpoints de `/api/v1/auth/` exigen `X-Requested-With: XMLHttpRequest`                                                               |
-| Permisos                  | Por defecto, autenticación obligatoria; los endpoints públicos lo declaran. Los permisos por rol se comprueban en el backend             |
-| Idioma                    | `Accept-Language: es` (por defecto) o `en` para los mensajes de `detail` y `errors`                                                      |
-| Fechas                    | ISO 8601 en UTC (`2026-12-08T03:09:57.642466Z`)                                                                                          |
-| Identificadores           | UUID para los recursos expuestos                                                                                                         |
-| Paginación                | `?page=N&page_size=M` (20 por defecto, máximo 100). Respuesta `{count, next, previous, results}`                                         |
-| Filtros                   | `django-filter` por campo, `?search=` y `?ordering=` en los listados que lo declaren                                                     |
-| Límites                   | Anónimos 120/min, autenticados 600/min, endpoints de inicio de sesión y registro 10/min (`429` con cabecera `Retry-After`)               |
-| Documentación interactiva | `/api/v1/docs/` (Swagger UI) y `/api/v1/schema/`, solo si `API_DOCS_ENABLED=true` (por defecto en desarrollo; desactivada en producción) |
+| Aspecto                   | Convención                                                                                                                                                                         |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Prefijo y versión         | `/api/v1/`. Un cambio incompatible exige `/api/v2/`; los compatibles suben la versión menor del contrato                                                                           |
+| Formato                   | JSON (UTF-8) en peticiones y respuestas; nombres de campo en `snake_case`                                                                                                          |
+| Autenticación             | `Authorization: Bearer <access token>` (JWT, 10 minutos). El refresh token viaja en la cookie `httpOnly` `alab_refresh`                                                            |
+| Protección CSRF           | Los endpoints de `/api/v1/auth/` exigen `X-Requested-With: XMLHttpRequest`                                                                                                         |
+| Permisos                  | Por defecto, autenticación obligatoria; los endpoints públicos lo declaran. Los permisos por rol se comprueban en el backend                                                       |
+| Idioma                    | `Accept-Language: es` (por defecto) o `en` para los mensajes de `detail` y `errors`                                                                                                |
+| Fechas                    | ISO 8601 en UTC (`2026-12-08T03:09:57.642466Z`)                                                                                                                                    |
+| Identificadores           | UUID para los recursos expuestos                                                                                                                                                   |
+| Paginación                | `?page=N&page_size=M` (20 por defecto, máximo 100). Respuesta `{count, next, previous, results}`                                                                                   |
+| Filtros                   | `django-filter` por campo, `?search=` y `?ordering=` en los listados que lo declaren                                                                                               |
+| Límites                   | Anónimos 120/min, autenticados 600/min, endpoints de inicio de sesión y registro 10/min (`429` con cabecera `Retry-After`)                                                         |
+| Identificador de petición | Cada respuesta lleva `X-Request-ID` (Fase 10). Si la petición trae uno seguro (hasta 64 caracteres `A-Z a-z 0-9 . _ : -`), se conserva; si no, se genera. Aparece en los registros |
+| Documentación interactiva | `/api/v1/docs/` (Swagger UI) y `/api/v1/schema/`, solo si `API_DOCS_ENABLED=true` (por defecto en desarrollo; desactivada en producción)                                           |
 
 ## Errores
 
@@ -93,6 +95,34 @@ mismo cuerpo si alguno falla. `Cache-Control: no-store`.
 }
 ```
 
+### `GET /api/v1/health/live/` (Fase 10, 1.10.0)
+
+Público y sin límite de peticiones: el proceso responde, sin consultar PostgreSQL ni Redis
+(para el reinicio automático de la plataforma). `Cache-Control: no-store`.
+
+```json
+{ "status": "ok", "version": "0.1.0" }
+```
+
+### `GET /api/v1/health/scheduler/` (Fase 10, 1.10.0)
+
+Público y sin límite de peticiones. `200` si el latido de las tareas periódicas (`core.heartbeat`,
+que `beat` programa cada minuto y ejecuta un worker) tiene menos de
+`SCHEDULER_MAX_AGE_SECONDS` (300 s); `503` si es más antiguo, si no hay ninguno o si Redis no
+responde. `Cache-Control: no-store`.
+
+```json
+{
+  "status": "ok",
+  "last_heartbeat": "2026-12-22T13:31:41.602268Z",
+  "age_seconds": 61.4,
+  "max_age_seconds": 300
+}
+```
+
+Las tres rutas de salud no se redirigen a HTTPS en producción: las usan las comprobaciones
+internas por HTTP ([OPERATIONS](OPERATIONS.md#señales-de-salud)).
+
 ### `POST /api/v1/auth/register/`
 
 Crea una cuenta con el rol `STUDENT` e inicia la sesión. Cabecera `X-Requested-With`
@@ -113,7 +143,11 @@ Respuesta `201`:
 
 ```http
 Set-Cookie: alab_refresh=eyJ...; expires=...; HttpOnly; Max-Age=604800; Path=/api/v1/auth/; SameSite=Strict
+Set-Cookie: alab_has_session=1; expires=...; Max-Age=604800; Path=/; SameSite=Strict
 ```
+
+`alab_has_session` (Fase 10) es un indicador sin secreto que la web puede leer: si no está, no
+hay sesión que renovar y la web no llama a `/auth/refresh/` al arrancar. No autoriza nada.
 
 ```json
 {
@@ -136,7 +170,7 @@ El registro envía el correo de verificación (desde 1.4.0; `email_verified` tam
 
 Errores: `400` (datos no válidos, contraseña débil o correo ya registrado), `403`, `429`.
 La contraseña necesita al menos 10 caracteres, no puede ser común, solo numérica ni
-parecida al correo o al nombre. En producción la cookie lleva además `Secure`.
+parecida al correo o al nombre. En producción las dos cookies llevan además `Secure`.
 
 ### `POST /api/v1/auth/login/`
 
@@ -146,13 +180,14 @@ la cookie. Errores: `400`, `401 invalid_credentials`, `403`, `429`.
 ### `POST /api/v1/auth/refresh/`
 
 Sin cuerpo. Usa la cookie, la invalida (rotación con lista negra) y devuelve un access token
-nuevo y otra cookie. Si la cookie falta o no es válida responde `401` y la borra. Un
-visitante sin sesión recibe este `401` al cargar la web: es el comportamiento esperado.
+nuevo y otra cookie. Si la cookie falta o no es válida responde `401` y borra las dos. Desde la
+Fase 10, la web solo lo llama si existe el indicador `alab_has_session`, así que un visitante
+sin sesión ya no recibe este `401` al cargarla.
 
 ### `POST /api/v1/auth/logout/`
 
-Sin cuerpo. Invalida el refresh token de la cookie y la borra. Idempotente: `204` también
-sin sesión. Error: `403` sin la cabecera.
+Sin cuerpo. Invalida el refresh token de la cookie y borra las dos cookies. Idempotente: `204`
+también sin sesión. Error: `403` sin la cabecera.
 
 ### `GET /api/v1/users/me/`
 

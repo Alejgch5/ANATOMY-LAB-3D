@@ -1,0 +1,129 @@
+# Producción en un VPS con Docker (forma A del ADR 0051) con las imágenes de producción
+# (ADR 0052). PostgreSQL y Redis administrados (recomendado): sus direcciones llegan en .env.
+# El perfil «autonomo» los añade como contenedores del mismo servidor.
+#
+#   cp .env.example .env            # y rellenar los secretos (nunca en el repositorio)
+#   docker compose --profile release run --rm migrate      # migraciones, antes de cada versión
+#   docker compose up -d --wait
+#
+# El TLS lo pone la CDN o un proxy delante del puerto de la web (WEB_PORT).
+name: anatomy-lab-3d-produccion
+
+x-backend: &backend
+  image: ${BACKEND_IMAGE:-anatomy-lab-3d/backend:prod}
+  env_file: .env
+  restart: unless-stopped
+  # Sistema de archivos de solo lectura, sin privilegios ni capacidades.
+  read_only: true
+  tmpfs:
+    - /tmp
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  depends_on:
+    db:
+      condition: service_healthy
+      required: false
+    redis:
+      condition: service_healthy
+      required: false
+
+services:
+  web:
+    image: ${WEB_IMAGE:-anatomy-lab-3d/web:prod}
+    restart: unless-stopped
+    environment:
+      BACKEND_UPSTREAM: backend:8000
+      # Origen de los modelos 3D (CDN), para la Content-Security-Policy.
+      ASSETS_ORIGIN: ${ASSETS_ORIGIN:-}
+    ports:
+      - '${WEB_PORT:-8080}:8080'
+    read_only: true
+    tmpfs:
+      - /tmp
+      # La configuración que genera Nginx al arrancar (uid 101: el usuario nginx).
+      - /etc/nginx/conf.d:uid=101,gid=101
+      - /var/cache/nginx:uid=101,gid=101
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  backend:
+    <<: *backend
+    # Gunicorn (CMD de la imagen) y su HEALTHCHECK (manage.py healthcheck --http).
+    expose:
+      - '8000'
+
+  worker:
+    <<: *backend
+    command: ['celery', '-A', 'config', 'worker', '--loglevel=INFO', '--concurrency=2']
+    healthcheck:
+      test: ['CMD', 'python', 'manage.py', 'healthcheck']
+      interval: 60s
+      timeout: 15s
+      retries: 3
+
+  # Una sola instancia: dos beat duplicarían las tareas periódicas.
+  beat:
+    <<: *backend
+    command:
+      [
+        'celery',
+        '-A',
+        'config',
+        'beat',
+        '--loglevel=INFO',
+        '--schedule',
+        '/tmp/celerybeat-schedule',
+      ]
+    healthcheck:
+      test: ['CMD', 'python', 'manage.py', 'healthcheck']
+      interval: 60s
+      timeout: 15s
+      retries: 3
+
+  # Paso de publicación: migraciones antes de arrancar una versión nueva (ADR 0052).
+  migrate:
+    <<: *backend
+    command: ['python', 'manage.py', 'migrate', '--noinput']
+    restart: 'no'
+    profiles: ['release']
+
+  # --- Perfil «autonomo»: PostgreSQL y Redis en el mismo servidor -------------------------------
+  db:
+    image: postgres:17-alpine
+    profiles: ['autonomo']
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    profiles: ['autonomo']
+    restart: unless-stopped
+    command: ['redis-server', '--appendonly', 'yes']
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres-data:
+  redis-data:

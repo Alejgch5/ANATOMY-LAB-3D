@@ -1216,6 +1216,49 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/health/live/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * El proceso responde
+         * @description El proceso responde (sin comprobar dependencias): para reiniciar un contenedor colgado.
+         *
+         *     No toca la base de datos ni Redis, así que no reinicia el backend cuando lo que falla es
+         *     una dependencia (ADR 0053).
+         */
+        get: operations["health_live"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/health/scheduler/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Tareas periódicas (beat y workers)
+         * @description Último latido de las tareas periódicas: 503 si es antiguo o no hay (ADR 0053).
+         */
+        get: operations["health_scheduler"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/institutions/": {
         parameters: {
             query?: never;
@@ -3155,6 +3198,10 @@ export interface components {
             ends_on: string | null;
             includes_plus: boolean;
         };
+        Live: {
+            status: components["schemas"]["HealthStatusEnum"];
+            version: string;
+        };
         LoginRequest: {
             /** Format: email */
             email: string;
@@ -3836,6 +3883,17 @@ export interface components {
             isolate?: components["schemas"]["Isolation"];
             dissection_level?: number;
             labels?: components["schemas"]["LabelsEnum"];
+        };
+        SchedulerHealth: {
+            status: components["schemas"]["HealthStatusEnum"];
+            /**
+             * Format: date-time
+             * @description Último latido de las tareas periódicas (null: ninguno).
+             */
+            last_heartbeat: string | null;
+            /** Format: double */
+            age_seconds: number | null;
+            max_age_seconds: number;
         };
         SimulatedOutcomeRequest: {
             outcome: components["schemas"]["OutcomeEnum"];
@@ -7020,6 +7078,52 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Health"];
+                };
+            };
+        };
+    };
+    health_live: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Live"];
+                };
+            };
+        };
+    };
+    health_scheduler: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchedulerHealth"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchedulerHealth"];
                 };
             };
         };

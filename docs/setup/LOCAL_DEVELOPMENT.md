@@ -426,27 +426,31 @@ El servidor de Vite reenvía `/api` a `API_PROXY_TARGET` (por defecto
 
 ## 7. Comandos habituales
 
-| Tarea                                 | Comando                                                                                              |
-| ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Comprobación completa del frontend    | `pnpm verify` (formato, lint, tipos, pruebas y build)                                                |
-| Pruebas de la web                     | `pnpm --filter @anatomy-lab/web test`                                                                |
-| Cobertura de la web                   | `pnpm --filter @anatomy-lab/web test:coverage`                                                       |
-| Pruebas del backend (Docker)          | `docker compose exec backend pytest`                                                                 |
-| Pruebas del backend (nativo)          | `cd apps\backend; pytest` (con `db` y `redis` en marcha)                                             |
-| Lint del backend                      | `ruff check .` y `ruff format --check .` en `apps/backend`                                           |
-| Comprobaciones de Django              | `python manage.py check --fail-level WARNING`                                                        |
-| Migraciones pendientes                | `python manage.py makemigrations --check --dry-run`                                                  |
-| Regenerar el contrato OpenAPI y tipos | Ver [API_SPECIFICATION](../API_SPECIFICATION.md#regenerar-el-contrato)                               |
-| Pruebas E2E (con el stack levantado)  | `pnpm --filter @anatomy-lab/e2e browsers:install` (una vez) y `pnpm e2e`                             |
-| Registros de un servicio              | `docker compose logs -f backend` (o `web`, `worker`, `db`, `redis`)                                  |
-| Consola de Django                     | `docker compose exec backend python manage.py shell`                                                 |
-| Consola de PostgreSQL                 | `docker compose exec db psql -U anatomy_lab -d anatomy_lab`                                          |
-| Comprobar Celery                      | `docker compose exec worker celery -A config inspect ping`                                           |
-| Datos ficticios de desarrollo         | `docker compose exec backend python manage.py seed_fictitious_content` (`--reset` para recrearlos)   |
-| Institución ficticia (Fase 8)         | `docker compose exec backend python manage.py seed_fictitious_institution` (`--reset`, `--password`) |
-| Pruebas del núcleo del visor 3D       | `pnpm --filter @anatomy-lab/viewer-core test` (`test:coverage` con umbral)                           |
-| Modelo ficticio y herramientas 3D     | `pnpm --filter @anatomy-lab/asset-tools test` / `generate:fictitious` / `inspect <archivo.glb>`      |
-| Registros del planificador            | `docker compose logs -f beat`                                                                        |
+| Tarea                                 | Comando                                                                                                                                                    |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Comprobación completa del frontend    | `pnpm verify` (formato, lint, tipos, pruebas y build)                                                                                                      |
+| Pruebas de la web                     | `pnpm --filter @anatomy-lab/web test`                                                                                                                      |
+| Cobertura de la web                   | `pnpm --filter @anatomy-lab/web test:coverage`                                                                                                             |
+| Pruebas del backend (Docker)          | `docker compose exec backend pytest`                                                                                                                       |
+| Pruebas del backend (nativo)          | `cd apps\backend; pytest` (con `db` y `redis` en marcha)                                                                                                   |
+| Lint del backend                      | `ruff check .` y `ruff format --check .` en `apps/backend`                                                                                                 |
+| Comprobaciones de Django              | `python manage.py check --fail-level WARNING`                                                                                                              |
+| Migraciones pendientes                | `python manage.py makemigrations --check --dry-run`                                                                                                        |
+| Regenerar el contrato OpenAPI y tipos | Ver [API_SPECIFICATION](../API_SPECIFICATION.md#regenerar-el-contrato)                                                                                     |
+| Pruebas E2E (con el stack levantado)  | `pnpm --filter @anatomy-lab/e2e browsers:install` (una vez) y `pnpm e2e`                                                                                   |
+| Registros de un servicio              | `docker compose logs -f backend` (o `web`, `worker`, `db`, `redis`)                                                                                        |
+| Consola de Django                     | `docker compose exec backend python manage.py shell`                                                                                                       |
+| Consola de PostgreSQL                 | `docker compose exec db psql -U anatomy_lab -d anatomy_lab`                                                                                                |
+| Comprobar Celery                      | `docker compose exec worker celery -A config inspect ping`                                                                                                 |
+| Datos ficticios de desarrollo         | `docker compose exec backend python manage.py seed_fictitious_content` (`--reset` para recrearlos)                                                         |
+| Institución ficticia (Fase 8)         | `docker compose exec backend python manage.py seed_fictitious_institution` (`--reset`, `--password`)                                                       |
+| Pruebas del núcleo del visor 3D       | `pnpm --filter @anatomy-lab/viewer-core test` (`test:coverage` con umbral)                                                                                 |
+| Modelo ficticio y herramientas 3D     | `pnpm --filter @anatomy-lab/asset-tools test` / `generate:fictitious` / `inspect <archivo.glb>`                                                            |
+| Registros del planificador            | `docker compose logs -f beat`                                                                                                                              |
+| Latido del planificador (Fase 10)     | <http://localhost:8000/api/v1/health/scheduler/> (`200` si `beat` y un worker funcionan)                                                                   |
+| Presupuesto de tamaño de la web       | `pnpm --filter @anatomy-lab/web build` y `pnpm --filter @anatomy-lab/web size`                                                                             |
+| Imágenes de producción (Fase 10)      | `docker build --target production -f infrastructure/docker/<backend o web>/Dockerfile ...` ([DEPLOYMENT](../DEPLOYMENT.md#forma-a-un-servidor-con-docker)) |
+| Web de producción con su CSP          | Ver «Web de producción con su CSP» en [TESTING](../TESTING.md#cómo-ejecutarlas)                                                                            |
 
 ## 8. Direcciones y servicios
 

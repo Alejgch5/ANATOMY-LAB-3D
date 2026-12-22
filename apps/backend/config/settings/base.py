@@ -29,13 +29,15 @@ if _ENV_FILE.is_file():
 APP_NAME = "ANATOMY LAB 3D"
 APP_VERSION = "0.5.0"
 # Versión del contrato OpenAPI de /api/v1/ (independiente de la versión de la app).
-API_CONTRACT_VERSION = "1.9.0"
+API_CONTRACT_VERSION = "1.10.0"
 
 # --- Núcleo --------------------------------------------------------------------
 DEBUG = env.bool("DJANGO_DEBUG", default=False)
 SECRET_KEY = env("DJANGO_SECRET_KEY", default="")
 ALLOWED_HOSTS: list[str] = env.list("DJANGO_ALLOWED_HOSTS", default=[])
-DJANGO_ADMIN_URL = env("DJANGO_ADMIN_URL", default="admin/")
+# Ruta de la administración. Vacía cuenta como ausente: montarla en la raíz haría que su vista
+# final redirigiera al inicio de sesión cualquier ruta, también la API.
+DJANGO_ADMIN_URL = (env("DJANGO_ADMIN_URL", default="").strip().strip("/") or "admin") + "/"
 API_DOCS_ENABLED = env.bool("API_DOCS_ENABLED", default=False)
 
 INSTALLED_APPS = [
@@ -69,6 +71,9 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    # Identificador de cada petición en los registros y en la respuesta (ADR 0053). El primero:
+    # también lo llevan las respuestas que corta otro middleware (p. ej., la redirección a HTTPS).
+    "apps.core.request_id.RequestIdMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -162,7 +167,13 @@ USE_TZ = True
 
 # --- Archivos estáticos ---------------------------------------------------------
 STATIC_URL = "static/"
-STATIC_ROOT = BASE_DIR / "staticfiles"
+STATIC_ROOT = env.path("DJANGO_STATIC_ROOT", default=BASE_DIR / "staticfiles")
+# En producción, WhiteNoise sirve los estáticos de la administración con huella y caché larga
+# (ADR 0052). Lo usan production.py y build.py (para recogerlos al construir la imagen).
+PRODUCTION_STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
+}
 
 # --- Django REST Framework --------------------------------------------------------
 THROTTLE_RATES = {
@@ -332,6 +343,8 @@ CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
 CELERY_TASK_ALWAYS_EAGER = False
 # Tareas periódicas (servicio "beat" de Docker Compose).
 CELERY_BEAT_SCHEDULE = {
+    # Latido de las tareas periódicas, que vigila /api/v1/health/scheduler/ (ADR 0053).
+    "core.heartbeat": {"task": "core.heartbeat", "schedule": 60.0},
     "accounts.flush-expired-tokens": {
         "task": "accounts.flush_expired_tokens",
         "schedule": crontab(hour=3, minute=17),
@@ -347,6 +360,9 @@ CELERY_BEAT_SCHEDULE = {
         "schedule": crontab(minute=23),
     },
 }
+
+# Sin un latido más reciente que esto (segundos), /api/v1/health/scheduler/ responde 503.
+SCHEDULER_MAX_AGE_SECONDS = env.int("SCHEDULER_MAX_AGE_SECONDS", default=5 * 60)
 
 # --- Correo y enlaces a la web --------------------------------------------------------------
 # Proveedor de producción: Resend (decisión del 13-12-2026), con el adaptador
@@ -404,11 +420,18 @@ BILLING_GRACE_DAYS = env.int("BILLING_GRACE_DAYS", default=7)
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
+    "filters": {"request_id": {"()": "apps.core.request_id.RequestIdFilter"}},
     "formatters": {
-        "standard": {"format": "%(asctime)s %(levelname)s [%(name)s] %(message)s"},
+        "standard": {"format": "%(asctime)s %(levelname)s [%(name)s] [%(request_id)s] %(message)s"},
+        # Producción: un objeto JSON por línea (ADR 0053).
+        "json": {"()": "apps.core.observability.JsonFormatter"},
     },
     "handlers": {
-        "console": {"class": "logging.StreamHandler", "formatter": "standard"},
+        "console": {
+            "class": "logging.StreamHandler",
+            "formatter": "standard",
+            "filters": ["request_id"],
+        },
     },
     "root": {"handlers": ["console"], "level": env("DJANGO_LOG_LEVEL", default="INFO")},
     "loggers": {

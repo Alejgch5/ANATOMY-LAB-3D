@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import indexHtml from '../../index.html?raw';
+import themeInit from '../../public/theme-init.js?raw';
 import { usePreferencesStore } from '../stores/preferencesStore';
 
-// Script en línea de index.html que aplica el tema y el idioma antes de pintar.
-const inlineScript = /<script>([\s\S]*?)<\/script>/.exec(indexHtml)?.[1] ?? '';
-
+// Script de index.html que aplica el tema y el idioma antes de pintar. Es un archivo y no un
+// script en línea: la Content-Security-Policy de producción no admite scripts en línea.
 function runInlineScript(): void {
-  // eslint-disable-next-line @typescript-eslint/no-implied-eval -- código propio de index.html
-  const run = new Function(inlineScript) as () => void;
+  // eslint-disable-next-line @typescript-eslint/no-implied-eval -- código propio de la web
+  const run = new Function(themeInit) as () => void;
   run();
 }
 
@@ -18,8 +18,13 @@ describe('script de arranque de index.html', () => {
     document.documentElement.lang = 'es';
   });
 
-  it('existe', () => {
-    expect(inlineScript).toContain('alab-preferences');
+  it('existe y se carga antes de pintar, sin scripts en línea', () => {
+    expect(themeInit).toContain('alab-preferences');
+    // Síncrono y en <head>: sin async ni defer, antes del primer pintado.
+    const head = /<head>([\s\S]*?)<\/head>/.exec(indexHtml)?.[1] ?? '';
+    expect(head).toContain('<script src="/theme-init.js"></script>');
+    // Ningún <script> con código dentro (la CSP los bloquearía).
+    expect(indexHtml).not.toMatch(/<script(?![^>]*\bsrc=)[^>]*>\s*\S/);
   });
 
   it('sin preferencias guardadas aplica el tema oscuro', () => {

@@ -15,3 +15,7 @@ psycopg[binary]>=3.3,<3.4
 celery[redis]>=5.7.0,<5.8
 redis>=5
 argon2-cffi>=25.1.0,<26
+# Producción (Fase 10): estáticos de la administración (ADR 0052) y seguimiento de errores
+# opcional, inactivo sin SENTRY_DSN (ADR 0053).
+whitenoise>=6.9,<7
+sentry-sdk>=3.1,<4

@@ -17,7 +17,7 @@ flowchart LR
   end
   PG[(PostgreSQL 17)]
   RD[(Redis 7<br/>caché, límites, broker)]
-  S3[(Almacenamiento S3 compatible<br/>+ CDN<br/><i>Fase 10; en desarrollo, /dev-assets</i>)]
+  S3[(Almacenamiento S3 compatible<br/>+ CDN<br/><i>en desarrollo, /dev-assets</i>)]
 
   W -- "/api (mismo origen)" --> API
   M -- "/api (sesión nativa)" --> API
@@ -36,8 +36,17 @@ flowchart LR
 - **Contrato explícito:** el backend exporta el esquema OpenAPI y los clientes generan sus
   tipos a partir de él ([ADR 0006](decisions/0006-contrato-openapi-cliente-generado.md)).
 - **Mismo origen en la web:** el navegador habla siempre con el origen de la web; en
-  desarrollo, Vite reenvía `/api` a Django, y en producción lo hará el proxy inverso o la
-  CDN. Así la cookie del refresh token es de primera parte y no hace falta CORS.
+  desarrollo, Vite reenvía `/api` a Django, y en producción lo hace el Nginx de la imagen web
+  (o la regla equivalente de la CDN; [ADR 0052](decisions/0052-imagenes-de-produccion.md)). Así
+  la cookie del refresh token es de primera parte y no hace falta CORS.
+- **Producción** (Fase 10, [DEPLOYMENT](DEPLOYMENT.md)): dos imágenes de contenedor, la del
+  backend (Gunicorn; la misma para el worker y `beat`) y la de la web (Nginx con la SPA, la CSP y
+  el proxy a la API), configuradas solo con variables de entorno. Sin desplegar: el proveedor lo
+  elige el responsable ([ADR 0051](decisions/0051-produccion-topologia-y-proveedores.md)).
+- **Observabilidad** ([ADR 0053](decisions/0053-observabilidad.md)): el primer middleware asigna
+  a cada petición un `X-Request-ID` que acompaña a todos sus registros (JSON en producción);
+  la salud tiene tres niveles: vida (`/health/live/`), dependencias (`/health/`) y tareas
+  periódicas (`/health/scheduler/`, con el latido de `beat`).
 
 ## Backend (`apps/backend`)
 
@@ -176,7 +185,7 @@ sequenceDiagram
   participant N as Navegador (web)
   participant A as API Django
   N->>A: POST /api/v1/auth/login/ (X-Requested-With)
-  A-->>N: 200 {access, access_expires_in, user} + Set-Cookie alab_refresh (httpOnly, SameSite=Strict, Path=/api/v1/auth/)
+  A-->>N: 200 {access, access_expires_in, user} + Set-Cookie alab_refresh (httpOnly, SameSite=Strict, Path=/api/v1/auth/) y alab_has_session=1 (sin secreto)
   N->>A: GET /api/v1/users/me/ (Authorization: Bearer access)
   A-->>N: 200 usuario
   Note over N: Al caducar el access token (10 min)
@@ -185,6 +194,10 @@ sequenceDiagram
   A-->>N: 200 nuevo access + nueva cookie (la anterior pasa a la lista negra)
   N->>A: Repite la petición original con el nuevo token
 ```
+
+Al arrancar (p. ej., tras recargar), la web solo pide `/auth/refresh/` si existe el indicador
+`alab_has_session`, que el backend pone y borra junto a la cookie del refresh token (Fase 10):
+una visita anónima no produce un `401`.
 
 Detalle y alternativas en [ADR 0004](decisions/0004-jwt-access-en-memoria-refresh-en-cookie.md).
 
@@ -333,4 +346,5 @@ ANATOMY-LAB-3D/
 | ---------- | ----------------------------- | ------------------------------------------------------------------------------- |
 | Desarrollo | `config.settings.development` | Docker Compose o modo híbrido ([LOCAL_DEVELOPMENT](setup/LOCAL_DEVELOPMENT.md)) |
 | Pruebas    | `config.settings.test`        | pytest local y en CI (PostgreSQL y Redis reales)                                |
-| Producción | `config.settings.production`  | Fase 10 ([DEPLOYMENT](DEPLOYMENT.md)); exige secretos y HTTPS                   |
+| Producción | `config.settings.production`  | Imágenes de producción ([DEPLOYMENT](DEPLOYMENT.md)); exige secretos y HTTPS    |
+| Build      | `config.settings.build`       | Solo `collectstatic` al construir la imagen del backend (sin secretos)          |

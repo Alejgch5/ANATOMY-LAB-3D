@@ -43,6 +43,14 @@ test('recorrido de la cuenta: registro, verificación del correo, sesión, cierr
       sameSite: 'Strict',
       path: '/api/v1/auth/',
     });
+    // Con ella, el indicador sin secreto que la web lee para no preguntar si no hay sesión.
+    const sessionHint = (await context.cookies()).find(({ name }) => name === 'alab_has_session');
+    expect(sessionHint).toMatchObject({
+      value: '1',
+      httpOnly: false,
+      sameSite: 'Strict',
+      path: '/',
+    });
   });
 
   await test.step('verificación del correo con el enlace recibido', async () => {
@@ -61,6 +69,7 @@ test('recorrido de la cuenta: registro, verificación del correo, sesión, cierr
     await expect(page.getByRole('link', { name: 'Iniciar sesión' })).toBeVisible();
     const cookies = await context.cookies();
     expect(cookies.find(({ name }) => name === 'alab_refresh')).toBeUndefined();
+    expect(cookies.find(({ name }) => name === 'alab_has_session')).toBeUndefined();
   });
 
   await test.step('contraseña olvidada: enlace por correo y contraseña nueva', async () => {

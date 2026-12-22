@@ -1,5 +1,6 @@
 """Celery, OpenAPI, administración y configuración de producción."""
 
+import json
 import os
 import subprocess
 import sys
@@ -199,3 +200,129 @@ def test_production_refuses_simulated_payments_and_charging_without_a_real_provi
     result = run_production_check(**{**CONFIGURED, **billing})
     assert result.returncode != 0
     assert message in result.stderr
+
+
+def run_production_python(code: str, **env_overrides: str) -> subprocess.CompletedProcess[str]:
+    """Ejecuta ``code`` con los ajustes de producción ya cargados (Django configurado)."""
+    env = {
+        key: value
+        for key, value in os.environ.items()
+        if not key.startswith(("DJANGO_", "SENTRY_", "BILLING_", "WEB_APP_URL", "RESEND_"))
+    }
+    env.update(
+        {
+            "DJANGO_SETTINGS_MODULE": "config.settings.production",
+            "DJANGO_ENV_FILE": str(BACKEND_DIR / "no-existe.env"),
+            **CONFIGURED,
+            **env_overrides,
+        }
+    )
+    script = "import django, json\ndjango.setup()\nfrom django.conf import settings\n" + code
+    return subprocess.run(  # noqa: S603 (código fijo de las propias pruebas)
+        [sys.executable, "-c", script],
+        cwd=BACKEND_DIR,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def test_production_serves_admin_static_files_with_whitenoise_and_logs_json() -> None:
+    result = run_production_python(
+        "print(json.dumps({'storage': settings.STORAGES['staticfiles']['BACKEND'],"
+        " 'middleware': settings.MIDDLEWARE[:3],"
+        " 'formatter': settings.LOGGING['handlers']['console']['formatter'],"
+        " 'exempt': settings.SECURE_REDIRECT_EXEMPT}))"
+    )
+    assert result.returncode == 0, result.stderr
+    data = json.loads(result.stdout)
+    assert data["storage"] == "whitenoise.storage.CompressedManifestStaticFilesStorage"
+    assert data["middleware"] == [
+        "apps.core.request_id.RequestIdMiddleware",
+        "django.middleware.security.SecurityMiddleware",
+        "whitenoise.middleware.WhiteNoiseMiddleware",
+    ]
+    assert data["formatter"] == "json"
+    # La salud interna (contenedor, plataforma) no se redirige a HTTPS.
+    assert data["exempt"] == [r"^api/v1/health/"]
+
+
+def test_production_turns_error_tracking_on_only_with_a_dsn() -> None:
+    probe = "import sentry_sdk\nprint(sentry_sdk.get_client().is_active())"
+    without = run_production_python(probe)
+    assert without.returncode == 0, without.stderr
+    assert without.stdout.strip() == "False"
+    with_dsn = run_production_python(
+        probe, SENTRY_DSN="https://clave-publica@errores.example.invalid/1"
+    )
+    assert with_dsn.returncode == 0, with_dsn.stderr
+    assert with_dsn.stdout.strip() == "True"
+    assert (
+        run_production_check(
+            **{**CONFIGURED, "SENTRY_DSN": "https://clave-publica@errores.example.invalid/1"}
+        ).returncode
+        == 0
+    )
+
+
+def test_the_image_build_collects_hashed_and_compressed_static_files(tmp_path) -> None:
+    # Lo que hace el Dockerfile de producción (ADR 0052), sin base de datos ni secretos.
+    env = {key: value for key, value in os.environ.items() if not key.startswith("DJANGO_")}
+    env.update(
+        {
+            "DJANGO_SETTINGS_MODULE": "config.settings.build",
+            "DJANGO_ENV_FILE": str(BACKEND_DIR / "no-existe.env"),
+            "DJANGO_STATIC_ROOT": str(tmp_path),
+        }
+    )
+    result = subprocess.run(
+        [sys.executable, "manage.py", "collectstatic", "--noinput"],
+        cwd=BACKEND_DIR,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    manifest = json.loads((tmp_path / "staticfiles.json").read_text())
+    hashed = manifest["paths"]["admin/css/base.css"]
+    assert hashed != "admin/css/base.css"
+    assert (tmp_path / hashed).exists()
+    assert (tmp_path / f"{hashed}.gz").exists()
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [("", "admin/"), ("  ", "admin/"), ("/gestion-9x/", "gestion-9x/"), ("panel", "panel/")],
+)
+def test_a_blank_admin_url_never_mounts_the_admin_at_the_root(value, expected) -> None:
+    # Montada en la raíz, su vista final redirigiría la API al inicio de sesión.
+    result = run_production_python("print(settings.DJANGO_ADMIN_URL)", DJANGO_ADMIN_URL=value)
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == expected
+
+
+def test_production_deploy_checks_pass_at_warning_level() -> None:
+    # W021 (sin precarga HSTS) es una decisión; cualquier otro aviso haría fallar.
+    env = {
+        key: value
+        for key, value in os.environ.items()
+        if not key.startswith(("DJANGO_", "SENTRY_", "BILLING_", "WEB_APP_URL", "RESEND_"))
+    }
+    env.update(
+        {
+            "DJANGO_SETTINGS_MODULE": "config.settings.production",
+            "DJANGO_ENV_FILE": str(BACKEND_DIR / "no-existe.env"),
+            **CONFIGURED,
+        }
+    )
+    result = subprocess.run(
+        [sys.executable, "manage.py", "check", "--deploy", "--fail-level", "WARNING"],
+        cwd=BACKEND_DIR,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr

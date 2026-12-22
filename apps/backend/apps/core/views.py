@@ -1,5 +1,8 @@
 """Vistas transversales: estado del servicio y manejadores de error de Django."""
 
+import logging
+
+from django.conf import settings
 from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.utils.translation import gettext as _
 from django.views import defaults
@@ -11,7 +14,10 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .health import run_health_checks
-from .serializers import HealthSerializer
+from .scheduler import SchedulerReport, scheduler_report
+from .serializers import HealthSerializer, LiveSerializer, SchedulerHealthSerializer
+
+logger = logging.getLogger(__name__)
 
 
 class HealthView(APIView):
@@ -38,6 +44,68 @@ class HealthView(APIView):
             status.HTTP_200_OK if report.is_healthy else status.HTTP_503_SERVICE_UNAVAILABLE
         )
         response = Response(HealthSerializer(report).data, status=http_status)
+        response["Cache-Control"] = "no-store"
+        return response
+
+
+class LiveView(APIView):
+    """El proceso responde (sin comprobar dependencias): para reiniciar un contenedor colgado.
+
+    No toca la base de datos ni Redis, así que no reinicia el backend cuando lo que falla es
+    una dependencia (ADR 0053).
+    """
+
+    authentication_classes = ()
+    permission_classes = (AllowAny,)
+    throttle_classes = ()
+
+    @extend_schema(
+        operation_id="health_live",
+        summary="El proceso responde",
+        tags=["system"],
+        auth=[],
+        responses={200: LiveSerializer},
+    )
+    def get(self, request: Request) -> Response:
+        response = Response({"status": "ok", "version": settings.APP_VERSION})
+        response["Cache-Control"] = "no-store"
+        return response
+
+
+class SchedulerHealthView(APIView):
+    """Último latido de las tareas periódicas: 503 si es antiguo o no hay (ADR 0053)."""
+
+    authentication_classes = ()
+    permission_classes = (AllowAny,)
+    throttle_classes = ()
+
+    @extend_schema(
+        operation_id="health_scheduler",
+        summary="Tareas periódicas (beat y workers)",
+        tags=["system"],
+        auth=[],
+        responses={200: SchedulerHealthSerializer, 503: SchedulerHealthSerializer},
+    )
+    def get(self, request: Request) -> Response:
+        try:
+            report = scheduler_report()
+        except Exception:
+            logger.exception("Health check: no se pudo leer el latido de las tareas periódicas.")
+            report = SchedulerReport(
+                last_heartbeat=None,
+                age_seconds=None,
+                max_age_seconds=settings.SCHEDULER_MAX_AGE_SECONDS,
+            )
+        data = {
+            "status": report.status,
+            "last_heartbeat": report.last_heartbeat,
+            "age_seconds": report.age_seconds,
+            "max_age_seconds": report.max_age_seconds,
+        }
+        http_status = (
+            status.HTTP_200_OK if report.is_healthy else status.HTTP_503_SERVICE_UNAVAILABLE
+        )
+        response = Response(SchedulerHealthSerializer(data).data, status=http_status)
         response["Cache-Control"] = "no-store"
         return response
 

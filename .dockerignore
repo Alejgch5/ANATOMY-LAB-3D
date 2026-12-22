@@ -1,9 +1,23 @@
-# Contexto de construcción de la imagen web (raíz del repositorio).
-# Lista blanca: la imagen de desarrollo solo necesita los manifiestos de pnpm;
-# el código se monta como volumen en tiempo de ejecución.
+# Contexto de construcción de las imágenes de la web (raíz del repositorio).
+# Lista blanca. La imagen de desarrollo solo usa los manifiestos de pnpm (el código se monta
+# como volumen); la de producción (ADR 0052) construye la web con sus paquetes.
 *
 !package.json
 !pnpm-workspace.yaml
 !pnpm-lock.yaml
-!apps/web/package.json
-!packages/*/package.json
+!.pnpmfile.cjs
+!tsconfig.base.json
+!apps/*/package.json
+!tests/*/package.json
+!tools/*/package.json
+!apps/web/
+!packages/
+!infrastructure/docker/web/nginx/
+# Nunca: dependencias instaladas, builds, informes, entornos locales ni los modelos 3D de
+# desarrollo (no forman parte del build).
+**/node_modules
+**/dist
+**/coverage
+**/.env
+**/.env.*
+apps/web/dev-assets

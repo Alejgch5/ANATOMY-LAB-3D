@@ -219,6 +219,8 @@ y este informe.
 | `bd2e157` | 50997248831 | App móvil: Android, 6 de 8 flujos. Fallaron «Arranque y pestañas» y «Registro y actividad guiada»: la lista de Aprender decía «sin conexión» porque el cliente con sesión fallaba en el dispositivo (corregido en `a792245`). iOS, cancelado por el envío siguiente                                                                                                                                                                                                                                                                                                                                                |
 | `a792245` | 51006274128 | **Todo en verde**: backend (530 pruebas, 97,30 %), frontend (web 289 pruebas, 96,57 % y 86,85 %) y E2E en los tres navegadores (55 de 55 en cada uno)                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `a792245` | 51006273939 | App móvil: **Android, 8 de 8 flujos** (memoria con el visor: app 135 MB y WebView 75 MB con el modelo ficticio; app 190 MB y WebView 213 MB con el cuerpo humano). iOS, **6 de 8**: fallaron «Sin conexión con el servidor» y «Reconexión y sincronización». El flujo tocaba el recorrido, la última fila de Aprender, y en el simulador su centro caía bajo la barra de pestañas (la marca Plus nueva alarga una fila de la lista): el toque iba a la pestaña. La segunda depende del progreso de la primera. El flujo ahora desplaza la fila al centro antes de tocarla (corregido en el commit de este informe) |
+| `373cdd1` | 51016594152 | **Todo en verde**: backend (530 pruebas, 97,30 %), frontend (web 289 pruebas, 96,57 % de sentencias y 86,89 % de ramas) y E2E en Chromium, Firefox y WebKit (55 de 55 en cada uno)                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `373cdd1` | 51016594331 | App móvil: **Android, 8 de 8 flujos** (PSS con el visor: app 134 MB y WebView 75 MB con el modelo ficticio; app 190 MB y WebView 213 MB con el cuerpo humano) e **iOS, 8 de 8** (primera ejecución completa de iOS desde la Fase 7; memoria: app 316 MB y WebKit 304 MB con el modelo ficticio; app 286 MB y WebKit 509 MB con el cuerpo humano)                                                                                                                                                                                                                                                                   |
 
 ## Hallazgos
 
@@ -324,8 +326,9 @@ Fase 10 (producción).
 
 ## Estado de la CI
 
-- CI principal de `a792245`: en verde (backend, frontend y E2E en los tres navegadores).
-- App móvil de `a792245`: Android pasa los 8 flujos; iOS, 6 de 8 por un toque del flujo bajo la
-  barra de pestañas (corregido en el commit de este informe, que vuelve a lanzar los dos).
-- El commit de este informe vuelve a lanzar las dos ejecuciones: cambia la documentación y dos
-  flujos de Maestro, no el código.
+- **Resultado final, commit `373cdd1`** (anotado en la Fase 10): CI principal en verde (backend,
+  frontend y E2E en los tres navegadores) y app móvil en verde en las dos plataformas: Android
+  8 de 8 e iOS 8 de 8.
+- Historial: en `a792245` iOS pasó 6 de 8 por un toque del flujo bajo la barra de pestañas;
+  `373cdd1` (el commit de este informe) lo corrigió con `scrollUntilVisible` y el toque por
+  identificador.

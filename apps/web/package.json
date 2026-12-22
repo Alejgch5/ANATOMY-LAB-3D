@@ -13,7 +13,8 @@
     "typecheck": "tsc -b --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "size": "node scripts/check-bundle-size.mjs"
   },
   "dependencies": {
     "@anatomy-lab/anatomy-domain": "workspace:*",

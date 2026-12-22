@@ -90,7 +90,17 @@ export function PlansPage() {
       {plans.data?.billing.simulated ? (
         <Alert tone="info">{t('billing.page.simulated')}</Alert>
       ) : null}
-      {plans.isPending ? <Spinner label={t('common.loading')} /> : null}
+      {plans.isPending ? (
+        <>
+          <Spinner label={t('common.loading')} />
+          {/* Reserva el sitio de las tres tarjetas: el pie no salta al llegar los planes. */}
+          <ul className="grid gap-6 lg:grid-cols-3" aria-hidden="true">
+            {[0, 1, 2].map((index) => (
+              <li key={index} className="min-h-96 rounded-2xl border border-border" />
+            ))}
+          </ul>
+        </>
+      ) : null}
       {plans.isError ? <Alert tone="error">{describeError(plans.error, t)}</Alert> : null}
       {plans.data ? (
         <ul className="grid gap-6 lg:grid-cols-3">

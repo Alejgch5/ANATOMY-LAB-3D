@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { useSessionStore } from '../stores/sessionStore';
 import { apiError, json, mockApi, noContent, sessionFor, testUser } from '../test/api';
-import { bootstrapSession, endSession, refreshSession } from './session';
+import { bootstrapSession, endSession, hasSessionHint, refreshSession } from './session';
 
 const REFRESH = 'POST /api/v1/auth/refresh/';
 
@@ -100,6 +100,24 @@ describe('bootstrapSession', () => {
     mockApi({ [REFRESH]: handler });
     await bootstrapSession();
     expect(useSessionStore.getState().status).toBe('anonymous');
+  });
+
+  it('sin el indicador de sesión no pregunta: una visita anónima no produce un 401', async () => {
+    document.cookie = 'alab_has_session=; path=/; max-age=0';
+    const api = mockApi({ [REFRESH]: () => json(sessionFor()) });
+
+    await bootstrapSession();
+
+    expect(hasSessionHint()).toBe(false);
+    expect(api.fetch).not.toHaveBeenCalled();
+    expect(useSessionStore.getState().status).toBe('anonymous');
+  });
+
+  it('el indicador se reconoce entre otras cookies', () => {
+    document.cookie = 'preferencia=1; path=/';
+    expect(hasSessionHint()).toBe(true);
+    document.cookie = 'alab_has_session=; path=/; max-age=0';
+    expect(hasSessionHint()).toBe(false);
   });
 
   it('no repite la comprobación si el estado ya se conoce', async () => {

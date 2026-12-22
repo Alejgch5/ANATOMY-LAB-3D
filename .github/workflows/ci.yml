@@ -144,6 +144,10 @@ jobs:
       - name: Build de producción
         run: pnpm build
 
+      # Fase 10: lo que descarga la primera visita y el visor 3D, con su límite en gzip.
+      - name: Presupuesto de tamaño de la web
+        run: pnpm --filter @anatomy-lab/web size
+
   e2e:
     # Chromium, Firefox y WebKit (decisión del 13-12-2026). En local se prueba con Chromium.
     name: E2E ${{ matrix.browser }} (Playwright sobre Docker Compose)
@@ -252,12 +256,69 @@ jobs:
         env:
           E2E_BROWSERS: ${{ matrix.browser }}
 
+      # La web de PRODUCCIÓN (Nginx con sus cabeceras y su CSP, ADR 0052) delante del mismo
+      # backend: otra pasada de las E2E que más recursos usan (visor con WebAssembly y workers,
+      # guía, planes y la auditoría de accesibilidad). Fallan si la página infringe la CSP. Los
+      # modelos de desarrollo se montan en Nginx (en producción llegan de la CDN).
+      - name: Construir la imagen de producción de la web
+        run: docker build --target production -f infrastructure/docker/web/Dockerfile -t anatomy-lab-3d/web:prod .
+
+      - name: Web de producción delante del backend
+        run: |
+          network="$(docker inspect -f '{{range $name, $net := .NetworkSettings.Networks}}{{$name}}{{end}}' "$(docker compose ps -q backend)")"
+          docker run -d --name web-produccion --network "$network" \
+            -e BACKEND_UPSTREAM=backend:8000 \
+            -v "$PWD/apps/web/dev-assets:/usr/share/nginx/html/dev-assets:ro" \
+            -p 8080:8080 anatomy-lab-3d/web:prod
+          for attempt in $(seq 1 30); do
+            curl -fsS -o /dev/null http://localhost:8080/healthz && break
+            sleep 1
+          done
+          curl -fsS -o /dev/null http://localhost:8080/api/v1/health/
+
+      - name: E2E sobre la web de producción con su CSP
+        run: |
+          specs="specs/landing-and-status.spec.ts specs/first-demo.spec.ts specs/viewer.spec.ts
+            specs/learning.spec.ts specs/billing.spec.ts specs/accessibility.spec.ts"
+          if [ "$E2E_BROWSERS" = firefox ]; then
+            E2E_HEADED=1 LIBGL_ALWAYS_SOFTWARE=1 \
+              xvfb-run -a --server-args="-screen 0 1920x1080x24" \
+              pnpm --filter @anatomy-lab/e2e exec playwright test $specs
+          else
+            pnpm --filter @anatomy-lab/e2e exec playwright test $specs
+          fi
+        env:
+          E2E_BROWSERS: ${{ matrix.browser }}
+          E2E_BASE_URL: http://localhost:8080
+          E2E_FAIL_ON_CSP: '1'
+
+      # Copia de seguridad cifrada de la base de datos de las pruebas y restauración en otra
+      # base de datos vacía (ADR 0054): la restauración se prueba en cada envío. pg_dump y
+      # pg_restore son los del contenedor (la misma versión que el servidor).
+      - name: Copia de seguridad cifrada y restauración probada
+        if: matrix.browser == 'chromium'
+        run: |
+          sudo apt-get install -y --no-install-recommends age
+          age-keygen -o "$RUNNER_TEMP/copia.key" 2> /dev/null
+          export POSTGRES_USER=anatomy_lab POSTGRES_DB=anatomy_lab
+          export PG_DUMP="docker compose exec -T db pg_dump"
+          export PG_RESTORE="docker compose exec -T db pg_restore"
+          export PSQL="docker compose exec -T db psql"
+          file="$(BACKUP_AGE_RECIPIENT="$(age-keygen -y "$RUNNER_TEMP/copia.key")" \
+            BACKUP_DIR="$RUNNER_TEMP/copias" scripts/backup/backup-postgres.sh)"
+          docker compose exec -T db createdb -U anatomy_lab restaurada
+          BACKUP_AGE_IDENTITY="$RUNNER_TEMP/copia.key" RESTORE_DB=restaurada \
+            scripts/backup/restore-postgres.sh "$file"
+          scripts/backup/compare-databases.sh anatomy_lab restaurada
+          docker compose exec -T -e POSTGRES_DB=restaurada backend python manage.py migrate --check
+
       - name: Registros de Docker Compose
         if: failure()
         run: |
           docker compose logs --no-color > compose-logs.txt
           # También en el registro del trabajo: se leen sin descargar los artefactos.
           docker compose logs --no-color --tail=200 web backend
+          docker logs web-produccion --tail=100 2>&1 || true
 
       - name: Guardar informes
         if: failure()
@@ -273,3 +334,112 @@ jobs:
       - name: Detener el stack
         if: always()
         run: docker compose down -v
+
+  production:
+    # Las imágenes de producción (ADR 0052) en el compose de un VPS (perfil autónomo, ADR 0051):
+    # migraciones como paso de publicación, salud por niveles, latido de las tareas periódicas,
+    # cabeceras, CSP, estáticos y check --deploy, con secretos FICTICIOS creados en el momento.
+    name: Producción (imágenes, compose, salud y cabeceras)
+    needs: [backend, frontend]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: infrastructure/production
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Construir las imágenes de producción
+        working-directory: .
+        run: |
+          docker build --target production -f infrastructure/docker/backend/Dockerfile \
+            -t anatomy-lab-3d/backend:prod apps/backend
+          docker build --target production -f infrastructure/docker/web/Dockerfile \
+            -t anatomy-lab-3d/web:prod .
+
+      - name: Entorno de prueba (secretos ficticios de un solo uso)
+        run: |
+          sed -e "s|^DJANGO_SECRET_KEY=.*|DJANGO_SECRET_KEY=$(openssl rand -hex 40)|" \
+            -e "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$(openssl rand -hex 16)|" \
+            -e 's|^POSTGRES_HOST=.*|POSTGRES_HOST=db|' \
+            -e 's|^DJANGO_ALLOWED_HOSTS=.*|DJANGO_ALLOWED_HOSTS=anatomylab.example.com|' \
+            -e 's|^CSRF_TRUSTED_ORIGINS=.*|CSRF_TRUSTED_ORIGINS=https://anatomylab.example.com|' \
+            -e 's|^WEB_APP_URL=.*|WEB_APP_URL=https://anatomylab.example.com|' \
+            -e 's|^DJANGO_NUM_PROXIES=.*|DJANGO_NUM_PROXIES=1|' \
+            -e 's|^ASSETS_ORIGIN=.*|ASSETS_ORIGIN=https://activos.example.com|' \
+            -e 's|^ANATOMY_ASSETS_BASE_URL=.*|ANATOMY_ASSETS_BASE_URL=https://activos.example.com/anatomia|' \
+            -e 's|^RESEND_API_KEY=.*|RESEND_API_KEY=re_clave_ficticia_de_la_ci|' \
+            -e 's|^DEFAULT_FROM_EMAIL=.*|DEFAULT_FROM_EMAIL=ANATOMY LAB 3D <no-reply@anatomylab.example.com>|' \
+            .env.example > .env
+
+      - name: Validar el compose de producción
+        run: docker compose --profile autonomo --profile release config --quiet
+
+      - name: Migraciones (paso de publicación)
+        run: docker compose --profile autonomo --profile release run --rm migrate
+
+      - name: Levantar la producción
+        run: docker compose --profile autonomo up -d --wait --wait-timeout 300
+
+      - name: Prueba de humo (web, cabeceras, CSP, API, administración y HTTPS)
+        run: ./smoke-test.sh http://localhost:8080 anatomylab.example.com
+
+      # beat programa core.heartbeat cada minuto y un worker lo ejecuta (ADR 0053).
+      - name: Latido de las tareas periódicas
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl -fsS -H 'Host: anatomylab.example.com' -H 'X-Forwarded-Proto: https' \
+              http://localhost:8080/api/v1/health/scheduler/; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Sin latido de las tareas periódicas en 5 minutos"
+          exit 1
+
+      - name: check --deploy dentro de la imagen
+        run: docker compose --profile autonomo exec -T backend python manage.py check --deploy --fail-level WARNING
+
+      - name: Registros de la producción
+        if: failure()
+        run: docker compose --profile autonomo logs --no-color --tail=200
+
+      - name: Detener la producción
+        if: always()
+        run: docker compose --profile autonomo --profile release down -v
+
+  security:
+    # Seguridad de la cadena de suministro (Fase 10): secretos en todo el historial y avisos de
+    # las dependencias de Python y JavaScript (los aceptados, con su motivo, en
+    # pnpm-workspace.yaml).
+    name: Seguridad (secretos y dependencias)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Secretos en el historial (gitleaks)
+        run: >-
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.30.1
+          git /repo --redact --no-banner --config /repo/.gitleaks.toml
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Dependencias de Python (pip-audit)
+        run: |
+          python -m pip install --quiet pip-audit==2.10.1
+          pip-audit --progress-spinner off --disable-pip --no-deps \
+            -r apps/backend/requirements/prod.txt -r apps/backend/requirements/dev.txt
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+
+      - name: Dependencias de JavaScript (pnpm audit)
+        run: pnpm audit --prod --audit-level high

@@ -4,15 +4,22 @@ Exige que los secretos y hosts lleguen por variables de entorno y activa las
 protecciones HTTPS. Validar con: ``python manage.py check --deploy``.
 """
 
+import copy
 from email.utils import parseaddr
 
 from django.core.exceptions import ImproperlyConfigured
 
+from apps.core.observability import init_error_tracking
+
 from .base import *
 from .base import (
     ALLOWED_HOSTS,
+    APP_VERSION,
     AUTH_REFRESH_COOKIE,
     DEFAULT_FROM_EMAIL,
+    LOGGING,
+    MIDDLEWARE,
+    PRODUCTION_STORAGES,
     REST_FRAMEWORK,
     SECRET_KEY,
     env,
@@ -88,6 +95,10 @@ SECURE_HSTS_SECONDS = env.int("DJANGO_SECURE_HSTS_SECONDS", default=60 * 60 * 24
 SECURE_HSTS_INCLUDE_SUBDOMAINS = env.bool("DJANGO_SECURE_HSTS_INCLUDE_SUBDOMAINS", default=True)
 # La precarga HSTS es difícil de revertir: se activa solo de forma explícita.
 SECURE_HSTS_PRELOAD = env.bool("DJANGO_SECURE_HSTS_PRELOAD", default=False)
+# Sin precarga, el aviso W021 de check --deploy es una decisión tomada (no un olvido): se calla
+# para que cualquier otro aviso haga fallar `check --deploy --fail-level WARNING`.
+if not SECURE_HSTS_PRELOAD:
+    SILENCED_SYSTEM_CHECKS = ["security.W021"]
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 AUTH_REFRESH_COOKIE = {**AUTH_REFRESH_COOKIE, "SECURE": True}
@@ -96,7 +107,33 @@ AUTH_REFRESH_COOKIE = {**AUTH_REFRESH_COOKIE, "SECURE": True}
 if env.bool("DJANGO_USE_X_FORWARDED_PROTO", default=False):
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
+# Las comprobaciones de salud internas (contenedor, plataforma) llegan por HTTP desde dentro:
+# no se redirigen a HTTPS.
+SECURE_REDIRECT_EXEMPT = [r"^api/v1/health/"]
+
 API_DOCS_ENABLED = env.bool("API_DOCS_ENABLED", default=False)
+
+# --- Estáticos de la administración (ADR 0052) ---------------------------------------------------
+STORAGES = PRODUCTION_STORAGES
+MIDDLEWARE = list(MIDDLEWARE)
+MIDDLEWARE.insert(
+    MIDDLEWARE.index("django.middleware.security.SecurityMiddleware") + 1,
+    "whitenoise.middleware.WhiteNoiseMiddleware",
+)
+
+# --- Observabilidad (ADR 0053) --------------------------------------------------------------------
+# Registros JSON (DJANGO_LOG_FORMAT=standard vuelve al texto para depurar).
+LOGGING = copy.deepcopy(LOGGING)
+LOGGING["handlers"]["console"]["formatter"] = env("DJANGO_LOG_FORMAT", default="json")
+# Seguimiento de errores opcional (Sentry o GlitchTip): sin SENTRY_DSN no se envía nada.
+SENTRY_DSN = env("SENTRY_DSN", default="")
+if SENTRY_DSN:
+    init_error_tracking(
+        dsn=SENTRY_DSN,
+        environment=env("SENTRY_ENVIRONMENT", default="production"),
+        release=f"anatomy-lab-3d@{APP_VERSION}",
+        traces_sample_rate=env.float("SENTRY_TRACES_SAMPLE_RATE", default=0.0),
+    )
 
 # Los datos ficticios nunca se publican en producción.
 ANATOMY_ALLOW_FICTITIOUS_CONTENT = False

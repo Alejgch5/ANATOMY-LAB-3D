@@ -37,8 +37,17 @@ Fase 6: las herramientas de activos añaden `meshoptimizer` (MIT) para simplific
 de detalle del esqueleto; el adaptador de correo de Resend usa la biblioteca estándar de
 Python y no añade dependencias.
 
-**Propuesta (Fase 10):** comprobación automática de licencias en la CI con una lista de
-licencias permitidas.
+Fase 10 (22-12-2026): el backend añade `whitenoise` (MIT) y `sentry-sdk` (MIT), que trae
+`urllib3` (MIT) y `certifi` (MPL-2.0, usado sin modificar como biblioteca: no añade
+obligaciones). La imagen web parte de la imagen oficial de Nginx (Alpine; Nginx tiene licencia
+BSD-2-Clause) y **no incluye los mapas de código** (`*.map`): el código fuente, privado
+(`UNLICENSED`), no se publica con la web, mientras que los avisos de los decodificadores sí se
+sirven. Las imágenes se construyen para el propio despliegue y no se distribuyen a terceros; si
+se distribuyeran, habría que incluir los avisos de licencia (p. ej., el de `psycopg`).
+
+**Pendiente** (propuesta, no hecha en la Fase 10): comprobación automática de licencias en la
+CI con una lista de licencias permitidas. La CI de la Fase 10 audita las vulnerabilidades de
+las dependencias, no sus licencias.
 
 ## Fuentes de contenido evaluadas
 

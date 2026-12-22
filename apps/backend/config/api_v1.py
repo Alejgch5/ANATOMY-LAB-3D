@@ -7,10 +7,13 @@ from django.conf import settings
 from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
-from apps.core.views import HealthView
+from apps.core.views import HealthView, LiveView, SchedulerHealthView
 
 urlpatterns = [
     path("health/", HealthView.as_view(), name="health"),
+    # Salud por niveles (ADR 0053): vida del proceso y latido de las tareas periódicas.
+    path("health/live/", LiveView.as_view(), name="health-live"),
+    path("health/scheduler/", SchedulerHealthView.as_view(), name="health-scheduler"),
     path("auth/", include("apps.accounts.urls.auth")),
     path("users/", include("apps.accounts.urls.users")),
     path("anatomy/", include("apps.anatomy.urls")),

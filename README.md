@@ -4,8 +4,14 @@ Plataforma universitaria integral para estudiar anatomía humana con modelos
 tridimensionales interactivos y académicamente fundamentados. Web, Android e iOS.
 _Explora. Comprende. Relaciona. Aprende._
 
-> **Estado: Fase 9 completada: modelo de negocio.**
+> **Estado: Fase 10 completada en lo técnico: producto preparado para el lanzamiento, sin
+> desplegar.** Elegir los proveedores, el dominio y crear las cuentas y los secretos es una
+> decisión del responsable ([DEPLOYMENT](docs/DEPLOYMENT.md)).
 >
+> - **Producción** (Fase 10): imágenes de contenedor del backend (Gunicorn) y de la web (Nginx con
+>   una CSP estricta), compose para un servidor, registros JSON con identificador de petición,
+>   salud por niveles, copias cifradas con restauración probada en cada envío, auditoría de
+>   dependencias y secretos, y presupuestos de rendimiento, todo probado en la CI.
 > - **Base** (Fases 1 a 6): autenticación, base de conocimiento con flujo editorial, visor 3D,
 >   atlas, aprendizaje, biblioteca, progreso y laboratorio de evaluación.
 > - **Plataforma universitaria** (Fase 8): instituciones con roles e invitaciones, cursos con
@@ -34,7 +40,7 @@ _Explora. Comprende. Relaciona. Aprende._
 > - Las lecciones, las evaluaciones de ejemplo, los casos y la institución de ejemplo siguen
 >   siendo FICTICIOS de desarrollo.
 >
-> Ver la [hoja de ruta](docs/ROADMAP.md) y el [informe de la Fase 9](docs/reports/PHASE_9_REPORT.md).
+> Ver la [hoja de ruta](docs/ROADMAP.md) y el [informe de la Fase 10](docs/reports/PHASE_10_REPORT.md).
 
 ## Inicio rápido
 
@@ -91,8 +97,8 @@ packages/viewer-core Núcleo del visor 3D (Three.js, sin React)
 packages/viewer-bridge  Visor 3D para la WebView de la app y su protocolo
 packages/anatomy-domain Dominio anatómico compartido por la web y la app
 tools/asset-pipeline Modelos 3D: ficticio de desarrollo, esqueleto de BodyParts3D e inspección de GLB
-infrastructure       Dockerfiles (y, en la Fase 10, despliegue y monitorización)
-scripts              Verificación del entorno (Windows y Linux/macOS)
+infrastructure       Dockerfiles (desarrollo y producción) y compose de producción
+scripts              Verificación del entorno, copias de seguridad y prueba de carga
 tests/e2e            Pruebas de extremo a extremo con Playwright
 docs                 Documentación del proyecto
 ```
@@ -112,7 +118,8 @@ docs                 Documentación del proyecto
 | [SECURITY](docs/SECURITY.md)                      | Controles de seguridad                                                          |
 | [ROADMAP](docs/ROADMAP.md)                        | Las 10 fases del proyecto                                                       |
 | [CONTRIBUTING](docs/CONTRIBUTING.md)              | Cómo contribuir                                                                 |
-| [DEPLOYMENT](docs/DEPLOYMENT.md)                  | Plan de despliegue                                                              |
+| [DEPLOYMENT](docs/DEPLOYMENT.md)                  | Despliegue: artefactos, proveedores, variables y pasos                          |
+| [OPERATIONS](docs/OPERATIONS.md)                  | Manual de operación: salud, registros, alertas, incidentes y copias             |
 | [TESTING](docs/TESTING.md)                        | Estrategia de pruebas                                                           |
 | [CHANGELOG](docs/CHANGELOG.md)                    | Historial de cambios                                                            |
 | [Decisiones (ADR)](docs/decisions/README.md)      | Registro de decisiones de arquitectura                                          |

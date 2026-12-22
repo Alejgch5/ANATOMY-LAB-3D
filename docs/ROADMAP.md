@@ -6,18 +6,18 @@
 
 ## Resumen
 
-| Fase | Nombre           | Entregable                                                       | Estado                                                |
-| ---- | ---------------- | ---------------------------------------------------------------- | ----------------------------------------------------- |
-| 1    | Fundamentos      | Infraestructura local funcional                                  | **Completada** ([informe](reports/PHASE_1_REPORT.md)) |
-| 2    | Modelo anatómico | Base de conocimiento preparada para todos los sistemas           | **Completada** ([informe](reports/PHASE_2_REPORT.md)) |
-| 3    | Motor 3D         | Visor 3D funcional                                               | **Completada** ([informe](reports/PHASE_3_REPORT.md)) |
-| 4    | Integración      | Atlas 3D conectado a la base de datos (**primera demostración**) | **Completada** ([informe](reports/PHASE_4_REPORT.md)) |
-| 5    | Aprendizaje      | Plataforma académica funcional                                   | **Completada** ([informe](reports/PHASE_5_REPORT.md)) |
-| 6    | Evaluaciones     | Laboratorio de evaluación                                        | **Completada** ([informe](reports/PHASE_6_REPORT.md)) |
-| 7    | Aplicación móvil | Aplicación móvil funcional                                       | **Completada** ([informe](reports/PHASE_7_REPORT.md)) |
-| 8    | Universidades    | Plataforma universitaria                                         | Pendiente                                             |
-| 9    | Monetización     | Modelo de negocio implementado                                   | Pendiente                                             |
-| 10   | Producción       | Producto preparado para el lanzamiento                           | Pendiente                                             |
+| Fase | Nombre           | Entregable                                                       | Estado                                                                                                                     |
+| ---- | ---------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Fundamentos      | Infraestructura local funcional                                  | **Completada** ([informe](reports/PHASE_1_REPORT.md))                                                                      |
+| 2    | Modelo anatómico | Base de conocimiento preparada para todos los sistemas           | **Completada** ([informe](reports/PHASE_2_REPORT.md))                                                                      |
+| 3    | Motor 3D         | Visor 3D funcional                                               | **Completada** ([informe](reports/PHASE_3_REPORT.md))                                                                      |
+| 4    | Integración      | Atlas 3D conectado a la base de datos (**primera demostración**) | **Completada** ([informe](reports/PHASE_4_REPORT.md))                                                                      |
+| 5    | Aprendizaje      | Plataforma académica funcional                                   | **Completada** ([informe](reports/PHASE_5_REPORT.md))                                                                      |
+| 6    | Evaluaciones     | Laboratorio de evaluación                                        | **Completada** ([informe](reports/PHASE_6_REPORT.md))                                                                      |
+| 7    | Aplicación móvil | Aplicación móvil funcional                                       | **Completada** ([informe](reports/PHASE_7_REPORT.md))                                                                      |
+| 8    | Universidades    | Plataforma universitaria                                         | **Completada** ([informe](reports/PHASE_8_REPORT.md))                                                                      |
+| 9    | Monetización     | Modelo de negocio implementado                                   | **Completada** ([informe](reports/PHASE_9_REPORT.md))                                                                      |
+| 10   | Producción       | Producto preparado para el lanzamiento                           | **Completada** en lo técnico; el lanzamiento depende de decisiones del responsable ([informe](reports/PHASE_10_REPORT.md)) |
 
 ## Fases
 
@@ -285,10 +285,36 @@ costes y validar el mercado), impuestos y facturación, condiciones y reembolsos
 legal de las licencias SA ([LICENSING](LICENSING.md#compartir-igual-sa-y-modelo-de-negocio)) y la
 política de compras en las tiendas de aplicaciones.
 
-### Fase 10. Producción
+### Fase 10. Producción (completada en lo técnico)
 
-Seguridad, pruebas, rendimiento, despliegue, monitorización, copias de seguridad y
-documentación final ([DEPLOYMENT](DEPLOYMENT.md)).
+Entregable del documento maestro: **producto preparado para el lanzamiento**. Autorizada por el
+responsable el 22-12-2026 ([informe](reports/PHASE_10_REPORT.md)).
+
+1. **Seguridad — hecho**: CSP estricta sin scripts en línea (probada en los tres navegadores
+   contra la imagen de producción), imágenes sin privilegios, búsqueda de secretos en todo el
+   historial y auditoría de dependencias en la CI, ruta de la administración nunca en la raíz e
+   indicador de sesión sin secreto ([SECURITY](SECURITY.md)).
+2. **Pruebas — hecho**: trabajo «Producción» (imágenes, compose, prueba de humo, latido y
+   `check --deploy`), E2E sobre la web de producción, restauración de copias en cada envío,
+   presupuesto de consultas y de tamaño de la web ([TESTING](TESTING.md)).
+3. **Rendimiento — hecho**: sin consultas N+1 en los endpoints principales, líneas base de
+   Lighthouse (95 de media, 100 en accesibilidad, buenas prácticas y SEO) y de carga de la API.
+4. **Despliegue — preparado, sin desplegar** ([ADR 0051](decisions/0051-produccion-topologia-y-proveedores.md),
+   [0052](decisions/0052-imagenes-de-produccion.md)): dos imágenes, compose de un servidor, forma
+   para una plataforma de contenedores y matriz para elegir los proveedores. El flujo de
+   publicación se escribe cuando haya proveedor.
+5. **Monitorización — hecho** ([ADR 0053](decisions/0053-observabilidad.md)): registros JSON con
+   identificador de petición, salud por niveles con el latido de las tareas periódicas y
+   seguimiento de errores opcional sin datos personales.
+6. **Copias de seguridad — hecho** ([ADR 0054](decisions/0054-copias-de-seguridad-y-restauracion.md)):
+   cifradas con age, restauración en una base de datos vacía y simulacro documentado.
+7. **Documentación final — hecho**: [DEPLOYMENT](DEPLOYMENT.md) y el
+   [manual de operación](OPERATIONS.md), además de las actualizaciones de todos los documentos.
+
+Pendiente del responsable antes del lanzamiento: elegir proveedores, dominio y cuentas; crear
+los secretos; programar copias y alertas; verificar el dominio en Resend; la revisión académica
+del contenido real; la revisión legal de las licencias, la política de privacidad y las
+condiciones; y, para la app, las cuentas de las tiendas.
 
 ## Neuroanatomía (módulo 05)
 

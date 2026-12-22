@@ -7,6 +7,7 @@ from django.conf import settings
 from rest_framework.test import APIClient
 from rest_framework.throttling import ScopedRateThrottle
 
+from apps.accounts.cookies import SESSION_HINT_COOKIE
 from apps.accounts.models import User
 from apps.accounts.roles import RoleCode
 from tests.conftest import TEST_PASSWORD, login
@@ -52,6 +53,13 @@ def test_register_creates_student_and_starts_session(api_client: APIClient) -> N
     assert cookie["secure"]
     assert cookie["samesite"] == "Strict"
     assert cookie["path"] == "/api/v1/auth/"
+    # El indicador de sesión: legible por la web, sin secreto, con la misma vida.
+    hint = response.cookies[SESSION_HINT_COOKIE]
+    assert hint.value == "1"
+    assert not hint["httponly"]
+    assert hint["path"] == "/"
+    assert hint["samesite"] == "Strict"
+    assert hint["max-age"] == cookie["max-age"]
     assert User.objects.get(email="nuevo.ficticio@example.com").check_password(
         NEW_ACCOUNT["password"]
     )
@@ -199,6 +207,7 @@ def test_refresh_rotates_token_and_blacklists_previous_one(
     assert reused.status_code == 401
     assert reused.json()["code"] == "token_not_valid"
     assert reused.cookies[COOKIE].value == ""
+    assert reused.cookies[SESSION_HINT_COOKIE].value == ""  # La web deja de intentarlo.
 
 
 def test_refresh_without_cookie_returns_401(api_client: APIClient) -> None:
@@ -245,6 +254,7 @@ def test_logout_revokes_refresh_token_and_clears_cookie(
     response = api_client.post(LOGOUT_URL)
     assert response.status_code == 204
     assert response.cookies[COOKIE].value == ""
+    assert response.cookies[SESSION_HINT_COOKIE].value == ""
 
     replay = APIClient(headers={"X-Requested-With": "XMLHttpRequest"})
     replay.cookies[COOKIE] = refresh_cookie

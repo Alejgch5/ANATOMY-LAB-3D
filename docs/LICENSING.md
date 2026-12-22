@@ -103,7 +103,22 @@ compartir igual):
   ejercer los derechos que concede. Afecta al contenido PLUS y a las descargas sin conexión
   (Fase 7) si incluyen esos modelos.
 - Cobrar por un servicio no está prohibido por sí mismo, pero el diseño del plan PLUS debe
-  revisarse legalmente antes de la Fase 9.
+  revisarse legalmente antes de cobrar.
+
+**Diseño de la Fase 9** ([ADR 0048](decisions/0048-planes-y-permisos-premium.md) y
+[0049](decisions/0049-suscripciones-y-pagos.md)), pendiente de esa revisión legal:
+
+- Plus **no bloquea ningún modelo 3D, ficha ni archivo de terceros**: el visor, los modelos
+  (BodyParts3D, Z-Anatomy, Human Reference Atlas) y las fichas son iguales en todos los planes.
+  Lo que es Plus son actividades educativas propias (`access: PLUS`) y funciones del servicio
+  (estadísticas avanzadas), nunca el material con licencia SA.
+- No hay cifrado, DRM ni otra medida tecnológica sobre los modelos: los paquetes sin conexión
+  siguen siendo públicos y llevan las muestras de las actividades Plus, no los modelos de otra
+  forma.
+- Hoy **no se cobra nada**: el cobro está desactivado por defecto (`BILLING_ENABLED`) y solo
+  existe el proveedor simulado de desarrollo. Antes de activar un proveedor real hay que
+  confirmar este diseño con la revisión legal, en especial para Z-Anatomy (CC BY-SA 4.0), que
+  el responsable incorporó para un uso académico sin distribución comercial.
 - La atribución debe mostrarse en la aplicación: créditos generales y atribución de cada
   modelo en el visor (generada desde el registro).
 

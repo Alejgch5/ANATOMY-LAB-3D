@@ -1,14 +1,15 @@
 # Especificación de la API
 
-> API REST de ANATOMY LAB 3D, versión del contrato **1.8.0** (1.0.0 en la Fase 1; la Fase 2
+> API REST de ANATOMY LAB 3D, versión del contrato **1.9.0** (1.0.0 en la Fase 1; la Fase 2
 > añade el módulo anatómico, la Fase 3 el nombre de la estructura en cada nodo del
 > manifiesto, la Fase 4 el recuento de regiones con sus subregiones y el filtro de activos
 > por región con subregiones, la Fase 5 los correos de la cuenta, el aprendizaje, el
 > progreso, el glosario, la bibliografía citada y las imágenes, la Fase 6 la revisión
 > académica, la verificación obligatoria del correo, el laboratorio de evaluación, los casos
 > clínicos y las estructuras dominadas, la Fase 7 la sesión de la app nativa, los paquetes
-> sin conexión y la sincronización del progreso, y la Fase 8 las instituciones, los cursos y las
-> evaluaciones del curso, sin cambios incompatibles). La fuente de verdad es el
+> sin conexión y la sincronización del progreso, la Fase 8 las instituciones, los cursos y las
+> evaluaciones del curso, y la Fase 9 los planes, las suscripciones, los pagos con un proveedor
+> por adaptador y las licencias institucionales, sin cambios incompatibles). La fuente de verdad es el
 > esquema OpenAPI que genera el backend: `packages/api-client/openapi/schema.yaml`. Este
 > documento explica las convenciones y resume los endpoints. Los ejemplos son respuestas
 > reales del entorno de desarrollo con datos ficticios.
@@ -828,10 +829,99 @@ de la evaluación (`attempts`, `best_score`, `passed`, `in_progress_attempt`). N
 ponderada. El CSV (UTF-8 con BOM, separado por comas) lleva los encabezados en el idioma de
 la petición.
 
+## Planes, suscripciones y pagos (Fase 9, 1.9.0)
+
+Planes y permisos premium ([ADR 0048](decisions/0048-planes-y-permisos-premium.md)),
+suscripciones y pagos con un proveedor por adaptador
+([ADR 0049](decisions/0049-suscripciones-y-pagos.md)) y licencias institucionales
+([ADR 0050](decisions/0050-licencias-institucionales.md)). **El backend decide** qué recibe
+cada persona (`apps/subscriptions/entitlements.py`, la única fuente de verdad del plan): la web
+y la app solo reflejan lo que reciben. **No hay precios** (sección 13 del documento maestro:
+`price` es siempre `null`) **ni datos de tarjetas**: el pago lo hace la página del proveedor y
+la API solo guarda referencias (cliente, suscripción, sesión de pago) y los eventos firmados.
+
+| Método y ruta                                                    | Quién                  | Uso                                                                             |
+| ---------------------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------------- |
+| `GET /api/v1/billing/plans/`                                     | Cualquiera             | Planes (`FREE`, `PLUS`, `INSTITUTION`) con sus funciones y el estado del cobro  |
+| `GET /api/v1/billing/me/`                                        | Sesión                 | Mi plan: `plan`, `source`, `features`, `subscription`, `institutions`           |
+| `POST /api/v1/billing/checkout/`                                 | Sesión                 | Empezar el pago de Plus (`plan`); devuelve la sesión con la `url` del proveedor |
+| `POST /api/v1/billing/subscription/cancel/`                      | Sesión                 | Cancelar al final del periodo pagado; devuelve «Mi plan»                        |
+| `POST /api/v1/billing/subscription/resume/`                      | Sesión                 | Deshacer la cancelación; devuelve «Mi plan»                                     |
+| `POST /api/v1/billing/webhooks/{provider}/`                      | El proveedor (firmado) | Eventos del proveedor: sin sesión ni CSRF, con firma HMAC obligatoria           |
+| `GET /api/v1/billing/simulated/checkout/{session_id}/`           | La persona que pagará  | Pago del proveedor SIMULADO (solo desarrollo y pruebas)                         |
+| `POST /api/v1/billing/simulated/checkout/{session_id}/complete/` | La persona que pagará  | Resultado simulado (`outcome`: `paid`, `declined` o `canceled`)                 |
+
+**Planes.** Cada plan trae `audience` (`INDIVIDUAL` o `INSTITUTION`), `self_service` (se
+contrata en la web; Institution es por contrato), `purchasable` (ahora mismo se puede pagar) y
+`features` (`code` y `available`: `false` es «próximamente» y no bloquea nada todavía: disección
+avanzada, herramientas avanzadas, tutor ampliado y descargas ampliadas). `billing` dice si el
+cobro está activado (`enabled`), con qué proveedor y si es el simulado (`simulated`).
+
+**Mi plan.** `source` dice de dónde viene Plus: `SUBSCRIPTION` (suscripción pagada),
+`MANUAL` (concedido en la administración), `INSTITUTION` (licencia vigente de una institución
+de la que es miembro, con `includes_plus`; `institutions` las lista), `STAFF` (personal de la
+plataforma: administración del sistema, edición y revisión académica) o `NONE` (Free).
+`subscription` trae `status` (`TRIALING`, `ACTIVE`, `PAST_DUE`, `CANCELED`, `EXPIRED`),
+`current_period_end`, `cancel_at_period_end` y `access_until` (con un cobro fallido, el final
+del periodo más 7 días de gracia).
+
+**Qué cambia con Plus** (sin Plus, en el formato común de errores):
+
+| Dónde                                           | Sin Plus                                                                                           |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `GET /api/v1/learning/…` (listas y detalle)     | Las actividades con `access: "PLUS"` llegan con `locked: true` y sin pasos, preguntas ni objetivos |
+| `PUT`, `DELETE`, `…/complete/` del progreso     | `403 plus_required`                                                                                |
+| `POST /api/v1/progress/sync/`                   | El evento de una actividad Plus se rechaza con el motivo `plus_required`                           |
+| `POST /api/v1/assessments/attempts/` con `case` | `403 plus_required` si el caso es Plus                                                             |
+| `GET /api/v1/assessments/statistics/`           | `advanced_locked: true` y vacíos `by_system`, `by_region` y `frequent_errors`                      |
+| `GET /api/v1/offline/packs/…`                   | Los paquetes son públicos: sus actividades Plus son siempre la muestra                             |
+
+El contenido anatómico fundamental (atlas, fichas, modelos 3D, búsqueda, cuestionarios y
+progreso básico) nunca se bloquea: una actividad Plus muestra igualmente su título, su resumen,
+su nivel y sus estructuras clave, cuyas fichas son gratuitas.
+
+**Pago.** `POST /checkout/` (20 por hora) crea una sesión de pago (`OPEN`, caduca a los 60
+minutos y anula las anteriores abiertas) y devuelve la `url` de la página del proveedor; al
+volver, la web lleva a `/app/subscription?pago=ok` o a `/plans?pago=cancelado`. **El plan solo
+cambia con el evento firmado del proveedor** (`/webhooks/{provider}/`), nunca con la vuelta del
+navegador. Los eventos son idempotentes (`provider` + `event_id`), se ignoran los anteriores al
+último aplicado y se registran (`billing_events`). La firma del simulado es la cabecera
+`X-Simulated-Signature: t=<segundos>,v1=<HMAC-SHA256 de "t.cuerpo">`, con 5 minutos de
+tolerancia; un proveedor real usará su propio esquema en su adaptador. Una firma o un cuerpo no
+válidos responden `400 invalid_event`; un proveedor desconocido, `404`.
+
+El proveedor **simulado** existe solo en desarrollo y pruebas (`BILLING_SIMULATED_ALLOWED`):
+producción se niega a arrancar con él. Su página (`/billing/simulated/{id}` en la web) no cobra
+ni pide datos de pago: firma el evento del resultado elegido y lo procesa como un webhook.
+
+Errores propios: `invalid_plan` (400), `billing_unavailable` (503: cobro desactivado o sin
+proveedor), `already_subscribed` (409), `no_subscription` y `manual_subscription` (409: un Plus
+concedido no se cancela desde aquí), `checkout_closed` (409), `invalid_outcome` (400),
+`invalid_event` (400) y `plus_required` (403).
+
+**Licencias institucionales.** Las registra la administración del sistema en la
+administración de Django (`InstitutionLicense`: fechas, plazas de estudiantes y docentes,
+`includes_plus`, referencia del contrato y suspensión). En la API:
+
+- `GET /api/v1/institutions/{id}/` añade `licensed` y, para la administración institucional,
+  el profesorado y la administración del sistema, `license` (`starts_on`, `ends_on`,
+  `max_students`, `max_teachers`, `students`, `teachers`, `includes_plus`).
+- `GET /api/v1/courses/{id}/` añade `licensed`.
+- **Sin licencia vigente, la institución queda en solo lectura**: se ve todo y se puede limpiar
+  (quitar estudiantes, salir), pero crear o avanzar (invitar, crear o editar cursos, grupos,
+  módulos y elementos, cambiar roles, entrar con código, empezar intentos del curso) responde
+  `403 license_required`.
+- Sin plazas libres, entrar con el código, aceptar una invitación o dar un rol responde
+  `409 seats_exhausted`.
+- `GET /api/v1/institutions/{id}/report.csv` (administración institucional): informe agregado
+  por curso (curso, estado, estudiantes, docentes, porcentaje completado y nota media), sin
+  datos individuales, en el idioma de la petición (UTF-8 con BOM).
+
 ## Endpoints previstos
 
-Ninguno de las fases 1 a 8: desde la Fase 8 están también los de instituciones y cursos
-(`/institutions/` y `/courses/`; los cursos no cuelgan de `/learning/` porque son institucionales).
+Ninguno de las fases 1 a 9: desde la Fase 8 están también los de instituciones y cursos
+(`/institutions/` y `/courses/`; los cursos no cuelgan de `/learning/` porque son institucionales)
+y desde la Fase 9 los de planes y pagos (`/billing/`).
 
 Todos los endpoints anatómicos de la sección 11 del documento maestro están implementados,
 desde la Fase 5 también los de lecciones y progreso, y desde la Fase 6 los de evaluaciones: los

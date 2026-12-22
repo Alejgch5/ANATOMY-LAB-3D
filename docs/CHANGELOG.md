@@ -2,9 +2,54 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 [versionado semántico](https://semver.org/lang/es/). La versión del contrato de la API
-(hoy `1.8.0`) se versiona por separado ([API_SPECIFICATION](API_SPECIFICATION.md)).
+(hoy `1.9.0`) se versiona por separado ([API_SPECIFICATION](API_SPECIFICATION.md)).
 
 ## [Sin publicar]
+
+### Fase 9: modelo de negocio
+
+Free, Plus, Institution, suscripciones, pagos y permisos premium. Contrato de la API 1.9.0,
+compatible ([informe de la Fase 9](reports/PHASE_9_REPORT.md)).
+
+#### Añadido
+
+- **Planes y permisos premium** ([ADR 0048](decisions/0048-planes-y-permisos-premium.md)):
+  catálogo Free, Plus e Institution sin precios; «Mi plan» con su origen (suscripción,
+  concesión manual, licencia institucional o personal de la plataforma) y una sola fuente de
+  verdad en el backend (`apps/subscriptions/entitlements.py`).
+- **Suscripciones y pagos** ([ADR 0049](decisions/0049-suscripciones-y-pagos.md)): app
+  `subscriptions` con clientes, suscripciones, sesiones de pago y eventos del proveedor;
+  proveedor por adaptador con webhooks firmados (HMAC-SHA256) e idempotentes; cancelación al
+  final del periodo, gracia de 7 días tras un cobro fallido y tarea periódica
+  `subscriptions.expire`. **Proveedor simulado** solo para desarrollo y pruebas. Sin datos de
+  tarjetas.
+- **Licencias institucionales** ([ADR 0050](decisions/0050-licencias-institucionales.md)):
+  fechas, plazas de estudiantes y docentes, Plus para los miembros y suspensión; sin licencia
+  vigente, la institución queda en solo lectura (`license_required`) y sin plazas, `seats_exhausted`;
+  informe agregado `GET /institutions/{id}/report.csv`.
+- **Web**: `/plans` (sin precios), «Mi plan» (`/app/subscription`), la página del pago simulado,
+  avisos Plus en el catálogo, las actividades y las estadísticas, y la licencia con el informe
+  en la administración institucional.
+- **App móvil**: el plan en «Cuenta» y los avisos Plus en las actividades y los casos, sin
+  compras dentro de la app.
+- Datos FICTICIOS: la lección «capas» es del plan Plus y la institución ficticia tiene una
+  licencia vigente con Plus.
+- Pruebas: 48 del backend, 18 de la web, 4 de la app, la E2E `billing.spec.ts` (Free → Plus con
+  el pago simulado) y la auditoría de accesibilidad de las páginas nuevas.
+
+#### Cambiado
+
+- `learning`: campo `access` (`FREE` o `PLUS`) en las actividades y su instantánea publicada;
+  `locked` en las respuestas. Sin Plus, el progreso y los casos de una actividad Plus responden
+  `403 plus_required` y la sincronización los rechaza con ese motivo.
+- `assessments`: las estadísticas avanzadas (por sistema, por región y errores frecuentes) son
+  de Plus (`advanced_locked`).
+- `institutions`: `licensed` y `license` en la institución y `licensed` en el curso; crear y
+  avanzar exigen una licencia vigente.
+- La web y la app piden las actividades con la sesión, cuando ya se sabe quién mira, y las
+  guardan por persona: la respuesta depende del plan.
+- Producción se niega a arrancar con el proveedor simulado o con el cobro activado sin un
+  proveedor real.
 
 ### Fase 8: plataforma universitaria
 

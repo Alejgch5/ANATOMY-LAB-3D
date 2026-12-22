@@ -255,10 +255,35 @@ Fuera de esta fase (ADR 0046): notificaciones (solo el correo de la invitación)
 integración LTI, exámenes vigilados y «Mis cursos» en la app móvil. Pendiente del responsable
 antes de usar datos reales de estudiantes: la jurisdicción y la política de privacidad.
 
-### Fase 9. Monetización
+### Fase 9. Monetización (completada)
 
-Free, Plus, Institution, suscripciones, pagos y permisos premium. Requiere la revisión
-legal de las licencias SA ([LICENSING](LICENSING.md#compartir-igual-sa-y-modelo-de-negocio)).
+Entregable del documento maestro: **modelo de negocio implementado**. Autorizada por el
+responsable el 22-12-2026 ([informe](reports/PHASE_9_REPORT.md)).
+
+1. **Free, Plus e Institution — hecho** ([ADR 0048](decisions/0048-planes-y-permisos-premium.md)):
+   catálogo de planes y funciones en código; lo «próximamente» (disección y herramientas
+   avanzadas, tutor ampliado, descargas ampliadas) no bloquea nada todavía. El contenido
+   anatómico fundamental es gratuito en todos los planes.
+2. **Permisos premium — hecho**, decididos en el backend con una sola fuente
+   (`entitlements.py`): actividades Plus como muestra (`locked`), su progreso y sus casos con
+   `403 plus_required`, y estadísticas avanzadas solo con Plus.
+3. **Suscripciones y pagos — hecho** ([ADR 0049](decisions/0049-suscripciones-y-pagos.md)):
+   proveedor por adaptador, sesiones de pago, eventos firmados (HMAC) e idempotentes,
+   cancelación al final del periodo, gracia tras un cobro fallido, caducidad periódica y
+   concesiones manuales. **Sin precios ni datos de tarjetas**; el cobro está desactivado por
+   defecto y solo existe el proveedor simulado de desarrollo.
+4. **Institution — hecho** ([ADR 0050](decisions/0050-licencias-institucionales.md)): licencias
+   con fechas, plazas y Plus para los miembros; sin licencia, solo lectura; informe agregado en
+   CSV.
+5. **Web y app — hecho**: planes sin precios, «Mi plan», pago simulado y avisos Plus en la web;
+   en la app, el plan y los avisos Plus, **sin compras dentro de la app**.
+6. **Pruebas — hechas**: 48 del backend, 18 de la web, 4 de la app, la E2E del recorrido Free →
+   Plus y la auditoría de accesibilidad de las páginas nuevas.
+
+Pendiente del responsable antes de cobrar: el proveedor de pagos, los precios (tras analizar
+costes y validar el mercado), impuestos y facturación, condiciones y reembolsos, la revisión
+legal de las licencias SA ([LICENSING](LICENSING.md#compartir-igual-sa-y-modelo-de-negocio)) y la
+política de compras en las tiendas de aplicaciones.
 
 ### Fase 10. Producción
 
@@ -280,7 +305,7 @@ clínicas. Usa el modelo anatómico, el visor y el aprendizaje ya existentes.
 | 06 Anatomía radiológica    | 6              | Necesita imágenes con licencia y anonimizadas, y su correspondencia con estructuras 3D; encaja con los casos clínicos |
 | 11 Tutor anatómico         | Tras la 6      | Solo puede responder con contenido verificado y citado, que antes no existe; proveedor de IA por decidir              |
 | 12 Contenido offline (web) | 7              | Comparte con el móvil la gestión de descargas, versiones y espacio                                                    |
-| Notificaciones             | Tras la 8      | Las necesitan sobre todo cursos y grupos; la Fase 8 solo envía el correo de la invitación                             |
+| Notificaciones             | Tras la 9      | Las necesitan sobre todo cursos y grupos; la Fase 8 solo envía el correo de la invitación                             |
 
 ## Criterios de aceptación del producto
 

@@ -241,6 +241,35 @@ dominio de las estructuras se aplica cuando se pueden ver los resultados (tarea 
 `assessments.release-results`). La auditoría (`audit_logs`) registra invitaciones, roles,
 cursos, grupos, docentes y elementos.
 
+## Esquema de la Fase 9: planes, suscripciones y licencias
+
+Detalle en los ADR [0048](decisions/0048-planes-y-permisos-premium.md),
+[0049](decisions/0049-suscripciones-y-pagos.md) y
+[0050](decisions/0050-licencias-institucionales.md). Migraciones `subscriptions.0001` y
+`learning.0005`. **Ninguna tabla guarda datos de tarjetas**: solo referencias del proveedor.
+
+```mermaid
+erDiagram
+  users ||--o{ billing_customers : "cliente en el proveedor"
+  users ||--o{ subscriptions : "suscribe"
+  users ||--o{ checkout_sessions : "paga"
+  checkout_sessions }o--o| subscriptions : "crea"
+  institutions ||--o{ institution_licenses : "contrata"
+```
+
+| Tabla                  | Contenido                                                                                                                                                                                   | Restricciones                                                                                                                 |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `billing_customers`    | Usuario, proveedor y su referencia del cliente                                                                                                                                              | `UNIQUE (provider, provider_customer_id)` y `UNIQUE (user, provider)`                                                         |
+| `subscriptions`        | Usuario, plan (`PLUS`), proveedor (`manual` para las concesiones), referencia, estado, fin del periodo, cancelación al final, fechas de cancelación y fin, último evento, quién la concedió | Una sola abierta por persona (`UNIQUE` condicional sobre `TRIALING`, `ACTIVE`, `PAST_DUE`); referencia única si no está vacía |
+| `checkout_sessions`    | Sesión de pago: usuario, plan, proveedor, referencia, `url`, estado (`OPEN`, `COMPLETED`, `FAILED`, `CANCELED`, `EXPIRED`), caducidad y la suscripción creada                               | —                                                                                                                             |
+| `billing_events`       | Eventos firmados del proveedor: identificador, tipo, cuerpo (`jsonb`) y resultado                                                                                                           | `UNIQUE (provider, event_id)`: cada evento se aplica una vez                                                                  |
+| `institution_licenses` | Institución, inicio y fin, plazas de estudiantes y docentes (vacías: sin límite), `includes_plus`, suspendida, referencia del contrato, notas y quién la registró                           | `CHECK`: el fin no es anterior al inicio                                                                                      |
+
+En `learning_items` y `published_learning_items`, `access` (`FREE` o `PLUS`, por defecto `FREE`):
+la instantánea publicada lleva el acceso de la versión. La tarea periódica `subscriptions.expire`
+(cada hora) cierra las suscripciones vencidas y las de cobro fallido tras 7 días de gracia. La
+auditoría (`audit_logs`) registra los pagos empezados, las cancelaciones y los eventos aplicados.
+
 ## Tablas previstas
 
 ### Educativas (Fases 5, 6 y 8)
@@ -258,10 +287,10 @@ Fases y módulos **propuestos**.
 
 ### Referencia y administración pendientes
 
-| Tablas                      | Fase                                                                       | Módulo                                                                  |
-| --------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `notifications`             | **Propuesta**: tras la 8 (la Fase 8 solo envía el correo de la invitación) | `notifications`                                                         |
-| `subscriptions`, `payments` | 9                                                                          | `subscriptions` (sin datos de tarjetas: solo referencias del proveedor) |
+| Tablas                      | Fase                                                                       | Módulo                                                                                    |
+| --------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `notifications`             | **Propuesta**: tras la 8 (la Fase 8 solo envía el correo de la invitación) | `notifications`                                                                           |
+| `subscriptions`, `payments` | 9                                                                          | `subscriptions` (hecho: suscripciones, sesiones de pago y eventos; sin datos de tarjetas) |
 
 ## Búsqueda
 

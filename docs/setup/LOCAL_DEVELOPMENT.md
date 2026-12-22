@@ -201,11 +201,38 @@ tres (la CI usa la de las pruebas) y `--reset` la recrea:
 docker compose exec backend python manage.py seed_fictitious_institution
 ```
 
+La institución ficticia tiene una licencia Institution FICTICIA vigente, sin límite de plazas y
+con Plus (Fase 9, ADR 0050); sin licencia vigente, una institución queda en solo lectura.
 Como el resto de datos ficticios, solo funciona con `ANATOMY_ALLOW_FICTITIOUS_CONTENT` (nunca en
 producción). `seed_fictitious_content --reset` borra antes las instituciones ficticias. Las
 instituciones reales las crea un administrador del sistema en la administración de Django; el
 resto (invitaciones, cursos, grupos) se hace desde la web (`/app/courses`). Los correos de las
 invitaciones llegan, como los demás, a `apps/backend/tmp/emails`.
+
+### Planes y pagos simulados (Fase 9)
+
+En desarrollo el cobro está activado con el **proveedor simulado**
+(`BILLING_PROVIDER=simulated`): `/plans` muestra los planes (sin precios) y «Hazte Plus» abre
+`/billing/simulated/<id>`, una página que no cobra ni pide datos de pago, donde se elige el
+resultado (pago correcto, rechazado o cancelado). El resultado se firma y se procesa como un
+webhook real, así que el flujo es el de producción salvo la página del proveedor. «Mi plan»
+está en `/app/subscription`.
+
+La lección FICTICIA «capas» es del plan Plus: sin el plan se ve su muestra. Además de pagar,
+Plus se obtiene:
+
+- por concesión manual: en la administración de Django, «Suscripciones» → añadir, con el
+  proveedor `manual` (sin fecha de fin o con ella);
+- por la licencia de una institución con `includes_plus` (la institución ficticia tiene una
+  vigente: sus miembros tienen Plus);
+- por ser personal de la plataforma (administración del sistema, edición o revisión académica).
+
+Variables (por defecto en desarrollo): `BILLING_ENABLED` (`True`), `BILLING_PROVIDER`
+(`simulated`), `BILLING_SIMULATED_ALLOWED` (`True`), `BILLING_SIMULATED_WEBHOOK_SECRET` (un
+valor de desarrollo, no secreto), `BILLING_SIMULATED_PERIOD_DAYS` (30),
+`BILLING_CHECKOUT_TTL_MINUTES` (60) y `BILLING_GRACE_DAYS` (7). En producción el cobro está
+desactivado por defecto y el simulado prohibido: no se cobra nada hasta elegir un proveedor
+real (ADR 0049).
 
 ### Esqueleto real (BodyParts3D 4.0)
 

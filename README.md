@@ -4,7 +4,7 @@ Plataforma universitaria integral para estudiar anatomía humana con modelos
 tridimensionales interactivos y académicamente fundamentados. Web, Android e iOS.
 _Explora. Comprende. Relaciona. Aprende._
 
-> **Estado: Fase 8 completada: plataforma universitaria.**
+> **Estado: Fase 9 completada: modelo de negocio.**
 >
 > - **Base** (Fases 1 a 6): autenticación, base de conocimiento con flujo editorial, visor 3D,
 >   atlas, aprendizaje, biblioteca, progreso y laboratorio de evaluación.
@@ -13,6 +13,12 @@ _Explora. Comprende. Relaciona. Aprende._
 >   al cierre), calificaciones con CSV, panel docente, administración institucional con cifras
 >   agregadas y autorización en el backend. La política legal de los datos de estudiantes está
 >   pendiente del responsable antes de usar datos reales.
+> - **Modelo de negocio** (Fase 9): planes Free, Plus e Institution **sin precios**, permisos
+>   premium decididos en el backend (el contenido anatómico fundamental es siempre gratuito),
+>   suscripciones con un proveedor de pagos por adaptador y webhooks firmados, sin datos de
+>   tarjetas, y licencias institucionales con plazas. En desarrollo se paga con un proveedor
+>   **simulado**; el cobro real está desactivado hasta que el responsable elija el proveedor y
+>   los precios.
 > - **Anatomía humana real** de fuentes verificadas: BodyParts3D 4.0, Z-Anatomy y el Human
 >   Reference Atlas, con las relaciones de FMA 5.1.0. Está **pendiente de revisión académica**,
 >   y así se muestra.
@@ -28,7 +34,7 @@ _Explora. Comprende. Relaciona. Aprende._
 > - Las lecciones, las evaluaciones de ejemplo, los casos y la institución de ejemplo siguen
 >   siendo FICTICIOS de desarrollo.
 >
-> Ver la [hoja de ruta](docs/ROADMAP.md) y el [informe de la Fase 8](docs/reports/PHASE_8_REPORT.md).
+> Ver la [hoja de ruta](docs/ROADMAP.md) y el [informe de la Fase 9](docs/reports/PHASE_9_REPORT.md).
 
 ## Inicio rápido
 

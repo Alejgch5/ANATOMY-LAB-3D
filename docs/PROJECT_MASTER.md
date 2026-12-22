@@ -2,7 +2,7 @@
 
 > Resumen operativo del documento maestro de desarrollo (v1.0, diciembre de 2026) y estado
 > actual del proyecto. Es el punto de entrada a la documentación; el detalle vive en los
-> documentos enlazados. Última actualización: Fase 8, plataforma universitaria (22 de diciembre de 2026).
+> documentos enlazados. Última actualización: Fase 9, modelo de negocio (22 de diciembre de 2026).
 
 ## Visión
 
@@ -104,7 +104,13 @@ Lo que existe hoy:
   e invitaciones, cursos con código, grupos y módulos, evaluaciones del curso con ventana,
   intentos y resultados al cierre, calificaciones con CSV, estadísticas del curso, panel docente
   y administración institucional con cifras agregadas. La autorización la decide el backend.
-- Contrato OpenAPI 1.8.0 con cliente tipado, auditoría, pruebas (unitarias, integración, E2E
+- **Modelo de negocio** (Fase 9, `/plans`; ADR 0048-0050): Free, Plus e Institution sin
+  precios; permisos premium decididos en el backend (actividades Plus como muestra, estadísticas
+  avanzadas); suscripciones con un proveedor de pagos por adaptador, webhooks firmados e
+  idempotentes y sin datos de tarjetas (en desarrollo, un proveedor simulado; el cobro real está
+  desactivado); licencias institucionales con plazas e informe agregado. La app muestra el plan
+  sin vender nada.
+- Contrato OpenAPI 1.9.0 con cliente tipado, auditoría, pruebas (unitarias, integración, E2E
   con WebGL en Chromium, Firefox y WebKit, concurrencia y accesibilidad automática con axe),
   integración continua y documentación.
 
@@ -138,7 +144,8 @@ Las propuestas están razonadas en [ROADMAP](ROADMAP.md) y requieren aprobación
   SYSTEM_ADMIN. La autorización se aplica siempre en el backend ([SECURITY](SECURITY.md)).
 - **Freemium:** FREE (contenido anatómico fundamental siempre gratuito), PLUS e
   INSTITUTION. Sin precios hasta analizar costes y mercado; los pagos, mediante un
-  proveedor externo, nunca con datos de tarjetas en la plataforma (Fase 9).
+  proveedor externo, nunca con datos de tarjetas en la plataforma. Implementado en la Fase 9
+  (ADR 0048-0050) con el cobro desactivado hasta elegir el proveedor.
 
 ## Calidad del contenido
 
@@ -159,7 +166,8 @@ Ver [ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md) y [LICENSING](LICENSING.md).
 | Licencia de la terminología en español                                                                                                                                                                                                                                 | Cargar terminología (Fase 2)                                                                                |
 | Jurisdicción de privacidad y política de datos de estudiantes                                                                                                                                                                                                          | Antes de datos reales de estudiantes: la Fase 8 minimiza los datos (ADR 0047), pero la política legal falta |
 | Proveedor de IA del tutor                                                                                                                                                                                                                                              | Módulo 11                                                                                                   |
-| Proveedor de pagos                                                                                                                                                                                                                                                     | Fase 9                                                                                                      |
+| Proveedor de pagos (adaptador, firma de sus webhooks y secreto del despliegue), precios tras analizar costes y validar el mercado, impuestos y facturación, condiciones y reembolsos, y política de compras en las tiendas de aplicaciones                             | Antes de cobrar: la Fase 9 deja el cobro desactivado y solo el proveedor simulado de desarrollo (ADR 0049)  |
+| Revisión legal del plan Plus frente a las licencias SA (Z-Anatomy, CC BY-SA 4.0) y qué contenido real será Plus                                                                                                                                                        | Antes de cobrar ([LICENSING](LICENSING.md#compartir-igual-sa-y-modelo-de-negocio))                          |
 | Licencia del repositorio (hoy `UNLICENSED`, todos los derechos reservados)                                                                                                                                                                                             | Publicar código o aceptar contribuciones externas                                                           |
 | Proveedores de alojamiento, dominio y CDN                                                                                                                                                                                                                              | Fase 10                                                                                                     |
 | Cuentas de desarrollador de Apple y Google, firma de la app e identificador definitivo (hoy `com.anatomylab3d.app`, provisional)                                                                                                                                       | Publicar la app en las tiendas                                                                              |
@@ -179,6 +187,7 @@ Ver [ANATOMY_DATA_MODEL](ANATOMY_DATA_MODEL.md) y [LICENSING](LICENSING.md).
 | 2026-12-20 | Laboratorio de evaluación: preguntas generadas desde la anatomía publicada (sistema, región, relaciones de FMA, identificación 3D y spotter), intentos corregidos en el servidor, estadísticas, dominio y casos clínicos editoriales | [ADR 0040](decisions/0040-laboratorio-de-evaluacion.md)                                                   |
 | 2026-12-21 | Iniciar la Fase 7 (aplicación móvil)                                                                                                                                                                                                 | [informe de la Fase 7](reports/PHASE_7_REPORT.md)                                                         |
 | 2026-12-22 | Iniciar la Fase 8 (universidades)                                                                                                                                                                                                    | [informe de la Fase 8](reports/PHASE_8_REPORT.md)                                                         |
+| 2026-12-22 | Iniciar la Fase 9 (monetización)                                                                                                                                                                                                     | [informe de la Fase 9](reports/PHASE_9_REPORT.md)                                                         |
 
 Regla general: toda decisión técnica, anatómica, legal o de rendimiento queda documentada y es
 verificable, y la información desconocida no se sustituye por supuestos.

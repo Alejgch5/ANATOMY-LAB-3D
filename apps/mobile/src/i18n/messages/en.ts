@@ -51,6 +51,7 @@ export const en: Messages = {
     required: 'This field is required.',
     loginRequired: 'Sign in to use this feature.',
     logout: 'Sign out',
+    logoutConfirm: 'Do you want to sign out on this device?',
     signedInAs: 'Signed in as {email}',
     offlineSession: 'Offline: your session will be renewed when you are back online.',
     verifyEmail:

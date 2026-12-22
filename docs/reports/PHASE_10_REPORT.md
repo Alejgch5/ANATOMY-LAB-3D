@@ -244,8 +244,9 @@ demostración**; y **fusionar la PR #2 en main** con la CI en verde
     «progreso pendiente» y aparece el plan, que hasta entonces no ocupa sitio) y, en un
     simulador muy lento, «Cerrar sesión» se movió al sitio de «Descargas sin conexión» justo
     durante el toque. Los flujos 05 y 07 esperan ahora a que la cuenta termine de reconectar
-    antes de tocar. Para las personas queda una propuesta: reservar el sitio del plan o pedir
-    confirmación al cerrar la sesión.
+    antes de tocar. Y, a petición del responsable (22-12-2026), la app **pide confirmación al
+    cerrar la sesión** y **reserva el sitio del plan** mientras llega o no hay conexión (2
+    pruebas nuevas; la app pasa a 125).
 
 Lo que queda para enseñarlo: que el responsable cree el servidor (Ubuntu 24.04, 2 vCPU, 4 GB,
 puertos 22, 80 y 443) y pegue el comando de [DEMO](../DEMO.md).

@@ -1,7 +1,7 @@
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 
 import { AppText, Button, Choice, ListItem, Notice, Screen } from '../../src/components';
 import { useMyPlan } from '../../src/features/account/api';
@@ -14,12 +14,29 @@ import { useSessionStore } from '../../src/stores/session';
 import { useSyncStore } from '../../src/stores/sync';
 import { SPACE } from '../../src/theme';
 
+/**
+ * Alto del plan con sus dos líneas (nombre y origen; AppText «label» y «small»), que se reserva
+ * mientras llega.
+ */
+const PLAN_HEIGHT = 20 + SPACE.xs + 16;
+
 /** Mi plan: Free o Plus y de dónde viene. Solo informa: la app no vende suscripciones. */
 function PlanSummary() {
   const t = useT();
   const locale = useLocale();
   const plan = useMyPlan().data;
-  if (!plan) return null;
+  // Hasta que llega (o mientras no hay conexión) se reserva su sitio: si apareciera de golpe,
+  // empujaría «Cerrar sesión» hacia el botón que alguien estuviera tocando.
+  if (!plan) {
+    return (
+      <View
+        style={styles.planPlaceholder}
+        testID="my-plan-placeholder"
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+      />
+    );
+  }
   const until = plan.subscription?.access_until ?? null;
   return (
     <View style={styles.plan} testID="my-plan">
@@ -70,10 +87,20 @@ export default function AccountScreen() {
               label={t('auth.logout')}
               variant="secondary"
               busy={busy}
-              onPress={() => {
-                setBusy(true);
-                void logout().finally(() => setBusy(false));
-              }}
+              // Se confirma: cerrar la sesión no debe ocurrir por un toque equivocado.
+              onPress={() =>
+                Alert.alert(t('auth.logout'), t('auth.logoutConfirm'), [
+                  { text: t('common.cancel'), style: 'cancel' },
+                  {
+                    text: t('auth.logout'),
+                    style: 'destructive',
+                    onPress: () => {
+                      setBusy(true);
+                      void logout().finally(() => setBusy(false));
+                    },
+                  },
+                ])
+              }
               testID="logout"
             />
           </>
@@ -142,4 +169,8 @@ export default function AccountScreen() {
   );
 }
 
-const styles = StyleSheet.create({ block: { gap: SPACE.md }, plan: { gap: SPACE.xs } });
+const styles = StyleSheet.create({
+  block: { gap: SPACE.md },
+  plan: { gap: SPACE.xs },
+  planPlaceholder: { minHeight: PLAN_HEIGHT },
+});

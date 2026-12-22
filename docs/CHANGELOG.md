@@ -66,6 +66,9 @@ los proveedores, el dominio y los secretos los decide y crea el responsable.
 - Producción calla el aviso W021 de `check --deploy` solo mientras la precarga HSTS esté
   desactivada, para que cualquier otro aviso haga fallar la comprobación.
 - La página de planes reserva el sitio de las tarjetas mientras cargan (sin saltos).
+- App móvil: «Cerrar sesión» pide confirmación y la cuenta reserva el sitio del plan mientras
+  llega o no hay conexión, para que un toque equivocado no cierre la sesión (petición del
+  responsable del 22-12-2026, tras el hallazgo 14 del informe de la Fase 10).
 - `sentry-sdk` 3.1 y `whitenoise` 6.12 en las dependencias del backend.
 
 ### Fase 9: modelo de negocio

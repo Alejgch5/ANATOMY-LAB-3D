@@ -49,6 +49,7 @@ export const es = {
     required: 'Este campo es obligatorio.',
     loginRequired: 'Inicia sesión para usar esta función.',
     logout: 'Cerrar sesión',
+    logoutConfirm: '¿Quieres cerrar la sesión en este dispositivo?',
     signedInAs: 'Sesión iniciada como {email}',
     offlineSession: 'Sin conexión: tu sesión se renovará al recuperarla.',
     verifyEmail:

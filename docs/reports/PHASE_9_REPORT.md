@@ -164,7 +164,7 @@ Documentado en los módulos, en los ADR 0048 a 0050 y en
 | Backend                                | 530 pruebas (50 nuevas), 97,29 % de cobertura (local y CI)                                                             |
 | Web                                    | 289 pruebas (18 nuevas), 96,57 % de sentencias y 86,81 % de ramas (local)                                              |
 | Núcleo del visor, dominio, puente, API | 105, 15, 24 y 3 pruebas, sin cambios (el dominio, con el campo nuevo en sus datos de prueba)                           |
-| App móvil                              | 122 pruebas (4 nuevas)                                                                                                 |
+| App móvil                              | 123 pruebas (5 nuevas)                                                                                                 |
 | E2E de la web                          | 55 por navegador (5 nuevas: el recorrido Free → Plus y la auditoría de `/plans` y de la muestra Plus en los dos temas) |
 
 Comprobado también en local con Chromium sobre Docker Compose: `billing.spec.ts`, la auditoría
@@ -232,6 +232,17 @@ Corregidos durante la fase:
 - **Estadísticas.** Una prueba existente esperaba las estadísticas avanzadas para un usuario
   Free; ahora comprueba el bloqueo y, con Plus, los datos.
 
+- **La app no podía usar el cliente con sesión en el dispositivo** (lo detectaron los flujos de
+  Android al pedir las actividades con la sesión). Con Expo SDK 58, que la app usa desde la Fase
+  7, el `fetch` global es el nativo de `expo/fetch`, cuyas respuestas no son instancias del
+  `Response` global, y openapi-fetch rechaza el middleware `onResponse` que devolvía la respuesta
+  (aunque no la cambiara). Así, **todas las peticiones del cliente con sesión fallaban en el
+  dispositivo como si no hubiera conexión**: el progreso del servidor, los intentos de
+  evaluación, «Mi plan» y, desde esta fase, las actividades. Ningún flujo de Maestro dependía de
+  ellas (la sincronización usa otro cliente) y las pruebas de Jest simulan `fetch` con respuestas
+  `Response` de verdad. Ahora el token y la renovación tras un 401 van en el `fetch` del cliente,
+  que no pasa por esa comprobación, y una prueba nueva usa respuestas como las de `expo/fetch`
+  (falla con el código anterior).
 - **Revisión del código de los pagos** (después del primer envío):
   - quien volvía a pagar justo al terminar su periodo, antes de que la tarea horaria cerrara la
     suscripción, chocaba con la regla de una sola suscripción abierta y se quedaba sin Plus tras

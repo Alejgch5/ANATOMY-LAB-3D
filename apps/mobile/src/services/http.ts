@@ -17,11 +17,17 @@ const localeMiddleware: Middleware = {
   },
 };
 
-/** Cliente tipado contra la API (``fetch`` se resuelve en cada llamada: se simula en pruebas). */
-export function createHttpClient(baseUrl = appConfig().apiUrl): ApiClient {
+/**
+ * Cliente tipado contra la API. ``fetch`` se resuelve en cada llamada (se simula en pruebas);
+ * ``send`` lo sustituye, p. ej., para añadir la sesión (``apiClient``).
+ */
+export function createHttpClient(
+  baseUrl = appConfig().apiUrl,
+  send?: (request: Request) => Promise<Response>,
+): ApiClient {
   const client = createApiClient({
     baseUrl,
-    fetch: (request: Request) => globalThis.fetch(request),
+    fetch: (request: Request) => (send ? send(request) : globalThis.fetch(request)),
   });
   client.use(localeMiddleware);
   return client;

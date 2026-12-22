@@ -277,7 +277,7 @@ responsable el 22-12-2026 ([informe](reports/PHASE_9_REPORT.md)).
    CSV.
 5. **Web y app — hecho**: planes sin precios, «Mi plan», pago simulado y avisos Plus en la web;
    en la app, el plan y los avisos Plus, **sin compras dentro de la app**.
-6. **Pruebas — hechas**: 50 del backend, 18 de la web, 4 de la app, la E2E del recorrido Free →
+6. **Pruebas — hechas**: 50 del backend, 18 de la web, 5 de la app, la E2E del recorrido Free →
    Plus y la auditoría de accesibilidad de las páginas nuevas.
 
 Pendiente del responsable antes de cobrar: el proveedor de pagos, los precios (tras analizar

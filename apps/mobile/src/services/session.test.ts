@@ -114,6 +114,45 @@ describe('cliente con sesión', () => {
     ).toBe('es');
   });
 
+  it('acepta las respuestas nativas de expo/fetch, que no son instancias de Response', async () => {
+    // Con Expo, el fetch global es el de expo/fetch: sus respuestas cumplen la interfaz, pero
+    // openapi-fetch rechaza un middleware onResponse que devuelva una de ellas.
+    const native = (status: number, body: unknown) => {
+      const text = JSON.stringify(body);
+      return {
+        status,
+        ok: status >= 200 && status < 300,
+        statusText: '',
+        headers: new Headers({ 'Content-Type': 'application/json' }),
+        json: () => Promise.resolve(JSON.parse(text) as unknown),
+        text: () => Promise.resolve(text),
+      } as unknown as Response;
+    };
+    await establishSession(session({ access: 'access-caducado' }));
+    const seen: { path: string; auth: string | null }[] = [];
+    globalThis.fetch = jest.fn((input: RequestInfo | URL) => {
+      const request = input as Request;
+      const path = new URL(request.url).pathname;
+      seen.push({ path, auth: request.headers.get('Authorization') });
+      if (path === REFRESH)
+        return Promise.resolve(native(200, session({ access: 'access-nuevo' })));
+      return Promise.resolve(
+        request.headers.get('Authorization') === 'Bearer access-nuevo'
+          ? native(200, USER)
+          : native(401, { code: 'token_not_valid' }),
+      );
+    }) as typeof fetch;
+
+    const user = await unwrap(apiClient.GET('/api/v1/users/me/'));
+
+    expect(user.email).toBe(USER.email);
+    expect(seen.map(({ path, auth }) => `${path} ${auth ?? '-'}`)).toEqual([
+      '/api/v1/users/me/ Bearer access-caducado',
+      `${REFRESH} -`,
+      '/api/v1/users/me/ Bearer access-nuevo',
+    ]);
+  });
+
   it('si no puede renovar, devuelve el 401 original', async () => {
     mockFetch().on('GET', '/api/v1/users/me/', {
       status: 401,

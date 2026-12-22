@@ -34,7 +34,7 @@ compatible ([informe de la Fase 9](reports/PHASE_9_REPORT.md)).
   compras dentro de la app.
 - Datos FICTICIOS: la lección «capas» es del plan Plus y la institución ficticia tiene una
   licencia vigente con Plus.
-- Pruebas: 50 del backend, 18 de la web, 4 de la app, la E2E `billing.spec.ts` (Free → Plus con
+- Pruebas: 50 del backend, 18 de la web, 5 de la app, la E2E `billing.spec.ts` (Free → Plus con
   el pago simulado) y la auditoría de accesibilidad de las páginas nuevas.
 
 #### Cambiado
@@ -50,6 +50,15 @@ compatible ([informe de la Fase 9](reports/PHASE_9_REPORT.md)).
   guardan por persona: la respuesta depende del plan.
 - Producción se niega a arrancar con el proveedor simulado o con el cobro activado sin un
   proveedor real.
+
+#### Corregido
+
+- **App móvil**: las peticiones del cliente con sesión fallaban en el dispositivo como si no
+  hubiera conexión. Con Expo SDK 58, el `fetch` global es el de `expo/fetch`, cuyas respuestas
+  no son instancias de `Response`, y openapi-fetch rechazaba el middleware que las devolvía. El
+  token y la renovación tras un 401 van ahora en el `fetch` del cliente.
+- Pagos: volver a pagar justo al terminar el periodo, entregas simultáneas del mismo evento y
+  altas simultáneas con plazas limitadas.
 
 ### Fase 8: plataforma universitaria
 

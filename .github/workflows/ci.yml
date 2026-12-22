@@ -509,9 +509,12 @@ jobs:
 
       - uses: pnpm/action-setup@v4
 
+      # Sin la caché automática de setup-node@v5: este trabajo no instala nada, así que al
+      # terminar intentaría guardar un almacén de pnpm que no existe y fallaría (pasó en main).
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
+          package-manager-cache: false
 
       - name: Dependencias de JavaScript (pnpm audit)
         run: pnpm audit --prod --audit-level high

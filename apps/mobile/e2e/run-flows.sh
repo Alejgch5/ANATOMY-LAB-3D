@@ -53,8 +53,24 @@ diagnose() {
       tail -n 120
   else
     echo "--- Jerarquía en pantalla"
-    maestro hierarchy 2>/dev/null | grep -oE '"(text|accessibilityText|resource-id)" *: *"[^"]+"' |
+    maestro hierarchy >"$OUT/jerarquia-${name}.json" 2>/dev/null
+    grep -oE '"(text|accessibilityText|resource-id)" *: *"[^"]+"' "$OUT/jerarquia-${name}.json" |
       head -n 80
+    # Tamaño del árbol: XCTest no captura árboles muy profundos y Maestro devuelve entonces solo
+    # la app y la barra de estado.
+    python3 -c 'import json, sys
+def walk(node, depth):
+    found = [walk(child, depth + 1) for child in node.get("children") or []]
+    return max([depth] + [f[0] for f in found]), 1 + sum(f[1] for f in found)
+try:
+    tree = json.load(open(sys.argv[1]))
+    print("Profundidad %d, elementos %d" % walk(tree, 0))
+except Exception as error:
+    print("Sin jerarquía legible:", error)' "$OUT/jerarquia-${name}.json"
+    echo "--- Controlador de XCTest de Maestro (capturas del árbol)"
+    xcrun simctl spawn booted log show --last 3m --style compact \
+      --predicate 'process CONTAINS[c] "maestro"' 2>/dev/null |
+      grep -iE 'snapshot|depth|illegal|hierarchy|error' | tail -n 40
     echo "--- Registro de la app"
     xcrun simctl spawn booted log show --last 3m --style compact \
       --predicate 'process == "ANATOMYLAB3D"' 2>/dev/null | tail -n 120

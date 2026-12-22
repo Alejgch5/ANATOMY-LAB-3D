@@ -12,10 +12,12 @@ name: Descargas sin conexión
     visible: 'Todo el progreso está sincronizado.'
     timeout: 60000
 # Hay un botón por modelo: su nombre accesible dice cuál descarga.
+# En iOS el botón puede quedar junto al borde inferior, sin verse entero: basta con la mitad.
 - scrollUntilVisible:
     element: 'Descargar: .*Modelo de ejemplo del brazo.*'
     direction: DOWN
     timeout: 30000
+    visibilityPercentage: 50
 - tapOn: 'Descargar: .*Modelo de ejemplo del brazo.*'
 - extendedWaitUntil:
     visible: 'Al día'

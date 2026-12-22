@@ -25,15 +25,16 @@ name: Registro y actividad guiada
     visible:
       id: signed-in-as
     timeout: 30000
-- tapOn:
-    id: tab-learn
-# Android: se toca el recorrido en la lista. iOS: XCTest no obtiene el árbol de accesibilidad
-# de la pestaña Aprender con sesión (en la séptima ejecución solo devolvió la barra de estado,
-# aunque la app había pedido sus datos), así que el recorrido se abre con su enlace profundo.
+# Android: el recorrido se toca en la lista de Aprender. iOS: con la pestaña Aprender con sesión
+# montada, XCTest no obtuvo el árbol de accesibilidad ni de esa pestaña ni de la actividad
+# abierta encima: solo la barra de estado (ejecuciones 7 y 9); sin conexión, sí lo obtuvo. Por
+# eso en iOS el recorrido se abre con su enlace profundo, sin visitar esa pestaña.
 - runFlow:
     when:
       platform: Android
     commands:
+      - tapOn:
+          id: tab-learn
       - tapOn: '.*Recorrido de ejemplo del nervio.*'
 - runFlow:
     when:

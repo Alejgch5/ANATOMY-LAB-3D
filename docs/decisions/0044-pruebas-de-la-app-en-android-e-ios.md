@@ -81,8 +81,10 @@ ejecuta en las PR que tocan la app, el backend o los paquetes, y en `main`. Tien
 4. Visor 3D con el cuerpo humano real (nivel de detalle bajo).
 5. Registro de una cuenta FICTICIA y recorrido guiado completo, con la escena de cada paso. En
    Android el recorrido se abre desde la lista de Aprender. En iOS se abre con su enlace
-   profundo, porque XCTest no obtiene el árbol de accesibilidad de esa pestaña con sesión (solo
-   devolvía la barra de estado, aunque la app ya había pedido sus datos).
+   profundo, sin visitar esa pestaña: con la pestaña Aprender con sesión montada, XCTest no
+   obtuvo el árbol de accesibilidad ni de ella ni de la actividad abierta encima (solo la barra
+   de estado, aunque la app ya había pedido sus datos); sin conexión, sí. El diagnóstico de iOS
+   muestra la profundidad del árbol y los mensajes del controlador de XCTest.
 6. Descarga del modelo FICTICIO con su contenido.
 7. **Sin servidor**: la CI detiene el backend y comprueba el atlas, el visor y la actividad con
    lo descargado. El avance queda en la cola local.

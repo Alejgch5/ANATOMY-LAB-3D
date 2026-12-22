@@ -60,6 +60,19 @@ API 1.7.0, compatible ([informe de la Fase 7](reports/PHASE_7_REPORT.md)).
 - La CI principal prueba el dominio compartido, el puente del visor y la app (Jest) y empaqueta
   la app para Android e iOS.
 
+#### Corregido
+
+Errores que encontraron las pruebas en el emulador y el simulador:
+
+- Una actividad guiada empezada se reiniciaba en bucle cuando su progreso se volvía a pedir
+  tras una sincronización (cada montaje guardaba el paso y sincronizaba otra vez). Ahora solo la
+  primera carga muestra el indicador; hay una prueba de regresión con el cliente de consultas de
+  la app.
+- El paso de la actividad va en la dirección: si la pantalla se vuelve a montar, sigue en él.
+- Si el sistema cierra el proceso de la WebView del visor, se monta una nueva (en Android, la
+  anterior no se puede recargar).
+- El último campo de los formularios de sesión envía el formulario con la tecla Intro.
+
 ### Fase 6: anatomía real y laboratorio de evaluación
 
 Fase 6, anatomía real y laboratorio de evaluación (decisiones del responsable del 13-12-2026,

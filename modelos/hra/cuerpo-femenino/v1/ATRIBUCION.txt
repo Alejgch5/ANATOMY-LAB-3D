@@ -1,0 +1,27 @@
+ANATOMY LAB 3D: cuerpo femenino a partir del Human Reference Atlas (ADR 0039)
+
+Atribución: "3D Reference Organ Set for United, Female" v1.10 - Kristen Browne y Heidi Schlehlein, Human Reference Atlas (HuBMAP, NIH) - https://doi.org/10.48539/HBM637.DWBM.744 - CC BY 4.0
+Licencia: Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/).
+Fuente: 3D Reference Organ Set for United, Female v1.10 (2026-12-10), Human Reference Atlas; https://lod.humanatlas.io/ref-organ/united-female/v1.10; obtenida el 2026-12-16.
+Autoría: Kristen Browne (ORCID 0000-0003-4066-7531) y Heidi Schlehlein (ORCID 0000-0002-3333-5646). Publica: HuBMAP (Human BioMolecular Atlas Program). Financia: National Institutes of Health (NIH).
+Cita: Browne, Kristen, and Heidi Schlehlein. 2026. 3D Reference Organ Set for Female, v1.10. https://doi.org/10.48539/HBM637.DWBM.744
+Basado en: Visible Human Dataset de la National Library of Medicine (Spitzer VM, Whitlock DG. The Visible Human Dataset: the anatomical platform for human simulation. Anat Rec. 1998;253(2):49-57. doi:10.1002/(SICI)1097-0185(199804)253:2<49::AID-AR8>3.0.CO;2-9).
+Archivo: https://cdn.humanatlas.io/digital-objects/ref-organ/united-female/v1.10/assets/3d-vh-f-united.glb (SHA-256 95f0c3d2f918582608692ca1139e8bdb18c147a16470e9ee9af8b276bd77c422).
+
+Componentes con otro origen (fichas del HRA, CC BY 4.0):
+- 3D Reference Organ for Brain, Female v1.4 (https://doi.org/10.48539/HBM674.NTLM.353): Datos del atlas de referencia del cerebro humano del Allen Institute (Ding SL et al. Comprehensive cellular-resolution atlas of the adult human brain. J Comp Neurol. 2016;524(16):3127-3481): 141 estructuras reflejadas para formar el cerebro entero y ajustadas al Visible Human. CC BY 4.0 desde su versión 1.3. Entra. Al estar reflejado, el lado de sus nodos se decide por la posición.
+- 3D Reference organ for Breast (mammary gland), Female v1.1 (https://doi.org/10.48539/HBM533.BNJL.834): Modelo esculpido por Heidi Schlehlein con referencia a Human Microscopic Anatomy (Krstić 1991) y Atlas of Anatomy (Gilroy, MacPherson y Ross 2008); no procede de imágenes de un espécimen. Entra, con su origen indicado en la procedencia.
+- 3D Reference Organ for Placenta, Full Term, Female v1.1 (https://doi.org/10.48539/HBM593.ZRJH.644): Modelo esculpido de una placenta a término, informado en parte por resonancia magnética (UC San Diego Health). No entra: en el conjunto está fuera del cuerpo, por delante del abdomen, y no es anatomía de este cuerpo.
+- 3D Reference Organ for Lymph Node, Female v1.4 (https://doi.org/10.48539/HBM425.PTPB.732): Elaborado con datos de ratón (método Ce3D; Li, Germain y Gerner. PNAS. 2017;114(35):E7321-30). No entra: no es anatomía humana.
+
+Modificaciones realizadas por ANATOMY LAB 3D:
+- Selección de las mallas del conjunto «3D Reference Organ Set for United, Female» v1.10: sin la placenta (colocada fuera del cuerpo), sin el nódulo linfático elaborado con datos de ratón y sin los puntos y superficies de referencia del registro espacial.
+- Una malla por nodo del HRA, con su mismo nombre, en coordenadas del mundo (se aplican las transformaciones de la jerarquía; los ejes del HRA ya son los del proyecto: +X izquierda del sujeto, +Y superior, +Z anterior, en metros).
+- Sin colores por vértice, coordenadas de textura ni tangentes; materiales propios por grupo anatómico.
+- Normales por vértice calculadas por ANATOMY LAB 3D después de soldar los vértices y simplificar (las del HRA, muchas por cara, no se copian).
+- Tres niveles de detalle simplificados con meshoptimizer según un presupuesto de triángulos por superficie.
+- Compresión de la geometría con Draco (KHR_draco_mesh_compression).
+
+La correspondencia de las mallas con las estructuras usa el crosswalk del propio conjunto,
+Uberon v20261105 (copia del HRA, CC BY 4.0) y FMA 5.1.0 (Structural Informatics Group,
+University of Washington; CC BY 4.0).

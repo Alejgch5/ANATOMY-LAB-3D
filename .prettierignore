@@ -1,6 +1,8 @@
 pnpm-lock.yaml
 **/node_modules
 **/dist
+**/dist-static
+**/.edicion-estatica
 **/coverage
 apps/backend
 packages/api-client/openapi/schema.yaml

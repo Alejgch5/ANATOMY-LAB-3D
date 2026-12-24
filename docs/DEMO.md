@@ -5,6 +5,9 @@
 > las imágenes de producción con los ejemplos FICTICIOS, el pago simulado y sin enviar correos;
 > no es la producción ([DEPLOYMENT](DEPLOYMENT.md)).
 
+> **Sin servidor y sin cuentas:** la [edición estática](#edición-estática-sin-servidor) ya está
+> en internet, con una copia del contenido público: **<https://alejgch5.github.io/ANATOMY-LAB-3D/>**.
+
 ## Qué verán los visitantes
 
 - El atlas, las fichas y el visor 3D con la anatomía real (BodyParts3D 4.0, Z-Anatomy, el cuerpo
@@ -90,3 +93,49 @@ salen del servidor.
 - La anatomía real sigue **pendiente de revisión académica**, y así se muestra.
 - Las cuentas de demostración comparten contraseña: cualquiera que la tenga puede cambiar datos
   de la universidad de ejemplo hasta el siguiente reinicio.
+
+## Edición estática (sin servidor)
+
+Sirve para enseñarlo sin crear cuentas ni alquilar un servidor
+([ADR 0056](decisions/0056-edicion-estatica.md)). Es la misma web, con una copia del contenido
+público, en dos sitios:
+
+- **<https://alejgch5.github.io/ANATOMY-LAB-3D/>** (GitHub Pages, desde la rama `gh-pages`). Es
+  pública y tiene todo, modelos 3D incluidos: es el enlace para enseñarla.
+- <https://claude.ai/artifact/U6PZUWc2KDFmj3maW5yxrK>, una página de claude.ai del responsable,
+  privada hasta que la compartas.
+
+- **Funciona:** el atlas, el buscador (también con erratas), las fichas y sus relaciones, el
+  visor 3D con los cinco modelos, el aprendizaje, la biblioteca y los catálogos de evaluaciones y
+  planes.
+- **No funciona:** las cuentas, el progreso, los cursos, las evaluaciones y los pagos. La propia
+  web lo dice.
+- **En claude.ai**, los **modelos 3D** solo llegan a tu organización y a quien invites como
+  comentarista o editor. Con un enlace público de claude.ai se ve todo lo demás, y el visor
+  explica por qué falta el modelo. En GitHub Pages no hay esa limitación.
+
+### Actualizarla
+
+Con la base de datos de desarrollo cargada (la misma anatomía que la demostración), desde
+`apps/backend`:
+
+```bash
+python manage.py export_static_edition --output ../web/.edicion-estatica/datos
+```
+
+Y desde la raíz del repositorio:
+
+```bash
+pnpm --filter @anatomy-lab/web build:static
+```
+
+`apps/web/dist-static/` queda lista. Para GitHub Pages, desde la raíz del repositorio:
+
+```bash
+infrastructure/static-edition/publish-gh-pages.sh
+```
+
+El script hace un commit en `gh-pages` con esa carpeta, sin tocar tu rama ni tu directorio de
+trabajo, y GitHub Pages la despliega en un minuto. Si no ha cambiado nada, no sube nada. A la
+página de claude.ai (o a cualquier alojamiento de archivos estáticos) se sube la carpeta entera,
+con sus rutas relativas.

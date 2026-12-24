@@ -25,11 +25,31 @@ export interface BrowserGltfParser extends GltfParser {
   setRenderer(renderer: WebGLRenderer): void;
 }
 
+/**
+ * ¿Puede esta página compilar WebAssembly? Una Content-Security-Policy sin 'wasm-unsafe-eval'
+ * lo impide (p. ej., la web publicada dentro de otra página); entonces Draco usa su
+ * decodificador en JavaScript, más lento pero con el mismo resultado.
+ */
+export function canCompileWasm(): boolean {
+  try {
+    // El módulo válido más pequeño: «\0asm» y la versión 1.
+    new WebAssembly.Module(new Uint8Array([0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00]));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** GLTFLoader con Draco (geometría), KTX2/Basis (texturas) y Meshopt. */
 export function createGltfParser({ decoderPath, manager }: GltfParserOptions): BrowserGltfParser {
   const base = decoderPath.endsWith('/') ? decoderPath : `${decoderPath}/`;
   const loader = new GLTFLoader(manager);
   const draco = new DRACOLoader(manager).setDecoderPath(`${base}draco/`);
+  if (!canCompileWasm()) {
+    // Solo entonces: three.js marca setDecoderConfig como obsoleto (r187, se quita en r194) y
+    // avisa en la consola cada vez. Si desaparece, el tipo lo dirá al actualizar three.
+    draco.setDecoderConfig({ type: 'js' });
+  }
   loader.setDRACOLoader(draco);
   loader.setMeshoptDecoder(MeshoptDecoder);
   let ktx2: KTX2Loader | null = null;

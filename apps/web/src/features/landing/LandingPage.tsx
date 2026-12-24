@@ -5,6 +5,7 @@ import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import { useT, type MessageKey } from '../../i18n';
 import { useSession } from '../authentication/hooks';
 import { StructureNetwork } from './StructureNetwork';
+import { STATIC_EDITION } from '../../static-edition/flag';
 
 const PILLARS: { title: MessageKey; text: MessageKey }[] = [
   { title: 'landing.pillars.atlasTitle', text: 'landing.pillars.atlasText' },
@@ -29,7 +30,11 @@ export function LandingPage() {
           <p className="text-lg font-semibold text-brand">{t('app.tagline')}</p>
           <p className="max-w-prose text-fg-muted">{t('landing.description')}</p>
           <div className="flex flex-wrap gap-3">
-            {isAuthenticated ? (
+            {STATIC_EDITION ? (
+              <Link to="/viewer" className={buttonClasses('primary')}>
+                {t('staticEdition.ctaViewer')}
+              </Link>
+            ) : isAuthenticated ? (
               <Link to="/app" className={buttonClasses('primary')}>
                 {t('landing.ctaDashboard')}
               </Link>

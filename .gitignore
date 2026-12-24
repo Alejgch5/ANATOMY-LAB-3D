@@ -12,6 +12,9 @@ node_modules/
 npm-debug.log*
 dist/
 dist-ssr/
+# Edición estática de la web (ADR 0056): datos exportados y build
+apps/web/.edicion-estatica/
+apps/web/dist-static/
 *.tsbuildinfo
 coverage/
 .vite/

@@ -15,6 +15,17 @@ los proveedores, el dominio y los secretos los decide y crea el responsable.
 
 #### Añadido
 
+- **Edición estática de la web, sin servidor** ([ADR 0056](decisions/0056-edicion-estatica.md),
+  [DEMO](DEMO.md#edición-estática-sin-servidor)), en <https://alejgch5.github.io/ANATOMY-LAB-3D/>
+  (GitHub Pages, rama `gh-pages`, que actualiza `infrastructure/static-edition/publish-gh-pages.sh`)
+  y en una página de claude.ai. La orden
+  `export_static_edition` exporta el contenido público con las vistas reales de la API, y
+  `vite build --mode static` compila la misma web. Esa web responde a sus peticiones a `/api/v1`
+  con esos datos, con los mismos filtros, paginación y errores, y una búsqueda que porta `pg_trgm`
+  (723 de 724 consultas idénticas al backend; la otra, solo un empate). Las cuentas, el progreso,
+  los cursos, las evaluaciones y los pagos avisan de que necesitan el servidor.
+- Visor 3D: si la página no puede compilar WebAssembly (una CSP sin `'wasm-unsafe-eval'`), Draco
+  usa su decodificador en JavaScript.
 - **Demostración pública** ([ADR 0055](decisions/0055-demostracion-publica.md),
   [DEMO](DEMO.md)): `infrastructure/demo/install.sh` la instala en un servidor Ubuntu con un solo
   comando (Docker, secretos generados en el servidor, imágenes de producción, Caddy con HTTPS
@@ -66,6 +77,9 @@ los proveedores, el dominio y los secretos los decide y crea el responsable.
 - Producción calla el aviso W021 de `check --deploy` solo mientras la precarga HSTS esté
   desactivada, para que cualquier otro aviso haga fallar la comprobación.
 - La página de planes reserva el sitio de las tarjetas mientras cargan (sin saltos).
+- App móvil: «Cerrar sesión» pide confirmación y la cuenta reserva el sitio del plan mientras
+  llega o no hay conexión, para que un toque equivocado no cierre la sesión (petición del
+  responsable del 22-12-2026, tras el hallazgo 14 del informe de la Fase 10).
 - `sentry-sdk` 3.1 y `whitenoise` 6.12 en las dependencias del backend.
 
 ### Fase 9: modelo de negocio

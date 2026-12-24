@@ -5,12 +5,28 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv, type ProxyOptions } from 'vite';
 
+import { staticEdition } from './vite-plugins/staticEdition.ts';
 import { viewerAssets } from './vite-plugins/viewerAssets.ts';
 
 // Un único archivo .env en la raíz del monorepositorio para backend y frontend.
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url));
 
+// Descripción de la edición estática para claude.ai (<meta name="claude:search">).
+const STATIC_EDITION_DESCRIPTION =
+  'Atlas de anatomía humana en 3D: un visor interactivo con modelos reales (BodyParts3D, ' +
+  'Z-Anatomy y Human Reference Atlas), fichas de más de dos mil estructuras, buscador, ' +
+  'lecciones guiadas y biblioteca. Se gira, se acerca y se seleccionan huesos, músculos, ' +
+  'nervios y órganos para ver su ficha y sus relaciones. Aplicación web de interfaz oscura, ' +
+  'con cabecera, paneles y un lienzo 3D. También: atlas anatómico, visor de anatomía, ' +
+  'laboratorio de anatomía, ANATOMY LAB 3D en edición estática.';
+
 export default defineConfig(({ mode }) => {
+  // `vite build --mode static`: la edición estática (ADR 0056), sin servidor y con rutas
+  // relativas para servirse como archivos sueltos. Vite lee VITE_* de process.env.
+  // La variable existe siempre ('false' fuera de la edición) para que Vite la sustituya por un
+  // literal y el código de la edición estática desaparezca de los demás builds.
+  const staticBuild = mode === 'static';
+  process.env.VITE_STATIC_EDITION = staticBuild ? 'true' : 'false';
   const env = { ...loadEnv(mode, repoRoot, ''), ...process.env };
   const apiProxyTarget = env.API_PROXY_TARGET ?? 'http://localhost:8000';
   const usePolling = env.VITE_USE_POLLING === 'true';
@@ -22,13 +38,25 @@ export default defineConfig(({ mode }) => {
     '/api': { target: apiProxyTarget, changeOrigin: false, xfwd: true },
   };
 
+  const devAssetsDir = fileURLToPath(new URL('./dev-assets', import.meta.url));
+
   return {
     envDir: repoRoot,
+    base: staticBuild ? './' : '/',
     plugins: [
       react(),
       tailwindcss(),
       // Decodificadores del visor desde el propio origen y modelos de desarrollo (no van al build).
-      viewerAssets({ devAssetsDir: fileURLToPath(new URL('./dev-assets', import.meta.url)) }),
+      viewerAssets({ devAssetsDir }),
+      ...(staticBuild
+        ? [
+            staticEdition({
+              dataDir: fileURLToPath(new URL('./.edicion-estatica/datos', import.meta.url)),
+              modelsDir: devAssetsDir,
+              description: STATIC_EDITION_DESCRIPTION,
+            }),
+          ]
+        : []),
     ],
     server: {
       port: 5173,
@@ -40,7 +68,9 @@ export default defineConfig(({ mode }) => {
     preview: { port: 4173, strictPort: true, proxy },
     build: {
       target: 'es2022',
-      sourcemap: true,
+      outDir: staticBuild ? 'dist-static' : 'dist',
+      // Los mapas de código no se publican con la edición estática (no los necesita nadie allí).
+      sourcemap: !staticBuild,
       // El fragmento del visor (Three.js y React Three Fiber, el stack obligatorio, más la
       // guía de actividades de la Fase 5) mide 1,20 MB sin comprimir (329 kB con gzip) y solo
       // se descarga al abrir el visor. El límite deja un margen sobre lo medido para detectar

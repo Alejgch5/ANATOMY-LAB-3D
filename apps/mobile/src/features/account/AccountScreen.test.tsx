@@ -1,4 +1,5 @@
 import { fireEvent, screen } from '@testing-library/react-native';
+import { Alert, type AlertButton } from 'react-native';
 
 import AccountScreen from '../../../app/(tabs)/account';
 import { establishSession } from '../../services/session';
@@ -14,6 +15,13 @@ import type * as RenderHelpers from '../../test/render';
 jest.mock('expo-router', () => ({
   useRouter: () => jest.requireActual<typeof RenderHelpers>('../../test/render').router,
 }));
+
+/** Responde al diálogo de confirmación pulsando el botón del estilo dado. */
+function answerAlerts(style: AlertButton['style']) {
+  return jest.spyOn(Alert, 'alert').mockImplementation((_title, _message, buttons) => {
+    buttons?.find((button) => button.style === style)?.onPress?.();
+  });
+}
 
 beforeEach(() => {
   fileSystemMock().reset();
@@ -32,9 +40,10 @@ describe('cuenta', () => {
     expect(router.push).toHaveBeenCalledWith('/login');
   });
 
-  it('con sesión permite cerrarla', async () => {
+  it('con sesión permite cerrarla, tras confirmarlo', async () => {
     await establishSession(session());
     const fetch = mockFetch().on('POST', '/api/v1/auth/native/logout/', { status: 204 });
+    const alert = answerAlerts('destructive');
     await renderWithClient(<AccountScreen />);
     expect(
       screen.getByText('Sesión iniciada como estudiante.ficticia@example.com'),
@@ -42,8 +51,39 @@ describe('cuenta', () => {
 
     await fireEvent.press(screen.getByTestId('logout'));
 
+    expect(alert).toHaveBeenCalledWith(
+      'Cerrar sesión',
+      '¿Quieres cerrar la sesión en este dispositivo?',
+      expect.any(Array),
+    );
     expect(fetch.calls.map((call) => call.path)).toContain('/api/v1/auth/native/logout/');
     expect(await screen.findByTestId('open-login')).toBeOnTheScreen();
+  });
+
+  it('un toque por error en «Cerrar sesión» no la cierra: se cancela', async () => {
+    await establishSession(session());
+    const fetch = mockFetch().on('POST', '/api/v1/auth/native/logout/', { status: 204 });
+    answerAlerts('cancel');
+    await renderWithClient(<AccountScreen />);
+
+    await fireEvent.press(screen.getByTestId('logout'));
+
+    expect(fetch.calls.map((call) => call.path)).not.toContain('/api/v1/auth/native/logout/');
+    expect(screen.getByTestId('logout')).toBeOnTheScreen();
+    expect(screen.queryByTestId('open-login')).toBeNull();
+  });
+
+  it('el plan tiene su sitio reservado mientras no llega (sin saltos al reconectar)', async () => {
+    // Sin respuesta del plan (p. ej., sin conexión): el hueco ocupa su lugar.
+    await establishSession(session());
+    mockFetch();
+    await renderWithClient(<AccountScreen />);
+
+    const hidden = { includeHiddenElements: true };
+    expect(screen.getByTestId('my-plan-placeholder', hidden)).toBeOnTheScreen();
+    // Es solo espacio: los lectores de pantalla no lo anuncian.
+    expect(screen.queryByTestId('my-plan-placeholder')).toBeNull();
+    expect(screen.queryByTestId('my-plan')).toBeNull();
   });
 
   it('con sesión muestra el plan y de dónde viene, sin vender nada', async () => {
@@ -69,6 +109,7 @@ describe('cuenta', () => {
     const plan = await screen.findByTestId('my-plan');
     expect(plan).toHaveTextContent(/Plan Plus/);
     expect(plan).toHaveTextContent(/Incluido en la licencia de tu institución/);
+    expect(screen.queryByTestId('my-plan-placeholder', { includeHiddenElements: true })).toBeNull();
     expect(screen.queryByText(/Hazte Plus|Comprar|Suscríbete/)).toBeNull();
   });
 

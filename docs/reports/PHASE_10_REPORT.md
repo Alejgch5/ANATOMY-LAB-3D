@@ -251,6 +251,40 @@ demostración**; y **fusionar la PR #2 en main** con la CI en verde
 Lo que queda para enseñarlo: que el responsable cree el servidor (Ubuntu 24.04, 2 vCPU, 4 GB,
 puertos 22, 80 y 443) y pegue el comando de [DEMO](../DEMO.md).
 
+## Edición estática en claude.ai (24-12-2026)
+
+El responsable pidió una publicación funcional sin crear cuentas. Como un servidor exige una
+cuenta y un pago, se hizo la **edición estática** ([ADR 0056](../decisions/0056-edicion-estatica.md)):
+la misma web, sin servidor, con una copia del contenido público. Está en una página de claude.ai
+del responsable, <https://claude.ai/artifact/U6PZUWc2KDFmj3maW5yxrK>, privada hasta que la
+comparta.
+
+- **Cómo:** `export_static_edition` exporta las respuestas de las vistas reales (23 MB: 2427
+  fichas en 64 grupos, 5421 términos, 5 manifiestos, 5 actividades y 8 fuentes) y
+  `vite build --mode static` compila la web con rutas relativas y enrutador por `#`. Junto a ella
+  van los datos y los modelos: 128 MB en 112 archivos. Las peticiones a `/api/v1` las responde
+  el navegador con los filtros, la paginación y los errores del backend, y con un puerto de
+  `pg_trgm` para la búsqueda.
+- **Verificación:** 723 de 724 búsquedas idénticas al backend (la otra, un empate entre nombres
+  iguales) y el glosario, 9 de 9. En un iframe aislado con la CSP de claude.ai, 12 de 12 pasos con
+  y sin WebAssembly. En el visor real de claude.ai: portada, navegación, el atlas con sus datos y
+  el aviso del visor. Pruebas: 51 en la web, 7 en el backend y 2 en `viewer-core`. Gitleaks sin
+  hallazgos en lo publicado. El build normal no lleva la API estática y sigue dentro de su
+  presupuesto.
+- **Hallazgos:**
+  - **15. En claude.ai, los `.glb` se sirven como descargas:** un enlace público no los entrega
+    (en la comprobación, `415`). Lo ven el responsable, su organización y quien invite como
+    comentarista o editor. Con el enlace público, el visor dice por qué falta el modelo. Para
+    modelos 3D públicos, GitHub Pages en el repositorio, que es público, necesita su permiso.
+  - **16. Todos los modelos reales usan Draco**, y su decodificador usa WebAssembly. Si la página
+    no puede compilarlo (CSP sin `'wasm-unsafe-eval'`), el visor usa ahora el decodificador en
+    JavaScript; se comprobó con la CSP bloqueándolo.
+  - **17. El build normal emitía el fragmento de la API estática**, aunque nunca lo cargaba:
+    `main.tsx` compara ahora la variable del build directamente y ya no se emite.
+  - **18. Un identificador de un grupo de fichas sin estructuras daba un error en lugar de un
+    404:** el exportador escribe siempre todos los grupos.
+  - **19. La insignia de la portada seguía en «Fase 8»:** ahora dice «Fase 10: producción».
+
 ## Ejecuciones de la CI
 
 | Commit           | Ejecución   | Resultado                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |

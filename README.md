@@ -6,8 +6,10 @@ _Explora. Comprende. Relaciona. Aprende._
 
 > **Estado: Fase 10 completada en lo técnico: producto preparado para el lanzamiento.** La
 > **demostración pública** se instala en un servidor con un solo comando
-> ([DEMO](docs/DEMO.md)); la producción sigue pendiente de los proveedores, el dominio y los
-> secretos que decida el responsable ([DEPLOYMENT](docs/DEPLOYMENT.md)).
+> ([DEMO](docs/DEMO.md)), y la **edición estática** funciona sin servidor en una página de
+> claude.ai ([ADR 0056](docs/decisions/0056-edicion-estatica.md)). La producción sigue pendiente
+> de los proveedores, el dominio y los secretos que decida el responsable
+> ([DEPLOYMENT](docs/DEPLOYMENT.md)).
 >
 > - **Producción** (Fase 10): imágenes de contenedor del backend (Gunicorn) y de la web (Nginx con
 >   una CSP estricta), compose para un servidor, registros JSON con identificador de petición,

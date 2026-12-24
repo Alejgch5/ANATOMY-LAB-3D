@@ -15,6 +15,15 @@ los proveedores, el dominio y los secretos los decide y crea el responsable.
 
 #### Añadido
 
+- **Edición estática de la web, sin servidor** ([ADR 0056](decisions/0056-edicion-estatica.md),
+  [DEMO](DEMO.md#edición-estática-sin-servidor)), publicada como página de claude.ai. La orden
+  `export_static_edition` exporta el contenido público con las vistas reales de la API, y
+  `vite build --mode static` compila la misma web. Esa web responde a sus peticiones a `/api/v1`
+  con esos datos, con los mismos filtros, paginación y errores, y una búsqueda que porta `pg_trgm`
+  (723 de 724 consultas idénticas al backend; la otra, solo un empate). Las cuentas, el progreso,
+  los cursos, las evaluaciones y los pagos avisan de que necesitan el servidor.
+- Visor 3D: si la página no puede compilar WebAssembly (una CSP sin `'wasm-unsafe-eval'`), Draco
+  usa su decodificador en JavaScript.
 - **Demostración pública** ([ADR 0055](decisions/0055-demostracion-publica.md),
   [DEMO](DEMO.md)): `infrastructure/demo/install.sh` la instala en un servidor Ubuntu con un solo
   comando (Docker, secretos generados en el servidor, imágenes de producción, Caddy con HTTPS

@@ -4,6 +4,7 @@ import { assessmentsEs } from './assessments.es';
 import { billingEs } from './billing.es';
 import { coursesEs } from './courses.es';
 import { learningEs } from './learning.es';
+import { staticEditionEs } from './staticEdition.es';
 import { viewerEs } from './viewer.es';
 
 /** Textos de la interfaz en español (idioma principal). */
@@ -11,7 +12,7 @@ export const es = {
   app: {
     name: 'ANATOMY LAB 3D',
     tagline: 'Explora. Comprende. Relaciona. Aprende.',
-    devBadge: 'Versión de desarrollo · Fase 8: plataforma universitaria',
+    devBadge: 'Versión de desarrollo · Fase 10: producción',
   },
   nav: {
     skipToContent: 'Saltar al contenido principal',
@@ -217,6 +218,7 @@ export const es = {
   assessments: assessmentsEs,
   courses: coursesEs,
   billing: billingEs,
+  staticEdition: staticEditionEs,
 };
 
 /** Estructura que debe cumplir cada catálogo de idioma. */

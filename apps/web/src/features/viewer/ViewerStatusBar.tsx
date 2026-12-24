@@ -5,6 +5,7 @@ import { Link } from 'react-router';
 import { type MessageKey, useLocale, useT } from '../../i18n';
 import { atlasPaths } from '../atlas/paths';
 import { catalogName } from '../atlas/text';
+import { STATIC_EDITION } from '../../static-edition/flag';
 
 interface ViewerStatusBarProps {
   state: ViewerState;
@@ -78,7 +79,12 @@ export function ViewerStatusBar({
           role="alert"
           className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-xl border border-danger/40 bg-surface/95 px-3 py-2 text-sm text-danger shadow"
         >
-          <span>{t(`viewer.errors.${state.error}` as MessageKey)}</span>
+          <span>
+            {/* Sin servidor, un archivo que no llega suele ser cosa del alojamiento (ADR 0056). */}
+            {STATIC_EDITION && state.error === 'http'
+              ? t('staticEdition.modelUnavailable')
+              : t(`viewer.errors.${state.error}` as MessageKey)}
+          </span>
           <button
             type="button"
             onClick={onRetry}

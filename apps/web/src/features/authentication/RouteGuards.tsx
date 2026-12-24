@@ -2,6 +2,8 @@ import { Navigate, Outlet, useLocation, useSearchParams } from 'react-router';
 
 import { Spinner } from '../../components/ui/Spinner';
 import { useT } from '../../i18n';
+import { STATIC_EDITION } from '../../static-edition/flag';
+import { StaticEditionUnavailablePage } from '../../static-edition/StaticEdition';
 import { safeNextPath } from '../../utils/navigation';
 import { useSession } from './hooks';
 
@@ -18,6 +20,10 @@ function SessionPending() {
 export function RequireAuth() {
   const { status } = useSession();
   const location = useLocation();
+
+  if (STATIC_EDITION) {
+    return <StaticEditionUnavailablePage />;
+  }
 
   if (status === 'unknown') {
     return <SessionPending />;
@@ -38,6 +44,10 @@ export function RequireAuth() {
 export function RedirectIfAuthenticated() {
   const { status } = useSession();
   const [searchParams] = useSearchParams();
+
+  if (STATIC_EDITION) {
+    return <StaticEditionUnavailablePage />;
+  }
 
   if (status === 'unknown') {
     return <SessionPending />;

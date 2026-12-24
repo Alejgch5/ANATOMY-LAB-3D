@@ -9,6 +9,8 @@ import { GlobalSearch } from '../features/atlas/GlobalSearch';
 import { useLogout, useSession } from '../features/authentication/hooks';
 import { StatusIndicator } from '../features/system-status/StatusIndicator';
 import { useT } from '../i18n';
+import { STATIC_EDITION } from '../static-edition/flag';
+import { StaticEditionBadge, StaticEditionNotice } from '../static-edition/StaticEdition';
 
 function navLinkClasses({ isActive }: { isActive: boolean }): string {
   return [
@@ -77,7 +79,7 @@ function SiteHeader() {
           <NavLink to="/plans" className={navLinkClasses}>
             {t('billing.nav')}
           </NavLink>
-          {isAuthenticated ? (
+          {STATIC_EDITION ? null : isAuthenticated ? (
             <>
               <NavLink to="/app" end className={navLinkClasses}>
                 {t('nav.dashboard')}
@@ -124,7 +126,7 @@ function SiteFooter() {
         <p>
           © {new Date().getFullYear()} {t('app.name')}. {t('common.footer')}
         </p>
-        <StatusIndicator />
+        {STATIC_EDITION ? <StaticEditionBadge /> : <StatusIndicator />}
       </div>
     </footer>
   );
@@ -146,6 +148,7 @@ export function MainLayout({ variant = 'default' }: { variant?: 'default' | 'ful
         {t('nav.skipToContent')}
       </a>
       <SiteHeader />
+      {STATIC_EDITION && !fullscreen ? <StaticEditionNotice /> : null}
       <main
         id="main-content"
         tabIndex={-1}

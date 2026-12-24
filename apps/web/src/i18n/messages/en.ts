@@ -5,6 +5,7 @@ import { billingEn } from './billing.en';
 import { coursesEn } from './courses.en';
 import type { Messages } from './es';
 import { learningEn } from './learning.en';
+import { staticEditionEn } from './staticEdition.en';
 import { viewerEn } from './viewer.en';
 
 /** User interface texts in English (additional language). */
@@ -12,7 +13,7 @@ export const en: Messages = {
   app: {
     name: 'ANATOMY LAB 3D',
     tagline: 'Explore. Understand. Relate. Learn.',
-    devBadge: 'Development build · Phase 8: university platform',
+    devBadge: 'Development build · Phase 10: production',
   },
   nav: {
     skipToContent: 'Skip to main content',
@@ -217,4 +218,5 @@ export const en: Messages = {
   assessments: assessmentsEn,
   courses: coursesEn,
   billing: billingEn,
+  staticEdition: staticEditionEn,
 };

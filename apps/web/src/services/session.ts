@@ -3,6 +3,7 @@ import { ApiError, CSRF_GUARD_HEADERS, type AuthSession } from '@anatomy-lab/api
 import { useSessionStore } from '../stores/sessionStore';
 import { ensureOk, publicClient, unwrap } from './http';
 import { queryClient } from './queryClient';
+import { STATIC_EDITION } from '../static-edition/flag';
 
 const REFRESH_LOCK = 'alab-session-refresh';
 let refreshInFlight: Promise<AuthSession | null> | null = null;
@@ -50,6 +51,10 @@ export function refreshSession(): Promise<AuthSession | null> {
 const SESSION_HINT = 'alab_has_session=1';
 
 export function hasSessionHint(): boolean {
+  // La edición estática no tiene sesiones (ni puede leer cookies dentro de un marco aislado).
+  if (STATIC_EDITION) {
+    return false;
+  }
   return document.cookie.split(';').some((cookie) => cookie.trim() === SESSION_HINT);
 }
 

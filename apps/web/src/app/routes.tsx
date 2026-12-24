@@ -34,6 +34,11 @@ import { LazyViewerPage } from '../features/viewer/LazyViewerPage';
 import { MainLayout } from '../layouts/MainLayout';
 import { NotFoundPage } from './NotFoundPage';
 import { RouteErrorPage } from './RouteErrorPage';
+import { STATIC_EDITION } from '../static-edition/flag';
+import {
+  StaticEditionStatusPage,
+  StaticEditionUnavailablePage,
+} from '../static-edition/StaticEdition';
 
 export const routes: RouteObject[] = [
   {
@@ -41,7 +46,11 @@ export const routes: RouteObject[] = [
     errorElement: <RouteErrorPage />,
     children: [
       { index: true, element: <LandingPage /> },
-      { path: 'status', element: <SystemStatusPage /> },
+      // Sin servidor no hay estado que comprobar: la página cuenta de qué es la copia de los datos.
+      {
+        path: 'status',
+        element: STATIC_EDITION ? <StaticEditionStatusPage /> : <SystemStatusPage />,
+      },
       // El atlas y el visor 3D son públicos: el contenido anatómico fundamental no requiere
       // suscripción (ADR 0016).
       { path: 'atlas', element: <AtlasHomePage /> },
@@ -61,8 +70,14 @@ export const routes: RouteObject[] = [
       // Preferencias del navegador; la sección de la cuenta solo aparece con sesión.
       { path: 'settings', element: <SettingsPage /> },
       // Enlaces de los correos: funcionan con o sin sesión abierta.
-      { path: 'verify-email', element: <VerifyEmailPage /> },
-      { path: 'reset-password', element: <ResetPasswordPage /> },
+      {
+        path: 'verify-email',
+        element: STATIC_EDITION ? <StaticEditionUnavailablePage /> : <VerifyEmailPage />,
+      },
+      {
+        path: 'reset-password',
+        element: STATIC_EDITION ? <StaticEditionUnavailablePage /> : <ResetPasswordPage />,
+      },
       {
         element: <RedirectIfAuthenticated />,
         children: [

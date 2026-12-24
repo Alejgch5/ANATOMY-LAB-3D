@@ -5,6 +5,9 @@
 > las imágenes de producción con los ejemplos FICTICIOS, el pago simulado y sin enviar correos;
 > no es la producción ([DEPLOYMENT](DEPLOYMENT.md)).
 
+> **Sin servidor y sin cuentas:** la [edición estática](#edición-estática-sin-servidor) ya está
+> publicada como página de claude.ai, con una copia del contenido público.
+
 ## Qué verán los visitantes
 
 - El atlas, las fichas y el visor 3D con la anatomía real (BodyParts3D 4.0, Z-Anatomy, el cuerpo
@@ -90,3 +93,38 @@ salen del servidor.
 - La anatomía real sigue **pendiente de revisión académica**, y así se muestra.
 - Las cuentas de demostración comparten contraseña: cualquiera que la tenga puede cambiar datos
   de la universidad de ejemplo hasta el siguiente reinicio.
+
+## Edición estática (sin servidor)
+
+Sirve para enseñarlo sin crear cuentas ni alquilar un servidor
+([ADR 0056](decisions/0056-edicion-estatica.md)). Es la misma web, con una copia del contenido
+público, en una página de claude.ai del responsable:
+**<https://claude.ai/artifact/U6PZUWc2KDFmj3maW5yxrK>** (privada hasta que la compartas).
+
+- **Funciona:** el atlas, el buscador (también con erratas), las fichas y sus relaciones, el
+  visor 3D con los cinco modelos, el aprendizaje, la biblioteca y los catálogos de evaluaciones y
+  planes.
+- **No funciona:** las cuentas, el progreso, los cursos, las evaluaciones y los pagos. La propia
+  web lo dice.
+- **Compartirla:** desde su página en claude.ai, con el botón de compartir. Los **modelos 3D**
+  solo llegan a tu organización y a quien invites como comentarista o editor. Con un **enlace
+  público** se ve todo lo demás, y el visor explica por qué falta el modelo.
+
+### Actualizarla
+
+Con la base de datos de desarrollo cargada (la misma anatomía que la demostración), desde
+`apps/backend`:
+
+```bash
+python manage.py export_static_edition --output ../web/.edicion-estatica/datos
+```
+
+Y desde la raíz del repositorio:
+
+```bash
+pnpm --filter @anatomy-lab/web build:static
+```
+
+`apps/web/dist-static/` queda lista para subirla entera, con sus rutas relativas, a la página de
+claude.ai o a cualquier alojamiento de archivos estáticos. En uno que sirva todos los archivos al
+público (por ejemplo, GitHub Pages), los modelos 3D también se ven con un enlace público.

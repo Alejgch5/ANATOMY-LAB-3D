@@ -6,7 +6,7 @@
 > no es la producción ([DEPLOYMENT](DEPLOYMENT.md)).
 
 > **Sin servidor y sin cuentas:** la [edición estática](#edición-estática-sin-servidor) ya está
-> publicada como página de claude.ai, con una copia del contenido público.
+> en internet, con una copia del contenido público: **<https://alejgch5.github.io/ANATOMY-LAB-3D/>**.
 
 ## Qué verán los visitantes
 
@@ -98,17 +98,21 @@ salen del servidor.
 
 Sirve para enseñarlo sin crear cuentas ni alquilar un servidor
 ([ADR 0056](decisions/0056-edicion-estatica.md)). Es la misma web, con una copia del contenido
-público, en una página de claude.ai del responsable:
-**<https://claude.ai/artifact/U6PZUWc2KDFmj3maW5yxrK>** (privada hasta que la compartas).
+público, en dos sitios:
+
+- **<https://alejgch5.github.io/ANATOMY-LAB-3D/>** (GitHub Pages, desde la rama `gh-pages`). Es
+  pública y tiene todo, modelos 3D incluidos: es el enlace para enseñarla.
+- <https://claude.ai/artifact/U6PZUWc2KDFmj3maW5yxrK>, una página de claude.ai del responsable,
+  privada hasta que la compartas.
 
 - **Funciona:** el atlas, el buscador (también con erratas), las fichas y sus relaciones, el
   visor 3D con los cinco modelos, el aprendizaje, la biblioteca y los catálogos de evaluaciones y
   planes.
 - **No funciona:** las cuentas, el progreso, los cursos, las evaluaciones y los pagos. La propia
   web lo dice.
-- **Compartirla:** desde su página en claude.ai, con el botón de compartir. Los **modelos 3D**
-  solo llegan a tu organización y a quien invites como comentarista o editor. Con un **enlace
-  público** se ve todo lo demás, y el visor explica por qué falta el modelo.
+- **En claude.ai**, los **modelos 3D** solo llegan a tu organización y a quien invites como
+  comentarista o editor. Con un enlace público de claude.ai se ve todo lo demás, y el visor
+  explica por qué falta el modelo. En GitHub Pages no hay esa limitación.
 
 ### Actualizarla
 
@@ -125,6 +129,13 @@ Y desde la raíz del repositorio:
 pnpm --filter @anatomy-lab/web build:static
 ```
 
-`apps/web/dist-static/` queda lista para subirla entera, con sus rutas relativas, a la página de
-claude.ai o a cualquier alojamiento de archivos estáticos. En uno que sirva todos los archivos al
-público (por ejemplo, GitHub Pages), los modelos 3D también se ven con un enlace público.
+`apps/web/dist-static/` queda lista. Para GitHub Pages, desde la raíz del repositorio:
+
+```bash
+infrastructure/static-edition/publish-gh-pages.sh
+```
+
+El script hace un commit en `gh-pages` con esa carpeta, sin tocar tu rama ni tu directorio de
+trabajo, y GitHub Pages la despliega en un minuto. Si no ha cambiado nada, no sube nada. A la
+página de claude.ai (o a cualquier alojamiento de archivos estáticos) se sube la carpeta entera,
+con sus rutas relativas.

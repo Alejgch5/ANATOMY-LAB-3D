@@ -16,13 +16,14 @@ sesión no se puede crear ninguna cuenta en nombre del responsable.
    responsable. Sigue disponible.
 2. **GitHub Pages** en el repositorio, que es público. Es gratis, de verdad público y sin
    cuentas nuevas, pero hay que activar Pages y publicar desde una rama propia (`gh-pages`) o
-   desde un flujo en `main`. Las dos cosas necesitan el permiso del responsable.
+   desde un flujo en `main`. El responsable lo autorizó el 24-12-2026, con la rama `gh-pages`:
+   ahora sirve la edición estática (ver Decisión).
 3. **Un túnel desde la CI o desde la sesión.** Es efímero (horas), contrario al uso previsto de
    GitHub Actions y frágil. Descartada.
 4. **Django en el navegador (Pyodide).** Pesa decenas de MB y el backend usa PostgreSQL
    (trigramas, matrices). Descartada.
-5. **La misma web, sin servidor**, publicada como página de claude.ai, donde el responsable ya
-   tiene cuenta. Elegida.
+5. **La misma web, sin servidor**, en una página de claude.ai, donde el responsable ya tiene
+   cuenta, y en GitHub Pages (alternativa 2). Elegida.
 
 ## Decisión
 
@@ -49,7 +50,12 @@ sesión no se puede crear ninguna cuenta en nombre del responsable.
 - **El visor** usa el decodificador de Draco en JavaScript si la página no puede compilar
   WebAssembly (una CSP sin `'wasm-unsafe-eval'`). En la edición estática, un modelo que no llega
   muestra por qué.
-- **Publicación:** una página de claude.ai del responsable (privada hasta que la comparta).
+- **Publicación:**
+  - **GitHub Pages**, <https://alejgch5.github.io/ANATOMY-LAB-3D/>, desde la rama `gh-pages`.
+    `infrastructure/static-edition/publish-gh-pages.sh` hace en ella un commit con
+    `dist-static/` y `.nojekyll` sin tocar la rama de trabajo. GitHub activó Pages al recibir esa
+    rama: la API de Pages no está disponible desde la sesión.
+  - Una página de claude.ai del responsable, privada hasta que la comparta.
 
 ## Justificación
 
@@ -68,10 +74,10 @@ sesión no se puede crear ninguna cuenta en nombre del responsable.
   errores. Son la plataforma completa (ADR 0055 o producción).
 - **En claude.ai, los `.glb` se sirven como descargas.** El responsable, sus compañeros de
   organización y quien invite como comentarista o editor los reciben. **Con un enlace público, no:**
-  esos visitantes ven todo menos los modelos 3D, con un aviso que lo explica. Para modelos 3D
-  públicos queda la alternativa 2 (GitHub Pages), que necesita el permiso del responsable.
-- **Es una copia.** Para actualizarla hay que exportar, compilar y volver a subir la carpeta
-  ([DEMO](../DEMO.md#edición-estática-sin-servidor)).
+  esos visitantes ven todo menos los modelos 3D, con un aviso que lo explica. Por eso, el enlace
+  para enseñarla al público es el de GitHub Pages, que lo sirve todo.
+- **Es una copia.** Para actualizarla hay que exportar, compilar y volver a subirla (en GitHub
+  Pages, con el script) ([DEMO](../DEMO.md#edición-estática-sin-servidor)).
 - **Hay que mantenerla:** si cambia un filtro, un orden o una paginación del backend, hay que
   cambiar `src/static-edition/api.ts`. Las pruebas del exportador comparan cada archivo con la
   vista real.

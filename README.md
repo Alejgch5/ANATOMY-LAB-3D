@@ -6,8 +6,8 @@ _Explora. Comprende. Relaciona. Aprende._
 
 > **Estado: Fase 10 completada en lo técnico: producto preparado para el lanzamiento.** La
 > **demostración pública** se instala en un servidor con un solo comando
-> ([DEMO](docs/DEMO.md)), y la **edición estática** funciona sin servidor en una página de
-> claude.ai ([ADR 0056](docs/decisions/0056-edicion-estatica.md)). La producción sigue pendiente
+> ([DEMO](docs/DEMO.md)), y la **edición estática**, sin servidor, está en
+> <https://alejgch5.github.io/ANATOMY-LAB-3D/> ([ADR 0056](docs/decisions/0056-edicion-estatica.md)). La producción sigue pendiente
 > de los proveedores, el dominio y los secretos que decida el responsable
 > ([DEPLOYMENT](docs/DEPLOYMENT.md)).
 >

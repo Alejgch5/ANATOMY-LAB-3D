@@ -16,7 +16,9 @@ los proveedores, el dominio y los secretos los decide y crea el responsable.
 #### Añadido
 
 - **Edición estática de la web, sin servidor** ([ADR 0056](decisions/0056-edicion-estatica.md),
-  [DEMO](DEMO.md#edición-estática-sin-servidor)), publicada como página de claude.ai. La orden
+  [DEMO](DEMO.md#edición-estática-sin-servidor)), en <https://alejgch5.github.io/ANATOMY-LAB-3D/>
+  (GitHub Pages, rama `gh-pages`, que actualiza `infrastructure/static-edition/publish-gh-pages.sh`)
+  y en una página de claude.ai. La orden
   `export_static_edition` exporta el contenido público con las vistas reales de la API, y
   `vite build --mode static` compila la misma web. Esa web responde a sus peticiones a `/api/v1`
   con esos datos, con los mismos filtros, paginación y errores, y una búsqueda que porta `pg_trgm`

@@ -255,9 +255,10 @@ puertos 22, 80 y 443) y pegue el comando de [DEMO](../DEMO.md).
 
 El responsable pidió una publicación funcional sin crear cuentas. Como un servidor exige una
 cuenta y un pago, se hizo la **edición estática** ([ADR 0056](../decisions/0056-edicion-estatica.md)):
-la misma web, sin servidor, con una copia del contenido público. Está en una página de claude.ai
-del responsable, <https://claude.ai/artifact/U6PZUWc2KDFmj3maW5yxrK>, privada hasta que la
-comparta.
+la misma web, sin servidor, con una copia del contenido público. Está en
+**<https://alejgch5.github.io/ANATOMY-LAB-3D/>** (GitHub Pages, rama `gh-pages`, con permiso del
+responsable) y en una página de claude.ai del responsable,
+<https://claude.ai/artifact/U6PZUWc2KDFmj3maW5yxrK>, privada hasta que la comparta.
 
 - **Cómo:** `export_static_edition` exporta las respuestas de las vistas reales (23 MB: 2427
   fichas en 64 grupos, 5421 términos, 5 manifiestos, 5 actividades y 8 fuentes) y
@@ -274,8 +275,10 @@ comparta.
 - **Hallazgos:**
   - **15. En claude.ai, los `.glb` se sirven como descargas:** un enlace público no los entrega
     (en la comprobación, `415`). Lo ven el responsable, su organización y quien invite como
-    comentarista o editor. Con el enlace público, el visor dice por qué falta el modelo. Para
-    modelos 3D públicos, GitHub Pages en el repositorio, que es público, necesita su permiso.
+    comentarista o editor. Con el enlace público, el visor dice por qué falta el modelo. Con el
+    permiso del responsable, la edición está también en GitHub Pages, que lo sirve todo.
+    Desde la sesión no se puede usar la API de Pages, pero GitHub lo activó al recibir la rama
+    `gh-pages`; el despliegue terminó bien en la primera ejecución.
   - **16. Todos los modelos reales usan Draco**, y su decodificador usa WebAssembly. Si la página
     no puede compilarlo (CSP sin `'wasm-unsafe-eval'`), el visor usa ahora el decodificador en
     JavaScript; se comprobó con la CSP bloqueándolo.
